@@ -310,3 +310,26 @@ south, Carolinas, TN/KY, Ohio, MI/IN, MO/KS/IA/NE, northern New England and CT/R
 AR/MS/WV/DE, HI/AK/NM/ID/MT/WY), HBCUs nationwide, and online universities plus military academies.
 Not run: every job failed at once with "Your workspace is out of credits" from Codex. Rerun
 slices32.tsv unchanged once Codex credits are restored.
+
+## Institution-type sweep (2026-11-28)
+
+Prompted by a miss: Dat Thanh Nguyen (vp-5473, Basis Research Institute) was invisible to every
+channel. Basis is not an OpenAlex institution, his OpenAlex record is split into small profiles
+(<30 works), and his last-known affiliation was his Harvard postdoc.
+
+- **Named-institute OpenAlex sweep** (88 institutes: Broad, Salk, HHMI, Crick, Sanger, A*STAR, Max
+  Planck, WEHI, Garvan, MD Anderson, ...; strict Vietnamese-name filter): 66 leads, nearly all
+  postdocs, students, or already seen by the 2026-11-14 run. 1 added (vp-5474 Linh Gia Ly).
+  **Exhausted.**
+- **OpenAlex institution-type sweep** (`last_known_institutions.type` = nonprofit, facility,
+  government; country not VN; ≥8 works, ≥2 since 2024; strict name filter; unseen against roster,
+  Issues and `already-proposed.txt`): 244 leads in `institute-type-sweep-2026-11-28.json`.
+  Verified by Claude Sonnet subagents (4 × 61), audited live by Claude: 4 added (vp-5475..vp-5478).
+  Status **low-yield**: ~2% confirmed. 168 leads stayed `not_found` because the cheap verifier
+  rarely reached CNRS/Inserm lab directories, NIH/USDA pages, or bot-protected sites (IGES, SINTEF,
+  HAL, CSIRO); those are unchecked, not rejected. Held: Ngoc-Bao Pham (IGES, bot-blocked), Phuc
+  Hong Huynh Evertsen (SINTEF, bot-blocked), Bui Tan Yen (IRRI, location unstated), Cuong Duy Tran
+  (CSIRO page 404), Lydia-Mai Ho-Dac (CLLE Toulouse, grade unstated), Van Sy Mai (NIST "IntlAssoc").
+- **AI/science nonprofit people pages** (AI2, Arc, METR, FAR, Epoch, Apollo, Topos, ...): mostly
+  JavaScript-rendered; plain fetches return nothing. Small nonprofits like Basis need owner tips or
+  a browser.
