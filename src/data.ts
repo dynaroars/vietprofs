@@ -110,12 +110,22 @@ export function isCorporatePolicyEntry(
   return type === 'Corporate research lab' || person.track === 'Industry Research';
 }
 
+export interface IndexedField {
+  text: string;
+  words: string[];
+}
+
 export interface SearchIndex {
   roster: Roster;
-  textByPerson: WeakMap<RosterEntry, string[]>;
+  fieldsByPerson: WeakMap<RosterEntry, IndexedField[]>;
 }
 
 const searchIndexCache = new WeakMap<Roster, SearchIndex>();
+const WORD_SEPARATOR = /[^\p{L}\p{N}]+/u;
+
+function wordsOf(text: string): string[] {
+  return text.split(WORD_SEPARATOR).filter(Boolean);
+}
 
 function searchableFields(person: RosterEntry) {
   return [
@@ -155,12 +165,21 @@ function normalizeSearchText(value: unknown): string {
   return stripDiacritics(String(value).toLowerCase());
 }
 
-function searchTextFor(index: SearchIndex, person: RosterEntry): string[] {
-  const cached = index.textByPerson.get(person);
+function indexPersonFields(person: RosterEntry): IndexedField[] {
+  return searchableFields(person)
+    .filter(isPresent)
+    .map((value) => {
+      const text = normalizeSearchText(value);
+      return { text, words: wordsOf(text) };
+    });
+}
+
+function searchFieldsFor(index: SearchIndex, person: RosterEntry): IndexedField[] {
+  const cached = index.fieldsByPerson.get(person);
   if (cached) return cached;
-  const text = searchableFields(person).filter(isPresent).map(normalizeSearchText);
-  index.textByPerson.set(person, text);
-  return text;
+  const fields = indexPersonFields(person);
+  index.fieldsByPerson.set(person, fields);
+  return fields;
 }
 
 export function buildSearchIndex(roster: Roster): SearchIndex {
@@ -168,11 +187,8 @@ export function buildSearchIndex(roster: Roster): SearchIndex {
   if (cachedIndex) return cachedIndex;
   const index: SearchIndex = {
     roster,
-    textByPerson: new WeakMap(
-      roster.map((person): [RosterEntry, string[]] => [
-        person,
-        searchableFields(person).filter(isPresent).map(normalizeSearchText),
-      ]),
+    fieldsByPerson: new WeakMap(
+      roster.map((person): [RosterEntry, IndexedField[]] => [person, indexPersonFields(person)]),
     ),
   };
   searchIndexCache.set(roster, index);
@@ -1960,7 +1976,7 @@ interface FilterOptions {
 function scopedValuesFor(person: RosterEntry, scope: string): (string | undefined)[] {
   switch (scope) {
     case 'name':
-      return [displayName(person.name)];
+      return [displayName(person.name), vietnameseName(person)];
     case 'university':
       return [person.university];
     case 'type':
@@ -2005,6 +2021,97 @@ function scopedValuesFor(person: RosterEntry, scope: string): (string | undefine
   }
 }
 
+// Match query terms against a field's words in order: each term matches a later word than the
+// previous term. Unless allowAllPrefixes is set, completed terms (all before the last) must match
+// a whole word while the final term may match as a word prefix (so "son l" finds "Son Le", while
+// "an le" does not match "and learning").
+function termsInOrder(
+  words: readonly string[],
+  terms: readonly string[],
+  exactLast: boolean,
+  allowAllPrefixes = false,
+): boolean {
+  let wordIdx = 0;
+  for (let i = 0; i < terms.length; i++) {
+    const term = terms[i]!;
+    const exact = exactLast || (!allowAllPrefixes && i < terms.length - 1);
+    while (
+      wordIdx < words.length &&
+      !(exact ? words[wordIdx] === term : words[wordIdx]!.startsWith(term))
+    ) {
+      wordIdx++;
+    }
+    if (wordIdx === words.length) return false;
+    wordIdx++;
+  }
+  return true;
+}
+
+// Match query terms against distinct words in any order (completed terms as whole words, final
+// term as a whole word when exactLast is true or a word prefix otherwise). Lets "son le" match
+// "Lê Phước Hải Sơn" without letting mid-word substrings match ("clemson", "jacksonville",
+// "emerson college", "linh le thompson").
+function termsAnyOrder(
+  words: readonly string[],
+  terms: readonly string[],
+  exactLast: boolean,
+): boolean {
+  if (words.length < terms.length) return false;
+  const used = new Array<boolean>(words.length).fill(false);
+  for (let i = 0; i < terms.length; i++) {
+    const term = terms[i]!;
+    const exact = exactLast || i < terms.length - 1;
+    let idx = words.findIndex((word, w) => !used[w] && word === term);
+    if (idx === -1 && !exact) {
+      idx = words.findIndex((word, w) => !used[w] && word.startsWith(term));
+    }
+    if (idx === -1) return false;
+    used[idx] = true;
+  }
+  return true;
+}
+
+// Consecutive words starting on a word boundary: completed terms match whole words and the final
+// term matches as a word prefix (for scoped phrase queries like "research: machine learn").
+function phraseAtWordBoundary(words: readonly string[], terms: readonly string[]): boolean {
+  if (words.length < terms.length) return false;
+  const last = terms.length - 1;
+  for (let start = 0; start <= words.length - terms.length; start++) {
+    let ok = true;
+    for (let i = 0; i < terms.length; i++) {
+      const word = words[start + i]!;
+      const term = terms[i]!;
+      if (i < last ? word !== term : !word.startsWith(term)) {
+        ok = false;
+        break;
+      }
+    }
+    if (ok) return true;
+  }
+  return false;
+}
+
+// Relevance tier for one indexed field (lower is better; null = no match):
+//   0: exact field match ("son le" === "son le")
+//   1: all terms match whole words in order ("Son Bang Le", "Van H. Vu", "MIT Lincoln Lab")
+//   2: all terms match distinct whole words in any order ("le phuoc hai son" for "son le")
+//   3: completed terms match whole words and final term matches a word prefix in order
+//   4: completed terms match whole words and final term matches a word prefix in any order
+function fieldMatchTier(
+  field: IndexedField,
+  target: string,
+  terms: readonly string[],
+): number | null {
+  if (terms.length === 0) return field.text.includes(target) ? 0 : null;
+  if (field.text === target) return 0;
+  const { words } = field;
+  if (termsInOrder(words, terms, true)) return 1;
+  if (terms.length > 1 && termsAnyOrder(words, terms, true)) return 2;
+  if (termsInOrder(words, terms, false)) return 3;
+  if (terms.length > 1 && termsAnyOrder(words, terms, false)) return 4;
+  return null;
+}
+
 function matchesSearchScope(person: RosterEntry, scope: string, target: string): boolean {
   if (scope === 'phd' && /^\d{3}0s$/.test(target)) {
     return (
@@ -2012,13 +2119,20 @@ function matchesSearchScope(person: RosterEntry, scope: string, target: string):
       Math.floor(person.phdYear! / 10) * 10 === Number.parseInt(target, 10)
     );
   }
-  // A multi-word name query also matches across middle names ("name: minh ta" finds
-  // "Minh Cao Ta"). Other scopes keep phrase matching ("Machine Learning" stays a phrase).
-  const terms = scope === 'name' ? target.split(/\s+/).filter(Boolean) : [];
+  const terms = wordsOf(target);
   return scopedValuesFor(person, scope).some((value) => {
     if (!value) return false;
     const text = stripDiacritics(value.toLowerCase());
-    return text.includes(target) || (terms.length > 1 && terms.every((t) => text.includes(t)));
+    if (terms.length === 0) return text.includes(target);
+    const words = wordsOf(text);
+    // A multi-word name query also matches across middle names ("name: minh ta" finds
+    // "Minh Cao Ta") on word boundaries, without matching substrings inside unrelated words
+    // ("name: son le" does not match "Linh Le Thompson"). Other scopes keep phrase matching
+    // on word boundaries ("Machine Learning" stays a phrase).
+    if (scope === 'name') {
+      return fieldMatchTier({ text, words }, target, terms) !== null;
+    }
+    return phraseAtWordBoundary(words, terms);
   });
 }
 
@@ -2156,21 +2270,35 @@ export function filterRoster(
   );
   if (honorMatches.length > 0) return honorMatches;
 
-  return result.filter((p) => {
-    const fieldTexts = searchTextFor(index, p);
-    if (fieldTexts.join(' ').includes(target)) return true;
-    // Also accept multi-word searches whose terms are separated by initials or punctuation,
-    // e.g. "van vu" should match the name "Van H. Vu". Require every term to appear within the
-    // *same* field rather than anywhere across the person's combined text: matching term-by-term
-    // across different fields let an unrelated pair of substrings each satisfy one term (e.g. a
-    // "Nguyen" name plus an unrelated "Quantum ..." research area both contain "quan", so a
-    // cross-field check wrongly matched the query "quan nguyen" for that person).
-    const terms = target.split(/\s+/).filter(Boolean);
-    return (
-      terms.length > 1 &&
-      fieldTexts.some((fieldText) => terms.every((term) => fieldText.includes(term)))
+  // Match within individual fields on word boundaries rather than arbitrary substrings across
+  // concatenated fields: substring matching let "son le" match "Clemson University",
+  // "Jacksonville", "Emerson College", and "Linh Le Thompson", and joining fields let adjacent
+  // fields accidentally bridge a query ("An Huynh | Leeds" -> "an le").
+  const terms = wordsOf(target);
+  const scored: { person: RosterEntry; tier: number }[] = [];
+  for (const person of result) {
+    let bestTier: number | null = null;
+    for (const field of searchFieldsFor(index, person)) {
+      const tier = fieldMatchTier(field, target, terms);
+      if (tier !== null && (bestTier === null || tier < bestTier)) {
+        bestTier = tier;
+        if (bestTier === 0) break;
+      }
+    }
+    if (bestTier !== null) scored.push({ person, tier: bestTier });
+  }
+  if (scored.length > 0) {
+    scored.sort((a, b) => a.tier - b.tier);
+    return scored.map(({ person }) => person);
+  }
+  // When no field matches completed terms as whole words, fall back to in-order word-prefix
+  // matching so multi-word abbreviations like "comp sci" or "univ michigan" still work.
+  if (terms.length > 1) {
+    return result.filter((person) =>
+      searchFieldsFor(index, person).some((field) => termsInOrder(field.words, terms, false, true)),
     );
-  });
+  }
+  return [];
 }
 
 // Duplicate roster keys may carry a " - University" suffix so the JSON name remains unique.
