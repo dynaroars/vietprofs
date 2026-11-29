@@ -5054,6 +5054,50 @@
       "verifiedAt": "2026-11-22T19:02:06.000Z",
       "direct": false,
       "notes": "Co-supervised; Ronan Farrell is not on the roster."
+    },
+    {
+      "id": "rel-doctoral-advisor-vp-0537-vp-5473",
+      "type": "doctoral-advisor",
+      "sourceId": "vp-0537",
+      "targetId": "vp-5473",
+      "sources": [
+        "https://datvo06.github.io/cv/",
+        "https://findanexpert.unimelb.edu.au/profile/853277-bach-le"
+      ],
+      "evidence": "Repository owner states that Dat Thanh Nguyen was a PhD student of Xuan-Bach Le at the University of Melbourne. Dat Nguyen's CV lists his 2021–2024 University of Melbourne PhD in Computer Science with advisors Dr. Bach Le and Dr. Patanamon Thongtanunam; the University of Melbourne profile resolves Dr. Bach Le as roster member Xuan-Bach Le (vp-0537).",
+      "works": [],
+      "verifiedAt": "2026-11-28T00:00:00.000Z",
+      "direct": true,
+      "notes": ""
+    },
+    {
+      "id": "rel-coauthor-vp-0537-vp-5473",
+      "type": "coauthor",
+      "sourceId": "vp-0537",
+      "targetId": "vp-5473",
+      "sources": [
+        "https://doi.org/10.1145/3650212.3680314",
+        "https://doi.org/10.1145/3716167",
+        "https://www.basis.ai/about/people/dat-nguyen/"
+      ],
+      "evidence": "Dat Thanh Nguyen (vp-5473, Basis Research Institute; University of Melbourne PhD advised by Bach Le) and Xuan-Bach Le (vp-0537, University of Melbourne) are identity-resolved via the doctoral-advisor relationship and Dat Nguyen's Basis publication list. Two retained works list both as authors.",
+      "works": [
+        {
+          "identifier": "doi:10.1145/3650212.3680314",
+          "title": "VRDSynth: Synthesizing Programs for Multilingual Visually Rich Document Information Extraction",
+          "date": "2024-09-11",
+          "url": "https://doi.org/10.1145/3650212.3680314"
+        },
+        {
+          "identifier": "doi:10.1145/3716167",
+          "title": "Towards Reliable Evaluation of Neural Program Repair with Natural Robustness Testing",
+          "date": "2025-08-14",
+          "url": "https://doi.org/10.1145/3716167"
+        }
+      ],
+      "verifiedAt": "2026-11-28T00:00:00.000Z",
+      "direct": false,
+      "notes": ""
     }
   ],
   "external": [
