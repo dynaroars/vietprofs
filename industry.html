@@ -8,7 +8,10 @@
   <meta http-equiv="refresh" content="0; url=./?sector=industry" />
   <link rel="canonical" href="https://vietprofs.roars.dev/?sector=industry" />
   <script>
-    location.replace('./?sector=industry' + location.hash);
+    const params = new URLSearchParams(location.search);
+    params.delete('sector');
+    const extra = params.toString();
+    location.replace('./?sector=industry' + (extra ? '&' + extra : '') + location.hash);
   </script>
 </head>
 <body>

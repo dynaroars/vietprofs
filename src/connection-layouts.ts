@@ -189,9 +189,14 @@ export function analyzeMentorshipLineages(edges: AcademicRelationship[]): Mentor
     m.mentees.add(edge.targetId);
     m.types.add(edge.type);
 
-    if (!outgoing.has(edge.sourceId)) outgoing.set(edge.sourceId, []);
-    outgoing.get(edge.sourceId)!.push(edge);
-    incomingCount.set(edge.targetId, (incomingCount.get(edge.targetId) ?? 0) + 1);
+    const list = outgoing.get(edge.sourceId);
+    if (!list) {
+      outgoing.set(edge.sourceId, [edge]);
+      incomingCount.set(edge.targetId, (incomingCount.get(edge.targetId) ?? 0) + 1);
+    } else if (!list.some((existing) => existing.targetId === edge.targetId)) {
+      list.push(edge);
+      incomingCount.set(edge.targetId, (incomingCount.get(edge.targetId) ?? 0) + 1);
+    }
   }
 
   const topMentors: MentorSummary[] = [...mentors.entries()]

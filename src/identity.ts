@@ -17,7 +17,15 @@ export function identityKey(url: string): string {
   const scholar = url.match(/scholar\.google\.[^/]+\/citations\?(?:.*&)?user=([\w-]+)/i);
   if (scholar) return `scholar:${scholar[1]}`;
   const linkedin = url.match(/linkedin\.com\/in\/([^/?#]+)/i);
-  if (linkedin) return `linkedin:${decodeURIComponent(linkedin[1]).toLowerCase()}`;
+  if (linkedin) {
+    let handle = linkedin[1];
+    try {
+      handle = decodeURIComponent(handle);
+    } catch {
+      // Keep raw handle when a malformed percent-escape is present.
+    }
+    return `linkedin:${handle.toLowerCase()}`;
+  }
   const [path, query = ''] = url
     .toLowerCase()
     .replace(/^https?:\/\/(www\.)?/, '')

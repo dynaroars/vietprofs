@@ -34,6 +34,8 @@ test('identity URLs compare by Scholar user, LinkedIn slug, and normalized addre
     identityKey('https://faculty.uci.edu/profile/?facultyId=1'),
     identityKey('https://faculty.uci.edu/profile/?facultyId=2'),
   );
+  // Malformed percent-escapes in LinkedIn URLs must not crash with URIError.
+  assert.equal(identityKey('https://www.linkedin.com/in/john%2'), 'linkedin:john%2');
 });
 
 test('retired ids are recorded with a reason and never reused', () => {

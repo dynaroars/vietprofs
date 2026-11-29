@@ -68,6 +68,7 @@ export const ISO_TO_COUNTRY_NAME: Record<string, string> = {
   "pe": "Peru",
   "is": "Iceland",
   "bn": "Brunei",
+  "la": "Laos",
   "lu": "Luxembourg",
   "sk": "Slovakia"
 };

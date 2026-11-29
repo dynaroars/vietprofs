@@ -10,6 +10,7 @@ import {
   TRACKS,
   buildSearchIndex,
   canonicalRank,
+  continentOf,
   countryFlag,
   displayName,
   fieldOf,
@@ -63,6 +64,7 @@ import type { Lang } from './i18n-vi.ts';
 import {
   createCommandHandler,
   createSearchController,
+  focusQuietly,
   hideCommandOutput as hideCommandOutputEl,
   parseKeywordQuery as parseKeywordQueryShared,
   setupSearchHelp,
@@ -200,7 +202,9 @@ function renderKeywordHelpItems(): string {
 }
 
 function parseKeywordQuery(raw: string): { scope: string; query: string } | null {
-  const parsed = parseKeywordQueryShared(raw, (key) => KEYWORD_ALIASES[key]);
+  const parsed = parseKeywordQueryShared(raw, (key) =>
+    Object.hasOwn(KEYWORD_ALIASES, key) ? KEYWORD_ALIASES[key] : undefined,
+  );
   return parsed ? { scope: parsed.key, query: parsed.query } : null;
 }
 
@@ -364,7 +368,7 @@ function trackQualifier(roster: Roster): string {
     label: trackName.toLowerCase(),
     tooltip: trackName,
   };
-  return ` <span class="term" tabindex="0" data-tooltip="${escapeHtml(info.tooltip)}">${info.label}</span>`;
+  return ` <span class="term" tabindex="0" data-tooltip="${escapeHtml(info.tooltip)}">${escapeHtml(info.label)}</span>`;
 }
 
 interface RenderOptions {
@@ -469,6 +473,7 @@ function renderRoster(
     return;
   }
 
+  const favorites = new Set(loadFavorites());
   rosterEl.innerHTML = roster
     .map((person) => {
       const countryTarget =
@@ -480,6 +485,7 @@ function renderRoster(
         import.meta.env.BASE_URL,
         availableRegionHubs.has(countryTarget),
         activeSector,
+        favorites,
       );
     })
     .join('');
@@ -489,6 +495,8 @@ async function init() {
   renderShell();
 
   let roster: Roster;
+  const relationshipsPromise = loadRelationships();
+  const statsHistoryPromise = loadStatsHistory();
   try {
     // Keep one randomized order for the session so the default directory view is less
     // predictable, without reshuffling every time a filter or search is changed.
@@ -499,8 +507,20 @@ async function init() {
       '<p class="empty-state">Could not load the roster. Please refresh the page or try again later.</p>';
     return;
   }
-  const relationshipDatabase = await loadRelationships();
+  const [relationshipDatabase, statsHistory] = await Promise.all([
+    relationshipsPromise,
+    statsHistoryPromise,
+  ]);
   const searchIndex = buildSearchIndex(roster);
+  const fieldByPerson = new WeakMap<RosterEntry, string>(
+    roster.map((person) => [
+      person,
+      fieldOf(person.department, person.university, person.researchAreas),
+    ]),
+  );
+  const personFieldOf = (person: RosterEntry): string =>
+    fieldByPerson.get(person) ??
+    fieldOf(person.department, person.university, person.researchAreas);
   const regionHubCandidates = [
     ...new Set([
       ...LOCATIONS.filter((location) => location !== 'World').map((location) =>
@@ -631,11 +651,19 @@ async function init() {
   const fieldSelect = document.getElementById('field-filter') as HTMLSelectElement;
   const trackSelect = document.getElementById('track-filter') as HTMLSelectElement;
   const sortSelect = document.getElementById('sort-order') as HTMLSelectElement;
-  const filterState = { state: '', insights: false, health: false };
+  const filterState = {
+    state: '',
+    insights: false,
+    health: false,
+    location: 'World',
+    field: 'all',
+    track: 'all',
+    employer: 'all',
+  };
   const commandOutput = document.getElementById('command-output') as HTMLOutputElement;
-  const statsHistory = await loadStatsHistory();
   let currentGrowthMetric: GrowthMetricKey = 'count';
   let queryPlan = '';
+  const COMMAND_WORDS = new Set(['help', 'query plan', 'clear']);
   // Search box: a typed/pasted "Keyword: value" prefix becomes a removable scope chip
   // (createSearchController in the shared search-kit), with an in-page suggestion listbox.
   // An in-page listbox rather than a native <datalist>: browser-owned datalist popups can
@@ -656,7 +684,7 @@ async function init() {
         },
       ]),
     ),
-    resolveKey: (key) => KEYWORD_ALIASES[key],
+    resolveKey: (key) => (Object.hasOwn(KEYWORD_ALIASES, key) ? KEYWORD_ALIASES[key] : undefined),
     // A common surname matches dozens of names; the panel scrolls, so list enough to reach them.
     maxSuggestions: 50,
     // Free text completes over everything filterRoster searches; scopes without their own list
@@ -666,7 +694,15 @@ async function init() {
     showAllWhenEmpty: 20,
     formatQuery: (_key, label, query) => `${label}:${query ? ` ${query}` : ''}`,
     debounceMs: 150,
-    onChange: () => update({ fromSearch: true }),
+    onChange: () => {
+      if (
+        !search.activeScope() &&
+        COMMAND_WORDS.has(searchInput.value.trim().toLowerCase().replace(/^:/, ''))
+      ) {
+        return;
+      }
+      update({ fromSearch: true });
+    },
     onClear: () => hideCommandOutput(),
     onCommand: (raw) => runCommand(raw),
   });
@@ -707,17 +743,19 @@ async function init() {
 
   function autoSelectLocationForQuery() {
     const { scope, query } = effectiveSearch();
-    locationSelect.value = locationForQuery(roster, searchIndex, {
+    const nextLocation = locationForQuery(roster, searchIndex, {
       query,
       searchScope: scope,
       state: filterState.state,
-      currentLocation: locationSelect.value,
-      field: fieldSelect.value,
-      track: trackSelect.value,
+      currentLocation: filterState.location,
+      field: filterState.field,
+      track: filterState.track,
       sector: activeSector,
-      employer: employerSelect.value,
+      employer: activeSector === 'industry' ? filterState.employer : 'all',
       relationships: relationshipDatabase,
     });
+    filterState.location = nextLocation;
+    locationSelect.value = nextLocation;
   }
 
   function hideCommandOutput() {
@@ -828,43 +866,37 @@ async function init() {
     LOCATION_LABELS[loc] || `${countryFlag(loc)} ${loc}`;
 
   function filtersHaveResults(location: string, field: string, track: string): boolean {
-    const employer = employerSelect.value || 'all';
+    const employer = activeSector === 'industry' ? filterState.employer : 'all';
     return roster.some(
       (person) =>
         (activeSector === 'all' || sectorOf(person) === activeSector) &&
         (employer === 'all' || person.university === employer) &&
         locationMatches(person, location) &&
-        (field === 'all' ||
-          fieldOf(person.department, person.university, person.researchAreas) === field) &&
+        (field === 'all' || personFieldOf(person) === field) &&
         (track === 'all' || person.track === track),
     );
   }
 
-  const fieldCounts = new Map(
-    FIELDS.map((field) => [
-      field,
-      roster.filter(
-        (person) => fieldOf(person.department, person.university, person.researchAreas) === field,
-      ).length,
-    ]),
-  );
+  const fieldCounts = new Map<string, number>();
+  const trackCounts = new Map<string, number>();
+  for (const person of roster) {
+    const f = personFieldOf(person);
+    fieldCounts.set(f, (fieldCounts.get(f) ?? 0) + 1);
+    if (person.track) trackCounts.set(person.track, (trackCounts.get(person.track) ?? 0) + 1);
+  }
   const sortedFields = [...FIELDS].sort(
     (a, b) => (fieldCounts.get(b) ?? 0) - (fieldCounts.get(a) ?? 0) || a.localeCompare(b),
-  );
-
-  const trackCounts = new Map(
-    activeTracks.map((track) => [track, roster.filter((person) => person.track === track).length]),
   );
   const sortedTracks = activeTracks
     .filter((track) => (trackCounts.get(track) ?? 0) > 0)
     .sort((a, b) => (trackCounts.get(b) ?? 0) - (trackCounts.get(a) ?? 0) || a.localeCompare(b));
 
-  function updateDropdownCounts() {
+  function updateDropdownCounts(pass = 0) {
     const { scope, query } = effectiveSearch();
-    const currentLoc = locationSelect.value || 'World';
-    const currentField = fieldSelect.value || 'all';
-    const currentTrack = trackSelect.value || 'all';
-    const currentEmployer = activeSector === 'industry' ? employerSelect.value || 'all' : 'all';
+    const currentLoc = filterState.location || 'World';
+    const currentField = filterState.field || 'all';
+    const currentTrack = filterState.track || 'all';
+    const currentEmployer = activeSector === 'industry' ? filterState.employer || 'all' : 'all';
 
     // Each dropdown counts against every other active filter, so its options only list what the
     // selection can still reach; Sector and Employer follow the same rule.
@@ -877,13 +909,18 @@ async function init() {
       track: currentTrack,
       relationships: relationshipDatabase,
     });
+    const sectorCounts = new Map<Sector, number>();
+    for (const person of sectorContext) {
+      const s = sectorOf(person);
+      sectorCounts.set(s, (sectorCounts.get(s) ?? 0) + 1);
+    }
     setOptions(
       sectorSelect,
       [
         { value: 'all', label: `All Sectors (${sectorContext.length})` },
         ...SECTORS.map((sector) => ({
           value: sector,
-          label: `${SECTOR_LABELS[sector]} (${sectorContext.filter((p) => sectorOf(p) === sector).length})`,
+          label: `${SECTOR_LABELS[sector]} (${sectorCounts.get(sector) ?? 0})`,
         })),
       ],
       activeSector,
@@ -910,6 +947,7 @@ async function init() {
     ];
     employerSelect.hidden = activeSector !== 'industry';
     setOptions(employerSelect, employerEntries, currentEmployer);
+    const settledEmployer = activeSector === 'industry' ? employerSelect.value || 'all' : 'all';
 
     const locationContext = filterRoster(searchIndex, {
       query,
@@ -919,12 +957,21 @@ async function init() {
       field: currentField,
       track: currentTrack,
       sector: activeSector,
-      employer: currentEmployer,
+      employer: settledEmployer,
       relationships: relationshipDatabase,
     });
+    const locCountryCounts = new Map<string, number>();
+    const locContinentCounts = new Map<string, number>();
+    for (const person of locationContext) {
+      const c = person.country || 'United States';
+      const countryKey = ['United States', 'US', 'USA'].includes(c) ? 'US' : c;
+      locCountryCounts.set(countryKey, (locCountryCounts.get(countryKey) ?? 0) + 1);
+      const cont = continentOf(person.country);
+      locContinentCounts.set(cont, (locContinentCounts.get(cont) ?? 0) + 1);
+    }
     const countryEntries: OptionEntry[] = [];
     for (const country of countryOptions) {
-      const count = locationContext.filter((p) => locationMatches(p, country)).length;
+      const count = locCountryCounts.get(country) ?? 0;
       if (count > 0) {
         countryEntries.push({ value: country, label: `${locationLabel(country)} (${count})` });
       }
@@ -932,9 +979,7 @@ async function init() {
     const continentEntries: OptionEntry[] = [];
     for (const continent of continentOptions) {
       const count =
-        continent === 'World'
-          ? locationContext.length
-          : locationContext.filter((p) => locationMatches(p, continent)).length;
+        continent === 'World' ? locationContext.length : (locContinentCounts.get(continent) ?? 0);
       if (continent === 'World' || count > 0) {
         continentEntries.push({
           value: continent,
@@ -943,52 +988,82 @@ async function init() {
       }
     }
     setLocationOptions(countryEntries, continentEntries, currentLoc);
+    const settledLoc = locationSelect.value || 'World';
 
     const fieldContext = filterRoster(searchIndex, {
       query,
       searchScope: scope,
       state: filterState.state,
-      location: locationSelect.value || 'World',
+      location: settledLoc,
       field: 'all',
       track: currentTrack,
       sector: activeSector,
-      employer: currentEmployer,
+      employer: settledEmployer,
       relationships: relationshipDatabase,
     });
+    const ctxFieldCounts = new Map<string, number>();
+    for (const person of fieldContext) {
+      const f = personFieldOf(person);
+      ctxFieldCounts.set(f, (ctxFieldCounts.get(f) ?? 0) + 1);
+    }
     const fieldEntries: OptionEntry[] = [
       { value: 'all', label: `All Fields (${fieldContext.length})` },
     ];
     for (const field of sortedFields) {
-      const count = fieldContext.filter(
-        (p) => fieldOf(p.department, p.university, p.researchAreas) === field,
-      ).length;
+      const count = ctxFieldCounts.get(field) ?? 0;
       if (count > 0) {
         fieldEntries.push({ value: field, label: `${fieldDropdownLabel(field)} (${count})` });
       }
     }
     setOptions(fieldSelect, fieldEntries, currentField);
+    const settledField = fieldSelect.value || 'all';
 
     const trackContext = filterRoster(searchIndex, {
       query,
       searchScope: scope,
       state: filterState.state,
-      location: locationSelect.value || 'World',
-      field: fieldSelect.value || 'all',
+      location: settledLoc,
+      field: settledField,
       track: 'all',
       sector: activeSector,
-      employer: currentEmployer,
+      employer: settledEmployer,
       relationships: relationshipDatabase,
     });
+    const ctxTrackCounts = new Map<string, number>();
+    for (const person of trackContext) {
+      if (person.track) {
+        ctxTrackCounts.set(person.track, (ctxTrackCounts.get(person.track) ?? 0) + 1);
+      }
+    }
     const trackEntries: OptionEntry[] = [
       { value: 'all', label: `All Tracks (${trackContext.length})` },
     ];
     for (const track of sortedTracks) {
-      const count = trackContext.filter((p) => p.track === track).length;
+      const count = ctxTrackCounts.get(track) ?? 0;
       if (count > 0) {
         trackEntries.push({ value: track, label: `${track} (${count})` });
       }
     }
     setOptions(trackSelect, trackEntries, currentTrack);
+    const settledTrack = trackSelect.value || 'all';
+
+    filterState.employer = settledEmployer;
+    filterState.location = settledLoc;
+    filterState.field = settledField;
+    filterState.track = settledTrack;
+
+    // If a later dropdown fell back to its default (e.g. Track: Tenure-line after switching to
+    // Sector: Industry), recompute once so earlier dropdowns aren't left empty against stale state.
+    if (
+      pass === 0 &&
+      (settledEmployer !== currentEmployer ||
+        settledLoc !== currentLoc ||
+        settledField !== currentField ||
+        settledTrack !== currentTrack)
+    ) {
+      updateDropdownCounts(1);
+      return;
+    }
 
     // A closed dropdown shows only its choice; the counts are for comparing options in the open list.
     for (const select of [sectorSelect, employerSelect, locationSelect, fieldSelect, trackSelect]) {
@@ -1018,12 +1093,15 @@ async function init() {
     location,
     field = 'all',
     track = 'all',
+    employer,
   }: {
     location: string;
     field?: string;
     track?: string;
+    employer?: string;
   }) {
     if (['United States', 'USA'].includes(location)) location = 'US';
+    if (employer !== undefined) filterState.employer = employer;
     const safeLocation =
       locationOptions.includes(location) &&
       roster.some((person) => locationMatches(person, location))
@@ -1032,6 +1110,9 @@ async function init() {
     const safeFilters = filtersHaveResults(safeLocation, field, track)
       ? { location: safeLocation, field, track }
       : { location: safeLocation, field: 'all', track: 'all' };
+    filterState.location = safeFilters.location;
+    filterState.field = safeFilters.field;
+    filterState.track = safeFilters.track;
     locationSelect.value = safeFilters.location;
     fieldSelect.value = safeFilters.field;
     trackSelect.value = safeFilters.track;
@@ -1053,7 +1134,11 @@ async function init() {
     sectorSelect.value = activeSector;
     refreshKeywordLabels();
     const requestedEmployer = params.get('employer') ?? 'all';
-    const requestedLocation = params.get('loc') ?? params.get('location');
+    const rawRequestedLocation = params.get('loc') ?? params.get('location');
+    const requestedLocation =
+      rawRequestedLocation && ['United States', 'USA'].includes(rawRequestedLocation)
+        ? 'US'
+        : rawRequestedLocation;
     filterState.state = params.get('state') ?? '';
     const requestedField = params.get('field') ?? '';
     // 'Academic staff' was renamed 'Admin and Staff'; keep old shared links working.
@@ -1069,18 +1154,11 @@ async function init() {
       roster.some((p) => sectorMatches(p) && locationMatches(p, requestedLocation))
     ) {
       initialLocation = requestedLocation;
-    } else if (params.has('q')) {
-      autoSelectLocationForQuery();
-      initialLocation = locationSelect.value;
     }
     let initialField = 'all';
     if (
       FIELDS.includes(requestedField) &&
-      roster.some(
-        (p) =>
-          sectorMatches(p) &&
-          fieldOf(p.department, p.university, p.researchAreas) === requestedField,
-      )
+      roster.some((p) => sectorMatches(p) && personFieldOf(p) === requestedField)
     ) {
       initialField = requestedField;
     }
@@ -1096,12 +1174,18 @@ async function init() {
       initialTrack = requestedTrack;
     }
     // Employer only applies within Industry; an unknown employer falls back to all.
-    employerSelect.value =
+    const initialEmployer =
       activeSector === 'industry' &&
       roster.some((p) => sectorOf(p) === 'industry' && p.university === requestedEmployer)
         ? requestedEmployer
         : 'all';
-    setFilterValues({ location: initialLocation, field: initialField, track: initialTrack });
+    employerSelect.value = initialEmployer;
+    setFilterValues({
+      location: initialLocation,
+      field: initialField,
+      track: initialTrack,
+      employer: initialEmployer,
+    });
     applySearchPlaceholder();
     sortSelect.value = ['random', 'last-name', 'first-name', 'vp-newest', 'recent'].includes(
       requestedSort,
@@ -1220,8 +1304,8 @@ async function init() {
       filterState.health = false;
       autoSelectLocationForQuery();
     }
-    updateDropdownHighlights();
     updateDropdownCounts();
+    updateDropdownHighlights();
     renderStateFilterChip();
     const countEl = document.getElementById('result-count');
     const rosterEl = document.getElementById('roster');
@@ -1332,7 +1416,8 @@ async function init() {
     activeSector = 'all';
     sectorSelect.value = 'all';
     employerSelect.value = 'all';
-    setFilterValues({ location: 'World' });
+    refreshKeywordLabels();
+    setFilterValues({ location: 'World', employer: 'all' });
     sortSelect.value = 'random';
     update();
   }
@@ -1372,7 +1457,10 @@ async function init() {
     activeSector = parseSector(sectorSelect.value);
     // Track, field, and location options re-filter to the new sector in update(); an option the
     // sector can't reach falls back to "All".
-    if (activeSector !== 'industry') employerSelect.value = 'all';
+    if (activeSector !== 'industry') {
+      filterState.employer = 'all';
+      employerSelect.value = 'all';
+    }
     filterState.state = '';
     filterState.insights = false;
     filterState.health = false;
@@ -1380,22 +1468,26 @@ async function init() {
     update();
   });
   employerSelect.addEventListener('change', () => {
+    filterState.employer = employerSelect.value || 'all';
     filterState.insights = false;
     filterState.health = false;
     update();
   });
   locationSelect.addEventListener('change', () => {
+    filterState.location = locationSelect.value || 'World';
     filterState.state = '';
     filterState.insights = false;
     filterState.health = false;
     update();
   });
   fieldSelect.addEventListener('change', () => {
+    filterState.field = fieldSelect.value || 'all';
     filterState.insights = false;
     filterState.health = false;
     update();
   });
   trackSelect.addEventListener('change', () => {
+    filterState.track = trackSelect.value || 'all';
     filterState.insights = false;
     filterState.health = false;
     update({ fromSearch: false });
@@ -1436,11 +1528,13 @@ async function init() {
       filterState.state = '';
       filterState.insights = false;
       filterState.health = false;
+      const inWorldScope = Boolean(breakdownItem.closest('[data-insights-scope="World"]'));
+      const baseLocation = inWorldScope ? 'World' : filterState.location;
       const { filter, value } = breakdownItem.dataset;
       if (filter === 'field') {
-        setFilterValues({ location: locationSelect.value, field: value });
+        setFilterValues({ location: baseLocation, field: value });
       } else if (filter === 'track') {
-        setFilterValues({ location: locationSelect.value, track: value });
+        setFilterValues({ location: baseLocation, track: value });
       } else if (filter === 'country') {
         setFilterValues({ location: value });
       }
@@ -1486,8 +1580,16 @@ async function init() {
     if (copySnapshotBtn) {
       const lang: Lang = copySnapshotBtn.dataset.copySnapshot === 'vi' ? 'vi' : 'en';
       const markdown = buildDiasporaSnapshotMarkdown(sectorRoster(), lang);
+      const failureMessage =
+        lang === 'vi'
+          ? 'Không thể sao chép tự động vào bộ nhớ tạm.'
+          : 'Could not copy snapshot to clipboard.';
+      if (!navigator.clipboard?.writeText) {
+        showToast(failureMessage);
+        return;
+      }
       navigator.clipboard
-        ?.writeText(markdown)
+        .writeText(markdown)
         .then(() =>
           showToast(
             lang === 'vi'
@@ -1495,13 +1597,7 @@ async function init() {
               : 'Copied Markdown snapshot to clipboard.',
           ),
         )
-        .catch(() =>
-          showToast(
-            lang === 'vi'
-              ? 'Không thể sao chép tự động vào bộ nhớ tạm.'
-              : 'Could not copy snapshot to clipboard.',
-          ),
-        );
+        .catch(() => showToast(failureMessage));
       return;
     }
     const pathwayTrigger = target.closest<HTMLButtonElement>(
@@ -1545,9 +1641,24 @@ async function init() {
       );
       filterState.insights = false;
       filterState.health = false;
+      filterState.field = 'all';
+      filterState.track = 'all';
       fieldSelect.value = 'all';
       trackSelect.value = 'all';
-      update({ fromSearch: true });
+      if (rankedItem.dataset.country) {
+        const loc = ['United States', 'USA'].includes(rankedItem.dataset.country)
+          ? 'US'
+          : rankedItem.dataset.country;
+        filterState.location = locationOptions.includes(loc) ? loc : 'World';
+        filterState.state = rankedItem.dataset.state || '';
+        update({ fromSearch: false });
+      } else if (rankedItem.closest('[data-insights-scope="World"]')) {
+        filterState.location = 'World';
+        filterState.state = '';
+        update({ fromSearch: false });
+      } else {
+        update({ fromSearch: true });
+      }
     }
   });
 
@@ -1593,6 +1704,7 @@ async function init() {
 
   // World map hover tooltip & highlight, plus growth chart crosshairs
   document.getElementById('roster').addEventListener('mousemove', (e) => {
+    if (!filterState.insights && !filterState.health) return;
     const target = e.target as HTMLElement;
 
     const mapSection = target.closest<HTMLElement>('.world-map-section');
@@ -1710,7 +1822,9 @@ async function init() {
       .querySelectorAll<HTMLElement>('.world-map-tooltip')
       .forEach((el) => el.setAttribute('hidden', ''));
     document
-      .querySelectorAll('.world-map-country.is-hovered, .world-map-pin.is-hovered')
+      .querySelectorAll(
+        '.world-map-country.is-hovered, .world-map-pin.is-hovered, .world-map-chip.is-hovered',
+      )
       .forEach((el) => el.classList.remove('is-hovered'));
   });
 
@@ -1785,8 +1899,10 @@ async function init() {
   });
 
   // No autofocus on load: a focused search box swallows the browser's own keys (Firefox's '/'
-  // and "'" quick find, Space/arrow scrolling).
+  // and "'" quick find, Space/arrow scrolling), unless explicitly requested via ?focus=search.
+  const shouldFocusSearch = new URLSearchParams(window.location.search).get('focus') === 'search';
   update();
+  if (shouldFocusSearch) focusQuietly(searchInput);
 
   console.info(`%cVietProfs ${__BUILD_COMMIT__}`, 'color:#2e9e64;font-weight:bold;font-size:16px');
 }

@@ -116,19 +116,21 @@ const rankLabel = (person: RosterEntry, lang: Lang) =>
 
 // A retired id's old profile page forwards to the entry that absorbed it, so shared links survive
 // a duplicate merge.
-function redirectPage(from: string, to: RosterEntry) {
+function redirectPage(from: string, to: RosterEntry, lang: Lang = 'en') {
+  const vi = lang === 'vi';
   const target = `${personPath(to.id).split('/').pop()}`;
-  const canonical = absoluteUrl(personPath(to.id));
+  const canonical = absoluteUrl(langPath(personPath(to.id), lang));
+  const shown = vi ? vietnameseName(to) || displayName(to.name) : displayName(to.name);
   return `<!doctype html>
-<html lang="en">
+<html lang="${lang}">
 <head>
 <meta charset="utf-8">
-<title>${escapeHtml(displayName(to.name))} | VietProfs</title>
+<title>${escapeHtml(shown)} | VietProfs</title>
 <meta name="robots" content="noindex">
 <link rel="canonical" href="${canonical}">
 <meta http-equiv="refresh" content="0; url=${target}">
 </head>
-<body><p>This profile moved to <a href="${target}">${escapeHtml(displayName(to.name))}</a> (${escapeHtml(from)} is now ${escapeHtml(to.id)}).</p></body>
+<body><p>${vi ? `Hồ sơ này đã chuyển sang <a href="${target}">${escapeHtml(shown)}</a> (${escapeHtml(from)} hiện là ${escapeHtml(to.id)}).` : `This profile moved to <a href="${target}">${escapeHtml(shown)}</a> (${escapeHtml(from)} is now ${escapeHtml(to.id)}).`}</p></body>
 </html>`;
 }
 
@@ -304,6 +306,7 @@ function profilePage(
       [
         person.undergradInstitution,
         person.msInstitution,
+        person.mdInstitution,
         person.phdInstitution,
         person.postdocInstitution,
       ].map((school) => canonicalAlmaMater(school)),
@@ -429,7 +432,7 @@ function profilePage(
   const favoriteToggle = `<button type="button" class="favorite-toggle profile-favorite-toggle" data-id="${escapeHtml(person.id)}" data-name="${escapeHtml(name)}" aria-pressed="false" aria-label="${favoriteLabel}" title="${favoriteLabel}"><svg viewBox="0 0 24 24" aria-hidden="true">${STAR_ICON}</svg></button>`;
   const profileScript = `<script type="module">
 const KEY = 'vietprofs:favorites', RECENT_KEY = 'vietprofs:recent-profiles', id = ${JSON.stringify(person.id)};
-const valid = (value) => typeof value === 'string' && /^vp-\\d{4}$/.test(value);
+const valid = (value) => typeof value === 'string' && /^vp-\\d{4,}$/.test(value);
 const load = (key) => {
   try {
     const value = JSON.parse(localStorage.getItem(key) || '[]');
@@ -474,6 +477,7 @@ if (button) {
 
   const alumniOf = [
     person.phdInstitution && { '@type': 'EducationalOrganization', name: person.phdInstitution },
+    person.mdInstitution && { '@type': 'EducationalOrganization', name: person.mdInstitution },
     person.undergradInstitution && {
       '@type': 'EducationalOrganization',
       name: person.undergradInstitution,
@@ -528,17 +532,21 @@ if (button) {
             '@type': 'ListItem',
             position: 1,
             name: 'VietProfs',
-            item: `${siteUrl}/`,
+            item: vi ? absoluteUrl('vi/') : `${siteUrl}/`,
           },
+          ...(related.fieldHubs.has(personField)
+            ? [
+                {
+                  '@type': 'ListItem',
+                  position: 2,
+                  name: vi ? fieldVi(personField) : personField,
+                  item: absoluteUrl(langPath(fieldPath(personField), lang)),
+                },
+              ]
+            : []),
           {
             '@type': 'ListItem',
-            position: 2,
-            name: vi ? fieldVi(personField) : personField,
-            item: absoluteUrl(langPath(fieldPath(personField), lang)),
-          },
-          {
-            '@type': 'ListItem',
-            position: 3,
+            position: related.fieldHubs.has(personField) ? 3 : 2,
             name: shownName,
             item: canonicalUrl,
           },
@@ -595,7 +603,7 @@ if (button) {
       <article class="man-page">
         <p class="man-running-head"><span>${sectionLabel}</span><span class="man-running-title"><a class="man-running-brand" href="${vi ? '../index.html' : `../${directoryPage}${sectorParam ? `?${sectorParam.slice(0, -1)}` : ''}`}" aria-label="${vi ? 'Trang chủ VietProfs tiếng Việt' : 'VietProfs directory'}"><img class="brand-logo" src="${site}vietprofs-bamboo-v.svg" alt="" width="20" height="20"><span class="man-running-label">${vi ? 'Hồ sơ' : 'Profile Manual'}</span></a></span><span>${sectionLabel}</span></p>
         <section class="man-section name-section"><h2>${vi ? 'TÊN' : 'NAME'}</h2><div class="identity profile-identity">${portrait}<div class="identity-details"><div class="name-heading"><div class="name-title"><h1>${escapeHtml(vi ? nativeName || name : name)}</h1>${favoriteToggle}</div><div class="profile-actions" aria-label="${vi ? 'Thao tác' : 'Roster actions'}"><a class="self-claim-link" href="${escapeHtml(selfUrl)}">${vi ? 'Đây là bạn?' : 'Is this you?'}</a><a class="self-claim-link lang-switch" href="${site}${vi ? basePath : langPath(basePath, 'vi')}" hreflang="${vi ? 'en' : 'vi'}" lang="${vi ? 'en' : 'vi'}">${vi ? 'English' : 'Tiếng Việt'}</a></div></div><p id="profile-save-status" role="status" hidden></p><p class="native">${escapeHtml(vi ? name : nativeName)} <a class="loc-badge-link" href="${countryTargetUrl}" title="${vi ? `Xem những người ở ${escapeHtml(placeVi(person.country || 'United States'))}` : `Filter people in ${escapeHtml(person.country || 'United States')}`}"><span class="loc-badge" title="${escapeHtml(vi ? placeVi(person.country || 'United States') : person.country || 'United States')}"><span class="country-flag" aria-hidden="true">${countryFlag(person.country)}</span></span></a></p><p class="record-id">${escapeHtml(person.id)}</p></div></div></section>
-        <section class="man-section"><h2>${vi ? 'TÓM TẮT' : 'SYNOPSIS'}</h2><p class="synopsis">${escapeHtml(role)}${vi ? (place ? ` · ${escapeHtml(place)}` : '') : locationOf(person) ? ` · ${escapeHtml(locationOf(person))}` : ''}</p><div class="tags"><a href="../${fieldPath(personField)}" class="tag" title="${vi ? `Xem ngành ${escapeHtml(fieldVi(personField))} trên VietProfs` : `Explore ${escapeHtml(personField)} on VietProfs`}">${escapeHtml(vi ? fieldVi(personField) : personField)}</a>${person.track ? `<a href="${site}${directoryPage}?${sectorParam}track=${encodeURIComponent(person.track)}" class="tag${person.track === 'Emeritus' ? ' tag-emeritus' : person.track === 'Deceased' ? ' tag-deceased' : ''}" title="${vi ? 'Lọc theo' : 'Filter by'} ${escapeHtml(vi ? trackVi(person.track) : person.track)}">${person.track === 'Emeritus' ? `🎓 ${vi ? 'Danh dự' : 'Emeritus'}` : person.track === 'Deceased' ? `🏛️ ${vi ? 'Đã mất' : 'Deceased'}` : escapeHtml(vi ? trackVi(person.track) : person.track)}</a>` : ''}${person.institutionType && person.institutionType !== 'University' ? `<a href="${site}${directoryPage}?${sectorParam}institutionType=${encodeURIComponent(person.institutionType)}" class="tag" title="${vi ? 'Lọc theo' : 'Filter by'} ${escapeHtml(vi ? institutionTypeVi(person.institutionType) : person.institutionType)}">${escapeHtml(vi ? institutionTypeVi(person.institutionType) : person.institutionType)}</a>` : ''}${person.confirmed === false ? `<span class="tag tag-unconfirmed">${vi ? 'Chưa xác nhận' : 'Unconfirmed'}</span>` : ''}</div></section>
+        <section class="man-section"><h2>${vi ? 'TÓM TẮT' : 'SYNOPSIS'}</h2><p class="synopsis">${escapeHtml(role)}${vi ? (place ? ` · ${escapeHtml(place)}` : '') : locationOf(person) ? ` · ${escapeHtml(locationOf(person))}` : ''}</p><div class="tags">${related.fieldHubs.has(personField) ? `<a href="../${fieldPath(personField)}" class="tag" title="${vi ? `Xem ngành ${escapeHtml(fieldVi(personField))} trên VietProfs` : `Explore ${escapeHtml(personField)} on VietProfs`}">${escapeHtml(vi ? fieldVi(personField) : personField)}</a>` : `<a href="${site}${directoryPage}?${sectorParam}field=${encodeURIComponent(personField)}" class="tag" title="${vi ? `Lọc theo ${escapeHtml(fieldVi(personField))}` : `Filter by ${escapeHtml(personField)}`}">${escapeHtml(vi ? fieldVi(personField) : personField)}</a>`}${person.track ? `<a href="${site}${directoryPage}?${sectorParam}track=${encodeURIComponent(person.track)}" class="tag${person.track === 'Emeritus' ? ' tag-emeritus' : person.track === 'Deceased' ? ' tag-deceased' : ''}" title="${vi ? 'Lọc theo' : 'Filter by'} ${escapeHtml(vi ? trackVi(person.track) : person.track)}">${person.track === 'Emeritus' ? `🎓 ${vi ? 'Danh dự' : 'Emeritus'}` : person.track === 'Deceased' ? `🏛️ ${vi ? 'Đã mất' : 'Deceased'}` : escapeHtml(vi ? trackVi(person.track) : person.track)}</a>` : ''}${person.institutionType && person.institutionType !== 'University' ? `<a href="${site}${directoryPage}?${sectorParam}institutionType=${encodeURIComponent(person.institutionType)}" class="tag" title="${vi ? 'Lọc theo' : 'Filter by'} ${escapeHtml(vi ? institutionTypeVi(person.institutionType) : person.institutionType)}">${escapeHtml(vi ? institutionTypeVi(person.institutionType) : person.institutionType)}</a>` : ''}${person.confirmed === false ? `<span class="tag tag-unconfirmed">${vi ? 'Chưa xác nhận' : 'Unconfirmed'}</span>` : ''}</div></section>
         ${research}${educationSection}${honors}${connectionSection}${relatedSections(person, personField, related, lang)}${linkSection}${missingSection}
         <section class="man-section"><h2>${vi ? 'THÔNG TIN HỒ SƠ' : 'ROSTER METADATA'}</h2><dl class="roster-metadata"><div><dt>${vi ? 'mã hồ sơ' : 'record'}</dt><dd>${escapeHtml(person.id)}</dd></div><div><dt>${vi ? 'xác nhận' : 'confirmation'}</dt><dd>${person.confirmed === false ? (vi ? 'Chưa xác nhận — có nguồn đáng tin cậy nhưng không chính thức' : 'Unconfirmed — reliable non-official evidence') : vi ? 'Đã xác nhận' : 'Confirmed'}</dd></div><div><dt>${vi ? 'kiểm tra lần cuối' : 'last verified'}</dt><dd>${escapeHtml(formatRosterDate(person.lastUpdatedAt || ''))}</dd></div><div><dt>build</dt><dd>${escapeHtml(commit)}</dd></div></dl><details class="raw-record"><summary>${vi ? 'xem dữ liệu gốc' : 'view raw record'}</summary><pre><code>${rawRecord}</code></pre></details></section>
         ${renderSeeAlso(site)}
@@ -743,7 +751,7 @@ function categoryHubPage(config: HubConfig) {
             '@type': 'ListItem',
             position: idx + 1,
             name: displayName(person.name),
-            url: absoluteUrl(personPath(person.id)),
+            url: absoluteUrl(langPath(personPath(person.id), lang)),
           })),
         },
       },
@@ -1155,6 +1163,7 @@ async function main() {
   const DEGREE_STAGES = [
     ['undergradInstitution', 'undergradYear', 'Undergrad', 'Đại học'],
     ['msInstitution', undefined, 'MS', 'Thạc sĩ'],
+    ['mdInstitution', undefined, 'MD', 'Bác sĩ (MD)'],
     ['phdInstitution', 'phdYear', 'PhD', 'Tiến sĩ'],
     ['postdocInstitution', undefined, 'Postdoc', 'Sau tiến sĩ'],
   ] as const;
@@ -1197,9 +1206,14 @@ async function main() {
     ),
   );
   await Promise.all(
-    Object.entries(retiredIds).map(async ([id, { replacedBy }]) => {
+    Object.entries(retiredIds).flatMap(([id, { replacedBy }]) => {
       const target = replacedBy && rosterById.get(replacedBy);
-      if (target) await writeFile(resolve(output, personPath(id)), redirectPage(id, target));
+      if (!target) return [];
+      return (['en', 'vi'] as const).map(async (lang) => {
+        const outputFile = resolve(output, langPath(personPath(id), lang));
+        await mkdir(dirname(outputFile), { recursive: true });
+        await writeFile(outputFile, redirectPage(id, target, lang));
+      });
     }),
   );
 

@@ -19,7 +19,7 @@ export function densityHeatTier(count: number): number {
   return 1;
 }
 
-export function renderWorldMap(roster: Roster, selectedLocation?: string): string {
+export function renderWorldMap(roster: Roster, selectedLocation?: string, idPrefix = ''): string {
   const counts = new Map<string, number>();
   for (const p of roster) {
     const country = p.country || 'United States';
@@ -41,14 +41,17 @@ export function renderWorldMap(roster: Roster, selectedLocation?: string): strin
       const tier = densityHeatTier(count);
       const flag = countryFlag(countryName);
       const isOrigin = iso === 'vn';
-      const isSelected =
-        selectedLocation && (selectedLocation === countryName || selectedLocation === iso);
+      const isSelected = Boolean(
+        selectedLocation &&
+          (selectedLocation.toLowerCase() === countryName.toLowerCase() ||
+            selectedLocation.toLowerCase() === iso.toLowerCase()),
+      );
       const pct = total > 0 ? Math.round((count / total) * 100) : 0;
       const label = isOrigin
         ? 'Vietnam: Origin of the diaspora'
         : `${flag} ${countryName}: ${count} ${count === 1 ? 'person' : 'people'} (${pct}%)`;
 
-      const commonAttrs = `id="map-country-${iso}" class="world-map-country heat-${tier}${isOrigin ? ' is-origin' : ''}${isSelected ? ' is-selected' : ''}" data-country="${escapeHtml(countryName)}" data-code="${iso}" data-count="${count}" data-flag="${flag}" data-tier="${tier}" data-share="${pct}" role="button" tabindex="0" aria-label="${escapeHtml(label)}"`;
+      const commonAttrs = `id="${idPrefix}map-country-${iso}" class="world-map-country heat-${tier}${isOrigin ? ' is-origin' : ''}${isSelected ? ' is-selected' : ''}" data-country="${escapeHtml(countryName)}" data-code="${iso}" data-count="${count}" data-flag="${flag}" data-tier="${tier}" data-share="${pct}" role="button" tabindex="0" aria-label="${escapeHtml(label)}"`;
 
       if (pathData.type === 'path' && pathData.d) {
         return `<path ${commonAttrs} d="${pathData.d}"><title>${escapeHtml(label)}</title></path>`;
@@ -115,7 +118,7 @@ export function renderWorldMap(roster: Roster, selectedLocation?: string): strin
     .join('');
 
   return `
-    <div class="insights-section world-map-section" id="world-map-section">
+    <div class="insights-section world-map-section" id="${idPrefix}world-map-section">
       <div class="world-map-header">
         <div class="world-map-title-row">
           <h3 class="insights-heading">Global Diaspora Geographic Heatmap</h3>

@@ -57,7 +57,7 @@ export function withUpdates(roster: Roster, updates: RosterUpdates): Roster {
   );
 }
 
-import { almaMaterSearchTerms, canonicalAlmaMater } from './alma-mater.ts';
+import { almaMaterInfo, almaMaterSearchTerms, canonicalAlmaMater } from './alma-mater.ts';
 import { COUNTRY_FLAGS, COUNTRY_TO_CONTINENT, TRACKS } from './roster-constants.ts';
 import type { RelationshipDatabase } from './relationships.ts';
 export {
@@ -157,6 +157,7 @@ function degreeSearchTerms(person: RosterEntry): string[] {
     person.undergradInstitution,
     person.msInstitution,
     person.phdInstitution,
+    person.mdInstitution,
     person.postdocInstitution,
   ].flatMap(almaMaterSearchTerms);
 }
@@ -301,20 +302,27 @@ export function personPath(id: string): string {
   return `people/${id}.html`;
 }
 
-export function fieldSlug(field: string): string {
-  return field
+function slugify(value: string): string {
+  return value
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .replace(/[đĐ]/g, 'd')
+    .replace(/[łŁ]/g, 'l')
+    .replace(/[øØ]/g, 'o')
+    .replace(/ß/g, 'ss')
+    .replace(/[\u02bb\u2018\u2019]/g, '')
     .toLowerCase()
     .replace(/&/g, 'and')
     .replace(/[^a-z0-9]+/g, '-')
     .replace(/(^-|-$)/g, '');
 }
 
+export function fieldSlug(field: string): string {
+  return slugify(field);
+}
+
 export function regionSlug(region: string): string {
-  return region
-    .toLowerCase()
-    .replace(/&/g, 'and')
-    .replace(/[^a-z0-9]+/g, '-')
-    .replace(/(^-|-$)/g, '');
+  return slugify(region);
 }
 
 export function fieldPath(field: string): string {
@@ -510,7 +518,7 @@ const VIETNAMESE_GIVEN_NAME_MARKS = new Map([
 
 function vietnameseGivenNames(value: string): string {
   return value.replace(
-    /\b[A-Za-z]+\b/g,
+    /(?<!\p{L})[A-Za-z]+(?!\p{L})/gu,
     (token) => VIETNAMESE_GIVEN_NAME_MARKS.get(token) ?? token,
   );
 }
@@ -533,28 +541,21 @@ export function looksSurnameFirst(name: string): boolean {
 }
 
 export function vietnameseName(person: RosterEntry): string {
-  if (person.vietnameseName?.trim()) return vietnameseGivenNames(person.vietnameseName.trim());
+  if (person.vietnameseName?.trim()) return person.vietnameseName.trim();
   if (person.vietnameseNameInferred?.trim()) return person.vietnameseNameInferred.trim();
   const current = displayName(person.name).trim();
   const tokens = current.split(/\s+/).filter(Boolean);
   if (tokens.length < 2) return vietnameseGivenNames(current);
   const firstKey = surnameKey(tokens[0] ?? '');
   const lastKey = surnameKey(tokens.at(-1) ?? '');
-  // Some Vietnamese sources publish family name first. For the roster's readable
-  // parenthetical form, move an initial Nguyễn to the final family-name position.
-  if (firstKey === 'Nguyen' && lastKey !== 'Nguyen') {
-    return vietnameseGivenNames(
-      `${tokens.slice(1).join(' ')} ${VIETNAMESE_SURNAMES.get('Nguyen')}`,
-    );
-  }
-  if (VIETNAMESE_SURNAMES.has(firstKey) && !VIETNAMESE_SURNAMES.has(lastKey)) {
-    return vietnameseGivenNames(
-      `${VIETNAMESE_SURNAMES.get(firstKey)} ${tokens.slice(1).join(' ')}`,
-    );
-  }
   if (VIETNAMESE_SURNAMES.has(lastKey)) {
     return vietnameseGivenNames(
       `${VIETNAMESE_SURNAMES.get(lastKey)} ${tokens.slice(0, -1).reverse().join(' ')}`,
+    );
+  }
+  if (VIETNAMESE_SURNAMES.has(firstKey)) {
+    return vietnameseGivenNames(
+      `${VIETNAMESE_SURNAMES.get(firstKey)} ${tokens.slice(1).join(' ')}`,
     );
   }
   return vietnameseGivenNames(current);
@@ -929,10 +930,6 @@ const FIELD_OVERRIDES = new Map([
   ],
   ['HAMK Bio|Häme University of Applied Sciences', 'Agricultural & Natural Resource Sciences'],
   ['Information Studies|University of California, Los Angeles', 'Education'],
-  [
-    'Institute of Humanities and Social Sciences|University of Tsukuba',
-    'Earth & Environmental Sciences',
-  ],
   // These new research appointments have department or center names whose disciplinary home
   // is clearer from their official university context than from the generic words alone.
   ['Anesthesia|Indiana University School of Medicine', 'Health Sciences'],
@@ -1662,7 +1659,7 @@ const RESEARCH_AREA_RULES = [
   {
     field: 'Computer & Information Sciences',
     match:
-      /machine learning|deep learning|artificial intelligence|AI|neural|language model|natural language|NLP|computer vision|reinforcement learning|robot|information retrieval|search|recommend|software|program(?:ming)?|compil|cyber|security|privacy|cryptograph|distributed systems|cloud computing|database|network(?:ing|s)?|human-computer|graphics|speech|alignment|interpretab|transformer|generative|multimodal|optimization|autonomous|computing|dialogue|conversational|spoken language/i,
+      /machine learning|deep learning|artificial intelligence|\bAI\b|neural|language model|natural language|\bNLP\b|computer vision|reinforcement learning|robot|information retrieval|search|recommend|software|program(?:ming)?|compil|cyber|security|privacy|cryptograph|distributed systems|cloud computing|database|\bnetwork(?:ing|s)?\b|human-computer|graphics|speech|alignment|interpretab|transformer|generative|multimodal|optimization|autonomous|computing|dialogue|conversational|spoken language/i,
   },
   {
     field: 'Business & Economics',
@@ -1718,6 +1715,8 @@ export interface RosterHtmlInventory {
   fields: number;
   regions: number;
   intersections: number;
+  universities: number;
+  alumni: number;
   total: number;
 }
 
@@ -1747,6 +1746,35 @@ export function buildRosterHtmlInventory(roster: Roster): RosterHtmlInventory {
       ).length,
     0,
   );
+  const universityCounts = new Map<string, number>();
+  for (const person of roster) {
+    if (person.university) {
+      universityCounts.set(person.university, (universityCounts.get(person.university) ?? 0) + 1);
+    }
+  }
+  const universities = [...universityCounts.values()].filter(hasEnoughPeopleForRosterHub).length;
+  const alumniMembers = new Map<string, Set<string>>();
+  for (const person of roster) {
+    for (const raw of [
+      person.undergradInstitution,
+      person.msInstitution,
+      person.phdInstitution,
+      person.mdInstitution,
+      person.postdocInstitution,
+    ]) {
+      const info = almaMaterInfo(raw);
+      if (!info) continue;
+      let ids = alumniMembers.get(info.name);
+      if (!ids) {
+        ids = new Set();
+        alumniMembers.set(info.name, ids);
+      }
+      ids.add(person.id);
+    }
+  }
+  const alumni = [...alumniMembers.values()].filter((ids) =>
+    hasEnoughPeopleForRosterHub(ids.size),
+  ).length;
   const standalone = 4;
   const profiles = roster.length;
   return {
@@ -1755,7 +1783,16 @@ export function buildRosterHtmlInventory(roster: Roster): RosterHtmlInventory {
     fields: fields.length,
     regions: regions.length,
     intersections,
-    total: standalone + profiles + fields.length + regions.length + intersections,
+    universities,
+    alumni,
+    total:
+      standalone +
+      profiles +
+      fields.length +
+      regions.length +
+      intersections +
+      universities +
+      alumni,
   };
 }
 
@@ -1800,8 +1837,15 @@ export function buildTopCities(roster: Roster, limit = 10): CityHub[] {
     const city = p.city?.trim();
     if (!city) continue;
     const country = p.country || 'United States';
-    const state = canonicalState(p.state, country) || p.state?.trim() || undefined;
-    const key = [city.toLowerCase(), (state ?? '').toLowerCase(), country.toLowerCase()].join('\0');
+    const isUS = country === 'United States';
+    const state = isUS
+      ? canonicalState(p.state, country) || p.state?.trim() || undefined
+      : undefined;
+    const key = [
+      stripDiacritics(city.toLowerCase()),
+      (state ?? '').toLowerCase(),
+      country.toLowerCase(),
+    ].join('\0');
     let entry = buckets.get(key);
     if (!entry) {
       entry = { city, state, country, count: 0, institutions: new Set<string>() };
@@ -1885,7 +1929,11 @@ export function buildTrackCounts(roster: Roster): [string, number][] {
 }
 
 function stripDiacritics(s: string): string {
-  return s.normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+  return s
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .replace(/đ/g, 'd')
+    .replace(/Đ/g, 'D');
 }
 
 export const STATE_ABBR: Record<string, string> = {
@@ -2234,7 +2282,7 @@ export function filterRoster(
   if (state) {
     // Exact match on the canonical name: a substring test let "Virginia" match West Virginia
     // and "VA" match Nevada or Pennsylvania.
-    const norm = stripDiacritics((canonicalState(state) ?? '').trim().toLowerCase());
+    const norm = stripDiacritics((canonicalState(state, country) ?? '').trim().toLowerCase());
     result = result.filter(
       (p) =>
         p.state !== undefined &&
@@ -2255,9 +2303,11 @@ export function filterRoster(
   const target = stripDiacritics(query.trim().toLowerCase());
 
   // Full-text search across all fields, including award names and organizations.
-  // When a query matches one or more honor names, prefer those exact honor matches over
-  // incidental words in source URLs or biographies (e.g. "IEEE Fellow" should not match a
-  // Gordon Bell source merely because that source mentions IEEE).
+  // When a query matches one or more honor names directly (exact match, or a multi-word award
+  // prefix such as "NSF CAREER"), prefer those honor matches over incidental words elsewhere
+  // (e.g. "IEEE Fellow" should not match a Gordon Bell source merely because it mentions IEEE),
+  // without hiding institutions like "Academy of Sciences" or topics like "grant".
+  const terms = wordsOf(target);
   const honorMatches = result.filter((p) =>
     (p.honors || []).some((honor) => {
       const honorName = stripDiacritics((honor.name || '').toLowerCase());
@@ -2265,7 +2315,9 @@ export function filterRoster(
         /award|fellow|prize|grant|medal|academy|fellowship|career|professorship|honor|honour/.test(
           target,
         );
-      return honorName === target || (awardQuery && honorName.includes(target));
+      return (
+        honorName === target || (awardQuery && terms.length >= 2 && honorName.startsWith(target))
+      );
     }),
   );
   if (honorMatches.length > 0) return honorMatches;
@@ -2274,7 +2326,6 @@ export function filterRoster(
   // concatenated fields: substring matching let "son le" match "Clemson University",
   // "Jacksonville", "Emerson College", and "Linh Le Thompson", and joining fields let adjacent
   // fields accidentally bridge a query ("An Huynh | Leeds" -> "an le").
-  const terms = wordsOf(target);
   const scored: { person: RosterEntry; tier: number }[] = [];
   for (const person of result) {
     let bestTier: number | null = null;
@@ -2345,7 +2396,10 @@ const MARQUEE_HONORS = [
   'Clay Research Award',
 ];
 
-export function buildAwardsFunFacts(roster: Roster | null | undefined): string[] {
+export function buildAwardsFunFacts(
+  roster: Roster | null | undefined,
+  { isRegional = false }: { isRegional?: boolean } = {},
+): string[] {
   const allRoster = roster || [];
   if (allRoster.length === 0) {
     return ['No people currently listed, so no awards or honors can be counted.'];
@@ -2390,12 +2444,16 @@ export function buildAwardsFunFacts(roster: Roster | null | undefined): string[]
     );
   if (nsfHolders > 0) {
     facts.push(
-      `NSF CAREER Award holders: ${nsfHolders} across the database (${usNsfHolders} currently in the U.S. roster).`,
+      isRegional
+        ? `NSF CAREER Award holders: ${nsfHolders} in this roster.`
+        : `NSF CAREER Award holders: ${nsfHolders} across the database (${usNsfHolders} currently in the U.S. roster).`,
     );
   }
   if (pecaseHolders > 0) {
     facts.push(
-      `PECASE recipients: ${pecaseHolders} across the database (${usPecaseHolders} currently in the U.S. roster).`,
+      isRegional
+        ? `PECASE recipients: ${pecaseHolders} in this roster.`
+        : `PECASE recipients: ${pecaseHolders} across the database (${usPecaseHolders} currently in the U.S. roster).`,
     );
   }
   if (signatureHonors.length) {
@@ -2410,10 +2468,12 @@ export function buildAwardsFunFacts(roster: Roster | null | undefined): string[]
   const academyFacts: string[] = [];
   if (academyHolders > 0)
     academyFacts.push(
-      `${academyHolders} national-academy or equivalent academy distinction${academyHolders === 1 ? '' : 's'}`,
+      `${academyHolders} scholar${academyHolders === 1 ? '' : 's'} with national-academy or equivalent academy distinctions`,
     );
   if (fellowHolders > 0)
-    academyFacts.push(`${fellowHolders} major-society fellowship${fellowHolders === 1 ? '' : 's'}`);
+    academyFacts.push(
+      `${fellowHolders} scholar${fellowHolders === 1 ? '' : 's'} with major-society fellowships`,
+    );
   if (academyFacts.length) facts.push(`${academyFacts.join(' and ')} recorded in the roster.`);
   if (commonHonors.length)
     facts.push(

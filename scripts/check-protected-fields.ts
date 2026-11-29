@@ -33,6 +33,8 @@ for (const before of base) {
   }
   for (const field of before.directFields) {
     const key = field as keyof RosterEntry;
+    if (!after.directFields?.includes(field))
+      problems.push(`${before.id} (${before.name}) removed ${field} from directFields`);
     if (!isDeepStrictEqual(before[key], after[key]))
       problems.push(`${before.id} (${before.name}) changed protected field ${field}`);
   }

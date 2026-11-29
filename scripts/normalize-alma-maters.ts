@@ -9,6 +9,7 @@ import type { RosterEntry } from '../src/data.ts';
 const FIELDS = [
   'undergradInstitution',
   'msInstitution',
+  'mdInstitution',
   'phdInstitution',
   'postdocInstitution',
 ] as const;

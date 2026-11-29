@@ -97,6 +97,21 @@ test('validateExternalUrl validates Google Scholar citation profiles', () => {
       '',
     /must be a Google Scholar citation profile URL/,
   );
+  // Parameter spoofing or trailing garbage
+  assert.match(
+    validateExternalUrl(
+      'https://scholar.google.com/citations?foo_user=NKqpSVkAAAAJ',
+      'scholarUrl',
+    ) ?? '',
+    /must be a Google Scholar citation profile URL/,
+  );
+  assert.match(
+    validateExternalUrl(
+      'https://scholar.google.com/citations?user=NKqpSVkAAAAJ extra',
+      'scholarUrl',
+    ) ?? '',
+    /must be a Google Scholar citation profile URL/,
+  );
 });
 
 test('validateExternalUrl validates LinkedIn personal profiles', () => {
@@ -108,6 +123,14 @@ test('validateExternalUrl validates LinkedIn personal profiles', () => {
   assert.equal(
     validateExternalUrl('https://www.linkedin.com/in/thái-sơn-hoàng-3b330294/', 'linkedinUrl'),
     null,
+  );
+  assert.equal(
+    validateExternalUrl('https://www.linkedin.com/in/tr%E1%BA%A7n-nam/', 'linkedinUrl'),
+    null,
+  );
+  assert.match(
+    validateExternalUrl('https://www.linkedin.com/in/john%2', 'linkedinUrl') ?? '',
+    /must be a direct LinkedIn personal profile URL/,
   );
 
   // Company page

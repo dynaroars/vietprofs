@@ -12,7 +12,7 @@ document.addEventListener('click', async (event) => {
       await navigator.share({ url, title });
       return;
     } catch (error) {
-      if (error.name === 'AbortError') return;
+      if (error?.name === 'AbortError') return;
     }
   }
   try {

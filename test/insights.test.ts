@@ -6,8 +6,12 @@ import {
   renderCityHubs,
   renderDiasporaSnapshot,
   buildDiasporaSnapshotMarkdown,
+  computeDiasporaSnapshot,
+  renderDistributionCharts,
   relativeHeatTier,
 } from '../src/insights.ts';
+import { renderWorldMap } from '../src/world-map.ts';
+import { abbreviateInsightText } from '../src/utils.ts';
 import { buildTopCities, filterRoster, type RosterEntry } from '../src/data.ts';
 
 const sampleRoster: RosterEntry[] = [
@@ -140,4 +144,78 @@ test('renderDiasporaSnapshot and buildDiasporaSnapshotMarkdown support English a
   assert.match(mdEn, /# State of the Vietnamese Research Diaspora/);
   const mdVi = buildDiasporaSnapshotMarkdown(sampleRoster, 'vi');
   assert.match(mdVi, /Tóm tắt Cộng đồng Nghiên cứu Việt Nam/);
+});
+
+test('insights charts, city aggregation, world map, and health escaping handle edge cases', () => {
+  // Unsorted track counts (e.g. Industry sector) must never overflow bar widths above 100%.
+  const industryRoster: RosterEntry[] = [
+    { ...sampleRoster[0], id: 'vp-91001', track: 'Deceased' },
+    { ...sampleRoster[0], id: 'vp-91002', track: 'Industry Research' },
+    { ...sampleRoster[0], id: 'vp-91003', track: 'Industry Research' },
+    { ...sampleRoster[0], id: 'vp-91004', track: 'Industry Research' },
+  ];
+  const distHtml = renderDistributionCharts(industryRoster, false);
+  for (const match of distHtml.matchAll(/width:\s*([^;]+)%/g)) {
+    const pct = Number(match[1]);
+    assert.ok(pct >= 0 && pct <= 100, `Unexpected bar width ${pct}%`);
+  }
+
+  // renderHealthPanel escapes baseUrl against attribute injection.
+  const injected = renderHealthPanel(sampleRoster, '/"><img src=x>/', false);
+  assert.ok(!injected.includes('"><img'));
+
+  // Non-U.S. cities merge across state variants & diacritics; U.S. cities stay distinct per state.
+  const mixedCities: RosterEntry[] = [
+    {
+      ...sampleRoster[0],
+      id: 'vp-91010',
+      city: 'Melbourne',
+      state: 'Victoria',
+      country: 'Australia',
+    },
+    { ...sampleRoster[0], id: 'vp-91011', city: 'Melbourne', state: 'VIC', country: 'Australia' },
+    {
+      ...sampleRoster[0],
+      id: 'vp-91012',
+      city: 'Melbourne',
+      state: undefined,
+      country: 'Australia',
+    },
+    { ...sampleRoster[0], id: 'vp-91013', city: 'Montreal', state: 'Quebec', country: 'Canada' },
+    { ...sampleRoster[0], id: 'vp-91014', city: 'Montréal', state: 'QC', country: 'Canada' },
+    {
+      ...sampleRoster[0],
+      id: 'vp-91015',
+      city: 'Arlington',
+      state: 'TX',
+      country: 'United States',
+    },
+    {
+      ...sampleRoster[0],
+      id: 'vp-91016',
+      city: 'Arlington',
+      state: 'VA',
+      country: 'United States',
+    },
+  ];
+  const topCities = buildTopCities(mixedCities, 10);
+  assert.equal(topCities.filter((c) => c.country === 'Australia').length, 1);
+  assert.equal(topCities.find((c) => c.country === 'Australia')?.count, 3);
+  assert.equal(topCities.filter((c) => c.country === 'Canada').length, 1);
+  assert.equal(topCities.find((c) => c.country === 'Canada')?.count, 2);
+  assert.equal(computeDiasporaSnapshot(mixedCities).cities, 4);
+
+  // World map highlights 'US' case-insensitively, recognizes Laos, and prefixes IDs when asked.
+  const laosRoster: RosterEntry[] = [
+    ...sampleRoster,
+    { ...sampleRoster[0], id: 'vp-91017', country: 'Laos' },
+  ];
+  const mapHtml = renderWorldMap(laosRoster, 'US', 'regional-');
+  assert.match(mapHtml, /id="regional-world-map-section"/);
+  assert.match(mapHtml, /id="regional-map-country-us"[^>]*is-selected/);
+  assert.match(mapHtml, /data-country="Laos"[^>]*data-count="1"/);
+
+  // Insight text abbreviations handle trailing periods cleanly.
+  assert.equal(abbreviateInsightText('Electrical & Computer Eng.'), 'ECE');
+  assert.equal(abbreviateInsightText('Civil & Environmental Eng.'), 'CEE');
 });

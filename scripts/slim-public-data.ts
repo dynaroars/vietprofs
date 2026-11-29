@@ -4,7 +4,8 @@ import type { Roster } from '../src/data.ts';
 
 // The deployed copies of the roster JSON drop bookkeeping the site never shows and are minified.
 // public/ keeps the full source of truth; only dist/ (what visitors download) is slimmed.
-const UNSHIPPED_FIELDS = ['directFields', 'portraitSource'] as const;
+// portraitSource stays shipped because submit.ts prefills and diffs it in edit mode.
+const UNSHIPPED_FIELDS = ['directFields'] as const;
 
 const dist = resolve(import.meta.dirname, '..', 'dist');
 

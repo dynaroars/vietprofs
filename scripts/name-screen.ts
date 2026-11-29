@@ -299,9 +299,10 @@ export type NameScreen = { likely: boolean; reason: string };
 // It misses Western-given-name members (Kevin Le), so never use it to reject a single person.
 export function hasVietnameseSurnameAndGivenName(name: string, country?: string): boolean {
   const tokens = nameTokens(name.replace(/[‐-―−]/g, '-'));
-  const surname = tokens.find((t) => ALL_SURNAMES.has(t));
-  if (!surname) return false;
-  if (!tokens.some((t) => t !== surname && VIET_GIVEN_TOKENS.has(t))) return false;
+  const hasPair = tokens.some(
+    (s, i) => ALL_SURNAMES.has(s) && tokens.some((g, j) => j !== i && VIET_GIVEN_TOKENS.has(g)),
+  );
+  if (!hasPair) return false;
   // A Chinese/Korean-only syllable (the "yoon" in Do Yoon Kim) rules the name out unless another
   // token is one pinyin and Korean can't spell (Thi Gam Pham, Thuy-Na Thi Dinh stay).
   if (tokens.some(cjkNotViet) && !tokens.some(vietOnly)) return false;
@@ -485,13 +486,16 @@ export function screenVietnameseName(name: string, country?: string): NameScreen
   const tokens = nameTokens(name.replace(/[‐-―−]/g, '-'));
   if (tokens.length < 2) return { likely: true, reason: 'single-token name (not screened)' };
   const parts = normalizedParts(name);
+  const last = tokens[tokens.length - 1];
   const strong = tokens.find((t) => STRONG_SURNAMES.has(t));
   const shared = tokens.find((t) => WEAK_SURNAMES.has(t));
-  const given = tokens.filter((t) => t !== strong && t !== shared);
+  const surnameIndex = ALL_SURNAMES.has(last)
+    ? tokens.length - 1
+    : tokens.findIndex((t) => STRONG_SURNAMES.has(t) || WEAK_SURNAMES.has(t));
+  const given = surnameIndex >= 0 ? tokens.filter((_, index) => index !== surnameIndex) : tokens;
   const givenVietOnly = given.some(vietOnly);
   const givenViet = given.filter((t) => VIET_GIVEN_TOKENS.has(t));
   const givenCjk = given.filter(cjkNotViet);
-  const last = tokens[tokens.length - 1];
   const where = (country ?? '').trim().toLowerCase();
 
   // A hyphenated given name made only of Chinese/Korean syllables ("Dao-Xin", "Wai-Meng",

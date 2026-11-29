@@ -1,6 +1,6 @@
 const STORAGE_KEY = 'vietprofs:favorites';
 const RECENT_STORAGE_KEY = 'vietprofs:recent-profiles';
-const PROFILE_ID = /^vp-\d{4}$/;
+const PROFILE_ID = /^vp-\d{4,}$/;
 const MAX_SAVED_ITEMS = 8;
 
 function storage() {
@@ -15,7 +15,9 @@ export function loadFavorites(): string[] {
   const local = storage();
   if (!local) return [];
   try {
-    const parsed = JSON.parse(local.getItem(STORAGE_KEY) ?? '');
+    const raw = local.getItem(STORAGE_KEY);
+    if (!raw) return [];
+    const parsed = JSON.parse(raw);
     if (!Array.isArray(parsed)) return [];
     return [...new Set(parsed.filter((id) => typeof id === 'string' && PROFILE_ID.test(id)))];
   } catch {
@@ -38,15 +40,17 @@ export function isFavorite(id: string): boolean {
 export function toggleFavorite(id: string): boolean {
   const current = loadFavorites();
   const next = current.includes(id) ? current.filter((value) => value !== id) : [...current, id];
-  saveFavorites(next);
-  return next.includes(id);
+  const saved = saveFavorites(next);
+  return saved.includes(id);
 }
 
 function savedProfileIds(key: string): string[] {
   const local = storage();
   if (!local) return [];
   try {
-    const parsed = JSON.parse(local.getItem(key) ?? '');
+    const raw = local.getItem(key);
+    if (!raw) return [];
+    const parsed = JSON.parse(raw);
     return Array.isArray(parsed)
       ? [...new Set(parsed.filter((id) => typeof id === 'string' && PROFILE_ID.test(id)))].slice(
           0,

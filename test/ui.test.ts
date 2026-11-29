@@ -356,3 +356,33 @@ test('search query execution: typing diverse terms across all fields returns val
     }
   }
 });
+
+test('renderRosterEntry keeps Research track chip on Gov & Labs entries when Researcher rank is hidden', () => {
+  const html = renderRosterEntry(
+    {
+      id: 'vp-93001',
+      name: 'Minh Researcher',
+      university: 'CNRS',
+      institutionType: 'Public research institute',
+      department: 'Computer Science',
+      country: 'France',
+      rank: 'Researcher',
+      track: 'Research',
+      profileUrl: 'https://cnrs.fr/minh',
+    },
+    './',
+    true,
+    'labs',
+  );
+  assert.match(html, /tag-track[^>]*>Research<\/span>/);
+});
+
+test('locationForQuery keeps US location for scoped PhD queries at international universities', () => {
+  const index = buildSearchIndex(roster);
+  const next = locationForQuery(roster, index, {
+    query: 'University of Toronto',
+    searchScope: 'phd',
+    currentLocation: 'US',
+  });
+  assert.equal(next, 'US');
+});

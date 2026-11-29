@@ -12,7 +12,10 @@
   outline-offset: 2px;
 }
 
-.form-section.field-missing input {
+.form-section.field-missing input,
+.form-section input.field-missing,
+.form-section select.field-missing,
+.form-section textarea.field-missing {
   border-color: var(--bamboo-green);
   box-shadow: 0 0 0 2px color-mix(in srgb, var(--bamboo-green) 25%, transparent);
 }

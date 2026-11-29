@@ -107,10 +107,22 @@ test('the name screen keeps at least 99.5% of current roster names', () => {
 });
 
 test('the strict sweep filter needs a Vietnamese surname and a Vietnamese given name', () => {
-  for (const name of ['Chi Ta', 'Tuyen Huynh', 'Van Ta Park', 'Lưu Trọng Tuấn', 'Vinh Van THAI']) {
+  for (const name of [
+    'Chi Ta',
+    'Tuyen Huynh',
+    'Van Ta Park',
+    'Lưu Trọng Tuấn',
+    'Vinh Van THAI',
+    'Ha Nguyen',
+    'Hoang Pham',
+    'Thai Le',
+    'Mai Vu',
+  ]) {
     assert.equal(hasVietnameseSurnameAndGivenName(name), true, name);
   }
   for (const name of ['P. Le Conte', 'Do Yoon Kim', 'Kevin Le', 'Guy Le Fanu', 'Han Yu']) {
     assert.equal(hasVietnameseSurnameAndGivenName(name), false, name);
   }
+  assert.equal(screenVietnameseName('Ha Ngo', 'China').likely, true);
+  assert.equal(screenVietnameseName('Hoang Ngo', 'Nigeria').likely, true);
 });

@@ -75,6 +75,13 @@ test('favorites expose failed writes while optional recent history tolerates the
   assert.deepEqual(recordRecentProfile('vp-0002'), ['vp-0001']);
 });
 
+test('favorites accept 5-digit profile IDs and toggleFavorite returns false for invalid IDs', () => {
+  assert.equal(toggleFavorite('vp-10000'), true);
+  assert.deepEqual(loadFavorites(), ['vp-10000']);
+  assert.equal(toggleFavorite('invalid-id'), false);
+  assert.deepEqual(loadFavorites(), ['vp-10000']);
+});
+
 test('unavailable browser storage never reports a favorite as saved', () => {
   Object.defineProperty(globalThis, 'localStorage', {
     configurable: true,

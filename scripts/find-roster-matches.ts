@@ -71,7 +71,10 @@ if (args.includes('--roster')) {
   process.exit(0);
 }
 
-const name = args.find((arg, index) => !arg.startsWith('--') && args[index - 1] !== '--url');
+const name = args
+  .filter((arg, index) => !arg.startsWith('--') && args[index - 1] !== '--url')
+  .join(' ')
+  .trim();
 const candidateUrls = args.flatMap((arg, index) =>
   args[index - 1] === '--url' ? [identityKey(arg)] : [],
 );
@@ -82,7 +85,13 @@ const wanted = name ? nameTokens(name) : [];
 const hits: string[] = [];
 for (const person of roster) {
   const reasons: string[] = [];
-  if (wanted.length && namesMatch(wanted, nameTokens(person.name))) reasons.push('name');
+  if (
+    wanted.length &&
+    (namesMatch(wanted, nameTokens(person.name)) ||
+      (person.vietnameseName && namesMatch(wanted, nameTokens(person.vietnameseName))))
+  ) {
+    reasons.push('name');
+  }
   const stored = urlsOf(person);
   for (const key of candidateUrls) if (stored.has(key)) reasons.push(`${stored.get(key)} ${key}`);
   if (reasons.length)

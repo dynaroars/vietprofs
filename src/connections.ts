@@ -40,7 +40,7 @@ function formatNumber(value: number): string {
 function runningHead(): string {
   return `<p class="man-running-head">
     <span>CONNECTIONS(1)</span>
-    <span class="man-running-title"><a class="man-running-brand" href="${base}index.html" aria-label="VietProfs directory"><img class="brand-logo" src="${base}vietprofs-bamboo-v.svg" alt="" width="20" height="20"><span class="man-running-label">Statistics &amp; Insights</span></a></span>
+    <span class="man-running-title"><a class="man-running-brand" href="${base}index.html" aria-label="VietProfs directory"><img class="brand-logo" src="${base}vietprofs-bamboo-v.svg" alt="" width="20" height="20"><span class="man-running-label">Research Connections</span></a></span>
     <span>CONNECTIONS(1)</span>
   </p>`;
 }
@@ -124,7 +124,7 @@ function renderTopConnected(roster: Roster, database: RelationshipDatabase): str
     .sort((a, b) => b.count - a.count || a.person.name.localeCompare(b.person.name))
     .slice(0, 15);
   if (!rows.length) return '<p class="no-data">No verified connections have been recorded yet.</p>';
-  return `<div class="stats-table-wrapper"><table class="stats-table"><thead><tr><th>Person</th><th>University</th><th class="num-col">Connections</th></tr></thead>
+  return `<div class="stats-table-wrapper"><table class="stats-table"><thead><tr><th>Person</th><th>Institution</th><th class="num-col">Connections</th></tr></thead>
     <tbody>${rows.map(({ person, count }) => `<tr><td>${personLink(person)}</td><td>${escapeHtml(person.university)}</td><td class="num-col">${formatNumber(count)}</td></tr>`).join('')}</tbody></table></div>`;
 }
 
@@ -285,6 +285,7 @@ async function init(): Promise<void> {
     app.innerHTML = renderConnections(roster, database);
     initGraphExplorer(roster, database);
     document.getElementById('focus-lineage-btn')?.addEventListener('click', () => {
+      document.querySelector<HTMLButtonElement>('#network-graph-toggle')?.click();
       const lineageBtn = document.querySelector<HTMLButtonElement>('[data-mode="lineage"]');
       lineageBtn?.click();
       document.querySelector('.connection-explorer')?.scrollIntoView({ behavior: 'smooth' });

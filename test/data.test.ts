@@ -28,7 +28,9 @@ import {
   buildPhdToFacultyPairings,
   isCorporatePolicyEntry,
   isLabEntry,
+  regionSlug,
   sectorOf,
+  vietnameseName,
   type Roster,
   type RosterEntry,
 } from '../src/data.ts';
@@ -844,6 +846,90 @@ test('multi-word search matches on word boundaries instead of mid-word substring
     filterRoster(sample, { query: 'comp sci', location: 'World' }).map((p) => p.id),
     ['vp-90004'],
   );
+});
+
+test('Vietnamese đ/Đ folds to d in search, authoritative vietnameseName is preserved verbatim, and slugs transliterate accents', () => {
+  const daiHoc = filterRoster(roster, {
+    query: 'dai hoc bach khoa',
+    searchScope: 'trained',
+    location: 'World',
+  });
+  assert.ok(daiHoc.length > 0, 'ASCII "dai hoc bach khoa" matches Vietnamese Đại học Bách khoa');
+  assert.equal(
+    filterRoster(roster, { query: 'Đặng', searchScope: 'name', location: 'World' }).length,
+    filterRoster(roster, { query: 'Dang', searchScope: 'name', location: 'World' }).length,
+  );
+
+  // Authoritative vietnameseName must not be altered by fallback mark injection.
+  assert.equal(
+    vietnameseName({
+      ...roster[0],
+      id: 'vp-90101',
+      name: 'Anh Nhue Nguyen',
+      vietnameseName: 'Nguyễn Đình Anh Nhuệ',
+    }),
+    'Nguyễn Đình Anh Nhuệ',
+  );
+  assert.equal(
+    vietnameseName({
+      ...roster[0],
+      id: 'vp-90102',
+      name: 'Ha My Pham',
+      vietnameseName: 'Phạm Thị Ha My',
+    }),
+    'Phạm Thị Ha My',
+  );
+  // When "Nguyen" is a given name before another Vietnamese surname, keep the actual surname first.
+  assert.equal(
+    vietnameseName({
+      ...roster[0],
+      id: 'vp-90103',
+      name: 'Nguyen Van Tran',
+      vietnameseName: undefined,
+      vietnameseNameInferred: undefined,
+    }),
+    'Trần Van Nguyen',
+  );
+
+  // Non-ASCII university names produce readable transliterated slugs.
+  assert.equal(regionSlug('University of Würzburg'), 'university-of-wurzburg');
+  assert.equal(
+    regionSlug('École Polytechnique Fédérale de Lausanne'),
+    'ecole-polytechnique-federale-de-lausanne',
+  );
+  assert.equal(
+    regionSlug('Wrocław University of Science and Technology'),
+    'wroclaw-university-of-science-and-technology',
+  );
+  assert.equal(regionSlug('University of Hawaiʻi at Mānoa'), 'university-of-hawaii-at-manoa');
+
+  // Word boundaries in RESEARCH_AREA_RULES match AI/NLP/Networks at string edges.
+  assert.equal(
+    fieldOf('Research', 'Example Lab', ['Agentic AI', 'Trustworthy AI']),
+    'Computer & Information Sciences',
+  );
+  assert.equal(
+    fieldOf('Research', 'Example Lab', ['Wireless Networks']),
+    'Computer & Information Sciences',
+  );
+
+  // Generic words like "Academy of Sciences" do not hide non-honor institutional matches.
+  const academyHits = filterRoster(roster, { query: 'Academy of Sciences', location: 'World' });
+  assert.ok(academyHits.some((p) => /Academy of Sciences/i.test(p.university)));
+
+  // Non-U.S. state abbreviations (e.g. Australian WA) do not collide with U.S. states.
+  const auWa: Roster = [
+    { ...roster[0], id: 'vp-90104', country: 'Australia', state: 'WA' },
+    { ...roster[0], id: 'vp-90105', country: 'United States', state: 'Washington' },
+  ];
+  assert.deepEqual(
+    filterRoster(auWa, { country: 'Australia', state: 'WA' }).map((p) => p.id),
+    ['vp-90104'],
+  );
+
+  // MD institutions participate in Vietnamese alma mater acronym search.
+  const hmu = filterRoster(roster, { query: 'HMU', searchScope: 'trained', location: 'World' });
+  assert.ok(hmu.some((p) => p.mdInstitution === 'Hanoi Medical University'));
 });
 
 test('filterRoster narrows by track and "all" leaves it unfiltered', () => {

@@ -140,7 +140,7 @@ export function renderAcademicFlowSummary(subRoster: Roster, academic = true): s
       const flag = countryFlag(country);
       return `
         <div class="flow-pair-item">
-          <button type="button" class="ranked-item flow-pair-btn" data-search="${escapeHtml(phd)}" data-scope="phd" title="Search people who earned PhD at ${escapeHtml(phd)}">
+          <button type="button" class="ranked-item flow-pair-btn" data-search="${escapeHtml(phd)}" data-scope="phd" data-country="${escapeHtml(country)}" title="Search people who earned PhD at ${escapeHtml(phd)} and work in ${escapeHtml(country)}">
             <div class="ranked-header">
               <span class="ranked-name"><span class="flow-phd">🎓 ${escapeHtml(phd)}</span> <span class="flow-arrow">➔</span> <span class="flow-dest">${flag} ${escapeHtml(country)}</span></span>
               <span class="ranked-count">${count} ${count === 1 ? 'person' : 'people'}</span>
@@ -236,8 +236,12 @@ export function renderCityHubs(subRoster: Roster, title = 'Top City & Metro Hubs
           ? `${flag} ${hub.city}`
           : `${flag} ${hub.city}, ${regionPart}`;
       const instLabel = `${hub.institutions} ${hub.institutions === 1 ? 'org' : 'orgs'}`;
+      const stateAttr =
+        hub.country === 'United States' && hub.state
+          ? ` data-state="${escapeHtml(hub.state)}"`
+          : '';
       return `
-        <button type="button" class="ranked-item" data-search="${escapeHtml(hub.city)}" data-scope="city" title="Find researchers in ${escapeHtml(hub.city)}, ${escapeHtml(hub.country)}">
+        <button type="button" class="ranked-item" data-search="${escapeHtml(hub.city)}" data-scope="city" data-country="${escapeHtml(hub.country)}"${stateAttr} title="Find researchers in ${escapeHtml(hub.city)}, ${escapeHtml(hub.country)}">
           <div class="ranked-header">
             <span class="ranked-name"><span class="ranked-num">${idx + 1}.</span> ${escapeHtml(placeLabel)} <span class="city-hub-meta">· ${escapeHtml(instLabel)}</span></span>
             <span class="ranked-count">${hub.count}</span>
@@ -281,9 +285,21 @@ export function computeDiasporaSnapshot(roster: Roster): DiasporaSnapshotData {
   for (const p of roster) {
     sectors[sectorOf(p)] += 1;
     if (p.university) institutions.add(p.university);
-    countries.add(p.country || 'United States');
-    if (p.city)
-      cities.add(`${p.city.toLowerCase()}|${(p.country || 'United States').toLowerCase()}`);
+    const country = p.country || 'United States';
+    countries.add(country);
+    const city = p.city?.trim();
+    if (city) {
+      const normalizedCity = city
+        .toLowerCase()
+        .normalize('NFD')
+        .replace(/[\u0300-\u036f]/g, '')
+        .replace(/đ/g, 'd');
+      const stateKey =
+        country === 'United States'
+          ? (canonicalState(p.state, country) || p.state?.trim() || '').toLowerCase()
+          : '';
+      cities.add(`${normalizedCity}|${stateKey}|${country.toLowerCase()}`);
+    }
     if (p.honors?.length) {
       honorsPeople += 1;
       totalHonors += p.honors.length;
@@ -473,11 +489,11 @@ export function renderFilterBreakdown(
 ): string {
   if (!counts.length) return '';
   const total = counts.reduce((sum, [, c]) => sum + c, 0);
-  const max = counts[0][1];
+  const max = Math.max(1, ...counts.map(([, c]) => c));
   const rows = counts
     .map(([value, count]) => {
       const pct = Math.round((count / max) * 100);
-      const share = Math.round((count / total) * 100);
+      const share = total > 0 ? Math.round((count / total) * 100) : 0;
       return `
         <button type="button" class="ranked-item" data-filter="${filterKey}" data-value="${escapeHtml(value)}" title="Filter by ${escapeHtml(formatLabel(value))}">
           <div class="ranked-header">
@@ -714,10 +730,15 @@ export function renderFunFacts(
   const selectedIsWorld = selectedLocation === 'World';
   const selectedRoster = selectedIsWorld ? fullRoster : visibleRoster;
   const selectedIsUs = selectedLocation === 'US';
+  const regionName = selectedIsUs
+    ? 'United States'
+    : selectedLocationLabel.replace(/^[^\p{L}\p{N}]+\s+/u, '');
   const selectedFacts = selectedIsUs
     ? buildUsObservations(selectedRoster)
-    : buildLocationObservations(selectedRoster, selectedLocationLabel);
-  const selectedAwardsFacts = buildAwardsFunFacts(selectedRoster);
+    : buildLocationObservations(selectedRoster, regionName);
+  const selectedAwardsFacts = buildAwardsFunFacts(selectedRoster, {
+    isRegional: !selectedIsWorld,
+  });
 
   const worldFacts = [
     ...buildUsObservations(worldUsRoster),
@@ -734,7 +755,6 @@ export function renderFunFacts(
   // Faculty/academic wording suits Academia only. The default All view and the other sectors
   // use neutral wording, and sections that need a larger or academic roster are skipped.
   const academic = sector === 'academia';
-  const regionName = selectedIsUs ? 'United States' : selectedLocationLabel.replace(/^\S+\s+/, '');
   let sectionNumber = 0;
   const category = (title: string, body: string): string => {
     if (!body.trim()) return '';
@@ -768,7 +788,7 @@ export function renderFunFacts(
           [
             selectedIsUs && selectedRoster.length ? renderStateGrid(selectedRoster) : '',
             !selectedIsUs && selectedRoster.length
-              ? renderWorldMap(selectedRoster, selectedLocation)
+              ? renderWorldMap(selectedRoster, selectedLocation, 'regional-')
               : '',
             selectedRoster.length
               ? renderTopFacultyHubs(
@@ -810,7 +830,7 @@ export function renderFunFacts(
 
   // The world/all-locations block numbers from 1 again, after the regional block's sections.
   sectionNumber = 0;
-  const worldSection = `
+  const worldSection = `<div class="insights-world-scope" data-insights-scope="World">
         ${category(
           `Geographic Distribution &amp; ${hubsTitle}`,
           renderWorldMap(fullRoster, selectedLocation) +
@@ -832,7 +852,7 @@ export function renderFunFacts(
           `<div class="insights-section">
               <ul class="fun-facts">${formatList([...worldFacts, ...worldAwardsFacts])}</ul>
             </div>`,
-        )}`;
+        )}</div>`;
 
   if (rosterEl) {
     rosterEl.innerHTML = `
@@ -864,6 +884,7 @@ export function renderHealthPanel(
 ): string {
   const stats: DerivedRosterStats = deriveRosterStats(roster);
   const htmlInventory = buildRosterHtmlInventory(roster);
+  const safeBase = escapeHtml(baseUrl);
 
   return `
     <div class="health-panel-dashboard">
@@ -910,13 +931,21 @@ export function renderHealthPanel(
             <strong>${formatNumber(htmlInventory.intersections)}</strong>
             <span>Field × region hubs</span>
           </div>
+          <div class="html-inventory-item">
+            <strong>${formatNumber(htmlInventory.universities)}</strong>
+            <span>Organization hubs</span>
+          </div>
+          <div class="html-inventory-item">
+            <strong>${formatNumber(htmlInventory.alumni)}</strong>
+            <span>Alumni hubs</span>
+          </div>
         </div>
         <nav class="html-standalone-links" aria-label="Standalone HTML pages">
-          <span>${htmlInventory.standalone} standalone:</span>
-          <a href="${baseUrl}index.html">Directory</a>
-          <a href="${baseUrl}connections.html">Connections</a>
-          <a href="${baseUrl}submit.html">Submit / Update</a>
-          <a href="${baseUrl}404.html">404</a>
+          <span>${htmlInventory.standalone} standalone (each hub &amp; profile also mirrored in /vi/):</span>
+          <a href="${safeBase}index.html">Directory</a>
+          <a href="${safeBase}connections.html">Connections</a>
+          <a href="${safeBase}submit.html">Submit / Update</a>
+          <a href="${safeBase}404.html">404</a>
         </nav>
       </div>
 
@@ -948,7 +977,7 @@ export function renderHealthPanel(
         <div class="recent-updates-badge">
           <span class="pulse-dot" aria-hidden="true"></span>
           <span><strong>${formatNumber(stats.recentUpdatesCount.last30Days)} profiles</strong> actively updated or verified in the past 30 days (${formatNumber(stats.recentUpdatesCount.last7Days)} this week).</span>
-          <a class="recent-updates-link" href="${baseUrl}?sort=recent">Browse recently updated →</a>
+          <a class="recent-updates-link" href="${safeBase}?sort=recent">Browse recently updated →</a>
         </div>
       `
           : ''

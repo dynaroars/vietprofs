@@ -12,7 +12,7 @@ import {
 
 test('normalizeText strips diacritics and converts to lowercase', () => {
   assert.equal(normalizeText('Nguyễn'), 'nguyen');
-  assert.equal(normalizeText('Đàm Thanh Sơn'), 'đam thanh son');
+  assert.equal(normalizeText('Đàm Thanh Sơn'), 'dam thanh son');
   assert.equal(normalizeText('Tạ Hà'), 'ta ha');
   assert.equal(normalizeText('Stanford University'), 'stanford university');
 });
@@ -49,6 +49,8 @@ test('directory keyword aliases map every spelling to its scope', () => {
   assert.equal(scopeOf('Track: Industry Research'), 'track');
   assert.equal(scopeOf('Rank: Researcher'), 'rank');
   assert.equal(scopeOf('Unknown: x'), undefined);
+  assert.equal(scopeOf('constructor: x'), undefined);
+  assert.equal(scopeOf('toString: x'), undefined);
 });
 
 test('sample and shuffle array helpers preserve elements and length', () => {

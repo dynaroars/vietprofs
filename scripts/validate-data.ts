@@ -322,7 +322,8 @@ const portraits = new Set();
         if (
           record[field] === undefined ||
           record[field] === null ||
-          (typeof record[field] === 'string' && !record[field].trim())
+          (typeof record[field] === 'string' && !record[field].trim()) ||
+          (Array.isArray(record[field]) && record[field].length === 0)
         ) {
           fail(
             file,

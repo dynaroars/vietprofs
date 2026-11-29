@@ -89,6 +89,7 @@ export function renderRosterEntry(
   baseUrl = '/',
   countryHubAvailable = true,
   activeSector = 'all',
+  favorites?: ReadonlySet<string>,
 ) {
   const visibleName = displayName(person.name);
   const nativeName = vietnameseName(person);
@@ -113,11 +114,12 @@ export function renderRosterEntry(
     personField === 'Others'
       ? `<span class="tag tag-field">${escapeHtml(fieldLabel)}</span>`
       : `<a class="tag tag-field tag-link" href="${escapeHtml(`${baseUrl}${fieldPath(personField)}`)}" title="Explore ${escapeHtml(personField)} discipline hub">${escapeHtml(fieldLabel)}</a>`;
-  // The role line already names Teaching, Clinical, Research, and Emeritus appointments (see
-  // canonicalRank), so the track chip only appears when it adds something.
-  const trackInRole = Boolean(person.track && canonicalRank(person)?.includes(person.track));
+  // The role line already names Teaching, Clinical, Research, and Emeritus appointments when shown,
+  // so the track chip only appears when it adds something (e.g. Research on Gov & Labs cards where
+  // the catch-all "Researcher" rank was hidden above).
+  const trackInRole = Boolean(person.track && shownRank?.includes(person.track));
   const trackTag =
-    trackInRole || person.track === implied.track
+    !person.track || trackInRole || person.track === implied.track
       ? ''
       : `<span class="tag tag-track${person.track === 'Emeritus' ? ' tag-emeritus' : person.track === 'Deceased' ? ' tag-deceased' : ''}">${person.track === 'Emeritus' ? '🎓 Emeritus' : person.track === 'Deceased' ? '🏛️ Deceased' : escapeHtml(person.track)}</span>`;
   const institutionTypeTag =
@@ -193,7 +195,7 @@ export function renderRosterEntry(
         icon: LINKEDIN_ICON,
       })
     : '';
-  const favorited = isFavorite(person.id);
+  const favorited = favorites ? favorites.has(person.id) : isFavorite(person.id);
   const favoriteLabel = favorited ? 'Remove from favorites' : 'Add to favorites';
   const favoriteToggle = `<button type="button" class="favorite-toggle${favorited ? ' is-favorite' : ''}" data-id="${escapeHtml(person.id)}" aria-pressed="${favorited ? 'true' : 'false'}" aria-label="${favoriteLabel}" title="${favoriteLabel}"><svg viewBox="0 0 24 24" aria-hidden="true">${STAR_ICON}</svg></button>`;
 

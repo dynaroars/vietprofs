@@ -79,4 +79,13 @@ test('analyzeMentorshipLineages counts top mentors and detects multi-generationa
   const empty = analyzeMentorshipLineages([edge('x', 'y', 'coauthor')]);
   assert.equal(empty.mentorshipEdgeCount, 0);
   assert.equal(empty.multiGenChains.length, 0);
+
+  // Parallel mentorship edges between the same advisor/advisee must not emit duplicate chains.
+  const parallel = analyzeMentorshipLineages([
+    edge('a', 'b', 'masters-advisor'),
+    edge('a', 'b', 'doctoral-advisor'),
+    edge('b', 'c', 'doctoral-advisor'),
+  ]);
+  assert.equal(parallel.multiGenChains.length, 1);
+  assert.deepEqual(parallel.multiGenChains[0].ids, ['a', 'b', 'c']);
 });

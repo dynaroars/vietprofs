@@ -176,3 +176,33 @@ test('alma mater acronyms, alumni paths and search terms resolve every spelling'
     /<abbr[^>]*title="Hanoi University of Science and Technology[^"]*">HUST<\/abbr>/,
   );
 });
+
+test('buildUniversityPathways resolves acronyms, includes mdInstitution, and counts all host countries', () => {
+  const byAcronym = buildUniversityPathways(sampleRoster, 'HUST', 'undergrad');
+  assert.equal(byAcronym.total, 2);
+  assert.equal(byAcronym.institution, 'Hanoi University of Science and Technology');
+
+  const countries = [
+    'United States',
+    'United Kingdom',
+    'Australia',
+    'France',
+    'Germany',
+    'Japan',
+    'Canada',
+  ];
+  const wideRoster: RosterEntry[] = countries.map((country, idx) => ({
+    ...sampleRoster[0],
+    id: `vp-9200${idx}`,
+    country,
+    undergradInstitution: undefined,
+    mdInstitution: 'Hanoi Medical University',
+  }));
+  const hmu = buildUniversityPathways(wideRoster, 'HMU', 'all');
+  assert.equal(hmu.total, 7);
+  assert.equal(hmu.stageCounts.md, 7);
+  assert.equal(hmu.hostCountries.length, 6);
+  assert.equal(hmu.hostCountryCount, 7);
+  const html = renderPathwayResults(wideRoster, 'HMU', 'all', './');
+  assert.match(html, /Host countries<\/span>\s*<strong[^>]*>7<\/strong>/);
+});

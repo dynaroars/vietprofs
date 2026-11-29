@@ -11,7 +11,7 @@ import {
 import { almaMaterInfo, almaMaterPath, canonicalAlmaMater } from './alma-mater.ts';
 import { escapeHtml } from './utils.ts';
 
-export type PathwayStage = 'undergrad' | 'ms' | 'phd' | 'postdoc' | 'all';
+export type PathwayStage = 'undergrad' | 'ms' | 'md' | 'phd' | 'postdoc' | 'all';
 
 export interface AlmaMaterEntry {
   institution: string;
@@ -19,6 +19,7 @@ export interface AlmaMaterEntry {
   byStage: {
     undergrad: number;
     ms: number;
+    md: number;
     phd: number;
     postdoc: number;
   };
@@ -32,10 +33,12 @@ export interface UniversityPathways {
   stageCounts: {
     undergrad: number;
     ms: number;
+    md: number;
     phd: number;
     postdoc: number;
     all: number;
   };
+  hostCountryCount: number;
   hostCountries: [string, number][];
   sectors: {
     academia: number;
@@ -77,6 +80,7 @@ export function alumniHubPath(roster: Roster, name: string): string | undefined 
     [
       person.undergradInstitution,
       person.msInstitution,
+      person.mdInstitution,
       person.phdInstitution,
       person.postdocInstitution,
     ].some((school) => canonicalAlmaMater(school) === canonical),
@@ -97,6 +101,9 @@ function stagesForPerson(
   }
   if (person.msInstitution?.trim()) {
     result.push({ stage: 'ms', inst: canonicalAlmaMater(person.msInstitution) });
+  }
+  if (person.mdInstitution?.trim()) {
+    result.push({ stage: 'md', inst: canonicalAlmaMater(person.mdInstitution) });
   }
   if (person.phdInstitution?.trim()) {
     result.push({ stage: 'phd', inst: canonicalAlmaMater(person.phdInstitution) });
@@ -127,6 +134,7 @@ export function buildAlmaMaterIndex(roster: Roster): AlmaMaterEntry[] {
       people: Set<string>;
       undergrad: Set<string>;
       ms: Set<string>;
+      md: Set<string>;
       phd: Set<string>;
       postdoc: Set<string>;
     }
@@ -142,6 +150,7 @@ export function buildAlmaMaterIndex(roster: Roster): AlmaMaterEntry[] {
           people: new Set(),
           undergrad: new Set(),
           ms: new Set(),
+          md: new Set(),
           phd: new Set(),
           postdoc: new Set(),
         };
@@ -159,6 +168,7 @@ export function buildAlmaMaterIndex(roster: Roster): AlmaMaterEntry[] {
       byStage: {
         undergrad: entry.undergrad.size,
         ms: entry.ms.size,
+        md: entry.md.size,
         phd: entry.phd.size,
         postdoc: entry.postdoc.size,
       },
@@ -171,6 +181,7 @@ function trajectoryRichness(person: RosterEntry): number {
   let score = 0;
   if (person.undergradInstitution) score += 2;
   if (person.msInstitution) score += 1;
+  if (person.mdInstitution) score += 2;
   if (person.phdInstitution) score += 2;
   if (person.postdocInstitution) score += 1;
   if (person.honors?.length) score += 1;
@@ -182,10 +193,11 @@ export function buildUniversityPathways(
   institution: string,
   requestedStage: PathwayStage = 'undergrad',
 ): UniversityPathways {
-  const target = normalizedInst(institution);
+  const target = normalizedInst(almaMaterInfo(institution)?.name ?? institution);
   const byStage: Record<Exclude<PathwayStage, 'all'>, RosterEntry[]> = {
     undergrad: [],
     ms: [],
+    md: [],
     phd: [],
     postdoc: [],
   };
@@ -233,10 +245,12 @@ export function buildUniversityPathways(
     stageCounts: {
       undergrad: byStage.undergrad.length,
       ms: byStage.ms.length,
+      md: byStage.md.length,
       phd: byStage.phd.length,
       postdoc: byStage.postdoc.length,
       all: allMatched.length,
     },
+    hostCountryCount: new Set(matched.map((p) => p.country || 'United States')).size,
     hostCountries: countStrings(
       matched.map((p) => p.country || 'United States'),
       6,
@@ -322,6 +336,7 @@ function renderTrajectoryRow(person: RosterEntry, baseUrl: string): string {
   if (person.undergradInstitution)
     steps.push(school('UG', person.undergradInstitution, person.undergradYear));
   if (person.msInstitution) steps.push(school('MS', person.msInstitution));
+  if (person.mdInstitution) steps.push(school('MD', person.mdInstitution));
   if (person.phdInstitution) steps.push(school('PhD', person.phdInstitution, person.phdYear));
   if (person.postdocInstitution) steps.push(school('Postdoc', person.postdocInstitution));
   const role = canonicalRank(person) || person.track || '';
@@ -356,6 +371,7 @@ export function renderPathwayResults(
   const allStageButtons: Array<{ key: PathwayStage; label: string; count: number }> = [
     { key: 'undergrad', label: 'Undergrad', count: pathways.stageCounts.undergrad },
     { key: 'ms', label: "Master's", count: pathways.stageCounts.ms },
+    { key: 'md', label: 'MD', count: pathways.stageCounts.md },
     { key: 'phd', label: 'PhD', count: pathways.stageCounts.phd },
     { key: 'postdoc', label: 'Postdoc', count: pathways.stageCounts.postdoc },
     { key: 'all', label: 'Any stage', count: pathways.stageCounts.all },
@@ -390,7 +406,7 @@ export function renderPathwayResults(
       </div>
       <div class="pathway-kpi">
         <span class="pathway-kpi-label">Host countries</span>
-        <strong class="pathway-kpi-value">${pathways.hostCountries.length}</strong>
+        <strong class="pathway-kpi-value">${pathways.hostCountryCount}</strong>
       </div>
       <div class="pathway-kpi">
         <span class="pathway-kpi-label">Sectors</span>

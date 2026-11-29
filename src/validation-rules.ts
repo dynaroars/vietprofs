@@ -4,9 +4,9 @@
  */
 
 export const VALID_SCHOLAR_URL_PATTERN =
-  /^https:\/\/scholar\.google\.[a-z.]+\/citations\?.*user=[a-zA-Z0-9_-]{8,}/;
+  /^https:\/\/scholar\.google\.[a-z.]+\/citations\?(?:[^#\s]*&)?user=[a-zA-Z0-9_-]{8,}(?:&[^\s]*)?$/;
 export const VALID_LINKEDIN_URL_PATTERN =
-  /^https:\/\/(www\.)?linkedin\.com\/in\/[\p{L}\p{N}%_.-]+\/?$/u;
+  /^https:\/\/(www\.)?linkedin\.com\/in\/(?:[\p{L}\p{N}_.-]|%[0-9a-fA-F]{2})+\/?$/u;
 
 // Suspicious prefixes where a parser or LLM accidentally prepended the degree name into the institution field
 const POLLUTED_INSTITUTION_PREFIX =

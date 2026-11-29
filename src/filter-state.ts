@@ -41,21 +41,25 @@ export function locationForQuery(
   }: LocationForQueryOptions,
 ): string {
   const value = query.trim();
-  if (!value) return currentLocation;
+  if (!value || currentLocation === 'World') return currentLocation;
   const normalized = value.toLocaleLowerCase();
-  const isCountryQuery = uniqueCountries(roster).some(
-    (country) =>
-      country.toLocaleLowerCase() === normalized ||
-      (normalized === 'uk' && country === 'United Kingdom') ||
-      (normalized === 'usa' && country === 'United States'),
-  );
-  const exactInternationalUniversity = roster.some(
-    (person) =>
-      person.university?.toLocaleLowerCase() === normalized &&
-      (person.country || 'United States') !== 'United States',
-  );
-  if (isCountryQuery || CONTINENT_QUERIES.has(normalized) || exactInternationalUniversity)
-    return 'World';
+  if (searchScope === 'all') {
+    const isCountryQuery = uniqueCountries(roster).some(
+      (country) =>
+        country.toLocaleLowerCase() === normalized ||
+        (normalized === 'uk' && country === 'United Kingdom') ||
+        (normalized === 'usa' && country === 'United States'),
+    );
+    if (isCountryQuery || CONTINENT_QUERIES.has(normalized)) return 'World';
+  }
+  if (searchScope === 'all' || searchScope === 'university') {
+    const exactInternationalUniversity = roster.some(
+      (person) =>
+        person.university?.toLocaleLowerCase() === normalized &&
+        (person.country || 'United States') !== 'United States',
+    );
+    if (exactInternationalUniversity) return 'World';
+  }
 
   const filters = {
     query: value,
@@ -72,6 +76,7 @@ export function locationForQuery(
     ...filters,
     location: currentLocation,
   }).length;
+  if (matchesCurrent > 0) return currentLocation;
   const matchesWorld = filterRoster(searchIndex, { ...filters, location: 'World' }).length;
-  return matchesCurrent === 0 && matchesWorld > 0 ? 'World' : currentLocation;
+  return matchesWorld > 0 ? 'World' : currentLocation;
 }

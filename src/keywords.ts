@@ -1,6 +1,6 @@
 // Search-box keyword prefixes ("Track: Tenure-line") mapped to the scope each one searches.
 // Old spellings stay valid so shared links keep working.
-export const KEYWORD_ALIASES: Record<string, string> = {
+export const KEYWORD_ALIASES: Record<string, string> = Object.assign(Object.create(null), {
   name: 'name',
   university: 'university',
   uni: 'university',
@@ -36,4 +36,4 @@ export const KEYWORD_ALIASES: Record<string, string> = {
   city: 'city',
   connection: 'connection',
   connections: 'connection',
-};
+});

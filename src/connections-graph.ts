@@ -276,6 +276,8 @@ export function initGraphExplorer(roster: Roster, database: RelationshipDatabase
       ${!edges.length ? '<p>No recorded connections match this relationship filter.</p>' : ''}`;
   }
   function draw(): void {
+    // Replacing svg.innerHTML detaches any focused <g> without firing focusout on svg.
+    if (focusedPerson && !svg.contains(document.activeElement)) focusedPerson = '';
     svg.innerHTML = `<defs>${RELATIONSHIP_TYPES.map((t) => `<marker id="arrow-${t}" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="${COLORS[t]}"/></marker>`).join('')}</defs><g id="network-layer">
       ${visible
         .map((edge) => {
@@ -296,10 +298,11 @@ export function initGraphExplorer(roster: Roster, database: RelationshipDatabase
         .join('')}
       ${[...points].map(([id, point]) => `<g class="network-node${selected || mode.value !== 'network' ? ' in-person-view' : ''}${id === selected ? ' is-selected' : ''}" transform="translate(${point.x} ${point.y})" role="button" tabindex="0" data-person="${id}" aria-label="${escapeHtml(`${byId.get(id)!.name}, ${byId.get(id)!.university}`)}"><title>${escapeHtml(`${byId.get(id)!.name} · ${byId.get(id)!.university}`)}</title><circle r="13"/></g>`).join('')}
       <g id="network-labels" aria-hidden="true">${[...points].map(([id, point]) => `<text class="network-label" data-label="${id}" x="${point.x + 20}" y="${point.y + 5}">${escapeHtml(displayName(byId.get(id)!.name))}</text>`).join('')}</g></g>`;
+    if (!svg.contains(document.activeElement)) focusedPerson = '';
     syncLabels();
     if (!points.size)
       svg.innerHTML +=
-        '<text x="400" y="120" text-anchor="middle" fill="currentColor">No recorded connections match this view.</text>';
+        '<text x="50%" y="120" text-anchor="middle" fill="currentColor">No recorded connections match this view.</text>';
     transform();
   }
   function render(): void {
@@ -314,7 +317,7 @@ export function initGraphExplorer(roster: Roster, database: RelationshipDatabase
       } else {
         const path = connectionPath(visible, pathId(pathStart), pathId(pathEnd));
         visible = path?.edges ?? [];
-        pathIds = path?.ids ?? [];
+        pathIds = path?.edges.length ? path.ids : [];
         modeMessage = path
           ? path.edges.length
             ? `Shortest recorded path: ${path.edges.length} step${path.edges.length === 1 ? '' : 's'}.`
@@ -335,6 +338,7 @@ export function initGraphExplorer(roster: Roster, database: RelationshipDatabase
             ids.add(edge.sourceId);
             ids.add(edge.targetId);
           }
+        if (ids.size === frontier.size) break;
       }
       visible = visible.filter((edge) => ids.has(edge.sourceId) && ids.has(edge.targetId));
     }
@@ -369,11 +373,14 @@ export function initGraphExplorer(roster: Roster, database: RelationshipDatabase
       .forEach((button) =>
         button.setAttribute('aria-pressed', String(button.dataset.mode === mode.value)),
       );
-    root
-      .querySelectorAll<HTMLElement>('[data-type]')
-      .forEach((button) =>
-        button.setAttribute('aria-pressed', String(button.dataset.type === type.value)),
-      );
+    root.querySelectorAll<HTMLElement>('[data-type]').forEach((button) => {
+      const t = button.dataset.type ?? '';
+      button.hidden =
+        mode.value === 'lineage' &&
+        Boolean(t) &&
+        !isMentorship({ type: t } as AcademicRelationship);
+      button.setAttribute('aria-pressed', String(t === type.value));
+    });
     root.querySelector('#network-filters summary')!.textContent = type.value
       ? `Filter: ${LABELS[type.value as RelationshipType]}`
       : 'Filter connections';
@@ -502,6 +509,7 @@ export function initGraphExplorer(roster: Roster, database: RelationshipDatabase
     button.addEventListener('click', () => {
       mode.value = button.dataset.mode!;
       selected = '';
+      focusedPerson = '';
       type.value = '';
       search.value = '';
       get('network-results').innerHTML = '';
@@ -529,6 +537,7 @@ export function initGraphExplorer(roster: Roster, database: RelationshipDatabase
   });
   get('network-clear').addEventListener('click', () => {
     selected = '';
+    focusedPerson = '';
     pathStart.value = '';
     pathEnd.value = '';
     search.value = '';
@@ -542,8 +551,16 @@ export function initGraphExplorer(roster: Roster, database: RelationshipDatabase
       get('network-graph-toggle').setAttribute('aria-pressed', String(view === 'graph'));
       get('network-table-toggle').setAttribute('aria-pressed', String(view === 'table'));
     });
+  function fitZoom(): number {
+    return Math.min(
+      1,
+      svg.viewBox.baseVal.width / graphWidth,
+      svg.viewBox.baseVal.height / graphHeight,
+    );
+  }
   function scale(factor: number): void {
-    const next = Math.max(0.5, Math.min(5, zoom * factor));
+    const minZoom = Math.min(0.5, fitZoom());
+    const next = Math.max(minZoom, Math.min(5, zoom * factor));
     const height = svg.viewBox.baseVal.height;
     const center = svg.viewBox.baseVal.width / 2;
     panX = center - ((center - panX) * next) / zoom;
@@ -554,11 +571,7 @@ export function initGraphExplorer(roster: Roster, database: RelationshipDatabase
   get('network-zoom-in').addEventListener('click', () => scale(1.3));
   get('network-zoom-out').addEventListener('click', () => scale(1 / 1.3));
   get('network-fit').addEventListener('click', () => {
-    zoom = Math.min(
-      1,
-      svg.viewBox.baseVal.width / graphWidth,
-      svg.viewBox.baseVal.height / graphHeight,
-    );
+    zoom = fitZoom();
     panX = (svg.viewBox.baseVal.width - graphWidth * zoom) / 2;
     panY = (svg.viewBox.baseVal.height - graphHeight * zoom) / 2;
     transform();
@@ -569,11 +582,14 @@ export function initGraphExplorer(roster: Roster, database: RelationshipDatabase
     transform();
   });
   let drag: { x: number; y: number; id: string | null; pointerId: number } | null = null;
-  const svgPoint = (event: PointerEvent): DOMPoint =>
-    new DOMPoint(event.clientX, event.clientY).matrixTransform(svg.getScreenCTM()!.inverse());
+  const svgPoint = (event: PointerEvent): DOMPoint | null => {
+    const ctm = svg.getScreenCTM();
+    return ctm ? new DOMPoint(event.clientX, event.clientY).matrixTransform(ctm.inverse()) : null;
+  };
   svg.addEventListener('pointerdown', (event) => {
-    if (event.button !== 0) return;
+    if (event.button !== 0 || drag !== null) return;
     const point = svgPoint(event);
+    if (!point) return;
     drag = {
       x: point.x,
       y: point.y,
@@ -584,17 +600,20 @@ export function initGraphExplorer(roster: Roster, database: RelationshipDatabase
     svg.setPointerCapture(event.pointerId);
   });
   svg.addEventListener('pointermove', (event) => {
-    if (!drag) return;
-    const point = svgPoint(event),
-      dx = point.x - drag.x,
+    if (!drag || event.pointerId !== drag.pointerId) return;
+    const point = svgPoint(event);
+    if (!point) return;
+    const dx = point.x - drag.x,
       dy = point.y - drag.y;
     if (!moved && Math.hypot(dx, dy) < 3) return;
     moved = true;
     if (drag.id) {
-      const node = points.get(drag.id)!;
-      node.x += dx / zoom;
-      node.y += dy / zoom;
-      draw();
+      const node = points.get(drag.id);
+      if (node) {
+        node.x += dx / zoom;
+        node.y += dy / zoom;
+        draw();
+      }
     } else {
       panX += dx;
       panY += dy;
@@ -604,7 +623,8 @@ export function initGraphExplorer(roster: Roster, database: RelationshipDatabase
     drag.y = point.y;
   });
   svg.addEventListener('pointerup', (event) => {
-    if (drag && !moved) {
+    if (!drag || event.pointerId !== drag.pointerId) return;
+    if (!moved) {
       const target = document.elementFromPoint(event.clientX, event.clientY);
       if (target && svg.contains(target)) activate(target);
     }
@@ -615,7 +635,8 @@ export function initGraphExplorer(roster: Roster, database: RelationshipDatabase
       moved = false;
     }, 0);
   });
-  svg.addEventListener('pointercancel', () => {
+  svg.addEventListener('pointercancel', (event) => {
+    if (!drag || event.pointerId !== drag.pointerId) return;
     drag = null;
     moved = false;
   });

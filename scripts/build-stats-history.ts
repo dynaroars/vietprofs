@@ -1,5 +1,5 @@
 import { execFileSync } from 'node:child_process';
-import { readFile, writeFile } from 'node:fs/promises';
+import { readdir, readFile, writeFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
 
 // Generates public/stats-history.json, a daily time series of roster and codebase metrics,
@@ -80,10 +80,16 @@ async function currentMetrics(): Promise<Omit<StatsPoint, 'date'>> {
   const countries = new Set(roster.map((p) => p.country || 'United States').filter(Boolean)).size;
   const portraits = roster.filter((p) => p.portrait || p.portraitSource).length;
   const honors = roster.reduce((acc, p) => acc + (p.honors ? p.honors.length : 0), 0);
-  const files = git(['ls-files', '--cached', '--others', '--exclude-standard', 'src/'])
-    .trim()
-    .split('\n')
-    .filter((file) => /\.(ts|css|html)$/.test(file));
+  let files: string[];
+  try {
+    files = git(['ls-files', '--cached', '--others', '--exclude-standard', 'src/'])
+      .trim()
+      .split('\n')
+      .filter((file) => /\.(ts|css|html)$/.test(file));
+  } catch {
+    const entries = await readdir(resolve(root, 'src'), { recursive: true });
+    files = entries.filter((file) => /\.(ts|css|html)$/.test(file)).map((file) => `src/${file}`);
+  }
   const codeLines = (
     await Promise.all(
       files.map((file) => readFile(resolve(root, file), 'utf8').then(countLines, () => 0)),

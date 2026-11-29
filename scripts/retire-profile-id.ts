@@ -13,11 +13,24 @@
 import { readdir, readFile, writeFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
 import type { RosterEntry } from '../src/data.ts';
+import {
+  relationshipId,
+  type AcademicRelationship,
+  type ExternalConnection,
+  type RelationshipDatabase,
+  type RelationshipType,
+} from '../src/relationships.ts';
 
 type RetiredIds = Record<
   string,
   { replacedBy: string | null; retiredAt: string; name: string; university: string; reason: string }
 >;
+
+const SYMMETRIC_TYPES = new Set<RelationshipType>([
+  'coauthor',
+  'grant-collaborator',
+  'patent-coinventor',
+]);
 
 const args = process.argv.slice(2);
 const apply = args.includes('--apply');
@@ -25,7 +38,9 @@ const option = (flag: string) => {
   const index = args.indexOf(flag);
   return index >= 0 ? args[index + 1] : undefined;
 };
-const retiredArg = args.find((arg) => /^vp-\d{4,}$/.test(arg));
+const retiredArg = args.find(
+  (arg, index) => /^vp-\d{4,}$/.test(arg) && args[index - 1] !== '--into',
+);
 const keptArg = option('--into');
 const reasonArg = option('--reason');
 if (!retiredArg || !keptArg || !/^vp-\d{4,}$/.test(keptArg) || !reasonArg) {
@@ -36,6 +51,9 @@ if (!retiredArg || !keptArg || !/^vp-\d{4,}$/.test(keptArg) || !reasonArg) {
 const retired: string = retiredArg;
 const kept: string = keptArg;
 const reason: string = reasonArg;
+if (retired === kept) {
+  throw new Error(`retired and kept IDs must differ (both were ${retired})`);
+}
 if (Number(kept.slice(3)) > Number(retired.slice(3))) {
   console.warn(
     `warning: keeping the newer id ${kept}; keep the older id unless it is itself retired.`,
@@ -107,8 +125,45 @@ function rename(value: unknown): unknown {
   return value;
 }
 
+function rewriteRelationshipsDatabase(db: RelationshipDatabase): RelationshipDatabase {
+  const rewrittenEdges: AcademicRelationship[] = [];
+  const seenEdgeIds = new Set<string>();
+  for (const rel of db.relationships) {
+    let sourceId = rel.sourceId === retired ? kept : rel.sourceId;
+    let targetId = rel.targetId === retired ? kept : rel.targetId;
+    if (sourceId === targetId) continue; // drop self-loop after merging two IDs of the same person
+    if (SYMMETRIC_TYPES.has(rel.type) && sourceId.localeCompare(targetId) > 0) {
+      [sourceId, targetId] = [targetId, sourceId];
+    }
+    const id = relationshipId(rel.type, sourceId, targetId);
+    if (seenEdgeIds.has(id)) continue;
+    seenEdgeIds.add(id);
+    rewrittenEdges.push({ ...rel, id, sourceId, targetId });
+  }
+  const rewrittenExternal: ExternalConnection[] | undefined = db.external
+    ? (() => {
+        const out: ExternalConnection[] = [];
+        const seenKeys = new Set<string>();
+        for (const ext of db.external) {
+          const personId = ext.personId === retired ? kept : ext.personId;
+          const key = `${personId}|${ext.type}|${ext.role}|${ext.name.trim().toLowerCase()}`;
+          if (seenKeys.has(key)) continue;
+          seenKeys.add(key);
+          out.push({ ...ext, personId });
+        }
+        return out;
+      })()
+    : undefined;
+  return {
+    ...db,
+    relationships: rewrittenEdges,
+    ...(rewrittenExternal !== undefined ? { external: rewrittenExternal } : {}),
+  };
+}
+
+const relationshipsFile = resolve('public/relationships.json');
 const files = [
-  resolve('public/relationships.json'),
+  relationshipsFile,
   ...(await readdir('maintenance'))
     .filter((file) => file.endsWith('.json') && file !== 'retired-ids.json')
     .map((file) => resolve('maintenance', file)),
@@ -119,8 +174,11 @@ for (const file of files) {
   const text = await readFile(file, 'utf8');
   if (!text.includes(`"${retired}"`)) continue;
   const data = JSON.parse(text);
-  const both = text.includes(`"${kept}"`);
-  writes.push([file, `${JSON.stringify(rename(both ? drop(data) : data), null, 2)}\n`]);
+  const rewritten =
+    file === relationshipsFile
+      ? rewriteRelationshipsDatabase(data as RelationshipDatabase)
+      : rename(text.includes(`"${kept}"`) ? drop(data) : data);
+  writes.push([file, `${JSON.stringify(rewritten, null, 2)}\n`]);
   changed.push(file);
 }
 
@@ -133,6 +191,10 @@ if (restoring && !ledgersOnly) {
   writes.push([rosterFile, `${JSON.stringify(roster, null, 2)}\n`]);
 }
 delete retiredIds[kept];
+// Repoint any earlier retired IDs that redirected to `retired` so redirect chains never dangle.
+for (const record of Object.values(retiredIds)) {
+  if (record.replacedBy === retired) record.replacedBy = kept;
+}
 retiredIds[retired] = {
   replacedBy: kept,
   retiredAt: new Date().toISOString().slice(0, 10),

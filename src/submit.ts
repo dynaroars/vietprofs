@@ -2,6 +2,7 @@ import './style.css';
 import './submit.css';
 import { renderSeeAlso } from './see-also.ts';
 import {
+  displayName,
   FIELDS,
   fieldOf,
   INSTITUTION_TYPES,
@@ -13,7 +14,7 @@ import {
   type RosterEntry,
 } from './data.ts';
 import { isRequestableField, REQUESTABLE_FIELDS } from './missing-fields.ts';
-import { escapeHtml } from './utils.ts';
+import { escapeHtml, showToast } from './utils.ts';
 
 const SUBMISSION_EMAIL = 'root@roars.dev';
 const GITHUB_REPO = 'dynaroars/vietprofs';
@@ -214,7 +215,7 @@ function renderShell() {
             <div class="form-section">
               <label for="portraitSource">Profile picture URL</label>
               <div id="portrait-preview" class="portrait-preview" hidden>
-                <img id="portrait-preview-image" src="" alt="Existing profile picture" width="96" height="120" />
+                <img id="portrait-preview-image" alt="Existing profile picture" width="96" height="120" />
                 <span>Existing picture</span>
               </div>
               <input id="portraitSource" name="portraitSource" type="url" placeholder="https://… (official institutional or personal profile image)" />
@@ -355,6 +356,9 @@ function renderShell() {
   `;
 }
 
+const MAX_MAILTO_URL_LENGTH = 1900;
+const MAX_GITHUB_URL_LENGTH = 7500;
+
 function buildEmailUrl(title: string, body: string): string {
   return `mailto:${SUBMISSION_EMAIL}?subject=${encodeURIComponent(title)}&body=${encodeURIComponent(body)}`;
 }
@@ -362,6 +366,47 @@ function buildEmailUrl(title: string, body: string): string {
 function buildGithubIssueUrl(title: string, body: string): string {
   const params = new URLSearchParams({ title, body });
   return `https://github.com/${GITHUB_REPO}/issues/new?${params.toString()}`;
+}
+
+function openSubmission(viaGithub: boolean, title: string, body: string): void {
+  const build = viaGithub ? buildGithubIssueUrl : buildEmailUrl;
+  const maxLength = viaGithub ? MAX_GITHUB_URL_LENGTH : MAX_MAILTO_URL_LENGTH;
+  let url = build(title, body);
+  if (url.length > maxLength) {
+    const notice =
+      '\n\n[Submission text was too long for a URL and has been copied to your clipboard — please paste the full text here.]';
+    let truncated = body;
+    while (truncated.length > 0 && build(title, truncated + notice).length > maxLength) {
+      truncated = truncated.slice(0, Math.floor(truncated.length * 0.75));
+    }
+    url = build(title, truncated + notice);
+    if (navigator.clipboard?.writeText) {
+      navigator.clipboard
+        .writeText(body)
+        .then(() =>
+          showToast(
+            'Submission is long for a link — full text copied to your clipboard so you can paste it.',
+            5000,
+          ),
+        )
+        .catch(() =>
+          showToast(
+            'Submission is too long for a link; please copy your notes and paste them into the message.',
+            5000,
+          ),
+        );
+    } else {
+      showToast(
+        'Submission is too long for a link; please copy your notes and paste them into the message.',
+        5000,
+      );
+    }
+  }
+  if (viaGithub) {
+    window.open(url, '_blank', 'noopener,noreferrer');
+  } else {
+    window.location.href = url;
+  }
 }
 
 const FIELD_LABELS: Partial<Record<keyof SubmissionDraft, string>> = {
@@ -423,10 +468,11 @@ function buildNewEntryBody(entry: SubmissionDraft, notes: string, self: boolean)
 // The bulk path intentionally does not parse or structure the pasted text. Keeping it raw lets
 // the maintainer distinguish fields the submitter actually asserted (direct) from details found
 // later while researching the submission.
-function buildBulkSubmissionBody(bulkText: string, entry: SubmissionDraft): string {
+function buildBulkSubmissionBody(bulkText: string, entry: SubmissionDraft, self: boolean): string {
   const lines = [
     'Request: New entry submission',
     'Direct update: yes',
+    ...submitterLines(self),
     '',
     'Submitted information:',
     bulkText,
@@ -570,10 +616,11 @@ function populateEntry(form: SubmitForm, entry: RosterEntry): void {
   form.mdInstitution.value = entry.mdInstitution ?? '';
   form.researchAreas.value = entry.researchAreas ? entry.researchAreas.join(', ') : '';
   const trackValue = entry.track ?? '';
-  const radio = form.querySelector(
-    `input[name="track"][value="${trackValue}"]`,
-  ) as HTMLInputElement | null;
-  if (radio) radio.checked = true;
+  (form as unknown as HTMLFormElement)
+    .querySelectorAll<HTMLInputElement>('input[name="track"]')
+    .forEach((radio) => {
+      radio.checked = radio.value === trackValue;
+    });
 }
 
 // Profile pages link here with ?missing=phdYear,scholarUrl,… for the fields the entry lacks. Only
@@ -584,7 +631,7 @@ function highlightMissing(form: SubmitForm, entry: RosterEntry, requested: strin
     .filter(isRequestableField)
     .filter((field) => !entry[field]);
   if (!fields.length) return;
-  for (const field of fields) form[field]?.closest('.form-section')?.classList.add('field-missing');
+  for (const field of fields) form[field]?.classList.add('field-missing');
   const notice = byId('name-match-notice');
   notice.append(
     document.createElement('br'),
@@ -611,20 +658,61 @@ function findMatchedEntry(
   entriesById: Map<string, RosterEntry> | null,
   entriesByName: Map<string, RosterEntry> | null,
   name: string,
+  purpose: string,
 ): RosterEntry | undefined {
-  return (
-    entriesById?.get(form.dataset.editingId ?? '') ??
-    entriesByName?.get(name.toLocaleLowerCase().trim())
-  );
+  const byIdMatch = entriesById?.get(form.dataset.editingId ?? '');
+  if (byIdMatch) return byIdMatch;
+  // In Add mode, only treat a submission as an update when the user explicitly chose an existing
+  // suggestion (setting editingId); a new person can share a common name with an existing scholar.
+  if (purpose === 'add') return undefined;
+  return entriesByName?.get(name.toLocaleLowerCase().trim());
 }
 
-function clearAutoPopulatedEntry(form: SubmitForm): void {
-  const name = form.name.value;
-  form.reset();
-  form.name.value = name;
+const ENTRY_FIELD_NAMES = [
+  'profileUrl',
+  'vietnameseName',
+  'websiteUrl',
+  'scholarUrl',
+  'linkedinUrl',
+  'portraitSource',
+  'university',
+  'institutionType',
+  'city',
+  'state',
+  'country',
+  'department',
+  'field',
+  'rank',
+  'undergradYear',
+  'undergradInstitution',
+  'msInstitution',
+  'postdocInstitution',
+  'phdYear',
+  'phdInstitution',
+  'mdInstitution',
+  'researchAreas',
+] as const;
+
+function clearAutoPopulatedEntry(form: SubmitForm, { clearName = false } = {}): void {
+  if (clearName) form.name.value = '';
+  for (const fieldName of ENTRY_FIELD_NAMES) {
+    const control = form[fieldName];
+    if (control) {
+      control.value = '';
+      control.classList.remove('field-missing');
+      control.setCustomValidity('');
+    }
+  }
+  (form as unknown as HTMLFormElement)
+    .querySelectorAll<HTMLInputElement>('input[name="track"]')
+    .forEach((radio) => {
+      radio.checked = radio.defaultChecked;
+    });
   updatePortraitPreview(form, null);
   const optionalDetails = form.querySelector('.optional-group') as HTMLDetailsElement | null;
   if (optionalDetails) optionalDetails.open = false;
+  const notice = document.getElementById('name-match-notice');
+  if (notice) notice.hidden = true;
 }
 
 function getPurpose(): string {
@@ -643,7 +731,9 @@ function onSubmit(
   const form = e.target as unknown as SubmitForm;
   const purpose = getPurpose();
   const bulkText = form.bulkInput?.value.trim() ?? '';
-  const name = form.name.value.trim();
+  const requiredHidden = byId('required-section').hidden;
+  const name = requiredHidden ? '' : form.name.value.trim();
+  const viaGithub = (e.submitter as HTMLButtonElement | null)?.value === 'github';
 
   if (purpose === 'connection') {
     form.connectionPersonB.setCustomValidity('');
@@ -658,11 +748,7 @@ function onSubmit(
     form.connectionPersonB.setCustomValidity('');
     const title = `VietProfs connection: ${personA?.name ?? form.connectionPersonA.value} + ${personB?.name ?? form.connectionPersonB.value}`;
     const body = buildConnectionBody(form, entriesById);
-    if ((e.submitter as HTMLButtonElement | null)?.value === 'github') {
-      window.open(buildGithubIssueUrl(title, body), '_blank', 'noopener,noreferrer');
-    } else {
-      window.location.href = buildEmailUrl(title, body);
-    }
+    openSubmission(viaGithub, title, body);
     return;
   }
 
@@ -674,9 +760,28 @@ function onSubmit(
     return;
   }
   form.bulkInput?.setCustomValidity('');
+
+  if (purpose === 'add' && !bulkText && !requiredHidden && !form.profileUrl.value.trim()) {
+    form.profileUrl.setCustomValidity(
+      'Add an official profile or verification link for this person.',
+    );
+    form.profileUrl.reportValidity();
+    return;
+  }
+  form.profileUrl?.setCustomValidity('');
+
+  // Native reportValidity() cannot focus or display a message for an invalid control inside a
+  // collapsed <details>, so open Optional details first if it holds any invalid field.
+  const optionalDetails = byId<HTMLDetailsElement>('optional-details');
+  const firstInvalid = form.querySelector(':invalid');
+  if (firstInvalid && optionalDetails.contains(firstInvalid)) {
+    optionalDetails.open = true;
+  }
   if (!form.reportValidity()) return;
 
-  const matchedEntry = findMatchedEntry(form, entriesById, entriesByName, name);
+  const matchedEntry = requiredHidden
+    ? undefined
+    : findMatchedEntry(form, entriesById, entriesByName, name, purpose);
 
   const researchAreas = form.researchAreas.value
     ? form.researchAreas.value
@@ -687,7 +792,7 @@ function onSubmit(
 
   const entry: SubmissionDraft = {
     name,
-    profileUrl: form.profileUrl.value.trim(),
+    profileUrl: requiredHidden ? '' : form.profileUrl.value.trim(),
     vietnameseName: form.vietnameseName.value.trim() || undefined,
     websiteUrl: form.websiteUrl.value.trim() || undefined,
     scholarUrl: form.scholarUrl.value.trim() || undefined,
@@ -717,7 +822,7 @@ function onSubmit(
   let body;
   if (purpose === 'add' && bulkText) {
     title = name ? `VietProfs submission: ${name} + more` : 'VietProfs submission: new candidates';
-    body = buildBulkSubmissionBody(bulkText, entry);
+    body = buildBulkSubmissionBody(bulkText, entry, self);
   } else if (matchedEntry) {
     title = `VietProfs update: ${name}`;
     body = buildUpdateBody(matchedEntry, entry, bulkText, self);
@@ -726,11 +831,7 @@ function onSubmit(
     body = buildNewEntryBody(entry, bulkText, self);
   }
 
-  if ((e.submitter as HTMLButtonElement | null)?.value === 'github') {
-    window.open(buildGithubIssueUrl(title, body), '_blank', 'noopener,noreferrer');
-  } else {
-    window.location.href = buildEmailUrl(title, body);
-  }
+  openSubmission(viaGithub, title, body);
 }
 
 // Every id below is rendered unconditionally by this module's own shell, so a miss is a
@@ -741,7 +842,18 @@ function byId<T extends HTMLElement = HTMLElement>(id: string): T {
   return element as T;
 }
 
+function setSectionDisabled(section: HTMLElement, disabled: boolean): void {
+  section
+    .querySelectorAll<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>(
+      'input, textarea, select',
+    )
+    .forEach((input) => {
+      input.disabled = disabled;
+    });
+}
+
 function applyPurpose(purpose: string): void {
+  const form = document.getElementById('submit-form') as SubmitForm | null;
   const addModeSection = byId('add-mode-section');
   const optionalDetails = byId<HTMLDetailsElement>('optional-details');
   const connectionSection = byId('connection-section');
@@ -751,7 +863,7 @@ function applyPurpose(purpose: string): void {
   const bulkCriteria = byId('bulk-criteria');
   const bulkLabel = byId('bulkInput-label');
   const bulkInput = byId<HTMLTextAreaElement>('bulkInput');
-  for (const id of ['bulkInput', 'connectionPersonB', 'connectionWorks']) {
+  for (const id of ['bulkInput', 'profileUrl', 'connectionPersonB', 'connectionWorks']) {
     byId<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>(id).setCustomValidity('');
   }
   const bulkHelp = byId('add-mode-details-help');
@@ -760,14 +872,12 @@ function applyPurpose(purpose: string): void {
   const isAdd = purpose === 'add';
   const isConnection = purpose === 'connection';
   const isUpdate = !isAdd && !isConnection;
-  for (const section of [addModeSection, requiredSection, optionalDetails, connectionSection]) {
-    section
-      .querySelectorAll<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>(
-        'input, textarea, select',
-      )
-      .forEach((input) => {
-        input.disabled = section === connectionSection ? !isConnection : isConnection;
-      });
+  if (isAdd && form?.dataset.editingId) {
+    // Switching away from editing an existing entry into Add mode must not leak its prefilled
+    // fields or editingId into a new-candidate submission.
+    clearAutoPopulatedEntry(form, { clearName: true });
+    delete form.dataset.editingId;
+    requiredSection.classList.remove('expanded');
   }
   addModeSection.hidden = isConnection;
   // Updating an entry: identify it first (Required), then say what changed (Notes), then the
@@ -779,6 +889,10 @@ function applyPurpose(purpose: string): void {
   requiredSection.classList.toggle('single-entry-details', isAdd);
   requiredSection.hidden =
     isConnection || (isAdd && !requiredSection.classList.contains('expanded'));
+  setSectionDisabled(addModeSection, isConnection);
+  setSectionDisabled(optionalDetails, isConnection);
+  setSectionDisabled(connectionSection, !isConnection);
+  setSectionDisabled(requiredSection, requiredSection.hidden);
   requiredHeading.textContent = isAdd ? 'This person' : 'Required';
   requiredDescription.textContent = isAdd
     ? "You've filled in one person's full details directly, instead of pasting text above."
@@ -816,6 +930,7 @@ function initPurposeToggle() {
   detailsButton.addEventListener('click', () => {
     requiredSection.classList.add('expanded');
     requiredSection.hidden = false;
+    setSectionDisabled(requiredSection, false);
     byId<HTMLInputElement>('name').focus();
   });
   applyPurpose(getPurpose());
@@ -847,14 +962,24 @@ async function init() {
     const roster = await loadRoster();
     entriesByName = new Map(roster.map((entry) => [entry.name.toLocaleLowerCase(), entry]));
     entriesById = new Map(roster.map((entry) => [entry.id, entry]));
+    const displayNameCounts = new Map<string, number>();
+    for (const entry of roster) {
+      const key = displayName(entry.name).toLocaleLowerCase();
+      displayNameCounts.set(key, (displayNameCounts.get(key) ?? 0) + 1);
+    }
+    const sortedRoster = [...roster].sort(
+      (a, b) => a.name.localeCompare(b.name) || a.university.localeCompare(b.university),
+    );
     for (const fieldId of ['connectionPersonA', 'connectionPersonB']) {
       const select = byId<HTMLSelectElement>(fieldId);
-      for (const entry of roster) {
+      const fragment = document.createDocumentFragment();
+      for (const entry of sortedRoster) {
         const option = document.createElement('option');
         option.value = entry.id;
         option.textContent = `${entry.name} · ${entry.university} · ${entry.id}`;
-        select.append(option);
+        fragment.append(option);
       }
+      select.append(fragment);
     }
     byId<HTMLSelectElement>('connectionPersonB').addEventListener('change', (event) => {
       (event.currentTarget as HTMLSelectElement).setCustomValidity('');
@@ -893,7 +1018,7 @@ async function init() {
     function checkMatch(name: string) {
       const entry =
         entriesById?.get(form.dataset.editingId ?? '') ??
-        entriesByName?.get(name.toLocaleLowerCase().trim());
+        (getPurpose() !== 'add' ? entriesByName?.get(name.toLocaleLowerCase().trim()) : undefined);
       if (entry) {
         const profileUrl = `${import.meta.env.BASE_URL}${personPath(entry.id)}`;
         matchNotice.innerHTML = `Editing existing entry <strong>${escapeHtml(entry.id)}</strong> · <a href="${escapeHtml(profileUrl)}">View permanent profile</a><br><strong>${escapeHtml(entry.name)}</strong> · ${escapeHtml(entry.university)} · ${escapeHtml(entry.department)}. Details pre-filled for editing.`;
@@ -953,18 +1078,24 @@ async function init() {
 
     nameInput.addEventListener('input', () => {
       const query = nameInput.value.trim().toLocaleLowerCase();
+      // When editing a locked ?edit=<id> entry, let the user freely edit the name (including
+      // stripping an internal " - University" suffix) without hijacking or wiping the form.
+      if (lockedEditId && form.dataset.editingId === lockedEditId) {
+        checkMatch(query);
+        hideSuggestions();
+        return;
+      }
       const boundEntry = entriesById?.get(form.dataset.editingId ?? '');
-      if (
-        boundEntry &&
-        form.dataset.editingId !== lockedEditId &&
-        boundEntry.name.toLocaleLowerCase() !== query
-      ) {
+      if (boundEntry && boundEntry.name.toLocaleLowerCase() !== query) {
         clearAutoPopulatedEntry(form);
         delete form.dataset.editingId;
       }
       const entry = entriesByName?.get(query);
-      if (entry) {
-        populateEntry(form, entry);
+      const isUniqueDisplayName = (displayNameCounts.get(query) ?? 0) === 1;
+      if (entry && getPurpose() === 'update' && isUniqueDisplayName) {
+        if (entry.id !== form.dataset.editingId) {
+          populateEntry(form, entry);
+        }
         checkMatch(query);
         hideSuggestions();
         return;
@@ -986,8 +1117,12 @@ async function init() {
       hideSuggestions();
     });
 
-    nameInput.addEventListener('blur', () => {
-      window.setTimeout(hideSuggestions, 150);
+    // Keep the listbox open when keyboard focus moves from #name onto a suggestion option.
+    const nameFieldSection = nameInput.closest('.form-section');
+    nameFieldSection?.addEventListener('focusout', (event) => {
+      const nextFocus = (event as FocusEvent).relatedTarget as Node | null;
+      if (nextFocus && nameFieldSection.contains(nextFocus)) return;
+      hideSuggestions();
     });
   } catch {
     // If roster fails to load, form still works normally without auto-complete
