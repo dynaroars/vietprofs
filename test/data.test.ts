@@ -755,6 +755,97 @@ test('a two-word name search does not match terms scattered across unrelated fie
   }
 });
 
+test('multi-word search matches on word boundaries instead of mid-word substrings or field joins', () => {
+  const sonLe = filterRoster(roster, { query: 'son le', field: 'all', location: 'World' });
+  const sonLeNames = sonLe.map((p) => displayName(p.name));
+  assert.ok(sonLeNames.includes('Son Le'));
+  assert.ok(sonLeNames.includes('Son Bang Le'));
+  assert.equal(sonLeNames[0], 'Son Le', 'exact field matches rank ahead of longer names');
+  // Must not match mid-word substrings like Clemson, Jacksonville, Emerson College,
+  // Annandale-on-Hudson, Linh Le Thompson, or Chau Le Neason.
+  assert.ok(
+    sonLe.every((p) => !/clemson|jacksonville|emerson/i.test(`${p.university} ${p.city ?? ''}`)),
+    `Unexpected non-name match for "son le": ${sonLe.map((p) => `${p.name} (${p.university})`).join(', ')}`,
+  );
+  assert.ok(
+    !sonLeNames.includes('Linh Le Thompson') && !sonLeNames.includes('Chau Le Neason'),
+    'must not match "son" inside Thompson/Neason',
+  );
+
+  // Scoped name search enforces the same word-boundary rule and also matches Vietnamese order.
+  const scopedSonLe = filterRoster(roster, {
+    query: 'son le',
+    searchScope: 'name',
+    location: 'World',
+  });
+  assert.ok(scopedSonLe.some((p) => displayName(p.name) === 'Son Le'));
+  assert.ok(!scopedSonLe.some((p) => displayName(p.name) === 'Linh Le Thompson'));
+  const scopedViSonLe = filterRoster(roster, {
+    query: 'Lê Sơn',
+    searchScope: 'name',
+    location: 'World',
+  });
+  assert.ok(scopedViSonLe.some((p) => displayName(p.name) === 'Son Le'));
+
+  // "an le" must not match "Tuan Le", cross-field joins ("An Huynh" + "Leeds"), or
+  // "and learning" / "electrical and ...".
+  const sample: Roster = [
+    {
+      ...roster[0],
+      id: 'vp-90001',
+      name: 'An Le',
+      vietnameseName: 'Lê An',
+      university: 'Example University',
+      city: 'Boston',
+      department: 'Mathematics',
+      researchAreas: ['Algebra'],
+    },
+    {
+      ...roster[0],
+      id: 'vp-90002',
+      name: 'Tuan Le',
+      vietnameseName: 'Lê Tuấn',
+      university: 'Example University',
+      city: 'Boston',
+      department: 'Electrical and Computer Engineering',
+      researchAreas: ['Machine Learning'],
+    },
+    {
+      ...roster[0],
+      id: 'vp-90003',
+      name: 'An Huynh',
+      vietnameseName: 'Huỳnh An',
+      university: 'Leeds Beckett University',
+      city: 'Leeds',
+      department: 'Education',
+      researchAreas: ['Learning Analytics'],
+    },
+    {
+      ...roster[0],
+      id: 'vp-90004',
+      name: 'Son Tran',
+      vietnameseName: 'Trần Sơn',
+      university: 'Clemson University',
+      city: 'Jacksonville',
+      department: 'Computer Science',
+      researchAreas: ['Machine Learning'],
+    },
+  ];
+  assert.deepEqual(
+    filterRoster(sample, { query: 'an le', location: 'World' }).map((p) => p.id),
+    ['vp-90001'],
+  );
+  assert.deepEqual(
+    filterRoster(sample, { query: 'son le', location: 'World' }).map((p) => p.id),
+    [],
+  );
+  // Multi-word abbreviation fallback still works when no whole-word match exists.
+  assert.deepEqual(
+    filterRoster(sample, { query: 'comp sci', location: 'World' }).map((p) => p.id),
+    ['vp-90004'],
+  );
+});
+
 test('filterRoster narrows by track and "all" leaves it unfiltered', () => {
   const tenureLine = filterRoster(roster, { query: '', field: 'all', track: 'Tenure-line' });
   assert.ok(tenureLine.length > 0);
