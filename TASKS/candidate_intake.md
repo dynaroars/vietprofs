@@ -104,7 +104,7 @@ research:
 - **Awards/honors:** any awards, fellowships, or honors meeting the roster's honors bar (see
   memory: conference distinguished/best-paper awards do not qualify; test-of-time/most-influential
   awards do) with `name`, `year`, `organization`, and `source` URL for each.
-- **Degrees/history:** `phdInstitution`/`phdYear`, `msInstitution`, `mdInstitution`,
+- **Degrees/history:** `phdInstitution`/`phdYear`/`phdAdvisors`, `msInstitution`, `mdInstitution`,
   `undergradInstitution`/`undergradYear`, and a completed `postdocInstitution` where findable.
 - Cite a source URL for every fact gathered. Do not invent or infer facts not backed by a source.
 

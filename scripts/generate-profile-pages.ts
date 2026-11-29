@@ -43,7 +43,6 @@ import {
 } from '../src/i18n-vi.ts';
 import {
   connectionsFor,
-  externalConnectionsFor,
   validateRelationshipDatabase,
   type RelationshipDatabase,
 } from '../src/relationships.ts';
@@ -390,22 +389,6 @@ function profilePage(
       `<a class="connection-person" href="../${personPath(other.id)}">${escapeHtml(displayName(other.name))}</a>`,
       label,
       relationship.sources,
-    );
-  }
-  for (const { connection, label } of externalConnectionsFor(person.id, relationships)) {
-    const name = escapeHtml(connection.name);
-    const nameHtml = connection.url
-      ? `<a class="connection-person connection-external" href="${escapeHtml(connection.url)}" target="_blank" rel="noopener noreferrer">${name}</a>`
-      : `<span class="connection-person connection-external">${name}</span>`;
-    const affiliation = connection.affiliation
-      ? ` <span class="connection-affiliation">· ${escapeHtml(connection.affiliation)}</span>`
-      : '';
-    addItem(
-      `external:${connection.name.trim().toLowerCase()}`,
-      connection.name,
-      nameHtml + affiliation,
-      label,
-      connection.sources,
     );
   }
   const connectionItems = [...items.values()].sort(

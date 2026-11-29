@@ -85,6 +85,9 @@
     "directFields": [
       "portrait",
       "portraitSource"
+    ],
+    "phdAdvisors": [
+      "My Thai"
     ]
   },
   {
@@ -570,7 +573,10 @@
     ],
     "portrait": "portraits/018-khoa-luu-university-of-arkansas.webp",
     "portraitSource": "https://campusdata.uark.edu/resources/images/FacultyStaffProfile/khoaluu.jpg",
-    "websiteUrl": "https://uark-cviu.github.io/"
+    "websiteUrl": "https://uark-cviu.github.io/",
+    "phdAdvisors": [
+      "Tien D. Bui"
+    ]
   },
   {
     "id": "vp-0019",
@@ -838,7 +844,10 @@
     "undergradYear": 2009,
     "portrait": "portraits/026-anh-nguyen-university-of-montana-university-of-montana.webp",
     "portraitSource": "https://umimpact.umt.edu/files-asset/36656872/Nguyen_Anh.jpg/",
-    "msInstitution": "Chonnam National University"
+    "msInstitution": "Chonnam National University",
+    "phdAdvisors": [
+      "Tam Vu"
+    ]
   },
   {
     "id": "vp-0027",
@@ -930,7 +939,10 @@
     ],
     "portrait": "portraits/029-nam-nguyen-towson-university.webp",
     "portraitSource": "https://www.towson.edu/images/headshots/nguyen-nam.jpg",
-    "websiteUrl": "https://tigerweb.towson.edu/npnguyen/"
+    "websiteUrl": "https://tigerweb.towson.edu/npnguyen/",
+    "phdAdvisors": [
+      "My Thai"
+    ]
   },
   {
     "id": "vp-0030",
@@ -1296,7 +1308,10 @@
       }
     ],
     "portrait": "portraits/039-vp-phuc-nguyen-university-of-massachusetts-amherst.webp",
-    "portraitSource": "https://people.cs.umass.edu/~phuc/images/VP_2026.jpeg"
+    "portraitSource": "https://people.cs.umass.edu/~phuc/images/VP_2026.jpeg",
+    "phdAdvisors": [
+      "Tam Vu"
+    ]
   },
   {
     "id": "vp-0040",
@@ -2186,6 +2201,9 @@
     "websiteUrl": "https://people.math.osu.edu/nguyen.1261/",
     "directFields": [
       "honors"
+    ],
+    "phdAdvisors": [
+      "Van H. Vu"
     ]
   },
   {
@@ -2903,6 +2921,9 @@
     "department": "Electrical and Computer Engineering",
     "rank": "Associate Professor",
     "phdYear": 2013,
+    "phdAdvisors": [
+      "Rama Chellappa"
+    ],
     "phdInstitution": "University of Maryland, College Park",
     "country": "United States",
     "portrait": "portraits/081-hien-van-nguyen-university-of-houston.webp",
@@ -2994,7 +3015,10 @@
       }
     ],
     "portrait": "portraits/083-trac-d-tran-johns-hopkins-university.webp",
-    "portraitSource": "https://engineering.jhu.edu/ece/wp-content/uploads/2021/06/trac-tran-1-300x300.jpeg"
+    "portraitSource": "https://engineering.jhu.edu/ece/wp-content/uploads/2021/06/trac-tran-1-300x300.jpeg",
+    "phdAdvisors": [
+      "Truong Q. Nguyen"
+    ]
   },
   {
     "id": "vp-0084",
@@ -3192,6 +3216,10 @@
     "department": "Chemistry",
     "rank": "Professor",
     "phdYear": 1995,
+    "phdAdvisors": [
+      "Nathan S. Lewis",
+      "Robert H. Grubbs"
+    ],
     "phdInstitution": "California Institute of Technology",
     "country": "United States",
     "portrait": "portraits/086-sonbinh-t-nguyen-northwestern-university.webp",
@@ -3737,7 +3765,10 @@
     ],
     "portrait": "portraits/099-nhat-ho-the-university-of-texas-at-austin.webp",
     "portraitSource": "https://directory.cns.utexas.edu/sites/default/files/2023-01/21SDS_Profilepage_Faculty_Ho_1-1_2400X2400.png",
-    "websiteUrl": "https://nhatptnk8912.github.io/"
+    "websiteUrl": "https://nhatptnk8912.github.io/",
+    "phdAdvisors": [
+      "XuanLong Nguyen"
+    ]
   },
   {
     "id": "vp-0101",
@@ -6415,7 +6446,10 @@
     "portrait": "portraits/185-linh-thuy-nguyen-university-of-washington.webp",
     "portraitSource": "https://aes.washington.edu/sites/aes/files/styles/portrait/public/profile-images/Linh_BW-1-of-2-2.png?h=e976bb19&itok=hQ145eYn",
     "websiteUrl": "https://www.linhthuynguyen.com/",
-    "linkedinUrl": "https://www.linkedin.com/in/linh-thuy-nguyen/"
+    "linkedinUrl": "https://www.linkedin.com/in/linh-thuy-nguyen/",
+    "phdAdvisors": [
+      "Yen Le Espiritu"
+    ]
   },
   {
     "id": "vp-0185",
@@ -6752,7 +6786,10 @@
     "portrait": "portraits/194-thuy-vo-dang-university-of-california-los-angeles.webp",
     "portraitSource": "https://seis.ucla.edu/wp-content/uploads/2024/01/Headshot_ThuyVoDang-1500px.webp",
     "websiteUrl": "https://www.thuyvodang.com/home",
-    "msInstitution": "University of California, San Diego"
+    "msInstitution": "University of California, San Diego",
+    "phdAdvisors": [
+      "Yen Le Espiritu"
+    ]
   },
   {
     "id": "vp-0194",
@@ -7419,7 +7456,10 @@
     "country": "United States",
     "portrait": "portraits/211-oanh-nguyen-brown-university.webp",
     "portraitSource": "https://appliedmath.brown.edu/sites/default/files/styles/portrait_classic_xsml/public/2024-07/Oanh%20%281%29.jpg?h=2b996e73&itok=nZZOjj7l",
-    "websiteUrl": "https://sites.google.com/view/oanh-nguyen/home"
+    "websiteUrl": "https://sites.google.com/view/oanh-nguyen/home",
+    "phdAdvisors": [
+      "Van H. Vu"
+    ]
   },
   {
     "id": "vp-0210",
@@ -8959,7 +8999,10 @@
     "country": "United States",
     "portrait": "portraits/269-tung-thanh-nguyen-texas-a-m-university.webp",
     "portraitSource": "https://engineering.tamu.edu/cse/_files/_images/_profile-images/nguyen-tung-profilepic-5sep23.jpg",
-    "websiteUrl": "https://sites.google.com/site/tungisu"
+    "websiteUrl": "https://sites.google.com/site/tungisu",
+    "phdAdvisors": [
+      "Tien Nguyen"
+    ]
   },
   {
     "id": "vp-0268",
@@ -9879,7 +9922,10 @@
     "portrait": "portraits/306-thanh-thai-nguyen-university-of-dayton.webp",
     "portraitSource": "https://udayton.edu/directory/artssciences/mathematics/images/nguyen-thanh-thai-2025.jpg",
     "websiteUrl": "https://sites.google.com/view/thainguyenmath/home",
-    "postdocInstitution": "McMaster University"
+    "postdocInstitution": "McMaster University",
+    "phdAdvisors": [
+      "Huy Tai Ha"
+    ]
   },
   {
     "id": "vp-0303",
@@ -15309,7 +15355,11 @@
     "websiteUrl": "https://www.phan-lab.com/",
     "msInstitution": "The University of Tokyo",
     "postdocInstitution": "Northwestern University",
-    "undergradYear": 2011
+    "undergradYear": 2011,
+    "phdAdvisors": [
+      "Dzung Viet Dao",
+      "Nam-Trung Nguyen"
+    ]
   },
   {
     "id": "vp-0505",
@@ -15453,6 +15503,9 @@
     "department": "Department of Computer Science",
     "rank": "Assistant Professor",
     "phdYear": 2022,
+    "phdAdvisors": [
+      "Michalis Polychronakis"
+    ],
     "phdInstitution": "Stony Brook University",
     "portrait": "portraits/526-nguyen-phong-hoang-university-of-british-columbia.webp",
     "portraitSource": "https://www.cs.ubc.ca/sites/default/files/styles/profile_page/public/people/phong-circlejpeg-0.jpg?itok=nBjrYxv1",
@@ -15932,6 +15985,9 @@
     "department": "Computer Science and Networks",
     "rank": "Professor",
     "phdYear": 2005,
+    "phdAdvisors": [
+      "David Pointcheval"
+    ],
     "phdInstitution": "École Normale Supérieure",
     "portrait": "portraits/539-duong-hieu-phan-telecom-paris.webp",
     "portraitSource": "https://www.telecom-paris.fr/phan",
@@ -16315,6 +16371,9 @@
     "department": "School of Computing and Information Systems",
     "rank": "Senior Lecturer",
     "phdYear": 2018,
+    "phdAdvisors": [
+      "David Lo"
+    ],
     "phdInstitution": "Singapore Management University",
     "portrait": "portraits/186-xuan-bach-le-university-of-melbourne.webp",
     "portraitSource": "https://xuanbachle.github.io/Bach_Headshot_240_320.jpg",
@@ -17156,6 +17215,10 @@
     "department": "Department of Informatics",
     "rank": "Assistant Professor",
     "phdYear": 2021,
+    "phdAdvisors": [
+      "Dennis Hofheinz",
+      "Vadim Lyubashevsky"
+    ],
     "phdInstitution": "University of Bristol",
     "portrait": "portraits/211-ngoc-khanh-nguyen-king-s-college-london.webp",
     "portraitSource": "https://www.kcl.ac.uk/newimages/person-profile/2022b/khanh.x97c4087d.jpg",
@@ -17549,6 +17612,9 @@
     "department": "Department of Medical Biophysics",
     "rank": "Assistant Professor",
     "phdYear": 2018,
+    "phdAdvisors": [
+      "Connie Eaves"
+    ],
     "phdInstitution": "Utrecht University",
     "portrait": "portraits/602-long-nguyen-university-of-toronto.webp",
     "portraitSource": "https://medbio.utoronto.ca/sites/default/files/styles/square_1_1_3000/public/assets/faculty/image/Nguyen.jpg?itok=KxjaUMap"
@@ -18693,6 +18759,9 @@
       "Pattern Recognition"
     ],
     "phdYear": 2010,
+    "phdAdvisors": [
+      "Isabelle Debled-Rennesson"
+    ],
     "phdInstitution": "Université de Lorraine",
     "postdocInstitution": "Mines ParisTech and ENSTA ParisTech",
     "portrait": "portraits/240-thanh-phuong-nguyen-university-of-toulon.webp",
@@ -19000,6 +19069,9 @@
       "Formal Epistemology"
     ],
     "phdYear": 2016,
+    "phdAdvisors": [
+      "Roman Frigg"
+    ],
     "phdInstitution": "London School of Economics and Political Science",
     "honors": [
       {
@@ -19102,6 +19174,9 @@
       "Medical Education"
     ],
     "phdInstitution": "University of Toronto",
+    "phdAdvisors": [
+      "Anne Agur"
+    ],
     "portrait": "portraits/664-john-tran-university-of-toronto.webp",
     "portraitSource": "https://www.surgery.utoronto.ca/sites/default/files/styles/square_1_1_3000/public/assets/faculty/image/JT%20Headshot%202024.jpg?itok=cFl_s5CH",
     "scholarUrl": "https://scholar.google.com/citations?user=Xe4tTQIAAAAJ",
@@ -20704,7 +20779,10 @@
     "undergradInstitution": "Danang University of Science and Technology",
     "msInstitution": "Oregon State University",
     "undergradYear": 2013,
-    "websiteUrl": "https://sites.google.com/view/iphunglai/home"
+    "websiteUrl": "https://sites.google.com/view/iphunglai/home",
+    "phdAdvisors": [
+      "Hai Phan"
+    ]
   },
   {
     "id": "vp-0707",
@@ -21907,6 +21985,10 @@
     "undergradYear": 2021,
     "directFields": [
       "name"
+    ],
+    "phdAdvisors": [
+      "Xuan-Bach Le",
+      "Toby Murray"
     ]
   },
   {
@@ -25920,7 +26002,10 @@
     "directFields": [
       "name"
     ],
-    "msInstitution": "McMaster University"
+    "msInstitution": "McMaster University",
+    "phdAdvisors": [
+      "Anh T. Pham"
+    ]
   },
   {
     "id": "vp-0920",
@@ -26041,7 +26126,10 @@
     "postdocInstitution": "The University of Aizu",
     "portrait": "portraits/868-hoang-d-le-the-university-of-aizu.webp",
     "portraitSource": "https://u-aizu.ac.jp/upload/user/90154.jpg",
-    "linkedinUrl": "https://www.linkedin.com/in/hoang-le-6600421aa/"
+    "linkedinUrl": "https://www.linkedin.com/in/hoang-le-6600421aa/",
+    "phdAdvisors": [
+      "Anh T. Pham"
+    ]
   },
   {
     "id": "vp-0924",
@@ -32089,7 +32177,10 @@
     "portrait": "portraits/van-ly-nguyen-university-of-kansas.webp",
     "portraitSource": "https://people.eecs.ku.edu/~v532n390/Van-Ly-Nguyen-wb.png",
     "linkedinUrl": "https://www.linkedin.com/in/university-of-kansas-department-of-eecs-9002aa278/",
-    "vietnameseNameInferred": "Nguyễn Văn Lý"
+    "vietnameseNameInferred": "Nguyễn Văn Lý",
+    "phdAdvisors": [
+      "Duy H. N. Nguyen"
+    ]
   },
   {
     "id": "vp-1179",
@@ -32155,7 +32246,10 @@
     "undergradYear": 2015,
     "msInstitution": "University of Akron",
     "phdYear": 2023,
-    "vietnameseNameInferred": "Vũ N. Minh"
+    "vietnameseNameInferred": "Vũ N. Minh",
+    "phdAdvisors": [
+      "My Thai"
+    ]
   },
   {
     "id": "vp-1181",
@@ -33176,7 +33270,10 @@
     "undergradInstitution": "Ho Chi Minh City University of Technology",
     "undergradYear": 2006,
     "portrait": "portraits/1221-duc-anh-an-vo.webp",
-    "portraitSource": "https://staffprofile.unisq.edu.au/Profile/15729/photo"
+    "portraitSource": "https://staffprofile.unisq.edu.au/Profile/15729/photo",
+    "phdAdvisors": [
+      "Thanh Tran-Cong"
+    ]
   },
   {
     "id": "vp-1222",
@@ -38055,7 +38152,11 @@
       "Wearable Electronics",
       "Semiconductor Technology"
     ],
-    "websiteUrl": "https://dinh-lab.com/"
+    "websiteUrl": "https://dinh-lab.com/",
+    "phdAdvisors": [
+      "Dzung Viet Dao",
+      "Nam-Trung Nguyen"
+    ]
   },
   {
     "id": "vp-1423",
@@ -39099,7 +39200,10 @@
     ],
     "websiteUrl": "http://faculty.ung.edu/ttkieu/",
     "portrait": "portraits/vp-1465-thinh-kieu.webp",
-    "portraitSource": "https://ung.edu/directory/_uploads/images/profile/kieu-thinh.jpg"
+    "portraitSource": "https://ung.edu/directory/_uploads/images/profile/kieu-thinh.jpg",
+    "phdAdvisors": [
+      "Luan Hoang"
+    ]
   },
   {
     "id": "vp-1466",
@@ -39931,7 +40035,10 @@
     ],
     "websiteUrl": "https://viethh.github.io/",
     "phdYear": 2013,
-    "vietnameseNameInferred": "Huỳnh Việt"
+    "vietnameseNameInferred": "Huỳnh Việt",
+    "phdAdvisors": [
+      "Dinh Phung"
+    ]
   },
   {
     "id": "vp-1502",
@@ -41144,6 +41251,10 @@
     "track": "Tenure-line",
     "phdInstitution": "Université François-Rabelais, Tours",
     "phdYear": 2012,
+    "phdAdvisors": [
+      "Laurent Véron",
+      "Michèle Grillot"
+    ],
     "researchAreas": [
       "Nonlinear Partial Differential Equations",
       "Calculus of Variations",
@@ -41164,6 +41275,10 @@
     "track": "Tenure-line",
     "phdInstitution": "University of Bristol",
     "phdYear": 2020,
+    "phdAdvisors": [
+      "Mariano Scapin",
+      "Piotr Korczak"
+    ],
     "researchAreas": [
       "Empirical Banking",
       "Corporate Finance",
@@ -41486,6 +41601,10 @@
     "portraitSource": "https://research-information.bris.ac.uk/ws/files/431420859/2024_AI_upscaled_x2.jpeg",
     "phdInstitution": "University of Bristol",
     "phdYear": 2021,
+    "phdAdvisors": [
+      "Mark Lowenberg",
+      "Simon Neild"
+    ],
     "msInstitution": "University of Bristol",
     "postdocInstitution": "University of Bristol"
   },
@@ -41551,6 +41670,9 @@
     "track": "Tenure-line",
     "profileUrl": "https://ceae.ku.edu/people/dan-tran",
     "phdInstitution": "University of Colorado Boulder",
+    "phdAdvisors": [
+      "Keith Molenaar"
+    ],
     "msInstitution": "Georgia Institute of Technology",
     "undergradInstitution": "Hanoi University of Civil Engineering",
     "researchAreas": [
@@ -43162,7 +43284,10 @@
     "country": "United States",
     "portrait": "portraits/vp-1674-tam-nguyen-university-of-texas-at-arlington.webp",
     "portraitSource": "https://websites.uta.edu/knguyen/files/2020/01/IMG_2159-150x150.jpg",
-    "vietnameseNameInferred": "Nguyễn Tâm"
+    "vietnameseNameInferred": "Nguyễn Tâm",
+    "phdAdvisors": [
+      "Kytai Truong Nguyen"
+    ]
   },
   {
     "id": "vp-1675",
@@ -43472,6 +43597,10 @@
     "linkedinUrl": "https://www.linkedin.com/in/vucdinh/",
     "undergradInstitution": "University of Science, Vietnam National University Ho Chi Minh City",
     "phdInstitution": "Purdue University",
+    "phdAdvisors": [
+      "Ann Rundell",
+      "Greg Buzzard"
+    ],
     "postdocInstitution": "Fred Hutchinson Cancer Research Center",
     "directFields": [
       "name"
@@ -43530,6 +43659,10 @@
     "rank": "Assistant Professor",
     "scholarUrl": "https://scholar.google.com/citations?user=dhtOatgAAAAJ&hl=en",
     "phdInstitution": "Wayne State University",
+    "phdAdvisors": [
+      "Boris S. Mordukhovich",
+      "Pham Duy Khanh"
+    ],
     "confirmed": false,
     "directFields": [
       "name"
@@ -43607,6 +43740,9 @@
     "scholarUrl": "https://scholar.google.com/citations?user=x3gooH4AAAAJ",
     "phdInstitution": "University of Chicago",
     "phdYear": 2020,
+    "phdAdvisors": [
+      "Kazuya Kato"
+    ],
     "undergradInstitution": "Vietnam National University",
     "postdocInstitution": "Western University",
     "portrait": "portraits/vp-1696-tung-t-nguyen.webp",
@@ -44409,7 +44545,10 @@
     "postdocInstitution": "University of Wisconsin-Madison",
     "portraitSource": "https://math.sjtu.edu.cn/Public/Upload/worker/3759/1760929073_2041201453.jpg",
     "portrait": "portraits/vp-1730-trinh-tien-nguyen.webp",
-    "vietnameseNameInferred": "Nguyễn Tiến Trinh"
+    "vietnameseNameInferred": "Nguyễn Tiến Trinh",
+    "phdAdvisors": [
+      "Toan T. Nguyen"
+    ]
   },
   {
     "id": "vp-1731",
@@ -44552,7 +44691,10 @@
     "phdYear": 2021,
     "portrait": "portraits/vp-1736-quan-nguyen.webp",
     "portraitSource": "https://profiles.uts.edu.au/quan.nguyen-1/thumbnail",
-    "vietnameseNameInferred": "Nguyễn Quân"
+    "vietnameseNameInferred": "Nguyễn Quân",
+    "phdAdvisors": [
+      "Dzung Viet Dao"
+    ]
   },
   {
     "id": "vp-1737",
@@ -46101,7 +46243,10 @@
     "portraitSource": "https://scholar.googleusercontent.com/citations?view_op=medium_photo&user=VU9CuVkAAAAJ&citpid=21",
     "vietnameseNameInferred": "Nguyễn Tuấn-Khoa",
     "phdInstitution": "Griffith University",
-    "phdYear": 2018
+    "phdYear": 2018,
+    "phdAdvisors": [
+      "Dzung Viet Dao"
+    ]
   },
   {
     "id": "vp-1805",
@@ -46354,6 +46499,10 @@
     "vietnameseNameInferred": "Vũ Xuân-Sơn",
     "phdInstitution": "Umeå University",
     "phdYear": 2020,
+    "phdAdvisors": [
+      "Erik Elmroth",
+      "Lili Jiang"
+    ],
     "undergradInstitution": "VNU University of Engineering and Technology",
     "msInstitution": "Kyungpook National University"
   },
@@ -46875,6 +47024,9 @@
       "portrait",
       "portraitSource",
       "vietnameseName"
+    ],
+    "phdAdvisors": [
+      "Nhat Ho"
     ]
   },
   {
@@ -47919,6 +48071,9 @@
     "portraitSource": "https://pro.univ-lille.fr/fileadmin/_processed_/e/d/csm_viet_anh_nguyen_fd6f393e51.jpg",
     "phdInstitution": "Aix-Marseille University",
     "phdYear": 2001,
+    "phdAdvisors": [
+      "El Hassan Youssfi"
+    ],
     "undergradInstitution": "Vietnam National University, Hanoi",
     "undergradYear": 1995,
     "msInstitution": "Aix-Marseille University"
@@ -48559,6 +48714,10 @@
     "portraitSource": "https://portal.st-andrews.ac.uk/staff-photos/nttd/medium",
     "phdInstitution": "KU Leuven",
     "phdYear": 2018,
+    "phdAdvisors": [
+      "Patrick De Causmaecker",
+      "Thomas Stützle"
+    ],
     "msInstitution": "University of Science, Vietnam National University"
   },
   {
@@ -50855,6 +51014,9 @@
       "Approximate Inference"
     ],
     "phdInstitution": "University of Cambridge",
+    "phdAdvisors": [
+      "Richard Turner"
+    ],
     "portrait": "portraits/vp-2035-thang-bui.webp",
     "portraitSource": "https://researchportalplus.anu.edu.au/files-asset/146928966/image.jpg"
   },
@@ -50922,6 +51084,9 @@
     "portraitSource": "https://research.monash.edu/files-asset/789659965/250430_Edu_Portraits_1209_Kim_Dang_LowRes_Blue.jpg",
     "phdInstitution": "The University of Melbourne",
     "phdYear": 2014,
+    "phdAdvisors": [
+      "Russell Cross"
+    ],
     "undergradInstitution": "Vietnam National University, Hanoi",
     "undergradYear": 1996,
     "msInstitution": "The University of Melbourne"
@@ -52215,6 +52380,9 @@
     ],
     "phdInstitution": "Iowa State University",
     "phdYear": 2018,
+    "phdAdvisors": [
+      "Dan Nettleton"
+    ],
     "msInstitution": "Iowa State University",
     "undergradInstitution": "Vietnam National University",
     "undergradYear": 2007,
@@ -52326,6 +52494,9 @@
     ],
     "phdInstitution": "Australian National University",
     "phdYear": 2008,
+    "phdAdvisors": [
+      "Ben Andrews"
+    ],
     "portrait": "portraits/vp-2104-huy-the-nguyen.webp",
     "portraitSource": "https://www.qmul.ac.uk/maths/media/maths/people/staff-photos/Huy-Nguyen.jpg",
     "vietnameseNameInferred": "Nguyễn Thế Huy"
@@ -53845,7 +54016,10 @@
       "vietnameseName"
     ],
     "portrait": "portraits/vp-2170-nhat-pham.webp",
-    "portraitSource": "https://profiles-cardiff.imgix.net/attachments/7444?w=200&h=200&auto=format&crop=faces&fit=crop&q=90"
+    "portraitSource": "https://profiles-cardiff.imgix.net/attachments/7444?w=200&h=200&auto=format&crop=faces&fit=crop&q=90",
+    "phdAdvisors": [
+      "Tam Vu"
+    ]
   },
   {
     "id": "vp-2171",
@@ -54692,7 +54866,10 @@
     "phdYear": 2021,
     "undergradInstitution": "University of Science, Vietnam National University Ho Chi Minh City",
     "msInstitution": "Japan Advanced Institute of Science and Technology",
-    "postdocInstitution": "Japan Advanced Institute of Science and Technology"
+    "postdocInstitution": "Japan Advanced Institute of Science and Technology",
+    "phdAdvisors": [
+      "Van-Nam Huynh"
+    ]
   },
   {
     "id": "vp-2212",
@@ -54878,7 +55055,10 @@
     "portraitSource": "https://profiles.howard.edu/sites/profiles.howard.edu/files/styles/profile_square/public/2025-08/23-10-19_crop.jpg?h=c77999e4&itok=VOpeYo-y",
     "phdInstitution": "University of Chicago",
     "phdYear": 2020,
-    "postdocInstitution": "Massachusetts Institute of Technology"
+    "postdocInstitution": "Massachusetts Institute of Technology",
+    "phdAdvisors": [
+      "Bao Chau Ngo"
+    ]
   },
   {
     "id": "vp-2221",
@@ -65786,7 +65966,10 @@
     ],
     "phdInstitution": "The University of Aizu",
     "phdYear": 2017,
-    "postdocInstitution": "Korea Advanced Institute of Science and Technology"
+    "postdocInstitution": "Korea Advanced Institute of Science and Technology",
+    "phdAdvisors": [
+      "Anh T. Pham"
+    ]
   },
   {
     "id": "vp-2723",
@@ -69345,6 +69528,9 @@
     "undergradInstitution": "University of California, Davis",
     "phdInstitution": "Iowa State University",
     "phdYear": 2018,
+    "phdAdvisors": [
+      "Gordon J. Miller"
+    ],
     "postdocInstitution": "Max Planck Institute for Chemical Physics of Solids",
     "researchAreas": [
       "Solid State Chemistry",
@@ -73884,6 +74070,10 @@
     "websiteUrl": "https://erictnguyen.com/",
     "linkedinUrl": "https://www.linkedin.com/in/nguyenstanford",
     "phdInstitution": "Stanford University",
+    "phdAdvisors": [
+      "Christopher Ré",
+      "Stephen A. Baccus"
+    ],
     "undergradInstitution": "University of California, Berkeley",
     "undergradYear": 2007,
     "researchAreas": [
@@ -73933,6 +74123,10 @@
     "confirmed": false,
     "phdInstitution": "Saarland University",
     "phdYear": 2022,
+    "phdAdvisors": [
+      "Gerhard Weikum",
+      "Simon Razniewski"
+    ],
     "undergradInstitution": "VNU University of Engineering and Technology",
     "researchAreas": [
       "Knowledge graphs",
@@ -74078,6 +74272,10 @@
     "confirmed": false,
     "phdInstitution": "University of Houston",
     "phdYear": 2025,
+    "phdAdvisors": [
+      "Pranav Mantini",
+      "Shishir K. Shah"
+    ],
     "undergradInstitution": "Hanoi University of Science and Technology",
     "researchAreas": [
       "Generative AI",
@@ -74411,6 +74609,9 @@
     "scholarUrl": "https://scholar.google.com/citations?user=MIe6vYUAAAAJ",
     "confirmed": false,
     "phdInstitution": "University of Minnesota, Twin Cities",
+    "phdAdvisors": [
+      "Laura Gagliardi"
+    ],
     "undergradInstitution": "VNUHCM - University of Science",
     "researchAreas": [
       "AI for science",
@@ -74770,6 +74971,12 @@
     "profileUrl": "https://lphatnguyen.github.io/",
     "linkedinUrl": "https://www.linkedin.com/in/nguyen-luong-phat-025738105",
     "phdInstitution": "University of Tours",
+    "phdAdvisors": [
+      "Dominique Li",
+      "Donatello Conte",
+      "Julien Mille",
+      "Nicolas Ragot"
+    ],
     "msInstitution": "INSA Centre Val de Loire",
     "researchAreas": [
       "Multimodal large language models",
@@ -75206,6 +75413,9 @@
     "scholarUrl": "https://scholar.google.com/citations?user=3GO4yzMAAAAJ",
     "phdInstitution": "University of Southern California",
     "phdYear": 2017,
+    "phdAdvisors": [
+      "Krishna Nayak"
+    ],
     "msInstitution": "University of Southern California",
     "undergradInstitution": "Hanoi National University of Education",
     "undergradYear": 2007,
@@ -75303,6 +75513,10 @@
     "linkedinUrl": "https://www.linkedin.com/in/thang-nguyen-a4a04922",
     "phdInstitution": "University of Maryland, College Park",
     "phdYear": 2019,
+    "phdAdvisors": [
+      "Jordan Boyd-Graber",
+      "Philip Resnik"
+    ],
     "researchAreas": [
       "Natural language processing",
       "Machine learning",
@@ -75369,6 +75583,9 @@
     "profileUrl": "https://www.linkedin.com/in/jkhaitran",
     "linkedinUrl": "https://www.linkedin.com/in/jkhaitran",
     "phdInstitution": "Stony Brook University",
+    "phdAdvisors": [
+      "Lev R. Ginzburg"
+    ],
     "researchAreas": [
       "Quantitative ecology",
       "Plant growth modeling",
@@ -75515,6 +75732,10 @@
     "profileUrl": "https://www.linkedin.com/in/phong-nguyen-9104625b",
     "linkedinUrl": "https://www.linkedin.com/in/phong-nguyen-9104625b",
     "phdInstitution": "Kansas State University",
+    "phdAdvisors": [
+      "Placidus Amama",
+      "Vikas Berry"
+    ],
     "researchAreas": [
       "Plasma processing",
       "Semiconductor thin films",
@@ -75694,7 +75915,10 @@
       "Optical metrology"
     ],
     "phdInstitution": "Université Paris Cité",
-    "phdYear": 2021
+    "phdYear": 2021,
+    "phdAdvisors": [
+      "Matteo Barsuglia"
+    ]
   },
   {
     "id": "vp-3197",
@@ -75831,6 +76055,9 @@
     "portrait": "portraits/vp-3202-vy-ngoc-mai-nguyen.webp",
     "portraitSource": "https://caltechsites-prod-assets.resources.caltech.edu/leap/images/image_1.b9442c3e.width-425.jpg",
     "phdInstitution": "California Institute of Technology",
+    "phdAdvisors": [
+      "Rebecca M. Voorhees"
+    ],
     "researchAreas": [
       "Biochemistry",
       "Molecular biophysics",
@@ -75877,6 +76104,10 @@
     "profileUrl": "https://www.linkedin.com/in/khoi-nguyen-896a3b61",
     "linkedinUrl": "https://www.linkedin.com/in/khoi-nguyen-896a3b61",
     "phdInstitution": "New Mexico State University",
+    "phdAdvisors": [
+      "Enrico Pontelli",
+      "Son Tran"
+    ],
     "researchAreas": [
       "Efficient language models",
       "Language model pretraining",
@@ -75899,6 +76130,10 @@
     "profileUrl": "https://www.linkedin.com/in/thu-nguyen-38795a250",
     "linkedinUrl": "https://www.linkedin.com/in/thu-nguyen-38795a250",
     "phdInstitution": "Rutgers University",
+    "phdAdvisors": [
+      "Fuat E. Celik",
+      "George Tsilomelekis"
+    ],
     "researchAreas": [
       "Carbon dioxide capture",
       "Chemical separation processes",
@@ -76000,6 +76235,10 @@
     "linkedinUrl": "https://www.linkedin.com/in/kienduynguyen",
     "phdInstitution": "University of Amsterdam",
     "phdYear": 2026,
+    "phdAdvisors": [
+      "Cees G. M. Snoek",
+      "Martin R. Oswald"
+    ],
     "researchAreas": [
       "Multimodal learning",
       "Protein representation learning"
@@ -76024,6 +76263,9 @@
     "portraitSource": "https://duykien.net/static/92576b14519e060eea72ef038e01b616/869a6/Kien.jpg",
     "phdInstitution": "University of Southern California",
     "phdYear": 2021,
+    "phdAdvisors": [
+      "Cyrus Shahabi"
+    ],
     "msInstitution": "University of Southern California",
     "undergradInstitution": "Hanoi University of Science and Technology",
     "undergradYear": 2013,
@@ -76108,7 +76350,10 @@
       "Mathematical optimization",
       "Applied artificial intelligence"
     ],
-    "vietnameseNameInferred": "Nguyễn Quốc Hùng"
+    "vietnameseNameInferred": "Nguyễn Quốc Hùng",
+    "phdAdvisors": [
+      "Tuan Phung-Duc"
+    ]
   },
   {
     "id": "vp-3214",
@@ -76178,6 +76423,9 @@
     "portrait": "portraits/vp-3216-an-phi-nguyen.webp",
     "portraitSource": "https://meetings.ls2.ch/files/669/1725/an-phi-nguyen.jpg",
     "phdInstitution": "ETH Zurich",
+    "phdAdvisors": [
+      "Peter Bühlmann"
+    ],
     "msInstitution": "ETH Zurich",
     "undergradInstitution": "Politecnico di Milano",
     "researchAreas": [
@@ -76396,6 +76644,9 @@
     "portrait": "portraits/vp-3225-ba-hien-tran.webp",
     "portraitSource": "https://tranbahien.github.io/assets/img/prof_pic.jpg",
     "phdInstitution": "Sorbonne University",
+    "phdAdvisors": [
+      "Maurizio Filippone"
+    ],
     "researchAreas": [
       "Bayesian deep learning",
       "Efficient machine learning",
@@ -76443,6 +76694,9 @@
     "portraitSource": "https://static.wixstatic.com/media/327f0f_ca59f092de56425bb8b9eee095eea900~mv2.jpg",
     "phdInstitution": "University of Texas at Arlington",
     "phdYear": 2011,
+    "phdAdvisors": [
+      "Jian Yang"
+    ],
     "undergradInstitution": "Baylor University",
     "researchAreas": [
       "Citrate-based biomaterials",
@@ -76705,6 +76959,9 @@
     "profileUrl": "https://www.linkedin.com/in/eileen-hoang-563195208",
     "linkedinUrl": "https://www.linkedin.com/in/eileen-hoang-563195208",
     "phdInstitution": "Harvard University",
+    "phdAdvisors": [
+      "Brian B. Liau"
+    ],
     "undergradInstitution": "Swarthmore College",
     "researchAreas": [
       "Synthetic organic chemistry",
@@ -76804,6 +77061,9 @@
     "portraitSource": "https://dhcpower.com/assets/img/howie-nguyen.jpg",
     "phdInstitution": "University of California, Santa Barbara",
     "phdYear": 2024,
+    "phdAdvisors": [
+      "Raphaële Clément"
+    ],
     "undergradInstitution": "Georgetown University",
     "undergradYear": 2017,
     "researchAreas": [
@@ -77260,6 +77520,10 @@
     "portrait": "portraits/vp-3261-anh-n-thai.webp",
     "portraitSource": "https://anhthai1997.wordpress.com/wp-content/uploads/2024/02/img_5121-converted-2-edited.jpg",
     "phdInstitution": "Georgia Institute of Technology",
+    "phdAdvisors": [
+      "James M. Rehg",
+      "Judy Hoffman"
+    ],
     "msInstitution": "Georgia Institute of Technology",
     "undergradInstitution": "Georgia Institute of Technology",
     "researchAreas": [
@@ -77370,6 +77634,9 @@
     "portraitSource": "https://cdn.sanity.io/images/syk5spr9/production/7b767b151639c7fa6b69318df29c989827333f95-545x518.jpg",
     "phdInstitution": "University of Washington",
     "phdYear": 2020,
+    "phdAdvisors": [
+      "Mari Ostendorf"
+    ],
     "msInstitution": "Bucknell University",
     "undergradInstitution": "Bucknell University",
     "undergradYear": 2012,
@@ -77472,6 +77739,9 @@
     "profileUrl": "https://www.linkedin.com/in/nathandao1109",
     "linkedinUrl": "https://www.linkedin.com/in/nathandao1109",
     "phdInstitution": "Scripps Research",
+    "phdAdvisors": [
+      "Ryan A. Shenvi"
+    ],
     "undergradInstitution": "University of Victoria",
     "researchAreas": [
       "Organic synthesis",
@@ -77580,6 +77850,9 @@
     "portrait": "portraits/vp-3273-minh-duc-vo.webp",
     "portraitSource": "https://lava-workshop.github.io/vmduc.jpg",
     "phdInstitution": "The Graduate University for Advanced Studies (SOKENDAI)",
+    "phdAdvisors": [
+      "Akihiro Sugimoto"
+    ],
     "msInstitution": "University of Science, Vietnam National University Ho Chi Minh City",
     "undergradInstitution": "University of Science, Vietnam National University Ho Chi Minh City",
     "researchAreas": [
@@ -77667,6 +77940,10 @@
     "portraitSource": "https://duyvuleo.github.io/img/nav/vu.jpg",
     "phdInstitution": "University of Melbourne",
     "phdYear": 2019,
+    "phdAdvisors": [
+      "Reza Haffari",
+      "Trevor Cohn"
+    ],
     "msInstitution": "National University of Singapore",
     "researchAreas": [
       "Natural language processing",
@@ -77698,6 +77975,9 @@
     "profileUrl": "https://www.linkedin.com/in/duy-vu-b72b1282",
     "linkedinUrl": "https://www.linkedin.com/in/duy-vu-b72b1282",
     "phdInstitution": "Pennsylvania State University",
+    "phdAdvisors": [
+      "David R. Hunter"
+    ],
     "researchAreas": [
       "Statistical machine learning",
       "Natural language processing",
@@ -77776,6 +78056,10 @@
     "portraitSource": "https://www.jqi.umd.edu/static/3795289245dc18ffd6923ff404d21a46/09395/minh-tran.png",
     "phdInstitution": "University of Maryland, College Park",
     "phdYear": 2021,
+    "phdAdvisors": [
+      "Alexey Gorshkov",
+      "Jacob Taylor"
+    ],
     "researchAreas": [
       "Quantum information theory",
       "Quantum simulation",
@@ -77852,6 +78136,9 @@
     "portraitSource": "https://www.c2st.org/wp-content/uploads/2026/10/awardee-andy-vo.jpg",
     "phdInstitution": "University of Chicago",
     "phdYear": 2019,
+    "phdAdvisors": [
+      "Elizabeth McNally"
+    ],
     "msInstitution": "University of Chicago",
     "undergradInstitution": "University of Michigan",
     "researchAreas": [
@@ -78152,6 +78439,9 @@
     "linkedinUrl": "https://www.linkedin.com/in/manh-huynh-88b59242",
     "phdInstitution": "University of Colorado Denver",
     "phdYear": 2023,
+    "phdAdvisors": [
+      "Gita Alaghband"
+    ],
     "msInstitution": "Chonnam National University",
     "undergradInstitution": "Ho Chi Minh City University of Technology",
     "undergradYear": 2012,
@@ -78204,6 +78494,9 @@
     "profileUrl": "https://www.linkedin.com/in/derek-luong",
     "linkedinUrl": "https://www.linkedin.com/in/derek-luong",
     "phdInstitution": "University of Akron",
+    "phdAdvisors": [
+      "Matthew L. Becker"
+    ],
     "msInstitution": "Clark University",
     "undergradInstitution": "Clark University",
     "researchAreas": [
@@ -78834,7 +79127,10 @@
     "undergradYear": 2010,
     "profileUrl": "https://nlebang.github.io/cv/",
     "websiteUrl": "https://nlebang.github.io/",
-    "confirmed": false
+    "confirmed": false,
+    "phdAdvisors": [
+      "Tuyen V. Vu"
+    ]
   },
   {
     "id": "vp-3325",
@@ -79122,6 +79418,9 @@
     ],
     "phdInstitution": "The Graduate University for Advanced Studies (SOKENDAI)",
     "phdYear": 2015,
+    "phdAdvisors": [
+      "Isao Echizen"
+    ],
     "postdocInstitution": "National Institute of Informatics",
     "profileUrl": "https://sites.google.com/site/nshquoc/",
     "confirmed": false
@@ -79145,6 +79444,9 @@
     ],
     "phdInstitution": "Singapore Management University",
     "phdYear": 2020,
+    "phdAdvisors": [
+      "David Lo"
+    ],
     "msInstitution": "Konkuk University",
     "undergradInstitution": "Ho Chi Minh City University of Technology",
     "undergradYear": 2009,
@@ -86504,6 +86806,9 @@
     "portrait": "portraits/vp-3682-kien-lam-ung.webp",
     "portraitSource": "https://www.ipbs.fr/wp-content/uploads/2025/03/Lam_UNG_carre-300x300.jpg",
     "phdInstitution": "University of Montpellier",
+    "phdAdvisors": [
+      "Mickaël Blaise"
+    ],
     "postdocInstitution": "Aarhus University"
   },
   {
@@ -86524,6 +86829,9 @@
     "profileUrl": "https://www.imec-int.com/en/articles/bringing-sot-mram-technology-closer-last-level-cache-memory-specifications",
     "phdInstitution": "University of Grenoble Alpes",
     "phdYear": 2012,
+    "phdAdvisors": [
+      "Alain Marty"
+    ],
     "vietnameseNameInferred": "Nguyễn Văn Đại"
   },
   {
@@ -86678,7 +86986,10 @@
       "Complexity and Algorithms in Graphs"
     ],
     "profileUrl": "https://sites.google.com/view/tungtmai/",
-    "phdInstitution": "Georgia Institute of Technology"
+    "phdInstitution": "Georgia Institute of Technology",
+    "phdAdvisors": [
+      "Vijay Vazirani"
+    ]
   },
   {
     "id": "vp-3693",
@@ -86697,7 +87008,11 @@
     ],
     "profileUrl": "https://www.genethon.com/our-science/our-research-teams/progressive-dystrophies/",
     "phdInstitution": "Université Paris-Saclay",
-    "phdYear": 2021
+    "phdYear": 2021,
+    "phdAdvisors": [
+      "David Israeli",
+      "Isabelle Richard"
+    ]
   },
   {
     "id": "vp-3694",
@@ -86773,7 +87088,10 @@
     ],
     "profileUrl": "https://www.barkhauseninstitut.org/en/research/research-groups/wireless-connectivity",
     "phdInstitution": "Maynooth University",
-    "msInstitution": "University of Ulsan"
+    "msInstitution": "University of Ulsan",
+    "phdAdvisors": [
+      "Le-Nam Tran"
+    ]
   },
   {
     "id": "vp-3698",
@@ -86975,7 +87293,11 @@
     "portrait": "portraits/vp-3709-thuan-nguyen-pham-truong.webp",
     "portraitSource": "https://senergylab.cyu.fr/medias/photo/thuan-nguyen-pham-truong-150x150_1624007573045-jpg?ID_FICHE=38583",
     "phdInstitution": "Université Paris Cité",
-    "phdYear": 2018
+    "phdYear": 2018,
+    "phdAdvisors": [
+      "Hyacinthe Randriamahazaka",
+      "Jalal Ghilane"
+    ]
   },
   {
     "id": "vp-3710",
@@ -87052,7 +87374,11 @@
       "PAPR reduction in OFDM"
     ],
     "profileUrl": "https://www.telecom-paris.fr/fr/recherche/labos/traitement-information-ltci/equipes/circuits-systemes-communication",
-    "vietnameseNameInferred": "Phạm Đăng-Kiên Germain"
+    "vietnameseNameInferred": "Phạm Đăng-Kiên Germain",
+    "phdAdvisors": [
+      "Patricia Desgreys",
+      "Patrick Loumeau"
+    ]
   },
   {
     "id": "vp-3714",
@@ -87093,6 +87419,10 @@
     "portraitSource": "https://www.litem.univ-evry.fr/fileadmin/_processed_/4/e/csm_Photo_Luigi_Jesus_BASILE_752cbc6614.png",
     "phdInstitution": "University of Angers; ESSEC Business School",
     "phdYear": 2006,
+    "phdAdvisors": [
+      "Jean-Laurent Viviani",
+      "Peter Walton"
+    ],
     "msInstitution": "University of Angers"
   },
   {
@@ -87112,7 +87442,10 @@
     ],
     "profileUrl": "https://sites.google.com/view/hongphuong-dang",
     "phdInstitution": "Centrale Lille",
-    "phdYear": 2016
+    "phdYear": 2016,
+    "phdAdvisors": [
+      "Pierre Chainais"
+    ]
   },
   {
     "id": "vp-3717",
@@ -87175,6 +87508,10 @@
     "portraitSource": "https://economix.fr/uploads/source/photos/le-quang_5232.jpg?1.0",
     "phdInstitution": "Paris Nanterre University",
     "phdYear": 2019,
+    "phdAdvisors": [
+      "Camille Cornand",
+      "Laurence Scialom"
+    ],
     "msInstitution": "Paris Nanterre University; School for Advanced Studies in the Social Sciences"
   },
   {
@@ -87346,7 +87683,10 @@
     "profileUrl": "https://lcoms.univ-lorraine.fr/membre/le-minh",
     "vietnameseNameInferred": "Lê Minh Hoài",
     "phdInstitution": "University of Lorraine",
-    "phdYear": 2007
+    "phdYear": 2007,
+    "phdAdvisors": [
+      "Hoai An Le Thi"
+    ]
   },
   {
     "id": "vp-3731",
@@ -88020,7 +88360,10 @@
     "profileUrl": "https://www.jaist.ac.jp/english/areas/knowledge-science.html",
     "vietnameseNameInferred": "Hà Minh Quyết",
     "phdInstitution": "Japan Advanced Institute of Science and Technology",
-    "phdYear": 2023
+    "phdYear": 2023,
+    "phdAdvisors": [
+      "Hieu Chi Dam"
+    ]
   },
   {
     "id": "vp-3763",
@@ -111903,7 +112246,10 @@
     "undergradInstitution": "Hanoi University of Science and Technology",
     "undergradYear": 2014,
     "msInstitution": "University of Aizu",
-    "postdocInstitution": "University of Aizu"
+    "postdocInstitution": "University of Aizu",
+    "phdAdvisors": [
+      "Anh T. Pham"
+    ]
   },
   {
     "id": "vp-5072",
@@ -116895,7 +117241,11 @@
     ],
     "profileUrl": "https://www.clermont-sb.fr/en/professeur/pham-hoanh-son-nguyen/",
     "phdInstitution": "Université Jean Moulin Lyon 3",
-    "phdYear": 2010
+    "phdYear": 2010,
+    "phdAdvisors": [
+      "Alain-Charles Martinet",
+      "Tugrul Atamer"
+    ]
   },
   {
     "id": "vp-5355",
@@ -116934,7 +117284,11 @@
     ],
     "profileUrl": "https://liten.cea.fr/cea-tech/liten/Pages/CEA-Liten/HDR/PHAN-Hai-Trieu.aspx",
     "phdInstitution": "Université Grenoble Alpes",
-    "phdYear": 2010
+    "phdYear": 2010,
+    "phdAdvisors": [
+      "Nadia Caney",
+      "Philippe Marty"
+    ]
   },
   {
     "id": "vp-5357",
@@ -116982,7 +117336,11 @@
       "Mathematical Biology",
       "Mathematical Modelling"
     ],
-    "profileUrl": "https://www.idpoisson.fr/detail-membre/?cn=Thi+Quynh+Nga+Nguyen"
+    "profileUrl": "https://www.idpoisson.fr/detail-membre/?cn=Thi+Quynh+Nga+Nguyen",
+    "phdAdvisors": [
+      "Nicolas Vauchelet",
+      "Pierre-Alexandre Bliman"
+    ]
   },
   {
     "id": "vp-5360",
@@ -117001,7 +117359,10 @@
     ],
     "profileUrl": "https://imp-umr5223.cnrs.fr/directory/anh-vu-nguyen-le/?lang=en",
     "phdInstitution": "ESPCI Paris",
-    "phdYear": 2021
+    "phdYear": 2021,
+    "phdAdvisors": [
+      "Annie Colin"
+    ]
   },
   {
     "id": "vp-5361",
@@ -117017,7 +117378,10 @@
       "Food fermentation",
       "Microbial molecular biology"
     ],
-    "profileUrl": "https://institut-agro-dijon.fr/recherche/la-recherche-a-linstitut-agro-dijon/les-enseignants-chercheurs-dagrosup-dijon"
+    "profileUrl": "https://institut-agro-dijon.fr/recherche/la-recherche-a-linstitut-agro-dijon/les-enseignants-chercheurs-dagrosup-dijon",
+    "phdAdvisors": [
+      "Jean-François Cavin"
+    ]
   },
   {
     "id": "vp-5362",
@@ -117033,7 +117397,10 @@
       "Biomaterials",
       "Polymer chemistry"
     ],
-    "profileUrl": "https://lcmcp.science/annuaire/"
+    "profileUrl": "https://lcmcp.science/annuaire/",
+    "phdAdvisors": [
+      "Philippe Roger"
+    ]
   },
   {
     "id": "vp-5363",
@@ -117105,7 +117472,11 @@
     ],
     "profileUrl": "https://www.ecoles-idrac.com/recherche/enseignants-permanents-chercheurs",
     "phdInstitution": "Université de Rouen Normandie",
-    "phdYear": 2018
+    "phdYear": 2018,
+    "phdAdvisors": [
+      "Eric Rémy",
+      "Sébastien Damart"
+    ]
   },
   {
     "id": "vp-5367",
@@ -117422,7 +117793,11 @@
     "profileUrl": "https://lmv.math.cnrs.fr/laboratoire/annuaire/membres-du-laboratoire/",
     "websiteUrl": "https://nguyenkieuhieu.github.io/",
     "phdInstitution": "Université Paris 13",
-    "phdYear": 2019
+    "phdYear": 2019,
+    "phdAdvisors": [
+      "Laurent Fargues",
+      "Pascal Boyer"
+    ]
   },
   {
     "id": "vp-5384",
@@ -117656,7 +118031,10 @@
     ],
     "profileUrl": "https://canther.fr/fr/equipe-efficacite-et-resistance-aux-therapies-ciblees-anti-tumorales-2/2/",
     "phdInstitution": "Université des Sciences et Techniques de Lille I",
-    "phdYear": 1993
+    "phdYear": 1993,
+    "phdAdvisors": [
+      "André Capron"
+    ]
   },
   {
     "id": "vp-5396",
@@ -117694,7 +118072,12 @@
     ],
     "profileUrl": "https://ur-bia.angers-nantes.hub.inrae.fr/equipes-de-recherche/isd/membres-de-l-equipe/ha-phuong-ta",
     "phdInstitution": "University of Bordeaux 1",
-    "phdYear": 2011
+    "phdYear": 2011,
+    "phdAdvisors": [
+      "Laurent Servant",
+      "Matthieu Guirardel",
+      "Sophie Lecomte"
+    ]
   },
   {
     "id": "vp-5398",
@@ -117968,7 +118351,10 @@
     ],
     "profileUrl": "https://www.brooklyn.edu/college/school-of-humanities-and-social-sciences/",
     "websiteUrl": "https://www.alvinbui.com/",
-    "phdInstitution": "University of Washington"
+    "phdInstitution": "University of Washington",
+    "phdAdvisors": [
+      "Christoph Giebel"
+    ]
   },
   {
     "id": "vp-5413",
@@ -118299,7 +118685,10 @@
     ],
     "profileUrl": "https://www.westga.edu/profile.php?emp_id=90558",
     "phdInstitution": "Kansas State University",
-    "phdYear": 2011
+    "phdYear": 2011,
+    "phdAdvisors": [
+      "Alexander G. Ramm"
+    ]
   },
   {
     "id": "vp-5432",
@@ -118666,7 +119055,11 @@
       "Simultaneous Translation"
     ],
     "profileUrl": "https://hieuhoang.github.io/",
-    "phdInstitution": "University of Edinburgh"
+    "phdInstitution": "University of Edinburgh",
+    "phdAdvisors": [
+      "Miles Osborne",
+      "Philipp Koehn"
+    ]
   },
   {
     "id": "vp-5453",
@@ -118723,7 +119116,10 @@
     "profileUrl": "https://www.sandiego.edu/cas/neuroscience-cognition-behavior/faculty-and-staff/biography.php?profile_id=17360",
     "websiteUrl": "https://cocoa-lab-usd.netlify.app/",
     "phdInstitution": "Columbia University",
-    "phdYear": 2022
+    "phdYear": 2022,
+    "phdAdvisors": [
+      "Kevin Ochsner"
+    ]
   },
   {
     "id": "vp-5456",
@@ -118953,6 +119349,11 @@
     ],
     "phdInstitution": "Université Paris Dauphine-PSL",
     "phdYear": 2023,
+    "phdAdvisors": [
+      "Jamal Atif",
+      "Jérôme Lang",
+      "Nicolas Usunier"
+    ],
     "msInstitution": "University of Oxford",
     "undergradInstitution": "École Polytechnique",
     "profileUrl": "https://scholar.google.com/citations?user=u3QYKhkAAAAJ",
@@ -119101,6 +119502,10 @@
     "directFields": [
       "name",
       "vietnameseName"
+    ],
+    "phdAdvisors": [
+      "Xuan-Bach Le",
+      "Patanamon Thongtanunam"
     ]
   },
   {

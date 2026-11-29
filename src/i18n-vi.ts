@@ -143,12 +143,23 @@ export function rankVi(person: Pick<RosterEntry, 'track' | 'rank'>): string | un
   return base;
 }
 
+function phdLineVi(
+  person: RosterEntry,
+  withYear: (institution: string, year?: number) => string,
+): string | undefined {
+  const advisors = person.phdAdvisors?.length
+    ? `người hướng dẫn: ${person.phdAdvisors.join(', ')}`
+    : undefined;
+  if (!person.phdInstitution) return advisors && `Tiến sĩ, ${advisors}`;
+  return `Tiến sĩ: ${withYear(person.phdInstitution, person.phdYear)}${advisors ? ` (${advisors})` : ''}`;
+}
+
 export function educationVi(person: RosterEntry) {
   const withYear = (institution: string, year?: number) =>
     [displayUniversity(institution), year].filter(Boolean).join(', ');
   return [
     person.postdocInstitution && `Sau tiến sĩ: ${displayUniversity(person.postdocInstitution)}`,
-    person.phdInstitution && `Tiến sĩ: ${withYear(person.phdInstitution, person.phdYear)}`,
+    phdLineVi(person, withYear),
     person.msInstitution && `Thạc sĩ: ${displayUniversity(person.msInstitution)}`,
     person.mdInstitution && `Bác sĩ (MD): ${displayUniversity(person.mdInstitution)}`,
     person.undergradInstitution &&

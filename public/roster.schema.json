@@ -159,6 +159,15 @@
         "$ref": "#/$defs/year",
         "description": "PhD completion year"
       },
+      "phdAdvisors": {
+        "type": "array",
+        "minItems": 1,
+        "uniqueItems": true,
+        "items": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "description": "Doctoral advisors as the source names them (advisors on the roster are relationships instead)"
+      },
       "mdInstitution": {
         "$ref": "#/$defs/nonEmptyString",
         "description": "Medical degree institution"

@@ -90,7 +90,7 @@ For each deduplicated candidate, verify their current appointment live (`curl -s
 - **Required appointment evidence:** Official university or eligible public/nonprofit research-institute profile URL (`profileUrl`, HTTP 200), primary `department` (or research unit), `rank` (`Assistant Professor`, `Associate Professor`, `Professor`, `Lecturer`, `Senior Lecturer`, `Reader`, `Research Scientist`, `Senior Scientist`, `Principal Scientist`, `Staff Scientist`, etc.), `track` (`Tenure-line`, `Clinical`, `Research`, `Teaching`, `Emeritus`), and `institutionType` (for non-university research institutes: `Public research institute` or `Independent nonprofit research institute`).
 - **Enrichment:**
   - `websiteUrl`, `scholarUrl`, `linkedinUrl`, `portraitSource`
-  - `undergradInstitution` / `undergradYear`, `msInstitution`, `phdInstitution` / `phdYear`, `mdInstitution`, `postdocInstitution`
+  - `undergradInstitution` / `undergradYear`, `msInstitution`, `phdInstitution` / `phdYear` / `phdAdvisors`, `mdInstitution`, `postdocInstitution`
   - Qualifying `honors` (endowed chairs, national academies, NSF CAREER, society fellowships) with a verifiable `source` URL.
   - Never guess or reconstruct `vietnameseName` diacritics unless an authoritative source writes the name with diacritics.
 

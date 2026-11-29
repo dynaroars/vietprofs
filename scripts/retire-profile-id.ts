@@ -16,7 +16,6 @@ import type { RosterEntry } from '../src/data.ts';
 import {
   relationshipId,
   type AcademicRelationship,
-  type ExternalConnection,
   type RelationshipDatabase,
   type RelationshipType,
 } from '../src/relationships.ts';
@@ -140,25 +139,7 @@ function rewriteRelationshipsDatabase(db: RelationshipDatabase): RelationshipDat
     seenEdgeIds.add(id);
     rewrittenEdges.push({ ...rel, id, sourceId, targetId });
   }
-  const rewrittenExternal: ExternalConnection[] | undefined = db.external
-    ? (() => {
-        const out: ExternalConnection[] = [];
-        const seenKeys = new Set<string>();
-        for (const ext of db.external) {
-          const personId = ext.personId === retired ? kept : ext.personId;
-          const key = `${personId}|${ext.type}|${ext.role}|${ext.name.trim().toLowerCase()}`;
-          if (seenKeys.has(key)) continue;
-          seenKeys.add(key);
-          out.push({ ...ext, personId });
-        }
-        return out;
-      })()
-    : undefined;
-  return {
-    ...db,
-    relationships: rewrittenEdges,
-    ...(rewrittenExternal !== undefined ? { external: rewrittenExternal } : {}),
-  };
+  return { ...db, relationships: rewrittenEdges };
 }
 
 const relationshipsFile = resolve('public/relationships.json');

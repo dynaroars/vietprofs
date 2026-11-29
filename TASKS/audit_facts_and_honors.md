@@ -49,7 +49,7 @@ updates"). `npm test` stamps `lastUpdatedAt` on changed entries.
 Academic degrees must be corroborated by official institutional bios, personal academic homepages, or verified CVs.
 
 ### A. Allowed Credential Fields
-- `phdInstitution`, `phdYear`
+- `phdInstitution`, `phdYear`, `phdAdvisors` (doctoral advisors not on the roster; see `ROSTER_MAINTENANCE.md`)
 - `msInstitution`
 - `undergradInstitution`, `undergradYear`
 - `mdInstitution`

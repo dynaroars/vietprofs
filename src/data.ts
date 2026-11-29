@@ -27,6 +27,8 @@ export interface RosterEntry {
   postdocInstitution?: string;
   phdInstitution?: string;
   phdYear?: number;
+  /** Doctoral advisors named by an official or self-published source, in the source's order. */
+  phdAdvisors?: string[];
   mdInstitution?: string;
   undergradInstitution?: string;
   undergradYear?: number;
