@@ -16142,7 +16142,11 @@
     "msInstitution": "Université Paris-Sud 11",
     "postdocInstitution": "National ICT Australia",
     "portrait": "portraits/0525-kim-nguyen-universite-paris-saclay.webp",
-    "portraitSource": "https://usr.lmf.cnrs.fr/~kn/files/kim.jpg"
+    "portraitSource": "https://usr.lmf.cnrs.fr/~kn/files/kim.jpg",
+    "phdAdvisors": [
+      "Véronique Benzaken",
+      "Giuseppe Castagna"
+    ]
   },
   {
     "id": "vp-0526",
@@ -17153,7 +17157,11 @@
     "phdInstitution": "University of Twente",
     "portrait": "portraits/581-dong-nguyen-utrecht-university-utrecht-university.webp",
     "portraitSource": "https://www.dongnguyen.nl/img/me13.jpg",
-    "websiteUrl": "https://dongnguyen.nl/"
+    "websiteUrl": "https://dongnguyen.nl/",
+    "phdAdvisors": [
+      "A. van den Bosch",
+      "Franciska de Jong"
+    ]
   },
   {
     "id": "vp-0564",
@@ -17272,6 +17280,9 @@
     "undergradYear": 2007,
     "directFields": [
       "name"
+    ],
+    "phdAdvisors": [
+      "Erik G. Larsson"
     ]
   },
   {
@@ -17447,7 +17458,10 @@
     "portrait": "portraits/592-hung-viet-pham-york-university.webp",
     "portraitSource": "https://hvpham.github.io/images/Hung-Photo.jpg",
     "websiteUrl": "https://hvpham.github.io/",
-    "undergradYear": 2004
+    "undergradYear": 2004,
+    "phdAdvisors": [
+      "Lin Tan"
+    ]
   },
   {
     "id": "vp-0575",
@@ -21290,7 +21304,10 @@
     "portrait": "portraits/738-tran-duc-le-university-of-wisconsin-stout.webp",
     "portraitSource": "https://tranducle.github.io/images/ava.jpg",
     "msInstitution": "University of Wisconsin-Stout Polytechnic",
-    "websiteUrl": "https://tranducle.github.io/"
+    "websiteUrl": "https://tranducle.github.io/",
+    "phdAdvisors": [
+      "Ol’ga Simonina"
+    ]
   },
   {
     "id": "vp-0716",
@@ -22153,7 +22170,11 @@
     "undergradInstitution": "Budapest University of Technology and Economics",
     "undergradYear": 2007,
     "portrait": "portraits/long-tran-thanh-university-of-warwick.webp",
-    "portraitSource": "https://human-agentlearning.github.io/img/profile_2.jpg"
+    "portraitSource": "https://human-agentlearning.github.io/img/profile_2.jpg",
+    "phdAdvisors": [
+      "Nick Jennings",
+      "Alex Rogers"
+    ]
   },
   {
     "id": "vp-0749",
@@ -22284,7 +22305,10 @@
     "portrait": "portraits/767-hieu-le-university-of-north-carolina-at-charlotte.webp",
     "portraitSource": "https://hieulem.github.io/files/hieu.png",
     "undergradInstitution": "University of Science, Vietnam National University Ho Chi Minh City",
-    "undergradYear": 2012
+    "undergradYear": 2012,
+    "phdAdvisors": [
+      "Dimitris Samaras"
+    ]
   },
   {
     "id": "vp-0754",
@@ -23378,7 +23402,11 @@
     "undergradYear": 2012,
     "country": "Australia",
     "portrait": "portraits/0798-hoa-van-nguyen-curtin-university.webp",
-    "portraitSource": "https://hoa-van.nguyen-au.com/images/profile.png"
+    "portraitSource": "https://hoa-van.nguyen-au.com/images/profile.png",
+    "phdAdvisors": [
+      "Damith Ranasinghe",
+      "Hamid Rezatofighi"
+    ]
   },
   {
     "id": "vp-0799",
@@ -23479,7 +23507,10 @@
     "msInstitution": "Université Paris-Saclay",
     "postdocInstitution": "CSIRO; University of New South Wales",
     "portrait": "portraits/0801-huyen-c-nguyen-universite-paris-saclay.webp",
-    "portraitSource": "https://www.lisn.upsaclay.fr/app/uploads/2022/10/Nguyen_Huyen-20220530-1411.jpg"
+    "portraitSource": "https://www.lisn.upsaclay.fr/app/uploads/2022/10/Nguyen_Huyen-20220530-1411.jpg",
+    "phdAdvisors": [
+      "Thierry Duval"
+    ]
   },
   {
     "id": "vp-0802",
@@ -23730,7 +23761,10 @@
     "portrait": "portraits/0810-ninh-dang-pham-university-of-southern-denmark.webp",
     "portraitSource": "https://portal.findresearcher.sdu.dk/files-asset/309365411/Ninh-reduced.jpg/",
     "websiteUrl": "https://sites.google.com/site/phamninh/",
-    "undergradYear": 2010
+    "undergradYear": 2010,
+    "phdAdvisors": [
+      "Rasmus Pagh"
+    ]
   },
   {
     "id": "vp-0811",
@@ -24953,7 +24987,10 @@
     "linkedinUrl": "https://www.linkedin.com/in/theanhhan/",
     "portrait": "portraits/863-the-anh-han-teesside-university.webp",
     "portraitSource": "https://research.tees.ac.uk/files-asset/4129186/DisplayPhoto.jpg",
-    "websiteUrl": "https://sites.google.com/site/hantheanhinf/"
+    "websiteUrl": "https://sites.google.com/site/hantheanhinf/",
+    "phdAdvisors": [
+      "Luis Moniz Pereira"
+    ]
   },
   {
     "id": "vp-0864",
@@ -30586,7 +30623,10 @@
     "portrait": "portraits/vp-1099-thomy-phan.webp",
     "portraitSource": "https://www.ai.uni-bayreuth.de/pool/bilder/Prof_Phan_gr.jpg",
     "linkedinUrl": "https://www.linkedin.com/in/thomy-phan-857a53148/",
-    "vietnameseNameInferred": "Phan Thomy"
+    "vietnameseNameInferred": "Phan Thomy",
+    "phdAdvisors": [
+      "Claudia Linnhoff-Popien"
+    ]
   },
   {
     "id": "vp-1100",
