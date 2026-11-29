@@ -138,7 +138,10 @@
     "undergradYear": 1997,
     "websiteUrl": "https://minhdo.ece.illinois.edu/",
     "portrait": "portraits/005-minh-n-do-university-of-illinois-at-urbana-champaign.webp",
-    "portraitSource": "https://minhdo.ece.illinois.edu/minhdo_research.jpg"
+    "portraitSource": "https://minhdo.ece.illinois.edu/minhdo_research.jpg",
+    "phdAdvisors": [
+      "Martin Vetterli"
+    ]
   },
   {
     "id": "vp-0006",
@@ -632,7 +635,10 @@
     "portrait": "portraits/019-truong-nghiem-university-of-central-florida.webp",
     "portraitSource": "https://www.cecs.ucf.edu/web/wp-content/uploads/2024/08/Truong-Ngheim-cropped-1x1_8.jpg",
     "msInstitution": "University of Pennsylvania",
-    "websiteUrl": "https://nxtlab.org/"
+    "websiteUrl": "https://nxtlab.org/",
+    "phdAdvisors": [
+      "George J. Pappas"
+    ]
   },
   {
     "id": "vp-0020",
@@ -1292,7 +1298,10 @@
     "undergradInstitution": "Eotvos Lorand University",
     "msInstitution": "Eotvos Lorand University",
     "portrait": "portraits/037-tin-nguyen-wayne-state-university-wayne-state-university.webp",
-    "portraitSource": "https://eng.auburn.edu/images/programs/csse/headshots/nguyen-tin.jpg"
+    "portraitSource": "https://eng.auburn.edu/images/programs/csse/headshots/nguyen-tin.jpg",
+    "phdAdvisors": [
+      "Sorin Draghici"
+    ]
   },
   {
     "id": "vp-0038",
@@ -1967,7 +1976,10 @@
     "postdocInstitution": "University of Essen",
     "websiteUrl": "https://sites.math.rutgers.edu/~pht19/",
     "undergradInstitution": "Lomonosov Moscow State University",
-    "undergradYear": 1985
+    "undergradYear": 1985,
+    "phdAdvisors": [
+      "Alexsei Ivanovich Kostrikin"
+    ]
   },
   {
     "id": "vp-0056",
@@ -2000,7 +2012,10 @@
     "portrait": "portraits/058-thang-le-georgia-institute-of-technology.webp",
     "portraitSource": "https://letu.math.gatech.edu/Thang%20Le%27s%20home%20page_files/Thang1.jpg",
     "websiteUrl": "https://letu.math.gatech.edu/",
-    "linkedinUrl": "https://www.linkedin.com/in/thang-le-ba949854/"
+    "linkedinUrl": "https://www.linkedin.com/in/thang-le-ba949854/",
+    "phdAdvisors": [
+      "Sergey Petrovich Novikov"
+    ]
   },
   {
     "id": "vp-0057",
@@ -2062,7 +2077,10 @@
     ],
     "portrait": "portraits/057-phong-h-duong-columbia-university.webp",
     "portraitSource": "https://www.math.columbia.edu/~phong/phong.jpg",
-    "websiteUrl": "https://www.math.columbia.edu/~phong/"
+    "websiteUrl": "https://www.math.columbia.edu/~phong/",
+    "phdAdvisors": [
+      "Elias Menachem Stein"
+    ]
   },
   {
     "id": "vp-0058",
@@ -2184,7 +2202,10 @@
     "country": "United States",
     "websiteUrl": "https://tnguye13.math.ncsu.edu/",
     "portrait": "portraits/vp-0060-khai-t-nguyen.webp",
-    "portraitSource": "https://math.sciences.ncsu.edu/wp-content/uploads/sites/458/2017/05/Nguyen-500x500.jpg"
+    "portraitSource": "https://math.sciences.ncsu.edu/wp-content/uploads/sites/458/2017/05/Nguyen-500x500.jpg",
+    "phdAdvisors": [
+      "Giovanni Colombo"
+    ]
   },
   {
     "id": "vp-0061",
@@ -2218,7 +2239,10 @@
       }
     ],
     "undergradInstitution": "University of Science, Vietnam National University Ho Chi Minh City",
-    "undergradYear": 2002
+    "undergradYear": 2002,
+    "phdAdvisors": [
+      "Sylvia Serfaty"
+    ]
   },
   {
     "id": "vp-0062",
@@ -2296,7 +2320,10 @@
     "country": "United States",
     "portrait": "portraits/063-anh-t-tran-university-of-texas-at-dallas.webp",
     "portraitSource": "https://profiles.utdallas.edu/storage/media/1163/conversions/utdallas_96056471_Medium-medium.jpg",
-    "websiteUrl": "https://personal.utdallas.edu/~anh.tran3/research.html"
+    "websiteUrl": "https://personal.utdallas.edu/~anh.tran3/research.html",
+    "phdAdvisors": [
+      "Thang Tu Quoc Le"
+    ]
   },
   {
     "id": "vp-0064",
@@ -2338,7 +2365,10 @@
     "portraitSource": "https://minhbinhtran.org/wp-content/uploads/2020/02/anh-Binh-scaled.jpg",
     "websiteUrl": "https://minhbinhtran.org/",
     "msInstitution": "Texas A&M University",
-    "undergradYear": 2000
+    "undergradYear": 2000,
+    "phdAdvisors": [
+      "Laurence Halpern"
+    ]
   },
   {
     "id": "vp-0065",
@@ -2365,7 +2395,10 @@
     "portraitSource": "https://www.depts.ttu.edu/math/about/directory/images/Vo_Anh-Khoa.jpg",
     "websiteUrl": "https://sites.google.com/site/khoavo92math/home",
     "undergradInstitution": "University of Science, Vietnam National University Ho Chi Minh City",
-    "undergradYear": 2014
+    "undergradYear": 2014,
+    "phdAdvisors": [
+      "Adrian Muntean"
+    ]
   },
   {
     "id": "vp-0066",
@@ -2399,7 +2432,10 @@
     "portrait": "portraits/066-bao-le-hung-northwestern-university.webp",
     "portraitSource": "https://sites.math.northwestern.edu/~lhvietbao/Webpage%20files/Baobao.jpg",
     "websiteUrl": "https://sites.math.northwestern.edu/~lhvietbao/",
-    "postdocInstitution": "University of Chicago"
+    "postdocInstitution": "University of Chicago",
+    "phdAdvisors": [
+      "Richard Taylor"
+    ]
   },
   {
     "id": "vp-0067",
@@ -2434,7 +2470,10 @@
     "portrait": "portraits/067-hai-dang-nguyen-university-of-alabama.webp",
     "portraitSource": "https://math.ua.edu/wp-content/uploads/2021/08/HEADSHOT_Math-Dang-Nguyen.jpg",
     "msInstitution": "VNU University of Science, Hanoi",
-    "websiteUrl": "https://sites.ua.edu/hnguyen/"
+    "websiteUrl": "https://sites.ua.edu/hnguyen/",
+    "phdAdvisors": [
+      "Gang George Yin"
+    ]
   },
   {
     "id": "vp-0068",
@@ -2459,7 +2498,10 @@
     "portrait": "portraits/068-huy-quang-nguyen-university-of-maryland-college-park.webp",
     "portraitSource": "https://www.math.umd.edu/~hnguye90/webpic.jpg",
     "websiteUrl": "https://www.math.umd.edu/~hnguye90/",
-    "msInstitution": "University Paris-Sud XI"
+    "msInstitution": "University Paris-Sud XI",
+    "phdAdvisors": [
+      "Nicolas Burq"
+    ]
   },
   {
     "id": "vp-0069",
@@ -2548,7 +2590,11 @@
     "portrait": "portraits/071-nghiem-v-nguyen-utah-state-university.webp",
     "portraitSource": "https://artsci.usu.edu/math-stats/images/people/nghiem-nguyen-thumb.jpg",
     "msInstitution": "New York University",
-    "websiteUrl": "https://sites.google.com/view/nghiemvnguyen/home"
+    "websiteUrl": "https://sites.google.com/view/nghiemvnguyen/home",
+    "phdAdvisors": [
+      "Jerry Lloyd Bona",
+      "John Paul Albert"
+    ]
   },
   {
     "id": "vp-0072",
@@ -2599,7 +2645,10 @@
     "msInstitution": "Stanford University",
     "websiteUrl": "https://huytuanpham.github.io/",
     "undergradInstitution": "Stanford University",
-    "undergradYear": 2018
+    "undergradYear": 2018,
+    "phdAdvisors": [
+      "Jacob Fox"
+    ]
   },
   {
     "id": "vp-0073",
@@ -2923,6 +2972,9 @@
         "organization": "University of California, San Diego",
         "source": "https://profiles.ucsd.edu/truong.nguyen"
       }
+    ],
+    "phdAdvisors": [
+      "P. P. Vaidyanathan"
     ]
   },
   {
@@ -3414,7 +3466,10 @@
     "portraitSource": "https://arts-sciences.buffalo.edu/content/shared/arts-sciences/chemistry/faculty-staff/faculty-profiles/ladder/hung-t--nguyen/jcr:content/profileinfo.img.280.280.z.q65.jpg/1692880326191.jpg",
     "websiteUrl": "https://biosimlabub.github.io/",
     "undergradInstitution": "Vietnam National University, Ho Chi Minh City",
-    "undergradYear": 2004
+    "undergradYear": 2004,
+    "phdAdvisors": [
+      "David A. Case"
+    ]
   },
   {
     "id": "vp-0089",
@@ -3622,6 +3677,9 @@
     "websiteUrl": "https://www.thuyngolab.org",
     "directFields": [
       "vietnameseName"
+    ],
+    "phdAdvisors": [
+      "Taekjip Ha"
     ]
   },
   {
@@ -4032,7 +4090,10 @@
     "portraitSource": "https://www.utoledo.edu/nsm/mathstats/faculty-staff/images/trieu-le-10262015-3215.jpg",
     "undergradInstitution": "University of Science, Vietnam National University Ho Chi Minh City",
     "undergradYear": 2001,
-    "websiteUrl": "https://www.math.utoledo.edu/~tle20/"
+    "websiteUrl": "https://www.math.utoledo.edu/~tle20/",
+    "phdAdvisors": [
+      "Jingbo Xia"
+    ]
   },
   {
     "id": "vp-0107",
@@ -4061,7 +4122,10 @@
     "postdocInstitution": "University of North Carolina Charlotte; University of Michigan",
     "country": "United States",
     "portrait": "portraits/107-dinh-liem-nguyen-kansas-state-university.webp",
-    "portraitSource": "https://sites.google.com/site/dinhliemnguyen/home"
+    "portraitSource": "https://sites.google.com/site/dinhliemnguyen/home",
+    "phdAdvisors": [
+      "Houssem Haddar"
+    ]
   },
   {
     "id": "vp-0108",
@@ -4088,7 +4152,10 @@
     "undergradInstitution": "Curtin University of Technology",
     "undergradYear": 1996,
     "websiteUrl": "https://www.math.tulane.edu/~tai/",
-    "postdocInstitution": "University of Missouri"
+    "postdocInstitution": "University of Missouri",
+    "phdAdvisors": [
+      "A.V. Geramita"
+    ]
   },
   {
     "id": "vp-0109",
