@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-11-28T00:00:00.000Z",
+  "updatedAt": "2026-12-01T00:00:00.000Z",
   "relationships": [
     {
       "id": "rel-coauthor-vp-0015-vp-0018",
@@ -5098,6 +5098,20 @@
       "verifiedAt": "2026-11-28T00:00:00.000Z",
       "direct": false,
       "notes": ""
+    },
+    {
+      "id": "rel-doctoral-advisor-vp-0482-vp-5334",
+      "type": "doctoral-advisor",
+      "sourceId": "vp-0482",
+      "targetId": "vp-5334",
+      "sources": [
+        "https://quocho.com/"
+      ],
+      "evidence": "Quoc Ho's own academic site (vp-5334, HKUST) states he completed his PhD at the University of Chicago in June 2017 under the guidance of Ngo Bao Chau (vp-0482) and Dennis Gaitsgory. Bao Chau Ngo was at the University of Chicago at the time.",
+      "works": [],
+      "verifiedAt": "2026-12-01T00:00:00.000Z",
+      "direct": false,
+      "notes": "Co-advisor Dennis Gaitsgory is not on the roster (recorded in phdAdvisors only)."
     }
   ]
 }
