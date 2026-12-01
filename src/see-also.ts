@@ -1,3 +1,5 @@
+import { escapeHtml } from './utils.ts';
+
 // The SEE ALSO section that closes every standalone page (stats, connections, submit, and the
 // generated profile pages), so they all link the same destinations. `base` is the path to the site
 // root from the page ("/" for the app pages, "../" for generated profiles); `current` drops the
@@ -25,10 +27,8 @@ const LINKS: Array<[Destination, string, string]> = [
 
 export function renderSeeAlso(base: string, current?: Destination): string {
   const links = LINKS.filter(([key]) => key !== current).map(([key, href, label]) => {
-    const external = href.startsWith('https://');
-    const attrs = external ? ` target="_blank" rel="noopener noreferrer"` : '';
-    const name = label.replace(/&/g, '&amp;');
-    return `<a class="see-also-link" href="${external ? href : `${base}${href}`}"${attrs} aria-label="${name}" title="${name}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${ICONS[key]}"/></svg></a>`;
+    const name = escapeHtml(label);
+    return `<a class="see-also-link" href="${escapeHtml(`${base}${href}`)}" aria-label="${name}" title="${name}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${ICONS[key]}"/></svg></a>`;
   });
   return `<section class="man-section see-also">
           <h2>SEE ALSO</h2>

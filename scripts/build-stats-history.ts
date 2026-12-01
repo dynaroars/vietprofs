@@ -1,6 +1,7 @@
 import { execFileSync } from 'node:child_process';
 import { readdir, readFile, writeFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
+import type { StatsHistoryPoint } from '../src/stats-history.ts';
 
 // Generates public/stats-history.json, a daily time series of roster and codebase metrics,
 // by walking git history for public/data.json and src/. It's a build-time artifact,
@@ -18,16 +19,6 @@ interface RosterEntrySnapshot {
   portrait?: string;
   portraitSource?: string;
   honors?: unknown[];
-}
-
-export interface StatsPoint {
-  date: string;
-  count: number;
-  institutions: number;
-  countries: number;
-  portraits: number;
-  honors: number;
-  codeLines: number;
 }
 
 // One `git cat-file --batch` per commit instead of one `git cat-file -p` per file per commit.
@@ -72,7 +63,7 @@ function countLines(content: string): number {
   return content ? content.split('\n').length - Number(content.endsWith('\n')) : 0;
 }
 
-async function currentMetrics(): Promise<Omit<StatsPoint, 'date'>> {
+async function currentMetrics(): Promise<Omit<StatsHistoryPoint, 'date'>> {
   const content = await readFile(resolve(root, 'public/data.json'), 'utf8');
   const roster = JSON.parse(content) as RosterEntrySnapshot[];
   const count = roster.length;
@@ -99,7 +90,7 @@ async function currentMetrics(): Promise<Omit<StatsPoint, 'date'>> {
 }
 
 async function main() {
-  const points: StatsPoint[] = [];
+  const points: StatsHistoryPoint[] = [];
 
   try {
     const log = git([

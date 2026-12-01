@@ -116,10 +116,6 @@ test('directory loads and searching changes the roster', async () => {
   assert.match(resultCount, /people/);
   assert.match(resultCount, /in the World\.$/);
   assert.doesNotMatch(resultCount, /countr(?:y|ies)/);
-  await page.locator('#search').fill('query plan');
-  await page.locator('#search').press('Enter');
-  assert.match(await textOf(page.locator('#command-output')), /query plan: mode=roster/);
-  assert.match(await textOf(page.locator('#command-output')), /matches=\d+/);
   await page.close();
 });
 
@@ -185,13 +181,13 @@ test('recently viewed profiles stay in browser storage', async () => {
   await page.close();
 });
 
-test('the query plan command works without leaving the directory, and no keyboard shortcuts are bound', async () => {
+test('no search-box commands or keyboard shortcuts are bound', async () => {
   const page = await context.newPage();
   await page.goto(`${baseUrl}/`, { waitUntil: 'networkidle' });
+  assert.equal(await page.locator('#command-output').count(), 0);
   await page.locator('#search').fill('query plan');
   await page.locator('#search').press('Enter');
-  assert.match(await textOf(page.locator('#command-output')), /query plan: .*matches=\d+/);
-  assert.equal(await page.locator('#search').inputValue(), '');
+  assert.equal(await page.locator('#search').inputValue(), 'query plan');
   await page.locator('#search').blur();
   for (const key of ['/', 'j', 'f', 'r']) await page.keyboard.press(key);
   assert.equal(await page.locator('.entry-keyboard-selected').count(), 0);
@@ -199,7 +195,10 @@ test('the query plan command works without leaving the directory, and no keyboar
     await page.locator('#search').evaluate((element) => element === document.activeElement),
     false,
   );
-  assert.doesNotMatch(await textOf(page.locator('#search-help-panel')), /KEYBOARD|shortcut/i);
+  assert.doesNotMatch(
+    await textOf(page.locator('#search-help-panel')),
+    /COMMANDS|KEYBOARD|shortcut/i,
+  );
   await page.close();
 });
 

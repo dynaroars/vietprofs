@@ -5,6 +5,8 @@
 // on hover and on the school's alumni page. Only unambiguous variants are mapped: a bare
 // "Vietnam National University" could be Hanoi or Ho Chi Minh City and stays as recorded.
 
+import { stripDiacritics } from './utils.ts';
+
 export interface AlmaMaterInfo {
   name: string;
   short?: string;
@@ -327,10 +329,7 @@ export function almaMaterSearchTerms(name: string | undefined): string[] {
 /** Static alumni page path, keyed by acronym when the school has one. */
 export function almaMaterPath(name: string): string {
   const info = almaMaterInfo(name);
-  const base = (info?.short ?? canonicalAlmaMater(name))
-    .normalize('NFD')
-    .replace(/[̀-ͯ]/g, '')
-    .replace(/đ/gi, 'd')
+  const base = stripDiacritics(info?.short ?? canonicalAlmaMater(name))
     .toLowerCase()
     .replace(/[^a-z0-9]+/g, '-')
     .replace(/^-|-$/g, '');

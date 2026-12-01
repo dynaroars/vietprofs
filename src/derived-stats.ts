@@ -22,62 +22,84 @@ export function computeCompleteness(roster: Roster): CompletenessMetric[] {
   const total = roster.length;
   if (total === 0) return [];
 
-  const metrics = [
+  const metrics: Array<{
+    key: string;
+    label: string;
+    count: number;
+    description: string;
+    has: (p: Roster[number]) => boolean;
+  }> = [
     {
       key: 'profileUrl',
       label: 'Official Profile Links',
-      count: roster.filter((p) => Boolean(p.profileUrl)).length,
+      count: 0,
       description: 'People with an official university, institute, or organization profile page.',
+      has: (p) => Boolean(p.profileUrl),
     },
     {
       key: 'portrait',
       label: 'Portraits & Headshots',
-      count: roster.filter((p) => Boolean(p.portrait)).length,
+      count: 0,
       description: 'Profiles with verified, locally archived WebP portraits.',
+      has: (p) => Boolean(p.portrait),
     },
     {
       key: 'phdInstitution',
       label: 'Doctoral (PhD) Institutions',
-      count: roster.filter((p) => Boolean(p.phdInstitution)).length,
+      count: 0,
       description: 'Entries with verified doctoral alma mater information.',
+      has: (p) => Boolean(p.phdInstitution),
     },
     {
       key: 'undergradInstitution',
       label: 'Undergraduate Institutions',
-      count: roster.filter((p) => Boolean(p.undergradInstitution)).length,
+      count: 0,
       description: 'Entries with verified bachelor/undergraduate degree origins.',
+      has: (p) => Boolean(p.undergradInstitution),
     },
     {
       key: 'vietnameseName',
       label: 'Vietnamese Native Names',
-      count: roster.filter((p) => Boolean(p.vietnameseName)).length,
+      count: 0,
       description: 'Records with authoritative Vietnamese diacritics and naming.',
+      has: (p) => Boolean(p.vietnameseName),
     },
     {
       key: 'researchAreas',
       label: 'Research Areas & Keywords',
-      count: roster.filter((p) => Array.isArray(p.researchAreas) && p.researchAreas.length > 0)
-        .length,
+      count: 0,
       description: 'People with indexed research tags and topic areas.',
+      has: (p) => Array.isArray(p.researchAreas) && p.researchAreas.length > 0,
     },
     {
       key: 'scholarUrl',
       label: 'Google Scholar Citations',
-      count: roster.filter((p) => Boolean(p.scholarUrl)).length,
+      count: 0,
       description: 'Validated Google Scholar citation profiles.',
+      has: (p) => Boolean(p.scholarUrl),
     },
     {
       key: 'linkedinUrl',
       label: 'LinkedIn Profiles',
-      count: roster.filter((p) => Boolean(p.linkedinUrl)).length,
+      count: 0,
       description: 'Validated professional LinkedIn profiles.',
+      has: (p) => Boolean(p.linkedinUrl),
     },
   ];
 
-  return metrics.map((m) => ({
-    ...m,
+  for (const person of roster) {
+    for (const m of metrics) {
+      if (m.has(person)) m.count += 1;
+    }
+  }
+
+  return metrics.map(({ key, label, count, description }) => ({
+    key,
+    label,
+    count,
     total,
-    percentage: Math.round((m.count / total) * 1000) / 10,
+    percentage: Math.round((count / total) * 1000) / 10,
+    description,
   }));
 }
 
@@ -96,6 +118,7 @@ export function computeRecentUpdates(roster: Roster, now = new Date()) {
     const updateMs = new Date(person.lastUpdatedAt).getTime();
     if (Number.isNaN(updateMs)) continue;
     const diff = nowMs - updateMs;
+    if (diff < 0) continue;
     if (diff <= day7Ms) last7Days += 1;
     if (diff <= day30Ms) last30Days += 1;
     if (diff <= day90Ms) last90Days += 1;

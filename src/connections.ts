@@ -5,37 +5,18 @@ import { initGraphExplorer, renderGraphExplorer } from './connections-graph.ts';
 import { analyzeMentorshipLineages } from './connection-layouts.ts';
 import { renderAddFab } from './add-fab.ts';
 import { renderSeeAlso } from './see-also.ts';
-import { escapeHtml, formatLocalTimestamp } from './utils.ts';
+import { escapeHtml, formatLocalTimestamp, formatNumber } from './utils.ts';
 import { displayName, personPath, type Roster, type RosterEntry } from './data.ts';
-import type {
-  AcademicRelationship,
-  RelationshipDatabase,
-  RelationshipType,
+import {
+  isDirectionalRelationship,
+  RELATIONSHIP_LABELS,
+  type AcademicRelationship,
+  type RelationshipDatabase,
+  type RelationshipType,
 } from './relationships.ts';
 
 const app = document.getElementById('app')!;
 const base = import.meta.env.BASE_URL;
-
-const TYPE_LABELS: Record<RelationshipType, string> = {
-  'doctoral-advisor': 'Doctoral advisor',
-  'masters-advisor': "Master's advisor",
-  'undergraduate-advisor': 'Undergraduate thesis advisor',
-  'postdoctoral-mentor': 'Postdoctoral mentor',
-  coauthor: 'Coauthor',
-  'grant-collaborator': 'Grant collaborator',
-  'patent-coinventor': 'Patent co-inventor',
-};
-
-const DIRECTIONAL_TYPES = new Set<RelationshipType>([
-  'doctoral-advisor',
-  'masters-advisor',
-  'undergraduate-advisor',
-  'postdoctoral-mentor',
-]);
-
-function formatNumber(value: number): string {
-  return new Intl.NumberFormat('en-US').format(value);
-}
 
 function runningHead(): string {
   return `<p class="man-running-head">
@@ -56,7 +37,7 @@ function personLink(person: RosterEntry): string {
 }
 
 function edgeArrow(relationship: AcademicRelationship): string {
-  return DIRECTIONAL_TYPES.has(relationship.type) ? '→' : '↔';
+  return isDirectionalRelationship(relationship.type) ? '→' : '↔';
 }
 
 function renderMetrics(roster: Roster, database: RelationshipDatabase): string {
@@ -108,11 +89,13 @@ function renderTypeBreakdown(database: RelationshipDatabase): string {
   const rows = [...counts.entries()].sort((a, b) => b[1] - a[1]);
   if (!rows.length) return '<p class="no-data">No verified connections have been recorded yet.</p>';
   return `<div class="stats-table-wrapper"><table class="stats-table"><thead><tr><th>Relationship type</th><th class="num-col">Connections</th><th class="num-col">Share</th></tr></thead>
-    <tbody>${rows.map(([type, count]) => `<tr><td>${escapeHtml(TYPE_LABELS[type])}</td><td class="num-col">${formatNumber(count)}</td><td class="num-col">${((count / total) * 100).toFixed(1)}%</td></tr>`).join('')}</tbody></table></div>`;
+    <tbody>${rows.map(([type, count]) => `<tr><td>${escapeHtml(RELATIONSHIP_LABELS[type])}</td><td class="num-col">${formatNumber(count)}</td><td class="num-col">${((count / total) * 100).toFixed(1)}%</td></tr>`).join('')}</tbody></table></div>`;
 }
 
-function renderTopConnected(roster: Roster, database: RelationshipDatabase): string {
-  const byId = new Map(roster.map((person) => [person.id, person]));
+function renderTopConnected(
+  byId: Map<string, RosterEntry>,
+  database: RelationshipDatabase,
+): string {
   const counts = new Map<string, number>();
   for (const relationship of database.relationships) {
     counts.set(relationship.sourceId, (counts.get(relationship.sourceId) ?? 0) + 1);
@@ -128,8 +111,10 @@ function renderTopConnected(roster: Roster, database: RelationshipDatabase): str
     <tbody>${rows.map(({ person, count }) => `<tr><td>${personLink(person)}</td><td>${escapeHtml(person.university)}</td><td class="num-col">${formatNumber(count)}</td></tr>`).join('')}</tbody></table></div>`;
 }
 
-function renderAllConnections(roster: Roster, database: RelationshipDatabase): string {
-  const byId = new Map(roster.map((person) => [person.id, person]));
+function renderAllConnections(
+  byId: Map<string, RosterEntry>,
+  database: RelationshipDatabase,
+): string {
   const edges: Edge[] = database.relationships.flatMap((relationship) => {
     const source = byId.get(relationship.sourceId);
     const target = byId.get(relationship.targetId);
@@ -137,8 +122,9 @@ function renderAllConnections(roster: Roster, database: RelationshipDatabase): s
   });
   edges.sort(
     (a, b) =>
-      TYPE_LABELS[a.relationship.type].localeCompare(TYPE_LABELS[b.relationship.type]) ||
-      a.source.name.localeCompare(b.source.name),
+      RELATIONSHIP_LABELS[a.relationship.type].localeCompare(
+        RELATIONSHIP_LABELS[b.relationship.type],
+      ) || a.source.name.localeCompare(b.source.name),
   );
   if (!edges.length)
     return '<p class="no-data">No verified connections have been recorded yet.</p>';
@@ -147,7 +133,7 @@ function renderAllConnections(roster: Roster, database: RelationshipDatabase): s
     <tbody>${edges
       .map(
         ({ relationship, source, target }) => `<tr>
-      <td>${escapeHtml(TYPE_LABELS[relationship.type])}</td>
+      <td>${escapeHtml(RELATIONSHIP_LABELS[relationship.type])}</td>
       <td>${personLink(source)}</td>
       <td>${edgeArrow(relationship)}</td>
       <td>${personLink(target)}</td>
@@ -158,8 +144,10 @@ function renderAllConnections(roster: Roster, database: RelationshipDatabase): s
   </details>`;
 }
 
-function renderMentorshipLineages(roster: Roster, database: RelationshipDatabase): string {
-  const byId = new Map(roster.map((person) => [person.id, person]));
+function renderMentorshipLineages(
+  byId: Map<string, RosterEntry>,
+  database: RelationshipDatabase,
+): string {
   const analysis = analyzeMentorshipLineages(database.relationships);
   if (analysis.mentorshipEdgeCount === 0) {
     return '<p class="no-data">No verified mentorship links have been recorded yet.</p>';
@@ -195,7 +183,7 @@ function renderMentorshipLineages(roster: Roster, database: RelationshipDatabase
       <tbody>${mentorRows
         .map(
           ({ mentor, person }) =>
-            `<tr><td>${personLink(person)}</td><td>${escapeHtml(person.university)}</td><td>${escapeHtml(mentor.types.map((t) => TYPE_LABELS[t]).join(', '))}</td><td class="num-col">${formatNumber(mentor.count)}</td></tr>`,
+            `<tr><td>${personLink(person)}</td><td>${escapeHtml(person.university)}</td><td>${escapeHtml(mentor.types.map((t) => RELATIONSHIP_LABELS[t]).join(', '))}</td><td class="num-col">${formatNumber(mentor.count)}</td></tr>`,
         )
         .join('')}</tbody></table></div>`
     : '';
@@ -211,7 +199,7 @@ function renderMentorshipLineages(roster: Roster, database: RelationshipDatabase
               const label = person ? personLink(person) : escapeHtml(id);
               const edge = chain.edges[idx];
               const arrow = edge
-                ? ` <span class="lineage-edge-tag" title="${escapeHtml(TYPE_LABELS[edge.type])}">→</span> `
+                ? ` <span class="lineage-edge-tag" title="${escapeHtml(RELATIONSHIP_LABELS[edge.type])}">→</span> `
                 : '';
               return `<span class="lineage-node">${label}</span>${arrow}`;
             })
@@ -240,6 +228,7 @@ function renderMentorshipLineages(roster: Roster, database: RelationshipDatabase
 }
 
 function renderConnections(roster: Roster, database: RelationshipDatabase): string {
+  const byId = new Map(roster.map((person) => [person.id, person]));
   return `<main><article class="man-page stats-man-page">
     ${runningHead()}
     <section class="man-section name-section"><div class="identity"><div class="identity-details"><div class="name-heading"><h1>Research Connections</h1></div>
@@ -247,10 +236,10 @@ function renderConnections(roster: Roster, database: RelationshipDatabase): stri
     </div></div></section>
     <section class="man-section"><h2>AT A GLANCE</h2>${renderMetrics(roster, database)}</section>
     ${renderGraphExplorer()}
-    <section class="man-section"><h2>MENTORSHIP &amp; ACADEMIC LINEAGES</h2>${renderMentorshipLineages(roster, database)}</section>
+    <section class="man-section"><h2>MENTORSHIP &amp; ACADEMIC LINEAGES</h2>${renderMentorshipLineages(byId, database)}</section>
     <section class="man-section"><h2>CONNECTIONS BY TYPE</h2>${renderTypeBreakdown(database)}</section>
-    <section class="man-section"><h2>MOST CONNECTED PEOPLE</h2>${renderTopConnected(roster, database)}</section>
-    <section class="man-section"><h2>ALL CONNECTIONS</h2>${renderAllConnections(roster, database)}</section>
+    <section class="man-section"><h2>MOST CONNECTED PEOPLE</h2>${renderTopConnected(byId, database)}</section>
+    <section class="man-section"><h2>ALL CONNECTIONS</h2>${renderAllConnections(byId, database)}</section>
     <section class="man-section privacy-section"><h2>METHODOLOGY</h2><div class="privacy-note">
       <p>Every connection listed here is independently verified against public evidence (advisor pages, dissertations, shared publications, shared grant or patent records) before being added — see each row's source link. Coauthor, grant-collaborator, and patent-coinventor links require multiple independently attributable shared works; advisor and mentor links are directional and verified against an official advisor-side listing where possible. This view only shows connections between two people already on the VietProfs roster.</p>
     </div></section>

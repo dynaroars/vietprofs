@@ -1,22 +1,16 @@
 import { displayName, personPath, type Roster } from './data.ts';
 import {
+  isDirectionalRelationship,
+  RELATIONSHIP_LABELS,
   RELATIONSHIP_TYPES,
   type AcademicRelationship,
   type RelationshipDatabase,
   type RelationshipType,
 } from './relationships.ts';
-import { escapeHtml } from './utils.ts';
+import { escapeHtml, stripDiacritics } from './utils.ts';
 import { connectionPath, lineageLayout, isMentorship } from './connection-layouts.ts';
 
-const LABELS: Record<RelationshipType, string> = {
-  'doctoral-advisor': 'Doctoral advisor',
-  'masters-advisor': 'Master’s advisor',
-  'undergraduate-advisor': 'Undergraduate thesis advisor',
-  'postdoctoral-mentor': 'Postdoctoral mentor',
-  coauthor: 'Coauthor',
-  'grant-collaborator': 'Grant collaborator',
-  'patent-coinventor': 'Patent co-inventor',
-};
+const LABELS = RELATIONSHIP_LABELS;
 const COLORS: Record<RelationshipType, string> = {
   'doctoral-advisor': '#a875e5',
   'masters-advisor': '#d28c35',
@@ -26,10 +20,8 @@ const COLORS: Record<RelationshipType, string> = {
   'grant-collaborator': '#459ed1',
   'patent-coinventor': '#989b36',
 };
-const directed = (edge: AcademicRelationship): boolean =>
-  edge.type.endsWith('advisor') || edge.type === 'postdoctoral-mentor';
-const normalize = (value: string): string =>
-  value.normalize('NFD').replace(/\p{M}/gu, '').replace(/[đĐ]/g, 'd').toLowerCase();
+const directed = isMentorship;
+const normalize = (value: string): string => stripDiacritics(value).toLowerCase();
 interface Point {
   x: number;
   y: number;
@@ -278,17 +270,27 @@ export function initGraphExplorer(roster: Roster, database: RelationshipDatabase
   function draw(): void {
     // Replacing svg.innerHTML detaches any focused <g> without firing focusout on svg.
     if (focusedPerson && !svg.contains(document.activeElement)) focusedPerson = '';
+    const parallelGroups = new Map<string, AcademicRelationship[]>();
+    for (const edge of visible) {
+      const pairKey =
+        edge.sourceId < edge.targetId
+          ? `${edge.sourceId}|${edge.targetId}`
+          : `${edge.targetId}|${edge.sourceId}`;
+      const group = parallelGroups.get(pairKey);
+      if (group) group.push(edge);
+      else parallelGroups.set(pairKey, [edge]);
+    }
     svg.innerHTML = `<defs>${RELATIONSHIP_TYPES.map((t) => `<marker id="arrow-${t}" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="${COLORS[t]}"/></marker>`).join('')}</defs><g id="network-layer">
       ${visible
         .map((edge) => {
           const a = points.get(edge.sourceId)!,
             b = points.get(edge.targetId)!;
           const angle = Math.atan2(b.y - a.y, b.x - a.x);
-          const siblings = visible.filter(
-            (other) =>
-              [other.sourceId, other.targetId].sort().join('|') ===
-              [edge.sourceId, edge.targetId].sort().join('|'),
-          );
+          const pairKey =
+            edge.sourceId < edge.targetId
+              ? `${edge.sourceId}|${edge.targetId}`
+              : `${edge.targetId}|${edge.sourceId}`;
+          const siblings = parallelGroups.get(pairKey)!;
           const bend = (siblings.indexOf(edge) - (siblings.length - 1) / 2) * 30;
           const direction = edge.sourceId < edge.targetId ? 1 : -1;
           const curve = `M${a.x + Math.cos(angle) * 15} ${a.y + Math.sin(angle) * 15} Q${(a.x + b.x) / 2 - Math.sin(angle) * bend * direction} ${(a.y + b.y) / 2 + Math.cos(angle) * bend * direction} ${b.x - Math.cos(angle) * 17} ${b.y - Math.sin(angle) * 17}`;
@@ -400,7 +402,7 @@ export function initGraphExplorer(roster: Roster, database: RelationshipDatabase
     )
       .map(
         (t) =>
-          `<span><i style="--edge-color:${COLORS[t]}" class="${t.endsWith('advisor') || t === 'postdoctoral-mentor' ? 'directional' : ''}"></i>${escapeHtml(LABELS[t])}${t.endsWith('advisor') || t === 'postdoctoral-mentor' ? ' →' : ''}</span>`,
+          `<span><i style="--edge-color:${COLORS[t]}" class="${isDirectionalRelationship(t) ? 'directional' : ''}"></i>${escapeHtml(LABELS[t])}${isDirectionalRelationship(t) ? ' →' : ''}</span>`,
       )
       .join('');
     get('network-table-panel').innerHTML = visible.length

@@ -11,6 +11,20 @@ export function escapeHtml(value: unknown): string {
   return String(value).replace(/[&<>"']/g, (character) => HTML_ENTITIES[character]);
 }
 
+export function stripDiacritics(value: string): string {
+  return value.normalize('NFD').replace(/\p{M}/gu, '').replace(/đ/g, 'd').replace(/Đ/g, 'D');
+}
+
+const numberFormatter = new Intl.NumberFormat('en-US');
+
+export function formatNumber(value: number): string {
+  return numberFormatter.format(value);
+}
+
+export function isUnitedStates(country?: string | null): boolean {
+  return country === 'United States' || country === 'US' || country === 'USA';
+}
+
 const rosterDateFormatter = new Intl.DateTimeFormat('en-US', {
   month: 'short',
   day: 'numeric',

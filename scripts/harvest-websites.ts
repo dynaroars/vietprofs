@@ -17,19 +17,27 @@
 // --apply-high may write it; everything else stays a candidate for the `links` routine or a human.
 import { readFile, writeFile } from 'node:fs/promises';
 import { execFile } from 'node:child_process';
-import { promisify } from 'node:util';
+import { parseArgs, promisify } from 'node:util';
 import type { RosterEntry } from '../src/data.ts';
+import { stripDiacritics } from '../src/utils.ts';
+import { runPool, stripHtml } from './lib/utils.ts';
 
 const execFileAsync = promisify(execFile);
 
-const args = process.argv.slice(2);
-const option = (name: string) =>
-  args.find((arg) => arg.startsWith(`--${name}=`))?.slice(name.length + 3);
-const only = option('ids')?.split(',');
-const limit = Number(option('limit') ?? 0);
-const applyHigh = args.includes('--apply-high');
-const debug = args.includes('--debug'); // log every labeled link and why it was kept or dropped
-const validate = args.includes('--validate'); // run on entries that already have a websiteUrl and compare
+const { values: cli } = parseArgs({
+  options: {
+    ids: { type: 'string' },
+    limit: { type: 'string' },
+    'apply-high': { type: 'boolean', default: false },
+    debug: { type: 'boolean', default: false },
+    validate: { type: 'boolean', default: false },
+  },
+});
+const only = cli.ids?.split(',');
+const limit = Number(cli.limit ?? 0);
+const applyHigh = cli['apply-high'];
+const debug = cli.debug; // log every labeled link and why it was kept or dropped
+const validate = cli.validate; // run on entries that already have a websiteUrl and compare
 const CONCURRENCY = 5; // more parallel lookups make DNS fail (curl exit 6) on ordinary home resolvers
 const TRANSIENT = new Set([6, 7, 28, 35, 52, 56]); // DNS, connect, timeout, TLS handshake, empty/reset replies: retry
 const TIMEOUT_MS = 15_000;
@@ -61,15 +69,8 @@ type Candidate = {
   foundOn: string;
 };
 
-const strip = (html: string) =>
-  html
-    .replace(/<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>/gi, ' ')
-    .replace(/<[^>]*>/g, ' ')
-    .replace(/&nbsp;|&#160;/g, ' ')
-    .replace(/&amp;/g, '&')
-    .replace(/\s+/g, ' ')
-    .trim();
-const fold = (text: string) => text.normalize('NFKD').replace(/[̀-ͯ]/g, '').toLowerCase();
+const strip = stripHtml;
+const fold = (text: string) => stripDiacritics(text).toLowerCase();
 
 // curl, not fetch: many university sites reset or stall Node's TLS client but answer curl.
 async function get(
@@ -260,21 +261,17 @@ let targets = roster.filter(
 );
 if (limit) targets = targets.slice(0, limit);
 const results: Record<string, Candidate> = {};
-let done = 0;
-let cursor = 0;
-await Promise.all(
-  Array.from({ length: CONCURRENCY }, async () => {
-    while (cursor < targets.length) {
-      const person = targets[cursor++];
-      const candidate = await consider(person);
-      if (candidate) results[person.id] = candidate;
-      done += 1;
-      if (done % 50 === 0)
-        console.error(
-          `${done}/${targets.length} checked, ${Object.keys(results).length} candidates`,
-        );
-    }
-  }),
+await runPool(
+  targets,
+  CONCURRENCY,
+  async (person) => {
+    const candidate = await consider(person);
+    if (candidate) results[person.id] = candidate;
+  },
+  (done, total) => {
+    if (done % 50 === 0)
+      console.error(`${done}/${total} checked, ${Object.keys(results).length} candidates`);
+  },
 );
 
 if (validate) {
@@ -295,10 +292,7 @@ if (validate) {
     }),
   );
   for (const [id, c] of found
-    .filter(
-      ([id, c]) =>
-        !agree.includes([id, c] as never) && !same(c.finalUrl, byId.get(id)?.websiteUrl ?? ''),
-    )
+    .filter(([id, c]) => !same(c.finalUrl, byId.get(id)?.websiteUrl ?? ''))
     .slice(0, 15))
     console.log(id, c.confidence, 'harvest:', c.finalUrl, 'stored:', byId.get(id)?.websiteUrl);
   process.exit(0);

@@ -1,12 +1,9 @@
 // Person-identity helpers shared by the roster validator and the dedup tool
 // (scripts/find-roster-matches.ts). They decide when two records are probably the same person.
+import { stripDiacritics } from './utils.ts';
 
 export function nameTokens(name: string): string[] {
-  const tokens = name
-    .split(' - ')[0]
-    .normalize('NFD')
-    .replace(/[\u0300-\u036f]/g, '')
-    .replace(/[đĐ]/g, 'd')
+  const tokens = stripDiacritics(name.split(' - ')[0])
     .toLowerCase()
     .split(/[^a-z]+/)
     .filter((token) => token.length > 1);
@@ -14,25 +11,39 @@ export function nameTokens(name: string): string[] {
 }
 
 export function identityKey(url: string): string {
-  const scholar = url.match(/scholar\.google\.[^/]+\/citations\?(?:.*&)?user=([\w-]+)/i);
-  if (scholar) return `scholar:${scholar[1]}`;
-  const linkedin = url.match(/linkedin\.com\/in\/([^/?#]+)/i);
-  if (linkedin) {
-    let handle = linkedin[1];
-    try {
-      handle = decodeURIComponent(handle);
-    } catch {
-      // Keep raw handle when a malformed percent-escape is present.
+  try {
+    const parsed = new URL(url);
+    const host = parsed.hostname.toLowerCase().replace(/^www\./, '');
+    if (/^scholar\.google\./.test(host) && parsed.pathname.toLowerCase() === '/citations') {
+      const user = parsed.searchParams.get('user');
+      if (user && /^[\w-]+$/.test(user)) return `scholar:${user}`;
     }
-    return `linkedin:${handle.toLowerCase()}`;
+    if (host === 'linkedin.com' || host.endsWith('.linkedin.com')) {
+      const match = parsed.pathname.match(/^\/in\/([^/]+)/i);
+      if (match) {
+        let handle = match[1];
+        try {
+          handle = decodeURIComponent(handle);
+        } catch {
+          // Keep raw handle when a malformed percent-escape is present.
+        }
+        return `linkedin:${handle.toLowerCase()}`;
+      }
+    }
+    const base = `${host}${parsed.pathname.toLowerCase()}`
+      .replace(/\/(index\.html?|home)?$/, '')
+      .replace(/\/+$/, '');
+    const query = parsed.search.slice(1).toLowerCase();
+    return query ? `${base}?${query}` : base;
+  } catch {
+    const [path, query = ''] = url
+      .toLowerCase()
+      .replace(/^https?:\/\/(www\.)?/, '')
+      .replace(/#.*$/, '')
+      .split('?');
+    const base = path.replace(/\/(index\.html?|home)?$/, '').replace(/\/+$/, '');
+    return query ? `${base}?${query}` : base;
   }
-  const [path, query = ''] = url
-    .toLowerCase()
-    .replace(/^https?:\/\/(www\.)?/, '')
-    .replace(/#.*$/, '')
-    .split('?');
-  const base = path.replace(/\/(index\.html?|home)?$/, '').replace(/\/+$/, '');
-  return query ? `${base}?${query}` : base;
 }
 
 // Same person unless ruled out: identical token sets, or one name's tokens contain the other's

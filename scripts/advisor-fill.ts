@@ -11,7 +11,10 @@
 // is recorded as held or not-found so later runs don't repeat it too soon.
 import { execFileSync } from 'node:child_process';
 import { readFile, writeFile } from 'node:fs/promises';
+import { parseArgs } from 'node:util';
 import { type RosterEntry, fieldOf } from '../src/data.ts';
+import { stripDiacritics } from '../src/utils.ts';
+import { stripHtml } from './lib/utils.ts';
 
 const LOG = 'maintenance/advisor-fill.json';
 const RETRY_DAYS = { held: 60, 'not-found': 365, applied: Number.POSITIVE_INFINITY };
@@ -55,8 +58,14 @@ interface Result {
   note?: string;
 }
 
-const arg = (name: string) =>
-  process.argv.find((a) => a.startsWith(`--${name}=`))?.slice(name.length + 3);
+const { values: cli } = parseArgs({
+  options: {
+    next: { type: 'string' },
+    apply: { type: 'string' },
+    dry: { type: 'boolean', default: false },
+  },
+});
+const arg = (name: 'next' | 'apply') => cli[name];
 const roster: RosterEntry[] = JSON.parse(await readFile('public/data.json', 'utf8'));
 const log: { people: Record<string, LogRecord> } = JSON.parse(
   await readFile(LOG, 'utf8').catch(() => '{"people":{}}'),
@@ -64,10 +73,7 @@ const log: { people: Record<string, LogRecord> } = JSON.parse(
 const today = new Date().toISOString().slice(0, 10);
 
 const norm = (s: string) =>
-  s
-    .normalize('NFKD')
-    .replace(/[̀-ͯ]/g, '')
-    .replace(/đ/gi, 'd')
+  stripDiacritics(s)
     .toLowerCase()
     .replace(/[^a-z0-9]+/g, ' ')
     .trim();
@@ -90,12 +96,7 @@ async function pageText(url: string): Promise<string> {
   if (buf.subarray(0, 4).toString() === '%PDF') {
     return execFileSync('pdftotext', ['-', '-'], { input: buf, maxBuffer: 64 << 20 }).toString();
   }
-  return buf
-    .toString('utf8')
-    .replace(/<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>/gi, ' ')
-    .replace(/<[^>]+>/g, ' ')
-    .replace(/&nbsp;|&#160;/g, ' ')
-    .replace(/&amp;/g, '&');
+  return stripHtml(buf.toString('utf8'));
 }
 
 async function check(r: Result): Promise<string | null> {
@@ -142,7 +143,7 @@ if (next) {
     }));
   console.log(JSON.stringify(queue, null, 1));
 } else if (applyPath) {
-  const dry = process.argv.includes('--dry');
+  const dry = cli.dry;
   const results: Result[] = JSON.parse(await readFile(applyPath, 'utf8'));
   const byId = new Map(roster.map((e) => [e.id, e]));
   const counts = { applied: 0, held: 0, 'not-found': 0 };

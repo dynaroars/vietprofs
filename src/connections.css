@@ -166,14 +166,6 @@
 .connection-explorer [hidden] {
   display: none;
 }
-@media (max-width: 560px) {
-  .connection-controls {
-    grid-template-columns: 1fr;
-  }
-  .network-canvas {
-    height: 560px;
-  }
-}
 .connection-path-controls label {
   display: flex;
   flex-direction: column;
@@ -215,6 +207,9 @@
   margin: 0.5rem 0;
 }
 @media (max-width: 560px) {
+  .network-canvas {
+    height: 560px;
+  }
   .connection-path-controls {
     grid-template-columns: 1fr;
   }

@@ -14,6 +14,12 @@ import {
   type RosterEntry,
 } from './data.ts';
 import { isRequestableField, REQUESTABLE_FIELDS } from './missing-fields.ts';
+import {
+  isDirectionalRelationship,
+  RELATIONSHIP_LABELS,
+  SYMMETRIC_TYPE_MIN_WORKS,
+  type RelationshipType,
+} from './relationships.ts';
 import { escapeHtml, showToast } from './utils.ts';
 
 const SUBMISSION_EMAIL = 'root@roars.dev';
@@ -360,7 +366,9 @@ const MAX_MAILTO_URL_LENGTH = 1900;
 const MAX_GITHUB_URL_LENGTH = 7500;
 
 function buildEmailUrl(title: string, body: string): string {
-  return `mailto:${SUBMISSION_EMAIL}?subject=${encodeURIComponent(title)}&body=${encodeURIComponent(body)}`;
+  // mailto: expects %20 rather than '+' for spaces in some mail clients.
+  const params = new URLSearchParams({ subject: title, body }).toString().replace(/\+/g, '%20');
+  return `mailto:${SUBMISSION_EMAIL}?${params}`;
 }
 
 function buildGithubIssueUrl(title: string, body: string): string {
@@ -537,24 +545,17 @@ function buildConnectionBody(
   form: SubmitForm,
   entriesById: Map<string, RosterEntry> | null,
 ): string {
-  const relationshipLabels: Record<string, string> = {
-    'doctoral-advisor': 'Doctoral advisor / advisee',
-    'masters-advisor': "Master's thesis advisor / advisee",
-    'undergraduate-advisor': 'Undergraduate thesis advisor / advisee',
-    'postdoctoral-mentor': 'Postdoctoral mentor / researcher',
-    coauthor: 'Coauthors',
-    'grant-collaborator': 'Shared funded award',
-    'patent-coinventor': 'Patent co-inventors',
-  };
+  const relType = form.connectionType.value as RelationshipType;
+  const directional = isDirectionalRelationship(relType);
   const personA = entriesById?.get(form.connectionPersonA.value);
   const personB = entriesById?.get(form.connectionPersonB.value);
   const lines = [
     'Request: Review proposed academic connection',
     'Verify both identities and the evidence before adding this relationship.',
     '',
-    `First person${['doctoral-advisor', 'masters-advisor', 'undergraduate-advisor', 'postdoctoral-mentor'].includes(form.connectionType.value) ? ' (advisor/mentor)' : ''}: ${personA?.name ?? form.connectionPersonA.value} (${personA?.id ?? 'unresolved ID'})`,
-    `Second person${['doctoral-advisor', 'masters-advisor', 'undergraduate-advisor', 'postdoctoral-mentor'].includes(form.connectionType.value) ? ' (advisee/researcher)' : ''}: ${personB?.name ?? form.connectionPersonB.value} (${personB?.id ?? 'unresolved ID'})`,
-    `Relationship: ${relationshipLabels[form.connectionType.value] ?? form.connectionType.value}`,
+    `First person${directional ? ' (advisor/mentor)' : ''}: ${personA?.name ?? form.connectionPersonA.value} (${personA?.id ?? 'unresolved ID'})`,
+    `Second person${directional ? ' (advisee/researcher)' : ''}: ${personB?.name ?? form.connectionPersonB.value} (${personB?.id ?? 'unresolved ID'})`,
+    `Relationship: ${RELATIONSHIP_LABELS[relType] ?? form.connectionType.value}`,
     '',
     'Evidence explanation:',
     form.connectionEvidence.value.trim(),
@@ -573,12 +574,7 @@ function validateConnectionEvidence(form: SubmitForm): boolean {
     .split('\n')
     .map((line) => line.trim())
     .filter(Boolean);
-  const minimumWorks =
-    form.connectionType.value === 'coauthor'
-      ? 2
-      : ['grant-collaborator', 'patent-coinventor'].includes(form.connectionType.value)
-        ? 1
-        : 0;
+  const minimumWorks = SYMMETRIC_TYPE_MIN_WORKS[form.connectionType.value as RelationshipType] ?? 0;
   worksInput.setCustomValidity(
     minimumWorks > 0 && works.length < minimumWorks
       ? `Add at least ${minimumWorks} qualifying ${minimumWorks === 1 ? 'work or record' : 'shared works'}, one per line.`

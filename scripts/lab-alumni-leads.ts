@@ -12,10 +12,18 @@
 // Output: maintenance/lab-alumni-leads.json, merged by advisor id (existing entries are kept).
 import { readFile, writeFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
+import { parseArgs } from 'node:util';
 import { displayName, type RosterEntry } from '../src/data.ts';
+import { stripDiacritics } from '../src/utils.ts';
+import { runPool, stripHtml } from './lib/utils.ts';
 
-const arg = (name: string) =>
-  process.argv.find((a) => a.startsWith(`--${name}=`))?.slice(name.length + 3);
+const { values: cli } = parseArgs({
+  options: {
+    ids: { type: 'string' },
+    limit: { type: 'string' },
+    offset: { type: 'string' },
+  },
+});
 const roster: RosterEntry[] = JSON.parse(await readFile('public/data.json', 'utf8'));
 const relationships = JSON.parse(await readFile('public/relationships.json', 'utf8'));
 const outFile = resolve('maintenance/lab-alumni-leads.json');
@@ -28,14 +36,13 @@ const recorded = new Set(
   ),
 );
 
-const wanted = arg('ids')?.split(',');
-const offset = Number(arg('offset') ?? 0);
+const wanted = cli.ids?.split(',');
+const offset = Number(cli.offset ?? 0);
 const advisors = roster
   .filter((p) => p.websiteUrl && (wanted ? wanted.includes(p.id) : true))
-  .slice(offset, offset + Number(arg('limit') ?? 100000));
+  .slice(offset, offset + Number(cli.limit ?? 100000));
 
-const fold = (s: string) =>
-  s.normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/đ/gi, 'd').toLowerCase();
+const fold = (s: string) => stripDiacritics(s).toLowerCase();
 const STUDENT_WORDS =
   /\b(ph\.?d|doctoral|students?|alumni|alumnus|graduated|graduates?|advisees?|mentees?|now (an? |at )|currently|postdoc|thesis|dissertation)\b/i;
 // Publication author lists ("A, B, C, D, Tam Vu") name coauthors, not students.
@@ -54,7 +61,12 @@ const nameForms = roster.map((person) => {
   const parts = base.split(' ').filter((p) => p.length > 1);
   const forms = new Set([parts.join(' ')]);
   if (parts.length >= 2) forms.add([parts.at(-1), ...parts.slice(0, -1)].join(' '));
-  return { person, forms: [...forms].filter((f) => f.split(' ').length >= 2) };
+  return {
+    person,
+    forms: [...forms]
+      .filter((f) => f.split(' ').length >= 2)
+      .map((form) => ({ form, regex: new RegExp(`\\b${form.replace(/[-]/g, '[- ]?')}\\b`) })),
+  };
 });
 
 async function fetchText(url: string): Promise<{ html: string; text: string } | undefined> {
@@ -66,13 +78,7 @@ async function fetchText(url: string): Promise<{ html: string; text: string } | 
     });
     if (!res.ok || !(res.headers.get('content-type') ?? '').includes('html')) return undefined;
     const html = (await res.text()).slice(0, 2_000_000);
-    const text = html
-      .replace(/<(script|style)[\s\S]*?<\/\1>/gi, ' ')
-      .replace(/<[^>]+>/g, ' ')
-      .replace(/&nbsp;|&#160;/g, ' ')
-      .replace(/&amp;/g, '&')
-      .replace(/\s+/g, ' ');
-    return { html, text };
+    return { html, text: stripHtml(html) };
   } catch {
     return undefined;
   }
@@ -104,8 +110,8 @@ async function scan(advisor: RosterEntry) {
     const folded = fold(text);
     for (const { person, forms } of nameForms) {
       if (person.id === advisor.id || found.has(person.id)) continue;
-      for (const form of forms) {
-        const at = folded.search(new RegExp(`\\b${form.replace(/[-]/g, '[- ]?')}\\b`));
+      for (const { form, regex } of forms) {
+        const at = folded.search(regex);
         if (at < 0) continue;
         const context = text.slice(Math.max(0, at - 160), at + form.length + 200).trim();
         const near = text.slice(Math.max(0, at - 60), at + form.length + 60);
@@ -142,12 +148,7 @@ async function scan(advisor: RosterEntry) {
   );
 }
 
-const queue = [...advisors];
-await Promise.all(
-  Array.from({ length: 8 }, async () => {
-    for (let advisor = queue.shift(); advisor; advisor = queue.shift()) await scan(advisor);
-  }),
-);
+await runPool(advisors, 8, (advisor) => scan(advisor));
 await writeFile(outFile, `${JSON.stringify(leads, null, 2)}\n`);
 console.log(
   `Scanned ${advisors.length} sites; ${Object.keys(leads).length} with roster names in ${outFile}.`,

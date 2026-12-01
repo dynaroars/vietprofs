@@ -1,4 +1,5 @@
 import type { Roster } from './data.ts';
+import { UTC_TIMESTAMP_PATTERN } from './roster-constants.ts';
 
 export const RELATIONSHIP_TYPES = [
   'doctoral-advisor',
@@ -12,16 +13,39 @@ export const RELATIONSHIP_TYPES = [
 
 export type RelationshipType = (typeof RELATIONSHIP_TYPES)[number];
 
+export interface RelationshipMeta {
+  label: string;
+  directional: boolean;
+  minWorks?: number;
+}
+
+// Single source of truth for relationship labels, directionality, and symmetric evidence thresholds.
 // Symmetric types carry a `works` array of shared evidence items (papers, NSF awards, patents)
-// and are stored with sourceId/targetId in ascending lexical order. Each has its own minimum
-// item count reflecting how strong a single shared item is as collaboration evidence: a paper
-// can have many near-independent coauthors, so coauthor requires 2+, while a shared NSF award
-// or patent already names a small, deliberate set of collaborators, so 1 suffices.
-const SYMMETRIC_TYPE_MIN_WORKS: Partial<Record<RelationshipType, number>> = {
-  coauthor: 2,
-  'grant-collaborator': 1,
-  'patent-coinventor': 1,
+// and are stored with sourceId/targetId in ascending lexical order.
+export const RELATIONSHIP_META: Record<RelationshipType, RelationshipMeta> = {
+  'doctoral-advisor': { label: 'Doctoral advisor', directional: true },
+  'masters-advisor': { label: "Master's advisor", directional: true },
+  'undergraduate-advisor': { label: 'Undergraduate thesis advisor', directional: true },
+  'postdoctoral-mentor': { label: 'Postdoctoral mentor', directional: true },
+  coauthor: { label: 'Coauthor', directional: false, minWorks: 2 },
+  'grant-collaborator': { label: 'Grant collaborator', directional: false, minWorks: 1 },
+  'patent-coinventor': { label: 'Patent co-inventor', directional: false, minWorks: 1 },
 };
+
+export const RELATIONSHIP_LABELS: Record<RelationshipType, string> = Object.fromEntries(
+  RELATIONSHIP_TYPES.map((type) => [type, RELATIONSHIP_META[type].label]),
+) as Record<RelationshipType, string>;
+
+export const SYMMETRIC_TYPE_MIN_WORKS: Partial<Record<RelationshipType, number>> =
+  Object.fromEntries(
+    RELATIONSHIP_TYPES.filter((type) => RELATIONSHIP_META[type].minWorks !== undefined).map(
+      (type) => [type, RELATIONSHIP_META[type].minWorks],
+    ),
+  );
+
+export function isDirectionalRelationship(type: RelationshipType): boolean {
+  return RELATIONSHIP_META[type].directional;
+}
 
 export interface RelationshipWork {
   identifier: string;
@@ -60,7 +84,6 @@ export interface PersonConnection {
   label: string;
 }
 
-const UTC_TIMESTAMP_PATTERN = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}\.\d{3}Z$/;
 const DATE_PATTERN = /^\d{4}(?:-\d{2}(?:-\d{2})?)?$/;
 const RELATIONSHIP_KEYS = new Set([
   'id',

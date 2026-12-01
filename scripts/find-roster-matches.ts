@@ -13,6 +13,7 @@
 import { readFile } from 'node:fs/promises';
 import type { RosterEntry } from '../src/data.ts';
 import { identityKey, namesMatch, nameTokens } from '../src/identity.ts';
+import { areDistinctPeople } from './lib/distinct-people.ts';
 
 type Retired = Record<
   string,
@@ -49,12 +50,13 @@ if (args.includes('--roster')) {
       // Department pages, group labs, and placeholder images are legitimately shared.
       if (field === 'profileUrl' || field === 'portraitSource') continue;
       const other = byUrl.get(key);
-      if (other && other !== person.id)
+      if (other && other !== person.id && !areDistinctPeople(other, person.id))
         pairs.push(`${other} & ${person.id} (${person.name}) share ${field} ${key}`);
       else byUrl.set(key, person.id);
     }
     for (let j = 0; j < index; j += 1) {
       const other = roster[j];
+      if (areDistinctPeople(other.id, person.id)) continue;
       if (!namesMatch(tokens[index], tokens[j])) continue;
       const sameInstitution = other.university === person.university;
       const samePhd =

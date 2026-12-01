@@ -12,7 +12,6 @@ body {
   line-height: 1.6;
 }
 
-.command-output,
 .record-id,
 .roster-metadata,
 .raw-record {
@@ -45,30 +44,6 @@ body {
 
 header {
   margin-bottom: 1.25rem;
-}
-
-.top-nav {
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 1.25rem;
-  margin-top: 0.65rem;
-}
-
-.top-nav a {
-  color: var(--text-secondary);
-  border-bottom: 0;
-  font-size: var(--text-sm);
-  font-weight: 500;
-  text-decoration: none;
-  transition: color 0.15s ease;
-}
-
-.top-nav a:hover,
-.top-nav a.active,
-.top-nav a[aria-current='page'] {
-  color: var(--text-primary);
-  font-weight: 600;
 }
 
 h1 {
@@ -114,10 +89,6 @@ h1 {
   /* Only the language link stays on narrow screens. */
   .header-icons a:not(.lang-link) {
     display: none;
-  }
-
-  .search-suggestion-panel {
-    width: 100%;
   }
 }
 

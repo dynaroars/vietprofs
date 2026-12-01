@@ -15,51 +15,27 @@
 // Every candidate still requires live official-profile verification and `npm run find-roster-matches`
 // before filing a `New candidate:` GitHub Issue or adding to public/data.json.
 import { execFile } from 'node:child_process';
-import { existsSync, readFileSync } from 'node:fs';
 import { readFile, writeFile } from 'node:fs/promises';
-import { homedir } from 'node:os';
-import { join } from 'node:path';
-import { promisify } from 'node:util';
-import type { RosterEntry } from '../src/data.ts';
+import { parseArgs, promisify } from 'node:util';
+import { displayName, type RosterEntry } from '../src/data.ts';
 import { namesMatch, nameTokens } from '../src/identity.ts';
-import {
-  hasVietnameseSurnameAndGivenName,
-  isLikelyVietnameseName as screenName,
-} from './name-screen.ts';
+import { isVietnameseInstitution } from '../src/pathways.ts';
+import { stripDiacritics } from '../src/utils.ts';
+import { openAlexFetch, resolveOpenAlexApiKey } from './lib/utils.ts';
+import { hasVietnameseSurnameAndGivenName, isLikelyVietnameseName } from './name-screen.ts';
 
 const execFileAsync = promisify(execFile);
 
-const args = process.argv.slice(2);
-const option = (name: string, fallback = '') =>
-  args.find((arg) => arg.startsWith(`--${name}=`))?.slice(name.length + 3) ?? fallback;
-const mode = option('mode', 'all');
-const limit = Number(option('limit', '40'));
-
-function resolveOpenAlexApiKey(): string {
-  const flagKey = option('api-key');
-  if (flagKey) return flagKey.trim();
-  if (process.env.OPENALEX_API_KEY) return process.env.OPENALEX_API_KEY.trim();
-  for (const rel of [
-    '.config/cspicks/openalex-api.key',
-    '.config/cspicks/openalex-api-key',
-    '.config/vietprofs/openalex-api.key',
-    '.config/vietprofs/openalex-api-key',
-  ]) {
-    const p = join(homedir(), rel);
-    if (existsSync(p)) {
-      const k = readFileSync(p, 'utf8').trim();
-      if (k) return k;
-    }
-  }
-  return '';
-}
-
-const openAlexApiKey = resolveOpenAlexApiKey();
-
-// The shared screen (scripts/name-screen.ts) rejects only high-confidence non-Vietnamese names.
-export function isLikelyVietnameseName(fullName: string, country?: string): boolean {
-  return screenName(fullName, country);
-}
+const { values: cli } = parseArgs({
+  options: {
+    mode: { type: 'string', default: 'all' },
+    limit: { type: 'string', default: '40' },
+    'api-key': { type: 'string' },
+  },
+});
+const mode = cli.mode;
+const limit = Number(cli.limit);
+const openAlexApiKey = resolveOpenAlexApiKey(cli['api-key']);
 
 type Lead = {
   name: string;
@@ -673,19 +649,9 @@ async function discoverFromLabs(
 }
 
 async function openAlex(path: string): Promise<any> {
-  const sep = path.includes('?') ? '&' : '?';
-  const url = `https://api.openalex.org/${path}${sep}api_key=${encodeURIComponent(openAlexApiKey)}`;
-  for (let attempt = 0; attempt < 3; attempt++) {
-    try {
-      const { stdout } = await execFileAsync('curl', ['-s', '-m', '30', url], {
-        maxBuffer: 64 * 1024 * 1024,
-      });
-      return JSON.parse(stdout);
-    } catch {
-      await new Promise((resolve) => setTimeout(resolve, 1500));
-    }
-  }
-  return {};
+  return (
+    (await openAlexFetch(path.startsWith('/') ? path : `/${path}`, openAlexApiKey, 30_000)) ?? {}
+  );
 }
 
 // Vietnamese universities whose former staff and graduates publish under them before moving
@@ -769,10 +735,8 @@ async function discoverFromNetwork(
   matchRoster: Awaited<ReturnType<typeof loadRosterContext>>['matchRoster'],
 ): Promise<Lead[]> {
   const words = (s: string) =>
-    s
+    stripDiacritics(s)
       .toLowerCase()
-      .normalize('NFD')
-      .replace(/[\u0300-\u036f]/g, '')
       .replace(/^the /, '')
       .replace(/[^a-z ]/g, ' ')
       .split(/\s+/)
@@ -784,7 +748,7 @@ async function discoverFromNetwork(
   const leads = new Map<string, Lead & { seeds: Set<string> }>();
   let resolved = 0;
   for (const seed of slice) {
-    const name = seed.name.split(' - ')[0].trim();
+    const name = displayName(seed.name);
     const uniWords = words(seed.university);
     if (!uniWords.length) continue;
     const found = await openAlex(
@@ -940,8 +904,6 @@ async function analyzeGaps(roster: RosterEntry[]) {
 
   const degByNorm = new Map<string, number>();
   const origName = new Map<string, string>();
-  const vietInstRegex =
-    /Vietnam|Hanoi|Ho Chi Minh|Hue|Danang|Can Tho|Dalat|VNU|HCM|Foreign Trade|National Economics|Ton Duc Thang|Phenikaa|VinUni|Duy Tan|Bach Khoa|Civil Engineering|Pedagogical|Water Resources|Transport|Banking|Commerce|Agriculture|Polytechnic/i;
 
   for (const p of roster) {
     for (const f of [
@@ -952,7 +914,7 @@ async function analyzeGaps(roster: RosterEntry[]) {
       'postdocInstitution',
     ] as const) {
       const val = p[f];
-      if (val && !vietInstRegex.test(val)) {
+      if (val && !isVietnameseInstitution(val)) {
         const k = norm(val);
         degByNorm.set(k, (degByNorm.get(k) ?? 0) + 1);
         if (!origName.has(k)) origName.set(k, val);
