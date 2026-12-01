@@ -44,7 +44,7 @@ jobs:
           # data(relationships) commit on main) within about two of its cron cycles. A single global
           # clock missed the 12-day links stall in October because other routines kept resetting it.
           # Days per key; keep in step with the Schedule table in TASKS/AUTOMATION.md.
-          declare -A window=([discover]=4 [links]=4 [relationships]=4 [honors]=6 [portraits]=15)
+          declare -A window=([discover]=4 [links]=4 [relationships]=4 [honors]=6 [portraits]=15 [advisors]=15)
           since=$(date -u -d "-15 days" +%Y-%m-%d)
           gh search prs --repo "$GH_REPO" "scheduled" --created ">=$since" --limit 200 --json title,createdAt > prs.json
           gh search issues --repo "$GH_REPO" "scheduled" --created ">=$since" --limit 200 --json title,createdAt > issues.json
