@@ -60,6 +60,7 @@ type Candidate = {
   page: Page;
   identitySignals: string[];
   urlHasNameEvidence: boolean;
+  altHasNameEvidence?: boolean;
   score: number;
 };
 
@@ -190,20 +191,30 @@ function imageCandidates(html: string, page: Page, person: Person): Candidate[] 
     const imageUrl = absoluteUrl(cleanUrl(raw), page.url);
     if (!/^https?:\/\//i.test(imageUrl)) return;
     const low = `${imageUrl} ${context}`.toLowerCase();
+    const parsedUrl = new URL(imageUrl);
     // Frames and scripts (cookie banners, chat widgets) also match the generic src= pattern.
-    if (/\.(?:html?|php|aspx?|js|css)$/i.test(new URL(imageUrl).pathname)) return;
+    // Keep image-serving dynamic endpoints such as photo.php or PhotoHandler.aspx.
+    if (
+      /\.(?:html?|js|css)$/i.test(parsedUrl.pathname) ||
+      (/\.(?:php|aspx?)$/i.test(parsedUrl.pathname) &&
+        !/photo|image|img|avatar|portrait|pic|media|file/i.test(parsedUrl.pathname))
+    )
+      return;
     // Ad and analytics pixels often carry the page URL (and so the name) in their query string.
     if (
       /doubleclick\.net|googleadservices|google-analytics|googletagmanager|googlesyndication|facebook\.com\/tr|bat\.bing\.com|px\.ads\.linkedin|adsrvr\.org|analytics|[/.]pixel/i.test(
-        new URL(imageUrl).hostname + new URL(imageUrl).pathname,
+        parsedUrl.hostname + parsedUrl.pathname,
       )
     )
       return;
+    const urlHasName = hasNameEvidence(person.name, imageUrl);
+    const altMatch = context.match(/\balt=(["'])([^"']*)\1/i);
+    const altHasName = Boolean(altMatch && hasNameEvidence(person.name, altMatch[2]));
     // Test the path and markup, not the hostname, and match short words whole: "search" used to
     // reject every image on researchmap.jp, research.monash.edu, researchers.mq.edu.au, and so on.
     // Drop event handlers first: Pure portals put a "no-portrait" fallback in every photo's onerror.
     const screened =
-      `${new URL(imageUrl).pathname} ${context.replace(/\son[a-z]+=(["'])[\s\S]*?\1/gi, '')}`.toLowerCase();
+      `${parsedUrl.pathname} ${context.replace(/\son[a-z]+=(["'])[\s\S]*?\1/gi, '')}`.toLowerCase();
     if (
       /no[-_ ]?(portrait|photo|image)|place[-_ ]?holder|logo|favicon|sprite|gravatar|wordmark|monogram|banner|silhouette|blank|default[-_ ]?(profile|avatar|image|photo)/i.test(
         screened,
@@ -211,9 +222,10 @@ function imageCandidates(html: string, page: Page, person: Person): Candidate[] 
     )
       return;
     if (
-      /(?<![a-z])(?:header|icons?|qr|hero|background|nav|menu|search|arrow)(?![a-z])/i.test(
-        screened,
-      )
+      /(?<![a-z])(?:icons?|qr|nav|menu|search|arrow)(?![a-z])/i.test(screened) ||
+      (!urlHasName &&
+        !altHasName &&
+        /(?<![a-z])(?:header|hero|background)(?![a-z])/i.test(screened))
     )
       return;
     const identity = identitySignals(person, imageUrl, context, page, html);
@@ -225,18 +237,19 @@ function imageCandidates(html: string, page: Page, person: Person): Candidate[] 
       page.stored &&
       !identity.includes('name') &&
       /profile|portrait|headshot|avatar|mugshot|(?<![a-z])(?:me|photo|pic|bio|self)(?![a-z])/i.test(
-        `${new URL(imageUrl).pathname.split('/').pop()} ${(context.match(/\b(?:class|id|alt)=["'][^"']*["']/gi) ?? []).join(' ')}`,
+        `${parsedUrl.pathname.split('/').pop()} ${(context.match(/\b(?:class|id|alt)=["'][^"']*["']/gi) ?? []).join(' ')}`,
       );
     if (profileMarkup) identity.push('profile_markup');
     else if (!identity.includes('name') || identity.length < 2) return;
-    let score = (profileMarkup ? 0 : 10) + identity.length * 5;
+    let score = (profileMarkup ? 0 : 10) + identity.length * 5 + (altHasName ? 4 : 0);
     if (/portrait|headshot|profile|photo|avatar|faculty|people|person|staff/.test(low)) score += 4;
     if (/\.(?:jpe?g|png|webp)(?:[/?#]|$)/i.test(imageUrl)) score += 5;
     candidates.push({
       imageUrl,
       page,
       identitySignals: identity,
-      urlHasNameEvidence: hasNameEvidence(person.name, imageUrl),
+      urlHasNameEvidence: urlHasName,
+      altHasNameEvidence: altHasName,
       score,
     });
   };
@@ -246,10 +259,16 @@ function imageCandidates(html: string, page: Page, person: Person): Candidate[] 
     add(match[1], match[0]);
   for (const match of html.matchAll(/<img\b[^>]*\bsrc=["']([^"']+)["'][^>]*>/gi))
     add(match[1], match[0]);
-  for (const match of html.matchAll(/\b(?:src|data-src|data-image|imageUrl)=["']([^"']+)["']/gi))
+  for (const match of html.matchAll(
+    /<img\b[^>]*\b(?:data-src|data-lazy-src|data-original|data-image)=["']([^"']+)["'][^>]*>/gi,
+  ))
+    add(match[1], match[0]);
+  for (const match of html.matchAll(
+    /\b(?:src|data-src|data-lazy-src|data-original|data-image|imageUrl)=["']([^"']+)["']/gi,
+  ))
     add(match[1], match[0]);
   for (const match of html.matchAll(/\bsrcset=["']([^"']+)["']/gi))
-    for (const value of match[1].split(/,\s+/)) add(value.trim().split(/\s+/)[0], match[0]);
+    for (const value of match[1].split(/,\s*/)) add(value.trim().split(/\s+/)[0], match[0]);
   // JSON values are only usable as absolute or root-relative URLs: a bare filename such as Pure's
   // "image" : "u1147545.jpg" isn't relative to the page and resolves to a path that doesn't exist.
   for (const match of html.matchAll(/"image"\s*:\s*"([^"]+)"/gi))
@@ -331,18 +350,24 @@ async function discoveryPages(person: Person): Promise<Page[]> {
     .map((url) => ({ url, sourceType: 'authoritative_academic' as const, stored: false }));
 }
 function confidence(candidate: Candidate): Confidence {
+  if (
+    candidate.page.sourceType === 'scholar_profile' &&
+    candidate.page.stored &&
+    candidate.identitySignals.includes('name')
+  ) {
+    return 'HIGH';
+  }
   const directSource = candidate.page.sourceType !== 'authoritative_academic';
   const corroborated = candidate.identitySignals.some((signal) =>
     ['institution', 'department', 'rank'].includes(signal),
   );
-  // Opaque image APIs and pages with only an alt-text association are useful leads, but are
-  // review-only: a direct URL bearing the scholar's name is a cheap, reproducible extra guard
-  // against a neighboring card or a page-wide hero image being selected automatically.
+  // Accept direct stored-page candidates when either the image URL or the <img> alt text names
+  // the scholar (still gated by YuNet one-face, size, aspect, and visual review).
   return directSource &&
     !candidate.page.archivedAt &&
     corroborated &&
     candidate.identitySignals.includes('stored_roster_url') &&
-    candidate.urlHasNameEvidence
+    (candidate.urlHasNameEvidence || Boolean(candidate.altHasNameEvidence))
     ? 'HIGH'
     : 'MEDIUM';
 }

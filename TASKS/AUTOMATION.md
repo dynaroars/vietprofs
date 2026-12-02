@@ -353,7 +353,12 @@ show:
   look at it next to the page and store it with `--store=<id>` only if it is clearly that person.
   Commit `public/portraits/`, `public/data.json`, and the portrait ledger files with the batch, and
   give each new portrait a row note (source page, why accepted).
-- **Honors and degrees** noticed on those pages go in side findings, not this PR.
+- **Education and Vietnamese name (fill missing while the page is open):** whenever the official
+  profile, CV, or personal homepage you already opened explicitly lists missing degree facts
+  (`phdInstitution`, `phdYear`, `undergradInstitution`, `msInstitution`, `mdInstitution`,
+  `postdocInstitution`) or an official Vietnamese spelling with diacritics (`vietnameseName`, only
+  when currently empty and not protected by `directFields`), fill them directly in this PR and note
+  the source URL in the PR table. Honors still go in side findings.
 - **Industry, government, and policy entries** (`track` `Industry Research`, `Government & Defense`,
   or `Policy & Think Tank`) go stale faster than faculty, and many employers publish no staff page.
   For them, the person's LinkedIn (via the search index) or own site naming the current role counts
@@ -370,15 +375,15 @@ rows show only URL status codes.
 
 ### Portraits (`portraits`)
 
-Playbook: `TASKS/fetch_portraits.md` section 4, exactly. Order (changed 2026-11-05): up to 10
-`needs_review` candidates from `--review` (section 4, "Review the MEDIUM candidates too"), then
-batch 1, `--next=10` (newest roster entries never attempted; the script queues new entries
-automatically), then batch 2, `--refused=10` (entries whose photo was found but refused by the old
-0.70 aspect minimum or another size check; each leaves that set after one retry). Don't run
-`--retry` on old unresolved entries: blind retries found nothing (#991 went 0 for 10), and the
-`links` rotation now fills missing portraits from each entry's live official page. When `--next`
-and `--refused` both come back empty, say so in the summary; the Sunday audit then recommends
-retiring this routine or cutting it to monthly. Run
+Playbook: `TASKS/fetch_portraits.md` section 4, exactly. Order (updated 2026-12-01 to drain the
+2,000+ pending backlog): up to 25 `needs_review` candidates from `--review` (section 4, "Review the
+MEDIUM candidates too"), then batch 1, `--next=40` (newest roster entries never attempted; the
+script queues new entries automatically), then batch 2, `--refused=10` (entries whose photo was
+found but refused by the old 0.70 aspect minimum or another size check; each leaves that set after
+one retry). Don't run `--retry` on old unresolved entries: blind retries found nothing (#991 went
+0 for 10), and the `links` rotation now fills missing portraits from each entry's live official
+page. When `--next` and `--refused` both come back empty, say so in the summary; the Sunday audit
+then recommends retiring this routine or cutting it to monthly. Run
 `npx playwright install chromium` (the script renders JavaScript-built profile pages and fetches
 images that CDNs refuse to curl; without Chromium it skips that fallback) and
 `python3 -m pip install opencv-python-headless numpy && python3 -m pip install --force-reinstall --ignore-installed pillow` first (the force-reinstall replaces the sandbox's broken system Pillow): `fetch-portraits.ts --apply` refuses to
