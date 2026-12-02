@@ -495,8 +495,8 @@ test('filters and submit-form suggestions work', async () => {
     { waitUntil: 'networkidle' },
   );
   assert.equal(await page.locator('#selfSubmission').isChecked(), true);
-  assert.equal(await page.locator('.form-section.field-missing').count(), 1);
-  assert.equal(await page.locator('.form-section.field-missing #scholarUrl').count(), 1);
+  assert.equal(await page.locator('.form-section .field-missing').count(), 1);
+  assert.equal(await page.locator('#scholarUrl.field-missing').count(), 1);
   assert.match(
     await textOf(page.locator('#name-match-notice')),
     /Not on record yet: Google Scholar/,
@@ -644,7 +644,7 @@ test('data health reports the generated HTML inventory and links standalone page
     await textOf(inventory.locator('.html-inventory-title')),
     'Generated HTML Inventory',
   );
-  assert.equal(await inventory.locator('.html-inventory-item').count(), 4);
+  assert.equal(await inventory.locator('.html-inventory-item').count(), 6);
   assert.equal(await inventory.locator('.html-standalone-links a').count(), 4);
   assert.match(await textOf(inventory.locator('.html-inventory-total')), /^\d[\d,]* pages$/);
   assert.equal(await page.locator('.complexity-card, .github-status-card').count(), 0);
