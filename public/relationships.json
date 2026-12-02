@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-01T00:00:00.000Z",
+  "updatedAt": "2026-12-02T00:00:00.000Z",
   "relationships": [
     {
       "id": "rel-coauthor-vp-0015-vp-0018",
@@ -5112,6 +5112,56 @@
       "verifiedAt": "2026-12-01T00:00:00.000Z",
       "direct": false,
       "notes": "Co-advisor Dennis Gaitsgory is not on the roster (recorded in phdAdvisors only)."
+    },
+    {
+      "id": "rel-doctoral-advisor-vp-0540-vp-5310",
+      "type": "doctoral-advisor",
+      "sourceId": "vp-0540",
+      "targetId": "vp-5310",
+      "sources": [
+        "https://sites.google.com/view/khuedungdang/"
+      ],
+      "evidence": "Khue-Dung Dang's own academic site (vp-5310) states she earned her PhD at UNSW in 2020 under the supervision of Robert Kohn, Matias Quiroz and Minh-Ngoc Tran (vp-0540). Minh-Ngoc Tran was at UNSW at the time.",
+      "works": [],
+      "verifiedAt": "2026-12-02T00:00:00.000Z",
+      "direct": false,
+      "notes": "Co-advisors Robert Kohn and Matias Quiroz are not on the roster (recorded in phdAdvisors only)."
+    },
+    {
+      "id": "rel-coauthor-vp-0540-vp-5310",
+      "type": "coauthor",
+      "sourceId": "vp-0540",
+      "targetId": "vp-5310",
+      "sources": [
+        "https://doi.org/10.1007/s13171-018-0153-7",
+        "https://doi.org/10.1007/s11222-020-09969-z",
+        "https://doi.org/10.1080/10618600.2021.1917420",
+        "https://sites.google.com/view/khuedungdang/"
+      ],
+      "evidence": "Khue-Dung Dang (vp-5310; UNSW PhD advised by Minh-Ngoc Tran among others) and Minh-Ngoc Tran (vp-0540) are identity-resolved via the doctoral-advisor relationship and Dang's own site. Crossref records for three retained works list both as authors (subsampling MCMC / Bayesian computation, matching their field).",
+      "works": [
+        {
+          "identifier": "doi:10.1007/s13171-018-0153-7",
+          "title": "Subsampling MCMC - an Introduction for the Survey Statistician",
+          "date": "2018-12-01",
+          "url": "https://doi.org/10.1007/s13171-018-0153-7"
+        },
+        {
+          "identifier": "doi:10.1007/s11222-020-09969-z",
+          "title": "Subsampling sequential Monte Carlo for static Bayesian models",
+          "date": "2020-09-09",
+          "url": "https://doi.org/10.1007/s11222-020-09969-z"
+        },
+        {
+          "identifier": "doi:10.1080/10618600.2021.1917420",
+          "title": "The Block-Poisson Estimator for Optimally Tuned Exact Subsampling MCMC",
+          "date": "2021-06-01",
+          "url": "https://doi.org/10.1080/10618600.2021.1917420"
+        }
+      ],
+      "verifiedAt": "2026-12-02T00:00:00.000Z",
+      "direct": false,
+      "notes": ""
     }
   ]
 }
