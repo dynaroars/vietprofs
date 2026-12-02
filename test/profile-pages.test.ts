@@ -55,7 +55,7 @@ test('generated profile pages use shared styles without page-specific CSS', asyn
   const sharedStylesheet = await readFile(new URL('../src/roars-ui.css', import.meta.url), 'utf8');
   assert.match(
     generator,
-    /<link rel="stylesheet" href="\.\.\/profile\.css\?v=\$\{assetVersion\.css\}">/,
+    /<link rel="stylesheet" href="\$\{opts\.rootPrefix\}profile\.css\?v=\$\{assetVersion\.css\}">/,
   );
   assert.doesNotMatch(generator, /<style>/);
   assert.equal(
@@ -66,7 +66,10 @@ test('generated profile pages use shared styles without page-specific CSS', asyn
   assert.match(generator, /renderAddFab\(editUrl\)/);
   assert.match(generator, /renderAddFab\(`\$\{rootPrefix\}submit\.html`\)/);
   assert.match(generator, /class="brand-logo" src="\.\.\/vietprofs-bamboo-v\.svg"/);
-  assert.match(generator, /rel="icon" type="image\/svg\+xml" href="\.\.\/vietprofs-bamboo-v\.svg"/);
+  assert.match(
+    generator,
+    /rel="icon" type="image\/svg\+xml" href="\$\{opts\.rootPrefix\}vietprofs-bamboo-v\.svg"/,
+  );
   assert.match(
     sharedStylesheet,
     /:root\s*{[^}]*--bamboo-green: #2e9e64;[^}]*--bamboo-green-hover: #1d7a4c;/s,

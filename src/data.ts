@@ -61,7 +61,8 @@ export function withUpdates(roster: Roster, updates: RosterUpdates): Roster {
 
 import { almaMaterInfo, almaMaterSearchTerms, canonicalAlmaMater } from './alma-mater.ts';
 import { COUNTRY_FLAGS, COUNTRY_TO_CONTINENT, TRACKS } from './roster-constants.ts';
-import type { RelationshipDatabase } from './relationships.ts';
+import { isDirectionalRelationship, type RelationshipDatabase } from './relationships.ts';
+import { stripDiacritics } from './utils.ts';
 export {
   COUNTRY_FLAGS,
   COUNTRY_TO_CONTINENT,
@@ -79,30 +80,27 @@ export function institutionTypeOf(person: Pick<RosterEntry, 'institutionType'>):
   return person.institutionType || 'University';
 }
 
-export function isLabEntry(person: Pick<RosterEntry, 'institutionType' | 'track'>): boolean {
-  const type = institutionTypeOf(person);
+const GOV_POLICY_TYPES = new Set([
+  'Government & defense',
+  'National laboratory',
+  'Policy & international organization',
+  'Think tank',
+]);
+const GOV_POLICY_TRACKS = new Set(['Government & Defense', 'Policy & Think Tank']);
+const EXTRA_LAB_TYPES = new Set([
+  'Public research institute',
+  'Independent nonprofit research institute',
+]);
+
+export function isGovPolicyEntry(person: Pick<RosterEntry, 'institutionType' | 'track'>): boolean {
   return (
-    type === 'Public research institute' ||
-    type === 'Independent nonprofit research institute' ||
-    type === 'Government & defense' ||
-    type === 'National laboratory' ||
-    type === 'Policy & international organization' ||
-    type === 'Think tank' ||
-    person.track === 'Government & Defense' ||
-    person.track === 'Policy & Think Tank'
+    GOV_POLICY_TYPES.has(institutionTypeOf(person)) ||
+    (person.track !== undefined && GOV_POLICY_TRACKS.has(person.track))
   );
 }
 
-export function isGovPolicyEntry(person: Pick<RosterEntry, 'institutionType' | 'track'>): boolean {
-  const type = institutionTypeOf(person);
-  return (
-    type === 'Government & defense' ||
-    type === 'National laboratory' ||
-    type === 'Policy & international organization' ||
-    type === 'Think tank' ||
-    person.track === 'Government & Defense' ||
-    person.track === 'Policy & Think Tank'
-  );
+export function isLabEntry(person: Pick<RosterEntry, 'institutionType' | 'track'>): boolean {
+  return EXTRA_LAB_TYPES.has(institutionTypeOf(person)) || isGovPolicyEntry(person);
 }
 
 export function isCorporatePolicyEntry(
@@ -305,10 +303,7 @@ export function personPath(id: string): string {
 }
 
 function slugify(value: string): string {
-  return value
-    .normalize('NFD')
-    .replace(/[\u0300-\u036f]/g, '')
-    .replace(/[đĐ]/g, 'd')
+  return stripDiacritics(value)
     .replace(/[łŁ]/g, 'l')
     .replace(/[øØ]/g, 'o')
     .replace(/ß/g, 'ss')
@@ -1723,40 +1718,32 @@ export interface RosterHtmlInventory {
 }
 
 export function buildRosterHtmlInventory(roster: Roster): RosterHtmlInventory {
-  const fields = FIELDS.filter((field) =>
-    hasEnoughPeopleForRosterHub(
-      roster.filter(
-        (person) => fieldOf(person.department, person.university, person.researchAreas) === field,
-      ).length,
-    ),
-  );
-  const countries = [...new Set(roster.map((person) => person.country || 'United States'))];
-  const regions = [...ROSTER_CONTINENTS, ...countries].filter((region) =>
-    hasEnoughPeopleForRosterHub(roster.filter((person) => locationMatches(person, region)).length),
-  );
-  const intersections = regions.reduce(
-    (total, region) =>
-      total +
-      fields.filter((field) =>
-        hasEnoughPeopleForRosterHub(
-          roster.filter(
-            (person) =>
-              locationMatches(person, region) &&
-              fieldOf(person.department, person.university, person.researchAreas) === field,
-          ).length,
-        ),
-      ).length,
-    0,
-  );
+  const fieldCounts = new Map<string, number>();
+  const regionCounts = new Map<string, number>();
+  const intersectionCounts = new Map<string, number>();
   const universityCounts = new Map<string, number>();
+  const alumniMembers = new Map<string, Set<string>>();
+  const countries = new Set<string>();
+
   for (const person of roster) {
+    const field = fieldOf(person.department, person.university, person.researchAreas);
+    fieldCounts.set(field, (fieldCounts.get(field) ?? 0) + 1);
+
+    const country = person.country || 'United States';
+    countries.add(country);
+    const cont = continentOf(country);
+    const matchedRegions =
+      cont.toLowerCase() === country.toLowerCase() ? [country] : [country, cont];
+    for (const region of matchedRegions) {
+      regionCounts.set(region, (regionCounts.get(region) ?? 0) + 1);
+      const key = `${region}\0${field}`;
+      intersectionCounts.set(key, (intersectionCounts.get(key) ?? 0) + 1);
+    }
+
     if (person.university) {
       universityCounts.set(person.university, (universityCounts.get(person.university) ?? 0) + 1);
     }
-  }
-  const universities = [...universityCounts.values()].filter(hasEnoughPeopleForRosterHub).length;
-  const alumniMembers = new Map<string, Set<string>>();
-  for (const person of roster) {
+
     for (const raw of [
       person.undergradInstitution,
       person.msInstitution,
@@ -1774,6 +1761,20 @@ export function buildRosterHtmlInventory(roster: Roster): RosterHtmlInventory {
       ids.add(person.id);
     }
   }
+
+  const fields = FIELDS.filter((field) => hasEnoughPeopleForRosterHub(fieldCounts.get(field) ?? 0));
+  const regions = [...ROSTER_CONTINENTS, ...countries].filter((region) =>
+    hasEnoughPeopleForRosterHub(regionCounts.get(region) ?? 0),
+  );
+  let intersections = 0;
+  for (const region of regions) {
+    for (const field of fields) {
+      if (hasEnoughPeopleForRosterHub(intersectionCounts.get(`${region}\0${field}`) ?? 0)) {
+        intersections += 1;
+      }
+    }
+  }
+  const universities = [...universityCounts.values()].filter(hasEnoughPeopleForRosterHub).length;
   const alumni = [...alumniMembers.values()].filter((ids) =>
     hasEnoughPeopleForRosterHub(ids.size),
   ).length;
@@ -1928,14 +1929,6 @@ export function buildTrackCounts(roster: Roster): [string, number][] {
   return TRACKS.map((track): [string, number] => [track, counts.get(track) ?? 0]).filter(
     ([, count]) => count > 0,
   );
-}
-
-function stripDiacritics(s: string): string {
-  return s
-    .normalize('NFD')
-    .replace(/[\u0300-\u036f]/g, '')
-    .replace(/đ/g, 'd')
-    .replace(/Đ/g, 'D');
 }
 
 export const STATE_ABBR: Record<string, string> = {
@@ -2198,13 +2191,7 @@ function matchesRelationshipScope(
   if (!query.trim()) return connected.length > 0;
   const normalized = query.replace(/[^a-z0-9]/gi, '').toLowerCase();
   if (['mentor', 'mentorship', 'advise', 'advisor', 'mentoradvise'].includes(normalized)) {
-    return connected.some(
-      (relationship) =>
-        relationship.type === 'doctoral-advisor' ||
-        relationship.type === 'masters-advisor' ||
-        relationship.type === 'undergraduate-advisor' ||
-        relationship.type === 'postdoctoral-mentor',
-    );
+    return connected.some((relationship) => isDirectionalRelationship(relationship.type));
   }
   if (normalized === 'coauthor')
     return connected.some((relationship) => relationship.type === 'coauthor');

@@ -5,13 +5,8 @@
 // The server/browser setup mirrors test/browser-smoke.e2e.ts: `vite preview` over the built
 // dist/, driven by headless Chromium.
 import { spawn } from 'node:child_process';
-import { createRequire } from 'node:module';
-import { get } from 'node:http';
 import { fileURLToPath } from 'node:url';
-import type { Page } from 'playwright';
-
-const require = createRequire(import.meta.url);
-const { chromium } = require('playwright');
+import { chromium, type Page } from 'playwright';
 
 const port = 4180;
 const baseUrl = `http://127.0.0.1:${port}`;
@@ -24,14 +19,8 @@ const submitViewport = { width: 1360, height: 820 };
 async function waitForServer(url: string) {
   for (let attempt = 0; attempt < 100; attempt += 1) {
     try {
-      const status = await new Promise<number>((resolve, reject) => {
-        const request = get(url, (response) => {
-          response.resume();
-          resolve(response.statusCode ?? 0);
-        });
-        request.once('error', reject);
-      });
-      if (status >= 200 && status < 500) return;
+      const response = await fetch(url, { signal: AbortSignal.timeout(1000) });
+      if (response.status >= 200 && response.status < 500) return;
     } catch {
       // Vite is still starting.
     }

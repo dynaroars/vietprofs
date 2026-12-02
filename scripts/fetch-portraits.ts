@@ -91,7 +91,7 @@ const explicitIds = explicitIdsArgument
       explicitIdsArgument
         .slice('--ids='.length)
         .split(',')
-        .filter((id) => /^vp-\d{4}$/.test(id)),
+        .filter((id) => /^vp-\d{4,}$/.test(id)),
     )
   : null;
 
@@ -613,7 +613,7 @@ if (storeArgument) {
   for (const id of storeArgument
     .slice('--store='.length)
     .split(',')
-    .filter((value) => /^vp-\d{4}$/.test(value))) {
+    .filter((value) => /^vp-\d{4,}$/.test(value))) {
     const person = people.find((candidate) => candidate.id === id);
     const entry = ledger.entries[id];
     if (!person || !entry?.imageUrl) {

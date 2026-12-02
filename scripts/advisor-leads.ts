@@ -10,18 +10,22 @@
 // Needs an OpenAlex key ($OPENALEX_API_KEY or ~/.config/cspicks/openalex-api.key). Output:
 // maintenance/advisor-leads.json, merged by advisee id (existing leads are kept).
 import { readFile, writeFile } from 'node:fs/promises';
-import { homedir } from 'node:os';
 import { resolve } from 'node:path';
-import type { RosterEntry } from '../src/data.ts';
+import { parseArgs } from 'node:util';
+import { displayName, type RosterEntry } from '../src/data.ts';
 import { namesMatch, nameTokens } from '../src/identity.ts';
+import { stripDiacritics } from '../src/utils.ts';
+import { openAlexFetch, resolveOpenAlexApiKey } from './lib/utils.ts';
 
-const arg = (name: string) =>
-  process.argv.find((a) => a.startsWith(`--${name}=`))?.slice(name.length + 3);
-const key =
-  process.env.OPENALEX_API_KEY ??
-  (
-    await readFile(resolve(homedir(), '.config/cspicks/openalex-api.key'), 'utf8').catch(() => '')
-  ).trim();
+const { values: cli } = parseArgs({
+  options: {
+    ids: { type: 'string' },
+    limit: { type: 'string' },
+    offset: { type: 'string' },
+    min: { type: 'string' },
+  },
+});
+const key = resolveOpenAlexApiKey();
 if (!key) throw new Error('Set OPENALEX_API_KEY (or ~/.config/cspicks/openalex-api.key).');
 
 const roster: RosterEntry[] = JSON.parse(await readFile('public/data.json', 'utf8'));
@@ -30,25 +34,24 @@ const outFile = resolve('maintenance/advisor-leads.json');
 const existing: Record<string, unknown> = JSON.parse(
   await readFile(outFile, 'utf8').catch(() => '{}'),
 );
-const minShared = Number(arg('min') ?? 3);
+const minShared = Number(cli.min ?? 3);
 const known = new Set(
   relationships.relationships
     .filter((r: { type: string }) => r.type.endsWith('-advisor'))
     .map((r: { targetId: string }) => r.targetId),
 );
 
-const wanted = arg('ids')?.split(',');
+const wanted = cli.ids?.split(',');
+const offset = Number(cli.offset ?? 0);
 const candidates = roster
   .filter((p) => (wanted ? wanted.includes(p.id) : p.phdInstitution && !known.has(p.id)))
-  .slice(Number(arg('offset') ?? 0), Number(arg('offset') ?? 0) + Number(arg('limit') ?? 100000));
+  .slice(offset, offset + Number(cli.limit ?? 100000));
 const rosterTokens = roster.map((p) => [p, nameTokens(p.name)] as const);
 
 const words = (s: string) =>
   new Set(
-    s
+    stripDiacritics(s)
       .toLowerCase()
-      .normalize('NFD')
-      .replace(/[̀-ͯ]/g, '')
       .split(/[^a-z]+/)
       .filter(
         (w) =>
@@ -66,14 +69,10 @@ function sameInstitution(a: string, b: string): boolean {
   return shared > 0 && shared >= Math.min(wa.size, wb.size) * 0.67;
 }
 
-async function get(url: string) {
-  for (let attempt = 0; attempt < 3; attempt += 1) {
-    const res = await fetch(`${url}${url.includes('?') ? '&' : '?'}api_key=${key}`);
-    if (res.ok) return res.json();
-    if (res.status !== 429) throw new Error(`${res.status} ${url}`);
-    await new Promise((r) => setTimeout(r, 2000 * (attempt + 1)));
-  }
-  throw new Error(`429 ${url}`);
+async function get(url: string): Promise<any> {
+  const data = await openAlexFetch(url, key);
+  if (!data) throw new Error(`OpenAlex request failed: ${url}`);
+  return data;
 }
 
 const leads: Record<string, unknown> = { ...existing };
@@ -82,7 +81,7 @@ for (const person of candidates) {
   checked += 1;
   const phdYear = person.phdYear ? Number(person.phdYear) : undefined;
   const phdInst = person.phdInstitution!;
-  const search = encodeURIComponent(person.name.split(' - ')[0].replace(/\(.*?\)/g, ' '));
+  const search = encodeURIComponent(displayName(person.name).replace(/\(.*?\)/g, ' '));
   const authors = (await get(`https://api.openalex.org/authors?search=${search}&per_page=10`))
     .results;
   // The advisee's author record: name match plus an affiliation at the PhD institution.

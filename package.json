@@ -38,6 +38,7 @@
     "normalize-alma-maters": "node scripts/normalize-alma-maters.ts",
     "sync-phd-advisors": "node scripts/sync-phd-advisors.ts",
     "advisor-leads": "node scripts/advisor-leads.ts",
+    "advisor-fill": "node scripts/advisor-fill.ts",
     "lab-alumni-leads": "node scripts/lab-alumni-leads.ts"
   },
   "devDependencies": {

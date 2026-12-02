@@ -26,10 +26,12 @@ import {
 import { almaMaterInfo, almaMaterPath, canonicalAlmaMater } from '../src/alma-mater.ts';
 import { missingFields, REQUESTABLE_FIELDS } from '../src/missing-fields.ts';
 import { isVietnameseInstitution } from '../src/pathways.ts';
+import { formatLocation } from '../src/render.ts';
 import { renderSeeAlso } from '../src/see-also.ts';
 import { renderAddFab } from '../src/add-fab.ts';
 import { renderShareMenu } from '../src/share.ts';
 import { escapeHtml, formatRosterDate } from '../src/utils.ts';
+import { runPool } from './lib/utils.ts';
 import {
   connectionLabelVi,
   educationVi,
@@ -133,16 +135,59 @@ function redirectPage(from: string, to: RosterEntry, lang: Lang = 'en') {
 </html>`;
 }
 
-function locationOf(person: RosterEntry) {
-  return [
-    person.city,
-    person.state,
-    person.country && !['United States', 'US', 'USA'].includes(person.country)
-      ? person.country
-      : '',
-  ]
-    .filter(Boolean)
-    .join(', ');
+const locationOf = formatLocation;
+
+function renderPageHead(opts: {
+  lang: Lang;
+  title: string;
+  description: string;
+  canonicalUrl: string;
+  alternatesHtml: string;
+  ogType: 'profile' | 'website';
+  ogLocale?: string;
+  ogImage: string;
+  ogImageDims: string;
+  ogImageAlt: string;
+  twitterCard: 'summary' | 'summary_large_image';
+  rootPrefix: string;
+  jsonLd: string;
+}): string {
+  const ogLocaleLine = opts.ogLocale
+    ? `\n  <meta property="og:locale" content="${opts.ogLocale}">`
+    : '';
+  return `<!doctype html>
+<html lang="${opts.lang}">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="${escapeHtml(opts.description)}">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#15181c" media="(prefers-color-scheme: dark)">
+  <link rel="canonical" href="${opts.canonicalUrl}">
+  ${opts.alternatesHtml}
+  <meta property="og:type" content="${opts.ogType}">
+  <meta property="og:site_name" content="VietProfs">${ogLocaleLine}
+  <meta property="og:title" content="${escapeHtml(opts.title)}">
+  <meta property="og:description" content="${escapeHtml(opts.description)}">
+  <meta property="og:url" content="${opts.canonicalUrl}">
+  <meta property="og:image" content="${escapeHtml(opts.ogImage)}">${opts.ogImageDims}
+  <meta property="og:image:alt" content="${escapeHtml(opts.ogImageAlt)}">
+  <meta name="twitter:card" content="${opts.twitterCard}">
+  <meta name="twitter:title" content="${escapeHtml(opts.title)}">
+  <meta name="twitter:description" content="${escapeHtml(opts.description)}">
+  <meta name="twitter:image" content="${escapeHtml(opts.ogImage)}">
+  <meta name="twitter:image:alt" content="${escapeHtml(opts.ogImageAlt)}">
+  <link rel="icon" type="image/svg+xml" href="${opts.rootPrefix}vietprofs-bamboo-v.svg">
+  <link rel="apple-touch-icon" href="${opts.rootPrefix}vietprofs-bamboo-v-512.png">
+  <link rel="manifest" href="${opts.rootPrefix}manifest.webmanifest">
+  <title>${escapeHtml(opts.title)}</title>
+  <script type="application/ld+json">${opts.jsonLd.replace(/</g, '\\u003c')}</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com">
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="${opts.rootPrefix}profile.css?v=${assetVersion.css}">
+</head>`;
 }
 
 // Profile pages list a few people from the same university and the same field. Ties are broken by
@@ -547,39 +592,20 @@ if (button) {
       ? `../${regionPath(countryTarget)}`
       : `${site}${directoryPage}?${sectorParam}loc=${encodeURIComponent(countryTarget === 'United States' ? 'US' : countryTarget)}`;
 
-  return `<!doctype html>
-<html lang="${lang}">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="${escapeHtml(description)}">
-  <meta name="robots" content="index, follow">
-  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#15181c" media="(prefers-color-scheme: dark)">
-  <link rel="canonical" href="${canonicalUrl}">
-  ${alternateLinks(basePath)}
-  <meta property="og:type" content="profile">
-  <meta property="og:site_name" content="VietProfs">
-  <meta property="og:title" content="${escapeHtml(title)}">
-  <meta property="og:description" content="${escapeHtml(description)}">
-  <meta property="og:url" content="${canonicalUrl}">
-  <meta property="og:image" content="${escapeHtml(ogImage)}">${ogImageDims}
-  <meta property="og:image:alt" content="${escapeHtml(ogImageAlt)}">
-  <meta name="twitter:card" content="${twitterCard}">
-  <meta name="twitter:title" content="${escapeHtml(title)}">
-  <meta name="twitter:description" content="${escapeHtml(description)}">
-  <meta name="twitter:image" content="${escapeHtml(ogImage)}">
-  <meta name="twitter:image:alt" content="${escapeHtml(ogImageAlt)}">
-  <link rel="icon" type="image/svg+xml" href="${site}vietprofs-bamboo-v.svg">
-  <link rel="apple-touch-icon" href="${site}vietprofs-bamboo-v-512.png">
-  <link rel="manifest" href="${site}manifest.webmanifest">
-  <title>${escapeHtml(title)}</title>
-  <script type="application/ld+json">${jsonLd.replace(/</g, '\\u003c')}</script>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com">
-  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="${site}profile.css?v=${assetVersion.css}">
-</head>
+  return `${renderPageHead({
+    lang,
+    title,
+    description,
+    canonicalUrl,
+    alternatesHtml: alternateLinks(basePath),
+    ogType: 'profile',
+    ogImage,
+    ogImageDims,
+    ogImageAlt,
+    twitterCard,
+    rootPrefix: site,
+    jsonLd,
+  })}
 <body class="subpage">
   <div id="app">
     <main>
@@ -806,41 +832,21 @@ function categoryHubPage(config: HubConfig) {
     )
     .join('\n            ');
 
-  return `<!doctype html>
-<html lang="${lang}">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="${escapeHtml(config.description)}">
-  <meta name="robots" content="index, follow">
-  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#15181c" media="(prefers-color-scheme: dark)">
-  <link rel="canonical" href="${canonicalUrl}">
-  ${alternateLinks(basePath)}
-  <meta property="og:type" content="website">
-  <meta property="og:site_name" content="VietProfs">
-  <meta property="og:title" content="${escapeHtml(title)}">
-  <meta property="og:description" content="${escapeHtml(config.description)}">
-  <meta property="og:url" content="${canonicalUrl}">
-  <meta property="og:image" content="${escapeHtml(ogImage)}">
-  <meta property="og:image:width" content="1200">
-  <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="${escapeHtml(ogImageAlt)}">
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="${escapeHtml(title)}">
-  <meta name="twitter:description" content="${escapeHtml(config.description)}">
-  <meta name="twitter:image" content="${escapeHtml(ogImage)}">
-  <meta name="twitter:image:alt" content="${escapeHtml(ogImageAlt)}">
-  <link rel="icon" type="image/svg+xml" href="${rootPrefix}vietprofs-bamboo-v.svg">
-  <link rel="apple-touch-icon" href="${rootPrefix}vietprofs-bamboo-v-512.png">
-  <link rel="manifest" href="${rootPrefix}manifest.webmanifest">
-  <title>${escapeHtml(title)}</title>
-  <script type="application/ld+json">${jsonLd.replace(/</g, '\\u003c')}</script>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com">
-  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="${rootPrefix}profile.css?v=${assetVersion.css}">
-</head>
+  return `${renderPageHead({
+    lang,
+    title,
+    description: config.description,
+    canonicalUrl,
+    alternatesHtml: alternateLinks(basePath),
+    ogType: 'website',
+    ogImage,
+    ogImageDims:
+      '\n  <meta property="og:image:width" content="1200">\n  <meta property="og:image:height" content="630">',
+    ogImageAlt,
+    twitterCard: 'summary_large_image',
+    rootPrefix,
+    jsonLd,
+  })}
 <body class="subpage hub-page">
   <div id="app">
     <main>
@@ -923,44 +929,22 @@ function vietnameseHomePage(
     url: canonicalUrl,
     description,
   });
-  return `<!doctype html>
-<html lang="vi">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="${escapeHtml(description)}">
-  <meta name="robots" content="index, follow">
-  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#15181c" media="(prefers-color-scheme: dark)">
-  <link rel="canonical" href="${canonicalUrl}">
-  <link rel="alternate" hreflang="en" href="${siteUrl}/">
-  <link rel="alternate" hreflang="vi" href="${canonicalUrl}">
-  <link rel="alternate" hreflang="x-default" href="${siteUrl}/">
-  <meta property="og:type" content="website">
-  <meta property="og:site_name" content="VietProfs">
-  <meta property="og:locale" content="vi_VN">
-  <meta property="og:title" content="${escapeHtml(title)}">
-  <meta property="og:description" content="${escapeHtml(description)}">
-  <meta property="og:url" content="${canonicalUrl}">
-  <meta property="og:image" content="${ogImage}">
-  <meta property="og:image:width" content="1200">
-  <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="${escapeHtml(ogImageAlt)}">
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="${escapeHtml(title)}">
-  <meta name="twitter:description" content="${escapeHtml(description)}">
-  <meta name="twitter:image" content="${ogImage}">
-  <meta name="twitter:image:alt" content="${escapeHtml(ogImageAlt)}">
-  <link rel="icon" type="image/svg+xml" href="../vietprofs-bamboo-v.svg">
-  <link rel="apple-touch-icon" href="../vietprofs-bamboo-v-512.png">
-  <link rel="manifest" href="../manifest.webmanifest">
-  <title>${escapeHtml(title)}</title>
-  <script type="application/ld+json">${jsonLd.replace(/</g, '\\u003c')}</script>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com">
-  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../profile.css?v=${assetVersion.css}">
-</head>
+  return `${renderPageHead({
+    lang: 'vi',
+    title,
+    description,
+    canonicalUrl,
+    alternatesHtml: `<link rel="alternate" hreflang="en" href="${siteUrl}/">\n  <link rel="alternate" hreflang="vi" href="${canonicalUrl}">\n  <link rel="alternate" hreflang="x-default" href="${siteUrl}/">`,
+    ogType: 'website',
+    ogLocale: 'vi_VN',
+    ogImage,
+    ogImageDims:
+      '\n  <meta property="og:image:width" content="1200">\n  <meta property="og:image:height" content="630">',
+    ogImageAlt,
+    twitterCard: 'summary_large_image',
+    rootPrefix: '../',
+    jsonLd,
+  })}
 <body class="subpage hub-page">
   <div id="app">
     <main>
@@ -1175,29 +1159,31 @@ async function main() {
     ),
   };
 
-  // 1. Generate individual profile pages, in English and Vietnamese
-  await Promise.all(
-    allEntries.flatMap((person) =>
-      (['en', 'vi'] as const).map(async (lang) => {
-        const outputFile = resolve(output, langPath(personPath(person.id), lang));
-        await mkdir(dirname(outputFile), { recursive: true });
-        await writeFile(
-          outputFile,
-          profilePage(person, availableCountryHubs, relationships, rosterById, related, lang),
-        );
-      }),
-    ),
+  // 1. Generate individual profile pages, in English and Vietnamese (bounded concurrency)
+  await mkdir(resolve(output, 'people'), { recursive: true });
+  await mkdir(resolve(output, 'vi/people'), { recursive: true });
+  await runPool(
+    allEntries.flatMap((person) => (['en', 'vi'] as const).map((lang) => ({ person, lang }))),
+    64,
+    async ({ person, lang }) => {
+      const outputFile = resolve(output, langPath(personPath(person.id), lang));
+      await writeFile(
+        outputFile,
+        profilePage(person, availableCountryHubs, relationships, rosterById, related, lang),
+      );
+    },
   );
-  await Promise.all(
+  await runPool(
     Object.entries(retiredIds).flatMap(([id, { replacedBy }]) => {
       const target = replacedBy && rosterById.get(replacedBy);
       if (!target) return [];
-      return (['en', 'vi'] as const).map(async (lang) => {
-        const outputFile = resolve(output, langPath(personPath(id), lang));
-        await mkdir(dirname(outputFile), { recursive: true });
-        await writeFile(outputFile, redirectPage(id, target, lang));
-      });
+      return (['en', 'vi'] as const).map((lang) => ({ id, target, lang }));
     }),
+    64,
+    async ({ id, target, lang }) => {
+      const outputFile = resolve(output, langPath(personPath(id), lang));
+      await writeFile(outputFile, redirectPage(id, target, lang));
+    },
   );
 
   // 2. Generate Discipline Hub pages
@@ -1469,31 +1455,42 @@ async function main() {
     const indexPath = resolve(output, 'index.html');
     const builtIndex = await readFile(indexPath, 'utf8');
     const liveDescription = `Searchable directory of ${roster.length.toLocaleString('en-US')} Vietnamese professors, researchers, and scientists across ${countryCount} countries in academia, government and nonprofit labs, and industry worldwide.`;
-    const enrichedIndex = builtIndex
-      .replace(
-        /<meta name="description" content="[^"]*"\s*\/?>/,
-        `<meta name="description" content="${escapeHtml(liveDescription)}" />`,
-      )
-      .replace(
-        /<meta property="og:description" content="[^"]*"\s*\/?>/,
-        `<meta property="og:description" content="${escapeHtml(liveDescription)}" />`,
-      )
-      .replace(
-        /<meta name="twitter:description" content="[^"]*"\s*\/?>/,
-        `<meta name="twitter:description" content="${escapeHtml(liveDescription)}" />`,
-      )
-      .replace(
-        '<div id="app"></div>',
-        `<div id="app">\n    ${renderIndexFallback(
-          roster,
-          fieldHubs,
-          [...continentHubs, ...countryHubs],
-          alumniHubs,
-          universityHubs,
-          countryCount,
-          organizationCount,
-        )}\n  </div>`,
-      );
+    const replaceRequired = (source: string, pattern: string | RegExp, replacement: string) => {
+      const next = source.replace(pattern, replacement);
+      if (next === source) {
+        throw new Error(`Expected ${String(pattern)} in ${indexPath}`);
+      }
+      return next;
+    };
+    let enrichedIndex = builtIndex;
+    enrichedIndex = replaceRequired(
+      enrichedIndex,
+      /<meta name="description" content="[^"]*"\s*\/?>/,
+      `<meta name="description" content="${escapeHtml(liveDescription)}" />`,
+    );
+    enrichedIndex = replaceRequired(
+      enrichedIndex,
+      /<meta property="og:description" content="[^"]*"\s*\/?>/,
+      `<meta property="og:description" content="${escapeHtml(liveDescription)}" />`,
+    );
+    enrichedIndex = replaceRequired(
+      enrichedIndex,
+      /<meta name="twitter:description" content="[^"]*"\s*\/?>/,
+      `<meta name="twitter:description" content="${escapeHtml(liveDescription)}" />`,
+    );
+    enrichedIndex = replaceRequired(
+      enrichedIndex,
+      '<div id="app"></div>',
+      `<div id="app">\n    ${renderIndexFallback(
+        roster,
+        fieldHubs,
+        [...continentHubs, ...countryHubs],
+        alumniHubs,
+        universityHubs,
+        countryCount,
+        organizationCount,
+      )}\n  </div>`,
+    );
     await writeFile(indexPath, enrichedIndex);
 
     const hubUrls = [...englishHubs, ...vietnameseHubs].map(

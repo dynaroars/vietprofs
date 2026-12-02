@@ -21,7 +21,9 @@
 import { existsSync, statSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { readFile } from 'node:fs/promises';
+import { parseArgs } from 'node:util';
 import type { RosterEntry } from '../src/data.ts';
+import { runPool } from './lib/utils.ts';
 import { findSnapshot, waybackEligible, type Snapshot } from './wayback.ts';
 
 interface UrlEntry {
@@ -52,9 +54,23 @@ const DEAD_ERROR_CODES = new Set(['ENOTFOUND', 'EAI_NONAME']);
 
 const roster = JSON.parse(await readFile('public/data.json', 'utf8')) as RosterEntry[];
 
-const args = process.argv.slice(2);
+const { values: cli } = parseArgs({
+  options: {
+    help: { type: 'boolean', short: 'h', default: false },
+    limit: { type: 'string' },
+    id: { type: 'string' },
+    field: { type: 'string' },
+    concurrency: { type: 'string' },
+    timeout: { type: 'string' },
+    'verify-content': { type: 'boolean', default: false },
+    'verify-identity': { type: 'boolean', default: false },
+    portraits: { type: 'boolean', default: false },
+    'no-wayback': { type: 'boolean', default: false },
+    'wayback-limit': { type: 'string' },
+  },
+});
 
-if (args.includes('--help') || args.includes('-h')) {
+if (cli.help) {
   console.log(`
 VietProfs Link & Portrait Integrity Checker
 
@@ -72,27 +88,15 @@ Options:
   process.exit(0);
 }
 
-function getArgValue(flag: string): string | undefined {
-  const index = args.indexOf(flag);
-  if (index !== -1 && index + 1 < args.length) {
-    return args[index + 1];
-  }
-  return undefined;
-}
-
-const limitArg = getArgValue('--limit');
-const limit = limitArg ? parseInt(limitArg, 10) : undefined;
-const targetId = getArgValue('--id')?.toLowerCase();
-const targetField = getArgValue('--field');
-const concurrencyArg = getArgValue('--concurrency');
-const CONCURRENCY = concurrencyArg ? parseInt(concurrencyArg, 10) : 16;
-const timeoutArg = getArgValue('--timeout');
-const TIMEOUT_MS = timeoutArg ? parseInt(timeoutArg, 10) : 12000;
-const verifyContent = args.includes('--verify-content') || args.includes('--verify-identity');
-const checkPortraitsOnly = args.includes('--portraits');
-const useWayback = !args.includes('--no-wayback');
-const waybackLimitArg = getArgValue('--wayback-limit');
-const WAYBACK_LIMIT = waybackLimitArg ? parseInt(waybackLimitArg, 10) : 500;
+const limit = cli.limit ? parseInt(cli.limit, 10) : undefined;
+const targetId = cli.id?.toLowerCase();
+const targetField = cli.field;
+const CONCURRENCY = cli.concurrency ? parseInt(cli.concurrency, 10) : 16;
+const TIMEOUT_MS = cli.timeout ? parseInt(cli.timeout, 10) : 12000;
+const verifyContent = cli['verify-content'] || cli['verify-identity'];
+const checkPortraitsOnly = cli.portraits;
+const useWayback = !cli['no-wayback'];
+const WAYBACK_LIMIT = cli['wayback-limit'] ? parseInt(cli['wayback-limit'], 10) : 500;
 // The Internet Archive rate-limits bursts; a couple of lookups at a time stays well inside it.
 const WAYBACK_CONCURRENCY = 2;
 
@@ -197,40 +201,32 @@ const SOFT_404_PATTERNS = [
 ];
 
 async function checkOne(entry: UrlEntry): Promise<CheckResult> {
-  const controller = new AbortController();
-  const timeout = setTimeout(() => controller.abort(), TIMEOUT_MS);
   const isGetRequired = verifyContent || entry.field === 'portraitSource';
+  const fetchWith = (method: 'HEAD' | 'GET') =>
+    fetch(entry.url, {
+      method,
+      redirect: 'follow',
+      signal: AbortSignal.timeout(TIMEOUT_MS),
+      headers: { 'User-Agent': USER_AGENT, Accept: '*/*' },
+    });
 
   try {
     let res: Response;
-    let finalUrl: string | undefined;
 
-    try {
-      res = await fetch(entry.url, {
-        method: isGetRequired ? 'GET' : 'HEAD',
-        redirect: 'follow',
-        signal: controller.signal,
-        headers: { 'User-Agent': USER_AGENT, Accept: '*/*' },
-      });
-
-      if (res.status === 405 || res.status === 403 || res.status === 400 || res.status === 404) {
-        res = await fetch(entry.url, {
-          method: 'GET',
-          redirect: 'follow',
-          signal: controller.signal,
-          headers: { 'User-Agent': USER_AGENT, Accept: '*/*' },
-        });
+    if (isGetRequired) {
+      res = await fetchWith('GET');
+    } else {
+      try {
+        res = await fetchWith('HEAD');
+        if (res.status === 405 || res.status === 403 || res.status === 400 || res.status === 404) {
+          res = await fetchWith('GET');
+        }
+      } catch (err) {
+        if (err instanceof Error && err.name === 'TimeoutError') throw err;
+        res = await fetchWith('GET');
       }
-      finalUrl = res.url;
-    } catch {
-      res = await fetch(entry.url, {
-        method: 'GET',
-        redirect: 'follow',
-        signal: controller.signal,
-        headers: { 'User-Agent': USER_AGENT, Accept: '*/*' },
-      });
-      finalUrl = res.url;
     }
+    const finalUrl = res.url;
 
     let warning: string | undefined;
     let errorDetail: string | undefined;
@@ -322,40 +318,18 @@ async function checkOne(entry: UrlEntry): Promise<CheckResult> {
       errorDetail,
       unverifiable: code && DEAD_ERROR_CODES.has(code) ? undefined : errorDetail,
     };
-  } finally {
-    clearTimeout(timeout);
   }
-}
-
-async function runPool<T, R>(
-  items: T[],
-  concurrency: number,
-  fn: (item: T) => Promise<R>,
-): Promise<R[]> {
-  const results: R[] = [];
-  let index = 0;
-  let done = 0;
-
-  async function worker() {
-    while (index < items.length) {
-      const i = index++;
-      results[i] = await fn(items[i]);
-      done++;
-      if (done % 50 === 0 || done === items.length) {
-        process.stdout.write(`\r  Progress: ${done}/${items.length} checked...`);
-      }
-    }
-  }
-
-  await Promise.all(Array.from({ length: Math.min(concurrency, items.length) }, worker));
-  console.log('\n');
-  return results;
 }
 
 console.log(
   `🔍 Checking ${entries.length} URLs (concurrency ${CONCURRENCY}, timeout ${TIMEOUT_MS}ms)...`,
 );
-const results = await runPool(entries, CONCURRENCY, checkOne);
+const results = await runPool(entries, CONCURRENCY, checkOne, (done, total) => {
+  if (done % 50 === 0 || done === total) {
+    process.stdout.write(`\r  Progress: ${done}/${total} checked...`);
+  }
+});
+console.log('\n');
 
 const broken = results.filter((r) => !r.ok && !r.unverifiable);
 const unverifiable = results.filter((r) => r.unverifiable);

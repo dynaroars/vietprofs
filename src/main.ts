@@ -62,10 +62,8 @@ import {
 import { renderPathwayResults, type PathwayStage } from './pathways.ts';
 import type { Lang } from './i18n-vi.ts';
 import {
-  createCommandHandler,
   createSearchController,
   focusQuietly,
-  hideCommandOutput as hideCommandOutputEl,
   parseKeywordQuery as parseKeywordQueryShared,
   setupSearchHelp,
 } from './search-kit.ts';
@@ -187,7 +185,7 @@ const KEYWORD_EXAMPLES: Record<string, string> = {
   honors: 'NSF CAREER Award',
   phd: 'University of New Mexico',
   undergrad: 'Pennsylvania State University',
-  trained: 'Hanoi University of Science and Technology',
+  trained: 'Stanford University',
   city: 'Boston',
   connection: 'co-author, mentorship',
 };
@@ -253,8 +251,6 @@ function renderShell() {
           <ul>
             ${renderKeywordHelpItems()}
           </ul>
-          <p><strong>COMMANDS</strong></p>
-          <p><code>help</code> · <code>query plan</code> · <code>clear</code></p>
         </div>
       </div>
       <select id="sector-filter" class="field-select sector-select" aria-label="Filter by sector">
@@ -280,7 +276,6 @@ function renderShell() {
       </select>
     </div>
     <nav class="browser-shelf" id="browser-shelf" aria-label="Saved browser data" hidden></nav>
-    <output class="command-output" id="command-output" aria-live="polite" hidden></output>
     <div class="examples" id="examples"></div>
     <div class="result-row">
       <p class="result-count" id="result-count" aria-live="polite"></p>
@@ -389,11 +384,13 @@ function namePart(person: RosterEntry, part: 'first' | 'last'): string {
   return (part === 'first' ? words[0] : words.at(-1)) ?? '';
 }
 
+const enCollator = new Intl.Collator('en', { sensitivity: 'base' });
+
 function sortRoster(roster: Roster, order: string): Roster {
   const favorites = new Set(loadFavorites());
   const byName = (part: 'first' | 'last') => (a: RosterEntry, b: RosterEntry) =>
-    namePart(a, part).localeCompare(namePart(b, part), 'en', { sensitivity: 'base' }) ||
-    displayName(a.name).localeCompare(displayName(b.name), 'en', { sensitivity: 'base' });
+    enCollator.compare(namePart(a, part), namePart(b, part)) ||
+    enCollator.compare(displayName(a.name), displayName(b.name));
   const bySelectedOrder =
     order === 'last-name'
       ? byName('last')
@@ -660,10 +657,7 @@ async function init() {
     track: 'all',
     employer: 'all',
   };
-  const commandOutput = document.getElementById('command-output') as HTMLOutputElement;
   let currentGrowthMetric: GrowthMetricKey = 'count';
-  let queryPlan = '';
-  const COMMAND_WORDS = new Set(['help', 'query plan', 'clear']);
   // Search box: a typed/pasted "Keyword: value" prefix becomes a removable scope chip
   // (createSearchController in the shared search-kit), with an in-page suggestion listbox.
   // An in-page listbox rather than a native <datalist>: browser-owned datalist popups can
@@ -694,17 +688,7 @@ async function init() {
     showAllWhenEmpty: 20,
     formatQuery: (_key, label, query) => `${label}:${query ? ` ${query}` : ''}`,
     debounceMs: 150,
-    onChange: () => {
-      if (
-        !search.activeScope() &&
-        COMMAND_WORDS.has(searchInput.value.trim().toLowerCase().replace(/^:/, ''))
-      ) {
-        return;
-      }
-      update({ fromSearch: true });
-    },
-    onClear: () => hideCommandOutput(),
-    onCommand: (raw) => runCommand(raw),
+    onChange: () => update({ fromSearch: true }),
   });
 
   function renderStateFilterChip() {
@@ -756,28 +740,6 @@ async function init() {
     });
     filterState.location = nextLocation;
     locationSelect.value = nextLocation;
-  }
-
-  function hideCommandOutput() {
-    hideCommandOutputEl(commandOutput);
-  }
-
-  function renderQueryPlan(matches: number, mode = 'roster') {
-    const { scope, query } = effectiveSearch();
-    queryPlan = [
-      `mode=${mode}`,
-      `scope=${scope}`,
-      `query=${query.trim() ? JSON.stringify(query.trim()) : '*'}`,
-      `location=${JSON.stringify(locationSelect.value)}`,
-      `field=${JSON.stringify(fieldSelect.value)}`,
-      `sector=${JSON.stringify(activeSector)}`,
-      `track=${JSON.stringify(trackSelect.value)}`,
-      filterState.state ? `state=${JSON.stringify(filterState.state)}` : '',
-      `sort=${sortSelect.value}`,
-      `matches=${matches}`,
-    ]
-      .filter(Boolean)
-      .join('  ');
   }
 
   function optionElement(value: string, label: string): HTMLOptionElement {
@@ -1322,7 +1284,6 @@ async function init() {
           currentGrowthMetric,
         );
       }
-      renderQueryPlan(sectorRoster().length, 'health');
       syncUrl();
       renderBrowserShelf();
       return;
@@ -1343,7 +1304,6 @@ async function init() {
           baseUrl: import.meta.env.BASE_URL,
         },
       );
-      renderQueryPlan(locRoster.length, 'insights');
       syncUrl();
       renderBrowserShelf();
       return;
@@ -1378,7 +1338,6 @@ async function init() {
         ),
       availableRegionHubs,
     });
-    renderQueryPlan(filtered.length);
     syncUrl();
     renderBrowserShelf();
   }
@@ -1409,7 +1368,6 @@ async function init() {
 
   function resetDirectory() {
     clearSearch();
-    hideCommandOutput();
     filterState.state = '';
     filterState.insights = false;
     filterState.health = false;
@@ -1422,30 +1380,11 @@ async function init() {
     update();
   }
 
-  const searchHelp = setupSearchHelp({
+  setupSearchHelp({
     btn: document.getElementById('search-help-btn') as HTMLButtonElement,
     panel: document.getElementById('search-help-panel') as HTMLElement,
     onBeforeToggle: () => search.close(),
   });
-
-  // The shared help / query plan / clear commands; every other input is a search.
-  const runSharedCommand = createCommandHandler({
-    input: searchInput,
-    getSearch: () => search,
-    commandOutputEl: commandOutput,
-    help: searchHelp,
-    onUpdate: () => update({ fromSearch: true }),
-    getQueryPlan: () => queryPlan,
-    resetDirectory,
-  });
-  // The shared `help` reply mentions keyboard shortcuts, which this directory doesn't have.
-  const runCommand = (raw: string): boolean => {
-    const handled = runSharedCommand(raw);
-    if (handled && raw.trim().toLowerCase().replace(/^:/, '') === 'help') {
-      commandOutput.textContent = 'help: query prefixes and commands are listed above';
-    }
-    return handled;
-  };
 
   searchStateChip.addEventListener('click', () => {
     filterState.state = '';
@@ -1703,17 +1642,21 @@ async function init() {
   }
 
   // World map hover tooltip & highlight, plus growth chart crosshairs
+  let lastHoveredMapSection: HTMLElement | null = null;
+  let lastHoveredCountry = '';
   document.getElementById('roster').addEventListener('mousemove', (e) => {
     if (!filterState.insights && !filterState.health) return;
     const target = e.target as HTMLElement;
 
     const mapSection = target.closest<HTMLElement>('.world-map-section');
-    document.querySelectorAll<HTMLElement>('.world-map-section').forEach((sec) => {
-      if (sec !== mapSection) {
-        sec.querySelector('.world-map-tooltip')?.setAttribute('hidden', '');
-        sec.querySelectorAll('.is-hovered').forEach((el) => el.classList.remove('is-hovered'));
-      }
-    });
+    if (lastHoveredMapSection && lastHoveredMapSection !== mapSection) {
+      lastHoveredMapSection.querySelector('.world-map-tooltip')?.setAttribute('hidden', '');
+      lastHoveredMapSection
+        .querySelectorAll('.is-hovered')
+        .forEach((el) => el.classList.remove('is-hovered'));
+      lastHoveredCountry = '';
+    }
+    lastHoveredMapSection = mapSection;
 
     if (mapSection) {
       const mapWrap = mapSection.querySelector<HTMLElement>('.world-map-svg-wrap');
@@ -1721,23 +1664,21 @@ async function init() {
       const countryEl = target.closest<HTMLElement | SVGElement>(
         '.world-map-country, .world-map-pin, .world-map-chip',
       );
-      if (countryEl && countryEl.dataset.country) {
+      if (countryEl?.dataset.country) {
         const { country, count, flag, share } = countryEl.dataset;
-        const numCount = parseInt(count || '0', 10);
-        const isOrigin = country === 'Vietnam';
+        if (country !== lastHoveredCountry) {
+          lastHoveredCountry = country;
+          const numCount = parseInt(count || '0', 10);
+          const isOrigin = country === 'Vietnam';
 
-        mapSection
-          .querySelectorAll('.world-map-country, .world-map-pin, .world-map-chip')
-          .forEach((el) => {
-            if (el.getAttribute('data-country') === country) {
-              el.classList.add('is-hovered');
-            } else {
-              el.classList.remove('is-hovered');
-            }
-          });
+          mapSection
+            .querySelectorAll('.world-map-country, .world-map-pin, .world-map-chip')
+            .forEach((el) => {
+              el.classList.toggle('is-hovered', el.getAttribute('data-country') === country);
+            });
 
-        if (tooltip && mapWrap) {
-          tooltip.innerHTML = `
+          if (tooltip) {
+            tooltip.innerHTML = `
             <div class="tooltip-header">
               <span class="tooltip-flag">${flag || '🌐'}</span>
               <span class="tooltip-title">${escapeHtml(country)}</span>
@@ -1757,7 +1698,10 @@ async function init() {
             `
             }
           `;
-          tooltip.removeAttribute('hidden');
+            tooltip.removeAttribute('hidden');
+          }
+        }
+        if (tooltip && mapWrap) {
           const wrapRect = mapWrap.getBoundingClientRect();
           const mouseX = e.clientX - wrapRect.left;
           const mouseY = e.clientY - wrapRect.top;
@@ -1766,7 +1710,8 @@ async function init() {
           tooltip.style.left = `${left}px`;
           tooltip.style.top = `${top}px`;
         }
-      } else {
+      } else if (lastHoveredCountry) {
+        lastHoveredCountry = '';
         mapSection
           .querySelectorAll('.is-hovered')
           .forEach((el) => el.classList.remove('is-hovered'));

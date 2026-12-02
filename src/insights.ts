@@ -22,7 +22,7 @@ import {
 } from './data.ts';
 import type { StatsHistoryPoint } from './stats-history.ts';
 import { STATE_GRID } from './state-grid.ts';
-import { abbreviateInsightText, escapeHtml } from './utils.ts';
+import { abbreviateInsightText, escapeHtml, formatNumber, stripDiacritics } from './utils.ts';
 import { renderWorldMap } from './world-map.ts';
 import { deriveRosterStats, type DerivedRosterStats } from './derived-stats.ts';
 import { fieldVi, placeVi, type Lang } from './i18n-vi.ts';
@@ -34,8 +34,6 @@ import {
   type PathwayStage,
 } from './pathways.ts';
 import { almaMaterInfo } from './alma-mater.ts';
-
-export { renderWorldMap };
 
 // Shades relative to the largest bucket in the same view, for grids whose absolute counts are
 // small (U.S. states). Distinct from world-map.ts's densityHeatTier(), which uses fixed
@@ -79,6 +77,24 @@ export function renderStateGrid(roster: Roster): string {
   `;
 }
 
+function renderRankedButton(opts: {
+  attrs: string;
+  title: string;
+  labelHtml: string;
+  countHtml: string;
+  pct: number;
+}): string {
+  return `
+        <button type="button" class="ranked-item" ${opts.attrs} title="${escapeHtml(opts.title)}">
+          <div class="ranked-header">
+            <span class="ranked-name">${opts.labelHtml}</span>
+            <span class="ranked-count">${opts.countHtml}</span>
+          </div>
+          <div class="ranked-track"><div class="ranked-bar" style="width: ${opts.pct}%;"></div></div>
+        </button>
+      `;
+}
+
 export function renderAlmaMaterOriginsMap(subRoster: Roster): string {
   const topUndergrad = buildTopUndergradInstitutions(subRoster, 6);
   const topPhd = buildTopPhdInstitutions(subRoster, 6);
@@ -87,33 +103,27 @@ export function renderAlmaMaterOriginsMap(subRoster: Roster): string {
   const maxPhd = topPhd[0] ? topPhd[0][1] : 1;
 
   const ugRows = topUndergrad
-    .map(([inst, count], idx) => {
-      const pct = Math.round((count / maxUg) * 100);
-      return `
-        <button type="button" class="ranked-item" data-search="${escapeHtml(inst)}" data-scope="undergrad" title="Search people with undergrad degree from ${escapeHtml(inst)}">
-          <div class="ranked-header">
-            <span class="ranked-name"><span class="ranked-num">${idx + 1}.</span> ${almaMaterHtml(inst)}</span>
-            <span class="ranked-count">${count}</span>
-          </div>
-          <div class="ranked-track"><div class="ranked-bar" style="width: ${pct}%;"></div></div>
-        </button>
-      `;
-    })
+    .map(([inst, count], idx) =>
+      renderRankedButton({
+        attrs: `data-search="${escapeHtml(inst)}" data-scope="undergrad"`,
+        title: `Search people with undergrad degree from ${inst}`,
+        labelHtml: `<span class="ranked-num">${idx + 1}.</span> ${almaMaterHtml(inst)}`,
+        countHtml: String(count),
+        pct: Math.round((count / maxUg) * 100),
+      }),
+    )
     .join('');
 
   const phdRows = topPhd
-    .map(([inst, count], idx) => {
-      const pct = Math.round((count / maxPhd) * 100);
-      return `
-        <button type="button" class="ranked-item" data-search="${escapeHtml(inst)}" data-scope="phd" title="Search people with PhD from ${escapeHtml(inst)}">
-          <div class="ranked-header">
-            <span class="ranked-name"><span class="ranked-num">${idx + 1}.</span> ${almaMaterHtml(inst)}</span>
-            <span class="ranked-count">${count}</span>
-          </div>
-          <div class="ranked-track"><div class="ranked-bar" style="width: ${pct}%;"></div></div>
-        </button>
-      `;
-    })
+    .map(([inst, count], idx) =>
+      renderRankedButton({
+        attrs: `data-search="${escapeHtml(inst)}" data-scope="phd"`,
+        title: `Search people with PhD from ${inst}`,
+        labelHtml: `<span class="ranked-num">${idx + 1}.</span> ${almaMaterHtml(inst)}`,
+        countHtml: String(count),
+        pct: Math.round((count / maxPhd) * 100),
+      }),
+    )
     .join('');
 
   return `
@@ -197,18 +207,15 @@ export function renderTopFacultyHubs(subRoster: Roster, title = 'Top Faculty Hub
   const maxUni = topUnis[0] ? topUnis[0][1] : 1;
 
   const uniRows = topUnis
-    .map(([uni, count], idx) => {
-      const pct = Math.round((count / maxUni) * 100);
-      return `
-        <button type="button" class="ranked-item" data-search="${escapeHtml(uni)}" data-scope="university" title="Filter by ${escapeHtml(uni)}">
-          <div class="ranked-header">
-            <span class="ranked-name"><span class="ranked-num">${idx + 1}.</span> ${escapeHtml(uni)}</span>
-            <span class="ranked-count">${count}</span>
-          </div>
-          <div class="ranked-track"><div class="ranked-bar" style="width: ${pct}%;"></div></div>
-        </button>
-      `;
-    })
+    .map(([uni, count], idx) =>
+      renderRankedButton({
+        attrs: `data-search="${escapeHtml(uni)}" data-scope="university"`,
+        title: `Filter by ${uni}`,
+        labelHtml: `<span class="ranked-num">${idx + 1}.</span> ${escapeHtml(uni)}`,
+        countHtml: String(count),
+        pct: Math.round((count / maxUni) * 100),
+      }),
+    )
     .join('');
 
   return `
@@ -225,7 +232,6 @@ export function renderCityHubs(subRoster: Roster, title = 'Top City & Metro Hubs
   const maxCount = cities[0].count;
   const rows = cities
     .map((hub, idx) => {
-      const pct = Math.round((hub.count / maxCount) * 100);
       const flag = countryFlag(hub.country);
       const regionPart =
         hub.country === 'United States' && hub.state
@@ -240,15 +246,13 @@ export function renderCityHubs(subRoster: Roster, title = 'Top City & Metro Hubs
         hub.country === 'United States' && hub.state
           ? ` data-state="${escapeHtml(hub.state)}"`
           : '';
-      return `
-        <button type="button" class="ranked-item" data-search="${escapeHtml(hub.city)}" data-scope="city" data-country="${escapeHtml(hub.country)}"${stateAttr} title="Find researchers in ${escapeHtml(hub.city)}, ${escapeHtml(hub.country)}">
-          <div class="ranked-header">
-            <span class="ranked-name"><span class="ranked-num">${idx + 1}.</span> ${escapeHtml(placeLabel)} <span class="city-hub-meta">· ${escapeHtml(instLabel)}</span></span>
-            <span class="ranked-count">${hub.count}</span>
-          </div>
-          <div class="ranked-track"><div class="ranked-bar" style="width: ${pct}%;"></div></div>
-        </button>
-      `;
+      return renderRankedButton({
+        attrs: `data-search="${escapeHtml(hub.city)}" data-scope="city" data-country="${escapeHtml(hub.country)}"${stateAttr}`,
+        title: `Find researchers in ${hub.city}, ${hub.country}`,
+        labelHtml: `<span class="ranked-num">${idx + 1}.</span> ${escapeHtml(placeLabel)} <span class="city-hub-meta">· ${escapeHtml(instLabel)}</span>`,
+        countHtml: String(hub.count),
+        pct: Math.round((hub.count / maxCount) * 100),
+      });
     })
     .join('');
 
@@ -289,11 +293,7 @@ export function computeDiasporaSnapshot(roster: Roster): DiasporaSnapshotData {
     countries.add(country);
     const city = p.city?.trim();
     if (city) {
-      const normalizedCity = city
-        .toLowerCase()
-        .normalize('NFD')
-        .replace(/[\u0300-\u036f]/g, '')
-        .replace(/đ/g, 'd');
+      const normalizedCity = stripDiacritics(city).toLowerCase();
       const stateKey =
         country === 'United States'
           ? (canonicalState(p.state, country) || p.state?.trim() || '').toLowerCase()
@@ -332,7 +332,7 @@ export function computeDiasporaSnapshot(roster: Roster): DiasporaSnapshotData {
 
 export function buildDiasporaSnapshotMarkdown(roster: Roster, lang: Lang = 'en'): string {
   const s = computeDiasporaSnapshot(roster);
-  const fmt = (n: number) => new Intl.NumberFormat('en-US').format(n);
+  const fmt = formatNumber;
   const isVi = lang === 'vi';
   const countriesLine = s.topCountries
     .map(([c, n]) => `${isVi ? placeVi(c) : c} (${fmt(n)})`)
@@ -383,7 +383,7 @@ export function renderDiasporaSnapshot(roster: Roster, lang: Lang = 'en'): strin
   if (!roster.length) return '';
   const s = computeDiasporaSnapshot(roster);
   const isVi = lang === 'vi';
-  const fmt = (n: number) => new Intl.NumberFormat('en-US').format(n);
+  const fmt = formatNumber;
 
   const countriesText = s.topCountries
     .map(([c, n]) => `${countryFlag(c)} ${isVi ? placeVi(c) : c} (${fmt(n)})`)
@@ -492,17 +492,15 @@ export function renderFilterBreakdown(
   const max = Math.max(1, ...counts.map(([, c]) => c));
   const rows = counts
     .map(([value, count]) => {
-      const pct = Math.round((count / max) * 100);
       const share = total > 0 ? Math.round((count / total) * 100) : 0;
-      return `
-        <button type="button" class="ranked-item" data-filter="${filterKey}" data-value="${escapeHtml(value)}" title="Filter by ${escapeHtml(formatLabel(value))}">
-          <div class="ranked-header">
-            <span class="ranked-name">${escapeHtml(formatLabel(value))}</span>
-            <span class="ranked-count">${count} <span class="chart-share">(${share}%)</span></span>
-          </div>
-          <div class="ranked-track"><div class="ranked-bar" style="width: ${pct}%;"></div></div>
-        </button>
-      `;
+      const label = formatLabel(value);
+      return renderRankedButton({
+        attrs: `data-filter="${filterKey}" data-value="${escapeHtml(value)}"`,
+        title: `Filter by ${label}`,
+        labelHtml: escapeHtml(label),
+        countHtml: `${count} <span class="chart-share">(${share}%)</span>`,
+        pct: Math.round((count / max) * 100),
+      });
     })
     .join('');
   return `
@@ -869,10 +867,6 @@ export function renderFunFacts(
       </div>
     `;
   }
-}
-
-function formatNumber(num: number): string {
-  return new Intl.NumberFormat('en-US').format(num);
 }
 
 export function renderHealthPanel(

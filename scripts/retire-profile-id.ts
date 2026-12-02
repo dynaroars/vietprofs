@@ -12,12 +12,13 @@
 // and its old public page redirects to the kept one. Keep the older (lower) id.
 import { readdir, readFile, writeFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
+import { parseArgs } from 'node:util';
 import type { RosterEntry } from '../src/data.ts';
 import {
+  isDirectionalRelationship,
   relationshipId,
   type AcademicRelationship,
   type RelationshipDatabase,
-  type RelationshipType,
 } from '../src/relationships.ts';
 
 type RetiredIds = Record<
@@ -25,23 +26,18 @@ type RetiredIds = Record<
   { replacedBy: string | null; retiredAt: string; name: string; university: string; reason: string }
 >;
 
-const SYMMETRIC_TYPES = new Set<RelationshipType>([
-  'coauthor',
-  'grant-collaborator',
-  'patent-coinventor',
-]);
-
-const args = process.argv.slice(2);
-const apply = args.includes('--apply');
-const option = (flag: string) => {
-  const index = args.indexOf(flag);
-  return index >= 0 ? args[index + 1] : undefined;
-};
-const retiredArg = args.find(
-  (arg, index) => /^vp-\d{4,}$/.test(arg) && args[index - 1] !== '--into',
-);
-const keptArg = option('--into');
-const reasonArg = option('--reason');
+const { values: cli, positionals } = parseArgs({
+  allowPositionals: true,
+  options: {
+    into: { type: 'string' },
+    reason: { type: 'string' },
+    apply: { type: 'boolean', default: false },
+  },
+});
+const apply = cli.apply;
+const retiredArg = positionals.find((arg) => /^vp-\d{4,}$/.test(arg));
+const keptArg = cli.into;
+const reasonArg = cli.reason;
 if (!retiredArg || !keptArg || !/^vp-\d{4,}$/.test(keptArg) || !reasonArg) {
   throw new Error(
     'usage: npm run retire-profile-id -- <retired-id> --into <kept-id> --reason "..." [--apply]',
@@ -131,7 +127,7 @@ function rewriteRelationshipsDatabase(db: RelationshipDatabase): RelationshipDat
     let sourceId = rel.sourceId === retired ? kept : rel.sourceId;
     let targetId = rel.targetId === retired ? kept : rel.targetId;
     if (sourceId === targetId) continue; // drop self-loop after merging two IDs of the same person
-    if (SYMMETRIC_TYPES.has(rel.type) && sourceId.localeCompare(targetId) > 0) {
+    if (!isDirectionalRelationship(rel.type) && sourceId.localeCompare(targetId) > 0) {
       [sourceId, targetId] = [targetId, sourceId];
     }
     const id = relationshipId(rel.type, sourceId, targetId);

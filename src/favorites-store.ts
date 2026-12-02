@@ -11,18 +11,23 @@ function storage() {
   }
 }
 
-export function loadFavorites(): string[] {
+function readIdList(key: string, limit?: number): string[] {
   const local = storage();
   if (!local) return [];
   try {
-    const raw = local.getItem(STORAGE_KEY);
+    const raw = local.getItem(key);
     if (!raw) return [];
     const parsed = JSON.parse(raw);
     if (!Array.isArray(parsed)) return [];
-    return [...new Set(parsed.filter((id) => typeof id === 'string' && PROFILE_ID.test(id)))];
+    const ids = [...new Set(parsed.filter((id) => typeof id === 'string' && PROFILE_ID.test(id)))];
+    return limit === undefined ? ids : ids.slice(0, limit);
   } catch {
     return [];
   }
+}
+
+export function loadFavorites(): string[] {
+  return readIdList(STORAGE_KEY);
 }
 
 export function saveFavorites(ids: string[]): string[] {
@@ -44,26 +49,8 @@ export function toggleFavorite(id: string): boolean {
   return saved.includes(id);
 }
 
-function savedProfileIds(key: string): string[] {
-  const local = storage();
-  if (!local) return [];
-  try {
-    const raw = local.getItem(key);
-    if (!raw) return [];
-    const parsed = JSON.parse(raw);
-    return Array.isArray(parsed)
-      ? [...new Set(parsed.filter((id) => typeof id === 'string' && PROFILE_ID.test(id)))].slice(
-          0,
-          MAX_SAVED_ITEMS,
-        )
-      : [];
-  } catch {
-    return [];
-  }
-}
-
 export function loadRecentProfiles(): string[] {
-  return savedProfileIds(RECENT_STORAGE_KEY);
+  return readIdList(RECENT_STORAGE_KEY, MAX_SAVED_ITEMS);
 }
 
 export function recordRecentProfile(id: string): string[] {

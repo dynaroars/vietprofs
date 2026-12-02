@@ -70,7 +70,7 @@ either. Producers run Mon–Sat, so every run is audited the following night; Su
 producers, so the Sun audit takes Saturday's output, overflow past the nightly caps, and the
 automation-health check. Frequencies (changed 2026-09-29; portraits cut to weekly 2026-10-29,
 after the setup review in #475): discovery, relationships, and links Mon–Sat; portraits Wed;
-honors Tue/Thu/Sat. Watch the portraits queue
+honors Tue/Thu/Sat; advisors Fri (added 2026-12-01, in the free 11:00 slot). Watch the portraits queue
 (`node scripts/fetch-portraits.ts --status`). Keep new routines inside the 04:00–15:00 window.
 
 The same usage limit is shared with CS Picks (`../cspicks/docs/AUTOMATION.md`, 16:00–02:00 UTC)
@@ -86,6 +86,7 @@ slots VietProfs leaves free (05:00, 08:00, 11:00, 14:00 UTC) and whose Opus audi
 | `links` | `trig_0162DEq1aGRH3vWrEtpKoNmy` | Sonnet 5.5 | `0 5 * * 1-6` | Mon–Sat 1 AM | [Links](#links-links) |
 | `portraits` | `trig_01D58Azgkh8kdKFBdFNAXox2` | Sonnet 5.5 | `0 11 * * 3` | Wed 7 AM | [Portraits](#portraits-portraits) |
 | `honors` | `trig_012eH5rSZwQw7PXiQPSRj9Wn` | Sonnet 5.5 | `0 11 * * 2,4,6` | Tue/Thu/Sat 7 AM | [Honors & degrees](#honors-and-degrees-honors) |
+| `advisors` | `trig_01PHYVxj2QQ7WXvQkKuf4Uiq` | Sonnet 5.5 | `0 11 * * 5` | Fri 7 AM | [PhD advisors](#phd-advisors-advisors) |
 
 One-time: `review` (`trig_017xbcfAPtZwntWrPBW8W5A6`, Opus 5.5) ran once on 2026-10-26 and filed the
 `[scheduled:review] Automation setup review (2026-10-26)` Issue for the owner; the routine was
@@ -96,7 +97,7 @@ Outside the cloud:
 | What | Where | When | Notes |
 | :-- | :-- | :-- | :-- |
 | Link-health report | GitHub Action `.github/workflows/link-health.yml` | 1st of month, 08:00 UTC; manual via `gh workflow run link-health.yml` | Opens a fresh "Link-health report (automated)" Issue each month and closes the previous one as superseded (unfinished entries reappear in the new report if still failing). No model involved. |
-| Automation watchdog | GitHub Action `.github/workflows/automation-watchdog.yml` | Mon and Thu 12:00 UTC; manual via `gh workflow run automation-watchdog.yml` | Opens or comments on one "Automation watchdog (automated)" Issue when a PR has been open more than 5 days (auditor stopped or PR stuck) or a producer has had no output of its own for about two cron cycles (discover, links, relationships 4 days; honors 6; portraits 15; keep these in step with the Schedule table); closes it when checks pass. No model involved. |
+| Automation watchdog | GitHub Action `.github/workflows/automation-watchdog.yml` | Mon and Thu 12:00 UTC; manual via `gh workflow run automation-watchdog.yml` | Opens or comments on one "Automation watchdog (automated)" Issue when a PR has been open more than 5 days (auditor stopped or PR stuck) or a producer has had no output of its own for about two cron cycles (discover, links, relationships 4 days; honors 6; portraits and advisors 15; keep these in step with the Schedule table); closes it when checks pass. No model involved. |
 | Browser tests | GitHub Action `.github/workflows/browser-tests.yml` | On pushes and PRs to `main` that change code or pages; manual via `gh workflow run browser-tests.yml` | Runs `npm run test:e2e` (Playwright). Skipped when only roster, portrait, relationship, maintenance, paper, `TASKS/`, or Markdown files change, so data routines never wait on it; it does not gate the Pages deploy. A red run on a code PR means don't merge it yet. No model involved. |
 | Branch cleanup | GitHub Action `.github/workflows/delete-pr-branches.yml` | Whenever a PR is merged or closed; sweep Mondays 13:00 UTC; manual via `gh workflow run delete-pr-branches.yml` | Deletes a PR's branch once all its PRs are closed, because cloud agents can't delete branches. Keeps `main`, branches with an open PR, and branches that never had a PR. No model involved. |
 
@@ -396,6 +397,37 @@ every seven months. Entries that run lists as not checked get one retry at the s
 again. List any entries you don't check in your own PR or Issue the same way. Fixes to those entries go in the batch PR, with
 every checked entry listed. New eligible people noticed along the way get one `New candidate:`
 Issue each.
+
+### PhD advisors (`advisors`)
+
+Playbook: `TASKS/discover_academic_relationships.md`, "Doctoral advisors (`phdAdvisors`)", for
+what counts. Cap: 30 entries, from `node scripts/advisor-fill.ts --next=30` (entries with a PhD
+institution and no `phdAdvisors`, CS and STEM first, skipping ids checked recently in
+`maintenance/advisor-fill.json`: a miss is retried after a year, a held result after 60 days).
+
+1. For each entry, read the person's website, CV, and official profile, then search for the
+   dissertation (ProQuest, the university repository, theses.fr, HAL, DSpace
+   `dc.contributor.advisor`) and the Mathematics Genealogy Project. Record
+   `{id, name, found, advisors, source, quote, note}`: `quote` is the exact sentence that names
+   the advisor as the PhD advisor, copied from `source`, and `source` is the page it came from.
+2. Accept only an explicit doctoral role: "PhD advisor", "dissertation supervised by", "studied
+   under", a thesis's director/supervisor/promotor field, a Math Genealogy record. Reject
+   Wikipedia or Neurotree as the only source, "worked with" or "joined the group of", unlabelled
+   committee lists, and a CV advisor line that doesn't say which degree it was for. Postdoc and
+   master's advisors are not recorded.
+3. Write the results to a scratchpad file and run
+   `node scripts/advisor-fill.ts --apply=<file>`. It re-fetches each source and applies an
+   advisor only when the quote and every advisor's surname are on the live page; the rest are
+   logged as held or not found. PDF sources need `pdftotext` (install `poppler-utils` if it is
+   missing). Don't edit `phdAdvisors` by hand to get around a hold.
+4. For each applied advisor, run `npm run find-roster-matches -- "<advisor>"`. When the advisor
+   is on the roster, add the `doctoral-advisor` edge (`direct: false`, the same source as
+   evidence) to `public/relationships.json` in the same PR, following the relationships playbook.
+5. Run `npm test`, `npm run build`, and `git diff --check`, then open one PR,
+   `[scheduled:advisors] PhD advisors for <N> entries`, with `public/data.json`,
+   `public/updates.json`, `maintenance/advisor-fill.json`, and any new edges. Body: a table of applied entries
+   (id, name, advisors, source, quote), then the held entries with their reasons, then the misses.
+   A run with nothing applied still commits the log in the PR, so the queue advances.
 
 ### Discover new faculty (`discover`)
 

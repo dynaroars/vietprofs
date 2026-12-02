@@ -1,11 +1,11 @@
-import type { AcademicRelationship } from './relationships.ts';
+import { isDirectionalRelationship, type AcademicRelationship } from './relationships.ts';
 
 export interface GraphPoint {
   x: number;
   y: number;
 }
 export const isMentorship = (edge: AcademicRelationship): boolean =>
-  edge.type.endsWith('advisor') || edge.type === 'postdoctoral-mentor';
+  isDirectionalRelationship(edge.type);
 
 /** Breadth-first search gives a shortest path by number of recorded relationships.
  * Mentorship may be traversed in either direction; the stored arrow is retained for display.

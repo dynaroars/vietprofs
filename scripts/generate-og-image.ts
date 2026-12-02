@@ -3,8 +3,8 @@
 // visual identity. Run `npm run og-image` whenever you want to refresh the milestone counts or
 // world-map shading in public/vietprofs-og.png and public/vietprofs-og-vi.png.
 import { readFile } from 'node:fs/promises';
-import { createRequire } from 'node:module';
 import { resolve } from 'node:path';
+import { chromium } from 'playwright';
 import type { Roster } from '../src/data.ts';
 import { escapeHtml } from '../src/utils.ts';
 import { densityHeatTier } from '../src/world-map.ts';
@@ -13,9 +13,6 @@ import {
   WORLD_MAP_SVG_PATHS,
   WORLD_MAP_VIEWBOX,
 } from '../src/world-map-data.ts';
-
-const require = createRequire(import.meta.url);
-const { chromium } = require('playwright');
 
 const root = resolve(import.meta.dirname, '..');
 

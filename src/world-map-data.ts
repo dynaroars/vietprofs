@@ -73,10 +73,6 @@ export const ISO_TO_COUNTRY_NAME: Record<string, string> = {
   "sk": "Slovakia"
 };
 
-export const COUNTRY_NAME_TO_ISO: Record<string, string> = Object.fromEntries(
-  Object.entries(ISO_TO_COUNTRY_NAME).map(([iso, name]) => [name, iso]),
-);
-
 export const COUNTRY_PIN_COORDS: Record<string, { x: number; y: number }> = {
   "United States": {
     "x": 195,
