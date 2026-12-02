@@ -2572,7 +2572,7 @@
         "rank",
         "stored_roster_url"
       ],
-      "retrievedAt": "2026-11-25T11:05:02.346Z",
+      "retrievedAt": "2026-12-02T17:20:16.205Z",
       "note": "candidate failed 120x120 or portrait-aspect validation"
     },
     "vp-1474": {
@@ -3536,10 +3536,17 @@
     },
     "vp-1663": {
       "name": "Phuong Hoang",
-      "outcome": "not_found",
-      "identitySignals": [],
-      "retrievedAt": "2026-11-14T22:51:52.980Z",
-      "note": "candidate rejected on visual review: photo of another person (Mengjun Shu)"
+      "outcome": "found",
+      "pageUrl": "https://scholar.google.com/citations?user=5-MfCiIAAAAJ&hl=en",
+      "imageUrl": "https://scholar.googleusercontent.com/citations?view_op=medium_photo&user=5-MfCiIAAAAJ&citpid=2",
+      "sourceType": "scholar_profile",
+      "confidence": "HIGH",
+      "identitySignals": [
+        "name",
+        "stored_roster_url",
+        "scholar_profile"
+      ],
+      "retrievedAt": "2026-12-02T17:20:08.706Z"
     },
     "vp-1664": {
       "name": "Phung Le",
@@ -5194,44 +5201,23 @@
     "vp-1972": {
       "name": "Hoa Briscoe-Tran",
       "outcome": "not_found",
-      "pageUrl": "https://research.monash.edu/en/persons/hoa-tran/",
-      "imageUrl": "https://research.monash.edu/assets/no-portrait-473c6d005990baa1f418d9c668dcd4ec.png",
-      "sourceType": "official_faculty",
-      "confidence": "MEDIUM",
-      "identitySignals": [
-        "name",
-        "stored_roster_url"
-      ],
-      "retrievedAt": "2026-11-01T17:16:08.294Z",
-      "note": "2026-11-01 deep audit: name-matched candidate failed --store checks (face check none (0 faces))"
+      "identitySignals": [],
+      "retrievedAt": "2026-12-02T17:20:27.870Z",
+      "note": "no identity-verified candidate exposed by inspected pages"
     },
     "vp-1973": {
       "name": "Hieu Nguyen",
       "outcome": "not_found",
-      "pageUrl": "https://researchers.mq.edu.au/en/persons/hieu-nguyen/",
-      "imageUrl": "https://researchers.mq.edu.au/assets/no-portrait-473c6d005990baa1f418d9c668dcd4ec.png",
-      "sourceType": "official_faculty",
-      "confidence": "MEDIUM",
-      "identitySignals": [
-        "name",
-        "stored_roster_url"
-      ],
-      "retrievedAt": "2026-11-01T17:16:08.294Z",
-      "note": "2026-11-01 deep audit: name-matched candidate failed --store checks (face check none (0 faces))"
+      "identitySignals": [],
+      "retrievedAt": "2026-12-02T17:20:42.528Z",
+      "note": "no identity-verified candidate exposed by inspected pages"
     },
     "vp-1974": {
       "name": "Duc Giang Nguyen",
       "outcome": "not_found",
-      "pageUrl": "https://researchers.mq.edu.au/en/persons/duc-giang-nguyen/",
-      "imageUrl": "https://researchers.mq.edu.au/assets/no-portrait-473c6d005990baa1f418d9c668dcd4ec.png",
-      "sourceType": "official_faculty",
-      "confidence": "MEDIUM",
-      "identitySignals": [
-        "name",
-        "stored_roster_url"
-      ],
-      "retrievedAt": "2026-11-01T17:16:08.294Z",
-      "note": "2026-11-01 deep audit: name-matched candidate failed --store checks (face check none (0 faces))"
+      "identitySignals": [],
+      "retrievedAt": "2026-12-02T17:20:51.634Z",
+      "note": "no identity-verified candidate exposed by inspected pages"
     },
     "vp-1975": {
       "name": "Phuong Nguyen",
@@ -5404,16 +5390,19 @@
     "vp-1987": {
       "name": "Mylinh Nguyen - University of Brighton",
       "outcome": "not_found",
-      "pageUrl": "https://research.brighton.ac.uk/p/en/persons/mylinh-nguyen",
+      "pageUrl": "https://research.brighton.ac.uk/en/persons/mylinh-nguyen/",
       "imageUrl": "https://research.brighton.ac.uk/p/file/images/akdbraetjp76-kqufhhvsa4iwkje4dkymx.2e16d0ba.fill-228x228.jpg",
       "sourceType": "official_faculty",
-      "confidence": "MEDIUM",
+      "confidence": "HIGH",
       "identitySignals": [
         "name",
+        "institution",
+        "department",
+        "rank",
         "stored_roster_url"
       ],
-      "retrievedAt": "2026-11-01T17:16:08.294Z",
-      "note": "2026-11-01 deep audit: name-matched candidate failed --store checks (face check none (0 faces))"
+      "retrievedAt": "2026-12-02T17:20:59.897Z",
+      "note": "candidate failed face check: none (0 faces)"
     },
     "vp-1988": {
       "name": "Lisa Nguyen",
@@ -6088,16 +6077,9 @@
     "vp-2033": {
       "name": "Wendy T. Nguyen",
       "outcome": "not_found",
-      "pageUrl": "https://experts.umn.edu/en/persons/wendy-t-nguyen/",
-      "imageUrl": "https://experts.umn.edu/assets/no-portrait-473c6d005990baa1f418d9c668dcd4ec.png",
-      "sourceType": "official_faculty",
-      "confidence": "MEDIUM",
-      "identitySignals": [
-        "name",
-        "stored_roster_url"
-      ],
-      "retrievedAt": "2026-11-01T17:16:08.294Z",
-      "note": "2026-11-01 deep audit: name-matched candidate failed --store checks (face check none (0 faces))"
+      "identitySignals": [],
+      "retrievedAt": "2026-12-02T17:21:04.224Z",
+      "note": "no identity-verified candidate exposed by inspected pages"
     },
     "vp-2034": {
       "name": "Hannah Pham",
@@ -6250,11 +6232,11 @@
     },
     "vp-2044": {
       "name": "Patrick Vu",
-      "outcome": "not_found",
+      "outcome": "found",
       "pageUrl": "https://www.unsw.edu.au/staff/patrick-vu",
       "imageUrl": "https://api.research.unsw.edu.au/sites/default/files/images/profile/202502_pp_zoomed_0.jpg",
       "sourceType": "official_faculty",
-      "confidence": "MEDIUM",
+      "confidence": "HIGH",
       "identitySignals": [
         "name",
         "institution",
@@ -6262,8 +6244,7 @@
         "rank",
         "stored_roster_url"
       ],
-      "retrievedAt": "2026-10-14T13:08:44.793Z",
-      "note": "reviewed candidate failed --store checks 2026-10-14: image too small or not portrait-shaped"
+      "retrievedAt": "2026-12-02T17:21:12.941Z"
     },
     "vp-2045": {
       "name": "Hien Hoang",
@@ -6343,16 +6324,9 @@
     "vp-2050": {
       "name": "Lan P. Luu",
       "outcome": "not_found",
-      "pageUrl": "https://experts.umn.edu/en/persons/lan-p-luu/",
-      "imageUrl": "https://experts.umn.edu/assets/no-portrait-473c6d005990baa1f418d9c668dcd4ec.png",
-      "sourceType": "official_faculty",
-      "confidence": "MEDIUM",
-      "identitySignals": [
-        "name",
-        "stored_roster_url"
-      ],
-      "retrievedAt": "2026-11-01T17:16:08.294Z",
-      "note": "2026-11-01 deep audit: name-matched candidate failed --store checks (face check none (0 faces))"
+      "identitySignals": [],
+      "retrievedAt": "2026-12-02T17:21:16.547Z",
+      "note": "no identity-verified candidate exposed by inspected pages"
     },
     "vp-2051": {
       "name": "Tuyet Mai Ha Hoang",
@@ -7126,16 +7100,9 @@
     "vp-2093": {
       "name": "Thang Nguyen - Monash University",
       "outcome": "not_found",
-      "pageUrl": "https://research.monash.edu/en/persons/thang-nguyen/",
-      "imageUrl": "https://research.monash.edu/assets/no-portrait-473c6d005990baa1f418d9c668dcd4ec.png",
-      "sourceType": "official_faculty",
-      "confidence": "MEDIUM",
-      "identitySignals": [
-        "name",
-        "stored_roster_url"
-      ],
-      "retrievedAt": "2026-11-01T17:16:08.294Z",
-      "note": "2026-11-01 deep audit: name-matched candidate failed --store checks (face check none (0 faces))"
+      "identitySignals": [],
+      "retrievedAt": "2026-12-02T17:21:23.018Z",
+      "note": "no identity-verified candidate exposed by inspected pages"
     },
     "vp-2094": {
       "name": "Long Pham - Monash University",
@@ -7476,16 +7443,9 @@
     "vp-2117": {
       "name": "Ignace Lang Tran",
       "outcome": "not_found",
-      "pageUrl": "https://researchportal.hw.ac.uk/en/persons/ignace-lang-tran/",
-      "imageUrl": "https://researchportal.hw.ac.uk/assets/no-portrait-473c6d005990baa1f418d9c668dcd4ec.png",
-      "sourceType": "official_faculty",
-      "confidence": "MEDIUM",
-      "identitySignals": [
-        "name",
-        "stored_roster_url"
-      ],
-      "retrievedAt": "2026-11-01T17:16:08.295Z",
-      "note": "2026-11-01 deep audit: name-matched candidate failed --store checks (face check none (0 faces))"
+      "identitySignals": [],
+      "retrievedAt": "2026-12-02T17:21:33.526Z",
+      "note": "no identity-verified candidate exposed by inspected pages"
     },
     "vp-2118": {
       "name": "Loc Nguyen",
@@ -8149,16 +8109,9 @@
     "vp-2148": {
       "name": "Thai Nguyen - Coventry University",
       "outcome": "not_found",
-      "pageUrl": "https://pureportal.coventry.ac.uk/en/persons/thai-nguyen/",
-      "imageUrl": "https://pureportal.coventry.ac.uk/assets/no-portrait-473c6d005990baa1f418d9c668dcd4ec.png",
-      "sourceType": "official_faculty",
-      "confidence": "MEDIUM",
-      "identitySignals": [
-        "name",
-        "stored_roster_url"
-      ],
-      "retrievedAt": "2026-11-01T17:16:08.295Z",
-      "note": "2026-11-01 deep audit: name-matched candidate failed --store checks (face check none (0 faces))"
+      "identitySignals": [],
+      "retrievedAt": "2026-12-02T17:21:40.997Z",
+      "note": "no identity-verified candidate exposed by inspected pages"
     },
     "vp-2151": {
       "name": "Tuan Nguyen - Central College",
@@ -8166,13 +8119,16 @@
       "pageUrl": "https://central.edu/faculty/tuan-nguyen/",
       "imageUrl": "https://photosapi.central.edu/photos/fac/?name=nguyentu",
       "sourceType": "official_faculty",
-      "confidence": "MEDIUM",
+      "confidence": "HIGH",
       "identitySignals": [
         "name",
+        "institution",
+        "department",
+        "rank",
         "stored_roster_url"
       ],
-      "retrievedAt": "2026-11-01T17:16:08.295Z",
-      "note": "2026-11-01 deep audit: name-matched candidate failed --store checks (120x120 or portrait-aspect validation)"
+      "retrievedAt": "2026-12-02T17:21:47.981Z",
+      "note": "candidate failed 120x120 or portrait-aspect validation"
     },
     "vp-1855": {
       "name": "Hung Nguyen-Dang",
@@ -8240,7 +8196,7 @@
         "rank",
         "stored_roster_url"
       ],
-      "retrievedAt": "2026-11-25T11:05:27.066Z",
+      "retrievedAt": "2026-12-02T17:20:23.100Z",
       "note": "candidate failed 120x120 or portrait-aspect validation"
     },
     "vp-1861": {
@@ -8445,7 +8401,7 @@
         "department",
         "stored_roster_url"
       ],
-      "retrievedAt": "2026-11-25T11:05:22.997Z",
+      "retrievedAt": "2026-12-02T17:20:20.040Z",
       "note": "candidate failed 120x120 or portrait-aspect validation"
     },
     "vp-1840": {
@@ -8634,7 +8590,7 @@
       "name": "Duc Nguyen - The University of Manchester",
       "outcome": "not_found",
       "pageUrl": "https://www.alliancembs.manchester.ac.uk/research/international-business-group/",
-      "imageUrl": "https://www.alliancembs.manchester.ac.uk/external-content/duc.nguyen.webp",
+      "imageUrl": "https://www.alliancembs.manchester.ac.uk/media/ambs/content-assets/images/original-thinkers/2022/april/reimagining-business-feature.webp",
       "sourceType": "official_faculty",
       "confidence": "HIGH",
       "identitySignals": [
@@ -8644,7 +8600,7 @@
         "rank",
         "stored_roster_url"
       ],
-      "retrievedAt": "2026-11-25T11:05:20.375Z",
+      "retrievedAt": "2026-12-02T17:20:18.342Z",
       "note": "candidate failed 120x120 or portrait-aspect validation"
     },
     "vp-1794": {
@@ -8795,7 +8751,7 @@
         "rank",
         "stored_roster_url"
       ],
-      "retrievedAt": "2026-11-25T11:05:05.844Z",
+      "retrievedAt": "2026-12-02T17:20:18.091Z",
       "note": "candidate failed 120x120 or portrait-aspect validation"
     },
     "vp-2171": {
@@ -9122,17 +9078,19 @@
     },
     "vp-2203": {
       "name": "Khoa B. Nguyen",
-      "outcome": "not_found",
+      "outcome": "needs_review",
       "pageUrl": "https://profiles.ucla.edu/khoa.nguyen",
-      "imageUrl": "https://profiles.ucla.edu/profile/Modules/CustomViewPersonGeneralInfo/PhotoHandler.ashx?NodeID=522931175",
+      "imageUrl": "https://profiles.ucla.edu/Profile/Modules/PropertyList/images/minusSign.gif",
       "sourceType": "official_faculty",
       "confidence": "MEDIUM",
       "identitySignals": [
-        "name",
-        "stored_roster_url"
+        "institution",
+        "rank",
+        "stored_roster_url",
+        "profile_markup"
       ],
-      "retrievedAt": "2026-11-01T17:25:28.434Z",
-      "note": "2026-11-01 deep audit: own-page profile photo failed --store checks (image could not be downloaded)"
+      "retrievedAt": "2026-12-02T17:21:49.094Z",
+      "note": "candidate requires visual review before acceptance"
     },
     "vp-2204": {
       "name": "Baotran N. Vo",
@@ -9599,16 +9557,9 @@
     "vp-2238": {
       "name": "Khoa Nguyen - Western University",
       "outcome": "not_found",
-      "pageUrl": "https://www.math.uwo.ca/faculty/nguyen/index.html",
-      "imageUrl": "https://www.math.uwo.ca/people/MC115x150.jpg",
-      "sourceType": "official_faculty",
-      "confidence": "MEDIUM",
-      "identitySignals": [
-        "name",
-        "stored_roster_url"
-      ],
-      "retrievedAt": "2026-11-01T17:25:28.434Z",
-      "note": "2026-11-01 deep audit: own-page profile photo failed --store checks (120x120 or portrait-aspect validation)"
+      "identitySignals": [],
+      "retrievedAt": "2026-12-02T17:21:49.688Z",
+      "note": "no identity-verified candidate exposed by inspected pages"
     },
     "vp-2239": {
       "name": "Tan T. Nguyen",
@@ -10245,7 +10196,7 @@
     },
     "vp-2265": {
       "name": "Jacqueline B. Vo",
-      "outcome": "not_found",
+      "outcome": "found",
       "pageUrl": "https://www.nursing.emory.edu/faculty-staff/jacqueline-b-vo",
       "imageUrl": "https://emorynursing.widen.net/content/9d187fbc-ec69-48e0-a9cb-8bf6f2a45c57/web/Jacqueline%20B%20Vo.jpg?v=9d187fbc-ec69-48e0-a9cb-8bf6f2a45c57",
       "sourceType": "official_faculty",
@@ -10257,8 +10208,7 @@
         "rank",
         "stored_roster_url"
       ],
-      "retrievedAt": "2026-11-04T03:18:05.043Z",
-      "note": "Beside-name image (alt text) is a clear headshot but 267x400 (aspect 0.67) is below the 0.70 minimum; not stored."
+      "retrievedAt": "2026-12-02T17:22:02.459Z"
     },
     "vp-2266": {
       "name": "Tam H. Nguyen",
@@ -10286,7 +10236,7 @@
     },
     "vp-2268": {
       "name": "Thang Tran",
-      "outcome": "not_found",
+      "outcome": "found",
       "pageUrl": "https://www.unomaha.edu/college-of-education-health-and-human-sciences/counseling/about/directory/thang-tran.php",
       "imageUrl": "https://www.unomaha.edu/college-of-education-health-and-human-sciences/counseling/_files/images/faculty/thang_tran_web.jpg",
       "sourceType": "official_faculty",
@@ -10298,8 +10248,7 @@
         "rank",
         "stored_roster_url"
       ],
-      "retrievedAt": "2026-11-04T03:18:08.231Z",
-      "note": "Beside-name image (alt text) is a clear headshot but 300x450 (aspect 0.67) is below the 0.70 minimum; not stored."
+      "retrievedAt": "2026-12-02T17:22:04.671Z"
     },
     "vp-2269": {
       "name": "Mai Bui",
@@ -10397,7 +10346,7 @@
         "rank",
         "stored_roster_url"
       ],
-      "retrievedAt": "2026-11-04T21:45:04.521Z",
+      "retrievedAt": "2026-12-02T17:22:05.406Z",
       "note": "candidate failed 120x120 or portrait-aspect validation"
     },
     "vp-2277": {
@@ -10417,7 +10366,7 @@
     },
     "vp-2278": {
       "name": "Ngan Nguyen - Oakland University",
-      "outcome": "not_found",
+      "outcome": "found",
       "pageUrl": "https://www.oakland.edu/medicine/directories/faculty-and-staff/Ngan-Nguyen/",
       "imageUrl": "https://www.oakland.edu/media/Oakland/Assets/OUWB/images/faculty-staff/Nguyen-Ngan.jpg",
       "sourceType": "official_faculty",
@@ -10429,8 +10378,7 @@
         "rank",
         "stored_roster_url"
       ],
-      "retrievedAt": "2026-11-04T21:45:05.045Z",
-      "note": "candidate failed 120x120 or portrait-aspect validation"
+      "retrievedAt": "2026-12-02T17:22:05.979Z"
     },
     "vp-2279": {
       "name": "Nicole Nguyen",
@@ -10637,7 +10585,7 @@
     },
     "vp-2293": {
       "name": "Hanh Thi Nguyen",
-      "outcome": "not_found",
+      "outcome": "found",
       "pageUrl": "https://www.hpu.edu/faculty/cla/hanh-thi-nguyen.html",
       "imageUrl": "https://www.hpu.edu/faculty/images/cla-faculty/hanh-nguyen.jpg",
       "sourceType": "official_faculty",
@@ -10649,8 +10597,7 @@
         "rank",
         "stored_roster_url"
       ],
-      "retrievedAt": "2026-11-04T21:51:20.502Z",
-      "note": "candidate failed 120x120 or portrait-aspect validation"
+      "retrievedAt": "2026-12-02T17:22:06.421Z"
     },
     "vp-2294": {
       "name": "Jen Nguyen",
@@ -10935,7 +10882,7 @@
       "name": "An Pham - University of Texas Southwestern Medical Center",
       "outcome": "not_found",
       "pageUrl": "https://profiles.utsouthwestern.edu/profile/170449/an-pham.html",
-      "imageUrl": "https://profileplus.swmed.edu/facultydata/170449/images/pham-an.jpg",
+      "imageUrl": "https://profiles.utsouthwestern.edu/img/block-future-of-medicine.png",
       "sourceType": "official_faculty",
       "confidence": "HIGH",
       "identitySignals": [
@@ -10945,7 +10892,7 @@
         "rank",
         "stored_roster_url"
       ],
-      "retrievedAt": "2026-11-04T21:57:10.182Z",
+      "retrievedAt": "2026-12-02T17:22:07.770Z",
       "note": "candidate failed 120x120 or portrait-aspect validation"
     },
     "vp-2321": {
@@ -11636,7 +11583,7 @@
     },
     "vp-2370": {
       "name": "Vinh Nguyen - University of Minnesota",
-      "outcome": "not_found",
+      "outcome": "found",
       "pageUrl": "https://med.umn.edu/bio/vinh-nguyen",
       "imageUrl": "https://med.umn.edu/sites/med.umn.edu/files/styles/bio_photo/public/web_profiles_s3/nguyenv/bio_expertise/vinh-nguyen-square-1.jpg?itok=F3GtdlK4",
       "sourceType": "official_faculty",
@@ -11648,12 +11595,11 @@
         "rank",
         "stored_roster_url"
       ],
-      "retrievedAt": "2026-11-04T22:04:17.342Z",
-      "note": "candidate failed 120x120 or portrait-aspect validation"
+      "retrievedAt": "2026-12-02T17:22:08.367Z"
     },
     "vp-2371": {
       "name": "Cuong Pham - University of Minnesota",
-      "outcome": "not_found",
+      "outcome": "found",
       "pageUrl": "https://med.umn.edu/bio/cuong-pham",
       "imageUrl": "https://med.umn.edu/sites/med.umn.edu/files/styles/bio_photo/public/images/cuong_pham.jpg?itok=UrgUwdZ2",
       "sourceType": "official_faculty",
@@ -11665,8 +11611,7 @@
         "rank",
         "stored_roster_url"
       ],
-      "retrievedAt": "2026-11-04T22:04:17.686Z",
-      "note": "candidate failed 120x120 or portrait-aspect validation"
+      "retrievedAt": "2026-12-02T17:22:08.888Z"
     },
     "vp-2372": {
       "name": "Helen Vuong",
@@ -11686,7 +11631,7 @@
     },
     "vp-2373": {
       "name": "Thu Truong",
-      "outcome": "not_found",
+      "outcome": "found",
       "pageUrl": "https://med.umn.edu/bio/thu-truong",
       "imageUrl": "https://med.umn.edu/sites/med.umn.edu/files/styles/bio_photo/public/images/thu_truong.jpg?itok=4as9YUZs",
       "sourceType": "official_faculty",
@@ -11698,12 +11643,11 @@
         "rank",
         "stored_roster_url"
       ],
-      "retrievedAt": "2026-11-04T22:04:23.056Z",
-      "note": "candidate failed 120x120 or portrait-aspect validation"
+      "retrievedAt": "2026-12-02T17:22:09.390Z"
     },
     "vp-2374": {
       "name": "Truong Huy Do",
-      "outcome": "not_found",
+      "outcome": "found",
       "pageUrl": "https://med.umn.edu/bio/truong-huy-do",
       "imageUrl": "https://med.umn.edu/sites/med.umn.edu/files/styles/bio_photo/public/images/do-_truong_5x7_300dpi.jpg?itok=8goMisN0",
       "sourceType": "official_faculty",
@@ -11715,8 +11659,7 @@
         "rank",
         "stored_roster_url"
       ],
-      "retrievedAt": "2026-11-04T22:04:27.959Z",
-      "note": "candidate failed 120x120 or portrait-aspect validation"
+      "retrievedAt": "2026-12-02T17:22:17.903Z"
     },
     "vp-2375": {
       "name": "Andrew D. Nguyen",
@@ -11734,7 +11677,7 @@
     },
     "vp-2377": {
       "name": "Elaine Nguyen",
-      "outcome": "not_found",
+      "outcome": "found",
       "pageUrl": "https://www.isu.edu/pharmacy/center-for-advancing-pharmacy-practice-and-research-excellence/leadership/",
       "imageUrl": "https://www.isu.edu/media/libraries/pharmacy/directory/headshots/Portrait-Elaine-Nguyen.jpg",
       "sourceType": "official_faculty",
@@ -11746,8 +11689,7 @@
         "rank",
         "stored_roster_url"
       ],
-      "retrievedAt": "2026-11-04T22:06:14.498Z",
-      "note": "candidate failed 120x120 or portrait-aspect validation"
+      "retrievedAt": "2026-12-02T17:22:18.368Z"
     },
     "vp-2378": {
       "name": "Nina S. Huynh",
@@ -11822,7 +11764,7 @@
     },
     "vp-2383": {
       "name": "Tyler Bui",
-      "outcome": "not_found",
+      "outcome": "found",
       "pageUrl": "https://pharmacy.ufl.edu/profile/bui-tyler/",
       "imageUrl": "https://directory.ufhealth.org/bui-tyler/files/profile-photo",
       "sourceType": "official_faculty",
@@ -11834,8 +11776,7 @@
         "rank",
         "stored_roster_url"
       ],
-      "retrievedAt": "2026-11-04T22:06:27.163Z",
-      "note": "candidate failed 120x120 or portrait-aspect validation"
+      "retrievedAt": "2026-12-02T17:22:19.125Z"
     },
     "vp-2384": {
       "name": "Huan Mark Nguyen",
@@ -11972,9 +11913,9 @@
     },
     "vp-2392": {
       "name": "Kathy Vu",
-      "outcome": "not_found",
+      "outcome": "found",
       "pageUrl": "https://www.pharmacy.utoronto.ca/faculty/kathy-vu-assistant-professor-teaching-stream",
-      "imageUrl": "https://www.pharmacy.utoronto.ca/sites/default/files/styles/open_graph_image/public/images/2019-12/kathy_vu.jpg?h=145e8359&itok=UyPRCf1B",
+      "imageUrl": "https://www.pharmacy.utoronto.ca/sites/default/files/styles/landscape_4_3_600/public/images/2023-09/vu_featured.jpg?itok=uBR7eLC0",
       "sourceType": "official_faculty",
       "confidence": "HIGH",
       "identitySignals": [
@@ -11984,8 +11925,7 @@
         "rank",
         "stored_roster_url"
       ],
-      "retrievedAt": "2026-11-04T22:08:05.927Z",
-      "note": "candidate failed 120x120 or portrait-aspect validation"
+      "retrievedAt": "2026-12-02T17:22:20.127Z"
     },
     "vp-2393": {
       "name": "Hanna Phan",
@@ -12102,7 +12042,7 @@
     },
     "vp-2400": {
       "name": "An Vo",
-      "outcome": "not_found",
+      "outcome": "found",
       "pageUrl": "https://www.westernu.edu/bios/?bio=an.vo",
       "imageUrl": "https://www.westernu.edu/media/westernu/images/staff/an.vo.jpg",
       "sourceType": "official_faculty",
@@ -12114,8 +12054,7 @@
         "rank",
         "stored_roster_url"
       ],
-      "retrievedAt": "2026-11-04T22:10:27.679Z",
-      "note": "candidate failed 120x120 or portrait-aspect validation"
+      "retrievedAt": "2026-12-02T17:22:20.908Z"
     },
     "vp-2401": {
       "name": "Do Nguyen",
@@ -12476,7 +12415,7 @@
     },
     "vp-2429": {
       "name": "Khoa Van Pham",
-      "outcome": "not_found",
+      "outcome": "found",
       "pageUrl": "https://www.bcm.edu/people-search/khoa-pham-28637",
       "imageUrl": "https://www.bcm.edu/sites/default/files/profile_photos/pham-khoa-ffedb1f0c84a.jpg",
       "sourceType": "official_faculty",
@@ -12488,8 +12427,7 @@
         "rank",
         "stored_roster_url"
       ],
-      "retrievedAt": "2026-11-04T22:22:28.275Z",
-      "note": "candidate failed 120x120 or portrait-aspect validation"
+      "retrievedAt": "2026-12-02T17:22:22.637Z"
     },
     "vp-2430": {
       "name": "Michelle V Nguyen",
@@ -13790,7 +13728,7 @@
         "department",
         "stored_roster_url"
       ],
-      "retrievedAt": "2026-11-04T23:08:41.749Z",
+      "retrievedAt": "2026-12-02T17:22:25.124Z",
       "note": "candidate failed 120x120 or portrait-aspect validation"
     },
     "vp-2539": {
@@ -13821,7 +13759,7 @@
         "department",
         "stored_roster_url"
       ],
-      "retrievedAt": "2026-11-04T23:08:44.173Z",
+      "retrievedAt": "2026-12-02T17:22:26.427Z",
       "note": "candidate failed 120x120 or portrait-aspect validation"
     },
     "vp-2541": {
@@ -13982,7 +13920,7 @@
     },
     "vp-2552": {
       "name": "Rani Dang",
-      "outcome": "not_found",
+      "outcome": "found",
       "pageUrl": "https://univ-cotedazur.fr/rani-dang",
       "imageUrl": "https://univ-cotedazur.fr/medias/photo/dang-rani-1_1711449171035-jpg",
       "sourceType": "official_faculty",
@@ -13992,8 +13930,7 @@
         "institution",
         "stored_roster_url"
       ],
-      "retrievedAt": "2026-11-04T23:12:12.542Z",
-      "note": "candidate failed 120x120 or portrait-aspect validation"
+      "retrievedAt": "2026-12-02T17:22:28.390Z"
     },
     "vp-2553": {
       "name": "Hélène Dang Vu",
@@ -14199,7 +14136,7 @@
         "department",
         "stored_roster_url"
       ],
-      "retrievedAt": "2026-11-04T23:22:31.591Z",
+      "retrievedAt": "2026-12-02T17:22:40.631Z",
       "note": "candidate failed 120x120 or portrait-aspect validation"
     },
     "vp-2574": {
@@ -14223,7 +14160,7 @@
         "rank",
         "stored_roster_url"
       ],
-      "retrievedAt": "2026-11-04T23:22:49.957Z",
+      "retrievedAt": "2026-12-02T17:22:43.044Z",
       "note": "candidate failed 120x120 or portrait-aspect validation"
     },
     "vp-2576": {
@@ -14247,7 +14184,7 @@
         "rank",
         "stored_roster_url"
       ],
-      "retrievedAt": "2026-11-04T23:23:12.378Z",
+      "retrievedAt": "2026-12-02T17:22:47.454Z",
       "note": "candidate failed 120x120 or portrait-aspect validation"
     },
     "vp-2578": {
@@ -14351,7 +14288,7 @@
         "rank",
         "stored_roster_url"
       ],
-      "retrievedAt": "2026-11-04T23:26:53.895Z",
+      "retrievedAt": "2026-12-02T17:22:49.566Z",
       "note": "candidate failed 120x120 or portrait-aspect validation"
     },
     "vp-2586": {
@@ -14368,7 +14305,7 @@
         "rank",
         "stored_roster_url"
       ],
-      "retrievedAt": "2026-11-04T23:26:55.254Z",
+      "retrievedAt": "2026-12-02T17:22:50.933Z",
       "note": "candidate failed 120x120 or portrait-aspect validation"
     },
     "vp-2587": {
@@ -14385,7 +14322,7 @@
         "rank",
         "stored_roster_url"
       ],
-      "retrievedAt": "2026-11-04T23:27:04.873Z",
+      "retrievedAt": "2026-12-02T17:23:04.005Z",
       "note": "candidate failed 120x120 or portrait-aspect validation"
     },
     "vp-2588": {
@@ -14447,9 +14384,9 @@
     },
     "vp-2592": {
       "name": "Thuy Luyen",
-      "outcome": "not_found",
+      "outcome": "found",
       "pageUrl": "https://www.sunderland.ac.uk/about/academic-staff/thuy-luyen",
-      "imageUrl": "https://www.sunderland.ac.uk/image-library/imported/staff-profiles/thuy-luyen.x13e05bdc.jpg?w=1200&h=1800&crop=1200,630,0,332",
+      "imageUrl": "https://www.sunderland.ac.uk/image-library/imported/staff-profiles/thuy-luyen.x13e05bdc.jpg?h=600&w=600&fit=crop-top&q=80&f=webp",
       "sourceType": "official_faculty",
       "confidence": "HIGH",
       "identitySignals": [
@@ -14459,8 +14396,7 @@
         "rank",
         "stored_roster_url"
       ],
-      "retrievedAt": "2026-11-04T23:28:49.214Z",
-      "note": "candidate failed 120x120 or portrait-aspect validation"
+      "retrievedAt": "2026-12-02T17:23:04.802Z"
     },
     "vp-2593": {
       "name": "Geneviève Thi-Dieu-Phuong Nguyen",
@@ -15151,7 +15087,7 @@
         "rank",
         "stored_roster_url"
       ],
-      "retrievedAt": "2026-11-09T03:18:57.867Z",
+      "retrievedAt": "2026-12-02T17:23:09.593Z",
       "note": "candidate failed 120x120 or portrait-aspect validation"
     },
     "vp-2713": {
@@ -15605,9 +15541,9 @@
     },
     "vp-2747": {
       "name": "Louis Dang",
-      "outcome": "not_found",
+      "outcome": "found",
       "pageUrl": "https://medschool.umich.edu/profile/6320/louis-dang",
-      "imageUrl": "https://medschool.umich.edu/sites/default/files/styles/jumbo_16_9/public/2023-10/dang_louis4x5_0.jpg.jpg?h=d94c4b90&itok=_HuGL7km",
+      "imageUrl": "https://medschool.umich.edu/sites/default/files/styles/square_1_1/public/2023-10/dang_louis4x5_0.jpg.jpg?h=d94c4b90&itok=8DP06HcX",
       "sourceType": "official_faculty",
       "confidence": "HIGH",
       "identitySignals": [
@@ -15617,8 +15553,7 @@
         "rank",
         "stored_roster_url"
       ],
-      "retrievedAt": "2026-11-10T15:29:20.220Z",
-      "note": "candidate failed 120x120 or portrait-aspect validation"
+      "retrievedAt": "2026-12-02T17:23:10.138Z"
     },
     "vp-2748": {
       "name": "Bich Ngoc Dang",
@@ -18148,7 +18083,7 @@
         "department",
         "stored_roster_url"
       ],
-      "retrievedAt": "2026-11-14T22:49:29.326Z",
+      "retrievedAt": "2026-12-02T17:23:15.740Z",
       "note": "candidate failed 120x120 or portrait-aspect validation"
     },
     "vp-2954": {
@@ -18893,7 +18828,7 @@
         "department",
         "stored_roster_url"
       ],
-      "retrievedAt": "2026-11-14T22:13:25.374Z",
+      "retrievedAt": "2026-12-02T17:23:30.403Z",
       "note": "candidate failed 120x120 or portrait-aspect validation"
     },
     "vp-3037": {
@@ -19475,7 +19410,7 @@
         "department",
         "stored_roster_url"
       ],
-      "retrievedAt": "2026-11-14T22:19:30.585Z",
+      "retrievedAt": "2026-12-02T17:23:31.066Z",
       "note": "candidate failed 120x120 or portrait-aspect validation"
     },
     "vp-3103": {
@@ -20604,7 +20539,7 @@
     },
     "vp-0231": {
       "name": "Michael Dao",
-      "outcome": "not_found",
+      "outcome": "found",
       "pageUrl": "https://www.sjsu.edu/kinesiology/about-us/faculty-and-staff.php",
       "imageUrl": "https://www.sjsu.edu/kinesiology/pics/Michael%20Dao%20-%20Michael%20Dao.jpg",
       "sourceType": "official_faculty",
@@ -20616,8 +20551,7 @@
         "rank",
         "stored_roster_url"
       ],
-      "retrievedAt": "2026-11-14T22:38:23.612Z",
-      "note": "candidate image could not be downloaded"
+      "retrievedAt": "2026-12-02T17:19:22.162Z"
     },
     "vp-0351": {
       "name": "Nguyen-Truc-Dao Nguyen",
@@ -20628,10 +20562,18 @@
     },
     "vp-0360": {
       "name": "Linh Vu",
-      "outcome": "not_found",
-      "identitySignals": [],
-      "retrievedAt": "2026-11-14T22:51:52.980Z",
-      "note": "candidate rejected on visual review: distant or small figure, not a usable headshot"
+      "outcome": "found",
+      "pageUrl": "https://scholar.google.com/citations?user=RKd3wwwAAAAJ&hl=en",
+      "imageUrl": "https://scholar.googleusercontent.com/citations?view_op=medium_photo&user=RKd3wwwAAAAJ&citpid=4",
+      "sourceType": "scholar_profile",
+      "confidence": "HIGH",
+      "identitySignals": [
+        "name",
+        "stored_roster_url",
+        "scholar_profile",
+        "institution"
+      ],
+      "retrievedAt": "2026-12-02T17:19:37.069Z"
     },
     "vp-0766": {
       "name": "Thanh Van Hoang",
@@ -20695,10 +20637,18 @@
     },
     "vp-1091": {
       "name": "Liet Vo",
-      "outcome": "not_found",
-      "identitySignals": [],
-      "retrievedAt": "2026-11-14T22:51:52.980Z",
-      "note": "candidate rejected on visual review: distant or small figure, not a usable headshot"
+      "outcome": "found",
+      "pageUrl": "https://scholar.google.com/citations?user=LP4YUDkAAAAJ&hl=en",
+      "imageUrl": "https://scholar.googleusercontent.com/citations?view_op=medium_photo&user=LP4YUDkAAAAJ&citpid=21",
+      "sourceType": "scholar_profile",
+      "confidence": "HIGH",
+      "identitySignals": [
+        "name",
+        "stored_roster_url",
+        "scholar_profile",
+        "institution"
+      ],
+      "retrievedAt": "2026-12-02T17:19:44.189Z"
     },
     "vp-1143": {
       "name": "Minh Tam Truong",
@@ -20782,7 +20732,7 @@
         "department",
         "stored_roster_url"
       ],
-      "retrievedAt": "2026-11-14T22:49:46.866Z",
+      "retrievedAt": "2026-12-02T17:23:23.358Z",
       "note": "candidate failed 120x120 or portrait-aspect validation"
     },
     "vp-2983": {
@@ -20798,7 +20748,7 @@
         "department",
         "stored_roster_url"
       ],
-      "retrievedAt": "2026-11-14T22:49:49.650Z",
+      "retrievedAt": "2026-12-02T17:23:26.925Z",
       "note": "candidate failed 120x120 or portrait-aspect validation"
     },
     "vp-3318": {
@@ -21937,7 +21887,7 @@
         "department",
         "stored_roster_url"
       ],
-      "retrievedAt": "2026-11-17T20:46:44.462Z",
+      "retrievedAt": "2026-12-02T17:24:14.161Z",
       "note": "candidate failed 120x120 or portrait-aspect validation"
     },
     "vp-3648": {
@@ -22460,7 +22410,7 @@
         "rank",
         "stored_roster_url"
       ],
-      "retrievedAt": "2026-11-17T22:08:30.832Z",
+      "retrievedAt": "2026-12-02T17:24:15.151Z",
       "note": "candidate failed 120x120 or portrait-aspect validation"
     },
     "vp-3684": {
@@ -24020,7 +23970,7 @@
         "department",
         "stored_roster_url"
       ],
-      "retrievedAt": "2026-12-02T03:03:41.759Z",
+      "retrievedAt": "2026-12-02T17:27:08.378Z",
       "note": "candidate failed 120x120 or portrait-aspect validation"
     },
     "vp-5479": {
@@ -24429,18 +24379,18 @@
     },
     "vp-5199": {
       "name": "Hung Thai-Van",
-      "outcome": "not_found",
+      "outcome": "needs_review",
       "pageUrl": "https://www.chu-lyon.fr/service-audiologie-explorations-otoneurologiques-edouard-herriot",
       "imageUrl": "https://www.chu-lyon.fr/sites/default/files/documents/vignette-acouphenes.jpg",
       "sourceType": "official_faculty",
-      "confidence": "HIGH",
+      "confidence": "MEDIUM",
       "identitySignals": [
         "name",
         "department",
         "stored_roster_url"
       ],
-      "retrievedAt": "2026-12-02T03:19:13.904Z",
-      "note": "candidate failed 120x120 or portrait-aspect validation"
+      "retrievedAt": "2026-12-02T17:26:32.574Z",
+      "note": "candidate requires visual review before acceptance; found on the 2026-06-10 Wayback copy of the page, so check the live page or a newer source for a current photo"
     },
     "vp-5200": {
       "name": "Hieu Nim",
@@ -25003,7 +24953,7 @@
         "department",
         "stored_roster_url"
       ],
-      "retrievedAt": "2026-12-02T03:22:33.019Z",
+      "retrievedAt": "2026-12-02T17:26:59.642Z",
       "note": "candidate failed 120x120 or portrait-aspect validation"
     },
     "vp-5241": {
@@ -25646,7 +25596,7 @@
         "rank",
         "stored_roster_url"
       ],
-      "retrievedAt": "2026-12-02T03:26:30.103Z",
+      "retrievedAt": "2026-12-02T17:27:00.881Z",
       "note": "candidate failed 120x120 or portrait-aspect validation"
     },
     "vp-5289": {
@@ -25947,7 +25897,7 @@
         "rank",
         "stored_roster_url"
       ],
-      "retrievedAt": "2026-12-02T03:30:29.680Z",
+      "retrievedAt": "2026-12-02T17:27:01.826Z",
       "note": "candidate failed 120x120 or portrait-aspect validation"
     },
     "vp-5313": {
@@ -27185,7 +27135,7 @@
         "rank",
         "stored_roster_url"
       ],
-      "retrievedAt": "2026-12-02T03:44:08.333Z",
+      "retrievedAt": "2026-12-02T17:27:07.406Z",
       "note": "candidate failed 120x120 or portrait-aspect validation"
     },
     "vp-5414": {
@@ -28296,7 +28246,7 @@
         "rank",
         "stored_roster_url"
       ],
-      "retrievedAt": "2026-12-02T12:37:18.295Z",
+      "retrievedAt": "2026-12-02T17:25:46.411Z",
       "note": "candidate failed 120x120 or portrait-aspect validation"
     },
     "vp-4896": {
@@ -28685,7 +28635,7 @@
         "rank",
         "stored_roster_url"
       ],
-      "retrievedAt": "2026-12-02T12:38:57.327Z",
+      "retrievedAt": "2026-12-02T17:25:48.418Z",
       "note": "candidate failed 120x120 or portrait-aspect validation"
     },
     "vp-4922": {
@@ -29396,7 +29346,7 @@
         "rank",
         "stored_roster_url"
       ],
-      "retrievedAt": "2026-12-02T12:42:38.488Z",
+      "retrievedAt": "2026-12-02T17:25:50.200Z",
       "note": "candidate failed 120x120 or portrait-aspect validation"
     },
     "vp-4973": {
@@ -29460,7 +29410,7 @@
         "rank",
         "stored_roster_url"
       ],
-      "retrievedAt": "2026-12-02T12:43:07.306Z",
+      "retrievedAt": "2026-12-02T17:25:57.811Z",
       "note": "candidate failed 120x120 or portrait-aspect validation"
     },
     "vp-4978": {
@@ -29493,7 +29443,7 @@
         "department",
         "stored_roster_url"
       ],
-      "retrievedAt": "2026-12-02T12:43:14.634Z",
+      "retrievedAt": "2026-12-02T17:26:04.996Z",
       "note": "candidate failed 120x120 or portrait-aspect validation"
     },
     "vp-4980": {
@@ -30003,7 +29953,7 @@
         "rank",
         "stored_roster_url"
       ],
-      "retrievedAt": "2026-12-02T12:46:01.237Z",
+      "retrievedAt": "2026-12-02T17:26:10.019Z",
       "note": "candidate failed 120x120 or portrait-aspect validation"
     },
     "vp-5016": {
@@ -30081,7 +30031,7 @@
         "department",
         "stored_roster_url"
       ],
-      "retrievedAt": "2026-12-02T12:46:44.796Z",
+      "retrievedAt": "2026-12-02T17:26:12.974Z",
       "note": "candidate failed 120x120 or portrait-aspect validation"
     },
     "vp-5022": {
@@ -30280,7 +30230,7 @@
         "rank",
         "stored_roster_url"
       ],
-      "retrievedAt": "2026-12-02T12:47:33.480Z",
+      "retrievedAt": "2026-12-02T17:26:13.357Z",
       "note": "candidate failed 120x120 or portrait-aspect validation"
     },
     "vp-5036": {
@@ -30406,7 +30356,7 @@
         "rank",
         "stored_roster_url"
       ],
-      "retrievedAt": "2026-12-02T12:48:29.565Z",
+      "retrievedAt": "2026-12-02T17:26:14.410Z",
       "note": "candidate failed 120x120 or portrait-aspect validation"
     },
     "vp-5046": {
@@ -31039,7 +30989,7 @@
         "rank",
         "stored_roster_url"
       ],
-      "retrievedAt": "2026-12-02T12:52:48.297Z",
+      "retrievedAt": "2026-12-02T17:26:15.841Z",
       "note": "candidate failed 120x120 or portrait-aspect validation"
     },
     "vp-5094": {
@@ -31055,7 +31005,7 @@
         "department",
         "stored_roster_url"
       ],
-      "retrievedAt": "2026-12-02T12:52:56.047Z",
+      "retrievedAt": "2026-12-02T17:26:24.632Z",
       "note": "candidate failed 120x120 or portrait-aspect validation"
     },
     "vp-5095": {
@@ -31280,7 +31230,7 @@
         "rank",
         "stored_roster_url"
       ],
-      "retrievedAt": "2026-12-02T12:54:23.225Z",
+      "retrievedAt": "2026-12-02T17:26:26.375Z",
       "note": "candidate failed 120x120 or portrait-aspect validation"
     },
     "vp-5113": {
@@ -31337,7 +31287,7 @@
         "rank",
         "stored_roster_url"
       ],
-      "retrievedAt": "2026-12-02T12:54:34.233Z",
+      "retrievedAt": "2026-12-02T17:26:27.800Z",
       "note": "candidate failed 120x120 or portrait-aspect validation"
     },
     "vp-5117": {
@@ -31795,7 +31745,7 @@
         "rank",
         "stored_roster_url"
       ],
-      "retrievedAt": "2026-12-02T12:59:33.895Z",
+      "retrievedAt": "2026-12-02T17:26:32.055Z",
       "note": "candidate failed 120x120 or portrait-aspect validation"
     },
     "vp-5152": {
@@ -32864,7 +32814,7 @@
         "rank",
         "stored_roster_url"
       ],
-      "retrievedAt": "2026-12-02T13:06:31.697Z",
+      "retrievedAt": "2026-12-02T17:25:16.874Z",
       "note": "candidate failed 120x120 or portrait-aspect validation"
     },
     "vp-4422": {
@@ -33815,7 +33765,7 @@
       "name": "Dang Hai Nguyen",
       "outcome": "not_found",
       "pageUrl": "https://profiles.ucsf.edu/dang.nguyen",
-      "imageUrl": "https://researcherprofiles.org/profile/Modules/CustomViewPersonGeneralInfo/PhotoHandler.ashx?NodeID=230490603&cachekey=592a4009-277d-4b3d-8876-6e355f9518f4",
+      "imageUrl": "https://researcherprofiles.org/profile/Modules/CustomViewPersonGeneralInfo/PhotoHandler.ashx?NodeID=230490603&cachekey=6c09d0d0-d56e-4a3a-a0ec-428d9e3fbed8",
       "sourceType": "official_faculty",
       "confidence": "HIGH",
       "identitySignals": [
@@ -33825,7 +33775,7 @@
         "rank",
         "stored_roster_url"
       ],
-      "retrievedAt": "2026-12-02T13:13:25.120Z",
+      "retrievedAt": "2026-12-02T17:25:23.864Z",
       "note": "candidate failed 120x120 or portrait-aspect validation"
     },
     "vp-4491": {
@@ -34088,7 +34038,7 @@
         "rank",
         "stored_roster_url"
       ],
-      "retrievedAt": "2026-12-02T13:15:15.286Z",
+      "retrievedAt": "2026-12-02T17:25:24.825Z",
       "note": "candidate failed 120x120 or portrait-aspect validation"
     },
     "vp-4509": {
@@ -34154,7 +34104,7 @@
         "rank",
         "stored_roster_url"
       ],
-      "retrievedAt": "2026-12-02T13:15:28.285Z",
+      "retrievedAt": "2026-12-02T17:25:25.052Z",
       "note": "candidate failed 120x120 or portrait-aspect validation"
     },
     "vp-4513": {
@@ -34695,7 +34645,7 @@
         "rank",
         "stored_roster_url"
       ],
-      "retrievedAt": "2026-12-02T13:20:59.803Z",
+      "retrievedAt": "2026-12-02T17:25:25.630Z",
       "note": "candidate failed 120x120 or portrait-aspect validation"
     },
     "vp-4554": {
@@ -34839,7 +34789,7 @@
         "rank",
         "stored_roster_url"
       ],
-      "retrievedAt": "2026-12-02T13:22:30.799Z",
+      "retrievedAt": "2026-12-02T17:25:25.929Z",
       "note": "candidate failed 120x120 or portrait-aspect validation"
     },
     "vp-4565": {
@@ -36475,7 +36425,7 @@
         "rank",
         "stored_roster_url"
       ],
-      "retrievedAt": "2026-12-02T13:38:26.637Z",
+      "retrievedAt": "2026-12-02T17:25:26.714Z",
       "note": "candidate failed 120x120 or portrait-aspect validation"
     },
     "vp-4691": {
@@ -36499,7 +36449,7 @@
         "rank",
         "stored_roster_url"
       ],
-      "retrievedAt": "2026-12-02T13:38:44.082Z",
+      "retrievedAt": "2026-12-02T17:25:27.246Z",
       "note": "candidate failed 120x120 or portrait-aspect validation"
     },
     "vp-4693": {
@@ -37233,7 +37183,7 @@
         "rank",
         "stored_roster_url"
       ],
-      "retrievedAt": "2026-12-02T13:44:45.574Z",
+      "retrievedAt": "2026-12-02T17:25:27.784Z",
       "note": "candidate failed 120x120 or portrait-aspect validation"
     },
     "vp-4745": {
@@ -37249,7 +37199,7 @@
         "department",
         "stored_roster_url"
       ],
-      "retrievedAt": "2026-12-02T13:44:47.443Z",
+      "retrievedAt": "2026-12-02T17:25:29.824Z",
       "note": "candidate failed 120x120 or portrait-aspect validation"
     },
     "vp-4746": {
@@ -37266,7 +37216,7 @@
         "rank",
         "stored_roster_url"
       ],
-      "retrievedAt": "2026-12-02T13:44:53.223Z",
+      "retrievedAt": "2026-12-02T17:25:35.700Z",
       "note": "candidate failed 120x120 or portrait-aspect validation"
     },
     "vp-4747": {
@@ -38921,7 +38871,7 @@
         "rank",
         "stored_roster_url"
       ],
-      "retrievedAt": "2026-12-02T14:06:03.440Z",
+      "retrievedAt": "2026-12-02T17:24:46.538Z",
       "note": "candidate failed 120x120 or portrait-aspect validation"
     },
     "vp-3943": {
@@ -38938,7 +38888,7 @@
         "rank",
         "stored_roster_url"
       ],
-      "retrievedAt": "2026-12-02T14:06:07.299Z",
+      "retrievedAt": "2026-12-02T17:24:47.670Z",
       "note": "candidate failed 120x120 or portrait-aspect validation"
     },
     "vp-3944": {
@@ -38955,7 +38905,7 @@
         "rank",
         "stored_roster_url"
       ],
-      "retrievedAt": "2026-12-02T14:06:08.314Z",
+      "retrievedAt": "2026-12-02T17:24:51.420Z",
       "note": "candidate failed 120x120 or portrait-aspect validation"
     },
     "vp-3945": {
@@ -39005,7 +38955,7 @@
         "rank",
         "stored_roster_url"
       ],
-      "retrievedAt": "2026-12-02T14:06:23.793Z",
+      "retrievedAt": "2026-12-02T17:24:52.414Z",
       "note": "candidate failed 120x120 or portrait-aspect validation"
     },
     "vp-3948": {
@@ -39022,7 +38972,7 @@
         "rank",
         "stored_roster_url"
       ],
-      "retrievedAt": "2026-12-02T14:06:30.070Z",
+      "retrievedAt": "2026-12-02T17:24:58.107Z",
       "note": "candidate failed 120x120 or portrait-aspect validation"
     },
     "vp-3949": {
@@ -40619,7 +40569,7 @@
         "rank",
         "stored_roster_url"
       ],
-      "retrievedAt": "2026-12-02T14:13:59.554Z",
+      "retrievedAt": "2026-12-02T17:25:10.474Z",
       "note": "candidate failed 120x120 or portrait-aspect validation"
     },
     "vp-4058": {
@@ -41215,7 +41165,7 @@
         "rank",
         "stored_roster_url"
       ],
-      "retrievedAt": "2026-12-02T14:17:50.735Z",
+      "retrievedAt": "2026-12-02T17:25:11.126Z",
       "note": "candidate failed 120x120 or portrait-aspect validation"
     },
     "vp-4100": {
@@ -41264,7 +41214,7 @@
         "rank",
         "stored_roster_url"
       ],
-      "retrievedAt": "2026-12-02T14:17:56.216Z",
+      "retrievedAt": "2026-12-02T17:25:11.343Z",
       "note": "candidate failed 120x120 or portrait-aspect validation"
     },
     "vp-4103": {
@@ -42171,7 +42121,7 @@
         "rank",
         "stored_roster_url"
       ],
-      "retrievedAt": "2026-12-02T14:23:35.548Z",
+      "retrievedAt": "2026-12-02T17:25:11.587Z",
       "note": "candidate failed 120x120 or portrait-aspect validation"
     },
     "vp-4167": {
@@ -42188,7 +42138,7 @@
         "rank",
         "stored_roster_url"
       ],
-      "retrievedAt": "2026-12-02T14:23:36.254Z",
+      "retrievedAt": "2026-12-02T17:25:11.820Z",
       "note": "candidate failed 120x120 or portrait-aspect validation"
     },
     "vp-4168": {
@@ -42546,7 +42496,7 @@
         "rank",
         "stored_roster_url"
       ],
-      "retrievedAt": "2026-12-02T14:26:54.518Z",
+      "retrievedAt": "2026-12-02T17:25:12.188Z",
       "note": "candidate failed 120x120 or portrait-aspect validation"
     },
     "vp-4194": {
@@ -43437,7 +43387,7 @@
         "rank",
         "stored_roster_url"
       ],
-      "retrievedAt": "2026-12-02T14:37:21.641Z",
+      "retrievedAt": "2026-12-02T17:25:13.835Z",
       "note": "candidate failed 120x120 or portrait-aspect validation"
     },
     "vp-4259": {
@@ -43806,7 +43756,7 @@
         "rank",
         "stored_roster_url"
       ],
-      "retrievedAt": "2026-12-02T14:42:01.446Z",
+      "retrievedAt": "2026-12-02T17:25:14.418Z",
       "note": "candidate failed 120x120 or portrait-aspect validation"
     },
     "vp-4288": {
@@ -43967,7 +43917,7 @@
         "rank",
         "stored_roster_url"
       ],
-      "retrievedAt": "2026-12-02T14:43:02.790Z",
+      "retrievedAt": "2026-12-02T17:25:14.748Z",
       "note": "candidate failed 120x120 or portrait-aspect validation"
     },
     "vp-4299": {
@@ -43984,7 +43934,7 @@
         "rank",
         "stored_roster_url"
       ],
-      "retrievedAt": "2026-12-02T14:43:03.091Z",
+      "retrievedAt": "2026-12-02T17:25:15.165Z",
       "note": "candidate failed 120x120 or portrait-aspect validation"
     },
     "vp-4300": {
@@ -44501,7 +44451,7 @@
         "rank",
         "stored_roster_url"
       ],
-      "retrievedAt": "2026-12-02T14:48:08.992Z",
+      "retrievedAt": "2026-12-02T17:25:15.564Z",
       "note": "candidate failed 120x120 or portrait-aspect validation"
     },
     "vp-4338": {
@@ -44753,7 +44703,7 @@
         "rank",
         "stored_roster_url"
       ],
-      "retrievedAt": "2026-12-02T14:50:42.555Z",
+      "retrievedAt": "2026-12-02T17:25:16.596Z",
       "note": "candidate failed 120x120 or portrait-aspect validation"
     },
     "vp-4357": {
@@ -44989,7 +44939,7 @@
         "rank",
         "stored_roster_url"
       ],
-      "retrievedAt": "2026-12-02T14:55:17.041Z",
+      "retrievedAt": "2026-12-02T17:23:07.315Z",
       "note": "candidate failed 120x120 or portrait-aspect validation"
     },
     "vp-2617": {
@@ -45366,7 +45316,7 @@
         "rank",
         "stored_roster_url"
       ],
-      "retrievedAt": "2026-12-02T14:59:29.548Z",
+      "retrievedAt": "2026-12-02T17:23:08.537Z",
       "note": "candidate failed 120x120 or portrait-aspect validation"
     },
     "vp-2645": {
@@ -46308,7 +46258,7 @@
         "department",
         "stored_roster_url"
       ],
-      "retrievedAt": "2026-12-02T15:11:41.205Z",
+      "retrievedAt": "2026-12-02T17:23:34.499Z",
       "note": "candidate failed 120x120 or portrait-aspect validation"
     },
     "vp-3380": {
@@ -46323,7 +46273,7 @@
         "department",
         "stored_roster_url"
       ],
-      "retrievedAt": "2026-12-02T15:11:42.831Z",
+      "retrievedAt": "2026-12-02T17:23:35.768Z",
       "note": "candidate failed 120x120 or portrait-aspect validation"
     },
     "vp-3381": {
@@ -46338,7 +46288,7 @@
         "department",
         "stored_roster_url"
       ],
-      "retrievedAt": "2026-12-02T15:11:44.081Z",
+      "retrievedAt": "2026-12-02T17:23:37.183Z",
       "note": "candidate failed 120x120 or portrait-aspect validation"
     },
     "vp-3382": {
@@ -46916,7 +46866,7 @@
         "rank",
         "stored_roster_url"
       ],
-      "retrievedAt": "2026-12-02T15:16:37.294Z",
+      "retrievedAt": "2026-12-02T17:23:38.346Z",
       "note": "candidate failed 120x120 or portrait-aspect validation"
     },
     "vp-3422": {
@@ -47138,7 +47088,7 @@
         "rank",
         "stored_roster_url"
       ],
-      "retrievedAt": "2026-12-02T15:19:10.076Z",
+      "retrievedAt": "2026-12-02T17:23:44.791Z",
       "note": "candidate failed 120x120 or portrait-aspect validation"
     },
     "vp-3438": {
@@ -47747,7 +47697,7 @@
         "department",
         "stored_roster_url"
       ],
-      "retrievedAt": "2026-12-02T15:23:03.657Z",
+      "retrievedAt": "2026-12-02T17:23:45.582Z",
       "note": "candidate failed 120x120 or portrait-aspect validation"
     },
     "vp-3479": {
@@ -48072,7 +48022,7 @@
         "rank",
         "stored_roster_url"
       ],
-      "retrievedAt": "2026-12-02T15:28:41.839Z",
+      "retrievedAt": "2026-12-02T17:23:47.986Z",
       "note": "candidate failed 120x120 or portrait-aspect validation"
     },
     "vp-3506": {
@@ -48203,7 +48153,7 @@
         "rank",
         "stored_roster_url"
       ],
-      "retrievedAt": "2026-12-02T15:29:22.852Z",
+      "retrievedAt": "2026-12-02T17:23:49.464Z",
       "note": "candidate failed 120x120 or portrait-aspect validation"
     },
     "vp-3514": {
@@ -48913,7 +48863,7 @@
         "department",
         "stored_roster_url"
       ],
-      "retrievedAt": "2026-12-02T15:33:20.878Z",
+      "retrievedAt": "2026-12-02T17:24:11.277Z",
       "note": "candidate failed 120x120 or portrait-aspect validation"
     },
     "vp-3560": {
@@ -49875,7 +49825,7 @@
         "institution",
         "stored_roster_url"
       ],
-      "retrievedAt": "2026-12-02T15:46:07.256Z",
+      "retrievedAt": "2026-12-02T17:24:19.568Z",
       "note": "candidate failed 120x120 or portrait-aspect validation"
     },
     "vp-3793": {
@@ -49906,7 +49856,7 @@
         "rank",
         "stored_roster_url"
       ],
-      "retrievedAt": "2026-12-02T15:46:53.965Z",
+      "retrievedAt": "2026-12-02T17:24:21.066Z",
       "note": "candidate failed 120x120 or portrait-aspect validation"
     },
     "vp-3796": {
@@ -50025,7 +49975,7 @@
         "institution",
         "stored_roster_url"
       ],
-      "retrievedAt": "2026-12-02T15:48:58.498Z",
+      "retrievedAt": "2026-12-02T17:24:27.735Z",
       "note": "candidate failed 120x120 or portrait-aspect validation"
     },
     "vp-3806": {
@@ -50665,7 +50615,7 @@
         "rank",
         "stored_roster_url"
       ],
-      "retrievedAt": "2026-12-02T15:56:59.235Z",
+      "retrievedAt": "2026-12-02T17:24:30.778Z",
       "note": "candidate failed 120x120 or portrait-aspect validation"
     },
     "vp-3854": {
@@ -51025,7 +50975,7 @@
         "rank",
         "stored_roster_url"
       ],
-      "retrievedAt": "2026-12-02T16:01:38.583Z",
+      "retrievedAt": "2026-12-02T17:24:32.611Z",
       "note": "candidate failed 120x120 or portrait-aspect validation"
     },
     "vp-3881": {
@@ -51040,7 +50990,7 @@
         "institution",
         "stored_roster_url"
       ],
-      "retrievedAt": "2026-12-02T16:01:51.542Z",
+      "retrievedAt": "2026-12-02T17:24:45.184Z",
       "note": "candidate failed 120x120 or portrait-aspect validation"
     },
     "vp-3882": {
