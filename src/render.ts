@@ -121,7 +121,6 @@ export function renderRosterEntry(
   const personField = fieldOf(person.department, person.university, person.researchAreas);
   const healthSubfield = healthSubfieldOf(person);
   const fieldLabel = `${fieldDropdownLabel(personField)}${healthSubfield ? ` (${healthSubfield})` : ''}`;
-  // "Others" is a catch-all with no discipline hub page, so it is shown unlinked.
   const fieldTag =
     personField === 'Others'
       ? `<span class="tag tag-field">${escapeHtml(fieldLabel)}</span>`

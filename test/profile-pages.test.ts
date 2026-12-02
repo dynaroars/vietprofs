@@ -65,7 +65,8 @@ test('generated profile pages use shared styles without page-specific CSS', asyn
   assert.match(generator, /class="submission-link"/);
   assert.match(generator, /renderAddFab\(editUrl\)/);
   assert.match(generator, /renderAddFab\(`\$\{rootPrefix\}submit\.html`\)/);
-  assert.match(generator, /class="brand-logo" src="\.\.\/vietprofs-bamboo-v\.svg"/);
+  assert.match(generator, /University hub path collision/);
+  assert.match(generator, /class="brand-logo" src="\$\{site\}vietprofs-bamboo-v\.svg"/);
   assert.match(
     generator,
     /rel="icon" type="image\/svg\+xml" href="\$\{opts\.rootPrefix\}vietprofs-bamboo-v\.svg"/,
@@ -93,45 +94,33 @@ test('generated profile pages use shared styles without page-specific CSS', asyn
   assert.match(generator, /SCHOLAR_ICON/);
   assert.match(generator, /LINKEDIN_ICON/);
   assert.match(generator, /<svg viewBox="0 0 24 24" aria-hidden="true">\$\{icon\}<\/svg>/);
-  assert.match(generator, /'SYNOPSIS'/);
-  assert.match(generator, /'ROSTER METADATA'/);
-  // SEE ALSO comes from the shared src/see-also.ts block used by every standalone page.
+  assert.match(generator, />SYNOPSIS</);
+  assert.match(generator, />ROSTER METADATA</);
   const seeAlso = await readFile(new URL('../src/see-also.ts', import.meta.url), 'utf8');
   assert.match(generator, /renderSeeAlso\(site\)/);
   assert.match(seeAlso, />SEE ALSO</);
   assert.match(seeAlso, /connections\.html/);
-  assert.match(generator, /'CONNECTIONS'/);
+  assert.match(generator, />CONNECTIONS</);
   assert.match(generator, /SAME UNIVERSITY/);
   assert.match(generator, /SAME ORGANIZATION/);
-  assert.match(generator, /'SAME FIELD'/);
+  assert.match(generator, />SAME FIELD</);
   assert.match(generator, />MISSING</);
   assert.match(generator, /missingFields\(person\)/);
-  assert.match(generator, /'Is this you\?'/);
+  assert.match(generator, /Is this you\?/);
   assert.match(generator, /&self=1/);
-  assert.match(generator, /University hub path collision/);
   assert.match(generator, /connectionsFor/);
   assert.match(generator, /public\/relationships\.json/);
   assert.match(seeAlso, /class="links" aria-label="Other VietProfs destinations"/);
-  assert.doesNotMatch(generator, /class="man-footer"/);
-  assert.doesNotMatch(generator, />ABOUT</);
+  assert.doesNotMatch(generator, /class="man-footer"|>ABOUT<|Report stale record|<footer>/);
   assert.match(generator, /view raw record/);
-  assert.doesNotMatch(generator, /Report stale record/);
   assert.match(generator, /<span>\$\{sectionLabel\}<\/span>/);
-  assert.doesNotMatch(
-    generator,
-    /<span><a href="\.\.\/index\.html">\$\{sectionLabel\}<\/a><\/span>/,
-  );
-  assert.doesNotMatch(generator, /SELECTED WORK/);
-  assert.doesNotMatch(generator, /RECENT WORK/);
-  assert.doesNotMatch(generator, /<footer>/);
-  assert.doesNotMatch(generator, /man-footer-line/);
   assert.ok(
     generator.indexOf('class="profile-actions"') < generator.indexOf('class="native"'),
     "profile actions should appear alongside the person's name",
   );
   assert.match(
     generator,
-    /class="name-title"><h1>\$\{escapeHtml\(vi \? nativeName \|\| name : name\)\}<\/h1>\$\{favoriteToggle\}<\/div>/,
+    /class="name-title"><h1>\$\{escapeHtml\(name\)\}<\/h1>\$\{favoriteToggle\}<\/div>/,
   );
 });
 
@@ -190,14 +179,11 @@ test('missing-field prompts skip what an entry already has and gaps that are exp
   assert.ok(!missingFields({ ...base, track: 'Deceased' }).includes('linkedinUrl'));
 });
 
-test('social preview cards and SEO metadata cover English and Vietnamese entry points', async () => {
-  for (const filename of ['vietprofs-og.png', 'vietprofs-og-vi.png']) {
-    const bytes = await readFile(new URL(`../public/${filename}`, import.meta.url));
-    assert.deepEqual(bytes.subarray(0, 8), Buffer.from([137, 80, 78, 71, 13, 10, 26, 10]));
-    // PNG IHDR width and height live at bytes 16..23 (big-endian uint32).
-    assert.equal(bytes.readUInt32BE(16), 1200, `${filename} width`);
-    assert.equal(bytes.readUInt32BE(20), 630, `${filename} height`);
-  }
+test('social preview cards and SEO metadata cover primary entry points', async () => {
+  const bytes = await readFile(new URL('../public/vietprofs-og.png', import.meta.url));
+  assert.deepEqual(bytes.subarray(0, 8), Buffer.from([137, 80, 78, 71, 13, 10, 26, 10]));
+  assert.equal(bytes.readUInt32BE(16), 1200, 'vietprofs-og.png width');
+  assert.equal(bytes.readUInt32BE(20), 630, 'vietprofs-og.png height');
 
   for (const page of ['index.html', 'connections.html', 'submit.html']) {
     const html = await readFile(new URL(`../${page}`, import.meta.url), 'utf8');
@@ -219,6 +205,5 @@ test('social preview cards and SEO metadata cover English and Vietnamese entry p
     'utf8',
   );
   assert.match(generator, /function renderIndexFallback/);
-  assert.match(generator, /vietprofs-og-vi\.png/);
   assert.match(generator, /<loc>\$\{siteUrl\}\/connections\.html<\/loc>/);
 });

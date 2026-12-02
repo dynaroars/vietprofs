@@ -294,3 +294,153 @@ export function connectionsFor(
     ];
   });
 }
+
+/** Shortest path between two people across recorded relationships (traversing edges undirected). */
+export function connectionPath(
+  edges: AcademicRelationship[],
+  start: string,
+  end: string,
+): { ids: string[]; edges: AcademicRelationship[] } | null {
+  if (start === end) return { ids: [start], edges: [] };
+  const adjacency = new Map<string, { id: string; edge: AcademicRelationship }[]>();
+  for (const edge of edges) {
+    for (const [a, b] of [
+      [edge.sourceId, edge.targetId],
+      [edge.targetId, edge.sourceId],
+    ]) {
+      const list = adjacency.get(a);
+      if (list) list.push({ id: b, edge });
+      else adjacency.set(a, [{ id: b, edge }]);
+    }
+  }
+  const queue = [start];
+  const previous = new Map<string, { id: string; edge: AcademicRelationship }>();
+  const seen = new Set(queue);
+  for (let index = 0; index < queue.length; index++) {
+    for (const next of adjacency.get(queue[index]) ?? []) {
+      if (seen.has(next.id)) continue;
+      seen.add(next.id);
+      previous.set(next.id, { id: queue[index], edge: next.edge });
+      if (next.id === end) {
+        const ids = [end];
+        const path: AcademicRelationship[] = [];
+        let id = end;
+        while (id !== start) {
+          const step = previous.get(id)!;
+          path.unshift(step.edge);
+          ids.unshift(step.id);
+          id = step.id;
+        }
+        return { ids, edges: path };
+      }
+      queue.push(next.id);
+    }
+  }
+  return null;
+}
+
+export interface MentorSummary {
+  id: string;
+  count: number;
+  types: AcademicRelationship['type'][];
+}
+
+export interface MentorshipLineageChain {
+  ids: string[];
+  edges: AcademicRelationship[];
+}
+
+export interface MentorshipAnalysis {
+  mentorshipEdgeCount: number;
+  mentorCount: number;
+  menteeCount: number;
+  maxGenerations: number;
+  topMentors: MentorSummary[];
+  multiGenChains: MentorshipLineageChain[];
+}
+
+/** Summarizes verified advisor/mentor edges: top mentors and multi-generational chains (3+ people). */
+export function analyzeMentorshipLineages(edges: AcademicRelationship[]): MentorshipAnalysis {
+  const mentorshipEdges = edges.filter((edge) => isDirectionalRelationship(edge.type));
+  if (!mentorshipEdges.length) {
+    return {
+      mentorshipEdgeCount: 0,
+      mentorCount: 0,
+      menteeCount: 0,
+      maxGenerations: 0,
+      topMentors: [],
+      multiGenChains: [],
+    };
+  }
+
+  const mentors = new Map<
+    string,
+    { mentees: Set<string>; types: Set<AcademicRelationship['type']> }
+  >();
+  const mentees = new Set<string>();
+  const outgoing = new Map<string, AcademicRelationship[]>();
+  const incomingCount = new Map<string, number>();
+
+  for (const edge of mentorshipEdges) {
+    mentees.add(edge.targetId);
+    let m = mentors.get(edge.sourceId);
+    if (!m) {
+      m = { mentees: new Set(), types: new Set() };
+      mentors.set(edge.sourceId, m);
+    }
+    m.mentees.add(edge.targetId);
+    m.types.add(edge.type);
+
+    const list = outgoing.get(edge.sourceId);
+    if (!list) {
+      outgoing.set(edge.sourceId, [edge]);
+      incomingCount.set(edge.targetId, (incomingCount.get(edge.targetId) ?? 0) + 1);
+    } else if (!list.some((existing) => existing.targetId === edge.targetId)) {
+      list.push(edge);
+      incomingCount.set(edge.targetId, (incomingCount.get(edge.targetId) ?? 0) + 1);
+    }
+  }
+
+  const topMentors: MentorSummary[] = [...mentors.entries()]
+    .map(([id, info]) => ({
+      id,
+      count: info.mentees.size,
+      types: [...info.types].sort(),
+    }))
+    .sort((a, b) => b.count - a.count || a.id.localeCompare(b.id));
+
+  const roots = [...outgoing.keys()].filter((id) => (incomingCount.get(id) ?? 0) === 0).sort();
+  const chains: MentorshipLineageChain[] = [];
+  let maxEdgeDepth = 1;
+
+  function dfs(current: string, pathIds: string[], pathEdges: AcademicRelationship[]): void {
+    const nextEdges = (outgoing.get(current) ?? []).filter((e) => !pathIds.includes(e.targetId));
+    if (!nextEdges.length) {
+      if (pathEdges.length > maxEdgeDepth) maxEdgeDepth = pathEdges.length;
+      if (pathEdges.length >= 2) chains.push({ ids: [...pathIds], edges: [...pathEdges] });
+      return;
+    }
+    for (const edge of nextEdges) {
+      pathIds.push(edge.targetId);
+      pathEdges.push(edge);
+      dfs(edge.targetId, pathIds, pathEdges);
+      pathIds.pop();
+      pathEdges.pop();
+    }
+  }
+
+  for (const root of roots) dfs(root, [root], []);
+
+  chains.sort(
+    (a, b) => b.ids.length - a.ids.length || a.ids.join('->').localeCompare(b.ids.join('->')),
+  );
+
+  return {
+    mentorshipEdgeCount: mentorshipEdges.length,
+    mentorCount: mentors.size,
+    menteeCount: mentees.size,
+    maxGenerations: maxEdgeDepth + 1,
+    topMentors,
+    multiGenChains: chains,
+  };
+}

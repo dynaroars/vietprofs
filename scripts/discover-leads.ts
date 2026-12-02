@@ -19,7 +19,7 @@ import { readFile, writeFile } from 'node:fs/promises';
 import { parseArgs, promisify } from 'node:util';
 import { displayName, type RosterEntry } from '../src/data.ts';
 import { namesMatch, nameTokens } from '../src/identity.ts';
-import { isVietnameseInstitution } from '../src/pathways.ts';
+import { isVietnameseInstitution } from '../src/alma-mater.ts';
 import { stripDiacritics } from '../src/utils.ts';
 import { openAlexFetch, resolveOpenAlexApiKey } from './lib/utils.ts';
 import { hasVietnameseSurnameAndGivenName, isLikelyVietnameseName } from './name-screen.ts';

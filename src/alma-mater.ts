@@ -335,3 +335,15 @@ export function almaMaterPath(name: string): string {
     .replace(/^-|-$/g, '');
   return `alumni/${base}.html`;
 }
+
+const VIETNAMESE_INSTITUTION_PATTERN =
+  /\b(vietnam|viet nam|hanoi|ha noi|ho chi minh|saigon|hue university|da nang|danang|can tho|thai nguyen|vinh university|nha trang|quy nhon|da lat|dalat|hai phong|bach khoa|ngoai thuong|quoc gia|ton duc thang|fpt university|foreign trade university|national economics university|diplomatic academy of vietnam|banking academy|academy of finance|vnu\b|hust\b|hcmut\b|hcmus\b|hnue\b|ftu\b|neu\b|uet\b|uit\b|university of medicine and pharmacy|university of transport|university of agriculture|water resources university|thuyloi|phenikaa|vinuniversity|fulbright university vietnam|duy tan|van lang|hoa sen|rmit vietnam|vietnamese-german university)\b/i;
+
+// Foreign schools whose names contain a Vietnamese keyword ("University of Agriculture", "UiT", "Transport").
+const NON_VIETNAMESE_INSTITUTION_PATTERN =
+  /tokyo university of agriculture|arctic university of norway|\bž?zilina\b|žilina/i;
+
+export function isVietnameseInstitution(name: string | undefined): boolean {
+  if (!name || NON_VIETNAMESE_INSTITUTION_PATTERN.test(name)) return false;
+  return VIETNAMESE_INSTITUTION_PATTERN.test(name);
+}

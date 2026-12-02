@@ -67,6 +67,201 @@ interface SubmissionDraft {
   postdocInstitution?: string;
 }
 
+type OptionalFieldKey = Exclude<keyof SubmissionDraft, 'name' | 'profileUrl' | 'track'>;
+
+interface FieldSpec {
+  key: OptionalFieldKey;
+  label: string;
+  bodyLabel: string;
+  kind?: 'text' | 'url' | 'number' | 'select';
+  placeholder?: string;
+  options?: readonly string[];
+  emptyOption?: string;
+  help?: string;
+  row?: boolean;
+  portraitPreview?: boolean;
+}
+
+const CURRENT_YEAR = new Date().getFullYear();
+
+const OPTIONAL_FIELDS: readonly FieldSpec[] = [
+  {
+    key: 'vietnameseName',
+    label: 'Vietnamese name',
+    bodyLabel: 'Vietnamese name',
+    placeholder: 'e.g. Trần Lê-Nam (type with diacritics, e.g. Họ Tên)',
+  },
+  {
+    key: 'websiteUrl',
+    label: 'Website (personal page, or lab site)',
+    bodyLabel: 'Website',
+    kind: 'url',
+    placeholder: 'https:// (personal homepage or lab site)',
+  },
+  {
+    key: 'scholarUrl',
+    label: 'Google Scholar profile',
+    bodyLabel: 'Google Scholar',
+    kind: 'url',
+    placeholder: 'https://scholar.google.com/…',
+  },
+  {
+    key: 'linkedinUrl',
+    label: 'LinkedIn profile',
+    bodyLabel: 'LinkedIn',
+    kind: 'url',
+    placeholder: 'https://www.linkedin.com/in/…',
+  },
+  {
+    key: 'portraitSource',
+    label: 'Profile picture URL',
+    bodyLabel: 'Profile picture URL',
+    kind: 'url',
+    placeholder: 'https://… (official institutional or personal profile image)',
+    help: 'You may provide a direct image URL. Maintainers will review it and create the roster portrait.',
+    portraitPreview: true,
+  },
+  {
+    key: 'university',
+    label: 'Employer or institution',
+    bodyLabel: 'Employer or institution',
+    placeholder: 'e.g. University of Washington, Allen Institute, Google, etc.',
+  },
+  {
+    key: 'institutionType',
+    label: 'Institution type',
+    bodyLabel: 'Institution type',
+    kind: 'select',
+    options: INSTITUTION_TYPES,
+  },
+  {
+    key: 'department',
+    label: 'Department',
+    bodyLabel: 'Department',
+    placeholder: 'e.g. Computer Science',
+  },
+  { key: 'field', label: 'Broad field', bodyLabel: 'Broad field', kind: 'select', options: FIELDS },
+  {
+    key: 'city',
+    label: 'City',
+    bodyLabel: 'City',
+    placeholder: 'e.g. Seattle, Singapore, Paris',
+    row: true,
+  },
+  {
+    key: 'state',
+    label: 'State / Province',
+    bodyLabel: 'State/Province',
+    placeholder: 'e.g. Washington, Ontario, NSW',
+    row: true,
+  },
+  {
+    key: 'country',
+    label: 'Country',
+    bodyLabel: 'Country',
+    placeholder: 'e.g. United States, Singapore, Australia, France, Canada',
+  },
+  {
+    key: 'rank',
+    label: 'Career level',
+    bodyLabel: 'Rank',
+    kind: 'select',
+    options: RANKS,
+    emptyOption: 'Not sure',
+  },
+  {
+    key: 'undergradYear',
+    label: 'Undergraduate completion year',
+    bodyLabel: 'Undergraduate year',
+    kind: 'number',
+    placeholder: 'e.g. 2010',
+    row: true,
+  },
+  {
+    key: 'undergradInstitution',
+    label: 'Undergraduate institution',
+    bodyLabel: 'Undergraduate institution',
+    placeholder: 'e.g. University of Washington',
+    row: true,
+  },
+  {
+    key: 'msInstitution',
+    label: "Master's institution",
+    bodyLabel: "Master's institution",
+    placeholder: 'e.g. Stanford University',
+  },
+  {
+    key: 'phdYear',
+    label: 'PhD year',
+    bodyLabel: 'PhD year',
+    kind: 'number',
+    placeholder: 'e.g. 2018',
+    row: true,
+  },
+  {
+    key: 'phdInstitution',
+    label: 'PhD institution',
+    bodyLabel: 'PhD institution',
+    placeholder: 'e.g. MIT',
+    row: true,
+  },
+  {
+    key: 'mdInstitution',
+    label: 'MD institution',
+    bodyLabel: 'MD institution',
+    placeholder: 'e.g. Johns Hopkins University',
+  },
+  {
+    key: 'postdocInstitution',
+    label: 'Completed postdoc institution',
+    bodyLabel: 'Postdoc institution',
+    placeholder: 'e.g. Carnegie Mellon University',
+  },
+  {
+    key: 'researchAreas',
+    label: 'Research areas (comma-separated)',
+    bodyLabel: 'Research areas',
+    placeholder: 'e.g. Machine Learning, Robotics',
+  },
+];
+
+function renderFieldControl(spec: FieldSpec): string {
+  const id = escapeHtml(spec.key);
+  const preview = spec.portraitPreview
+    ? '<div id="portrait-preview" class="portrait-preview" hidden><img id="portrait-preview-image" alt="Existing profile picture" width="96" height="120" /><span>Existing picture</span></div>'
+    : '';
+  const control =
+    spec.kind === 'select'
+      ? `<select id="${id}" name="${id}"><option value="">${escapeHtml(spec.emptyOption ?? 'Unspecified / Maintainer will check')}</option>${(spec.options ?? []).map((o) => `<option value="${escapeHtml(o)}">${escapeHtml(o)}</option>`).join('')}</select>`
+      : `<input id="${id}" name="${id}" type="${spec.kind ?? 'text'}"${spec.kind === 'number' ? ` min="1900" max="${CURRENT_YEAR}"` : ''} placeholder="${escapeHtml(spec.placeholder ?? '')}" />`;
+  const help = spec.help ? `<p class="form-help">${escapeHtml(spec.help)}</p>` : '';
+  return `<label for="${id}">${escapeHtml(spec.label)}</label>${preview}${control}${help}`;
+}
+
+function renderOptionalFields(): string {
+  const blocks: string[] = [];
+  for (let i = 0; i < OPTIONAL_FIELDS.length; i++) {
+    const spec = OPTIONAL_FIELDS[i];
+    if (spec.key === 'rank') {
+      blocks.push(`<fieldset class="form-section">
+        <legend>Employment track</legend>
+        <label class="radio-row"><input type="radio" name="track" value="" checked />Unspecified / Maintainer will check</label>
+        ${TRACKS.map((t) => `<label class="radio-row"><input type="radio" name="track" value="${escapeHtml(t)}" />${escapeHtml(t)}</label>`).join('')}
+      </fieldset>`);
+    }
+    const next = OPTIONAL_FIELDS[i + 1];
+    if (spec.row && next?.row) {
+      blocks.push(
+        `<div class="form-section form-row"><div>${renderFieldControl(spec)}</div><div>${renderFieldControl(next)}</div></div>`,
+      );
+      i++;
+    } else {
+      blocks.push(`<div class="form-section">${renderFieldControl(spec)}</div>`);
+    }
+  }
+  return blocks.join('');
+}
+
 function renderShell() {
   app.innerHTML = `
 
@@ -197,149 +392,7 @@ function renderShell() {
           <details class="man-section form-group optional-group" id="optional-details">
             <summary id="optional-heading">Optional details</summary>
             <p class="form-group-description">Share any details you have; maintainers will verify and complete the record.</p>
-
-            <div class="form-section">
-              <label for="vietnameseName">Vietnamese name</label>
-              <input id="vietnameseName" name="vietnameseName" type="text" placeholder="e.g. Trần Lê-Nam (type with diacritics, e.g. Họ Tên)" />
-            </div>
-
-            <div class="form-section">
-              <label for="websiteUrl">Website (personal page, or lab site)</label>
-              <input id="websiteUrl" name="websiteUrl" type="url" placeholder="https:// (personal homepage or lab site)" />
-            </div>
-
-            <div class="form-section">
-              <label for="scholarUrl">Google Scholar profile</label>
-              <input id="scholarUrl" name="scholarUrl" type="url" placeholder="https://scholar.google.com/…" />
-            </div>
-
-            <div class="form-section">
-              <label for="linkedinUrl">LinkedIn profile</label>
-              <input id="linkedinUrl" name="linkedinUrl" type="url" placeholder="https://www.linkedin.com/in/…" />
-            </div>
-
-            <div class="form-section">
-              <label for="portraitSource">Profile picture URL</label>
-              <div id="portrait-preview" class="portrait-preview" hidden>
-                <img id="portrait-preview-image" alt="Existing profile picture" width="96" height="120" />
-                <span>Existing picture</span>
-              </div>
-              <input id="portraitSource" name="portraitSource" type="url" placeholder="https://… (official institutional or personal profile image)" />
-              <p class="form-help">You may provide a direct image URL. Maintainers will review it and create the roster portrait.</p>
-            </div>
-
-            <div class="form-section">
-              <label for="university">Employer or institution</label>
-              <input id="university" name="university" type="text" placeholder="e.g. University of Washington, Allen Institute, Google, etc." />
-            </div>
-
-            <div class="form-section">
-              <label for="institutionType">Institution type</label>
-              <select id="institutionType" name="institutionType">
-                <option value="">Unspecified / Maintainer will check</option>
-                ${INSTITUTION_TYPES.map((type) => `<option value="${escapeHtml(type)}">${escapeHtml(type)}</option>`).join('')}
-              </select>
-            </div>
-
-            <div class="form-section">
-              <label for="department">Department</label>
-              <input id="department" name="department" type="text" placeholder="e.g. Computer Science" />
-            </div>
-
-            <div class="form-section">
-              <label for="field">Broad field</label>
-              <select id="field" name="field">
-                <option value="">Unspecified / Maintainer will check</option>
-                ${FIELDS.map((field) => `<option value="${escapeHtml(field)}">${escapeHtml(field)}</option>`).join('')}
-              </select>
-            </div>
-
-            <div class="form-section form-row">
-              <div>
-                <label for="city">City</label>
-                <input id="city" name="city" type="text" placeholder="e.g. Seattle, Singapore, Paris" />
-              </div>
-              <div>
-                <label for="state">State / Province</label>
-                <input id="state" name="state" type="text" placeholder="e.g. Washington, Ontario, NSW" />
-              </div>
-            </div>
-
-            <div class="form-section">
-              <label for="country">Country</label>
-              <input id="country" name="country" type="text" placeholder="e.g. United States, Singapore, Australia, France, Canada" />
-            </div>
-
-            <fieldset class="form-section">
-              <legend>Employment track</legend>
-              <label class="radio-row">
-                <input type="radio" name="track" value="" checked />
-                Unspecified / Maintainer will check
-              </label>
-              ${TRACKS.map(
-                (track) => `
-              <label class="radio-row">
-                <input type="radio" name="track" value="${escapeHtml(track)}" />
-                ${escapeHtml(track)}
-              </label>`,
-              ).join('')}
-            </fieldset>
-
-            <div class="form-section">
-              <label for="rank">Career level</label>
-              <select id="rank" name="rank">
-                <option value="">Not sure</option>
-                ${RANKS.map((rank) => `<option value="${escapeHtml(rank)}">${escapeHtml(rank)}</option>`).join('')}
-              </select>
-            </div>
-
-            <div class="form-section form-row">
-              <div>
-                <label for="undergradYear">Undergraduate completion year</label>
-                <input id="undergradYear" name="undergradYear" type="number" min="1900" max="${new Date().getFullYear()}" placeholder="e.g. 2010" />
-              </div>
-              <div>
-                <label for="undergradInstitution">Undergraduate institution</label>
-                <input id="undergradInstitution" name="undergradInstitution" type="text" placeholder="e.g. University of Washington" />
-              </div>
-            </div>
-
-            <div class="form-section form-row">
-              <div>
-                <label for="msInstitution">Master's institution</label>
-                <input id="msInstitution" name="msInstitution" type="text" placeholder="e.g. Stanford University" />
-              </div>
-            </div>
-
-            <div class="form-section form-row">
-              <div>
-                <label for="phdYear">PhD year</label>
-                <input id="phdYear" name="phdYear" type="number" min="1900" max="${new Date().getFullYear()}" placeholder="e.g. 2018" />
-              </div>
-              <div>
-                <label for="phdInstitution">PhD institution</label>
-                <input id="phdInstitution" name="phdInstitution" type="text" placeholder="e.g. MIT" />
-              </div>
-            </div>
-
-            <div class="form-section form-row">
-              <div>
-                <label for="mdInstitution">MD institution</label>
-                <input id="mdInstitution" name="mdInstitution" type="text" placeholder="e.g. Johns Hopkins University" />
-              </div>
-            </div>
-
-            <div class="form-section form-row">
-              <div>
-                <label for="postdocInstitution">Completed postdoc institution</label>
-                <input id="postdocInstitution" name="postdocInstitution" type="text" placeholder="e.g. Carnegie Mellon University" />
-              </div>
-            </div>
-
-            <div class="form-section">
-              <label for="researchAreas">Research areas (comma-separated)</label>
-              <input id="researchAreas" name="researchAreas" type="text" placeholder="e.g. Machine Learning, Robotics" />
-            </div>
+            ${renderOptionalFields()}
           </details>
 
           <section class="man-section">
@@ -419,31 +472,22 @@ function openSubmission(viaGithub: boolean, title: string, body: string): void {
 
 const FIELD_LABELS: Partial<Record<keyof SubmissionDraft, string>> = {
   profileUrl: 'Profile or verification link',
-  vietnameseName: 'Vietnamese name',
-  websiteUrl: 'Website',
-  scholarUrl: 'Google Scholar',
-  linkedinUrl: 'LinkedIn',
-  portraitSource: 'Profile picture URL',
-  university: 'Employer or institution',
-  institutionType: 'Institution type',
-  department: 'Department',
-  field: 'Broad field',
-  city: 'City',
-  state: 'State/Province',
-  country: 'Country',
   track: 'Employment track',
-  rank: 'Rank',
-  undergradInstitution: 'Undergraduate institution',
-  undergradYear: 'Undergraduate year',
-  msInstitution: "Master's institution",
-  phdInstitution: 'PhD institution',
-  phdYear: 'PhD year',
-  mdInstitution: 'MD institution',
-  postdocInstitution: 'Postdoc institution',
-  researchAreas: 'Research areas',
+  ...Object.fromEntries(OPTIONAL_FIELDS.map((spec) => [spec.key, spec.bodyLabel])),
 };
 
-const FIELD_ORDER = Object.keys(FIELD_LABELS) as (keyof SubmissionDraft)[];
+const FIELD_ORDER: (keyof SubmissionDraft)[] = [
+  'profileUrl',
+  ...OPTIONAL_FIELDS.flatMap((spec) =>
+    spec.key === 'rank' ? (['track', 'rank'] as const) : [spec.key],
+  ),
+];
+
+function entryValueFor(entry: RosterEntry, key: keyof SubmissionDraft): string {
+  if (key === 'field') return fieldOf(entry.department, entry.university, entry.researchAreas);
+  if (key === 'institutionType') return institutionTypeOf(entry);
+  return formatValue((entry as unknown as Record<string, unknown>)[key]);
+}
 
 function formatValue(value: unknown): string {
   if (value === undefined || value === null) return '';
@@ -520,17 +564,8 @@ function buildUpdateBody(
   if (entry.name && entry.name !== matchedEntry.name) {
     changes.push(`- Name: ${matchedEntry.name} → ${entry.name}`);
   }
-  // matchedEntry (RosterEntry) and entry (SubmissionDraft) are deliberately not the same shape
-  // (e.g. `field` is a dropdown value), so the old-value lookup goes through an
-  // untyped view rather than claiming RosterEntry has every SubmissionDraft key.
-  const matchedRecord = matchedEntry as unknown as Record<string, unknown>;
   for (const key of FIELD_ORDER) {
-    const oldValue =
-      key === 'field'
-        ? fieldOf(matchedEntry.department, matchedEntry.university, matchedEntry.researchAreas)
-        : key === 'institutionType'
-          ? institutionTypeOf(matchedEntry)
-          : formatValue(matchedRecord[key]);
+    const oldValue = entryValueFor(matchedEntry, key);
     const newValue = formatValue(entry[key]);
     if (oldValue !== newValue) {
       changes.push(`- ${FIELD_LABELS[key]}: ${oldValue || '(none)'} → ${newValue || '(removed)'}`);
@@ -588,29 +623,11 @@ function populateEntry(form: SubmitForm, entry: RosterEntry): void {
   const optionalDetails = form.querySelector('.optional-group') as HTMLDetailsElement | null;
   if (optionalDetails) optionalDetails.open = true;
   form.name.value = entry.name;
-  form.profileUrl.value = entry.profileUrl ?? '';
-  form.vietnameseName.value = entry.vietnameseName ?? '';
-  form.websiteUrl.value = entry.websiteUrl ?? '';
-  form.scholarUrl.value = entry.scholarUrl ?? '';
-  form.linkedinUrl.value = entry.linkedinUrl ?? '';
-  form.portraitSource.value = entry.portraitSource ?? '';
+  for (const key of ENTRY_FIELD_NAMES) {
+    const control = form[key];
+    if (control) control.value = entryValueFor(entry, key);
+  }
   updatePortraitPreview(form, entry);
-  form.university.value = entry.university ?? '';
-  form.institutionType.value = institutionTypeOf(entry);
-  form.city.value = entry.city ?? '';
-  form.state.value = entry.state ?? '';
-  form.country.value = entry.country ?? '';
-  form.department.value = entry.department ?? '';
-  form.field.value = fieldOf(entry.department, entry.university, entry.researchAreas);
-  form.rank.value = entry.rank ?? '';
-  form.undergradYear.value = entry.undergradYear ? String(entry.undergradYear) : '';
-  form.undergradInstitution.value = entry.undergradInstitution ?? '';
-  form.msInstitution.value = entry.msInstitution ?? '';
-  form.postdocInstitution.value = entry.postdocInstitution ?? '';
-  form.phdYear.value = entry.phdYear ? String(entry.phdYear) : '';
-  form.phdInstitution.value = entry.phdInstitution ?? '';
-  form.mdInstitution.value = entry.mdInstitution ?? '';
-  form.researchAreas.value = entry.researchAreas ? entry.researchAreas.join(', ') : '';
   const trackValue = entry.track ?? '';
   (form as unknown as HTMLFormElement)
     .querySelectorAll<HTMLInputElement>('input[name="track"]')
@@ -664,30 +681,10 @@ function findMatchedEntry(
   return entriesByName?.get(name.toLocaleLowerCase().trim());
 }
 
-const ENTRY_FIELD_NAMES = [
+const ENTRY_FIELD_NAMES: (keyof SubmissionDraft)[] = [
   'profileUrl',
-  'vietnameseName',
-  'websiteUrl',
-  'scholarUrl',
-  'linkedinUrl',
-  'portraitSource',
-  'university',
-  'institutionType',
-  'city',
-  'state',
-  'country',
-  'department',
-  'field',
-  'rank',
-  'undergradYear',
-  'undergradInstitution',
-  'msInstitution',
-  'postdocInstitution',
-  'phdYear',
-  'phdInstitution',
-  'mdInstitution',
-  'researchAreas',
-] as const;
+  ...OPTIONAL_FIELDS.map((spec) => spec.key),
+];
 
 function clearAutoPopulatedEntry(form: SubmitForm, { clearName = false } = {}): void {
   if (clearName) form.name.value = '';
@@ -779,39 +776,27 @@ function onSubmit(
     ? undefined
     : findMatchedEntry(form, entriesById, entriesByName, name, purpose);
 
-  const researchAreas = form.researchAreas.value
-    ? form.researchAreas.value
-        .split(',')
-        .map((s: string) => s.trim())
-        .filter(Boolean)
-    : [];
-
   const entry: SubmissionDraft = {
     name,
     profileUrl: requiredHidden ? '' : form.profileUrl.value.trim(),
-    vietnameseName: form.vietnameseName.value.trim() || undefined,
-    websiteUrl: form.websiteUrl.value.trim() || undefined,
-    scholarUrl: form.scholarUrl.value.trim() || undefined,
-    linkedinUrl: form.linkedinUrl.value.trim() || undefined,
-    portraitSource: form.portraitSource.value.trim() || undefined,
-    university: form.university.value.trim() || undefined,
-    institutionType: form.institutionType.value || undefined,
-    city: form.city.value.trim() || undefined,
-    state: form.state.value.trim() || undefined,
-    country: form.country.value.trim() || undefined,
-    department: form.department.value.trim() || undefined,
-    field: form.field.value || undefined,
     track: form.track.value || undefined,
-    rank: form.rank.value.trim() || undefined,
-    researchAreas: researchAreas.length ? researchAreas : undefined,
-    undergradYear: form.undergradYear.value ? Number(form.undergradYear.value) : undefined,
-    undergradInstitution: form.undergradInstitution.value.trim() || undefined,
-    msInstitution: form.msInstitution.value.trim() || undefined,
-    phdYear: form.phdYear.value ? Number(form.phdYear.value) : undefined,
-    phdInstitution: form.phdInstitution.value.trim() || undefined,
-    mdInstitution: form.mdInstitution.value.trim() || undefined,
-    postdocInstitution: form.postdocInstitution.value.trim() || undefined,
   };
+  const draftRecord = entry as unknown as Record<string, unknown>;
+  for (const spec of OPTIONAL_FIELDS) {
+    const raw = form[spec.key]?.value.trim() ?? '';
+    if (!raw) continue;
+    if (spec.key === 'researchAreas') {
+      const areas = raw
+        .split(',')
+        .map((s: string) => s.trim())
+        .filter(Boolean);
+      if (areas.length) draftRecord[spec.key] = areas;
+    } else if (spec.kind === 'number') {
+      draftRecord[spec.key] = Number(raw);
+    } else {
+      draftRecord[spec.key] = raw;
+    }
+  }
 
   const self = (form.selfSubmission as HTMLInputElement | undefined)?.checked ?? false;
   let title;

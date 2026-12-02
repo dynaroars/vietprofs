@@ -1,7 +1,8 @@
 import './style.css';
 import './directory.css';
+import './stats-components.css';
 import { KEYWORD_ALIASES } from './keywords.ts';
-import { loadStatsHistory } from './stats-history.ts';
+import { loadStatsHistory, type StatsHistoryPoint } from './stats-history.ts';
 import {
   FIELDS,
   INSTITUTION_TYPES,
@@ -39,7 +40,7 @@ import {
   type Roster,
   type RosterEntry,
 } from './data.ts';
-import { abbreviateInsightText, escapeHtml, formatRosterDate, showToast } from './utils.ts';
+import { abbreviateInsightText, escapeHtml, showToast } from './utils.ts';
 import { applyFavoriteToggle, fieldDropdownLabel, renderRosterEntry } from './render.ts';
 import {
   clearRecentProfiles,
@@ -51,16 +52,6 @@ import { locationForQuery } from './filter-state.ts';
 import { renderAddFab } from './add-fab.ts';
 import { ICONS } from './see-also.ts';
 import { renderShareMenu } from './share.ts';
-import {
-  buildDiasporaSnapshotMarkdown,
-  renderDiasporaSnapshot,
-  renderFunFacts,
-  renderGrowthChart,
-  renderHealthPanel,
-  type GrowthMetricKey,
-} from './insights.ts';
-import { renderPathwayResults, type PathwayStage } from './pathways.ts';
-import type { Lang } from './i18n-vi.ts';
 import {
   createSearchController,
   focusQuietly,
@@ -222,7 +213,6 @@ function renderShell() {
       <div class="title-row">
         <h1><a class="home-link brand-link" href="${import.meta.env.BASE_URL}" id="home-link" title="A Public Directory of the Vietnamese Academic and Research Diaspora Worldwide"><img class="brand-logo" src="${import.meta.env.BASE_URL}vietprofs-bamboo-v.svg" alt="" width="56" height="56"><span>Vietnamese Research Diaspora</span></a></h1>
         <div class="header-icons">
-          <a class="icon-link lang-link" href="${import.meta.env.BASE_URL}vi/" hreflang="vi" lang="vi" aria-label="Tiếng Việt" title="Xem VietProfs bằng tiếng Việt">VI</a>
           <a class="icon-link roars-link" href="https://roars.dev" target="_blank" rel="noopener noreferrer" aria-label="ROARS Lab website" title="ROARS Lab website"></a>
         </div>
       </div>
@@ -493,7 +483,6 @@ async function init() {
 
   let roster: Roster;
   const relationshipsPromise = loadRelationships();
-  const statsHistoryPromise = loadStatsHistory();
   try {
     // Keep one randomized order for the session so the default directory view is less
     // predictable, without reshuffling every time a filter or search is changed.
@@ -504,10 +493,7 @@ async function init() {
       '<p class="empty-state">Could not load the roster. Please refresh the page or try again later.</p>';
     return;
   }
-  const [relationshipDatabase, statsHistory] = await Promise.all([
-    relationshipsPromise,
-    statsHistoryPromise,
-  ]);
+  const relationshipDatabase = await relationshipsPromise;
   const searchIndex = buildSearchIndex(roster);
   const fieldByPerson = new WeakMap<RosterEntry, string>(
     roster.map((person) => [
@@ -657,7 +643,6 @@ async function init() {
     track: 'all',
     employer: 'all',
   };
-  let currentGrowthMetric: GrowthMetricKey = 'count';
   // Search box: a typed/pasted "Keyword: value" prefix becomes a removable scope chip
   // (createSearchController in the shared search-kit), with an in-page suggestion listbox.
   // An in-page listbox rather than a native <datalist>: browser-owned datalist popups can
@@ -1254,9 +1239,61 @@ async function init() {
     }
   }
 
-  let snapshotLang: Lang = 'en';
-  let pathwayInstitution: string | undefined;
-  let pathwayStage: PathwayStage | undefined;
+  let insightsMod: typeof import('./insights.ts') | null = null;
+  let statsHistoryCache: StatsHistoryPoint[] | null = null;
+  let specialViewSeq = 0;
+
+  function renderSpecialView(kind: 'health' | 'insights') {
+    const seq = ++specialViewSeq;
+    const countEl = document.getElementById('result-count');
+    const rosterEl = document.getElementById('roster');
+    const draw = (mod: typeof import('./insights.ts'), history: StatsHistoryPoint[]) => {
+      if (seq !== specialViewSeq) return;
+      const scoped = sectorRoster();
+      if (kind === 'health') {
+        if (countEl) {
+          countEl.textContent = 'Dataset health, metadata completeness, and verification metrics:';
+        }
+        if (rosterEl) {
+          rosterEl.innerHTML = mod.renderHealthPanel(
+            scoped,
+            import.meta.env.BASE_URL,
+            true,
+            history,
+          );
+        }
+      } else {
+        const selected = locationSelect.value === 'US' ? 'United States' : locationSelect.value;
+        if (countEl) {
+          countEl.textContent =
+            selected === 'World'
+              ? 'Roster statistics and observations:'
+              : `Roster statistics for ${locationLabel(locationSelect.value)} and global overview:`;
+        }
+        if (rosterEl) {
+          rosterEl.innerHTML = mod.renderFunFacts(scoped, {
+            selectedLocation: selected,
+            academic: isAcademia(),
+          });
+        }
+      }
+    };
+    if (insightsMod && (kind !== 'health' || statsHistoryCache !== null)) {
+      draw(insightsMod, statsHistoryCache ?? []);
+    } else {
+      if (rosterEl) rosterEl.innerHTML = '';
+      void Promise.all([
+        insightsMod ? Promise.resolve(insightsMod) : import('./insights.ts'),
+        kind === 'health' && statsHistoryCache === null
+          ? loadStatsHistory()
+          : Promise.resolve(statsHistoryCache ?? []),
+      ]).then(([mod, history]) => {
+        insightsMod = mod;
+        if (kind === 'health') statsHistoryCache = history;
+        draw(mod, history);
+      });
+    }
+  }
 
   function update({ fromSearch = false } = {}) {
     applySearchPlaceholder();
@@ -1269,45 +1306,19 @@ async function init() {
     updateDropdownCounts();
     updateDropdownHighlights();
     renderStateFilterChip();
-    const countEl = document.getElementById('result-count');
-    const rosterEl = document.getElementById('roster');
     if (filterState.health) {
-      if (countEl) {
-        countEl.textContent = 'Dataset health, metadata completeness, and verification metrics:';
-      }
-      if (rosterEl) {
-        rosterEl.innerHTML = renderHealthPanel(
-          sectorRoster(),
-          import.meta.env.BASE_URL,
-          true,
-          statsHistory,
-          currentGrowthMetric,
-        );
-      }
+      renderSpecialView('health');
       syncUrl();
       renderBrowserShelf();
       return;
     }
-    const scopedRoster = sectorRoster();
-    const locRoster = scopedRoster.filter((p) => locationMatches(p, locationSelect.value));
     if (filterState.insights) {
-      renderFunFacts(
-        locRoster,
-        locationLabel(locationSelect.value),
-        locationSelect.value,
-        scopedRoster,
-        activeSector,
-        {
-          snapshotLang,
-          pathwayInstitution,
-          pathwayStage,
-          baseUrl: import.meta.env.BASE_URL,
-        },
-      );
+      renderSpecialView('insights');
       syncUrl();
       renderBrowserShelf();
       return;
     }
+    specialViewSeq++;
     const { scope, query } = effectiveSearch();
     const filtered = filterRoster(searchIndex, {
       query,
@@ -1451,127 +1462,47 @@ async function init() {
       }
       return;
     }
-    const tile = target.closest<HTMLButtonElement>('.state-tile');
-    if (tile) {
+    const stateBtn = target.closest<HTMLButtonElement>('[data-state]');
+    if (stateBtn?.dataset.state) {
       clearSearch();
-      filterState.state = tile.dataset.state || '';
+      filterState.state = stateBtn.dataset.state;
       filterState.insights = false;
       filterState.health = false;
-      setFilterValues({ location: 'US' }); // leaving the facts view to show filtered U.S. results
+      setFilterValues({ location: 'US' });
       update();
       return;
     }
-    const breakdownItem = target.closest<HTMLButtonElement>('.ranked-item');
-    if (breakdownItem?.dataset.filter && breakdownItem.dataset.value) {
+    const countryBtn = target.closest<HTMLButtonElement>('[data-country]');
+    if (countryBtn?.dataset.country) {
+      const loc = ['United States', 'USA'].includes(countryBtn.dataset.country)
+        ? 'US'
+        : countryBtn.dataset.country;
       clearSearch();
       filterState.state = '';
       filterState.insights = false;
       filterState.health = false;
-      const inWorldScope = Boolean(breakdownItem.closest('[data-insights-scope="World"]'));
+      setFilterValues({ location: locationOptions.includes(loc) ? loc : 'World' });
+      update();
+      return;
+    }
+    const filterBtn = target.closest<HTMLButtonElement>('[data-field], [data-track]');
+    if (filterBtn) {
+      clearSearch();
+      filterState.state = '';
+      filterState.insights = false;
+      filterState.health = false;
+      const inWorldScope = Boolean(filterBtn.closest('[data-insights-scope="World"]'));
       const baseLocation = inWorldScope ? 'World' : filterState.location;
-      const { filter, value } = breakdownItem.dataset;
-      if (filter === 'field') {
-        setFilterValues({ location: baseLocation, field: value });
-      } else if (filter === 'track') {
-        setFilterValues({ location: baseLocation, track: value });
-      } else if (filter === 'country') {
-        setFilterValues({ location: value });
+      if (filterBtn.dataset.field) {
+        setFilterValues({ location: baseLocation, field: filterBtn.dataset.field });
+      } else if (filterBtn.dataset.track) {
+        setFilterValues({ location: baseLocation, track: filterBtn.dataset.track });
       }
       update();
-      return;
-    }
-    const worldMapItem = target.closest<HTMLElement>(
-      '.world-map-country, .world-map-pin, .world-map-chip',
-    );
-    if (worldMapItem?.dataset.country) {
-      const country = worldMapItem.dataset.country;
-      if (worldMapItem.dataset.count === '0') {
-        showToast(`No roster entries are listed in ${country}.`);
-        return;
-      }
-      clearSearch();
-      filterState.state = '';
-      filterState.insights = false;
-      filterState.health = false;
-      setFilterValues({ location: country });
-      update();
-      return;
-    }
-    const growthMetricBtn = target.closest<HTMLButtonElement>('.growth-metric-btn');
-    if (growthMetricBtn && growthMetricBtn.dataset.metric) {
-      currentGrowthMetric = growthMetricBtn.dataset.metric as GrowthMetricKey;
-      const growthSection = document.getElementById('growth-section');
-      if (growthSection) {
-        growthSection.outerHTML = renderGrowthChart(statsHistory, currentGrowthMetric);
-      }
-      return;
-    }
-    const snapshotLangBtn = target.closest<HTMLButtonElement>('[data-snapshot-lang]');
-    if (snapshotLangBtn?.dataset.snapshotLang) {
-      snapshotLang = snapshotLangBtn.dataset.snapshotLang === 'vi' ? 'vi' : 'en';
-      const snapshotEl = document.getElementById('diaspora-snapshot');
-      if (snapshotEl) {
-        snapshotEl.outerHTML = renderDiasporaSnapshot(sectorRoster(), snapshotLang);
-      }
-      return;
-    }
-    const copySnapshotBtn = target.closest<HTMLButtonElement>('[data-copy-snapshot]');
-    if (copySnapshotBtn) {
-      const lang: Lang = copySnapshotBtn.dataset.copySnapshot === 'vi' ? 'vi' : 'en';
-      const markdown = buildDiasporaSnapshotMarkdown(sectorRoster(), lang);
-      const failureMessage =
-        lang === 'vi'
-          ? 'Không thể sao chép tự động vào bộ nhớ tạm.'
-          : 'Could not copy snapshot to clipboard.';
-      if (!navigator.clipboard?.writeText) {
-        showToast(failureMessage);
-        return;
-      }
-      navigator.clipboard
-        .writeText(markdown)
-        .then(() =>
-          showToast(
-            lang === 'vi'
-              ? 'Đã sao chép bản tóm tắt Markdown.'
-              : 'Copied Markdown snapshot to clipboard.',
-          ),
-        )
-        .catch(() => showToast(failureMessage));
-      return;
-    }
-    const pathwayTrigger = target.closest<HTMLButtonElement>(
-      '[data-pathway-inst], [data-pathway-stage], #pathway-explore-btn',
-    );
-    if (pathwayTrigger) {
-      const input = document.getElementById('pathway-institution-input') as HTMLInputElement | null;
-      const nextInst = (pathwayTrigger.dataset.pathwayInst ?? input?.value ?? '').trim();
-      if (!nextInst) return;
-      const nextStage =
-        (pathwayTrigger.dataset.pathwayStage as PathwayStage | undefined) ??
-        (pathwayTrigger.id === 'pathway-explore-btn' ? 'undergrad' : (pathwayStage ?? 'undergrad'));
-      pathwayInstitution = nextInst;
-      pathwayStage = nextStage;
-      if (input) input.value = nextInst;
-      document
-        .querySelectorAll<HTMLButtonElement>('#pathway-explorer .pathway-chip')
-        .forEach((chip) => {
-          const active = (chip.dataset.pathwayInst ?? '').toLowerCase() === nextInst.toLowerCase();
-          chip.classList.toggle('is-active', active);
-          chip.setAttribute('aria-pressed', String(active));
-        });
-      const resultsEl = document.getElementById('pathway-results');
-      if (resultsEl) {
-        resultsEl.innerHTML = renderPathwayResults(
-          sectorRoster(),
-          pathwayInstitution,
-          pathwayStage,
-          import.meta.env.BASE_URL,
-        );
-      }
       return;
     }
     const rankedItem = target.closest<HTMLButtonElement>('[data-search]');
-    if (rankedItem && rankedItem.dataset.search) {
+    if (rankedItem?.dataset.search) {
       const rankedScope = rankedItem.dataset.scope;
       setSearchValue(
         rankedScope && KEYWORD_LABELS[rankedScope]
@@ -1584,14 +1515,7 @@ async function init() {
       filterState.track = 'all';
       fieldSelect.value = 'all';
       trackSelect.value = 'all';
-      if (rankedItem.dataset.country) {
-        const loc = ['United States', 'USA'].includes(rankedItem.dataset.country)
-          ? 'US'
-          : rankedItem.dataset.country;
-        filterState.location = locationOptions.includes(loc) ? loc : 'World';
-        filterState.state = rankedItem.dataset.state || '';
-        update({ fromSearch: false });
-      } else if (rankedItem.closest('[data-insights-scope="World"]')) {
+      if (rankedItem.closest('[data-insights-scope="World"]')) {
         filterState.location = 'World';
         filterState.state = '';
         update({ fromSearch: false });
@@ -1599,178 +1523,6 @@ async function init() {
         update({ fromSearch: true });
       }
     }
-  });
-
-  document.getElementById('roster').addEventListener('keydown', (event) => {
-    const targetEl = event.target as HTMLElement;
-    if (event.key === 'Enter' && targetEl.id === 'pathway-institution-input') {
-      event.preventDefault();
-      document.getElementById('pathway-explore-btn')?.click();
-      return;
-    }
-    if (event.key !== 'Enter' && event.key !== ' ') return;
-    const country = targetEl.closest<SVGElement>('.world-map-country, .world-map-pin');
-    if (!country) return;
-    event.preventDefault();
-    event.stopPropagation();
-    country.dispatchEvent(new MouseEvent('click', { bubbles: true }));
-  });
-
-  document.getElementById('roster').addEventListener('change', (event) => {
-    const targetEl = event.target as HTMLElement;
-    if (targetEl.id === 'pathway-institution-input') {
-      document.getElementById('pathway-explore-btn')?.click();
-    }
-  });
-
-  // mousemove fires continuously while the pointer is over the insights dashboard, so the chart's
-  // serialized point list is parsed once per <svg> element and cached against it rather than on
-  // every event. The chart is re-rendered (new element) whenever the metric changes.
-  type GrowthPoint = [number, string, number, string?, string?];
-  const growthPointsCache = new WeakMap<SVGSVGElement, GrowthPoint[]>();
-  function growthPointsOf(svg: SVGSVGElement): GrowthPoint[] {
-    const cached = growthPointsCache.get(svg);
-    if (cached) return cached;
-    let parsed: GrowthPoint[] = [];
-    try {
-      parsed = JSON.parse(svg.dataset.points || '[]') as GrowthPoint[];
-    } catch {
-      parsed = [];
-    }
-    growthPointsCache.set(svg, parsed);
-    return parsed;
-  }
-
-  // World map hover tooltip & highlight, plus growth chart crosshairs
-  let lastHoveredMapSection: HTMLElement | null = null;
-  let lastHoveredCountry = '';
-  document.getElementById('roster').addEventListener('mousemove', (e) => {
-    if (!filterState.insights && !filterState.health) return;
-    const target = e.target as HTMLElement;
-
-    const mapSection = target.closest<HTMLElement>('.world-map-section');
-    if (lastHoveredMapSection && lastHoveredMapSection !== mapSection) {
-      lastHoveredMapSection.querySelector('.world-map-tooltip')?.setAttribute('hidden', '');
-      lastHoveredMapSection
-        .querySelectorAll('.is-hovered')
-        .forEach((el) => el.classList.remove('is-hovered'));
-      lastHoveredCountry = '';
-    }
-    lastHoveredMapSection = mapSection;
-
-    if (mapSection) {
-      const mapWrap = mapSection.querySelector<HTMLElement>('.world-map-svg-wrap');
-      const tooltip = mapSection.querySelector<HTMLElement>('.world-map-tooltip');
-      const countryEl = target.closest<HTMLElement | SVGElement>(
-        '.world-map-country, .world-map-pin, .world-map-chip',
-      );
-      if (countryEl?.dataset.country) {
-        const { country, count, flag, share } = countryEl.dataset;
-        if (country !== lastHoveredCountry) {
-          lastHoveredCountry = country;
-          const numCount = parseInt(count || '0', 10);
-          const isOrigin = country === 'Vietnam';
-
-          mapSection
-            .querySelectorAll('.world-map-country, .world-map-pin, .world-map-chip')
-            .forEach((el) => {
-              el.classList.toggle('is-hovered', el.getAttribute('data-country') === country);
-            });
-
-          if (tooltip) {
-            tooltip.innerHTML = `
-            <div class="tooltip-header">
-              <span class="tooltip-flag">${flag || '🌐'}</span>
-              <span class="tooltip-title">${escapeHtml(country)}</span>
-            </div>
-            ${
-              isOrigin
-                ? `
-              <div class="tooltip-stat"><strong>Origin</strong> of Vietnamese diaspora</div>
-              <div class="tooltip-action">Heritage &amp; roots</div>
-            `
-                : `
-              <div class="tooltip-stat">
-                <strong>${numCount.toLocaleString()}</strong> ${numCount === 1 ? 'person' : 'people'}
-                ${share ? `<span class="tooltip-share">(${share}% of diaspora)</span>` : ''}
-              </div>
-              <div class="tooltip-action">Click to filter roster by ${escapeHtml(country)}</div>
-            `
-            }
-          `;
-            tooltip.removeAttribute('hidden');
-          }
-        }
-        if (tooltip && mapWrap) {
-          const wrapRect = mapWrap.getBoundingClientRect();
-          const mouseX = e.clientX - wrapRect.left;
-          const mouseY = e.clientY - wrapRect.top;
-          const left = Math.max(10, Math.min(wrapRect.width - 230, mouseX + 15));
-          const top = Math.max(10, Math.min(wrapRect.height - 100, mouseY + 15));
-          tooltip.style.left = `${left}px`;
-          tooltip.style.top = `${top}px`;
-        }
-      } else if (lastHoveredCountry) {
-        lastHoveredCountry = '';
-        mapSection
-          .querySelectorAll('.is-hovered')
-          .forEach((el) => el.classList.remove('is-hovered'));
-        if (tooltip) tooltip.setAttribute('hidden', '');
-      }
-    }
-    // Growth chart hover
-    const svg = target.closest?.('.growth-chart') as SVGSVGElement | null;
-    document.querySelectorAll<SVGSVGElement>('.growth-chart').forEach((el) => {
-      if (el !== svg) {
-        el.querySelector('.growth-crosshair')?.setAttribute('hidden', '');
-        el.parentElement?.querySelector('.growth-tooltip')?.setAttribute('hidden', '');
-      }
-    });
-    if (!svg) return;
-    const points = growthPointsOf(svg);
-    if (!points.length) return;
-    const rect = svg.getBoundingClientRect();
-    const vbWidth = svg.viewBox.baseVal.width || 640;
-    const x = ((e.clientX - rect.left) / rect.width) * vbWidth;
-    let nearest = points[0];
-    let bestDist = Math.abs(points[0][0] - x);
-    for (const p of points) {
-      const d = Math.abs(p[0] - x);
-      if (d < bestDist) {
-        bestDist = d;
-        nearest = p;
-      }
-    }
-    const [nx, date, val, unit, pluralUnit] = nearest;
-    const unitLabel =
-      val === 1 ? unit || svg.dataset.unit || 'item' : pluralUnit || svg.dataset.plural || 'items';
-    const crosshair = svg.querySelector<SVGLineElement>('.growth-crosshair');
-    if (crosshair) {
-      crosshair.setAttribute('x1', String(nx));
-      crosshair.setAttribute('x2', String(nx));
-      crosshair.removeAttribute('hidden');
-    }
-    const tooltip = svg.parentElement?.querySelector<HTMLElement>('.growth-tooltip');
-    if (tooltip) {
-      tooltip.textContent = `${formatRosterDate(`${date}T00:00:00Z`)}: ${val.toLocaleString()} ${unitLabel}`;
-      tooltip.removeAttribute('hidden');
-      tooltip.style.left = `${(nx / vbWidth) * 100}%`;
-    }
-  });
-  document.getElementById('roster').addEventListener('mouseleave', () => {
-    document.querySelectorAll<SVGSVGElement>('.growth-chart').forEach((el) => {
-      el.querySelector('.growth-crosshair')?.setAttribute('hidden', '');
-      el.parentElement?.querySelector('.growth-tooltip')?.setAttribute('hidden', '');
-    });
-
-    document
-      .querySelectorAll<HTMLElement>('.world-map-tooltip')
-      .forEach((el) => el.setAttribute('hidden', ''));
-    document
-      .querySelectorAll(
-        '.world-map-country.is-hovered, .world-map-pin.is-hovered, .world-map-chip.is-hovered',
-      )
-      .forEach((el) => el.classList.remove('is-hovered'));
   });
 
   setupBackToTop(document.getElementById('back-to-top'));
