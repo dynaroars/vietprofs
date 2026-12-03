@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-02T00:00:00.000Z",
+  "updatedAt": "2026-12-03T00:00:00.000Z",
   "relationships": [
     {
       "id": "rel-coauthor-vp-0015-vp-0018",
@@ -5160,6 +5160,77 @@
         }
       ],
       "verifiedAt": "2026-12-02T00:00:00.000Z",
+      "direct": false,
+      "notes": ""
+    },
+    {
+      "id": "rel-doctoral-advisor-vp-0921-vp-5293",
+      "type": "doctoral-advisor",
+      "sourceId": "vp-0921",
+      "targetId": "vp-5293",
+      "sources": [
+        "https://sites.google.com/view/ducnguyen012/home"
+      ],
+      "evidence": "Van Duc Nguyen's (vp-5293) own site states he got his PhD and MS degrees in Computer Science from the University of Aizu under the supervision of Prof. Truong Cong Thang; this matches vp-0921 (Cong Thang Truong, University of Aizu Computer Science and Engineering).",
+      "works": [],
+      "verifiedAt": "2026-12-03T00:00:00.000Z",
+      "direct": false,
+      "notes": ""
+    },
+    {
+      "id": "rel-masters-advisor-vp-0921-vp-5293",
+      "type": "masters-advisor",
+      "sourceId": "vp-0921",
+      "targetId": "vp-5293",
+      "sources": [
+        "https://sites.google.com/view/ducnguyen012/home"
+      ],
+      "evidence": "Van Duc Nguyen's (vp-5293) own site states he got his PhD and MS degrees in Computer Science from the University of Aizu under the supervision of Prof. Truong Cong Thang; this matches vp-0921 (Cong Thang Truong, University of Aizu Computer Science and Engineering).",
+      "works": [],
+      "verifiedAt": "2026-12-03T00:00:00.000Z",
+      "direct": false,
+      "notes": "Same page names the same supervisor for the MS and PhD degrees."
+    },
+    {
+      "id": "rel-coauthor-vp-0921-vp-5293",
+      "type": "coauthor",
+      "sourceId": "vp-0921",
+      "targetId": "vp-5293",
+      "sources": [
+        "https://doi.org/10.1145/3373359",
+        "https://doi.org/10.1007/978-3-030-37734-2_3",
+        "https://doi.org/10.23919/tronshow.2017.8275075",
+        "https://doi.org/10.3390/fi14050151",
+        "https://sites.google.com/view/ducnguyen012/home"
+      ],
+      "evidence": "Van Duc Nguyen (vp-5293; University of Aizu PhD supervised by Truong Cong Thang per his own site) and Cong Thang Truong (vp-0921) are identity-resolved via that advisor statement. Crossref records for four retained works list both as authors (adaptive video streaming / QoE, matching their field).",
+      "works": [
+        {
+          "identifier": "doi:10.1145/3373359",
+          "title": "An Evaluation of Tile Selection Methods for Viewport-Adaptive Streaming of 360-Degree Video",
+          "date": "2020-02-29",
+          "url": "https://doi.org/10.1145/3373359"
+        },
+        {
+          "identifier": "doi:10.1007/978-3-030-37734-2_3",
+          "title": "A Delay-Aware Adaptation Framework for Cloud Gaming Under the Computation Constraint of User Devices",
+          "date": "2019-12-24",
+          "url": "https://doi.org/10.1007/978-3-030-37734-2_3"
+        },
+        {
+          "identifier": "doi:10.23919/tronshow.2017.8275075",
+          "title": "Impact of delays on 360-degree video communications",
+          "date": "2017-12-01",
+          "url": "https://doi.org/10.23919/tronshow.2017.8275075"
+        },
+        {
+          "identifier": "doi:10.3390/fi14050151",
+          "title": "QoE Models for Adaptive Streaming: A Comprehensive Evaluation",
+          "date": "2022-05-13",
+          "url": "https://doi.org/10.3390/fi14050151"
+        }
+      ],
+      "verifiedAt": "2026-12-03T00:00:00.000Z",
       "direct": false,
       "notes": ""
     }
