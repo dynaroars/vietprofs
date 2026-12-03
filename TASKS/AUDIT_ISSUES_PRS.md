@@ -28,7 +28,14 @@ therefore:
 - merges only when the PR's CI checks are green (check the PR's status checks; wait or skip if
   they are pending or failing);
 - when it rejects part of a PR, requests changes or closes it with a comment that names each
-  rejected entry and the reason. It doesn't silently drop entries and merge the rest.
+  rejected entry and the reason. It doesn't silently drop entries and merge the rest;
+- checks the evidence trail (`TASKS/AUTOMATION.md` conventions, "Evidence trail"). A producer's
+  entry or lead with no page actually read behind it (only a search title or snippet, or only the
+  first profile page where the playbook asks for more) counts as not checked. Merge the verified
+  changes as usual, and say in the merge comment which entries were not checked so the next run
+  of that routine retries them; for a discover lead rejected on a snippet alone, open the page
+  yourself if it looks eligible. Report a routine whose last two runs were mostly unchecked under
+  "Empty runs" in the Sunday health Issue.
 
 In scheduled runs, handle at most 5 PRs and 20 Issues per run, oldest first, and leave the rest
 for the next run.

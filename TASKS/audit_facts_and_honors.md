@@ -24,14 +24,23 @@
    awarding bodies for honors that meet the bar in section 3 (academies, society fellowships,
    career awards, major awards, named chairs) and check that each stored honor still has a working
    HTTPS source naming the person. Check degree fields against section 2. Record only what a source
-   states; leave a field empty rather than guess.
+   states; leave a field empty rather than guess. The profile page alone is not a full check: also
+   look for the CV or homepage (`websiteUrl`, a link on the profile, or a search for
+   `"<name>" CV`), run at least one web search for the person's honors (`"<name>" fellow OR award
+   OR elected`), and, when the profile gives no degrees, look in the CV, a dissertation record, or
+   LinkedIn. "The page has no degree or honor data" is a carry-over only after those were tried.
+   On a 403 or an empty page, retry with `npm run read-page -- <url>` before listing it as
+   unreachable.
 5. **Protected values:** Never change an honor on an entry whose `directFields` lists `honors`; a
    conflict goes to an Issue for the owner.
 6. **Submit:** Branch `maintenance/honors-<YYYY-MM-DD>`, run
    `npm test && npm run build && git diff --check`, commit `public/data.json` and
    `public/updates.json`, push, and open a PR titled `[scheduled:honors] Honors and degrees
    (<first id>–<last id>)`. In the body, list every entry checked, including those with no change,
-   so the next run knows where to resume. A run with no changes files a `[scheduled:honors]` Issue
+   so the next run knows where to resume. Include an evidence table with one row per entry:
+   `| id | profile read | CV/homepage read | searches run | result |`, giving URLs and query text
+   (or "none found" with what was tried). An entry whose row shows only the profile page counts as
+   not checked. A run with no changes files a `[scheduled:honors]` Issue
    instead, with the same lists; the next run resumes from it. Do not merge it; the auditor (`TASKS/AUDIT_ISSUES_PRS.md`)
    reviews and merges.
 
