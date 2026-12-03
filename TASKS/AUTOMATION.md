@@ -82,8 +82,8 @@ slots VietProfs leaves free (05:00, 08:00, 11:00, 14:00 UTC) and whose Opus audi
 | :-- | :-- | :-- | :-- | :-- | :-- |
 | `audit` | `trig_01GeWQmgtoeJtaf7E2LsA7BA` | Opus 5.5 | `0 3 * * *` | Daily 11 PM (previous day) | [Auditor](#auditor-audit) |
 | `discover` | `trig_01R9AeywUniWNP3iK8XDw9ju` | Opus 5.5 | `0 8 * * 1-6` | Mon–Sat 4 AM | [Discovery](#discover-new-faculty-discover) |
-| `relationships` | `trig_01EgwQ418znNbFQ95ghg4p5E` | Sonnet 5.5 | `0 14 * * 1-6` | Mon–Sat 10 AM | [Relationships](#academic-relationships-relationships) |
-| `links` | `trig_0162DEq1aGRH3vWrEtpKoNmy` | Sonnet 5.5 | `0 5 * * 1-6` | Mon–Sat 1 AM | [Links](#links-links) |
+| `relationships` | `trig_01EgwQ418znNbFQ95ghg4p5E` | Opus 5.5 | `0 14 * * 1-6` | Mon–Sat 10 AM | [Relationships](#academic-relationships-relationships) |
+| `links` | `trig_0162DEq1aGRH3vWrEtpKoNmy` | Opus 5.5 | `0 5 * * 1-6` | Mon–Sat 1 AM | [Links](#links-links) |
 | `portraits` | `trig_01D58Azgkh8kdKFBdFNAXox2` | Sonnet 5.5 | `0 11 * * 3` | Wed 7 AM | [Portraits](#portraits-portraits) |
 | `honors` | `trig_012eH5rSZwQw7PXiQPSRj9Wn` | Opus 5.5 | `0 11 * * 2,4,6` | Tue/Thu/Sat 7 AM | [Honors & degrees](#honors-and-degrees-honors) |
 | `advisors` | `trig_01PHYVxj2QQ7WXvQkKuf4Uiq` | Sonnet 5.5 | `0 11 * * 5` | Fri 7 AM | [PhD advisors](#phd-advisors-advisors) |
