@@ -174,6 +174,23 @@
       "retrievedAt": "2026-10-14T11:51:08.522Z",
       "note": "no identity-verified candidate exposed by inspected pages"
     },
+    "vp-0837": {
+      "name": "Minh Hao Nguyen",
+      "outcome": "found",
+      "pageUrl": "https://www.uva.nl/en/profile/m.h.nguyen",
+      "imageUrl": "https://www.uva.nl/files/asset/ef0e3d87-d5a7-4d67-86da-8fd0d3946a44",
+      "sourceType": "official_faculty",
+      "confidence": "HIGH",
+      "identitySignals": [
+        "name",
+        "institution",
+        "department",
+        "rank",
+        "stored_roster_url"
+      ],
+      "retrievedAt": "2026-12-03T04:00:00.000Z",
+      "note": "replaced by audit 2026-12-03: old image URL 404; current official profile photo, visually reviewed (same person, newer photo)"
+    },
     "vp-0843": {
       "name": "Van-Nam Huynh",
       "outcome": "found",
@@ -16353,9 +16370,9 @@
       "name": "Vincent Pham",
       "outcome": "found",
       "pageUrl": "https://my.willamette.edu/people/vpham",
-      "imageUrl": "https://idauth.willamette.edu/rails/active_storage/blobs/redirect/eyJfcmFpbHMiOnsibWVzc2FnZSI6IkJBaHBBb01SIiwiZXhwIjpudWxsLCJwdXIiOiJibG9iX2lkIn19--94573c63fc42ea3d76c84de110867a64d0cf71f0/vpham.jpg",
+      "imageUrl": "https://idauth.willamette.edu/rails/active_storage/blobs/redirect/eyJfcmFpbHMiOnsibWVzc2FnZSI6IkJBaHBBazBWIiwiZXhwIjpudWxsLCJwdXIiOiJibG9iX2lkIn19--2301e893c3126f054d0c6f7e4bd197f3e613d5d0/vpham.jpg",
       "sourceType": "official_faculty",
-      "confidence": "MEDIUM",
+      "confidence": "HIGH",
       "identitySignals": [
         "name",
         "institution",
@@ -16363,8 +16380,8 @@
         "rank",
         "stored_roster_url"
       ],
-      "retrievedAt": "2026-11-10T18:26:57.890Z",
-      "note": "MEDIUM candidate stored after visual review"
+      "retrievedAt": "2026-12-03T04:00:00.000Z",
+      "note": "replaced by audit 2026-12-03: old image URL 404; current official profile photo, visually reviewed (same person, newer photo)"
     },
     "vp-2826": {
       "name": "Phu Cuong Le",
