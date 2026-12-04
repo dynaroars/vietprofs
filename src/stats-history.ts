@@ -1,3 +1,5 @@
+import { cacheBusterQuery } from './utils.ts';
+
 export interface StatsHistoryPoint {
   date: string;
   count: number;
@@ -10,11 +12,10 @@ export interface StatsHistoryPoint {
 
 export async function loadStatsHistory(): Promise<StatsHistoryPoint[]> {
   try {
-    const cacheBuster =
-      typeof __BUILD_COMMIT__ !== 'undefined' && __BUILD_COMMIT__ ? `?v=${__BUILD_COMMIT__}` : '';
-    const res = await fetch(`${import.meta.env.BASE_URL}stats-history.json${cacheBuster}`);
+    const res = await fetch(`${import.meta.env.BASE_URL}stats-history.json${cacheBusterQuery()}`);
     if (!res.ok) return [];
-    return await res.json();
+    const data: unknown = await res.json();
+    return Array.isArray(data) ? (data as StatsHistoryPoint[]) : [];
   } catch {
     return [];
   }

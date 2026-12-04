@@ -3,7 +3,13 @@ import './connections.css';
 import './stats-components.css';
 import { renderAddFab } from './add-fab.ts';
 import { renderSeeAlso } from './see-also.ts';
-import { escapeHtml, formatLocalTimestamp, formatNumber } from './utils.ts';
+import {
+  cacheBusterQuery,
+  escapeHtml,
+  formatLocalTimestamp,
+  formatNumber,
+  safeHttpUrl,
+} from './utils.ts';
 import { normalizeText } from './search-kit.ts';
 import { displayName, personPath, type Roster, type RosterEntry } from './data.ts';
 import {
@@ -199,8 +205,8 @@ function renderConnections(
   database: RelationshipDatabase,
   edges: Edge[],
   connectedPeople: RosterEntry[],
+  byId: Map<string, RosterEntry>,
 ): string {
-  const byId = new Map(roster.map((person) => [person.id, person]));
   const types = [...new Set(edges.map((e) => e.relationship.type))].sort((a, b) =>
     RELATIONSHIP_LABELS[a].localeCompare(RELATIONSHIP_LABELS[b]),
   );
@@ -251,7 +257,7 @@ function renderConnections(
     <section class="man-section"><h2>CONNECTIONS BY TYPE</h2>${renderTypeBreakdown(database)}</section>
     <section class="man-section"><h2>MOST CONNECTED PEOPLE</h2>${renderTopConnected(byId, database)}</section>
     <section class="man-section privacy-section"><h2>METHODOLOGY</h2><div class="privacy-note">
-      <p>Every connection listed here is independently verified against public evidence (advisor pages, dissertations, shared publications, shared grant or patent records) before being added — see each row's source link. Coauthor, grant-collaborator, and patent-coinventor links require multiple independently attributable shared works; advisor and mentor links are directional and verified against an official advisor-side listing where possible. This view only shows connections between two people already on the VietProfs roster.</p>
+      <p>Every connection listed here is independently verified against public evidence (advisor pages, dissertations, shared publications, shared grant or patent records) before being added — see each row's source link. Coauthor links require multiple independently attributable shared works, while grant-collaborator and patent-coinventor links require an official shared award or patent record; advisor and mentor links are directional and verified against an official advisor-side listing where possible. This view only shows connections between two people already on the VietProfs roster.</p>
     </div></section>
     ${renderSeeAlso(base, 'connections')}
   </article></main>${renderAddFab(`${base}submit.html`)}`;
@@ -313,7 +319,11 @@ function wireInteractions(
         const dst = byId.get(edge.targetId);
         const srcHtml = src ? personLink(src) : escapeHtml(edge.sourceId);
         const dstHtml = dst ? personLink(dst) : escapeHtml(edge.targetId);
-        return `<li>${srcHtml} ${edgeArrow(edge)} ${dstHtml} <span class="stats-muted">(${escapeHtml(RELATIONSHIP_LABELS[edge.type])})</span> · <a href="${escapeHtml(edge.sources[0])}" target="_blank" rel="noopener noreferrer">source</a></li>`;
+        const sourceHref = safeHttpUrl(edge.sources[0]);
+        const sourceLink = sourceHref
+          ? ` · <a href="${escapeHtml(sourceHref)}" target="_blank" rel="noopener noreferrer">source</a>`
+          : '';
+        return `<li>${srcHtml} ${edgeArrow(edge)} ${dstHtml} <span class="stats-muted">(${escapeHtml(RELATIONSHIP_LABELS[edge.type])})</span>${sourceLink}</li>`;
       })
       .join('');
     pathResult.innerHTML = `<p><strong>${found.edges.length} hop${found.edges.length === 1 ? '' : 's'}:</strong></p><ol class="mentorship-lineage-list">${items}</ol>`;
@@ -330,9 +340,7 @@ function renderError(message: string): string {
 }
 
 async function fetchJson<T>(path: string): Promise<T> {
-  const cacheBuster =
-    typeof __BUILD_COMMIT__ !== 'undefined' && __BUILD_COMMIT__ ? `?v=${__BUILD_COMMIT__}` : '';
-  const response = await fetch(`${base}${path}${cacheBuster}`);
+  const response = await fetch(`${base}${path}${cacheBusterQuery()}`);
   if (!response.ok) throw new Error(`Failed to load ${path}: ${response.status}`);
   return response.json() as Promise<T>;
 }
@@ -367,7 +375,7 @@ async function init(): Promise<void> {
       .filter((p): p is RosterEntry => Boolean(p))
       .sort((a, b) => a.name.localeCompare(b.name));
 
-    app.innerHTML = renderConnections(roster, database, edges, connectedPeople);
+    app.innerHTML = renderConnections(roster, database, edges, connectedPeople, byId);
     wireInteractions(byId, database, edges);
     if (document.activeElement === document.body) {
       document.querySelector<HTMLInputElement>('#network-search')?.focus({ preventScroll: true });

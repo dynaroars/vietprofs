@@ -13,7 +13,7 @@ import {
   vietnameseName,
 } from './data.ts';
 import { isFavorite } from './favorites-store.ts';
-import { escapeHtml } from './utils.ts';
+import { escapeHtml, isUnitedStates, safeHttpUrl } from './utils.ts';
 
 export const SCHOLAR_ICON =
   '<path d="M12 3 1 9l11 6 9-4.91V17h2V9L12 3Z"/><path d="M5 12.18V16c0 1.66 3.13 3 7 3s7-1.34 7-3v-3.82l-7 3.82-7-3.82Z"/>';
@@ -36,7 +36,7 @@ export function formatLocation(person: RosterEntry) {
   const parts = [];
   if (person.city) parts.push(person.city);
   if (person.state && person.state !== person.city) parts.push(person.state);
-  if (person.country && !['United States', 'US', 'USA', person.city].includes(person.country)) {
+  if (person.country && !isUnitedStates(person.country) && person.country !== person.city) {
     parts.push(person.country);
   }
   return parts.join(', ');
@@ -51,7 +51,9 @@ interface EntryIconLinkOptions {
 }
 
 function entryIconLink({ className, href, label, title, icon }: EntryIconLinkOptions) {
-  return ` <a class="${className}" href="${escapeHtml(href)}" target="_blank" rel="noopener noreferrer" aria-label="${escapeHtml(label)}" title="${escapeHtml(title)}"><svg viewBox="0 0 24 24" aria-hidden="true">${icon}</svg></a>`;
+  const safeHref = safeHttpUrl(href);
+  if (!safeHref) return '';
+  return ` <a class="${className}" href="${escapeHtml(safeHref)}" target="_blank" rel="noopener noreferrer" aria-label="${escapeHtml(label)}" title="${escapeHtml(title)}"><svg viewBox="0 0 24 24" aria-hidden="true">${icon}</svg></a>`;
 }
 
 export function applyFavoriteToggle(button: HTMLButtonElement, favorited: boolean) {
@@ -119,7 +121,7 @@ export function renderRosterEntry(
     .filter(Boolean)
     .join(' · ');
   const personField = fieldOf(person.department, person.university, person.researchAreas);
-  const healthSubfield = healthSubfieldOf(person);
+  const healthSubfield = personField === 'Health Sciences' ? healthSubfieldOf(person) : null;
   const fieldLabel = `${fieldDropdownLabel(personField)}${healthSubfield ? ` (${healthSubfield})` : ''}`;
   const fieldTag =
     personField === 'Others'
@@ -155,10 +157,13 @@ export function renderRosterEntry(
       ? `<span class="tag tag-topic tag-more" title="${escapeHtml(hiddenAreas.join(', '))}">+${hiddenAreas.length}</span>`
       : '');
   const honors = (person.honors ?? [])
-    .map(
-      (honor) =>
-        `<a class="honor-link" href="${escapeHtml(honor.source)}" target="_blank" rel="noopener noreferrer">${escapeHtml(honor.name)}${honor.year ? ` (${escapeHtml(String(honor.year))})` : ''}</a>`,
-    )
+    .map((honor) => {
+      const label = `${escapeHtml(honor.name)}${honor.year ? ` (${escapeHtml(String(honor.year))})` : ''}`;
+      const safeSource = safeHttpUrl(honor.source);
+      return safeSource
+        ? `<a class="honor-link" href="${escapeHtml(safeSource)}" target="_blank" rel="noopener noreferrer">${label}</a>`
+        : `<span class="honor-link">${label}</span>`;
+    })
     .join(' · ');
   const portrait = person.portrait
     ? `<img class="entry-portrait" src="${escapeHtml(`${baseUrl}${person.portrait}`)}" alt="" width="64" height="80" loading="lazy" decoding="async">`

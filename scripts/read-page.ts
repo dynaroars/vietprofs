@@ -5,12 +5,16 @@
 // Fallback for scheduled runs when WebFetch or curl gets a 403, an empty JavaScript shell, or
 // a bot wall: a real browser often gets through. Needs `npx playwright install chromium` (the
 // cloud environment's setup script installs it). Exit code 2 means the page still failed.
+import { parseArgs } from 'node:util';
 import { chromium } from 'playwright';
 
-const args = process.argv.slice(2);
-const url = args.find((a) => !a.startsWith('--'));
-const charsArg = args.find((a) => a.startsWith('--chars='));
-const maxChars = charsArg ? Number(charsArg.slice('--chars='.length)) : 20000;
+const { values, positionals } = parseArgs({
+  allowPositionals: true,
+  options: { chars: { type: 'string' } },
+});
+const url = positionals[0];
+const parsedChars = values.chars !== undefined ? Number(values.chars) : 20000;
+const maxChars = Number.isFinite(parsedChars) && parsedChars > 0 ? parsedChars : 20000;
 
 if (!url) {
   console.error('Usage: npm run read-page -- <url> [--chars=20000]');
@@ -26,7 +30,14 @@ try {
   const response = await page.goto(url, { waitUntil: 'domcontentloaded', timeout: 45000 });
   await page.waitForLoadState('networkidle', { timeout: 10000 }).catch(() => {});
   const status = response?.status() ?? 0;
-  const text = (await page.innerText('body').catch(() => '')).replace(/\n{3,}/g, '\n\n').trim();
+  const text = (
+    await page
+      .locator('body')
+      .innerText()
+      .catch(() => '')
+  )
+    .replace(/\n{3,}/g, '\n\n')
+    .trim();
   console.log(`HTTP ${status} ${page.url()}`);
   console.log(`Title: ${await page.title()}`);
   console.log('');

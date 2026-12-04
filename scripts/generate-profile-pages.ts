@@ -1055,7 +1055,7 @@ async function main() {
     const builtIndex = await readFile(indexPath, 'utf8');
     const liveDescription = `Searchable directory of ${roster.length.toLocaleString('en-US')} Vietnamese professors, researchers, and scientists across ${countryCount} countries in academia, government and nonprofit labs, and industry worldwide.`;
     const replaceRequired = (source: string, pattern: string | RegExp, replacement: string) => {
-      const next = source.replace(pattern, replacement);
+      const next = source.replace(pattern, () => replacement);
       if (next === source) throw new Error(`Expected ${String(pattern)} in ${indexPath}`);
       return next;
     };
@@ -1083,11 +1083,11 @@ async function main() {
 
     const hubUrls = allHubs.map(
       (hub) =>
-        `  <url>\n    <loc>${absoluteUrl(hub.canonicalPath)}</loc>\n    <changefreq>weekly</changefreq>\n    <priority>${hub.categoryType === 'Discipline × Region' || hub.categoryType === 'Institution' || hub.categoryType === 'Alma Mater' ? '0.7' : '0.8'}</priority>\n  </url>`,
+        `  <url>\n    <loc>${escapeHtml(absoluteUrl(hub.canonicalPath))}</loc>\n    <changefreq>weekly</changefreq>\n    <priority>${hub.categoryType === 'Discipline × Region' || hub.categoryType === 'Institution' || hub.categoryType === 'Alma Mater' ? '0.7' : '0.8'}</priority>\n  </url>`,
     );
     const profileUrls = roster.map(
       (person) =>
-        `  <url>\n    <loc>${absoluteUrl(personPath(person.id))}</loc>${person.lastUpdatedAt ? `\n    <lastmod>${person.lastUpdatedAt.slice(0, 10)}</lastmod>` : ''}\n    <changefreq>monthly</changefreq>\n    <priority>0.7</priority>\n  </url>`,
+        `  <url>\n    <loc>${escapeHtml(absoluteUrl(personPath(person.id)))}</loc>${person.lastUpdatedAt ? `\n    <lastmod>${person.lastUpdatedAt.slice(0, 10)}</lastmod>` : ''}\n    <changefreq>monthly</changefreq>\n    <priority>0.7</priority>\n  </url>`,
     );
     const sitemap = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n  <url>\n    <loc>${siteUrl}/</loc>\n    <changefreq>daily</changefreq>\n    <priority>1.0</priority>\n  </url>\n  <url>\n    <loc>${siteUrl}/connections.html</loc>\n    <changefreq>weekly</changefreq>\n    <priority>0.8</priority>\n  </url>\n  <url>\n    <loc>${siteUrl}/submit.html</loc>\n    <changefreq>monthly</changefreq>\n    <priority>0.5</priority>\n  </url>\n${hubUrls.join('\n')}\n${profileUrls.join('\n')}\n</urlset>\n`;
     await writeFile(resolve(output, 'sitemap.xml'), sitemap);

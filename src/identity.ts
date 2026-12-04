@@ -14,7 +14,10 @@ export function identityKey(url: string): string {
   try {
     const parsed = new URL(url);
     const host = parsed.hostname.toLowerCase().replace(/^www\./, '');
-    if (/^scholar\.google\./.test(host) && parsed.pathname.toLowerCase() === '/citations') {
+    if (
+      /^scholar\.google\./.test(host) &&
+      parsed.pathname.toLowerCase().replace(/\/+$/, '') === '/citations'
+    ) {
       const user = parsed.searchParams.get('user');
       if (user && /^[\w-]+$/.test(user)) return `scholar:${user}`;
     }

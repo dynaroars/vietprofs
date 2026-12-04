@@ -20,7 +20,7 @@ import {
   SYMMETRIC_TYPE_MIN_WORKS,
   type RelationshipType,
 } from './relationships.ts';
-import { escapeHtml, showToast } from './utils.ts';
+import { escapeHtml, showToast, stripDiacritics } from './utils.ts';
 
 const SUBMISSION_EMAIL = 'root@roars.dev';
 const GITHUB_REPO = 'dynaroars/vietprofs';
@@ -670,6 +670,7 @@ function findMatchedEntry(
   form: SubmitForm,
   entriesById: Map<string, RosterEntry> | null,
   entriesByName: Map<string, RosterEntry> | null,
+  displayNameCounts: Map<string, number> | null,
   name: string,
   purpose: string,
 ): RosterEntry | undefined {
@@ -678,7 +679,9 @@ function findMatchedEntry(
   // In Add mode, only treat a submission as an update when the user explicitly chose an existing
   // suggestion (setting editingId); a new person can share a common name with an existing scholar.
   if (purpose === 'add') return undefined;
-  return entriesByName?.get(name.toLocaleLowerCase().trim());
+  const key = name.toLocaleLowerCase().trim();
+  if (displayNameCounts && (displayNameCounts.get(key) ?? 0) !== 1) return undefined;
+  return entriesByName?.get(key);
 }
 
 const ENTRY_FIELD_NAMES: (keyof SubmissionDraft)[] = [
@@ -701,11 +704,15 @@ function clearAutoPopulatedEntry(form: SubmitForm, { clearName = false } = {}): 
     .forEach((radio) => {
       radio.checked = radio.defaultChecked;
     });
+  const selfCheckbox = form.selfSubmission as HTMLInputElement | undefined;
+  if (selfCheckbox) selfCheckbox.checked = false;
   updatePortraitPreview(form, null);
   const optionalDetails = form.querySelector('.optional-group') as HTMLDetailsElement | null;
   if (optionalDetails) optionalDetails.open = false;
   const notice = document.getElementById('name-match-notice');
   if (notice) notice.hidden = true;
+  const suggestions = document.getElementById('name-suggestions');
+  if (suggestions) suggestions.hidden = true;
 }
 
 function getPurpose(): string {
@@ -719,6 +726,7 @@ function onSubmit(
   e: SubmitEvent,
   entriesById: Map<string, RosterEntry> | null,
   entriesByName: Map<string, RosterEntry> | null,
+  displayNameCounts: Map<string, number> | null,
 ): void {
   e.preventDefault();
   const form = e.target as unknown as SubmitForm;
@@ -774,7 +782,7 @@ function onSubmit(
 
   const matchedEntry = requiredHidden
     ? undefined
-    : findMatchedEntry(form, entriesById, entriesByName, name, purpose);
+    : findMatchedEntry(form, entriesById, entriesByName, displayNameCounts, name, purpose);
 
   const entry: SubmissionDraft = {
     name,
@@ -807,6 +815,12 @@ function onSubmit(
   } else if (matchedEntry) {
     title = `VietProfs update: ${name}`;
     body = buildUpdateBody(matchedEntry, entry, bulkText, self);
+  } else if (purpose === 'update') {
+    title = `VietProfs update: ${name}`;
+    body = buildNewEntryBody(entry, bulkText, self).replace(
+      'Request: New entry',
+      'Request: Update existing entry (unmatched name)',
+    );
   } else {
     title = `VietProfs submission: ${name}`;
     body = buildNewEntryBody(entry, bulkText, self);
@@ -860,6 +874,8 @@ function applyPurpose(purpose: string): void {
     delete form.dataset.editingId;
     requiredSection.classList.remove('expanded');
   }
+  const suggestions = document.getElementById('name-suggestions');
+  if (suggestions) suggestions.hidden = true;
   addModeSection.hidden = isConnection;
   // Updating an entry: identify it first (Required), then say what changed (Notes), then the
   // optional details. Adding: the paste box leads the form.
@@ -926,8 +942,11 @@ async function init() {
   const matchNotice = document.getElementById('name-match-notice') as HTMLElement;
   let entriesByName: Map<string, RosterEntry> | null = null;
   let entriesById: Map<string, RosterEntry> | null = null;
+  let displayNameCounts: Map<string, number> | null = null;
 
-  form.addEventListener('submit', (e: SubmitEvent) => onSubmit(e, entriesById, entriesByName));
+  form.addEventListener('submit', (e: SubmitEvent) =>
+    onSubmit(e, entriesById, entriesByName, displayNameCounts),
+  );
   form.addEventListener('input', (event: Event) => {
     const input = event.target;
     if (
@@ -943,7 +962,7 @@ async function init() {
     const roster = await loadRoster();
     entriesByName = new Map(roster.map((entry) => [entry.name.toLocaleLowerCase(), entry]));
     entriesById = new Map(roster.map((entry) => [entry.id, entry]));
-    const displayNameCounts = new Map<string, number>();
+    displayNameCounts = new Map<string, number>();
     for (const entry of roster) {
       const key = displayName(entry.name).toLocaleLowerCase();
       displayNameCounts.set(key, (displayNameCounts.get(key) ?? 0) + 1);
@@ -997,9 +1016,12 @@ async function init() {
     }
 
     function checkMatch(name: string) {
+      const key = name.toLocaleLowerCase().trim();
       const entry =
         entriesById?.get(form.dataset.editingId ?? '') ??
-        (getPurpose() !== 'add' ? entriesByName?.get(name.toLocaleLowerCase().trim()) : undefined);
+        (getPurpose() !== 'add' && (displayNameCounts?.get(key) ?? 0) === 1
+          ? entriesByName?.get(key)
+          : undefined);
       if (entry) {
         const profileUrl = `${import.meta.env.BASE_URL}${personPath(entry.id)}`;
         matchNotice.innerHTML = `Editing existing entry <strong>${escapeHtml(entry.id)}</strong> · <a href="${escapeHtml(profileUrl)}">View permanent profile</a><br><strong>${escapeHtml(entry.name)}</strong> · ${escapeHtml(entry.university)} · ${escapeHtml(entry.department)}. Details pre-filled for editing.`;
@@ -1032,8 +1054,15 @@ async function init() {
         hideSuggestions();
         return;
       }
+      const normalizedQuery = stripDiacritics(query).toLowerCase();
       matchingEntries = roster
-        .filter((entry) => entry.name.toLocaleLowerCase().includes(query))
+        .filter((entry) => {
+          const asciiName = stripDiacritics(entry.name).toLowerCase();
+          const native = entry.vietnameseName
+            ? stripDiacritics(entry.vietnameseName).toLowerCase()
+            : '';
+          return asciiName.includes(normalizedQuery) || native.includes(normalizedQuery);
+        })
         .slice(0, 8);
       if (matchingEntries.length === 0) {
         hideSuggestions();
@@ -1072,7 +1101,7 @@ async function init() {
         delete form.dataset.editingId;
       }
       const entry = entriesByName?.get(query);
-      const isUniqueDisplayName = (displayNameCounts.get(query) ?? 0) === 1;
+      const isUniqueDisplayName = (displayNameCounts?.get(query) ?? 0) === 1;
       if (entry && getPurpose() === 'update' && isUniqueDisplayName) {
         if (entry.id !== form.dataset.editingId) {
           populateEntry(form, entry);

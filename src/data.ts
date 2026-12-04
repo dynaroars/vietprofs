@@ -62,8 +62,12 @@ export function withUpdates(roster: Roster, updates: RosterUpdates): Roster {
 
 import { almaMaterInfo, almaMaterSearchTerms, canonicalAlmaMater } from './alma-mater.ts';
 import { COUNTRY_FLAGS, COUNTRY_TO_CONTINENT, TRACKS } from './roster-constants.ts';
-import { isDirectionalRelationship, type RelationshipDatabase } from './relationships.ts';
-import { stripDiacritics } from './utils.ts';
+import {
+  type AcademicRelationship,
+  isDirectionalRelationship,
+  type RelationshipDatabase,
+} from './relationships.ts';
+import { cacheBusterQuery, stripDiacritics } from './utils.ts';
 export {
   COUNTRY_FLAGS,
   COUNTRY_TO_CONTINENT,
@@ -74,8 +78,30 @@ export {
   TRACKS,
 } from './roster-constants.ts';
 
-let cached: Roster | null = null;
-let relationshipsCached: RelationshipDatabase | null = null;
+let rosterPromise: Promise<Roster> | null = null;
+let relationshipsPromise: Promise<RelationshipDatabase> | null = null;
+const relationshipIndexCache = new WeakMap<
+  RelationshipDatabase,
+  Map<string, AcademicRelationship[]>
+>();
+
+function getRelationshipIndex(database: RelationshipDatabase): Map<string, AcademicRelationship[]> {
+  let index = relationshipIndexCache.get(database);
+  if (index) return index;
+  index = new Map();
+  for (const rel of database.relationships) {
+    for (const id of [rel.sourceId, rel.targetId]) {
+      let list = index.get(id);
+      if (!list) {
+        list = [];
+        index.set(id, list);
+      }
+      list.push(rel);
+    }
+  }
+  relationshipIndexCache.set(database, index);
+  return index;
+}
 
 export function institutionTypeOf(person: Pick<RosterEntry, 'institutionType'>): string {
   return person.institutionType || 'University';
@@ -197,21 +223,25 @@ export function buildSearchIndex(roster: Roster): SearchIndex {
   return index;
 }
 
-export async function loadRoster(): Promise<Roster> {
-  if (cached) return cached;
-  const cacheBuster =
-    typeof __BUILD_COMMIT__ !== 'undefined' && __BUILD_COMMIT__ ? `?v=${__BUILD_COMMIT__}` : '';
-  const [res, updates] = await Promise.all([
+export function loadRoster(): Promise<Roster> {
+  if (rosterPromise) return rosterPromise;
+  const cacheBuster = cacheBusterQuery();
+  rosterPromise = Promise.all([
     fetch(`${import.meta.env.BASE_URL}data.json${cacheBuster}`),
     // Update dates are optional decoration: the directory still works without them.
     fetch(`${import.meta.env.BASE_URL}updates.json${cacheBuster}`)
       .then((response) => (response.ok ? (response.json() as Promise<RosterUpdates>) : {}))
       .catch(() => ({})),
-  ]);
-  if (!res.ok) throw new Error(`Failed to load data.json: ${res.status}`);
-  const roster = withUpdates((await res.json()) as Roster, updates);
-  cached = roster;
-  return roster;
+  ])
+    .then(async ([res, updates]) => {
+      if (!res.ok) throw new Error(`Failed to load data.json: ${res.status}`);
+      return withUpdates((await res.json()) as Roster, updates);
+    })
+    .catch((err) => {
+      rosterPromise = null;
+      throw err;
+    });
+  return rosterPromise;
 }
 
 export type Sector = 'academia' | 'labs' | 'industry';
@@ -232,18 +262,18 @@ export function sectorOf(person: Pick<RosterEntry, 'institutionType' | 'track'>)
   return 'academia';
 }
 
-export async function loadRelationships(): Promise<RelationshipDatabase> {
-  if (relationshipsCached) return relationshipsCached;
-  const cacheBuster =
-    typeof __BUILD_COMMIT__ !== 'undefined' && __BUILD_COMMIT__ ? `?v=${__BUILD_COMMIT__}` : '';
-  try {
-    const res = await fetch(`${import.meta.env.BASE_URL}relationships.json${cacheBuster}`);
-    if (!res.ok) throw new Error(`Failed to load relationships.json: ${res.status}`);
-    relationshipsCached = (await res.json()) as RelationshipDatabase;
-  } catch {
-    relationshipsCached = { version: 1, updatedAt: new Date(0).toISOString(), relationships: [] };
-  }
-  return relationshipsCached;
+export function loadRelationships(): Promise<RelationshipDatabase> {
+  if (relationshipsPromise) return relationshipsPromise;
+  relationshipsPromise = fetch(`${import.meta.env.BASE_URL}relationships.json${cacheBusterQuery()}`)
+    .then((res) => {
+      if (!res.ok) throw new Error(`Failed to load relationships.json: ${res.status}`);
+      return res.json() as Promise<RelationshipDatabase>;
+    })
+    .catch(() => {
+      relationshipsPromise = null;
+      return { version: 1, updatedAt: new Date(0).toISOString(), relationships: [] };
+    });
+  return relationshipsPromise;
 }
 
 // filter(Boolean) doesn't narrow `(string | undefined)[]` to `string[]`, and every unique*()
@@ -1306,9 +1336,7 @@ function matchesRelationshipScope(
   database?: RelationshipDatabase,
 ): boolean {
   if (!database) return false;
-  const connected = database.relationships.filter(
-    (relationship) => relationship.sourceId === person.id || relationship.targetId === person.id,
-  );
+  const connected = getRelationshipIndex(database).get(person.id) ?? [];
   if (!query.trim()) return connected.length > 0;
   const normalized = query.replace(/[^a-z0-9]/gi, '').toLowerCase();
   if (['mentor', 'mentorship', 'advise', 'advisor', 'mentoradvise'].includes(normalized)) {
@@ -1605,9 +1633,7 @@ function observationUniversities(roster: Roster): [string, number][] {
 }
 
 function observationFields(roster: Roster): [string, number][] {
-  return countBy(roster, (p) =>
-    p.department ? fieldOf(p.department, p.university, p.researchAreas) : 'Others',
-  );
+  return countBy(roster, (p) => fieldOf(p.department, p.university, p.researchAreas));
 }
 
 function observationDepartmentSpread(roster: Roster): [string, number][] {

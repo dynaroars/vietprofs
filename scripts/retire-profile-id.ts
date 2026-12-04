@@ -32,6 +32,8 @@ const { values: cli, positionals } = parseArgs({
     into: { type: 'string' },
     reason: { type: 'string' },
     apply: { type: 'boolean', default: false },
+    'ledgers-only': { type: 'boolean', default: false },
+    restore: { type: 'boolean', default: false },
   },
 });
 const apply = cli.apply;
@@ -59,14 +61,14 @@ const retiredFile = resolve('maintenance/retired-ids.json');
 const rosterFile = resolve('public/data.json');
 const roster: RosterEntry[] = JSON.parse(await readFile(rosterFile, 'utf8'));
 const retiredIds: RetiredIds = JSON.parse(await readFile(retiredFile, 'utf8'));
-const ledgersOnly = args.includes('--ledgers-only'); // replay reference rewrites after a manual roster edit
+const ledgersOnly = cli['ledgers-only']; // replay reference rewrites after a manual roster edit
 const retiredEntry = ledgersOnly ? undefined : roster.find((person) => person.id === retired);
 const keptEntry = roster.find((person) => person.id === kept);
 if (!ledgersOnly && retiredEntry && keptEntry)
   throw new Error(
     `${retired} and ${kept} are both in the roster: merge ${retired}'s unique sourced fields into ${kept}, delete ${retired}, then rerun.`,
   );
-const restoring = ledgersOnly ? args.includes('--restore') : Boolean(retiredEntry);
+const restoring = ledgersOnly ? cli.restore : Boolean(retiredEntry);
 const person = (retiredEntry ?? keptEntry) as RosterEntry;
 if (!person) throw new Error(`${kept} is not in the roster`);
 

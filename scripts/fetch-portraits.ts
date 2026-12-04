@@ -691,6 +691,7 @@ if (storeArgument) {
     if (item) item.status = 'fetched';
     results.push({ id, result: 'stored', portrait });
   }
+  await renderBrowser?.close().catch(() => undefined);
   await writeFile(provenancePath, `${JSON.stringify(ledger, null, 2)}\n`);
   await writeRosters();
   await writeQueue();

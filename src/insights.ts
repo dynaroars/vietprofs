@@ -25,7 +25,7 @@ import {
 import { almaMaterInfo, canonicalAlmaMater, isVietnameseInstitution } from './alma-mater.ts';
 import { deriveRosterStats } from './derived-stats.ts';
 import type { StatsHistoryPoint } from './stats-history.ts';
-import { escapeHtml, formatNumber } from './utils.ts';
+import { escapeHtml, formatNumber, isUnitedStates } from './utils.ts';
 
 function sharePct(count: number, total: number): string {
   return total > 0 ? `${((count / total) * 100).toFixed(1)}%` : '0.0%';
@@ -69,18 +69,19 @@ function renderRankedTable(
 }
 
 function renderStatesTable(roster: Roster): string {
-  const usRoster = roster.filter((p) => (p.country || 'United States') === 'United States');
+  const usRoster = roster.filter((p) => !p.country || isUnitedStates(p.country));
   const counts = countBy(usRoster, (p) => canonicalState(p.state, p.country));
+  const top = counts.slice(0, 20);
   const total = usRoster.length;
   return renderRankedTable(
     'U.S. States & Territories',
     'State',
-    counts.slice(0, 20),
+    top,
     total,
     (state) => `data-state="${escapeHtml(STATE_ABBR[state] ?? state)}"`,
     (state) =>
       `${escapeHtml(state)}${STATE_ABBR[state] ? ` <span class="stats-muted">(${escapeHtml(STATE_ABBR[state])})</span>` : ''}`,
-    `Top 20 of ${counts.length} states represented (${formatNumber(total)} U.S. entries). Click any state to filter.`,
+    `Top ${top.length} of ${counts.length} states represented (${formatNumber(total)} U.S. entries). Click any state to filter.`,
   );
 }
 

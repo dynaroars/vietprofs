@@ -84,7 +84,25 @@ export interface PersonConnection {
   label: string;
 }
 
-const DATE_PATTERN = /^\d{4}(?:-\d{2}(?:-\d{2})?)?$/;
+const DATE_PATTERN = /^(\d{4})(?:-(\d{2})(?:-(\d{2}))?)?$/;
+
+function isValidPartialDate(value: unknown): value is string {
+  if (typeof value !== 'string') return false;
+  const match = DATE_PATTERN.exec(value);
+  if (!match) return false;
+  if (!match[2]) return true;
+  const year = Number(match[1]);
+  const month = Number(match[2]);
+  if (month < 1 || month > 12) return false;
+  if (!match[3]) return true;
+  const day = Number(match[3]);
+  const parsed = new Date(Date.UTC(year, month - 1, day));
+  return (
+    parsed.getUTCFullYear() === year &&
+    parsed.getUTCMonth() === month - 1 &&
+    parsed.getUTCDate() === day
+  );
+}
 const RELATIONSHIP_KEYS = new Set([
   'id',
   'type',
@@ -163,7 +181,7 @@ export function validateRelationshipDatabase(
       errors.push(`${label} must connect two different people`);
     if (
       type in SYMMETRIC_TYPE_MIN_WORKS &&
-      String(relationship.sourceId).localeCompare(String(relationship.targetId)) >= 0
+      String(relationship.sourceId ?? '') >= String(relationship.targetId ?? '')
     ) {
       errors.push(`${label} ${type} IDs must be in ascending lexical order`);
     }
@@ -229,7 +247,7 @@ export function validateRelationshipDatabase(
       else workIdentifiers.add(work.identifier);
       if (typeof work.title !== 'string' || !work.title.trim())
         errors.push(`${workLabel} must include a title`);
-      if (typeof work.date !== 'string' || !DATE_PATTERN.test(work.date))
+      if (!isValidPartialDate(work.date))
         errors.push(`${workLabel} date must be YYYY, YYYY-MM, or YYYY-MM-DD`);
       if (!isHttpsUrl(work.url)) errors.push(`${workLabel} url must use HTTPS`);
     }
@@ -413,8 +431,13 @@ export function analyzeMentorshipLineages(edges: AcademicRelationship[]): Mentor
   const chains: MentorshipLineageChain[] = [];
   let maxEdgeDepth = 1;
 
-  function dfs(current: string, pathIds: string[], pathEdges: AcademicRelationship[]): void {
-    const nextEdges = (outgoing.get(current) ?? []).filter((e) => !pathIds.includes(e.targetId));
+  function dfs(
+    current: string,
+    pathIds: string[],
+    visited: Set<string>,
+    pathEdges: AcademicRelationship[],
+  ): void {
+    const nextEdges = (outgoing.get(current) ?? []).filter((e) => !visited.has(e.targetId));
     if (!nextEdges.length) {
       if (pathEdges.length > maxEdgeDepth) maxEdgeDepth = pathEdges.length;
       if (pathEdges.length >= 2) chains.push({ ids: [...pathIds], edges: [...pathEdges] });
@@ -422,14 +445,16 @@ export function analyzeMentorshipLineages(edges: AcademicRelationship[]): Mentor
     }
     for (const edge of nextEdges) {
       pathIds.push(edge.targetId);
+      visited.add(edge.targetId);
       pathEdges.push(edge);
-      dfs(edge.targetId, pathIds, pathEdges);
+      dfs(edge.targetId, pathIds, visited, pathEdges);
       pathIds.pop();
+      visited.delete(edge.targetId);
       pathEdges.pop();
     }
   }
 
-  for (const root of roots) dfs(root, [root], []);
+  for (const root of roots) dfs(root, [root], new Set([root]), []);
 
   chains.sort(
     (a, b) => b.ids.length - a.ids.length || a.ids.join('->').localeCompare(b.ids.join('->')),

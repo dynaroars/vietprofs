@@ -99,6 +99,7 @@ async function get(
     );
     const text = stdout.toString('utf8');
     const split = text.lastIndexOf('\n__CURL__');
+    if (split === -1) return null;
     const fields = text
       .slice(split + 9)
       .trim()

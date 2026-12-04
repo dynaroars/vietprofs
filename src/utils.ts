@@ -25,6 +25,22 @@ export function isUnitedStates(country?: string | null): boolean {
   return country === 'United States' || country === 'US' || country === 'USA';
 }
 
+export function safeHttpUrl(url?: string | null): string | null {
+  if (!url) return null;
+  try {
+    const parsed = new URL(url);
+    return parsed.protocol === 'https:' || parsed.protocol === 'http:' ? parsed.href : null;
+  } catch {
+    return null;
+  }
+}
+
+export function cacheBusterQuery(): string {
+  return typeof __BUILD_COMMIT__ !== 'undefined' && __BUILD_COMMIT__
+    ? `?v=${__BUILD_COMMIT__}`
+    : '';
+}
+
 const rosterDateFormatter = new Intl.DateTimeFormat('en-US', {
   month: 'short',
   day: 'numeric',

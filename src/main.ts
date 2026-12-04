@@ -57,19 +57,11 @@ import {
   focusQuietly,
   parseKeywordQuery as parseKeywordQueryShared,
   setupSearchHelp,
+  shuffle,
 } from './search-kit.ts';
 import { setupBackToTop } from './back-to-top.ts';
 
 const app = document.getElementById('app');
-
-function shuffle<T>(values: readonly T[]): T[] {
-  const result = [...values];
-  for (let index = result.length - 1; index > 0; index -= 1) {
-    const swapIndex = Math.floor(Math.random() * (index + 1));
-    [result[index], result[swapIndex]] = [result[swapIndex], result[index]];
-  }
-  return result;
-}
 
 function pickRandomUnique<T>(values: readonly T[], count: number): T[] {
   return shuffle([...new Set(values)]).slice(0, count);
@@ -427,7 +419,7 @@ function renderRoster(
       : '';
   const fieldPhrase = isFieldFiltered
     ? fieldTarget
-      ? ` in <a class="result-count-link" href="${fieldTarget}" title="Open ${escapeHtml(field as string)}${hasIntersectionHub && isLocationFiltered ? ` in ${escapeHtml(locationTargetName)}` : ''} hub">${escapeHtml(field as string)} ↗</a>`
+      ? ` in <a class="result-count-link" href="${escapeHtml(fieldTarget)}" title="Open ${escapeHtml(field as string)}${hasIntersectionHub && isLocationFiltered ? ` in ${escapeHtml(locationTargetName)}` : ''} hub">${escapeHtml(field as string)} ↗</a>`
       : ` in ${escapeHtml(field as string)}`
     : '';
   const locationTarget =
@@ -442,7 +434,7 @@ function renderRoster(
         : location;
   const locationPhrase =
     isLocationFiltered && hasLocationHub && isAcademia()
-      ? `<a class="result-count-link" href="${locationTarget}" title="Open ${escapeHtml(rawLocationName)} region hub">${escapeHtml(rawLocationName)} ↗</a>`
+      ? `<a class="result-count-link" href="${escapeHtml(locationTarget)}" title="Open ${escapeHtml(rawLocationName)} region hub">${escapeHtml(rawLocationName)} ↗</a>`
       : escapeHtml(rawLocationName);
   const peopleLabel = roster.length === 1 ? 'person' : 'people';
   const orgWord =
@@ -1287,11 +1279,18 @@ async function init() {
         kind === 'health' && statsHistoryCache === null
           ? loadStatsHistory()
           : Promise.resolve(statsHistoryCache ?? []),
-      ]).then(([mod, history]) => {
-        insightsMod = mod;
-        if (kind === 'health') statsHistoryCache = history;
-        draw(mod, history);
-      });
+      ])
+        .then(([mod, history]) => {
+          insightsMod = mod;
+          if (kind === 'health') statsHistoryCache = history;
+          draw(mod, history);
+        })
+        .catch(() => {
+          if (seq === specialViewSeq && rosterEl) {
+            rosterEl.innerHTML =
+              '<p class="empty-state">Unable to load this view right now. Please refresh and try again.</p>';
+          }
+        });
     }
   }
 
