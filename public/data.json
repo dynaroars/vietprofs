@@ -12069,7 +12069,16 @@
     "country": "United States",
     "portrait": "portraits/378-nga-nguyen-california-state-university-fullerton.webp",
     "portraitSource": "https://news.fullerton.edu/app/uploads/2020/11/Nga-Nguyen.jpg",
-    "websiteUrl": "https://anthro.fullerton.edu/Gelada/people.aspx"
+    "websiteUrl": "https://anthro.fullerton.edu/Gelada/people.aspx",
+    "honors": [
+      {
+        "name": "Fulbright U.S. Scholar",
+        "year": 2019,
+        "category": "career_award",
+        "organization": "Fulbright U.S. Scholar Program",
+        "source": "https://fulbrightscholars.org/grantee/nga-nguyen"
+      }
+    ]
   },
   {
     "id": "vp-0374",
@@ -12390,7 +12399,8 @@
     "undergradYear": 1998,
     "portrait": "portraits/393-raymond-s-tu-city-college-of-new-york-cuny.webp",
     "portraitSource": "https://www.ccny.cuny.edu/sites/default/files/2024-03/CCNY_Grove_Raymond_Tu_2024_3_retouched%20small_0.jpg",
-    "websiteUrl": "https://rtu.ccny.cuny.edu/"
+    "websiteUrl": "https://rtu.ccny.cuny.edu/",
+    "postdocInstitution": "Georgia Institute of Technology"
   },
   {
     "id": "vp-0387",
@@ -12512,11 +12522,10 @@
     "rank": "Associate Professor",
     "phdInstitution": "University of South Carolina",
     "country": "United States",
-    "undergradInstitution": "Regis University, Denver",
+    "undergradInstitution": "Regis University",
     "portrait": "portraits/398-tuan-tran-east-carolina-university-east-carolina-university.webp",
     "portraitSource": "https://psychology.ecu.edu/wp-content/pv-uploads/sites/216/Tuan-Tran-1.jpg",
     "websiteUrl": "https://neuroscience.ecu.edu/tuan-tran/",
-    "undergradYear": 2025,
     "msInstitution": "University of South Carolina",
     "postdocInstitution": "Indiana University-Purdue University at Indianapolis"
   },
@@ -12545,7 +12554,9 @@
     "portraitSource": "https://fgcucdn.fgcu.edu/directory/_images/lnguyen.jpg",
     "undergradInstitution": "Ho Chi Minh City University of Technology",
     "msInstitution": "University of California, Berkeley",
-    "websiteUrl": "https://www.drlong.us/"
+    "websiteUrl": "https://www.drlong.us/",
+    "phdYear": 2007,
+    "undergradYear": 1999
   },
   {
     "id": "vp-0393",
@@ -12608,7 +12619,6 @@
         "year": null
       }
     ],
-    "undergradYear": 2002,
     "mdInstitution": "Johns Hopkins University"
   },
   {
@@ -12635,7 +12645,6 @@
     "portrait": "portraits/401-anh-pham-george-mason-university.webp",
     "portraitSource": "https://schar.gmu.edu/sites/default/files/2021-01/pham-400.jpg",
     "undergradInstitution": "Bard College",
-    "msInstitution": "George Mason University",
     "websiteUrl": "https://sites.google.com/view/anhpham-economics/home",
     "undergradYear": 2009
   },
