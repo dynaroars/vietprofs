@@ -217,13 +217,19 @@ async function consider(person: RosterEntry): Promise<Candidate | null> {
       ),
     };
     const final = page.finalUrl.split('#')[0];
-    if (PROFILE_PATH.test(new URL(final).pathname)) continue;
+    let finalPathname = '';
+    try {
+      finalPathname = new URL(final).pathname;
+    } catch {
+      continue;
+    }
+    if (PROFILE_PATH.test(finalPathname)) continue;
     if (final.replace(/\/$/, '') === profile.finalUrl.replace(/\/$/, '')) continue;
     // Generic section pages on the university's own domain (/links, /people, /about) are not a person's site.
     if (
       registrable(hostOf(final)) === registrable(hostOf(profileUrl)) &&
       /\/(links?|resources|about|people|faculty|staff|directory|research|labs?)\/?$/i.test(
-        new URL(final).pathname,
+        finalPathname,
       )
     )
       continue;
@@ -277,10 +283,16 @@ await runPool(
 
 if (validate) {
   const byId = new Map(roster.map((person) => [person.id, person]));
+  const pathOf = (u: string) => {
+    try {
+      return new URL(u).pathname.replace(/\/$/, '');
+    } catch {
+      return '';
+    }
+  };
   const same = (a: string, b: string) =>
     hostOf(a) === hostOf(b) ||
-    (registrable(hostOf(a)) === registrable(hostOf(b)) &&
-      new URL(a).pathname.replace(/\/$/, '') === new URL(b).pathname.replace(/\/$/, ''));
+    (registrable(hostOf(a)) === registrable(hostOf(b)) && pathOf(a) === pathOf(b));
   const found = Object.entries(results);
   const agree = found.filter(([id, c]) => same(c.finalUrl, byId.get(id)?.websiteUrl ?? ''));
   console.log(

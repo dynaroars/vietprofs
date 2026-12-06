@@ -67,7 +67,7 @@ import {
   isDirectionalRelationship,
   type RelationshipDatabase,
 } from './relationships.ts';
-import { cacheBusterQuery, stripDiacritics } from './utils.ts';
+import { cacheBusterQuery, isUnitedStates, stripDiacritics } from './utils.ts';
 export {
   COUNTRY_FLAGS,
   COUNTRY_TO_CONTINENT,
@@ -617,22 +617,20 @@ export function continentOf(country?: string | null): string {
   return COUNTRY_TO_CONTINENT[country] || 'Other';
 }
 
+const TEXT_COLLATOR = new Intl.Collator();
+
 export function locationMatches(person: Pick<RosterEntry, 'country'>, location?: string): boolean {
   if (!location || location === 'World' || location === 'all') return true;
   const country = person.country || 'United States';
-  if (
-    location.toLowerCase() === 'us' ||
-    location.toLowerCase() === 'united states' ||
-    location.toLowerCase() === 'usa'
-  ) {
-    return country === 'United States' || country === 'US' || country === 'USA';
+  const loc = location.toLowerCase();
+  if (loc === 'us' || loc === 'united states' || loc === 'usa') {
+    return isUnitedStates(country);
   }
   // Country names are also valid location values for the country-based dropdown. Keep
   // this check before the continent fallback so a country is never treated as an unknown
   // continent and filtered to zero results.
-  if (country.toLowerCase() === location.toLowerCase()) return true;
-  const cont = continentOf(country);
-  return cont.toLowerCase() === location.toLowerCase();
+  if (country.toLowerCase() === loc) return true;
+  return continentOf(country).toLowerCase() === loc;
 }
 
 export function uniqueCountries(roster: Roster): string[] {
@@ -1446,13 +1444,13 @@ export function filterRoster(
   // (e.g. "IEEE Fellow" should not match a Gordon Bell source merely because it mentions IEEE),
   // without hiding institutions like "Academy of Sciences" or topics like "grant".
   const terms = wordsOf(target);
+  const awardQuery =
+    /award|fellow|prize|grant|medal|academy|fellowship|career|professorship|honor|honour/.test(
+      target,
+    );
   const honorMatches = result.filter((p) =>
     (p.honors || []).some((honor) => {
       const honorName = stripDiacritics((honor.name || '').toLowerCase());
-      const awardQuery =
-        /award|fellow|prize|grant|medal|academy|fellowship|career|professorship|honor|honour/.test(
-          target,
-        );
       return (
         honorName === target || (awardQuery && terms.length >= 2 && honorName.startsWith(target))
       );
@@ -1510,16 +1508,8 @@ export function countBy<T>(
     counts.set(key, (counts.get(key) ?? 0) + 1);
   }
   return [...counts.entries()].sort(
-    (a, b) => b[1] - a[1] || String(a[0]).localeCompare(String(b[0])),
+    (a, b) => b[1] - a[1] || TEXT_COLLATOR.compare(String(a[0]), String(b[0])),
   );
-}
-
-function honorHolderCount(roster: Roster | null | undefined, honorName: string): number {
-  return new Set(
-    (roster ?? [])
-      .filter((p) => (p.honors ?? []).some((honor) => honor.name === honorName))
-      .map((p) => p.id),
-  ).size;
 }
 
 const MARQUEE_HONORS = [
@@ -1543,37 +1533,62 @@ export function buildAwardsFunFacts(
     return ['No people currently listed, so no awards or honors can be counted.'];
   }
 
-  const honored = allRoster.filter((p) => (p.honors || []).length > 0).length;
-  const usRoster = allRoster.filter((p) => (p.country || 'United States') === 'United States');
-  const academyHolders = new Set(
-    allRoster
-      .filter((p) => (p.honors ?? []).some((honor) => honor.category === 'academy'))
-      .map((p) => p.id),
-  ).size;
-  const fellowHolders = new Set(
-    allRoster
-      .filter((p) => (p.honors ?? []).some((honor) => honor.category === 'fellow'))
-      .map((p) => p.id),
-  ).size;
+  let honored = 0;
+  const academyIds = new Set<string>();
+  const fellowIds = new Set<string>();
+  const honorTotals = new Map<string, number>();
+  const holdersByHonor = new Map<string, Set<string>>();
+  const usHoldersByHonor = new Map<string, Set<string>>();
 
-  const honorCounts = countBy(
-    allRoster.flatMap((p) => (p.honors || []).map((honor) => honor.name)),
-    (name) => name,
-  );
-  const commonHonors = honorCounts.slice(0, 5);
+  for (const p of allRoster) {
+    const isUs = !p.country || isUnitedStates(p.country);
+    const honors = p.honors;
+    if (!honors?.length) continue;
+    honored += 1;
+    for (const honor of honors) {
+      if (honor.category === 'academy') academyIds.add(p.id);
+      else if (honor.category === 'fellow') fellowIds.add(p.id);
+      if (honor.name) {
+        honorTotals.set(honor.name, (honorTotals.get(honor.name) ?? 0) + 1);
+        let holders = holdersByHonor.get(honor.name);
+        if (!holders) {
+          holders = new Set();
+          holdersByHonor.set(honor.name, holders);
+        }
+        holders.add(p.id);
+        if (isUs) {
+          let usHolders = usHoldersByHonor.get(honor.name);
+          if (!usHolders) {
+            usHolders = new Set();
+            usHoldersByHonor.set(honor.name, usHolders);
+          }
+          usHolders.add(p.id);
+        }
+      }
+    }
+  }
+
+  const academyHolders = academyIds.size;
+  const fellowHolders = fellowIds.size;
+  const holderCount = (name: string) => holdersByHonor.get(name)?.size ?? 0;
+  const usHolderCount = (name: string) => usHoldersByHonor.get(name)?.size ?? 0;
+
+  const commonHonors = [...honorTotals.entries()]
+    .sort((a, b) => b[1] - a[1] || TEXT_COLLATOR.compare(a[0], b[0]))
+    .slice(0, 5);
   const marqueeHonors = MARQUEE_HONORS.map((name): [string, number] => [
     name,
-    honorHolderCount(allRoster, name),
+    holderCount(name),
   ]).filter(([, count]) => count > 0);
   const facts: string[] = [];
-  const nsfHolders = honorHolderCount(allRoster, 'NSF CAREER Award');
-  const usNsfHolders = honorHolderCount(usRoster, 'NSF CAREER Award');
-  const pecaseHolders = honorHolderCount(allRoster, 'PECASE');
-  const usPecaseHolders = honorHolderCount(usRoster, 'PECASE');
+  const nsfHolders = holderCount('NSF CAREER Award');
+  const usNsfHolders = usHolderCount('NSF CAREER Award');
+  const pecaseHolders = holderCount('PECASE');
+  const usPecaseHolders = usHolderCount('PECASE');
   const signatureHonors: [string, number][] = [
-    ['MacArthur Fellows', honorHolderCount(allRoster, 'MacArthur Fellow')] as [string, number],
-    ['Fields Medalists', honorHolderCount(allRoster, 'Fields Medal')] as [string, number],
-    ['Nobel Prize winners', honorHolderCount(allRoster, 'Nobel Prize')] as [string, number],
+    ['MacArthur Fellows', holderCount('MacArthur Fellow')] as [string, number],
+    ['Fields Medalists', holderCount('Fields Medal')] as [string, number],
+    ['Nobel Prize winners', holderCount('Nobel Prize')] as [string, number],
   ].filter(([, count]) => count > 0);
 
   if (honored > 0)

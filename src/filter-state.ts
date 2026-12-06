@@ -1,5 +1,6 @@
-import { filterRoster, uniqueCountries, type Roster, type SearchIndex } from './data.ts';
+import { filterRoster, type Roster, type SearchIndex } from './data.ts';
 import type { RelationshipDatabase } from './relationships.ts';
+import { isUnitedStates } from './utils.ts';
 
 const CONTINENT_QUERIES = new Set([
   'africa',
@@ -42,21 +43,24 @@ export function locationForQuery(
 ): string {
   const value = query.trim();
   if (!value || currentLocation === 'World') return currentLocation;
-  const normalized = value.toLocaleLowerCase();
+  const normalized = value.toLowerCase();
   if (searchScope === 'all') {
-    const isCountryQuery = uniqueCountries(roster).some(
-      (country) =>
-        country.toLocaleLowerCase() === normalized ||
+    if (CONTINENT_QUERIES.has(normalized)) return 'World';
+    const isCountryQuery = roster.some((person) => {
+      const country = person.country || 'United States';
+      return (
+        country.toLowerCase() === normalized ||
         (normalized === 'uk' && country === 'United Kingdom') ||
-        (normalized === 'usa' && country === 'United States'),
-    );
-    if (isCountryQuery || CONTINENT_QUERIES.has(normalized)) return 'World';
+        (normalized === 'usa' && isUnitedStates(country))
+      );
+    });
+    if (isCountryQuery) return 'World';
   }
   if (searchScope === 'all' || searchScope === 'university') {
     const exactInternationalUniversity = roster.some(
       (person) =>
-        person.university?.toLocaleLowerCase() === normalized &&
-        (person.country || 'United States') !== 'United States',
+        person.university?.toLowerCase() === normalized &&
+        !isUnitedStates(person.country || 'United States'),
     );
     if (exactInternationalUniversity) return 'World';
   }

@@ -10,7 +10,6 @@ import {
   LOCATIONS,
   TRACKS,
   buildSearchIndex,
-  canonicalRank,
   continentOf,
   countryFlag,
   displayName,
@@ -40,7 +39,7 @@ import {
   type Roster,
   type RosterEntry,
 } from './data.ts';
-import { abbreviateInsightText, escapeHtml, showToast } from './utils.ts';
+import { abbreviateInsightText, escapeHtml, isUnitedStates, showToast } from './utils.ts';
 import { applyFavoriteToggle, fieldDropdownLabel, renderRosterEntry } from './render.ts';
 import {
   clearRecentProfiles,
@@ -370,27 +369,49 @@ const enCollator = new Intl.Collator('en', { sensitivity: 'base' });
 
 function sortRoster(roster: Roster, order: string): Roster {
   const favorites = new Set(loadFavorites());
-  const byName = (part: 'first' | 'last') => (a: RosterEntry, b: RosterEntry) =>
-    enCollator.compare(namePart(a, part), namePart(b, part)) ||
-    enCollator.compare(displayName(a.name), displayName(b.name));
-  const bySelectedOrder =
-    order === 'last-name'
-      ? byName('last')
-      : order === 'first-name'
-        ? byName('first')
-        : order === 'vp-newest'
-          ? (a: RosterEntry, b: RosterEntry) =>
-              (Number.parseInt(b.id.replace(/\D/g, ''), 10) || 0) -
-              (Number.parseInt(a.id.replace(/\D/g, ''), 10) || 0)
-          : order === 'recent'
-            ? (a: RosterEntry, b: RosterEntry) =>
-                (Date.parse(b.lastUpdatedAt ?? '') || 0) -
-                  (Date.parse(a.lastUpdatedAt ?? '') || 0) || byName('last')(a, b)
-            : () => 0;
-
-  return [...roster].sort(
-    (a, b) => Number(favorites.has(b.id)) - Number(favorites.has(a.id)) || bySelectedOrder(a, b),
-  );
+  if (
+    order !== 'last-name' &&
+    order !== 'first-name' &&
+    order !== 'vp-newest' &&
+    order !== 'recent'
+  ) {
+    return [...roster].sort((a, b) => Number(favorites.has(b.id)) - Number(favorites.has(a.id)));
+  }
+  const keyed = roster.map((person) => {
+    const fav = Number(favorites.has(person.id));
+    if (order === 'vp-newest') {
+      return {
+        person,
+        fav,
+        num: Number.parseInt(person.id.replace(/\D/g, ''), 10) || 0,
+        primary: '',
+        full: '',
+      };
+    }
+    if (order === 'recent') {
+      return {
+        person,
+        fav,
+        num: Date.parse(person.lastUpdatedAt ?? '') || 0,
+        primary: namePart(person, 'last'),
+        full: displayName(person.name),
+      };
+    }
+    return {
+      person,
+      fav,
+      num: 0,
+      primary: namePart(person, order === 'last-name' ? 'last' : 'first'),
+      full: displayName(person.name),
+    };
+  });
+  keyed.sort((a, b) => {
+    if (b.fav !== a.fav) return b.fav - a.fav;
+    if (order === 'vp-newest') return b.num - a.num;
+    if (order === 'recent' && b.num !== a.num) return b.num - a.num;
+    return enCollator.compare(a.primary, b.primary) || enCollator.compare(a.full, b.full);
+  });
+  return keyed.map((entry) => entry.person);
 }
 
 function renderRoster(
@@ -496,19 +517,30 @@ async function init() {
   const personFieldOf = (person: RosterEntry): string =>
     fieldByPerson.get(person) ??
     fieldOf(person.department, person.university, person.researchAreas);
-  const regionHubCandidates = [
-    ...new Set([
-      ...LOCATIONS.filter((location) => location !== 'World').map((location) =>
-        location === 'US' ? 'United States' : location,
-      ),
-      ...uniqueCountries(roster),
-    ]),
-  ];
-  const availableRegionHubs = new Set(
-    regionHubCandidates.filter((region) =>
-      hasEnoughPeopleForRosterHub(filterRoster(roster, { location: region }).length),
-    ),
-  );
+  // Single O(N) tally for country, continent, field, and track counts used at startup.
+  const allCountryCounts = new Map<string, number>();
+  const allContinentCounts = new Map<string, number>();
+  const fieldCounts = new Map<string, number>();
+  const trackCounts = new Map<string, number>();
+  for (const person of roster) {
+    const rawCountry = person.country || 'United States';
+    const countryKey = isUnitedStates(rawCountry) ? 'US' : rawCountry;
+    allCountryCounts.set(countryKey, (allCountryCounts.get(countryKey) ?? 0) + 1);
+    const cont = continentOf(person.country);
+    allContinentCounts.set(cont, (allContinentCounts.get(cont) ?? 0) + 1);
+    const f = personFieldOf(person);
+    fieldCounts.set(f, (fieldCounts.get(f) ?? 0) + 1);
+    if (person.track) trackCounts.set(person.track, (trackCounts.get(person.track) ?? 0) + 1);
+  }
+  const availableRegionHubs = new Set<string>();
+  for (const [key, count] of allCountryCounts) {
+    if (hasEnoughPeopleForRosterHub(count)) {
+      availableRegionHubs.add(key === 'US' ? 'United States' : key);
+    }
+  }
+  for (const [cont, count] of allContinentCounts) {
+    if (hasEnoughPeopleForRosterHub(count)) availableRegionHubs.add(cont);
+  }
 
   const activeTracks = [
     ...new Set([
@@ -519,27 +551,6 @@ async function init() {
 
   // Matches everything filterRoster actually searches over (name, university, city, state, country,
   // department, rank, research areas, degree institutions, and honors) so a suggestion always yields at least one result.
-  const suggestionValues = [
-    ...new Set([
-      ...roster.flatMap((p) => {
-        const name = displayName(p.name);
-        const withoutInitials = name
-          .replace(/\b[A-Z]\.\s*/g, '')
-          .replace(/\s+/g, ' ')
-          .trim();
-        return [name, withoutInitials];
-      }),
-      ...roster.map((p) => p.university),
-      ...uniqueDepartments(roster),
-      ...uniqueRanks(roster),
-      ...uniqueCities(roster),
-      ...uniqueStates(roster),
-      ...uniqueCountries(roster),
-      ...uniqueResearchAreas(roster),
-      ...uniquePhdInstitutions(roster),
-      ...uniqueUndergradInstitutions(roster),
-    ]),
-  ].sort();
   const nameSuggestionValues = [
     ...new Set(
       roster.flatMap((p) => {
@@ -552,23 +563,26 @@ async function init() {
       }),
     ),
   ].sort();
+  const rankSuggestionValues = uniqueRanks(roster);
+  const suggestionValues = [
+    ...new Set([
+      ...nameSuggestionValues,
+      ...roster.map((p) => p.university),
+      ...uniqueDepartments(roster),
+      ...rankSuggestionValues,
+      ...uniqueCities(roster),
+      ...uniqueStates(roster),
+      ...uniqueCountries(roster),
+      ...uniqueResearchAreas(roster),
+      ...uniquePhdInstitutions(roster),
+      ...uniqueUndergradInstitutions(roster),
+    ]),
+  ].sort();
   const suggestionSources = new Map<string, string[]>([
     ['name', nameSuggestionValues],
-    [
-      'rank',
-      [
-        ...new Set(
-          [...uniqueRanks(roster), ...roster.map((p) => canonicalRank(p) ?? '')].filter(Boolean),
-        ),
-      ].sort(),
-    ],
-    [
-      'field',
-      FIELDS.filter((field) =>
-        roster.some((p) => fieldOf(p.department, p.university, p.researchAreas) === field),
-      ),
-    ],
-    ['track', activeTracks.filter((track) => roster.some((p) => p.track === track))],
+    ['rank', rankSuggestionValues],
+    ['field', FIELDS.filter((field) => (fieldCounts.get(field) ?? 0) > 0)],
+    ['track', activeTracks.filter((track) => (trackCounts.get(track) ?? 0) > 0)],
     ['research', uniqueResearchAreas(roster)],
     [
       'honors',
@@ -771,35 +785,16 @@ async function init() {
 
   // Mirror CSRankings' two location sections: countries/regions represented in the
   // roster first, followed by the broader continent choices. World is the default.
-  const countryLocations = uniqueCountries(roster);
-  const countryOptions = [
-    'US',
-    ...countryLocations.filter((country) => !['United States', 'US', 'USA'].includes(country)),
-  ].filter((country) => roster.some((person) => locationMatches(person, country)));
-  const countryCounts = new Map(
-    countryOptions.map((country) => [
-      country,
-      roster.filter((person) => locationMatches(person, country)).length,
-    ]),
-  );
-  countryOptions.sort(
-    (a, b) => (countryCounts.get(b) ?? 0) - (countryCounts.get(a) ?? 0) || a.localeCompare(b),
+  const countryOptions = [...allCountryCounts.keys()].sort(
+    (a, b) => (allCountryCounts.get(b) ?? 0) - (allCountryCounts.get(a) ?? 0) || a.localeCompare(b),
   );
   const continentOptions = LOCATIONS.filter(
-    (loc) =>
-      loc !== 'US' && (loc === 'World' || roster.some((person) => locationMatches(person, loc))),
-  );
-  const continentCounts = new Map(
-    continentOptions.map((continent) => [
-      continent,
-      continent === 'World'
-        ? roster.length
-        : roster.filter((person) => locationMatches(person, continent)).length,
-    ]),
-  );
-  continentOptions.sort(
-    (a, b) => (continentCounts.get(b) ?? 0) - (continentCounts.get(a) ?? 0) || a.localeCompare(b),
-  );
+    (loc) => loc !== 'US' && (loc === 'World' || (allContinentCounts.get(loc) ?? 0) > 0),
+  ).sort((a, b) => {
+    const countA = a === 'World' ? roster.length : (allContinentCounts.get(a) ?? 0);
+    const countB = b === 'World' ? roster.length : (allContinentCounts.get(b) ?? 0);
+    return countB - countA || a.localeCompare(b);
+  });
   const locationOptions = [...countryOptions, ...continentOptions];
   const locationLabel = (loc: string): string =>
     LOCATION_LABELS[loc] || `${countryFlag(loc)} ${loc}`;
@@ -816,13 +811,6 @@ async function init() {
     );
   }
 
-  const fieldCounts = new Map<string, number>();
-  const trackCounts = new Map<string, number>();
-  for (const person of roster) {
-    const f = personFieldOf(person);
-    fieldCounts.set(f, (fieldCounts.get(f) ?? 0) + 1);
-    if (person.track) trackCounts.set(person.track, (trackCounts.get(person.track) ?? 0) + 1);
-  }
   const sortedFields = [...FIELDS].sort(
     (a, b) => (fieldCounts.get(b) ?? 0) - (fieldCounts.get(a) ?? 0) || a.localeCompare(b),
   );
@@ -830,24 +818,34 @@ async function init() {
     .filter((track) => (trackCounts.get(track) ?? 0) > 0)
     .sort((a, b) => (trackCounts.get(b) ?? 0) - (trackCounts.get(a) ?? 0) || a.localeCompare(b));
 
-  function updateDropdownCounts(pass = 0) {
+  function updateDropdownCounts(pass = 0, prefilteredQuery?: Roster) {
     const { scope, query } = effectiveSearch();
     const currentLoc = filterState.location || 'World';
     const currentField = filterState.field || 'all';
     const currentTrack = filterState.track || 'all';
     const currentEmployer = activeSector === 'industry' ? filterState.employer || 'all' : 'all';
 
+    // Run the expensive text/relationship filter once per update, then derive every dropdown's
+    // counts from lightweight predicate passes over that subset.
+    const queryMatches =
+      prefilteredQuery ??
+      filterRoster(searchIndex, {
+        query,
+        searchScope: scope,
+        relationships: relationshipDatabase,
+      });
+    const stateMatches = filterState.state
+      ? filterRoster(queryMatches, { state: filterState.state })
+      : queryMatches;
+
     // Each dropdown counts against every other active filter, so its options only list what the
     // selection can still reach; Sector and Employer follow the same rule.
-    const sectorContext = filterRoster(searchIndex, {
-      query,
-      searchScope: scope,
-      state: filterState.state,
-      location: currentLoc,
-      field: currentField,
-      track: currentTrack,
-      relationships: relationshipDatabase,
-    });
+    const sectorContext = stateMatches.filter(
+      (person) =>
+        locationMatches(person, currentLoc) &&
+        (currentField === 'all' || personFieldOf(person) === currentField) &&
+        (currentTrack === 'all' || person.track === currentTrack),
+    );
     const sectorCounts = new Map<Sector, number>();
     for (const person of sectorContext) {
       const s = sectorOf(person);
@@ -864,46 +862,39 @@ async function init() {
       ],
       activeSector,
     );
-    const employerContext = filterRoster(searchIndex, {
-      query,
-      searchScope: scope,
-      state: filterState.state,
-      location: currentLoc,
-      field: currentField,
-      track: currentTrack,
-      sector: 'industry',
-      relationships: relationshipDatabase,
-    });
-    const employerCounts = new Map<string, number>();
-    for (const person of employerContext) {
-      employerCounts.set(person.university, (employerCounts.get(person.university) ?? 0) + 1);
-    }
-    const employerEntries: OptionEntry[] = [
-      { value: 'all', label: `All Employers (${employerContext.length})` },
-      ...[...employerCounts]
-        .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))
-        .map(([employer, count]) => ({ value: employer, label: `${employer} (${count})` })),
-    ];
     employerSelect.hidden = activeSector !== 'industry';
-    setOptions(employerSelect, employerEntries, currentEmployer);
-    const settledEmployer = activeSector === 'industry' ? employerSelect.value || 'all' : 'all';
+    let settledEmployer = 'all';
+    if (activeSector === 'industry') {
+      const employerContext = sectorContext.filter((person) => sectorOf(person) === 'industry');
+      const employerCounts = new Map<string, number>();
+      for (const person of employerContext) {
+        employerCounts.set(person.university, (employerCounts.get(person.university) ?? 0) + 1);
+      }
+      const employerEntries: OptionEntry[] = [
+        { value: 'all', label: `All Employers (${employerContext.length})` },
+        ...[...employerCounts]
+          .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))
+          .map(([employer, count]) => ({ value: employer, label: `${employer} (${count})` })),
+      ];
+      setOptions(employerSelect, employerEntries, currentEmployer);
+      settledEmployer = employerSelect.value || 'all';
+    }
 
-    const locationContext = filterRoster(searchIndex, {
-      query,
-      searchScope: scope,
-      state: undefined,
-      location: 'World',
-      field: currentField,
-      track: currentTrack,
-      sector: activeSector,
-      employer: settledEmployer,
-      relationships: relationshipDatabase,
-    });
+    const matchesSectorAndEmployer = (person: RosterEntry) =>
+      (activeSector === 'all' || sectorOf(person) === activeSector) &&
+      (settledEmployer === 'all' || person.university === settledEmployer);
+
+    const locationContext = queryMatches.filter(
+      (person) =>
+        matchesSectorAndEmployer(person) &&
+        (currentField === 'all' || personFieldOf(person) === currentField) &&
+        (currentTrack === 'all' || person.track === currentTrack),
+    );
     const locCountryCounts = new Map<string, number>();
     const locContinentCounts = new Map<string, number>();
     for (const person of locationContext) {
       const c = person.country || 'United States';
-      const countryKey = ['United States', 'US', 'USA'].includes(c) ? 'US' : c;
+      const countryKey = isUnitedStates(c) ? 'US' : c;
       locCountryCounts.set(countryKey, (locCountryCounts.get(countryKey) ?? 0) + 1);
       const cont = continentOf(person.country);
       locContinentCounts.set(cont, (locContinentCounts.get(cont) ?? 0) + 1);
@@ -929,17 +920,12 @@ async function init() {
     setLocationOptions(countryEntries, continentEntries, currentLoc);
     const settledLoc = locationSelect.value || 'World';
 
-    const fieldContext = filterRoster(searchIndex, {
-      query,
-      searchScope: scope,
-      state: filterState.state,
-      location: settledLoc,
-      field: 'all',
-      track: currentTrack,
-      sector: activeSector,
-      employer: settledEmployer,
-      relationships: relationshipDatabase,
-    });
+    const fieldContext = stateMatches.filter(
+      (person) =>
+        matchesSectorAndEmployer(person) &&
+        locationMatches(person, settledLoc) &&
+        (currentTrack === 'all' || person.track === currentTrack),
+    );
     const ctxFieldCounts = new Map<string, number>();
     for (const person of fieldContext) {
       const f = personFieldOf(person);
@@ -957,17 +943,12 @@ async function init() {
     setOptions(fieldSelect, fieldEntries, currentField);
     const settledField = fieldSelect.value || 'all';
 
-    const trackContext = filterRoster(searchIndex, {
-      query,
-      searchScope: scope,
-      state: filterState.state,
-      location: settledLoc,
-      field: settledField,
-      track: 'all',
-      sector: activeSector,
-      employer: settledEmployer,
-      relationships: relationshipDatabase,
-    });
+    const trackContext = stateMatches.filter(
+      (person) =>
+        matchesSectorAndEmployer(person) &&
+        locationMatches(person, settledLoc) &&
+        (settledField === 'all' || personFieldOf(person) === settledField),
+    );
     const ctxTrackCounts = new Map<string, number>();
     for (const person of trackContext) {
       if (person.track) {
@@ -1000,7 +981,7 @@ async function init() {
         settledField !== currentField ||
         settledTrack !== currentTrack)
     ) {
-      updateDropdownCounts(1);
+      updateDropdownCounts(1, queryMatches);
       return;
     }
 
@@ -1338,7 +1319,11 @@ async function init() {
         fieldSelect.value !== 'all' &&
         locationSelect.value !== 'World' &&
         hasEnoughPeopleForRosterHub(
-          filterRoster(roster, { field: fieldSelect.value, location: locationSelect.value }).length,
+          roster.filter(
+            (person) =>
+              personFieldOf(person) === fieldSelect.value &&
+              locationMatches(person, locationSelect.value),
+          ).length,
         ),
       hasLocationHub:
         isAcademia() &&

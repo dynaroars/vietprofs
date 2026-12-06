@@ -91,7 +91,10 @@ async function pageText(url: string): Promise<string> {
     redirect: 'follow',
     signal: AbortSignal.timeout(40_000),
   });
-  if (!res.ok) throw new Error(`HTTP ${res.status}`);
+  if (!res.ok) {
+    await res.body?.cancel().catch(() => {});
+    throw new Error(`HTTP ${res.status}`);
+  }
   const buf = Buffer.from(await res.arrayBuffer());
   if (buf.subarray(0, 4).toString() === '%PDF') {
     return execFileSync('pdftotext', ['-', '-'], { input: buf, maxBuffer: 64 << 20 }).toString();

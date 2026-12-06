@@ -77,10 +77,14 @@ export async function openAlexFetch<T = unknown>(
         },
       });
       if (res.status === 429) {
+        await res.body?.cancel().catch(() => {});
         await new Promise((r) => setTimeout(r, 2000 * (attempt + 1)));
         continue;
       }
-      if (!res.ok) return null;
+      if (!res.ok) {
+        await res.body?.cancel().catch(() => {});
+        return null;
+      }
       return (await res.json()) as T;
     } catch {
       if (attempt < 2) await new Promise((r) => setTimeout(r, 1000 * (attempt + 1)));

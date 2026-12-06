@@ -1,7 +1,8 @@
+import { execFile } from 'node:child_process';
 import { mkdir, readFile, rename, unlink, writeFile } from 'node:fs/promises';
 import { extname, join, resolve } from 'node:path';
-import { execFile } from 'node:child_process';
 import { promisify } from 'node:util';
+import { stripDiacritics } from '../src/utils.ts';
 import {
   formatPortraitQueue,
   PORTRAIT_QUEUE_FILE,
@@ -129,9 +130,7 @@ function cleanUrl(value: string): string {
 }
 // Split camelCase and letter/digit runs so filenames like "12136_LocBui_400x425" yield "loc" and "bui".
 function normalizedWords(value: string): string[] {
-  return value
-    .normalize('NFKD')
-    .replace(/[\u0300-\u036f]/g, '')
+  return stripDiacritics(value)
     .replace(/[a-z](?=[A-Z])|[A-Za-z](?=\d)|\d(?=[A-Za-z])/g, '$& ')
     .toLowerCase()
     .split(/[^a-z0-9]+/)
@@ -432,9 +431,7 @@ async function renderedImage(url: string): Promise<Buffer | null> {
   }
 }
 function slug(value: string): string {
-  return value
-    .normalize('NFKD')
-    .replace(/[\u0300-\u036f]/g, '')
+  return stripDiacritics(value)
     .toLowerCase()
     .replace(/[^a-z0-9]+/g, '-')
     .replace(/^-|-$/g, '')
@@ -766,204 +763,207 @@ if (applying && !(await faceCheckAvailable()))
     `face check unavailable: run 'python3 -m pip install opencv-python-headless numpy && python3 -m pip install --force-reinstall --ignore-installed pillow' (or set PORTRAIT_PYTHON to a Python that has them); refusing to store portraits unchecked`,
   );
 const report: Array<Record<string, unknown>> = [];
-for (const person of selected) {
-  const protectedPortrait =
-    person.directFields?.includes('portrait') || person.directFields?.includes('portraitSource');
-  const now = new Date().toISOString();
-  if (protectedPortrait) {
-    ledger.entries[person.id] = {
-      name: person.name,
-      outcome: 'protected',
-      identitySignals: [],
-      retrievedAt: now,
-      note: 'portrait or portraitSource is protected by directFields',
-    };
-    report.push({ id: person.id, name: person.name, result: 'protected' });
-    continue;
-  }
-  const candidates: Candidate[] = [];
-  for (const page of sourcePages(person)) {
-    let found: Candidate[] = [];
-    try {
-      found = imageCandidates((await curl(page.url, 20)).toString('utf8'), page, person);
-    } catch {
-      /* blocked or a challenge page: try rendering */
+try {
+  for (const person of selected) {
+    const protectedPortrait =
+      person.directFields?.includes('portrait') || person.directFields?.includes('portraitSource');
+    const now = new Date().toISOString();
+    if (protectedPortrait) {
+      ledger.entries[person.id] = {
+        name: person.name,
+        outcome: 'protected',
+        identitySignals: [],
+        retrievedAt: now,
+        note: 'portrait or portraitSource is protected by directFields',
+      };
+      report.push({ id: person.id, name: person.name, result: 'protected' });
+      continue;
     }
-    if (found.length === 0) {
-      const html = await renderedHtml(page.url);
-      if (html) found = imageCandidates(html, page, person);
-    }
-    if (found.length === 0) {
-      // Down, under maintenance, or refusing us: read the Wayback copy, never get around a block.
-      const archived = await archivedPageHtml(page.url);
-      if (archived)
-        found = imageCandidates(archived.html, { ...page, archivedAt: archived.date }, person);
-    }
-    candidates.push(...found);
-  }
-  if (candidates.length === 0) {
-    const scholar = await scholarCandidate(person);
-    if (scholar) candidates.push(scholar);
-  }
-  // Search is a fallback discovery route, never an image source on its own. Avoid it when a
-  // stored page already exposed an identity-resolved candidate.
-  if (candidates.length === 0)
-    for (const page of await discoveryPages(person))
+    const candidates: Candidate[] = [];
+    for (const page of sourcePages(person)) {
+      let found: Candidate[] = [];
       try {
-        candidates.push(
-          ...imageCandidates((await curl(page.url, 20)).toString('utf8'), page, person),
-        );
+        found = imageCandidates((await curl(page.url, 20)).toString('utf8'), page, person);
       } catch {
-        /* use another discovery route */
+        /* blocked or a challenge page: try rendering */
       }
-  const candidate = [
-    ...new Map(
-      candidates.sort((a, b) => b.score - a.score).map((item) => [item.imageUrl, item]),
-    ).values(),
-  ][0];
-  if (!candidate) {
-    ledger.entries[person.id] = {
-      name: person.name,
-      outcome: 'not_found',
-      identitySignals: [],
-      retrievedAt: now,
-      note: 'no identity-verified candidate exposed by inspected pages',
-    };
-    const item = queue.find((queued) => queued.id === person.id);
-    if (item) item.status = 'unresolved';
-    report.push({ id: person.id, name: person.name, result: 'not_found' });
-    continue;
-  }
-  const level = confidence(candidate);
-  const entry: ProvenanceEntry = {
-    name: person.name,
-    outcome: level === 'HIGH' ? 'found' : 'needs_review',
-    pageUrl: candidate.page.url,
-    imageUrl: candidate.imageUrl,
-    sourceType: candidate.page.sourceType,
-    confidence: level,
-    identitySignals: candidate.identitySignals,
-    retrievedAt: now,
-  };
-  if (!applying || level !== 'HIGH' || (person.portrait && !replaceExisting)) {
-    ledger.entries[person.id] = {
-      ...entry,
-      outcome: level === 'HIGH' ? 'needs_review' : entry.outcome,
-      note:
-        (applying
-          ? 'candidate requires visual review before acceptance'
-          : 'dry run; rerun with --apply after review') +
-        (candidate.page.archivedAt
-          ? `; found on the ${candidate.page.archivedAt} Wayback copy of the page, so check the live page or a newer source for a current photo`
-          : ''),
-    };
-    if (applying) {
+      if (found.length === 0) {
+        const html = await renderedHtml(page.url);
+        if (html) found = imageCandidates(html, page, person);
+      }
+      if (found.length === 0) {
+        // Down, under maintenance, or refusing us: read the Wayback copy, never get around a block.
+        const archived = await archivedPageHtml(page.url);
+        if (archived)
+          found = imageCandidates(archived.html, { ...page, archivedAt: archived.date }, person);
+      }
+      candidates.push(...found);
+    }
+    if (candidates.length === 0) {
+      const scholar = await scholarCandidate(person);
+      if (scholar) candidates.push(scholar);
+    }
+    // Search is a fallback discovery route, never an image source on its own. Avoid it when a
+    // stored page already exposed an identity-resolved candidate.
+    if (candidates.length === 0)
+      for (const page of await discoveryPages(person))
+        try {
+          candidates.push(
+            ...imageCandidates((await curl(page.url, 20)).toString('utf8'), page, person),
+          );
+        } catch {
+          /* use another discovery route */
+        }
+    const candidate = [
+      ...new Map(
+        candidates.sort((a, b) => b.score - a.score).map((item) => [item.imageUrl, item]),
+      ).values(),
+    ][0];
+    if (!candidate) {
+      ledger.entries[person.id] = {
+        name: person.name,
+        outcome: 'not_found',
+        identitySignals: [],
+        retrievedAt: now,
+        note: 'no identity-verified candidate exposed by inspected pages',
+      };
       const item = queue.find((queued) => queued.id === person.id);
       if (item) item.status = 'unresolved';
+      report.push({ id: person.id, name: person.name, result: 'not_found' });
+      continue;
     }
-    report.push({
-      id: person.id,
+    const level = confidence(candidate);
+    const entry: ProvenanceEntry = {
       name: person.name,
-      result: ledger.entries[person.id].outcome,
-      source: candidate.page.sourceType,
+      outcome: level === 'HIGH' ? 'found' : 'needs_review',
+      pageUrl: candidate.page.url,
+      imageUrl: candidate.imageUrl,
+      sourceType: candidate.page.sourceType,
       confidence: level,
-    });
-    continue;
-  }
-  const bytes = await fetchImage(candidate.imageUrl);
-  // Every not_found outcome marks the queue item attempted, so --next moves on to other entries.
-  const markUnresolved = () => {
-    const queued = queue.find((item) => item.id === person.id);
-    if (queued) queued.status = 'unresolved';
-  };
-  if (!bytes) {
-    ledger.entries[person.id] = {
-      ...entry,
-      outcome: 'not_found',
-      note: 'candidate image could not be downloaded',
+      identitySignals: candidate.identitySignals,
+      retrievedAt: now,
     };
-    markUnresolved();
-    report.push({
-      id: person.id,
-      name: person.name,
-      result: 'not_found',
-      source: candidate.page.sourceType,
-      confidence: level,
-    });
-    continue;
-  }
-  const portrait = join('portraits', `${person.id}-${slug(person.name)}.webp`);
-  const output = join(root, 'public', portrait);
-  const temporary = `${output}.candidate.webp`;
-  try {
-    await archiveImage(bytes, temporary);
-  } catch {
-    ledger.entries[person.id] = {
-      ...entry,
-      outcome: 'not_found',
-      note: 'candidate could not be converted to a local image',
+    if (!applying || level !== 'HIGH' || (person.portrait && !replaceExisting)) {
+      ledger.entries[person.id] = {
+        ...entry,
+        outcome: level === 'HIGH' ? 'needs_review' : entry.outcome,
+        note:
+          (applying
+            ? 'candidate requires visual review before acceptance'
+            : 'dry run; rerun with --apply after review') +
+          (candidate.page.archivedAt
+            ? `; found on the ${candidate.page.archivedAt} Wayback copy of the page, so check the live page or a newer source for a current photo`
+            : ''),
+      };
+      if (applying) {
+        const item = queue.find((queued) => queued.id === person.id);
+        if (item) item.status = 'unresolved';
+      }
+      report.push({
+        id: person.id,
+        name: person.name,
+        result: ledger.entries[person.id].outcome,
+        source: candidate.page.sourceType,
+        confidence: level,
+      });
+      continue;
+    }
+    const bytes = await fetchImage(candidate.imageUrl);
+    // Every not_found outcome marks the queue item attempted, so --next moves on to other entries.
+    const markUnresolved = () => {
+      const queued = queue.find((item) => item.id === person.id);
+      if (queued) queued.status = 'unresolved';
     };
-    markUnresolved();
+    if (!bytes) {
+      ledger.entries[person.id] = {
+        ...entry,
+        outcome: 'not_found',
+        note: 'candidate image could not be downloaded',
+      };
+      markUnresolved();
+      report.push({
+        id: person.id,
+        name: person.name,
+        result: 'not_found',
+        source: candidate.page.sourceType,
+        confidence: level,
+      });
+      continue;
+    }
+    const portrait = join('portraits', `${person.id}-${slug(person.name)}.webp`);
+    const output = join(root, 'public', portrait);
+    const temporary = `${output}.candidate.webp`;
+    try {
+      await archiveImage(bytes, temporary);
+    } catch {
+      ledger.entries[person.id] = {
+        ...entry,
+        outcome: 'not_found',
+        note: 'candidate could not be converted to a local image',
+      };
+      markUnresolved();
+      report.push({
+        id: person.id,
+        name: person.name,
+        result: 'not_found',
+        source: candidate.page.sourceType,
+        confidence: level,
+      });
+      continue;
+    }
+    if (!(await isPortraitLike(temporary))) {
+      await unlink(temporary).catch(() => undefined);
+      ledger.entries[person.id] = {
+        ...entry,
+        outcome: 'not_found',
+        note: 'candidate failed 120x120 or portrait-aspect validation',
+      };
+      markUnresolved();
+      report.push({
+        id: person.id,
+        name: person.name,
+        result: 'not_found',
+        source: candidate.page.sourceType,
+        confidence: level,
+      });
+      continue;
+    }
+    const face = await faceVerdict(temporary);
+    if (face.verdict !== 'ok') {
+      await unlink(temporary).catch(() => undefined);
+      ledger.entries[person.id] = {
+        ...entry,
+        outcome: 'not_found',
+        note: `candidate failed face check: ${face.verdict} (${face.faces} faces)${face.error ? ` ${face.error}` : ''}`,
+      };
+      markUnresolved();
+      report.push({
+        id: person.id,
+        name: person.name,
+        result: 'not_found',
+        source: candidate.page.sourceType,
+        confidence: level,
+        faceCheck: face.verdict,
+      });
+      continue;
+    }
+    await rename(temporary, output);
+    person.portrait = portrait;
+    person.portraitSource = candidate.imageUrl;
+    ledger.entries[person.id] = entry;
+    const item = queue.find((queued) => queued.id === person.id);
+    if (item) item.status = 'fetched';
     report.push({
       id: person.id,
       name: person.name,
-      result: 'not_found',
+      result: 'correct portrait found',
       source: candidate.page.sourceType,
       confidence: level,
     });
-    continue;
   }
-  if (!(await isPortraitLike(temporary))) {
-    await unlink(temporary).catch(() => undefined);
-    ledger.entries[person.id] = {
-      ...entry,
-      outcome: 'not_found',
-      note: 'candidate failed 120x120 or portrait-aspect validation',
-    };
-    markUnresolved();
-    report.push({
-      id: person.id,
-      name: person.name,
-      result: 'not_found',
-      source: candidate.page.sourceType,
-      confidence: level,
-    });
-    continue;
-  }
-  const face = await faceVerdict(temporary);
-  if (face.verdict !== 'ok') {
-    await unlink(temporary).catch(() => undefined);
-    ledger.entries[person.id] = {
-      ...entry,
-      outcome: 'not_found',
-      note: `candidate failed face check: ${face.verdict} (${face.faces} faces)${face.error ? ` ${face.error}` : ''}`,
-    };
-    markUnresolved();
-    report.push({
-      id: person.id,
-      name: person.name,
-      result: 'not_found',
-      source: candidate.page.sourceType,
-      confidence: level,
-      faceCheck: face.verdict,
-    });
-    continue;
-  }
-  await rename(temporary, output);
-  person.portrait = portrait;
-  person.portraitSource = candidate.imageUrl;
-  ledger.entries[person.id] = entry;
-  const item = queue.find((queued) => queued.id === person.id);
-  if (item) item.status = 'fetched';
-  report.push({
-    id: person.id,
-    name: person.name,
-    result: 'correct portrait found',
-    source: candidate.page.sourceType,
-    confidence: level,
-  });
+} finally {
+  await renderBrowser?.close().catch(() => undefined);
 }
-await renderBrowser?.close().catch(() => undefined);
 if (renderedPages) console.error(`rendered ${renderedPages} page(s) in headless Chromium`);
 await writeFile(provenancePath, `${JSON.stringify(ledger, null, 2)}\n`);
 if (applying) {
