@@ -11,7 +11,7 @@ Policy (eligibility, evidence, routing of Issues/PRs/direct pushes) lives in `AG
 ## How it fits together
 
 ```
- producers (Sonnet, overnight)           auditor (Opus, nightly)             owner
+ producers (mostly Sonnet)               auditor (Opus, nightly)             owner
  ─────────────────────────────           ──────────────────────────          ─────
  task PRs  "[scheduled:<task>] ..."  ──►  re-verify live, test on main,
                                           CI green → squash-merge
@@ -81,11 +81,11 @@ slots VietProfs leaves free (05:00, 08:00, 11:00, 14:00 UTC) and whose Opus audi
 | Key | Routine id | Model | Cron (UTC) | ET | Section |
 | :-- | :-- | :-- | :-- | :-- | :-- |
 | `audit` | `trig_01GeWQmgtoeJtaf7E2LsA7BA` | Opus 5.5 | `0 3 * * *` | Daily 11 PM (previous day) | [Auditor](#auditor-audit) |
-| `discover` | `trig_01R9AeywUniWNP3iK8XDw9ju` | Sonnet 5.5 | `0 8 * * 1-6` | Mon–Sat 4 AM | [Discovery](#discover-new-faculty-discover) |
-| `relationships` | `trig_01EgwQ418znNbFQ95ghg4p5E` | Sonnet 5.5 | `0 14 * * 1-6` | Mon–Sat 10 AM | [Relationships](#academic-relationships-relationships) |
-| `links` | `trig_0162DEq1aGRH3vWrEtpKoNmy` | Sonnet 5.5 | `0 5 * * 1-6` | Mon–Sat 1 AM | [Links](#links-links) |
+| `discover` | `trig_01R9AeywUniWNP3iK8XDw9ju` | Opus 5.5 | `0 8 * * 1-6` | Mon–Sat 4 AM | [Discovery](#discover-new-faculty-discover) |
+| `relationships` | `trig_01EgwQ418znNbFQ95ghg4p5E` | Opus 5.5 | `0 14 * * 1-6` | Mon–Sat 10 AM | [Relationships](#academic-relationships-relationships) |
+| `links` | `trig_0162DEq1aGRH3vWrEtpKoNmy` | Opus 5.5 | `0 5 * * 1-6` | Mon–Sat 1 AM | [Links](#links-links) |
 | `portraits` | `trig_01D58Azgkh8kdKFBdFNAXox2` | Sonnet 5.5 | `0 11 * * 3` | Wed 7 AM | [Portraits](#portraits-portraits) |
-| `honors` | `trig_012eH5rSZwQw7PXiQPSRj9Wn` | Sonnet 5.5 | `0 11 * * 2,4,6` | Tue/Thu/Sat 7 AM | [Honors & degrees](#honors-and-degrees-honors) |
+| `honors` | `trig_012eH5rSZwQw7PXiQPSRj9Wn` | Opus 5.5 | `0 11 * * 2,4,6` | Tue/Thu/Sat 7 AM | [Honors & degrees](#honors-and-degrees-honors) |
 | `advisors` | `trig_01PHYVxj2QQ7WXvQkKuf4Uiq` | Sonnet 5.5 | `0 11 * * 5` | Fri 7 AM | [PhD advisors](#phd-advisors-advisors) |
 
 One-time: `review` (`trig_017xbcfAPtZwntWrPBW8W5A6`, Opus 5.5) ran once on 2026-10-26 and filed the
@@ -142,7 +142,9 @@ them share these rules:
    `public/updates.json`. Commit that file with `public/data.json`.
 6. **Unverifiable means untouched.** If the egress proxy blocks a source, don't accept the fact,
    and don't delete an existing value because of the block. List those entries in the PR/Issue so
-   a later run retries them.
+   a later run retries them. A source counts as blocked only after `npm run read-page -- <url>`
+   (headless Chromium) also fails; a WebFetch or curl 403 alone is not a block (many university
+   and hospital sites refuse bots but serve a real browser).
 7. **Side findings.** Report them as described below.
 8. **Summary.** End with entries processed, changes made, PR/Issue links, side findings filed,
    entries skipped with reasons, and any egress blocks.
@@ -156,6 +158,13 @@ them share these rules:
 11. **Small steps for data edits.** Write a roster edit as a script in the scratchpad and run it as
    its own command. Don't combine branch creation, the data edit, and the push in one command; the
    permission check may deny a bundled command (it did on 2026-10-20).
+12. **Evidence trail.** A check means reading the page, not a search result about it. A search
+   title or snippet is a lead to open, never the evidence for accepting or rejecting anything.
+   Every PR or Issue body lists, per entry or lead, the pages actually read (URL) and the searches
+   run, in the form the section asks for. An entry or lead without that trail counts as not
+   checked: the auditor lists it for the next run instead of accepting it. Runs through 2026-12-03
+   (discover 3-9 minutes, honors 87 seconds for 20 entries) judged leads from search titles and
+   read only the first profile page; that is what this rule stops.
 
 ## Side findings
 
@@ -353,7 +362,12 @@ show:
   look at it next to the page and store it with `--store=<id>` only if it is clearly that person.
   Commit `public/portraits/`, `public/data.json`, and the portrait ledger files with the batch, and
   give each new portrait a row note (source page, why accepted).
-- **Honors and degrees** noticed on those pages go in side findings, not this PR.
+- **Education and Vietnamese name (fill missing while the page is open):** whenever the official
+  profile, CV, or personal homepage you already opened explicitly lists missing degree facts
+  (`phdInstitution`, `phdYear`, `undergradInstitution`, `msInstitution`, `mdInstitution`,
+  `postdocInstitution`) or an official Vietnamese spelling with diacritics (`vietnameseName`, only
+  when currently empty and not protected by `directFields`), fill them directly in this PR and note
+  the source URL in the PR table. Honors still go in side findings.
 - **Industry, government, and policy entries** (`track` `Industry Research`, `Government & Defense`,
   or `Policy & Think Tank`) go stale faster than faculty, and many employers publish no staff page.
   For them, the person's LinkedIn (via the search index) or own site naming the current role counts
@@ -370,15 +384,15 @@ rows show only URL status codes.
 
 ### Portraits (`portraits`)
 
-Playbook: `TASKS/fetch_portraits.md` section 4, exactly. Order (changed 2026-11-05): up to 10
-`needs_review` candidates from `--review` (section 4, "Review the MEDIUM candidates too"), then
-batch 1, `--next=10` (newest roster entries never attempted; the script queues new entries
-automatically), then batch 2, `--refused=10` (entries whose photo was found but refused by the old
-0.70 aspect minimum or another size check; each leaves that set after one retry). Don't run
-`--retry` on old unresolved entries: blind retries found nothing (#991 went 0 for 10), and the
-`links` rotation now fills missing portraits from each entry's live official page. When `--next`
-and `--refused` both come back empty, say so in the summary; the Sunday audit then recommends
-retiring this routine or cutting it to monthly. Run
+Playbook: `TASKS/fetch_portraits.md` section 4, exactly. Order (updated 2026-12-01 to drain the
+2,000+ pending backlog): up to 25 `needs_review` candidates from `--review` (section 4, "Review the
+MEDIUM candidates too"), then batch 1, `--next=40` (newest roster entries never attempted; the
+script queues new entries automatically), then batch 2, `--refused=10` (entries whose photo was
+found but refused by the old 0.70 aspect minimum or another size check; each leaves that set after
+one retry). Don't run `--retry` on old unresolved entries: blind retries found nothing (#991 went
+0 for 10), and the `links` rotation now fills missing portraits from each entry's live official
+page. When `--next` and `--refused` both come back empty, say so in the summary; the Sunday audit
+then recommends retiring this routine or cutting it to monthly. Run
 `npx playwright install chromium` (the script renders JavaScript-built profile pages and fetches
 images that CDNs refuse to curl; without Chromium it skips that fallback) and
 `python3 -m pip install opencv-python-headless numpy && python3 -m pip install --force-reinstall --ignore-installed pillow` first (the force-reinstall replaces the sandbox's broken system Pillow): `fetch-portraits.ts --apply` refuses to
@@ -457,13 +471,19 @@ employers), and `TASKS/candidate_intake.md` (eligibility and enrichment).
 3. **Dedup and verify:** for each lead, `npm run find-roster-matches -- "<Name>" --url <url> ...`
    and `gh issue list --state all --search '"<Name>"'`. A roster hit is a move or promotion: file a
    side-finding Issue for that id instead. Otherwise verify eligibility live on the official page
-   (`ROSTER_MAINTENANCE.md`) and enrich per `candidate_intake.md`.
+   (`ROSTER_MAINTENANCE.md`) and enrich per `candidate_intake.md`. Open the page itself (WebFetch,
+   then `npm run read-page -- <url>` on a 403 or an empty JavaScript page): a lead is neither
+   accepted nor rejected from a search title or snippet. When a name search finds no page, try the
+   department directory and the person's own site before rejecting. Open at least 25 leads per
+   run this way (the day's channel first, then its fallbacks), unless every channel runs dry.
 4. **File one batched Issue per run:** at most 25 verified candidates, titled
    `[scheduled:discover] New faculty batch (<N> candidates): <channel and slice>`. Never pad the
    batch with unverified leads; a run with 3 verified candidates files 3. Body: a summary table, then
    one numbered section per candidate with a ready-to-paste JSON entry (no `id`), the dedup result,
    and the verification URLs. End with a "Coverage" section listing the channel, parameters, and
-   every lead, university, lab, or query examined, including rejected leads and why.
+   every lead, university, lab, or query examined, including rejected leads and why. Each rejected
+   lead cites the page read that shows why (URL and the title or role it gives); "no official page
+   found" lists the searches and directories tried.
 5. **Boundaries:** never edit `public/data.json`, assign an id, or open a PR. The only commit allowed
    is `maintenance/network-discovery.json` after a `labs` or `coauthors` run (pushed to `main` after
    `npm test`, `npm run build`, `git diff --check`).

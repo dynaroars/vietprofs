@@ -210,15 +210,15 @@ async function checkOne(entry: UrlEntry): Promise<CheckResult> {
       headers: { 'User-Agent': USER_AGENT, Accept: '*/*' },
     });
 
+  let res: Response | undefined;
   try {
-    let res: Response;
-
     if (isGetRequired) {
       res = await fetchWith('GET');
     } else {
       try {
         res = await fetchWith('HEAD');
         if (res.status === 405 || res.status === 403 || res.status === 400 || res.status === 404) {
+          await res.body?.cancel().catch(() => {});
           res = await fetchWith('GET');
         }
       } catch (err) {
@@ -318,6 +318,8 @@ async function checkOne(entry: UrlEntry): Promise<CheckResult> {
       errorDetail,
       unverifiable: code && DEAD_ERROR_CODES.has(code) ? undefined : errorDetail,
     };
+  } finally {
+    if (res && !res.bodyUsed) await res.body?.cancel().catch(() => {});
   }
 }
 

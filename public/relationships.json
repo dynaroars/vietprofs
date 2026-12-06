@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-01T00:00:00.000Z",
+  "updatedAt": "2026-12-04T00:00:00.000Z",
   "relationships": [
     {
       "id": "rel-coauthor-vp-0015-vp-0018",
@@ -4210,6 +4210,20 @@
       "notes": ""
     },
     {
+      "id": "rel-doctoral-advisor-vp-0797-vp-2077",
+      "type": "doctoral-advisor",
+      "sourceId": "vp-0797",
+      "targetId": "vp-2077",
+      "sources": [
+        "https://thaihungle.github.io/"
+      ],
+      "evidence": "Hung Le's (vp-2077) own homepage states \"My great supervisors: A/Prof. Truyen Tran and Prof. Svetha Venkatesh\" for his 2017-2020 Deakin PhD; Truyen Tran matches vp-0797 (Deakin Applied AI Institute).",
+      "works": [],
+      "verifiedAt": "2026-12-04T00:00:00.000Z",
+      "direct": false,
+      "notes": ""
+    },
+    {
       "id": "rel-doctoral-advisor-vp-0036-vp-0267",
       "type": "doctoral-advisor",
       "sourceId": "vp-0036",
@@ -5112,6 +5126,834 @@
       "verifiedAt": "2026-12-01T00:00:00.000Z",
       "direct": false,
       "notes": "Co-advisor Dennis Gaitsgory is not on the roster (recorded in phdAdvisors only)."
+    },
+    {
+      "id": "rel-doctoral-advisor-vp-0540-vp-5310",
+      "type": "doctoral-advisor",
+      "sourceId": "vp-0540",
+      "targetId": "vp-5310",
+      "sources": [
+        "https://sites.google.com/view/khuedungdang/"
+      ],
+      "evidence": "Khue-Dung Dang's own academic site (vp-5310) states she earned her PhD at UNSW in 2020 under the supervision of Robert Kohn, Matias Quiroz and Minh-Ngoc Tran (vp-0540). Minh-Ngoc Tran was at UNSW at the time.",
+      "works": [],
+      "verifiedAt": "2026-12-02T00:00:00.000Z",
+      "direct": false,
+      "notes": "Co-advisors Robert Kohn and Matias Quiroz are not on the roster (recorded in phdAdvisors only)."
+    },
+    {
+      "id": "rel-coauthor-vp-0540-vp-5310",
+      "type": "coauthor",
+      "sourceId": "vp-0540",
+      "targetId": "vp-5310",
+      "sources": [
+        "https://doi.org/10.1007/s13171-018-0153-7",
+        "https://doi.org/10.1007/s11222-020-09969-z",
+        "https://doi.org/10.1080/10618600.2021.1917420",
+        "https://sites.google.com/view/khuedungdang/"
+      ],
+      "evidence": "Khue-Dung Dang (vp-5310; UNSW PhD advised by Minh-Ngoc Tran among others) and Minh-Ngoc Tran (vp-0540) are identity-resolved via the doctoral-advisor relationship and Dang's own site. Crossref records for three retained works list both as authors (subsampling MCMC / Bayesian computation, matching their field).",
+      "works": [
+        {
+          "identifier": "doi:10.1007/s13171-018-0153-7",
+          "title": "Subsampling MCMC - an Introduction for the Survey Statistician",
+          "date": "2018-12-01",
+          "url": "https://doi.org/10.1007/s13171-018-0153-7"
+        },
+        {
+          "identifier": "doi:10.1007/s11222-020-09969-z",
+          "title": "Subsampling sequential Monte Carlo for static Bayesian models",
+          "date": "2020-09-09",
+          "url": "https://doi.org/10.1007/s11222-020-09969-z"
+        },
+        {
+          "identifier": "doi:10.1080/10618600.2021.1917420",
+          "title": "The Block-Poisson Estimator for Optimally Tuned Exact Subsampling MCMC",
+          "date": "2021-06-01",
+          "url": "https://doi.org/10.1080/10618600.2021.1917420"
+        }
+      ],
+      "verifiedAt": "2026-12-02T00:00:00.000Z",
+      "direct": false,
+      "notes": ""
+    },
+    {
+      "id": "rel-doctoral-advisor-vp-0921-vp-5293",
+      "type": "doctoral-advisor",
+      "sourceId": "vp-0921",
+      "targetId": "vp-5293",
+      "sources": [
+        "https://sites.google.com/view/ducnguyen012/home"
+      ],
+      "evidence": "Van Duc Nguyen's (vp-5293) own site states he got his PhD and MS degrees in Computer Science from the University of Aizu under the supervision of Prof. Truong Cong Thang; this matches vp-0921 (Cong Thang Truong, University of Aizu Computer Science and Engineering).",
+      "works": [],
+      "verifiedAt": "2026-12-03T00:00:00.000Z",
+      "direct": false,
+      "notes": ""
+    },
+    {
+      "id": "rel-masters-advisor-vp-0921-vp-5293",
+      "type": "masters-advisor",
+      "sourceId": "vp-0921",
+      "targetId": "vp-5293",
+      "sources": [
+        "https://sites.google.com/view/ducnguyen012/home"
+      ],
+      "evidence": "Van Duc Nguyen's (vp-5293) own site states he got his PhD and MS degrees in Computer Science from the University of Aizu under the supervision of Prof. Truong Cong Thang; this matches vp-0921 (Cong Thang Truong, University of Aizu Computer Science and Engineering).",
+      "works": [],
+      "verifiedAt": "2026-12-03T00:00:00.000Z",
+      "direct": false,
+      "notes": "Same page names the same supervisor for the MS and PhD degrees."
+    },
+    {
+      "id": "rel-coauthor-vp-0921-vp-5293",
+      "type": "coauthor",
+      "sourceId": "vp-0921",
+      "targetId": "vp-5293",
+      "sources": [
+        "https://doi.org/10.1145/3373359",
+        "https://doi.org/10.1007/978-3-030-37734-2_3",
+        "https://doi.org/10.23919/tronshow.2017.8275075",
+        "https://doi.org/10.3390/fi14050151",
+        "https://sites.google.com/view/ducnguyen012/home"
+      ],
+      "evidence": "Van Duc Nguyen (vp-5293; University of Aizu PhD supervised by Truong Cong Thang per his own site) and Cong Thang Truong (vp-0921) are identity-resolved via that advisor statement. Crossref records for four retained works list both as authors (adaptive video streaming / QoE, matching their field).",
+      "works": [
+        {
+          "identifier": "doi:10.1145/3373359",
+          "title": "An Evaluation of Tile Selection Methods for Viewport-Adaptive Streaming of 360-Degree Video",
+          "date": "2020-02-29",
+          "url": "https://doi.org/10.1145/3373359"
+        },
+        {
+          "identifier": "doi:10.1007/978-3-030-37734-2_3",
+          "title": "A Delay-Aware Adaptation Framework for Cloud Gaming Under the Computation Constraint of User Devices",
+          "date": "2019-12-24",
+          "url": "https://doi.org/10.1007/978-3-030-37734-2_3"
+        },
+        {
+          "identifier": "doi:10.23919/tronshow.2017.8275075",
+          "title": "Impact of delays on 360-degree video communications",
+          "date": "2017-12-01",
+          "url": "https://doi.org/10.23919/tronshow.2017.8275075"
+        },
+        {
+          "identifier": "doi:10.3390/fi14050151",
+          "title": "QoE Models for Adaptive Streaming: A Comprehensive Evaluation",
+          "date": "2022-05-13",
+          "url": "https://doi.org/10.3390/fi14050151"
+        }
+      ],
+      "verifiedAt": "2026-12-03T00:00:00.000Z",
+      "direct": false,
+      "notes": ""
+    },
+    {
+      "id": "rel-coauthor-vp-1743-vp-5263",
+      "type": "coauthor",
+      "sourceId": "vp-1743",
+      "targetId": "vp-5263",
+      "sources": [
+        "https://doi.org/10.1109/twc.2020.3002988",
+        "https://doi.org/10.1109/tnnls.2022.3224252",
+        "https://doi.org/10.1109/jiot.2024.3351633",
+        "https://doi.org/10.1109/jiot.2022.3183295",
+        "https://doi.org/10.1109/tcomm.2018.2866458",
+        "https://doi.org/10.1109/icc42927.2021.9500541",
+        "https://doi.org/10.1109/ojcoms.2022.3222749",
+        "https://doi.org/10.1109/twc.2018.2834370",
+        "https://doi.org/10.23919/eusipco58844.2023.10289821",
+        "https://doi.org/10.1109/globecom46510.2021.9685968",
+        "https://doi.org/10.23919/eusipco58844.2023.10289776",
+        "https://doi.org/10.1109/icc.2018.8422878",
+        "https://doi.org/10.1587/transcom.2018ebp3327",
+        "https://doi.org/10.1109/lwc.2022.3174829"
+      ],
+      "evidence": "Minh N. Dao (vp-5263; RMIT profile ORCID 0000-0002-8074-6675, Toulouse PhD, former University of Newcastle research associate) and Thanh Tung Vu (vp-1743; ORCID 0000-0002-8342-4567, Western Sydney University, University of Newcastle PhD) are identity-resolved by ORCID. All 14 retained works appear in both ORCID records (wireless resource allocation and federated learning, matching both profiles).",
+      "works": [
+        {
+          "identifier": "doi:10.1109/twc.2020.3002988",
+          "title": "Cell-Free Massive MIMO for Wireless Federated Learning",
+          "date": "2020-06-24",
+          "url": "https://doi.org/10.1109/twc.2020.3002988"
+        },
+        {
+          "identifier": "doi:10.1109/tnnls.2022.3224252",
+          "title": "A New Look and Convergence Rate of Federated Multitask Learning With Laplacian Regularization",
+          "date": "2022-12-07",
+          "url": "https://doi.org/10.1109/tnnls.2022.3224252"
+        },
+        {
+          "identifier": "doi:10.1109/jiot.2024.3351633",
+          "title": "Joint User Association and Power Control for Cell-Free Massive MIMO",
+          "date": "2024-01-09",
+          "url": "https://doi.org/10.1109/jiot.2024.3351633"
+        },
+        {
+          "identifier": "doi:10.1109/jiot.2022.3183295",
+          "title": "Joint Resource Allocation to Minimize Execution Time of Federated Learning in Cell-Free Massive MIMO",
+          "date": "2022-06-15",
+          "url": "https://doi.org/10.1109/jiot.2022.3183295"
+        },
+        {
+          "identifier": "doi:10.1109/tcomm.2018.2866458",
+          "title": "Spectral and Energy Efficiency Maximization for Content-Centric C-RANs With Edge Caching",
+          "date": "2018-08-21",
+          "url": "https://doi.org/10.1109/tcomm.2018.2866458"
+        },
+        {
+          "identifier": "doi:10.1109/icc42927.2021.9500541",
+          "title": "Straggler Effect Mitigation for Federated Learning in Cell-Free Massive MIMO",
+          "date": "2021-06-01",
+          "url": "https://doi.org/10.1109/icc42927.2021.9500541"
+        },
+        {
+          "identifier": "doi:10.1109/ojcoms.2022.3222749",
+          "title": "Energy-Efficient Massive MIMO for Federated Learning: Transmission Designs and Resource Allocations",
+          "date": "2022-01-01",
+          "url": "https://doi.org/10.1109/ojcoms.2022.3222749"
+        },
+        {
+          "identifier": "doi:10.1109/twc.2018.2834370",
+          "title": "Energy Efficiency Maximization for Downlink Cloud Radio Access Networks With Data Sharing and Data Compression",
+          "date": "2018-05-15",
+          "url": "https://doi.org/10.1109/twc.2018.2834370"
+        },
+        {
+          "identifier": "doi:10.23919/eusipco58844.2023.10289821",
+          "title": "User Association and Power Control in Cell-Free Massive MIMO with the APG Method",
+          "date": "2023-09-04",
+          "url": "https://doi.org/10.23919/eusipco58844.2023.10289821"
+        },
+        {
+          "identifier": "doi:10.1109/globecom46510.2021.9685968",
+          "title": "Energy-Efficient Massive MIMO for Serving Multiple Federated Learning Groups",
+          "date": "2021-12-01",
+          "url": "https://doi.org/10.1109/globecom46510.2021.9685968"
+        },
+        {
+          "identifier": "doi:10.23919/eusipco58844.2023.10289776",
+          "title": "Multipair DF Relaying with Network-Assisted Full-Duplex Cell-Free Massive MIMO",
+          "date": "2023-09-04",
+          "url": "https://doi.org/10.23919/eusipco58844.2023.10289776"
+        },
+        {
+          "identifier": "doi:10.1109/icc.2018.8422878",
+          "title": "Energy-Efficient Design for Downlink Cloud Radio Access Networks",
+          "date": "2018-05-01",
+          "url": "https://doi.org/10.1109/icc.2018.8422878"
+        },
+        {
+          "identifier": "doi:10.1587/transcom.2018ebp3327",
+          "title": "Energy-Efficient Full-Duplex Enabled Cloud Radio Access Networks",
+          "date": "2019-07-17",
+          "url": "https://doi.org/10.1587/transcom.2018ebp3327"
+        },
+        {
+          "identifier": "doi:10.1109/lwc.2022.3174829",
+          "title": "Data Size-Aware Downlink Massive MIMO: A Session-Based Approach",
+          "date": "2022-05-13",
+          "url": "https://doi.org/10.1109/lwc.2022.3174829"
+        }
+      ],
+      "verifiedAt": "2026-12-04T00:00:00.000Z",
+      "direct": false,
+      "notes": ""
+    },
+    {
+      "id": "rel-coauthor-vp-1691-vp-5263",
+      "type": "coauthor",
+      "sourceId": "vp-1691",
+      "targetId": "vp-5263",
+      "sources": [
+        "https://doi.org/10.1109/twc.2020.3002988",
+        "https://doi.org/10.1109/jiot.2022.3183295",
+        "https://doi.org/10.1109/tits.2020.3023708",
+        "https://doi.org/10.1109/tcomm.2018.2866458",
+        "https://doi.org/10.1109/icc42927.2021.9500541",
+        "https://doi.org/10.1109/ojcoms.2022.3222749",
+        "https://doi.org/10.1109/twc.2018.2834370",
+        "https://doi.org/10.1109/tits.2021.3091130",
+        "https://doi.org/10.1109/tvt.2020.3031553",
+        "https://doi.org/10.1109/globecom46510.2021.9685968",
+        "https://doi.org/10.1109/icc.2018.8422878",
+        "https://doi.org/10.1587/transcom.2018ebp3327"
+      ],
+      "evidence": "Minh N. Dao (vp-5263; ORCID 0000-0002-8074-6675) and Duy Trong Ngo (vp-1691; ORCID 0000-0002-4612-3044, University of Newcastle) are identity-resolved by ORCID. All 12 retained works appear in both ORCID records; Crossref/OpenAlex affiliations place both at the University of Newcastle.",
+      "works": [
+        {
+          "identifier": "doi:10.1109/twc.2020.3002988",
+          "title": "Cell-Free Massive MIMO for Wireless Federated Learning",
+          "date": "2020-06-24",
+          "url": "https://doi.org/10.1109/twc.2020.3002988"
+        },
+        {
+          "identifier": "doi:10.1109/jiot.2022.3183295",
+          "title": "Joint Resource Allocation to Minimize Execution Time of Federated Learning in Cell-Free Massive MIMO",
+          "date": "2022-06-15",
+          "url": "https://doi.org/10.1109/jiot.2022.3183295"
+        },
+        {
+          "identifier": "doi:10.1109/tits.2020.3023708",
+          "title": "Dynamic V2I/V2V Cooperative Scheme for Connectivity and Throughput Enhancement",
+          "date": "2020-09-23",
+          "url": "https://doi.org/10.1109/tits.2020.3023708"
+        },
+        {
+          "identifier": "doi:10.1109/tcomm.2018.2866458",
+          "title": "Spectral and Energy Efficiency Maximization for Content-Centric C-RANs With Edge Caching",
+          "date": "2018-08-21",
+          "url": "https://doi.org/10.1109/tcomm.2018.2866458"
+        },
+        {
+          "identifier": "doi:10.1109/icc42927.2021.9500541",
+          "title": "Straggler Effect Mitigation for Federated Learning in Cell-Free Massive MIMO",
+          "date": "2021-06-01",
+          "url": "https://doi.org/10.1109/icc42927.2021.9500541"
+        },
+        {
+          "identifier": "doi:10.1109/ojcoms.2022.3222749",
+          "title": "Energy-Efficient Massive MIMO for Federated Learning: Transmission Designs and Resource Allocations",
+          "date": "2022-01-01",
+          "url": "https://doi.org/10.1109/ojcoms.2022.3222749"
+        },
+        {
+          "identifier": "doi:10.1109/twc.2018.2834370",
+          "title": "Energy Efficiency Maximization for Downlink Cloud Radio Access Networks With Data Sharing and Data Compression",
+          "date": "2018-05-15",
+          "url": "https://doi.org/10.1109/twc.2018.2834370"
+        },
+        {
+          "identifier": "doi:10.1109/tits.2021.3091130",
+          "title": "Scheduling and Power Control for Connectivity Enhancement in Multi-Hop I2V/V2V Networks",
+          "date": "2021-06-29",
+          "url": "https://doi.org/10.1109/tits.2021.3091130"
+        },
+        {
+          "identifier": "doi:10.1109/tvt.2020.3031553",
+          "title": "A Joint Scheduling and Power Control Scheme for Hybrid I2V/V2V Networks",
+          "date": "2020-10-16",
+          "url": "https://doi.org/10.1109/tvt.2020.3031553"
+        },
+        {
+          "identifier": "doi:10.1109/globecom46510.2021.9685968",
+          "title": "Energy-Efficient Massive MIMO for Serving Multiple Federated Learning Groups",
+          "date": "2021-12-01",
+          "url": "https://doi.org/10.1109/globecom46510.2021.9685968"
+        },
+        {
+          "identifier": "doi:10.1109/icc.2018.8422878",
+          "title": "Energy-Efficient Design for Downlink Cloud Radio Access Networks",
+          "date": "2018-05-01",
+          "url": "https://doi.org/10.1109/icc.2018.8422878"
+        },
+        {
+          "identifier": "doi:10.1587/transcom.2018ebp3327",
+          "title": "Energy-Efficient Full-Duplex Enabled Cloud Radio Access Networks",
+          "date": "2019-07-17",
+          "url": "https://doi.org/10.1587/transcom.2018ebp3327"
+        }
+      ],
+      "verifiedAt": "2026-12-04T00:00:00.000Z",
+      "direct": false,
+      "notes": ""
+    },
+    {
+      "id": "rel-coauthor-vp-0567-vp-5263",
+      "type": "coauthor",
+      "sourceId": "vp-0567",
+      "targetId": "vp-5263",
+      "sources": [
+        "https://doi.org/10.1109/twc.2020.3002988",
+        "https://doi.org/10.1109/jiot.2024.3351633",
+        "https://doi.org/10.1109/jiot.2022.3183295",
+        "https://doi.org/10.1109/icc42927.2021.9500541",
+        "https://doi.org/10.1109/ojcoms.2022.3222749",
+        "https://doi.org/10.23919/eusipco58844.2023.10289821",
+        "https://doi.org/10.1109/globecom46510.2021.9685968",
+        "https://doi.org/10.23919/eusipco58844.2023.10289776",
+        "https://doi.org/10.1109/lwc.2022.3174829"
+      ],
+      "evidence": "Minh N. Dao (vp-5263; ORCID 0000-0002-8074-6675) and Hien Quoc Ngo (vp-0567; ORCID 0000-0002-3367-2220, Queen's University Belfast) are identity-resolved by ORCID. Five retained works are in both ORCID records and the other four list both as authors in Crossref with matching affiliations (cell-free massive MIMO).",
+      "works": [
+        {
+          "identifier": "doi:10.1109/twc.2020.3002988",
+          "title": "Cell-Free Massive MIMO for Wireless Federated Learning",
+          "date": "2020-06-24",
+          "url": "https://doi.org/10.1109/twc.2020.3002988"
+        },
+        {
+          "identifier": "doi:10.1109/jiot.2024.3351633",
+          "title": "Joint User Association and Power Control for Cell-Free Massive MIMO",
+          "date": "2024-01-09",
+          "url": "https://doi.org/10.1109/jiot.2024.3351633"
+        },
+        {
+          "identifier": "doi:10.1109/jiot.2022.3183295",
+          "title": "Joint Resource Allocation to Minimize Execution Time of Federated Learning in Cell-Free Massive MIMO",
+          "date": "2022-06-15",
+          "url": "https://doi.org/10.1109/jiot.2022.3183295"
+        },
+        {
+          "identifier": "doi:10.1109/icc42927.2021.9500541",
+          "title": "Straggler Effect Mitigation for Federated Learning in Cell-Free Massive MIMO",
+          "date": "2021-06-01",
+          "url": "https://doi.org/10.1109/icc42927.2021.9500541"
+        },
+        {
+          "identifier": "doi:10.1109/ojcoms.2022.3222749",
+          "title": "Energy-Efficient Massive MIMO for Federated Learning: Transmission Designs and Resource Allocations",
+          "date": "2022-01-01",
+          "url": "https://doi.org/10.1109/ojcoms.2022.3222749"
+        },
+        {
+          "identifier": "doi:10.23919/eusipco58844.2023.10289821",
+          "title": "User Association and Power Control in Cell-Free Massive MIMO with the APG Method",
+          "date": "2023-09-04",
+          "url": "https://doi.org/10.23919/eusipco58844.2023.10289821"
+        },
+        {
+          "identifier": "doi:10.1109/globecom46510.2021.9685968",
+          "title": "Energy-Efficient Massive MIMO for Serving Multiple Federated Learning Groups",
+          "date": "2021-12-01",
+          "url": "https://doi.org/10.1109/globecom46510.2021.9685968"
+        },
+        {
+          "identifier": "doi:10.23919/eusipco58844.2023.10289776",
+          "title": "Multipair DF Relaying with Network-Assisted Full-Duplex Cell-Free Massive MIMO",
+          "date": "2023-09-04",
+          "url": "https://doi.org/10.23919/eusipco58844.2023.10289776"
+        },
+        {
+          "identifier": "doi:10.1109/lwc.2022.3174829",
+          "title": "Data Size-Aware Downlink Massive MIMO: A Session-Based Approach",
+          "date": "2022-05-13",
+          "url": "https://doi.org/10.1109/lwc.2022.3174829"
+        }
+      ],
+      "verifiedAt": "2026-12-04T00:00:00.000Z",
+      "direct": false,
+      "notes": ""
+    },
+    {
+      "id": "rel-coauthor-vp-2153-vp-5263",
+      "type": "coauthor",
+      "sourceId": "vp-2153",
+      "targetId": "vp-5263",
+      "sources": [
+        "https://doi.org/10.1137/18m121160x",
+        "https://doi.org/10.1007/s10898-021-01057-4",
+        "https://doi.org/10.1007/s10898-018-0654-x",
+        "https://doi.org/10.1287/moor.2018.0942",
+        "https://doi.org/10.1007/s10898-015-0373-5",
+        "https://doi.org/10.1186/s13663-021-00701-8",
+        "https://doi.org/10.1007/s11590-019-01432-x",
+        "https://doi.org/10.68381/jca23009"
+      ],
+      "evidence": "Minh N. Dao (vp-5263; ORCID 0000-0002-8074-6675) and Hung M. Phan (vp-2153; ORCID 0000-0002-5053-3054, UMass Lowell) are identity-resolved by ORCID. Seven retained works are in both ORCID records and the Journal of Convex Analysis paper lists both in Crossref (Douglas-Rachford and splitting algorithms).",
+      "works": [
+        {
+          "identifier": "doi:10.1137/18m121160x",
+          "title": "Adaptive Douglas--Rachford Splitting Algorithm for the Sum of Two Operators",
+          "date": "2019-01-01",
+          "url": "https://doi.org/10.1137/18m121160x"
+        },
+        {
+          "identifier": "doi:10.1007/s10898-021-01057-4",
+          "title": "Conical averagedness and convergence analysis of fixed point algorithms",
+          "date": "2021-07-30",
+          "url": "https://doi.org/10.1007/s10898-021-01057-4"
+        },
+        {
+          "identifier": "doi:10.1007/s10898-018-0654-x",
+          "title": "Linear convergence of the generalized Douglas–Rachford algorithm for feasibility problems",
+          "date": "2018-04-23",
+          "url": "https://doi.org/10.1007/s10898-018-0654-x"
+        },
+        {
+          "identifier": "doi:10.1287/moor.2018.0942",
+          "title": "Linear Convergence of Projection Algorithms",
+          "date": "2019-04-19",
+          "url": "https://doi.org/10.1287/moor.2018.0942"
+        },
+        {
+          "identifier": "doi:10.1007/s10898-015-0373-5",
+          "title": "On Slater’s condition and finite convergence of the Douglas–Rachford algorithm for solving convex feasibility problems in Euclidean spaces",
+          "date": "2015-10-13",
+          "url": "https://doi.org/10.1007/s10898-015-0373-5"
+        },
+        {
+          "identifier": "doi:10.1186/s13663-021-00701-8",
+          "title": "An adaptive splitting algorithm for the sum of two generalized monotone operators and one cocoercive operator",
+          "date": "2021-10-04",
+          "url": "https://doi.org/10.1186/s13663-021-00701-8"
+        },
+        {
+          "identifier": "doi:10.1007/s11590-019-01432-x",
+          "title": "Computing the resolvent of the sum of operators with application to best approximation problems",
+          "date": "2019-05-17",
+          "url": "https://doi.org/10.1007/s11590-019-01432-x"
+        },
+        {
+          "identifier": "doi:10.68381/jca23009",
+          "title": "Proximal Point Algorithm, Douglas-Rachford Algorithm and Alternating Projections: a Case Study",
+          "date": "2016-01-01",
+          "url": "https://doi.org/10.68381/jca23009"
+        }
+      ],
+      "verifiedAt": "2026-12-04T00:00:00.000Z",
+      "direct": false,
+      "notes": ""
+    },
+    {
+      "id": "rel-coauthor-vp-1192-vp-5263",
+      "type": "coauthor",
+      "sourceId": "vp-1192",
+      "targetId": "vp-5263",
+      "sources": [
+        "https://doi.org/10.1109/tits.2020.3023708",
+        "https://doi.org/10.1109/tits.2021.3091130"
+      ],
+      "evidence": "Minh N. Dao (vp-5263; ORCID 0000-0002-8074-6675) and Hai L. Vu (vp-1192; ORCID 0000-0001-6984-2060, Monash University) are identity-resolved by ORCID; both retained works are in both ORCID records.",
+      "works": [
+        {
+          "identifier": "doi:10.1109/tits.2020.3023708",
+          "title": "Dynamic V2I/V2V Cooperative Scheme for Connectivity and Throughput Enhancement",
+          "date": "2020-09-23",
+          "url": "https://doi.org/10.1109/tits.2020.3023708"
+        },
+        {
+          "identifier": "doi:10.1109/tits.2021.3091130",
+          "title": "Scheduling and Power Control for Connectivity Enhancement in Multi-Hop I2V/V2V Networks",
+          "date": "2021-06-29",
+          "url": "https://doi.org/10.1109/tits.2021.3091130"
+        }
+      ],
+      "verifiedAt": "2026-12-04T00:00:00.000Z",
+      "direct": false,
+      "notes": ""
+    },
+    {
+      "id": "rel-coauthor-vp-0707-vp-5263",
+      "type": "coauthor",
+      "sourceId": "vp-0707",
+      "targetId": "vp-5263",
+      "sources": [
+        "https://doi.org/10.1109/twc.2018.2834370",
+        "https://doi.org/10.1109/icc.2018.8422878"
+      ],
+      "evidence": "Minh N. Dao (vp-5263; ORCID 0000-0002-8074-6675, both works in his ORCID record) and Duy H. N. Nguyen (vp-0707) are identity-resolved: both works list Duy H. N. Nguyen at the Department of Electrical and Computer Engineering, San Diego State University, his roster institution (cloud radio access networks).",
+      "works": [
+        {
+          "identifier": "doi:10.1109/twc.2018.2834370",
+          "title": "Energy Efficiency Maximization for Downlink Cloud Radio Access Networks With Data Sharing and Data Compression",
+          "date": "2018-05-15",
+          "url": "https://doi.org/10.1109/twc.2018.2834370"
+        },
+        {
+          "identifier": "doi:10.1109/icc.2018.8422878",
+          "title": "Energy-Efficient Design for Downlink Cloud Radio Access Networks",
+          "date": "2018-05-01",
+          "url": "https://doi.org/10.1109/icc.2018.8422878"
+        }
+      ],
+      "verifiedAt": "2026-12-04T00:00:00.000Z",
+      "direct": false,
+      "notes": ""
+    },
+    {
+      "id": "rel-coauthor-vp-2445-vp-5263",
+      "type": "coauthor",
+      "sourceId": "vp-2445",
+      "targetId": "vp-5263",
+      "sources": [
+        "https://doi.org/10.1587/transcom.2018ebp3327",
+        "https://doi.org/10.1109/tvt.2020.3031553"
+      ],
+      "evidence": "Minh N. Dao (vp-5263; ORCID 0000-0002-8074-6675, both works in his ORCID record) and Quang-Thang Duong (vp-2445) are identity-resolved: the works list Quang-Thang Duong at Nara Institute of Science and Technology, where his Osaka Institute of Technology researcher page says he was Assistant Professor from 2016 to 2023.",
+      "works": [
+        {
+          "identifier": "doi:10.1587/transcom.2018ebp3327",
+          "title": "Energy-Efficient Full-Duplex Enabled Cloud Radio Access Networks",
+          "date": "2019-07-17",
+          "url": "https://doi.org/10.1587/transcom.2018ebp3327"
+        },
+        {
+          "identifier": "doi:10.1109/tvt.2020.3031553",
+          "title": "A Joint Scheduling and Power Control Scheme for Hybrid I2V/V2V Networks",
+          "date": "2020-10-16",
+          "url": "https://doi.org/10.1109/tvt.2020.3031553"
+        }
+      ],
+      "verifiedAt": "2026-12-04T00:00:00.000Z",
+      "direct": false,
+      "notes": ""
+    },
+    {
+      "id": "rel-coauthor-vp-1000-vp-5279",
+      "type": "coauthor",
+      "sourceId": "vp-1000",
+      "targetId": "vp-5279",
+      "sources": [
+        "https://doi.org/10.1007/s00199-013-0759-x",
+        "https://doi.org/10.1016/j.jmateco.2017.07.001",
+        "https://doi.org/10.1016/j.jmateco.2018.01.003",
+        "https://doi.org/10.1111/jpet.12467",
+        "https://doi.org/10.1016/j.mathsocsci.2020.08.002"
+      ],
+      "evidence": "Thai Ha-Huy (vp-5279; Université Évry Paris-Saclay, OpenAlex A5036067432, ORCID 0000-0001-9384-834X) and Cuong Le Van (vp-1000; Paris School of Economics) are identity-resolved through HAL records and OpenAlex (mathematical economics, general equilibrium and optimal growth). The five retained journal articles list both as authors.",
+      "works": [
+        {
+          "identifier": "doi:10.1007/s00199-013-0759-x",
+          "title": "A never-decisive and anonymous criterion for optimal growth models",
+          "date": "2013-05-23",
+          "url": "https://doi.org/10.1007/s00199-013-0759-x"
+        },
+        {
+          "identifier": "doi:10.1016/j.jmateco.2017.07.001",
+          "title": "Existence of equilibrium on asset markets with a countably infinite number of states",
+          "date": "2017-07-20",
+          "url": "https://doi.org/10.1016/j.jmateco.2017.07.001"
+        },
+        {
+          "identifier": "doi:10.1016/j.jmateco.2018.01.003",
+          "title": "Financial bubbles and capital accumulation in altruistic economies",
+          "date": "2018-02-06",
+          "url": "https://doi.org/10.1016/j.jmateco.2018.01.003"
+        },
+        {
+          "identifier": "doi:10.1111/jpet.12467",
+          "title": "Optimal growth when consumption takes time",
+          "date": "2020-08-13",
+          "url": "https://doi.org/10.1111/jpet.12467"
+        },
+        {
+          "identifier": "doi:10.1016/j.mathsocsci.2020.08.002",
+          "title": "Economic dynamics with renewable resources and pollution",
+          "date": "2020-08-27",
+          "url": "https://doi.org/10.1016/j.mathsocsci.2020.08.002"
+        }
+      ],
+      "verifiedAt": "2026-12-04T00:00:00.000Z",
+      "direct": false,
+      "notes": ""
+    },
+    {
+      "id": "rel-coauthor-vp-3927-vp-5279",
+      "type": "coauthor",
+      "sourceId": "vp-3927",
+      "targetId": "vp-5279",
+      "sources": [
+        "https://doi.org/10.1016/j.jmateco.2018.01.003",
+        "https://doi.org/10.1111/ijet.12330",
+        "https://hal.science/hal-02878050v1"
+      ],
+      "evidence": "Thai Ha-Huy (vp-5279) and Ngoc-Sang Pham (vp-3927; Université de Lorraine) are identity-resolved through HAL author records and OpenAlex (rational bubbles and altruistic economies). Three retained journal articles list both as authors, including an Economics Bulletin article with no DOI (HAL record).",
+      "works": [
+        {
+          "identifier": "doi:10.1016/j.jmateco.2018.01.003",
+          "title": "Financial bubbles and capital accumulation in altruistic economies",
+          "date": "2018-02-06",
+          "url": "https://doi.org/10.1016/j.jmateco.2018.01.003"
+        },
+        {
+          "identifier": "doi:10.1111/ijet.12330",
+          "title": "Ascendant altruism and asset price bubbles",
+          "date": "2021-12-06",
+          "url": "https://doi.org/10.1111/ijet.12330"
+        },
+        {
+          "identifier": "hal:hal-02878050",
+          "title": "Rational bubbles in altruistic economies: when Tirole meets Ramsey",
+          "date": "2019-01-01",
+          "url": "https://hal.science/hal-02878050v1"
+        }
+      ],
+      "verifiedAt": "2026-12-04T00:00:00.000Z",
+      "direct": false,
+      "notes": ""
+    },
+    {
+      "id": "rel-coauthor-vp-2023-vp-5264",
+      "type": "coauthor",
+      "sourceId": "vp-2023",
+      "targetId": "vp-5264",
+      "sources": [
+        "https://doi.org/10.1364/oe.27.021532",
+        "https://doi.org/10.1117/12.2541248",
+        "https://doi.org/10.1364/cleopr.2020.p3_13",
+        "https://doi.org/10.1109/coinacoft.2007.4519110"
+      ],
+      "evidence": "Thach G. Nguyen (vp-5264; ORCID 0000-0002-8409-5638, RMIT University) and Lam Bui (vp-2023; ORCID 0000-0003-0129-2757, Central Queensland University, RMIT PhD) are identity-resolved by ORCID. All four retained works are in Nguyen's ORCID record, two are also in Bui's, and OpenAlex affiliations list Bui at Central Queensland University or RMIT (integrated photonics). The duplicate 2007 ACOFT record is excluded.",
+      "works": [
+        {
+          "identifier": "doi:10.1364/oe.27.021532",
+          "title": "Optical frequency comb based system for photonic refractive index sensor interrogation",
+          "date": "2019-07-16",
+          "url": "https://doi.org/10.1364/oe.27.021532"
+        },
+        {
+          "identifier": "doi:10.1117/12.2541248",
+          "title": "Interrogation of photonic biosensors using optical frequency combs",
+          "date": "2019-12-30",
+          "url": "https://doi.org/10.1117/12.2541248"
+        },
+        {
+          "identifier": "doi:10.1364/cleopr.2020.p3_13",
+          "title": "Interrogation of photonic biosensors using dual optical frequency combs",
+          "date": "2020-01-01",
+          "url": "https://doi.org/10.1364/cleopr.2020.p3_13"
+        },
+        {
+          "identifier": "doi:10.1109/coinacoft.2007.4519110",
+          "title": "Low-cost RF Frequency Measurement using Photonic Approach",
+          "date": "2007-06-01",
+          "url": "https://doi.org/10.1109/coinacoft.2007.4519110"
+        }
+      ],
+      "verifiedAt": "2026-12-04T00:00:00.000Z",
+      "direct": false,
+      "notes": ""
+    },
+    {
+      "id": "rel-coauthor-vp-0539-vp-5266",
+      "type": "coauthor",
+      "sourceId": "vp-0539",
+      "targetId": "vp-5266",
+      "sources": [
+        "https://doi.org/10.1016/j.compositesb.2014.02.010",
+        "https://doi.org/10.1016/j.compositesa.2015.03.014",
+        "https://doi.org/10.1016/j.conbuildmat.2016.10.100",
+        "https://doi.org/10.1016/j.ijmecsci.2018.05.017",
+        "https://doi.org/10.1016/j.jcomc.2022.100259",
+        "https://doi.org/10.1016/j.matlet.2022.132218",
+        "https://doi.org/10.3390/biomimetics8020195",
+        "https://doi.org/10.1016/j.oceram.2023.100399"
+      ],
+      "evidence": "Phuong Jonathan Tran (vp-5266; ORCID 0000-0003-1747-5195: RMIT University, formerly University of Melbourne) and Tuan Ngo (vp-0539; ORCID 0000-0002-9831-8580, University of Melbourne) are identity-resolved by ORCID. Five retained works are in both ORCID records and three more list both at University of Melbourne Infrastructure Engineering in OpenAlex/Crossref.",
+      "works": [
+        {
+          "identifier": "doi:10.1016/j.compositesb.2014.02.010",
+          "title": "Experimental and computational investigations on fire resistance of GFRP composite for building façade",
+          "date": "2014-02-24",
+          "url": "https://doi.org/10.1016/j.compositesb.2014.02.010"
+        },
+        {
+          "identifier": "doi:10.1016/j.compositesa.2015.03.014",
+          "title": "Influences of clay and manufacturing on fire resistance of organoclay/thermoset nanocomposites",
+          "date": "2015-03-25",
+          "url": "https://doi.org/10.1016/j.compositesa.2015.03.014"
+        },
+        {
+          "identifier": "doi:10.1016/j.conbuildmat.2016.10.100",
+          "title": "Fire performance of prefabricated modular units using organoclay/glass fibre reinforced polymer composite",
+          "date": "2016-11-02",
+          "url": "https://doi.org/10.1016/j.conbuildmat.2016.10.100"
+        },
+        {
+          "identifier": "doi:10.1016/j.ijmecsci.2018.05.017",
+          "title": "Hybrid-mesh modelling & validation of woven fabric subjected to medium velocity impact",
+          "date": "2018-05-16",
+          "url": "https://doi.org/10.1016/j.ijmecsci.2018.05.017"
+        },
+        {
+          "identifier": "doi:10.1016/j.jcomc.2022.100259",
+          "title": "Ballistic performance of a lightweight nacre-inspired armour panel – a numerical study",
+          "date": "2022-03-23",
+          "url": "https://doi.org/10.1016/j.jcomc.2022.100259"
+        },
+        {
+          "identifier": "doi:10.1016/j.matlet.2022.132218",
+          "title": "Preceramic polymer composite: Fabrication process and mechanical performance",
+          "date": "2022-04-04",
+          "url": "https://doi.org/10.1016/j.matlet.2022.132218"
+        },
+        {
+          "identifier": "doi:10.3390/biomimetics8020195",
+          "title": "A Numerical Modelling Framework for Investigating the Ballistic Performance of Bio-Inspired Body Armours",
+          "date": "2023-05-08",
+          "url": "https://doi.org/10.3390/biomimetics8020195"
+        },
+        {
+          "identifier": "doi:10.1016/j.oceram.2023.100399",
+          "title": "Advanced manufacturing methods for ceramic and bioinspired ceramic composites: A review",
+          "date": "2023-06-28",
+          "url": "https://doi.org/10.1016/j.oceram.2023.100399"
+        }
+      ],
+      "verifiedAt": "2026-12-04T00:00:00.000Z",
+      "direct": false,
+      "notes": ""
+    },
+    {
+      "id": "rel-coauthor-vp-1737-vp-5266",
+      "type": "coauthor",
+      "sourceId": "vp-1737",
+      "targetId": "vp-5266",
+      "sources": [
+        "https://doi.org/10.1016/j.compositesb.2014.02.010",
+        "https://doi.org/10.1016/j.compositesa.2015.03.014",
+        "https://doi.org/10.1016/j.conbuildmat.2016.10.100",
+        "https://doi.org/10.1016/j.compositesb.2018.06.037"
+      ],
+      "evidence": "Phuong Jonathan Tran (vp-5266; ORCID 0000-0003-1747-5195) and Kate (Quynh Thuy) Nguyen (vp-1737; ORCID 0000-0002-1825-4127, RMIT University, University of Melbourne PhD) are identity-resolved by ORCID and affiliation. One retained work is in both ORCID records; the other three list Quynh T. Nguyen and Phuong Tran at University of Melbourne Infrastructure Engineering (fire performance of composites).",
+      "works": [
+        {
+          "identifier": "doi:10.1016/j.compositesb.2014.02.010",
+          "title": "Experimental and computational investigations on fire resistance of GFRP composite for building façade",
+          "date": "2014-02-24",
+          "url": "https://doi.org/10.1016/j.compositesb.2014.02.010"
+        },
+        {
+          "identifier": "doi:10.1016/j.compositesa.2015.03.014",
+          "title": "Influences of clay and manufacturing on fire resistance of organoclay/thermoset nanocomposites",
+          "date": "2015-03-25",
+          "url": "https://doi.org/10.1016/j.compositesa.2015.03.014"
+        },
+        {
+          "identifier": "doi:10.1016/j.conbuildmat.2016.10.100",
+          "title": "Fire performance of prefabricated modular units using organoclay/glass fibre reinforced polymer composite",
+          "date": "2016-11-02",
+          "url": "https://doi.org/10.1016/j.conbuildmat.2016.10.100"
+        },
+        {
+          "identifier": "doi:10.1016/j.compositesb.2018.06.037",
+          "title": "Fire performance of polymer-based composites for maritime infrastructure",
+          "date": "2018-07-04",
+          "url": "https://doi.org/10.1016/j.compositesb.2018.06.037"
+        }
+      ],
+      "verifiedAt": "2026-12-04T00:00:00.000Z",
+      "direct": false,
+      "notes": ""
+    },
+    {
+      "id": "rel-coauthor-vp-0084-vp-5275",
+      "type": "coauthor",
+      "sourceId": "vp-0084",
+      "targetId": "vp-5275",
+      "sources": [
+        "https://doi.org/10.1021/ja305593y",
+        "https://doi.org/10.1002/ijch.201700023"
+      ],
+      "evidence": "Christine M. Le (vp-5275; York University, University of Toronto PhD) and Vy M. Dong (vp-0084; University of California, Irvine) are identity-resolved through OpenAlex/Crossref affiliations: both works list Christine M. Le at the University of Toronto Department of Chemistry and Vy M. Dong at Toronto/UC Irvine (rhodium-catalysed hydroacylation and octaketide synthesis).",
+      "works": [
+        {
+          "identifier": "doi:10.1021/ja305593y",
+          "title": "Rhodium-Phosphoramidite Catalyzed Alkene Hydroacylation: Mechanism and Octaketide Natural Product Synthesis",
+          "date": "2012-08-31",
+          "url": "https://doi.org/10.1021/ja305593y"
+        },
+        {
+          "identifier": "doi:10.1002/ijch.201700023",
+          "title": "Synthesis and Biological Activity of Octaketides from the Cytosporone Family",
+          "date": "2017-07-07",
+          "url": "https://doi.org/10.1002/ijch.201700023"
+        }
+      ],
+      "verifiedAt": "2026-12-04T00:00:00.000Z",
+      "direct": false,
+      "notes": ""
     }
   ]
 }

@@ -330,8 +330,9 @@ test('mobile pages avoid horizontal overflow and provide usable tap targets', as
 
   await page.setViewportSize({ width: 320, height: 812 });
   await page.goto(`${baseUrl}/?view=insights`, { waitUntil: 'networkidle' });
+  await page.locator('.stats-link-btn').first().waitFor({ timeout: 3000 });
   await assertNoOverflow();
-  await assertTapTargets('.ranked-item');
+  await assertTapTargets('.stats-link-btn');
 
   await page.goto(`${baseUrl}/submit.html`, { waitUntil: 'networkidle' });
   await page.locator('#add-mode-details-toggle').click();
@@ -636,10 +637,11 @@ test('combined field and location filters link to their static intersection hub'
   await page.close();
 });
 
-test('data health reports the generated HTML inventory and links standalone pages', async () => {
+test('data health reports the generated HTML inventory, growth history, and standalone links', async () => {
   const page = await context.newPage();
   await page.goto(`${baseUrl}/?view=health`, { waitUntil: 'networkidle' });
-  const inventory = page.locator('.generated-html-card');
+  const inventory = page.locator('.html-inventory-card');
+  await inventory.waitFor({ timeout: 3000 });
   assert.equal(
     await textOf(inventory.locator('.html-inventory-title')),
     'Generated HTML Inventory',
@@ -648,13 +650,9 @@ test('data health reports the generated HTML inventory and links standalone page
   assert.equal(await inventory.locator('.html-standalone-links a').count(), 4);
   assert.match(await textOf(inventory.locator('.html-inventory-total')), /^\d[\d,]* pages$/);
   assert.equal(await page.locator('.complexity-card, .github-status-card').count(), 0);
-  assert.equal(await page.locator('.growth-chart').count(), 1);
-  await page.getByRole('button', { name: /Codebase \(LOC\)/ }).click();
-  assert.equal(await attrOf(page.locator('.growth-chart'), 'data-metric'), 'codeLines');
-  const chart = page.locator('.growth-chart');
-  await chart.hover();
-  assert.equal(await page.locator('.growth-tooltip').isVisible(), true);
-  assert.match(await textOf(page.locator('.growth-tooltip')), /source lines/);
+  assert.equal(await page.locator('.growth-table').count(), 1);
+  assert.match(await textOf(page.locator('.growth-table')), /Roster records/);
+  assert.match(await textOf(page.locator('.growth-table')), /Codebase \(src\/ LOC\)/);
   await page.close();
 });
 
@@ -783,8 +781,10 @@ test('filter choices stay stable and stale filters recover', async () => {
 test('interesting view shows World alone, or the selected region plus World', async () => {
   const page = await context.newPage();
   await page.goto(`${baseUrl}/?loc=World&view=insights`, { waitUntil: 'networkidle' });
+  await page.locator('.insights-section-block').first().waitFor({ timeout: 3000 });
   assert.equal(await page.locator('.insights-section-block').count(), 1);
   await page.goto(`${baseUrl}/?loc=France&view=insights`, { waitUntil: 'networkidle' });
+  await page.locator('.insights-section-block').nth(1).waitFor({ timeout: 3000 });
   assert.equal(await page.locator('.insights-section-block').count(), 2);
   assert.equal(await page.locator('.insights-badge').filter({ hasText: 'France' }).count(), 1);
   assert.equal(
@@ -868,6 +868,10 @@ test('verified academic connections render on both linked profiles', async () =>
 test('main directory and profile pages meet core WCAG accessibility standards', async () => {
   const page = await context.newPage();
   await page.goto(`${baseUrl}/`, { waitUntil: 'networkidle' });
+  // Cards share one template; scanning all ~140k nodes outlives Chromium's evaluate limit.
+  await page.evaluate(() => {
+    for (const card of [...document.querySelectorAll('.entry')].slice(100)) card.remove();
+  });
   const directoryResults = await new AxeBuilder({ page })
     .withTags(['wcag2a', 'wcag2aa'])
     .disableRules(['color-contrast'])
@@ -897,88 +901,36 @@ test('main directory and profile pages meet core WCAG accessibility standards', 
   await page.close();
 });
 
-test('connections explorer filters verified edges, focuses people, and exposes evidence on mobile', async () => {
+test('connections page filters verified edges, finds shortest paths, and fits mobile', async () => {
   const page = await context.newPage();
   await page.goto(`${baseUrl}/connections.html`, { waitUntil: 'networkidle' });
   const response = await page.request.get(`${baseUrl}/relationships.json`);
   const database = (await response.json()) as {
     relationships: { sourceId: string; targetId: string; type: string }[];
   };
-  const ids = new Set(database.relationships.flatMap((edge) => [edge.sourceId, edge.targetId]));
-  assert.equal(await page.locator('#connection-explorer select').count(), 0);
-  assert.equal(await page.locator('#network-filters').getAttribute('open'), null);
-  assert.equal(await page.locator('.network-node').count(), ids.size);
-  assert.equal(await page.locator('.network-edge').count(), database.relationships.length);
-  assert.ok((await page.locator('.network-canvas').boundingBox())!.height >= 620);
-  assert.ok((await page.locator('.network-node circle').first().boundingBox())!.width >= 24);
-
-  const firstNode = page.locator('.network-node').first();
-  const firstId = await firstNode.getAttribute('data-person');
-  await firstNode.hover();
-  const activeLabel = page.locator(`#network-labels [data-label="${firstId}"]`);
-  assert.equal(await activeLabel.evaluate((label) => getComputedStyle(label).opacity), '1');
-  assert.ok(await activeLabel.evaluate((label) => label === label.parentElement!.lastElementChild));
-  assert.ok(
-    await page
-      .locator('#network-labels')
-      .evaluate((layer) => layer === layer.parentElement!.lastElementChild),
-  );
+  assert.equal(await page.locator('#connections-tbody tr').count(), database.relationships.length);
+  await page.locator('#connection-type-filter').selectOption('doctoral-advisor');
   assert.equal(
-    await page
-      .locator('#network-labels')
-      .evaluate((layer) => getComputedStyle(layer).pointerEvents),
-    'none',
-  );
-  await page.mouse.move(0, 0);
-  assert.equal(await activeLabel.evaluate((label) => getComputedStyle(label).opacity), '0');
-  await firstNode.focus();
-  assert.equal(await activeLabel.evaluate((label) => getComputedStyle(label).opacity), '1');
-  await page.keyboard.press('Enter');
-  assert.equal(await page.locator('.network-node.is-selected').count(), 1);
-  assert.ok(
-    await page
-      .locator('.network-node.is-selected')
-      .evaluate((node) => node === document.activeElement),
-  );
-  assert.match(await textOf(page.locator('#network-summary')), /Network of/);
-  await page.locator('#network-depth').click();
-  await page.locator('#network-clear').click();
-  await page.locator('#network-filters summary').click();
-  await page.locator('[data-type="doctoral-advisor"]').click();
-  assert.equal(
-    await page.locator('.network-edge').count(),
+    await page.locator('#connections-tbody tr').count(),
     database.relationships.filter((edge) => edge.type === 'doctoral-advisor').length,
   );
-  assert.ok((await page.locator('.network-edge path[marker-end]').count()) > 0);
-
-  await page.locator('#network-table-toggle').click();
-  assert.ok(await page.locator('#network-table-panel').isVisible());
-  await page.locator('#network-table-panel button').first().click();
-  assert.ok((await page.locator('#network-details a[target="_blank"]').count()) > 0);
-  await page.locator('[data-type=""]').click();
+  await page.locator('#connection-type-filter').selectOption('all');
   await page.locator('#network-search').fill('nguyen');
-  assert.ok((await page.locator('#network-results button').count()) > 0);
-  await page.locator('#network-results button').first().click();
-  await page.locator('#network-graph-toggle').click();
-  await page.locator('#network-zoom-in').click();
-  assert.match(await attrOf(page.locator('#network-layer'), 'transform'), /scale\(1.3\)/);
-  await page.locator('#network-reset').click();
-  assert.match(await attrOf(page.locator('#network-layer'), 'transform'), /scale\(1\)/);
+  assert.ok((await page.locator('#connections-tbody tr').count()) > 0);
+  assert.ok((await page.locator('#connections-tbody a[target="_blank"]').count()) > 0);
   await page.setViewportSize({ width: 375, height: 812 });
-  await page.waitForTimeout(100);
-  assert.ok((await page.locator('.network-canvas').boundingBox())!.height >= 560);
-  assert.ok((await page.locator('.network-node circle').first().boundingBox())!.width >= 24);
   assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth));
   await page.close();
 });
 
-test('lineage and path views preserve advisor directions, show evidence, and handle missing paths', async () => {
+test('connections shortest-path finder shows verified chains and handles missing paths', async () => {
   const page = await context.newPage();
   const roster = (await (await page.request.get(`${baseUrl}/data.json`)).json()) as RosterEntry[];
-  const [a, b, c, isolated] = roster;
+  const [a, b, c, d, e] = roster;
   const edges = [
     { id: 'lineage-a-b', sourceId: a.id, targetId: b.id, type: 'doctoral-advisor' },
     { id: 'lineage-b-c', sourceId: b.id, targetId: c.id, type: 'masters-advisor' },
+    { id: 'pair-d-e', sourceId: d.id, targetId: e.id, type: 'coauthor' },
   ].map((edge) => ({
     ...edge,
     sources: ['https://example.org/evidence'],
@@ -993,78 +945,32 @@ test('lineage and path views preserve advisor directions, show evidence, and han
     }),
   );
   await page.goto(`${baseUrl}/connections.html`, { waitUntil: 'networkidle' });
-  await page.locator('#network-mode-lineage').click();
-  const positions = await page.locator('.network-node').evaluateAll((nodes) =>
-    nodes.map((node) => ({
-      id: node.getAttribute('data-person'),
-      y: Number(node.getAttribute('transform')!.split(' ')[1].replace(')', '')),
-    })),
-  );
-  assert.ok(
-    positions.find((node) => node.id === a.id)!.y < positions.find((node) => node.id === b.id)!.y,
-  );
-  assert.ok(
-    positions.find((node) => node.id === b.id)!.y < positions.find((node) => node.id === c.id)!.y,
-  );
-  await page.locator('#network-mode-path').click();
-  await page
-    .locator('#network-path-start')
-    .fill(
-      (await page
-        .locator(`#network-people option[value$="(${c.id})"]`)
-        .getAttribute('value')) as string,
-    );
-  await page
-    .locator('#network-path-end')
-    .fill(
-      (await page
-        .locator(`#network-people option[value$="(${a.id})"]`)
-        .getAttribute('value')) as string,
-    );
-  assert.match(await textOf(page.locator('#network-summary')), /2 steps/);
-  assert.equal(await page.locator('#network-path-result li').count(), 3);
-  assert.match(await textOf(page.locator('#network-path-result button').first()), /←/);
-  await page.locator('#network-path-result button').first().click();
-  assert.match(await textOf(page.locator('#network-details')), /Verified mentorship evidence/);
-  await page.locator('#network-filters summary').click();
-  await page.locator('[data-type="doctoral-advisor"]').click();
-  assert.match(await textOf(page.locator('#network-summary')), /No path is recorded/);
-  await page.locator('[data-type=""]').click();
-  await page
-    .locator('#network-path-end')
-    .fill(
-      (await page
-        .locator(`#network-people option[value$="(${isolated.id})"]`)
-        .getAttribute('value')) as string,
-    );
-  assert.equal(await page.locator('.network-edge').count(), 0);
-  await page
-    .locator('#network-path-end')
-    .fill(
-      (await page
-        .locator(`#network-people option[value$="(${c.id})"]`)
-        .getAttribute('value')) as string,
-    );
-  assert.match(await textOf(page.locator('#network-summary')), /two different people/);
-  await page.setViewportSize({ width: 375, height: 812 });
-  assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth));
-  await page.locator('#network-clear').click();
-  assert.match(await textOf(page.locator('#network-summary')), /Choose two people/);
+  await page.locator('#path-from').selectOption(c.id);
+  await page.locator('#path-to').selectOption(a.id);
+  await page.locator('#path-find-btn').click();
+  assert.match(await textOf(page.locator('#path-result')), /2 hops/);
+  assert.equal(await page.locator('#path-result li').count(), 2);
+  assert.ok((await page.locator('#path-result a[target="_blank"]').count()) > 0);
+
+  await page.locator('#path-to').selectOption(d.id);
+  await page.locator('#path-find-btn').click();
+  assert.match(await textOf(page.locator('#path-result')), /No verified connection path/);
   await page.close();
 });
 
-test('decade chart buttons show the matching PhD cohort', async () => {
+test('decade table buttons show the matching PhD cohort', async () => {
   const page = await context.newPage();
   try {
     await page.goto(`${baseUrl}/?view=insights`, { waitUntil: 'networkidle' });
-    const row = page.locator('.chart-row-btn').first();
+    const row = page.locator('.decade-row-btn').first();
+    await row.waitFor({ timeout: 3000 });
     const decade = Number.parseInt(await attrOf(row, 'data-search'), 10);
     const roster = (await (await page.request.get(`${baseUrl}/data.json`)).json()) as RosterEntry[];
     const expected = roster
       .filter((person) => person.phdYear && Math.floor(person.phdYear / 10) * 10 === decade)
       .map((person) => person.id)
       .sort();
-    await row.locator('.chart-label').click();
+    await row.click();
     await page.locator('.entry').first().waitFor({ timeout: 3000 });
     assert.deepEqual(
       (
@@ -1081,26 +987,26 @@ test('decade chart buttons show the matching PhD cohort', async () => {
   }
 });
 
-test('map country controls filter by mouse and keyboard and explain empty countries', async () => {
+test('insights country table buttons filter by mouse and keyboard', async () => {
   const page = await context.newPage();
   try {
     await page.goto(`${baseUrl}/?view=insights`, { waitUntil: 'networkidle' });
-    await page.locator('.world-map-chip[data-country="United States"]').click();
+    const usBtn = page.locator('button[data-country="United States"]').first();
+    await usBtn.waitFor({ timeout: 3000 });
+    await usBtn.click();
     assert.equal(await page.locator('#location-filter').inputValue(), 'US');
     for (const key of ['Enter', 'Space']) {
       await page.goto(`${baseUrl}/?view=insights&state=Vermont&loc=US`, {
         waitUntil: 'networkidle',
       });
-      await page.locator('#map-country-fr').focus();
+      const frBtn = page.locator('button[data-country="France"]').first();
+      await frBtn.waitFor({ timeout: 3000 });
+      await frBtn.focus();
       await page.keyboard.press(key);
       assert.equal(await page.locator('#location-filter').inputValue(), 'France');
       assert.doesNotMatch(page.url(), /state=/);
       assert.ok((await page.locator('.entry').count()) > 0);
     }
-    await page.goto(`${baseUrl}/?view=insights`, { waitUntil: 'networkidle' });
-    await page.locator('.is-origin-pin').click();
-    assert.match(await textOf(page.getByRole('status')), /No roster entries.*Vietnam/);
-    assert.match(page.url(), /view=insights/);
   } finally {
     await page.close();
   }
@@ -1219,7 +1125,6 @@ test('hub sharing copies the canonical URL with visible confirmation', async () 
       return navigator.clipboard.writeText('');
     });
     const button = page.locator('.share-toggle');
-    // Exercise the delegated handler when the click lands on the icon itself.
     await button.locator('svg path').click();
     await page.waitForFunction(
       () => document.querySelector('.share-toggle span')?.textContent === 'Link copied!',

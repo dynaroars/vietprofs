@@ -26,6 +26,7 @@
     "harvest-websites": "node scripts/harvest-websites.ts",
     "discover-leads": "node scripts/discover-leads.ts",
     "find-roster-matches": "node scripts/find-roster-matches.ts",
+    "read-page": "node scripts/read-page.ts",
     "stamp-updates": "node scripts/stamp-updates.ts",
     "normalize-maintenance": "node scripts/maintenance-logs.ts",
     "sync-profile-css": "node scripts/sync-profile-css.ts",

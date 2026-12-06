@@ -78,9 +78,10 @@ async function get(url: string): Promise<any> {
 const leads: Record<string, unknown> = { ...existing };
 let checked = 0;
 for (const person of candidates) {
+  if (!person.phdInstitution) continue;
   checked += 1;
   const phdYear = person.phdYear ? Number(person.phdYear) : undefined;
-  const phdInst = person.phdInstitution!;
+  const phdInst = person.phdInstitution;
   const search = encodeURIComponent(displayName(person.name).replace(/\(.*?\)/g, ' '));
   const authors = (await get(`https://api.openalex.org/authors?search=${search}&per_page=10`))
     .results;

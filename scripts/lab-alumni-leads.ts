@@ -76,7 +76,10 @@ async function fetchText(url: string): Promise<{ html: string; text: string } | 
       signal: AbortSignal.timeout(15000),
       headers: { 'user-agent': 'Mozilla/5.0 (compatible; roster-link-check)' },
     });
-    if (!res.ok || !(res.headers.get('content-type') ?? '').includes('html')) return undefined;
+    if (!res.ok || !(res.headers.get('content-type') ?? '').includes('html')) {
+      await res.body?.cancel().catch(() => {});
+      return undefined;
+    }
     const html = (await res.text()).slice(0, 2_000_000);
     return { html, text: stripHtml(html) };
   } catch {

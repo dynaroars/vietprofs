@@ -64,7 +64,10 @@ export async function findSnapshot(
       headers: { 'User-Agent': WAYBACK_USER_AGENT, Accept: 'application/json' },
       signal: AbortSignal.timeout(timeoutMs),
     });
-    if (!res.ok) return null;
+    if (!res.ok) {
+      await res.body?.cancel().catch(() => {});
+      return null;
+    }
     return parseAvailability(url, await res.json());
   } catch {
     return null;

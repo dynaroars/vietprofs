@@ -20,6 +20,7 @@ async function waitForServer(url: string) {
   for (let attempt = 0; attempt < 100; attempt += 1) {
     try {
       const response = await fetch(url, { signal: AbortSignal.timeout(1000) });
+      await response.body?.cancel().catch(() => {});
       if (response.status >= 200 && response.status < 500) return;
     } catch {
       // Vite is still starting.
@@ -30,8 +31,8 @@ async function waitForServer(url: string) {
 }
 
 const server = spawn(
-  'npm',
-  ['run', 'preview', '--', '--host', '127.0.0.1', '--port', String(port)],
+  './node_modules/.bin/vite',
+  ['preview', '--host', '127.0.0.1', '--port', String(port)],
   {
     stdio: 'ignore',
   },

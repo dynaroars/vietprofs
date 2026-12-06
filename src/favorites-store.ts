@@ -11,19 +11,31 @@ function storage() {
   }
 }
 
+const idListCache = new Map<string, { raw: string | null; ids: string[] }>();
+
 function readIdList(key: string, limit?: number): string[] {
   const local = storage();
   if (!local) return [];
-  try {
-    const raw = local.getItem(key);
-    if (!raw) return [];
-    const parsed = JSON.parse(raw);
-    if (!Array.isArray(parsed)) return [];
-    const ids = [...new Set(parsed.filter((id) => typeof id === 'string' && PROFILE_ID.test(id)))];
-    return limit === undefined ? ids : ids.slice(0, limit);
-  } catch {
-    return [];
+  const raw = local.getItem(key);
+  const cached = idListCache.get(key);
+  let ids: string[];
+  if (cached && cached.raw === raw) {
+    ids = cached.ids;
+  } else {
+    ids = [];
+    if (raw) {
+      try {
+        const parsed = JSON.parse(raw);
+        if (Array.isArray(parsed)) {
+          ids = [...new Set(parsed.filter((id) => typeof id === 'string' && PROFILE_ID.test(id)))];
+        }
+      } catch {
+        ids = [];
+      }
+    }
+    idListCache.set(key, { raw, ids });
   }
+  return limit === undefined ? ids.slice() : ids.slice(0, limit);
 }
 
 export function loadFavorites(): string[] {
@@ -34,8 +46,10 @@ export function saveFavorites(ids: string[]): string[] {
   const unique = [...new Set(ids.filter((id) => typeof id === 'string' && PROFILE_ID.test(id)))];
   const local = storage();
   if (!local) throw new Error('Browser storage is unavailable');
-  local.setItem(STORAGE_KEY, JSON.stringify(unique));
-  return unique;
+  const serialized = JSON.stringify(unique);
+  local.setItem(STORAGE_KEY, serialized);
+  idListCache.set(STORAGE_KEY, { raw: serialized, ids: unique });
+  return unique.slice();
 }
 
 export function isFavorite(id: string): boolean {
@@ -60,7 +74,9 @@ export function recordRecentProfile(id: string): string[] {
     MAX_SAVED_ITEMS,
   );
   try {
-    storage()?.setItem(RECENT_STORAGE_KEY, JSON.stringify(next));
+    const serialized = JSON.stringify(next);
+    storage()?.setItem(RECENT_STORAGE_KEY, serialized);
+    idListCache.set(RECENT_STORAGE_KEY, { raw: serialized, ids: next });
   } catch {
     return loadRecentProfiles();
   }
@@ -68,5 +84,10 @@ export function recordRecentProfile(id: string): string[] {
 }
 
 export function clearRecentProfiles(): void {
-  storage()?.removeItem(RECENT_STORAGE_KEY);
+  try {
+    storage()?.removeItem(RECENT_STORAGE_KEY);
+    idListCache.delete(RECENT_STORAGE_KEY);
+  } catch {
+    // Ignore storage errors when clearing recent history.
+  }
 }

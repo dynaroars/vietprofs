@@ -11,6 +11,7 @@
 // affiliation, PhD, lab, and Scholar before calling it a different person. When it is the same
 // person, update that entry in place; never file or add them under a new id.
 import { readFile } from 'node:fs/promises';
+import { parseArgs } from 'node:util';
 import type { RosterEntry } from '../src/data.ts';
 import { identityKey, namesMatch, nameTokens } from '../src/identity.ts';
 import { areDistinctPeople } from './lib/distinct-people.ts';
@@ -37,11 +38,17 @@ function urlsOf(person: Partial<RosterEntry>): Map<string, string> {
   return keys;
 }
 
-const args = process.argv.slice(2);
+const { values: cli, positionals } = parseArgs({
+  allowPositionals: true,
+  options: {
+    roster: { type: 'boolean', default: false },
+    url: { type: 'string', multiple: true, default: [] },
+  },
+});
 const roster: RosterEntry[] = JSON.parse(await readFile('public/data.json', 'utf8'));
 const retired: Retired = JSON.parse(await readFile('maintenance/retired-ids.json', 'utf8'));
 
-if (args.includes('--roster')) {
+if (cli.roster) {
   const pairs: string[] = [];
   const byUrl = new Map<string, string>();
   const tokens = roster.map((person) => nameTokens(person.name));
@@ -73,13 +80,8 @@ if (args.includes('--roster')) {
   process.exit(0);
 }
 
-const name = args
-  .filter((arg, index) => !arg.startsWith('--') && args[index - 1] !== '--url')
-  .join(' ')
-  .trim();
-const candidateUrls = args.flatMap((arg, index) =>
-  args[index - 1] === '--url' ? [identityKey(arg)] : [],
-);
+const name = positionals.join(' ').trim();
+const candidateUrls = cli.url.map((arg) => identityKey(arg));
 if (!name && !candidateUrls.length)
   throw new Error('usage: npm run find-roster-matches -- "<name>" [--url <url> ...] | --roster');
 const wanted = name ? nameTokens(name) : [];

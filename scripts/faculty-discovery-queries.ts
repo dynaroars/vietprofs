@@ -1,16 +1,20 @@
 #!/usr/bin/env node
 
-const args: string[] = process.argv.slice(2);
+import { parseArgs } from 'node:util';
 
-function value(flag: string): string {
-  const index = args.indexOf(flag);
-  return index === -1 ? '' : (args[index + 1] ?? '').trim();
-}
+const { values } = parseArgs({
+  options: {
+    university: { type: 'string', default: '' },
+    field: { type: 'string', default: '' },
+    domain: { type: 'string', default: '' },
+    'given-names': { type: 'boolean', default: false },
+  },
+});
 
-const university = value('--university');
-const field = value('--field');
-const domain = value('--domain');
-const includeGivenNames = args.includes('--given-names');
+const university = values.university.trim();
+const field = values.field.trim();
+const domain = values.domain.trim();
+const includeGivenNames = values['given-names'];
 
 if (!university || !field) {
   console.error(

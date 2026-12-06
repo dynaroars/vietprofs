@@ -19,7 +19,7 @@ import { readFile, writeFile } from 'node:fs/promises';
 import { parseArgs, promisify } from 'node:util';
 import { displayName, type RosterEntry } from '../src/data.ts';
 import { namesMatch, nameTokens } from '../src/identity.ts';
-import { isVietnameseInstitution } from '../src/pathways.ts';
+import { isVietnameseInstitution } from '../src/alma-mater.ts';
 import { stripDiacritics } from '../src/utils.ts';
 import { openAlexFetch, resolveOpenAlexApiKey } from './lib/utils.ts';
 import { hasVietnameseSurnameAndGivenName, isLikelyVietnameseName } from './name-screen.ts';
@@ -710,12 +710,18 @@ async function discoverFromFeeders(
         const { matchedEntries, retiredMatches } = matchRoster(name);
         if (matchedEntries.length || retiredMatches.length) continue;
         const vnYears = yearsAt((inst) => inst.country_code === 'VN');
+        const vnRange = vnYears.length
+          ? `${Math.min(...vnYears)}-${Math.max(...vnYears)}`
+          : 'unknown';
+        const currentRange = currentYears.length
+          ? `${Math.min(...currentYears)}-${Math.max(...currentYears)}`
+          : 'unknown';
         leads.push({
           name,
           institution: `${current.display_name} (${current.country_code})`,
           channel: 'openalex-feeder',
           sourceUrl: author.id,
-          evidence: `OpenAlex: ${author.works_count} works; published at ${feeder} (Vietnam affiliations ${Math.min(...vnYears)}-${Math.max(...vnYears)}), at ${current.display_name} ${Math.min(...currentYears)}-${Math.max(...currentYears)}`,
+          evidence: `OpenAlex: ${author.works_count} works; published at ${feeder} (Vietnam affiliations ${vnRange}), at ${current.display_name} ${currentRange}`,
           works: author.works_count ?? 0,
         });
       }

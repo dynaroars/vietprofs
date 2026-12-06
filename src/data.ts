@@ -1,3 +1,4 @@
+import fieldOverridesJson from './field-overrides.json' with { type: 'json' };
 export interface Honor {
   name: string;
   organization?: string;
@@ -61,8 +62,12 @@ export function withUpdates(roster: Roster, updates: RosterUpdates): Roster {
 
 import { almaMaterInfo, almaMaterSearchTerms, canonicalAlmaMater } from './alma-mater.ts';
 import { COUNTRY_FLAGS, COUNTRY_TO_CONTINENT, TRACKS } from './roster-constants.ts';
-import { isDirectionalRelationship, type RelationshipDatabase } from './relationships.ts';
-import { stripDiacritics } from './utils.ts';
+import {
+  type AcademicRelationship,
+  isDirectionalRelationship,
+  type RelationshipDatabase,
+} from './relationships.ts';
+import { cacheBusterQuery, isUnitedStates, stripDiacritics } from './utils.ts';
 export {
   COUNTRY_FLAGS,
   COUNTRY_TO_CONTINENT,
@@ -73,8 +78,30 @@ export {
   TRACKS,
 } from './roster-constants.ts';
 
-let cached: Roster | null = null;
-let relationshipsCached: RelationshipDatabase | null = null;
+let rosterPromise: Promise<Roster> | null = null;
+let relationshipsPromise: Promise<RelationshipDatabase> | null = null;
+const relationshipIndexCache = new WeakMap<
+  RelationshipDatabase,
+  Map<string, AcademicRelationship[]>
+>();
+
+function getRelationshipIndex(database: RelationshipDatabase): Map<string, AcademicRelationship[]> {
+  let index = relationshipIndexCache.get(database);
+  if (index) return index;
+  index = new Map();
+  for (const rel of database.relationships) {
+    for (const id of [rel.sourceId, rel.targetId]) {
+      let list = index.get(id);
+      if (!list) {
+        list = [];
+        index.set(id, list);
+      }
+      list.push(rel);
+    }
+  }
+  relationshipIndexCache.set(database, index);
+  return index;
+}
 
 export function institutionTypeOf(person: Pick<RosterEntry, 'institutionType'>): string {
   return person.institutionType || 'University';
@@ -196,21 +223,25 @@ export function buildSearchIndex(roster: Roster): SearchIndex {
   return index;
 }
 
-export async function loadRoster(): Promise<Roster> {
-  if (cached) return cached;
-  const cacheBuster =
-    typeof __BUILD_COMMIT__ !== 'undefined' && __BUILD_COMMIT__ ? `?v=${__BUILD_COMMIT__}` : '';
-  const [res, updates] = await Promise.all([
+export function loadRoster(): Promise<Roster> {
+  if (rosterPromise) return rosterPromise;
+  const cacheBuster = cacheBusterQuery();
+  rosterPromise = Promise.all([
     fetch(`${import.meta.env.BASE_URL}data.json${cacheBuster}`),
     // Update dates are optional decoration: the directory still works without them.
     fetch(`${import.meta.env.BASE_URL}updates.json${cacheBuster}`)
       .then((response) => (response.ok ? (response.json() as Promise<RosterUpdates>) : {}))
       .catch(() => ({})),
-  ]);
-  if (!res.ok) throw new Error(`Failed to load data.json: ${res.status}`);
-  const roster = withUpdates((await res.json()) as Roster, updates);
-  cached = roster;
-  return roster;
+  ])
+    .then(async ([res, updates]) => {
+      if (!res.ok) throw new Error(`Failed to load data.json: ${res.status}`);
+      return withUpdates((await res.json()) as Roster, updates);
+    })
+    .catch((err) => {
+      rosterPromise = null;
+      throw err;
+    });
+  return rosterPromise;
 }
 
 export type Sector = 'academia' | 'labs' | 'industry';
@@ -231,18 +262,18 @@ export function sectorOf(person: Pick<RosterEntry, 'institutionType' | 'track'>)
   return 'academia';
 }
 
-export async function loadRelationships(): Promise<RelationshipDatabase> {
-  if (relationshipsCached) return relationshipsCached;
-  const cacheBuster =
-    typeof __BUILD_COMMIT__ !== 'undefined' && __BUILD_COMMIT__ ? `?v=${__BUILD_COMMIT__}` : '';
-  try {
-    const res = await fetch(`${import.meta.env.BASE_URL}relationships.json${cacheBuster}`);
-    if (!res.ok) throw new Error(`Failed to load relationships.json: ${res.status}`);
-    relationshipsCached = (await res.json()) as RelationshipDatabase;
-  } catch {
-    relationshipsCached = { version: 1, updatedAt: new Date(0).toISOString(), relationships: [] };
-  }
-  return relationshipsCached;
+export function loadRelationships(): Promise<RelationshipDatabase> {
+  if (relationshipsPromise) return relationshipsPromise;
+  relationshipsPromise = fetch(`${import.meta.env.BASE_URL}relationships.json${cacheBusterQuery()}`)
+    .then((res) => {
+      if (!res.ok) throw new Error(`Failed to load relationships.json: ${res.status}`);
+      return res.json() as Promise<RelationshipDatabase>;
+    })
+    .catch(() => {
+      relationshipsPromise = null;
+      return { version: 1, updatedAt: new Date(0).toISOString(), relationships: [] };
+    });
+  return relationshipsPromise;
 }
 
 // filter(Boolean) doesn't narrow `(string | undefined)[]` to `string[]`, and every unique*()
@@ -586,22 +617,20 @@ export function continentOf(country?: string | null): string {
   return COUNTRY_TO_CONTINENT[country] || 'Other';
 }
 
+const TEXT_COLLATOR = new Intl.Collator();
+
 export function locationMatches(person: Pick<RosterEntry, 'country'>, location?: string): boolean {
   if (!location || location === 'World' || location === 'all') return true;
   const country = person.country || 'United States';
-  if (
-    location.toLowerCase() === 'us' ||
-    location.toLowerCase() === 'united states' ||
-    location.toLowerCase() === 'usa'
-  ) {
-    return country === 'United States' || country === 'US' || country === 'USA';
+  const loc = location.toLowerCase();
+  if (loc === 'us' || loc === 'united states' || loc === 'usa') {
+    return isUnitedStates(country);
   }
   // Country names are also valid location values for the country-based dropdown. Keep
   // this check before the continent fallback so a country is never treated as an unknown
   // continent and filtered to zero results.
-  if (country.toLowerCase() === location.toLowerCase()) return true;
-  const cont = continentOf(country);
-  return cont.toLowerCase() === location.toLowerCase();
+  if (country.toLowerCase() === loc) return true;
+  return continentOf(country).toLowerCase() === loc;
 }
 
 export function uniqueCountries(roster: Roster): string[] {
@@ -649,887 +678,7 @@ export const HEALTH_SUBFIELDS = [
 // `department|university` and checked before any regex rule. Add a new row here — instead of a
 // generic keyword to FIELD_RULES below — whenever a department's correct field depends on which
 // institution it's at, not just the department string.
-const FIELD_OVERRIDES = new Map([
-  // Industry teams whose department names alone don't name a discipline.
-  ['Computational Mechanics|Synopsys', 'Engineering'],
-  ['CFD Modelling|CSIRO', 'Engineering'],
-  ['Consumables|MicrOmics Technologies', 'Chemistry'],
-  [
-    'Innovation-Cell Culture Media Development, Bioprocessing Upstream R&D|MilliporeSigma',
-    'Biological & Biomedical Sciences',
-  ],
-  ['Research and Development|Aridis Pharmaceuticals', 'Biological & Biomedical Sciences'],
-  [
-    "Department of Pathology, Advanced Technology and Genomics Core|St. Jude Children's Research Hospital",
-    'Biological & Biomedical Sciences',
-  ],
-  ['Theoretical Biology and Biophysics|Los Alamos National Laboratory', 'Mathematics'],
-  [
-    'Genomics and Machine Learning Lab|QIMR Berghofer Medical Research Institute',
-    'Biological & Biomedical Sciences',
-  ],
-  [
-    'Human Development and Community Wellbeing Team|The Kids Research Institute Australia',
-    'Business & Economics',
-  ],
-  [
-    'Institute of High Performance Computing (IHPC)|Agency for Science, Technology and Research',
-    'Physics & Astronomy',
-  ],
-  [
-    'Institute of High Performance Computing (IHPC), Green Technologies for Marine, Offshore, Oil & Gas Engineering|Agency for Science, Technology and Research',
-    'Engineering',
-  ],
-  ['Aquaculture|CSIRO', 'Agricultural & Natural Resource Sciences'],
-  ['Mineral Resources, Alloy Processes|CSIRO', 'Engineering'],
-  [
-    'Fraunhofer Institute for Open Communication Systems (FOKUS)|Fraunhofer Society',
-    'Computer & Information Sciences',
-  ],
-  [
-    "CEA List, Laboratoire des Systèmes Embarqués et Autonomes (LSEA)|Commissariat à l'énergie atomique et aux énergies alternatives (CEA)",
-    'Computer & Information Sciences',
-  ],
-  [
-    'Institut Charles Gerhardt Montpellier (ICGM)|CNRS (Centre National de la Recherche Scientifique)',
-    'Chemistry',
-  ],
-  ['Makutu Project-Team|Inria', 'Mathematics'],
-  ['Network Systems and Security Research Lab|Nokia Bell Labs', 'Computer & Information Sciences'],
-  ['LISN (Fluid Mechanics and Energetics)|Université Paris-Saclay', 'Physics & Astronomy'],
-  ['Obstetrics and Gynecology|Loyola University Chicago', 'Health Sciences'],
-  ['Radiation Oncology|University of Washington', 'Health Sciences'],
-  ['Biotechnology|Ritsumeikan University', 'Biological & Biomedical Sciences'],
-  ['Networked Systems and Services|Budapest University of Technology and Economics', 'Engineering'],
-  ['Space Sciences Laboratory|University of California, Berkeley', 'Physics & Astronomy'],
-  [
-    'Obstetrics and Gynecology|The University of Texas Medical Branch at Galveston',
-    'Health Sciences',
-  ],
-  ['Language and Literacy|Lesley University', 'Education'],
-  ['Energy Science and Technology|Oak Ridge National Laboratory', 'Engineering'],
-  ['Sciences et Ingénierie de la Matière Molle|ESPCI Paris', 'Chemistry'],
-  ['Hépato-gastro-entérologie|Université Côte d’Azur', 'Health Sciences'],
-  [
-    'Territoires, Environnement, Télédétection et Information Spatiale (TETIS)|CIRAD',
-    'Earth & Environmental Sciences',
-  ],
-  ['Mesures Physiques, IUT Saint-Nazaire|Nantes Université', 'Engineering'],
-  ['Odontology|Université Paris Cité', 'Health Sciences'],
-  ['Hematology|Sorbonne Université', 'Health Sciences'],
-  ['Department of Hematology & Hematopoietic Cell Transplantation|City of Hope', 'Health Sciences'],
-  [
-    'Department of Electronic Systems|Norwegian University of Science and Technology',
-    'Engineering',
-  ],
-  ['Culverhouse School of Accountancy|University of Alabama', 'Business & Economics'],
-  ['School of Science and Technology|University of New England', 'Mathematics'],
-  ['School of Engineering, Physics and Mathematics|Northumbria University', 'Engineering'],
-  ['School of Information|University of South Florida', 'Computer & Information Sciences'],
-  [
-    'Biosciences and Biotechnology Division|Lawrence Livermore National Laboratory',
-    'Biological & Biomedical Sciences',
-  ],
-  ['Postgraduate Studies|Nelson Mandela University', 'Education'],
-  ['Biological Science|California State University, Fullerton', 'Biological & Biomedical Sciences'],
-  ['Obstetrics and Gynecology|Vanderbilt University', 'Health Sciences'],
-  // Audit 2026-11-07 additions (#1034, #1035).
-  [
-    'School of Environment and Science (Biomedical)|Griffith University',
-    'Biological & Biomedical Sciences',
-  ],
-  ['Institut Galien Paris-Saclay|Université Paris-Saclay', 'Chemistry'],
-  ['Urology|University of California, San Francisco', 'Health Sciences'],
-  ['Urology|Yale University', 'Health Sciences'],
-  // Audit 2026-11-08 (#1035): LPL is the AMU/CNRS phonetics and linguistics lab.
-  ['Laboratoire Parole et Langage (UMR 7309)|Aix-Marseille Université', 'Humanities'],
-  [
-    'Laboratory for Vascular Translational Science (Inserm U1148)|Université Paris Cité',
-    'Health Sciences',
-  ],
-  // Audit 2026-11-09 (#1036): IHE Delft coastal engineering, AUT built environment, Baker lipidomics.
-  [
-    'Department of Coastal and Urban Risk & Resilience|IHE Delft Institute for Water Education',
-    'Engineering',
-  ],
-  ['School of Future Environments|Auckland University of Technology', 'Engineering'],
-  // Owner session 2026-11-10 (#1034): ISIS neutron spectroscopy (condensed matter).
-  ['ISIS Neutron and Muon Source|Rutherford Appleton Laboratory', 'Physics & Astronomy'],
-  // Owner session 2026-11-10 (#1052): tourism studies, as at Ritsumeikan APU and Tokyo Metropolitan.
-  [
-    'Faculty of Creative Tourism and Intelligent Technologies|Macao University of Tourism',
-    'Social & Behavioral Sciences',
-  ],
-  [
-    'Metabolomics Laboratory|Baker Heart and Diabetes Institute',
-    'Biological & Biomedical Sciences',
-  ],
-  // Cal Poly Pomona's Technology and Operations Department (College of Business Administration).
-  [
-    'Technology and Operations|California State Polytechnic University, Pomona',
-    'Business & Economics',
-  ],
-  // UiT Narvik building, energy and materials technology (civil/structural engineering).
-  [
-    'Department of Building, Energy and Material Technology|UiT The Arctic University of Norway',
-    'Engineering',
-  ],
-  // Polish literature (philology institute name carries no field keyword).
-  ['Institute of Polish Philology|University of Wrocław', 'Humanities'],
-  // UT Austin's political science department is named Government.
-  ['Department of Government|The University of Texas at Austin', 'Social & Behavioral Sciences'],
-  // HKUST's social-science division (political science appointment).
-  [
-    'Division of Social Science|Hong Kong University of Science and Technology',
-    'Social & Behavioral Sciences',
-  ],
-  // San Jose State speech-language pathology.
-  ['Communicative Disorders & Sciences|San Jose State University', 'Health Sciences'],
-  // TU Dresden Chair of Robotics (Faculty of Electrical and Computer Engineering).
-  ['Institute of Automation Technology (Chair of Robotics)|TU Dresden', 'Engineering'],
-  // Sorbonne Paris Nord LSPM plasma process engineering.
-  ['LSPM (Plasma and Multiphase Processes, 3PE)|Université Sorbonne Paris Nord', 'Engineering'],
-  // Charles Sturt podiatry (School of Allied Health, Exercise and Sports Sciences).
-  ['Podiatry|Charles Sturt University', 'Health Sciences'],
-  // Sorbonne's applied-mathematics laboratory (the lab name carries no field keyword).
-  ['Laboratoire Jacques-Louis Lions|Sorbonne Université', 'Mathematics'],
-  // UiT fishery college; this appointment is in environmental and resource economics.
-  [
-    'Norwegian College of Fishery Science|UiT The Arctic University of Norway',
-    'Business & Economics',
-  ],
-  // IPPT PAN computational biophysics and soft-matter department.
-  [
-    'Department of Biosystems and Soft Matter|Institute of Fundamental Technological Research, Polish Academy of Sciences',
-    'Physics & Astronomy',
-  ],
-  // Gachon's Bio-Nano Technology department; this member works in chemical engineering and materials.
-  ['Department of Bio-Nano Technology|Gachon University', 'Engineering'],
-  // UWA School of Social Sciences; this member works in public policy and public administration.
-  ['School of Social Sciences|The University of Western Australia', 'Social & Behavioral Sciences'],
-  // RMIT's School of Science; this member works in molecular microbiology and the gut microbiome.
-  ['School of Science|RMIT University', 'Biological & Biomedical Sciences'],
-  // Fayetteville State's combined department; this member works in geospatial science and remote sensing.
-  [
-    'Department of Intelligence Studies, Geospatial Science, Political Science and History|Fayetteville State University',
-    'Earth & Environmental Sciences',
-  ],
-  // Malmö's Department of Urban Studies (urban development, housing policy).
-  ['Department of Urban Studies|Malmö University', 'Social & Behavioral Sciences'],
-  // NYCU's semiconductor college; 2D semiconductor materials and devices.
-  [
-    'International College of Semiconductor Technology|National Yang Ming Chiao Tung University',
-    'Engineering',
-  ],
-  // Polish Academy of Sciences low-temperature institute: superconductivity and magnetism.
-  [
-    'Division of Magnetic Research|Institute of Low Temperature and Structure Research, Polish Academy of Sciences',
-    'Physics & Astronomy',
-  ],
-  // SIT's ICT cluster (cybersecurity, networking); the cluster name has no field keyword.
-  [
-    'Infocomm Technology Cluster|Singapore Institute of Technology',
-    'Computer & Information Sciences',
-  ],
-  // SIT's aviation and aircraft-structures faculty sit in the Business, Communication and Design cluster.
-  ['Business, Communication and Design Cluster|Singapore Institute of Technology', 'Engineering'],
-  // York's interdisciplinary Social Science department (international development studies).
-  ['Social Science|York University', 'Social & Behavioral Sciences'],
-  // Asian American and critical refugee studies (ethnic studies).
-  ['Critical Race and Ethnicity Studies|Augsburg University', 'Social & Behavioral Sciences'],
-  // Quantity surveying and construction project management.
-  ['School of Built Environment|Massey University', 'Engineering'],
-  // Spintronics and magnetic memory devices; the center name has no field keyword.
-  ['Center for Innovative Integrated Electronic Systems|Tohoku University', 'Engineering'],
-  // Speech technology (text-to-speech for low-resource languages); campus name has no field keyword.
-  ['Campus Fryslân|University of Groningen', 'Computer & Information Sciences'],
-  // Leukaemia biology group (RNA-binding proteins); the institute name has no field keyword.
-  ['Barts Cancer Institute|Queen Mary University of London', 'Biological & Biomedical Sciences'],
-  // Speech-language pathology (communication disorders) is a health discipline.
-  ['Speech, Language, and Hearing Sciences|San Diego State University', 'Health Sciences'],
-  // French department name (entrepreneurship and innovation) carries no English field keyword.
-  ["Département d'entrepreneuriat et innovation|HEC Montréal", 'Business & Economics'],
-  // Computational number theory and cryptography; the Augustana unit name is generic.
-  ['Augustana Faculty - Sciences|University of Alberta', 'Mathematics'],
-  // Surrey's vision/speech/signal-processing centre; Lecturer in People-centred AI.
-  [
-    'Centre for Vision, Speech and Signal Processing|University of Surrey',
-    'Computer & Information Sciences',
-  ],
-  // Optical/laser physics and spectroscopy work (nanoparticle thermometry, molecular
-  // spectroscopy); the group name alone carries no field keyword.
-  [
-    'Remote Sensing Group, Physical Measurement Laboratory|National Institute of Standards and Technology',
-    'Physics & Astronomy',
-  ],
-  // Computational condensed-matter physics (PhD in Physics, ETH Zurich); the directorate name
-  // alone carries no field keyword.
-  [
-    'Physical and Computational Sciences Directorate|Pacific Northwest National Laboratory',
-    'Physics & Astronomy',
-  ],
-  // Aerospace-engineering PhD applied to offshore wind turbine CFD; the center name alone
-  // carries no field keyword.
-  [
-    'Center for Energy Conversion and Storage Systems|National Laboratory of the Rockies',
-    'Engineering',
-  ],
-  // Social epidemiologist; the NIH intramural program name alone carries no field keyword.
-  ['NIH Intramural Research Program|National Institute of Nursing Research', 'Health Sciences'],
-  // Astrophysicist (galaxy formation, cosmological simulations) stationed at NASA Goddard; the
-  // consortium/center name alone carries no field keyword.
-  [
-    'CRESST II, stationed at NASA Goddard Space Flight Center|University of Maryland, Baltimore County',
-    'Physics & Astronomy',
-  ],
-  // Electrical-engineering PhD, power-systems modeling and grid optimization; the group name
-  // alone carries no field keyword.
-  ['Grid and Electricity Infrastructure|Oak Ridge National Laboratory', 'Engineering'],
-  // Planetary geochemistry (icy worlds, clathrate hydrates, astrobiology); the group name alone
-  // carries no field keyword.
-  [
-    'Planetary Science, Laboratory Studies Group|NASA Jet Propulsion Laboratory',
-    'Earth & Environmental Sciences',
-  ],
-  // Atomic/trapped-ion physicist (PhD Physics, Georgia Tech); the group name alone carries no
-  // field keyword.
-  ['Atomic Clock Technology Group|NASA Jet Propulsion Laboratory', 'Physics & Astronomy'],
-  // Synchrotron X-ray physicist (PhD Physics, National University of Singapore); the beamline
-  // name alone carries no field keyword.
-  [
-    'HEX Beamline, National Synchrotron Light Source II|Brookhaven National Laboratory',
-    'Physics & Astronomy',
-  ],
-  ["École d'actuariat|Université Laval", 'Mathematics'],
-  ['E.T.S.I. Aeronáutica y del Espacio|Universidad Politécnica de Madrid', 'Engineering'],
-  ['Accelerator Directorate|SLAC National Accelerator Laboratory', 'Physics & Astronomy'],
-  [
-    'Direction Europe et International|CNRS (Centre National de la Recherche Scientifique)',
-    'Biological & Biomedical Sciences',
-  ],
-  [
-    "Centre de Recherche sur l'Inflammation|CNRS (Centre National de la Recherche Scientifique)",
-    'Biological & Biomedical Sciences',
-  ],
-  [
-    "Institut de Biosciences et Biotechnologies d'Aix-Marseille|CNRS (Centre National de la Recherche Scientifique)",
-    'Biological & Biomedical Sciences',
-  ],
-  [
-    "Centre d'Immunologie de Marseille-Luminy (CIML)|CNRS (Centre National de la Recherche Scientifique)",
-    'Biological & Biomedical Sciences',
-  ],
-  ['Faculté de Santé|Université Paris Cité', 'Health Sciences'],
-  ['Faculty of Science and Technology|Middlesex University', 'Computer & Information Sciences'],
-  [
-    'Istituto per le Applicazioni del Calcolo "Mauro Picone"|National Research Council of Italy',
-    'Mathematics',
-  ],
-  ['HAMK Bio|Häme University of Applied Sciences', 'Agricultural & Natural Resource Sciences'],
-  ['Information Studies|University of California, Los Angeles', 'Education'],
-  // These new research appointments have department or center names whose disciplinary home
-  // is clearer from their official university context than from the generic words alone.
-  ['Anesthesia|Indiana University School of Medicine', 'Health Sciences'],
-  [
-    'Biostatistics and Health Data Science|Indiana University School of Medicine',
-    'Statistics & Data Science',
-  ],
-  ['National Center for Asphalt Technology|Auburn University', 'Engineering'],
-  // Photonics/microtechnology research department; neither "microtechnology" nor "nanoscience"
-  // matches the Engineering regex's "nanotechnology" keyword.
-  [
-    'Department of Microtechnology and Nanoscience (MC2)|Chalmers University of Technology',
-    'Engineering',
-  ],
-  // Digital-communication-engineering appointment; "Mathematics" in the department's combined
-  // name would otherwise win the Mathematics keyword match ahead of Engineering.
-  ['Design Engineering and Mathematics|Middlesex University', 'Engineering'],
-  // Computational-neuroscience research center; no Biological & Biomedical Sciences keyword in
-  // the center's own name, so it would otherwise fall through to Others.
-  [
-    'Center for Brain, Mind and KANSEI Sciences Research|Hiroshima University',
-    'Biological & Biomedical Sciences',
-  ],
-  // Generic Speech-Language-Hearing-style department name, but this specific appointment's
-  // primary focus (per its own official listing) is multilingual/English education.
-  [
-    'Linguistics and Communication Disorders|Queens College, City University of New York',
-    'Education',
-  ],
-  // English, writing, and TESOL faculty; the bare "communication" keyword would otherwise send it to
-  // Social & Behavioral Sciences.
-  ['Humanities and Communication|Embry-Riddle Aeronautical University', 'Humanities'],
-  // Contains "History", which would otherwise be caught by the Humanities rule below before ever
-  // reaching Arts & Design's own keywords.
-  ['History of Art and Visual Culture|California College of the Arts', 'Arts & Design'],
-  // Combined department, but her own title ("Assistant Professor of Statistics") and research
-  // (optimization, statistical learning) are statistics, not mathematics — the generic
-  // Mathematics rule would otherwise win since it's checked first.
-  ['Mathematics and Statistics|South Dakota State University', 'Statistics & Data Science'],
-  // Combined department, but her research areas (Statistical Geometry, Experimental Design,
-  // Causal Inference) are statistics, not mathematics — the generic Mathematics rule would
-  // otherwise win since it's checked first.
-  [
-    'Department of Mathematics and Statistics|University of Saskatchewan',
-    'Statistics & Data Science',
-  ],
-  // "Great Texts Program" is Baylor Honors College's great-books curriculum — the department
-  // string alone gives no field signal, but Jonathan Tran's own title ("Associate Professor of
-  // Theology in the Great Texts Program") and George W. Baines Chair of Religion put him
-  // squarely in Humanities.
-  ['Great Texts Program|Baylor University', 'Humanities'],
-  // Physics department whose combined name contains "Materials Science", which the Engineering
-  // rule would otherwise catch before Physics & Astronomy.
-  ['Physics and Materials Science|University of Memphis', 'Physics & Astronomy'],
-  // Contains "linguistics", which the Humanities rule below would otherwise catch — but this
-  // program trains language teachers inside Teachers College, a graduate school of education,
-  // not an arts-and-sciences linguistics department. School/unit context wins over the string.
-  ['Applied Linguistics and TESOL|Columbia University', 'Education'],
-  // Cornell's own description leads with "the home for instruction in the languages, literatures,
-  // religions, cultures, and intellectual histories of Asian societies" — humanities-flavored
-  // language/literature instruction, even though the department also has social-science range.
-  // Doesn't match any FIELD_RULES keyword on its own ("Asian Studies" isn't "languages" or
-  // "literature" verbatim), so needs an explicit override rather than a stretched regex.
-  ['Asian Studies|Cornell University', 'Humanities'],
-  // Yale's Vietnamese-language lector position is administratively housed in this area-studies
-  // council (Vietnamese has no dedicated department at Yale), but the role itself is language and
-  // literature instruction — Humanities by function, not by the council's own name.
-  ['Council on Southeast Asia Studies|Yale University', 'Humanities'],
-  // The Vietnam Center and Sam Johnson Vietnam Archive is an interdisciplinary research center;
-  // this historian's appointment and research focus belong with the Humanities bucket.
-  ['Vietnam Center and Sam Johnson Vietnam Archive|Texas Tech University', 'Humanities'],
-  // "Mathematical" would otherwise win the Mathematics rule before Engineering, but this
-  // appointment sits in Shizuoka's Faculty of Engineering (communications / systems).
-  ['Department of Mathematical and Systems Engineering|Shizuoka University', 'Engineering'],
-  // Tsukuba's policy and planning sciences department; this member works in queueing theory
-  // and operations research.
-  ['Department of Policy and Planning Sciences|University of Tsukuba', 'Statistics & Data Science'],
-  // The executive-dean office is the administrative home of a mathematician whose research
-  // areas are fractional calculus, stochastic processes, and financial mathematics.
-  ['Office of the Executive Dean, Science|Queensland University of Technology', 'Mathematics'],
-  // Shantou's Institute of Marine Sciences appointment is an aquaculture/fish-health position.
-  ['Institute of Marine Sciences|Shantou University', 'Agricultural & Natural Resource Sciences'],
-  // JAIST Knowledge Science houses this materials-informatics / data-driven-AI appointment;
-  // the school name itself has no computing keyword.
-  [
-    'School of Knowledge Science|Japan Advanced Institute of Science and Technology',
-    'Computer & Information Sciences',
-  ],
-  // JAIST's research area for reasoning, knowledge fusion, and data clustering.
-  [
-    'Co-creative Intelligence Research Area|Japan Advanced Institute of Science and Technology',
-    'Computer & Information Sciences',
-  ],
-  // Osaka SANKEN lab is statistical causal inference / ML; the institute name would otherwise
-  // fall through as Others.
-  [
-    'SANKEN, Department of Reasoning for Intelligence|Osaka University',
-    'Computer & Information Sciences',
-  ],
-  // Generic interdisciplinary-institute name gives no field signal, but Le Bin Ho's own research
-  // (quantum information, open quantum systems) is squarely Physics & Astronomy.
-  [
-    'Frontier Research Institute for Interdisciplinary Sciences|Tohoku University',
-    'Physics & Astronomy',
-  ],
-  // Program name reads more clinical than agricultural, but Thu Dung Doan's own research
-  // (livestock vaccine development) is animal science, which already buckets under Agricultural
-  // & Natural Resource Sciences elsewhere in this taxonomy.
-  [
-    'International Degree Program in Animal Vaccine Technology|National Pingtung University of Science and Technology',
-    'Agricultural & Natural Resource Sciences',
-  ],
-  // "Administrative Studies" alone reads as public administration, but Phuong-Anh Nguyen's own
-  // title and research (Finance) put her in York's business school.
-  ['School of Administrative Studies|York University', 'Business & Economics'],
-  // INSEAD is a business school; "Strategy" alone has no business keyword.
-  ['Strategy|INSEAD', 'Business & Economics'],
-  // LISN (Laboratoire Interdisciplinaire des Sciences du Numerique) is Paris-Saclay's digital
-  // sciences lab; the acronym alone has no computing keyword.
-  ['LISN/CNRS|Université Paris-Saclay', 'Computer & Information Sciences'],
-  // ETIS (Équipes Traitement de l'Information et Systèmes) is CY Cergy Paris's information processing / CS lab.
-  ['ETIS Laboratory|CY Cergy Paris Université', 'Computer & Information Sciences'],
-  // ISMO (Institut des Sciences Moléculaires d'Orsay) is a joint CNRS / Université Paris-Saclay molecular physics and chemistry lab.
-  [
-    "Institut des Sciences Moléculaires d'Orsay (ISMO) / Université Paris-Saclay|CNRS (Centre National de la Recherche Scientifique)",
-    'Physics & Astronomy',
-  ],
-  // NRC Automotive and Surface Transportation Research Centre is materials and automotive engineering.
-  [
-    'Automotive and Surface Transportation Research Centre|National Research Council Canada',
-    'Engineering',
-  ],
-  // Bare "Social Sciences" gives no field signal, but Van Tho Tran's own research (international
-  // and development economics) is Business & Economics.
-  ['Social Sciences|Waseda University', 'Business & Economics'],
-  // Khanh Duy Trinh is in the Global Center for Science and Engineering; his research is probability theory/mathematics.
-  ['Global Center for Science and Engineering|Waseda University', 'Mathematics'],
-  // Department name gives no field signal, but Hieu T. Nguyen's own research (IoT, wireless
-  // communications, MIMO) is electrical/communications engineering.
-  ['Department of Science and Industry Systems|University of South-Eastern Norway', 'Engineering'],
-  ['Department of Spatial Planning|TU Dortmund University', 'Earth & Environmental Sciences'],
-  // "Clinical Science" is this medical school's generic department name for all its physician
-  // faculty regardless of specialty; the university name itself (School of Medicine) is the
-  // actual field signal, not the bare department string.
-  ['Clinical Science|Kaiser Permanente Bernard J. Tyson School of Medicine', 'Health Sciences'],
-  // Xavier's College of Pharmacy department; "Clinical and Administrative Sciences" alone has no
-  // pharmacy keyword, but both faculty here are pharmacists by research area.
-  ['Clinical and Administrative Sciences|Xavier University of Louisiana', 'Health Sciences'],
-  ['Development Policy|KDI School of Public Policy and Management', 'Business & Economics'],
-  // Nhung Nghiem's appointment is administratively housed in a genomics department, but her own
-  // title ("Associate Professor of Health Economics") and research (health economics, public
-  // health modelling) are Business & Economics, not biology.
-  [
-    'Department of Genome Sciences, John Curtin School of Medical Research|Australian National University',
-    'Business & Economics',
-  ],
-  // SnT (Interdisciplinary Centre for Security, Reliability and Trust) is Luxembourg's computer science/cybersecurity research centre.
-  [
-    'Interdisciplinary Centre for Security, Reliability and Trust|University of Luxembourg',
-    'Computer & Information Sciences',
-  ],
-  ['Laboratory for Energy Systems Analysis|Paul Scherrer Institute', 'Engineering'],
-  ['School of Aviation|Massey University', 'Engineering'],
-  [
-    'Faculty of Humanities and Social Sciences|University of Tsukuba',
-    'Social & Behavioral Sciences',
-  ],
-  [
-    'College of Asia Pacific Studies|Ritsumeikan Asia Pacific University',
-    'Social & Behavioral Sciences',
-  ],
-  [
-    'UMR Agroécologie|INRAE (Institut National de Recherche pour l\u0027Agriculture, l\u0027Alimentation et l\u0027Environnement)',
-    'Agricultural & Natural Resource Sciences',
-  ],
-  [
-    'Department of Nematology|University of California, Riverside',
-    'Agricultural & Natural Resource Sciences',
-  ],
-  ['Centre RAPSODEE|IMT Mines Albi', 'Engineering'],
-  [
-    'CSIRO Manufacturing|CSIRO (Commonwealth Scientific and Industrial Research Organisation)',
-    'Engineering',
-  ],
-  ['Data61, Quantum Systems Team|CSIRO', 'Computer & Information Sciences'],
-  ['Data61, Cyber Security and Privacy|CSIRO', 'Computer & Information Sciences'],
-  ['Data61, Privacy Technology Group|CSIRO', 'Computer & Information Sciences'],
-  ['Center for Low-temperature Plasma Sciences|Nagoya University', 'Physics & Astronomy'],
-  [
-    'Institut des Sciences Moléculaires|CNRS (Centre National de la Recherche Scientifique)',
-    'Chemistry',
-  ],
-  ['Lurie Family Imaging Center|Dana-Farber Cancer Institute', 'Health Sciences'],
-  ['Institut des Sciences de la Terre|Université Grenoble Alpes', 'Earth & Environmental Sciences'],
-  [
-    'Structural Studies Division|MRC Laboratory of Molecular Biology',
-    'Biological & Biomedical Sciences',
-  ],
-  ['Nishina Center for Accelerator-Based Science|RIKEN', 'Physics & Astronomy'],
-  [
-    'Centre for Atom Optics and Ultrafast Spectroscopy|Swinburne University of Technology',
-    'Physics & Astronomy',
-  ],
-  ['Optical Sciences Centre|Swinburne University of Technology', 'Physics & Astronomy'],
-  [
-    'Light-Matter Interactions for Quantum Technologies Unit|Okinawa Institute of Science and Technology',
-    'Physics & Astronomy',
-  ],
-  [
-    'National Center for Computational Sciences|Oak Ridge National Laboratory',
-    'Computer & Information Sciences',
-  ],
-  [
-    'Centre d\u0027Études Spatiales de la Biosphère|CNRS (Centre National de la Recherche Scientifique)',
-    'Earth & Environmental Sciences',
-  ],
-  ['WMG|University of Warwick', 'Engineering'],
-  ['Laboratoire de Mécanique, Multiphysique, Multiéchelle|Centrale Lille Institut', 'Engineering'],
-  [
-    'Laboratoire Modélisation et Simulation Multi Echelle|Université Paris-Est Créteil',
-    'Engineering',
-  ],
-  ['LIST3N|Université de Technologie de Troyes', 'Engineering'],
-  ['FEMTO-ST Institute|Supmicrotech-ENSMM', 'Engineering'],
-  ['Space Vehicles Directorate|Air Force Research Laboratory', 'Engineering'],
-  ['Département de Pathologie|Université Paris-Est Créteil', 'Health Sciences'],
-  ['Division of Infectious Diseases|University of Pittsburgh', 'Health Sciences'],
-  ['Service de Pathologie|Université Paris Cité', 'Health Sciences'],
-  ['Division of Cardiology|McGill University', 'Health Sciences'],
-  ['Service de Rhumatologie|Aix-Marseille Université', 'Health Sciences'],
-  ['Centre de Recherche en Épidémiologie et Statistiques|Université Paris Cité', 'Health Sciences'],
-  ['Département de Pédiatrie|Université de Montréal', 'Health Sciences'],
-  ['Division of Cardiology|University of California, San Francisco', 'Health Sciences'],
-  ['Laboratoire ITODYS|Université Paris Cité', 'Chemistry'],
-  ['Laboratoire MIVEGEC|Institut de Recherche pour le Développement', 'Health Sciences'],
-  ['Institute for Virology|University of Duisburg-Essen', 'Health Sciences'],
-  ['School of Mathematics and Statistics|The University of Sydney', 'Statistics & Data Science'],
-  [
-    'Department of Animal and Aquatic Sciences|Chiang Mai University',
-    'Agricultural & Natural Resource Sciences',
-  ],
-  [
-    'Educational Technology Lab|German Research Center for Artificial Intelligence',
-    'Computer & Information Sciences',
-  ],
-  [
-    'Institute of Chemistry for Life and Health Sciences (Chimie ParisTech - PSL)|CNRS (Centre National de la Recherche Scientifique)',
-    'Chemistry',
-  ],
-  [
-    'Biochimie et Physiologie Moléculaire des Plantes (BPMP)|CNRS (Centre National de la Recherche Scientifique)',
-    'Biological & Biomedical Sciences',
-  ],
-  [
-    'Water Resources Management Group|Wageningen University & Research',
-    'Earth & Environmental Sciences',
-  ],
-  [
-    'Plant Pathology and Host Plant Resistance Group|International Rice Research Institute',
-    'Agricultural & Natural Resource Sciences',
-  ],
-  ['Center for Computational Sciences|University of Tsukuba', 'Earth & Environmental Sciences'],
-  [
-    'Laboratoire d\u0027Optique Appliquée (LOA)|CNRS (Centre National de la Recherche Scientifique)',
-    'Physics & Astronomy',
-  ],
-  [
-    'Laboratoire de Physique Théorique|CNRS (Centre National de la Recherche Scientifique)',
-    'Physics & Astronomy',
-  ],
-  [
-    'UMR TETIS|INRAE (Institut National de Recherche pour l\u0027Agriculture, l\u0027Alimentation et l\u0027Environnement)',
-    'Earth & Environmental Sciences',
-  ],
-  [
-    'Centre de radiofréquences, optique et micro-nanoélectronique des Alpes (CROMA)|Institut polytechnique de Grenoble',
-    'Engineering',
-  ],
-  [
-    'Département de chirurgie, Faculté de médecine et des sciences de la santé|Université de Sherbrooke',
-    'Health Sciences',
-  ],
-  [
-    'Center for Oncological Research (CORE) & Antwerp University Hospital (UZA)|University of Antwerp',
-    'Health Sciences',
-  ],
-  ['Department of Virology II|National Institute of Infectious Diseases', 'Health Sciences'],
-  ['Department of Virology II|Japan Institute for Health Security (JIHS)', 'Health Sciences'],
-  [
-    'Department of Medical and Surgical Gynecology, Mayo Clinic Florida|Mayo Clinic Alix School of Medicine',
-    'Health Sciences',
-  ],
-  [
-    'Institute for Infocomm Research (I2R)|Agency for Science, Technology and Research',
-    'Computer & Information Sciences',
-  ],
-  [
-    'Institute of Sustainability for Chemicals, Energy and Environment (ISCE2)|Agency for Science, Technology and Research',
-    'Chemistry',
-  ],
-  [
-    'School of Graduate Studies, College of Aviation|Embry-Riddle Aeronautical University',
-    'Engineering',
-  ],
-  ['Department of Writing, Rhetoric, and Cultures|Michigan State University', 'Humanities'],
-  ['Department of Physiology, Cochin Hospital|Université Paris Cité', 'Health Sciences'],
-  [
-    "Laboratoire d'Imagerie Biomédicale (LIB)|Inserm (Institut National de la Santé et de la Recherche Médicale)",
-    'Biological & Biomedical Sciences',
-  ],
-  [
-    "MaIAGE (Mathématiques et Informatique Appliquées du Génome à l'Environnement)|INRAE (Institut National de Recherche pour l'Agriculture, l'Alimentation et l'Environnement)",
-    'Mathematics',
-  ],
-  ['Wyant College of Optical Sciences|University of Arizona', 'Physics & Astronomy'],
-  ['Chemical Sciences Division|National Institute of Standards and Technology', 'Chemistry'],
-  ['Laboratoire Navier|École des Ponts ParisTech', 'Engineering'],
-  ['Laboratoire Vibrations Acoustique|INSA Lyon', 'Engineering'],
-  [
-    "CEA Tech / LITEN|Commissariat à l'Énergie Atomique et aux Énergies Alternatives",
-    'Engineering',
-  ],
-  [
-    'Environmental Engineering and Management, Department of Water Resources and Environmental Engineering|Asian Institute of Technology',
-    'Earth & Environmental Sciences',
-  ],
-  [
-    "Département d'études urbaines et touristiques|Université du Québec à Montréal",
-    'Earth & Environmental Sciences',
-  ],
-  [
-    'Laboratoire Interuniversitaire des Systèmes Atmosphériques (LISA)|Université Paris-Est Créteil',
-    'Physics & Astronomy',
-  ],
-  [
-    'Department of Animal and Aquacultural Sciences, Faculty of Biosciences|Norwegian University of Life Sciences',
-    'Agricultural & Natural Resource Sciences',
-  ],
-  [
-    'Laboratoire Auscultation et Modélisation des Structures (LAMES), Département Matériaux et Structures (MAST)|Université Gustave Eiffel',
-    'Engineering',
-  ],
-  [
-    'Laboratoire des Matériaux Composites pour la Construction (LMC2)|Université Claude Bernard Lyon 1',
-    'Engineering',
-  ],
-  [
-    'Interdisciplinary Centre for Security, Reliability and Trust (SnT)|University of Luxembourg',
-    'Computer & Information Sciences',
-  ],
-  [
-    'Institute of Software Technology|Graz University of Technology',
-    'Computer & Information Sciences',
-  ],
-  [
-    'Institute of Strategic Planning and Policy Studies|University of the Philippines Los Baños',
-    'Law & Public Affairs',
-  ],
-  ['Automation & Control Institute (ACIN)|TU Wien', 'Engineering'],
-  ['Faculty of Social Sciences|HSE University', 'Social & Behavioral Sciences'],
-  [
-    'Department of Engineering Technology and Construction Management|University of North Carolina at Charlotte',
-    'Engineering',
-  ],
-  ["Laboratoire Plasma et Conversion d'Énergie (LAPLACE), ENSEEIHT|Toulouse INP", 'Engineering'],
-  [
-    "Service d'Ophtalmologie, CHU Amiens-Picardie|Université de Picardie Jules Verne",
-    'Health Sciences',
-  ],
-  ['Center for Advanced Intelligence Project (AIP)|RIKEN', 'Computer & Information Sciences'],
-  ['Research Centre for Global Learning|Coventry University', 'Education'],
-  [
-    'Department of Asian and North African Studies|Ca\u0027 Foscari University of Venice',
-    'Humanities',
-  ],
-  [
-    'Beckman Institute for Advanced Science and Technology, Illinois Polymer Maker Lab|University of Illinois Urbana-Champaign',
-    'Chemistry',
-  ],
-  [
-    'Laboratoire Auscultation, Modélisation, Expérimentation des Infrastructures de Transport (LAMES), Département Matériaux et Structures (MAST)|Université Gustave Eiffel',
-    'Engineering',
-  ],
-  [
-    'Laboratoire de Conception, Optimisation et Modélisation des Systèmes (LCOMS)|Université de Lorraine',
-    'Computer & Information Sciences',
-  ],
-  ['Laboratoire des Technologies Innovantes|Université de Picardie Jules Verne', 'Engineering'],
-  [
-    "Laboratoire d'Études et de Recherche sur le Matériau Bois|Université de Lorraine",
-    'Engineering',
-  ],
-  ['Institute of Scientific and Industrial Research|Osaka University', 'Engineering'],
-  ["Département d'anglais|Université de Tours", 'Humanities'],
-  ['Laboratoire HeRMA|Université de Poitiers', 'Humanities'],
-  ['Department of Tourism Science|Tokyo Metropolitan University', 'Social & Behavioral Sciences'],
-  // vp-3311, tourism studies.
-  [
-    'Faculty of Arts and Social Sciences|Universiti Brunei Darussalam',
-    'Social & Behavioral Sciences',
-  ],
-  ['Global Affairs|George Mason University Korea', 'Social & Behavioral Sciences'],
-  [
-    'African American and African Studies|The Ohio State University',
-    'Social & Behavioral Sciences',
-  ],
-  ['Counseling|University of Nebraska at Omaha', 'Education'],
-  [
-    'College of Sustainability and Tourism|Ritsumeikan Asia Pacific University',
-    'Social & Behavioral Sciences',
-  ],
-  [
-    'Bioinformatics Center, Institute for Chemical Research|Kyoto University',
-    'Computer & Information Sciences',
-  ],
-  ['Institute for Core Education|Chiba University of Commerce', 'Business & Economics'],
-  [
-    'Department of Agro-environmental Sciences|Kyushu University',
-    'Agricultural & Natural Resource Sciences',
-  ],
-  ['Institute of Humanities and Social Sciences|University of Tsukuba', 'Business & Economics'],
-  ['GIPSA-lab (UMR 5216), Phonetics|Université Grenoble Alpes', 'Humanities'],
-  ['Département de Médecine Générale|Nantes Université', 'Health Sciences'],
-  [
-    'School of Science, Technology and Engineering, Organic Chemistry|University of the Sunshine Coast',
-    'Chemistry',
-  ],
-  [
-    'School of Science, Technology and Engineering, Genetics|University of the Sunshine Coast',
-    'Biological & Biomedical Sciences',
-  ],
-  // Philosopher of science and neuroethicist (PhD in Philosophy); the bioethics center name alone
-  // carries no field keyword.
-  ['Center for Bioethics and Social Justice|Michigan State University', 'Humanities'],
-  // ANU's combined School of Medicine and Psychology; this member is a social/health psychologist.
-  [
-    'School of Medicine and Psychology|Australian National University',
-    'Social & Behavioral Sciences',
-  ],
-  ['Foundational Medical Studies|Oakland University', 'Health Sciences'],
-  ['Periodontics|University of Texas Health Science Center at San Antonio', 'Health Sciences'],
-  [
-    'Occupational Science and Occupational Therapy|University of Southern California',
-    'Health Sciences',
-  ],
-  ['French and Italian|Northwestern University', 'Humanities'],
-  ['Clinical and Administrative Sciences|California Northstate University', 'Health Sciences'],
-  ['Otolaryngology|Baylor College of Medicine', 'Health Sciences'],
-  [
-    'Singapore Institute of Manufacturing Technology (SIMTech)|Agency for Science, Technology and Research',
-    'Engineering',
-  ],
-  ['IUT de Colmar; CREGO — CERMAB|University of Haute-Alsace', 'Business & Economics'],
-  ["UFR de Lettres; Grammatica|Université d'Artois", 'Humanities'],
-  [
-    'Paul Painlevé Laboratory — Numerical Analysis and Partial Differential Equations|University of Lille',
-    'Mathematics',
-  ],
-  [
-    "Department of Asia, Africa and the Mediterranean|University of Naples L'Orientale",
-    'Humanities',
-  ],
-  ['Institute of Creativity and Innovation|University for the Creative Arts', 'Arts & Design'],
-  [
-    'Department of Oil and Gas Field Development and Operation|Empress Catherine II Saint Petersburg Mining University',
-    'Engineering',
-  ],
-  [
-    'Department of Flight Navigation and Information-Measuring Complexes (305)|Moscow Aviation Institute',
-    'Engineering',
-  ],
-  [
-    'Institute of Innovation, Science and Sustainability|Federation University Australia',
-    'Business & Economics',
-  ],
-  ['R&D Disposal|Belgian Nuclear Research Centre (SCK CEN)', 'Engineering'],
-  [
-    'M2iSH, UMR 1071|Inserm (Institut National de la Santé et de la Recherche Médicale)',
-    'Biological & Biomedical Sciences',
-  ],
-  [
-    'Leukemia and Niche Dynamics, Institut Cochin|Inserm (Institut National de la Santé et de la Recherche Médicale)',
-    'Biological & Biomedical Sciences',
-  ],
-  [
-    'Laboratory of Pathogens and Host Immunity (LPHI), Mechanisms of Normal and Pathological Inflammation|CNRS (Centre National de la Recherche Scientifique)',
-    'Biological & Biomedical Sciences',
-  ],
-  [
-    "Soil–Plant–Atmosphere Interactions (ISPA), BIONET|INRAE (Institut National de Recherche pour l'Agriculture, l'Alimentation et l'Environnement)",
-    'Agricultural & Natural Resource Sciences',
-  ],
-  [
-    "Cryptography, De Vinci Research Center|École Supérieure d'Ingénieurs Léonard de Vinci",
-    'Computer & Information Sciences',
-  ],
-  ['Department of Peace Studies|Payap University', 'Social & Behavioral Sciences'],
-  ['Centre for Textile Science and Technology (2C2T)|University of Minho', 'Engineering'],
-  [
-    'Institut national supérieur du professorat et de l’éducation (INSPÉ)|Université de Picardie Jules Verne',
-    'Education',
-  ],
-  [
-    'DRIVE Laboratory — Mobilité, Énergie, Environnement et Propulsion|Université Bourgogne Europe',
-    'Engineering',
-  ],
-  ['Center for Glocal Strategy|Otaru University of Commerce', 'Business & Economics'],
-  [
-    'Institut de recherche en Langues et Littératures Européennes (ILLE)|University of Haute-Alsace',
-    'Humanities',
-  ],
-  [
-    'Thai Language Program, Faculty of Humanities and Social Sciences|Lampang Rajabhat University',
-    'Humanities',
-  ],
-  [
-    'Faculty of Natural Resource Sciences|University of Akureyri',
-    'Agricultural & Natural Resource Sciences',
-  ],
-  [
-    'Théories et pratiques de la conception architecturale urbaine|École nationale supérieure d’architecture de Versailles',
-    'Arts & Design',
-  ],
-  [
-    'Laboratoire de Modélisation et Simulation Multi Échelle (MSME), IUT de Marne-la-Vallée|Université Gustave Eiffel',
-    'Engineering',
-  ],
-  [
-    'Laboratoire d’Électrotechnique et d’Électronique de Puissance de Lille (L2EP), Équipe Commande|Arts et Métiers Institute of Technology',
-    'Engineering',
-  ],
-  [
-    'EPN 10 Comptabilité Contrôle Audit, LIRSA|Conservatoire National des Arts et Métiers',
-    'Business & Economics',
-  ],
-  [
-    'Géographie, Laboratoire TREE (UMR 6031)|Université de Pau et des Pays de l’Adour',
-    'Earth & Environmental Sciences',
-  ],
-  [
-    'Psychologie clinique et psychopathologie, UMR-S 1077 NIMH|Université de Caen Normandie',
-    'Social & Behavioral Sciences',
-  ],
-  [
-    'UFR Sciences du Langage, de l’Homme et de la Société (SLHS), ELLIADD, Discours, Dispositifs, Sociétés|Université Marie et Louis Pasteur',
-    'Humanities',
-  ],
-  ['IGR-IAE Rennes, CREM (UMR CNRS 6211)|Université de Rennes', 'Business & Economics'],
-  [
-    'École d’histoire de la Sorbonne (UFR 09), Institut d’Histoire Moderne et Contemporaine (IHMC, UMR 8066)|Université Paris 1 Panthéon-Sorbonne',
-    'Humanities',
-  ],
-  [
-    'École d’Urbanisme de Paris, Lab’URBA|Université Gustave Eiffel',
-    'Social & Behavioral Sciences',
-  ],
-  [
-    'École d’économie de la Sorbonne, Centre d’économie de la Sorbonne (CES, UMR 8174)|Université Paris 1 Panthéon-Sorbonne',
-    'Business & Economics',
-  ],
-  [
-    'Département de Lettres, Faculté des lettres, langues et sciences humaines; Lettres, Idées, Savoirs (LIS)|Université Paris-Est Créteil',
-    'Humanities',
-  ],
-  ['Faculté de droit|Paris-Panthéon-Assas University', 'Law & Public Affairs'],
-  [
-    'Centre de Recherche Droit Dauphine (CR2D), École Droit Dauphine|Université Paris Dauphine - PSL',
-    'Law & Public Affairs',
-  ],
-  [
-    'Faculté de Droit et des sciences économiques, Centre de droit économique et du développement Yves Serra (CDED YS)|Université de Perpignan Via Domitia',
-    'Law & Public Affairs',
-  ],
-  [
-    'IUT de Villetaneuse; Laboratoire de Traitement et de Transport de l’Information (L2TI), Institut Galilée|Université Sorbonne Paris Nord',
-    'Engineering',
-  ],
-  [
-    'Éco-anthropologie (UMR 7206), Anthropologie génétique|CNRS (Centre National de la Recherche Scientifique)',
-    'Biological & Biomedical Sciences',
-  ],
-  [
-    'Algorithmic Foundations and Cryptography|CISPA Helmholtz Center for Information Security',
-    'Computer & Information Sciences',
-  ],
-  ["Faculté de droit et science politique, GREDEG|Université Côte d'Azur", 'Law & Public Affairs'],
-  ['UFR SITEC, LEME — Energy Science and Technology|Université Paris Nanterre', 'Engineering'],
-  [
-    'Sciences économiques, sociales et de gestion, AgroToulouse (ENSAT)|Toulouse INP',
-    'Agricultural & Natural Resource Sciences',
-  ],
-  ['Department of Nephrology and Hypertension|University of Bern', 'Health Sciences'],
-  [
-    "Centre International de Recherche sur l'Environnement et le Développement (CIRED)|CNRS (Centre National de la Recherche Scientifique)",
-    'Business & Economics',
-  ],
-  ['Montreal Clinical Research Institute (IRCM)|Université de Montréal', 'Health Sciences'],
-  [
-    'Electricity Infrastructure and Buildings Division|Pacific Northwest National Laboratory',
-    'Engineering',
-  ],
-  ['Department of Otolaryngology|University of Miami', 'Health Sciences'],
-]);
+const FIELD_OVERRIDES = new Map<string, string>(Object.entries(fieldOverridesJson));
 
 // Buckets granular `department` values into the broad fields above. Order matters, and is not
 // simply alphabetical or "science before non-science": each rule is placed to win a specific
@@ -2185,9 +1334,7 @@ function matchesRelationshipScope(
   database?: RelationshipDatabase,
 ): boolean {
   if (!database) return false;
-  const connected = database.relationships.filter(
-    (relationship) => relationship.sourceId === person.id || relationship.targetId === person.id,
-  );
+  const connected = getRelationshipIndex(database).get(person.id) ?? [];
   if (!query.trim()) return connected.length > 0;
   const normalized = query.replace(/[^a-z0-9]/gi, '').toLowerCase();
   if (['mentor', 'mentorship', 'advise', 'advisor', 'mentoradvise'].includes(normalized)) {
@@ -2297,13 +1444,13 @@ export function filterRoster(
   // (e.g. "IEEE Fellow" should not match a Gordon Bell source merely because it mentions IEEE),
   // without hiding institutions like "Academy of Sciences" or topics like "grant".
   const terms = wordsOf(target);
+  const awardQuery =
+    /award|fellow|prize|grant|medal|academy|fellowship|career|professorship|honor|honour/.test(
+      target,
+    );
   const honorMatches = result.filter((p) =>
     (p.honors || []).some((honor) => {
       const honorName = stripDiacritics((honor.name || '').toLowerCase());
-      const awardQuery =
-        /award|fellow|prize|grant|medal|academy|fellowship|career|professorship|honor|honour/.test(
-          target,
-        );
       return (
         honorName === target || (awardQuery && terms.length >= 2 && honorName.startsWith(target))
       );
@@ -2361,16 +1508,8 @@ export function countBy<T>(
     counts.set(key, (counts.get(key) ?? 0) + 1);
   }
   return [...counts.entries()].sort(
-    (a, b) => b[1] - a[1] || String(a[0]).localeCompare(String(b[0])),
+    (a, b) => b[1] - a[1] || TEXT_COLLATOR.compare(String(a[0]), String(b[0])),
   );
-}
-
-function honorHolderCount(roster: Roster | null | undefined, honorName: string): number {
-  return new Set(
-    (roster ?? [])
-      .filter((p) => (p.honors ?? []).some((honor) => honor.name === honorName))
-      .map((p) => p.id),
-  ).size;
 }
 
 const MARQUEE_HONORS = [
@@ -2394,37 +1533,62 @@ export function buildAwardsFunFacts(
     return ['No people currently listed, so no awards or honors can be counted.'];
   }
 
-  const honored = allRoster.filter((p) => (p.honors || []).length > 0).length;
-  const usRoster = allRoster.filter((p) => (p.country || 'United States') === 'United States');
-  const academyHolders = new Set(
-    allRoster
-      .filter((p) => (p.honors ?? []).some((honor) => honor.category === 'academy'))
-      .map((p) => p.id),
-  ).size;
-  const fellowHolders = new Set(
-    allRoster
-      .filter((p) => (p.honors ?? []).some((honor) => honor.category === 'fellow'))
-      .map((p) => p.id),
-  ).size;
+  let honored = 0;
+  const academyIds = new Set<string>();
+  const fellowIds = new Set<string>();
+  const honorTotals = new Map<string, number>();
+  const holdersByHonor = new Map<string, Set<string>>();
+  const usHoldersByHonor = new Map<string, Set<string>>();
 
-  const honorCounts = countBy(
-    allRoster.flatMap((p) => (p.honors || []).map((honor) => honor.name)),
-    (name) => name,
-  );
-  const commonHonors = honorCounts.slice(0, 5);
+  for (const p of allRoster) {
+    const isUs = !p.country || isUnitedStates(p.country);
+    const honors = p.honors;
+    if (!honors?.length) continue;
+    honored += 1;
+    for (const honor of honors) {
+      if (honor.category === 'academy') academyIds.add(p.id);
+      else if (honor.category === 'fellow') fellowIds.add(p.id);
+      if (honor.name) {
+        honorTotals.set(honor.name, (honorTotals.get(honor.name) ?? 0) + 1);
+        let holders = holdersByHonor.get(honor.name);
+        if (!holders) {
+          holders = new Set();
+          holdersByHonor.set(honor.name, holders);
+        }
+        holders.add(p.id);
+        if (isUs) {
+          let usHolders = usHoldersByHonor.get(honor.name);
+          if (!usHolders) {
+            usHolders = new Set();
+            usHoldersByHonor.set(honor.name, usHolders);
+          }
+          usHolders.add(p.id);
+        }
+      }
+    }
+  }
+
+  const academyHolders = academyIds.size;
+  const fellowHolders = fellowIds.size;
+  const holderCount = (name: string) => holdersByHonor.get(name)?.size ?? 0;
+  const usHolderCount = (name: string) => usHoldersByHonor.get(name)?.size ?? 0;
+
+  const commonHonors = [...honorTotals.entries()]
+    .sort((a, b) => b[1] - a[1] || TEXT_COLLATOR.compare(a[0], b[0]))
+    .slice(0, 5);
   const marqueeHonors = MARQUEE_HONORS.map((name): [string, number] => [
     name,
-    honorHolderCount(allRoster, name),
+    holderCount(name),
   ]).filter(([, count]) => count > 0);
   const facts: string[] = [];
-  const nsfHolders = honorHolderCount(allRoster, 'NSF CAREER Award');
-  const usNsfHolders = honorHolderCount(usRoster, 'NSF CAREER Award');
-  const pecaseHolders = honorHolderCount(allRoster, 'PECASE');
-  const usPecaseHolders = honorHolderCount(usRoster, 'PECASE');
+  const nsfHolders = holderCount('NSF CAREER Award');
+  const usNsfHolders = usHolderCount('NSF CAREER Award');
+  const pecaseHolders = holderCount('PECASE');
+  const usPecaseHolders = usHolderCount('PECASE');
   const signatureHonors: [string, number][] = [
-    ['MacArthur Fellows', honorHolderCount(allRoster, 'MacArthur Fellow')] as [string, number],
-    ['Fields Medalists', honorHolderCount(allRoster, 'Fields Medal')] as [string, number],
-    ['Nobel Prize winners', honorHolderCount(allRoster, 'Nobel Prize')] as [string, number],
+    ['MacArthur Fellows', holderCount('MacArthur Fellow')] as [string, number],
+    ['Fields Medalists', holderCount('Fields Medal')] as [string, number],
+    ['Nobel Prize winners', holderCount('Nobel Prize')] as [string, number],
   ].filter(([, count]) => count > 0);
 
   if (honored > 0)
@@ -2484,9 +1648,7 @@ function observationUniversities(roster: Roster): [string, number][] {
 }
 
 function observationFields(roster: Roster): [string, number][] {
-  return countBy(roster, (p) =>
-    p.department ? fieldOf(p.department, p.university, p.researchAreas) : 'Others',
-  );
+  return countBy(roster, (p) => fieldOf(p.department, p.university, p.researchAreas));
 }
 
 function observationDepartmentSpread(roster: Roster): [string, number][] {

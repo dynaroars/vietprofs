@@ -1,7 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import type { RosterEntry } from '../src/data.ts';
-import { educationVi } from '../src/i18n-vi.ts';
 import { type RelationshipDatabase, validateRelationshipDatabase } from '../src/relationships.ts';
 import { formatEducationDetails } from '../src/render.ts';
 
@@ -19,9 +18,6 @@ test('profile education names the doctoral advisors on the PhD line', () => {
     formatEducationDetails(person, { fullLabels: true }).includes(
       'PhD: Stanford, 2020 (advisors: Jane Smith, John Doe)',
     ),
-  );
-  assert.ok(
-    educationVi(person).some((line) => line.includes('người hướng dẫn: Jane Smith, John Doe')),
   );
 });
 

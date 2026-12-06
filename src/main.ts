@@ -1,7 +1,8 @@
 import './style.css';
 import './directory.css';
+import './stats-components.css';
 import { KEYWORD_ALIASES } from './keywords.ts';
-import { loadStatsHistory } from './stats-history.ts';
+import { loadStatsHistory, type StatsHistoryPoint } from './stats-history.ts';
 import {
   FIELDS,
   INSTITUTION_TYPES,
@@ -9,7 +10,6 @@ import {
   LOCATIONS,
   TRACKS,
   buildSearchIndex,
-  canonicalRank,
   continentOf,
   countryFlag,
   displayName,
@@ -39,7 +39,7 @@ import {
   type Roster,
   type RosterEntry,
 } from './data.ts';
-import { abbreviateInsightText, escapeHtml, formatRosterDate, showToast } from './utils.ts';
+import { abbreviateInsightText, escapeHtml, isUnitedStates, showToast } from './utils.ts';
 import { applyFavoriteToggle, fieldDropdownLabel, renderRosterEntry } from './render.ts';
 import {
   clearRecentProfiles,
@@ -52,33 +52,15 @@ import { renderAddFab } from './add-fab.ts';
 import { ICONS } from './see-also.ts';
 import { renderShareMenu } from './share.ts';
 import {
-  buildDiasporaSnapshotMarkdown,
-  renderDiasporaSnapshot,
-  renderFunFacts,
-  renderGrowthChart,
-  renderHealthPanel,
-  type GrowthMetricKey,
-} from './insights.ts';
-import { renderPathwayResults, type PathwayStage } from './pathways.ts';
-import type { Lang } from './i18n-vi.ts';
-import {
   createSearchController,
   focusQuietly,
   parseKeywordQuery as parseKeywordQueryShared,
   setupSearchHelp,
+  shuffle,
 } from './search-kit.ts';
 import { setupBackToTop } from './back-to-top.ts';
 
 const app = document.getElementById('app');
-
-function shuffle<T>(values: readonly T[]): T[] {
-  const result = [...values];
-  for (let index = result.length - 1; index > 0; index -= 1) {
-    const swapIndex = Math.floor(Math.random() * (index + 1));
-    [result[index], result[swapIndex]] = [result[swapIndex], result[index]];
-  }
-  return result;
-}
 
 function pickRandomUnique<T>(values: readonly T[], count: number): T[] {
   return shuffle([...new Set(values)]).slice(0, count);
@@ -222,7 +204,6 @@ function renderShell() {
       <div class="title-row">
         <h1><a class="home-link brand-link" href="${import.meta.env.BASE_URL}" id="home-link" title="A Public Directory of the Vietnamese Academic and Research Diaspora Worldwide"><img class="brand-logo" src="${import.meta.env.BASE_URL}vietprofs-bamboo-v.svg" alt="" width="56" height="56"><span>Vietnamese Research Diaspora</span></a></h1>
         <div class="header-icons">
-          <a class="icon-link lang-link" href="${import.meta.env.BASE_URL}vi/" hreflang="vi" lang="vi" aria-label="Tiếng Việt" title="Xem VietProfs bằng tiếng Việt">VI</a>
           <a class="icon-link roars-link" href="https://roars.dev" target="_blank" rel="noopener noreferrer" aria-label="ROARS Lab website" title="ROARS Lab website"></a>
         </div>
       </div>
@@ -388,27 +369,49 @@ const enCollator = new Intl.Collator('en', { sensitivity: 'base' });
 
 function sortRoster(roster: Roster, order: string): Roster {
   const favorites = new Set(loadFavorites());
-  const byName = (part: 'first' | 'last') => (a: RosterEntry, b: RosterEntry) =>
-    enCollator.compare(namePart(a, part), namePart(b, part)) ||
-    enCollator.compare(displayName(a.name), displayName(b.name));
-  const bySelectedOrder =
-    order === 'last-name'
-      ? byName('last')
-      : order === 'first-name'
-        ? byName('first')
-        : order === 'vp-newest'
-          ? (a: RosterEntry, b: RosterEntry) =>
-              (Number.parseInt(b.id.replace(/\D/g, ''), 10) || 0) -
-              (Number.parseInt(a.id.replace(/\D/g, ''), 10) || 0)
-          : order === 'recent'
-            ? (a: RosterEntry, b: RosterEntry) =>
-                (Date.parse(b.lastUpdatedAt ?? '') || 0) -
-                  (Date.parse(a.lastUpdatedAt ?? '') || 0) || byName('last')(a, b)
-            : () => 0;
-
-  return [...roster].sort(
-    (a, b) => Number(favorites.has(b.id)) - Number(favorites.has(a.id)) || bySelectedOrder(a, b),
-  );
+  if (
+    order !== 'last-name' &&
+    order !== 'first-name' &&
+    order !== 'vp-newest' &&
+    order !== 'recent'
+  ) {
+    return [...roster].sort((a, b) => Number(favorites.has(b.id)) - Number(favorites.has(a.id)));
+  }
+  const keyed = roster.map((person) => {
+    const fav = Number(favorites.has(person.id));
+    if (order === 'vp-newest') {
+      return {
+        person,
+        fav,
+        num: Number.parseInt(person.id.replace(/\D/g, ''), 10) || 0,
+        primary: '',
+        full: '',
+      };
+    }
+    if (order === 'recent') {
+      return {
+        person,
+        fav,
+        num: Date.parse(person.lastUpdatedAt ?? '') || 0,
+        primary: namePart(person, 'last'),
+        full: displayName(person.name),
+      };
+    }
+    return {
+      person,
+      fav,
+      num: 0,
+      primary: namePart(person, order === 'last-name' ? 'last' : 'first'),
+      full: displayName(person.name),
+    };
+  });
+  keyed.sort((a, b) => {
+    if (b.fav !== a.fav) return b.fav - a.fav;
+    if (order === 'vp-newest') return b.num - a.num;
+    if (order === 'recent' && b.num !== a.num) return b.num - a.num;
+    return enCollator.compare(a.primary, b.primary) || enCollator.compare(a.full, b.full);
+  });
+  return keyed.map((entry) => entry.person);
 }
 
 function renderRoster(
@@ -437,7 +440,7 @@ function renderRoster(
       : '';
   const fieldPhrase = isFieldFiltered
     ? fieldTarget
-      ? ` in <a class="result-count-link" href="${fieldTarget}" title="Open ${escapeHtml(field as string)}${hasIntersectionHub && isLocationFiltered ? ` in ${escapeHtml(locationTargetName)}` : ''} hub">${escapeHtml(field as string)} ↗</a>`
+      ? ` in <a class="result-count-link" href="${escapeHtml(fieldTarget)}" title="Open ${escapeHtml(field as string)}${hasIntersectionHub && isLocationFiltered ? ` in ${escapeHtml(locationTargetName)}` : ''} hub">${escapeHtml(field as string)} ↗</a>`
       : ` in ${escapeHtml(field as string)}`
     : '';
   const locationTarget =
@@ -452,7 +455,7 @@ function renderRoster(
         : location;
   const locationPhrase =
     isLocationFiltered && hasLocationHub && isAcademia()
-      ? `<a class="result-count-link" href="${locationTarget}" title="Open ${escapeHtml(rawLocationName)} region hub">${escapeHtml(rawLocationName)} ↗</a>`
+      ? `<a class="result-count-link" href="${escapeHtml(locationTarget)}" title="Open ${escapeHtml(rawLocationName)} region hub">${escapeHtml(rawLocationName)} ↗</a>`
       : escapeHtml(rawLocationName);
   const peopleLabel = roster.length === 1 ? 'person' : 'people';
   const orgWord =
@@ -493,7 +496,6 @@ async function init() {
 
   let roster: Roster;
   const relationshipsPromise = loadRelationships();
-  const statsHistoryPromise = loadStatsHistory();
   try {
     // Keep one randomized order for the session so the default directory view is less
     // predictable, without reshuffling every time a filter or search is changed.
@@ -504,10 +506,7 @@ async function init() {
       '<p class="empty-state">Could not load the roster. Please refresh the page or try again later.</p>';
     return;
   }
-  const [relationshipDatabase, statsHistory] = await Promise.all([
-    relationshipsPromise,
-    statsHistoryPromise,
-  ]);
+  const relationshipDatabase = await relationshipsPromise;
   const searchIndex = buildSearchIndex(roster);
   const fieldByPerson = new WeakMap<RosterEntry, string>(
     roster.map((person) => [
@@ -518,19 +517,30 @@ async function init() {
   const personFieldOf = (person: RosterEntry): string =>
     fieldByPerson.get(person) ??
     fieldOf(person.department, person.university, person.researchAreas);
-  const regionHubCandidates = [
-    ...new Set([
-      ...LOCATIONS.filter((location) => location !== 'World').map((location) =>
-        location === 'US' ? 'United States' : location,
-      ),
-      ...uniqueCountries(roster),
-    ]),
-  ];
-  const availableRegionHubs = new Set(
-    regionHubCandidates.filter((region) =>
-      hasEnoughPeopleForRosterHub(filterRoster(roster, { location: region }).length),
-    ),
-  );
+  // Single O(N) tally for country, continent, field, and track counts used at startup.
+  const allCountryCounts = new Map<string, number>();
+  const allContinentCounts = new Map<string, number>();
+  const fieldCounts = new Map<string, number>();
+  const trackCounts = new Map<string, number>();
+  for (const person of roster) {
+    const rawCountry = person.country || 'United States';
+    const countryKey = isUnitedStates(rawCountry) ? 'US' : rawCountry;
+    allCountryCounts.set(countryKey, (allCountryCounts.get(countryKey) ?? 0) + 1);
+    const cont = continentOf(person.country);
+    allContinentCounts.set(cont, (allContinentCounts.get(cont) ?? 0) + 1);
+    const f = personFieldOf(person);
+    fieldCounts.set(f, (fieldCounts.get(f) ?? 0) + 1);
+    if (person.track) trackCounts.set(person.track, (trackCounts.get(person.track) ?? 0) + 1);
+  }
+  const availableRegionHubs = new Set<string>();
+  for (const [key, count] of allCountryCounts) {
+    if (hasEnoughPeopleForRosterHub(count)) {
+      availableRegionHubs.add(key === 'US' ? 'United States' : key);
+    }
+  }
+  for (const [cont, count] of allContinentCounts) {
+    if (hasEnoughPeopleForRosterHub(count)) availableRegionHubs.add(cont);
+  }
 
   const activeTracks = [
     ...new Set([
@@ -541,27 +551,6 @@ async function init() {
 
   // Matches everything filterRoster actually searches over (name, university, city, state, country,
   // department, rank, research areas, degree institutions, and honors) so a suggestion always yields at least one result.
-  const suggestionValues = [
-    ...new Set([
-      ...roster.flatMap((p) => {
-        const name = displayName(p.name);
-        const withoutInitials = name
-          .replace(/\b[A-Z]\.\s*/g, '')
-          .replace(/\s+/g, ' ')
-          .trim();
-        return [name, withoutInitials];
-      }),
-      ...roster.map((p) => p.university),
-      ...uniqueDepartments(roster),
-      ...uniqueRanks(roster),
-      ...uniqueCities(roster),
-      ...uniqueStates(roster),
-      ...uniqueCountries(roster),
-      ...uniqueResearchAreas(roster),
-      ...uniquePhdInstitutions(roster),
-      ...uniqueUndergradInstitutions(roster),
-    ]),
-  ].sort();
   const nameSuggestionValues = [
     ...new Set(
       roster.flatMap((p) => {
@@ -574,23 +563,26 @@ async function init() {
       }),
     ),
   ].sort();
+  const rankSuggestionValues = uniqueRanks(roster);
+  const suggestionValues = [
+    ...new Set([
+      ...nameSuggestionValues,
+      ...roster.map((p) => p.university),
+      ...uniqueDepartments(roster),
+      ...rankSuggestionValues,
+      ...uniqueCities(roster),
+      ...uniqueStates(roster),
+      ...uniqueCountries(roster),
+      ...uniqueResearchAreas(roster),
+      ...uniquePhdInstitutions(roster),
+      ...uniqueUndergradInstitutions(roster),
+    ]),
+  ].sort();
   const suggestionSources = new Map<string, string[]>([
     ['name', nameSuggestionValues],
-    [
-      'rank',
-      [
-        ...new Set(
-          [...uniqueRanks(roster), ...roster.map((p) => canonicalRank(p) ?? '')].filter(Boolean),
-        ),
-      ].sort(),
-    ],
-    [
-      'field',
-      FIELDS.filter((field) =>
-        roster.some((p) => fieldOf(p.department, p.university, p.researchAreas) === field),
-      ),
-    ],
-    ['track', activeTracks.filter((track) => roster.some((p) => p.track === track))],
+    ['rank', rankSuggestionValues],
+    ['field', FIELDS.filter((field) => (fieldCounts.get(field) ?? 0) > 0)],
+    ['track', activeTracks.filter((track) => (trackCounts.get(track) ?? 0) > 0)],
     ['research', uniqueResearchAreas(roster)],
     [
       'honors',
@@ -657,7 +649,6 @@ async function init() {
     track: 'all',
     employer: 'all',
   };
-  let currentGrowthMetric: GrowthMetricKey = 'count';
   // Search box: a typed/pasted "Keyword: value" prefix becomes a removable scope chip
   // (createSearchController in the shared search-kit), with an in-page suggestion listbox.
   // An in-page listbox rather than a native <datalist>: browser-owned datalist popups can
@@ -794,35 +785,16 @@ async function init() {
 
   // Mirror CSRankings' two location sections: countries/regions represented in the
   // roster first, followed by the broader continent choices. World is the default.
-  const countryLocations = uniqueCountries(roster);
-  const countryOptions = [
-    'US',
-    ...countryLocations.filter((country) => !['United States', 'US', 'USA'].includes(country)),
-  ].filter((country) => roster.some((person) => locationMatches(person, country)));
-  const countryCounts = new Map(
-    countryOptions.map((country) => [
-      country,
-      roster.filter((person) => locationMatches(person, country)).length,
-    ]),
-  );
-  countryOptions.sort(
-    (a, b) => (countryCounts.get(b) ?? 0) - (countryCounts.get(a) ?? 0) || a.localeCompare(b),
+  const countryOptions = [...allCountryCounts.keys()].sort(
+    (a, b) => (allCountryCounts.get(b) ?? 0) - (allCountryCounts.get(a) ?? 0) || a.localeCompare(b),
   );
   const continentOptions = LOCATIONS.filter(
-    (loc) =>
-      loc !== 'US' && (loc === 'World' || roster.some((person) => locationMatches(person, loc))),
-  );
-  const continentCounts = new Map(
-    continentOptions.map((continent) => [
-      continent,
-      continent === 'World'
-        ? roster.length
-        : roster.filter((person) => locationMatches(person, continent)).length,
-    ]),
-  );
-  continentOptions.sort(
-    (a, b) => (continentCounts.get(b) ?? 0) - (continentCounts.get(a) ?? 0) || a.localeCompare(b),
-  );
+    (loc) => loc !== 'US' && (loc === 'World' || (allContinentCounts.get(loc) ?? 0) > 0),
+  ).sort((a, b) => {
+    const countA = a === 'World' ? roster.length : (allContinentCounts.get(a) ?? 0);
+    const countB = b === 'World' ? roster.length : (allContinentCounts.get(b) ?? 0);
+    return countB - countA || a.localeCompare(b);
+  });
   const locationOptions = [...countryOptions, ...continentOptions];
   const locationLabel = (loc: string): string =>
     LOCATION_LABELS[loc] || `${countryFlag(loc)} ${loc}`;
@@ -839,13 +811,6 @@ async function init() {
     );
   }
 
-  const fieldCounts = new Map<string, number>();
-  const trackCounts = new Map<string, number>();
-  for (const person of roster) {
-    const f = personFieldOf(person);
-    fieldCounts.set(f, (fieldCounts.get(f) ?? 0) + 1);
-    if (person.track) trackCounts.set(person.track, (trackCounts.get(person.track) ?? 0) + 1);
-  }
   const sortedFields = [...FIELDS].sort(
     (a, b) => (fieldCounts.get(b) ?? 0) - (fieldCounts.get(a) ?? 0) || a.localeCompare(b),
   );
@@ -853,24 +818,34 @@ async function init() {
     .filter((track) => (trackCounts.get(track) ?? 0) > 0)
     .sort((a, b) => (trackCounts.get(b) ?? 0) - (trackCounts.get(a) ?? 0) || a.localeCompare(b));
 
-  function updateDropdownCounts(pass = 0) {
+  function updateDropdownCounts(pass = 0, prefilteredQuery?: Roster) {
     const { scope, query } = effectiveSearch();
     const currentLoc = filterState.location || 'World';
     const currentField = filterState.field || 'all';
     const currentTrack = filterState.track || 'all';
     const currentEmployer = activeSector === 'industry' ? filterState.employer || 'all' : 'all';
 
+    // Run the expensive text/relationship filter once per update, then derive every dropdown's
+    // counts from lightweight predicate passes over that subset.
+    const queryMatches =
+      prefilteredQuery ??
+      filterRoster(searchIndex, {
+        query,
+        searchScope: scope,
+        relationships: relationshipDatabase,
+      });
+    const stateMatches = filterState.state
+      ? filterRoster(queryMatches, { state: filterState.state })
+      : queryMatches;
+
     // Each dropdown counts against every other active filter, so its options only list what the
     // selection can still reach; Sector and Employer follow the same rule.
-    const sectorContext = filterRoster(searchIndex, {
-      query,
-      searchScope: scope,
-      state: filterState.state,
-      location: currentLoc,
-      field: currentField,
-      track: currentTrack,
-      relationships: relationshipDatabase,
-    });
+    const sectorContext = stateMatches.filter(
+      (person) =>
+        locationMatches(person, currentLoc) &&
+        (currentField === 'all' || personFieldOf(person) === currentField) &&
+        (currentTrack === 'all' || person.track === currentTrack),
+    );
     const sectorCounts = new Map<Sector, number>();
     for (const person of sectorContext) {
       const s = sectorOf(person);
@@ -887,46 +862,39 @@ async function init() {
       ],
       activeSector,
     );
-    const employerContext = filterRoster(searchIndex, {
-      query,
-      searchScope: scope,
-      state: filterState.state,
-      location: currentLoc,
-      field: currentField,
-      track: currentTrack,
-      sector: 'industry',
-      relationships: relationshipDatabase,
-    });
-    const employerCounts = new Map<string, number>();
-    for (const person of employerContext) {
-      employerCounts.set(person.university, (employerCounts.get(person.university) ?? 0) + 1);
-    }
-    const employerEntries: OptionEntry[] = [
-      { value: 'all', label: `All Employers (${employerContext.length})` },
-      ...[...employerCounts]
-        .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))
-        .map(([employer, count]) => ({ value: employer, label: `${employer} (${count})` })),
-    ];
     employerSelect.hidden = activeSector !== 'industry';
-    setOptions(employerSelect, employerEntries, currentEmployer);
-    const settledEmployer = activeSector === 'industry' ? employerSelect.value || 'all' : 'all';
+    let settledEmployer = 'all';
+    if (activeSector === 'industry') {
+      const employerContext = sectorContext.filter((person) => sectorOf(person) === 'industry');
+      const employerCounts = new Map<string, number>();
+      for (const person of employerContext) {
+        employerCounts.set(person.university, (employerCounts.get(person.university) ?? 0) + 1);
+      }
+      const employerEntries: OptionEntry[] = [
+        { value: 'all', label: `All Employers (${employerContext.length})` },
+        ...[...employerCounts]
+          .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))
+          .map(([employer, count]) => ({ value: employer, label: `${employer} (${count})` })),
+      ];
+      setOptions(employerSelect, employerEntries, currentEmployer);
+      settledEmployer = employerSelect.value || 'all';
+    }
 
-    const locationContext = filterRoster(searchIndex, {
-      query,
-      searchScope: scope,
-      state: undefined,
-      location: 'World',
-      field: currentField,
-      track: currentTrack,
-      sector: activeSector,
-      employer: settledEmployer,
-      relationships: relationshipDatabase,
-    });
+    const matchesSectorAndEmployer = (person: RosterEntry) =>
+      (activeSector === 'all' || sectorOf(person) === activeSector) &&
+      (settledEmployer === 'all' || person.university === settledEmployer);
+
+    const locationContext = queryMatches.filter(
+      (person) =>
+        matchesSectorAndEmployer(person) &&
+        (currentField === 'all' || personFieldOf(person) === currentField) &&
+        (currentTrack === 'all' || person.track === currentTrack),
+    );
     const locCountryCounts = new Map<string, number>();
     const locContinentCounts = new Map<string, number>();
     for (const person of locationContext) {
       const c = person.country || 'United States';
-      const countryKey = ['United States', 'US', 'USA'].includes(c) ? 'US' : c;
+      const countryKey = isUnitedStates(c) ? 'US' : c;
       locCountryCounts.set(countryKey, (locCountryCounts.get(countryKey) ?? 0) + 1);
       const cont = continentOf(person.country);
       locContinentCounts.set(cont, (locContinentCounts.get(cont) ?? 0) + 1);
@@ -952,17 +920,12 @@ async function init() {
     setLocationOptions(countryEntries, continentEntries, currentLoc);
     const settledLoc = locationSelect.value || 'World';
 
-    const fieldContext = filterRoster(searchIndex, {
-      query,
-      searchScope: scope,
-      state: filterState.state,
-      location: settledLoc,
-      field: 'all',
-      track: currentTrack,
-      sector: activeSector,
-      employer: settledEmployer,
-      relationships: relationshipDatabase,
-    });
+    const fieldContext = stateMatches.filter(
+      (person) =>
+        matchesSectorAndEmployer(person) &&
+        locationMatches(person, settledLoc) &&
+        (currentTrack === 'all' || person.track === currentTrack),
+    );
     const ctxFieldCounts = new Map<string, number>();
     for (const person of fieldContext) {
       const f = personFieldOf(person);
@@ -980,17 +943,12 @@ async function init() {
     setOptions(fieldSelect, fieldEntries, currentField);
     const settledField = fieldSelect.value || 'all';
 
-    const trackContext = filterRoster(searchIndex, {
-      query,
-      searchScope: scope,
-      state: filterState.state,
-      location: settledLoc,
-      field: settledField,
-      track: 'all',
-      sector: activeSector,
-      employer: settledEmployer,
-      relationships: relationshipDatabase,
-    });
+    const trackContext = stateMatches.filter(
+      (person) =>
+        matchesSectorAndEmployer(person) &&
+        locationMatches(person, settledLoc) &&
+        (settledField === 'all' || personFieldOf(person) === settledField),
+    );
     const ctxTrackCounts = new Map<string, number>();
     for (const person of trackContext) {
       if (person.track) {
@@ -1023,7 +981,7 @@ async function init() {
         settledField !== currentField ||
         settledTrack !== currentTrack)
     ) {
-      updateDropdownCounts(1);
+      updateDropdownCounts(1, queryMatches);
       return;
     }
 
@@ -1254,9 +1212,68 @@ async function init() {
     }
   }
 
-  let snapshotLang: Lang = 'en';
-  let pathwayInstitution: string | undefined;
-  let pathwayStage: PathwayStage | undefined;
+  let insightsMod: typeof import('./insights.ts') | null = null;
+  let statsHistoryCache: StatsHistoryPoint[] | null = null;
+  let specialViewSeq = 0;
+
+  function renderSpecialView(kind: 'health' | 'insights') {
+    const seq = ++specialViewSeq;
+    const countEl = document.getElementById('result-count');
+    const rosterEl = document.getElementById('roster');
+    const draw = (mod: typeof import('./insights.ts'), history: StatsHistoryPoint[]) => {
+      if (seq !== specialViewSeq) return;
+      const scoped = sectorRoster();
+      if (kind === 'health') {
+        if (countEl) {
+          countEl.textContent = 'Dataset health, metadata completeness, and verification metrics:';
+        }
+        if (rosterEl) {
+          rosterEl.innerHTML = mod.renderHealthPanel(
+            scoped,
+            import.meta.env.BASE_URL,
+            true,
+            history,
+          );
+        }
+      } else {
+        const selected = locationSelect.value === 'US' ? 'United States' : locationSelect.value;
+        if (countEl) {
+          countEl.textContent =
+            selected === 'World'
+              ? 'Roster statistics and observations:'
+              : `Roster statistics for ${locationLabel(locationSelect.value)} and global overview:`;
+        }
+        if (rosterEl) {
+          rosterEl.innerHTML = mod.renderFunFacts(scoped, {
+            selectedLocation: selected,
+            academic: isAcademia(),
+          });
+        }
+      }
+    };
+    if (insightsMod && (kind !== 'health' || statsHistoryCache !== null)) {
+      draw(insightsMod, statsHistoryCache ?? []);
+    } else {
+      if (rosterEl) rosterEl.innerHTML = '';
+      void Promise.all([
+        insightsMod ? Promise.resolve(insightsMod) : import('./insights.ts'),
+        kind === 'health' && statsHistoryCache === null
+          ? loadStatsHistory()
+          : Promise.resolve(statsHistoryCache ?? []),
+      ])
+        .then(([mod, history]) => {
+          insightsMod = mod;
+          if (kind === 'health') statsHistoryCache = history;
+          draw(mod, history);
+        })
+        .catch(() => {
+          if (seq === specialViewSeq && rosterEl) {
+            rosterEl.innerHTML =
+              '<p class="empty-state">Unable to load this view right now. Please refresh and try again.</p>';
+          }
+        });
+    }
+  }
 
   function update({ fromSearch = false } = {}) {
     applySearchPlaceholder();
@@ -1269,45 +1286,19 @@ async function init() {
     updateDropdownCounts();
     updateDropdownHighlights();
     renderStateFilterChip();
-    const countEl = document.getElementById('result-count');
-    const rosterEl = document.getElementById('roster');
     if (filterState.health) {
-      if (countEl) {
-        countEl.textContent = 'Dataset health, metadata completeness, and verification metrics:';
-      }
-      if (rosterEl) {
-        rosterEl.innerHTML = renderHealthPanel(
-          sectorRoster(),
-          import.meta.env.BASE_URL,
-          true,
-          statsHistory,
-          currentGrowthMetric,
-        );
-      }
+      renderSpecialView('health');
       syncUrl();
       renderBrowserShelf();
       return;
     }
-    const scopedRoster = sectorRoster();
-    const locRoster = scopedRoster.filter((p) => locationMatches(p, locationSelect.value));
     if (filterState.insights) {
-      renderFunFacts(
-        locRoster,
-        locationLabel(locationSelect.value),
-        locationSelect.value,
-        scopedRoster,
-        activeSector,
-        {
-          snapshotLang,
-          pathwayInstitution,
-          pathwayStage,
-          baseUrl: import.meta.env.BASE_URL,
-        },
-      );
+      renderSpecialView('insights');
       syncUrl();
       renderBrowserShelf();
       return;
     }
+    specialViewSeq++;
     const { scope, query } = effectiveSearch();
     const filtered = filterRoster(searchIndex, {
       query,
@@ -1328,7 +1319,11 @@ async function init() {
         fieldSelect.value !== 'all' &&
         locationSelect.value !== 'World' &&
         hasEnoughPeopleForRosterHub(
-          filterRoster(roster, { field: fieldSelect.value, location: locationSelect.value }).length,
+          roster.filter(
+            (person) =>
+              personFieldOf(person) === fieldSelect.value &&
+              locationMatches(person, locationSelect.value),
+          ).length,
         ),
       hasLocationHub:
         isAcademia() &&
@@ -1451,127 +1446,47 @@ async function init() {
       }
       return;
     }
-    const tile = target.closest<HTMLButtonElement>('.state-tile');
-    if (tile) {
+    const stateBtn = target.closest<HTMLButtonElement>('[data-state]');
+    if (stateBtn?.dataset.state) {
       clearSearch();
-      filterState.state = tile.dataset.state || '';
+      filterState.state = stateBtn.dataset.state;
       filterState.insights = false;
       filterState.health = false;
-      setFilterValues({ location: 'US' }); // leaving the facts view to show filtered U.S. results
+      setFilterValues({ location: 'US' });
       update();
       return;
     }
-    const breakdownItem = target.closest<HTMLButtonElement>('.ranked-item');
-    if (breakdownItem?.dataset.filter && breakdownItem.dataset.value) {
+    const countryBtn = target.closest<HTMLButtonElement>('[data-country]');
+    if (countryBtn?.dataset.country) {
+      const loc = ['United States', 'USA'].includes(countryBtn.dataset.country)
+        ? 'US'
+        : countryBtn.dataset.country;
       clearSearch();
       filterState.state = '';
       filterState.insights = false;
       filterState.health = false;
-      const inWorldScope = Boolean(breakdownItem.closest('[data-insights-scope="World"]'));
+      setFilterValues({ location: locationOptions.includes(loc) ? loc : 'World' });
+      update();
+      return;
+    }
+    const filterBtn = target.closest<HTMLButtonElement>('[data-field], [data-track]');
+    if (filterBtn) {
+      clearSearch();
+      filterState.state = '';
+      filterState.insights = false;
+      filterState.health = false;
+      const inWorldScope = Boolean(filterBtn.closest('[data-insights-scope="World"]'));
       const baseLocation = inWorldScope ? 'World' : filterState.location;
-      const { filter, value } = breakdownItem.dataset;
-      if (filter === 'field') {
-        setFilterValues({ location: baseLocation, field: value });
-      } else if (filter === 'track') {
-        setFilterValues({ location: baseLocation, track: value });
-      } else if (filter === 'country') {
-        setFilterValues({ location: value });
+      if (filterBtn.dataset.field) {
+        setFilterValues({ location: baseLocation, field: filterBtn.dataset.field });
+      } else if (filterBtn.dataset.track) {
+        setFilterValues({ location: baseLocation, track: filterBtn.dataset.track });
       }
       update();
-      return;
-    }
-    const worldMapItem = target.closest<HTMLElement>(
-      '.world-map-country, .world-map-pin, .world-map-chip',
-    );
-    if (worldMapItem?.dataset.country) {
-      const country = worldMapItem.dataset.country;
-      if (worldMapItem.dataset.count === '0') {
-        showToast(`No roster entries are listed in ${country}.`);
-        return;
-      }
-      clearSearch();
-      filterState.state = '';
-      filterState.insights = false;
-      filterState.health = false;
-      setFilterValues({ location: country });
-      update();
-      return;
-    }
-    const growthMetricBtn = target.closest<HTMLButtonElement>('.growth-metric-btn');
-    if (growthMetricBtn && growthMetricBtn.dataset.metric) {
-      currentGrowthMetric = growthMetricBtn.dataset.metric as GrowthMetricKey;
-      const growthSection = document.getElementById('growth-section');
-      if (growthSection) {
-        growthSection.outerHTML = renderGrowthChart(statsHistory, currentGrowthMetric);
-      }
-      return;
-    }
-    const snapshotLangBtn = target.closest<HTMLButtonElement>('[data-snapshot-lang]');
-    if (snapshotLangBtn?.dataset.snapshotLang) {
-      snapshotLang = snapshotLangBtn.dataset.snapshotLang === 'vi' ? 'vi' : 'en';
-      const snapshotEl = document.getElementById('diaspora-snapshot');
-      if (snapshotEl) {
-        snapshotEl.outerHTML = renderDiasporaSnapshot(sectorRoster(), snapshotLang);
-      }
-      return;
-    }
-    const copySnapshotBtn = target.closest<HTMLButtonElement>('[data-copy-snapshot]');
-    if (copySnapshotBtn) {
-      const lang: Lang = copySnapshotBtn.dataset.copySnapshot === 'vi' ? 'vi' : 'en';
-      const markdown = buildDiasporaSnapshotMarkdown(sectorRoster(), lang);
-      const failureMessage =
-        lang === 'vi'
-          ? 'Không thể sao chép tự động vào bộ nhớ tạm.'
-          : 'Could not copy snapshot to clipboard.';
-      if (!navigator.clipboard?.writeText) {
-        showToast(failureMessage);
-        return;
-      }
-      navigator.clipboard
-        .writeText(markdown)
-        .then(() =>
-          showToast(
-            lang === 'vi'
-              ? 'Đã sao chép bản tóm tắt Markdown.'
-              : 'Copied Markdown snapshot to clipboard.',
-          ),
-        )
-        .catch(() => showToast(failureMessage));
-      return;
-    }
-    const pathwayTrigger = target.closest<HTMLButtonElement>(
-      '[data-pathway-inst], [data-pathway-stage], #pathway-explore-btn',
-    );
-    if (pathwayTrigger) {
-      const input = document.getElementById('pathway-institution-input') as HTMLInputElement | null;
-      const nextInst = (pathwayTrigger.dataset.pathwayInst ?? input?.value ?? '').trim();
-      if (!nextInst) return;
-      const nextStage =
-        (pathwayTrigger.dataset.pathwayStage as PathwayStage | undefined) ??
-        (pathwayTrigger.id === 'pathway-explore-btn' ? 'undergrad' : (pathwayStage ?? 'undergrad'));
-      pathwayInstitution = nextInst;
-      pathwayStage = nextStage;
-      if (input) input.value = nextInst;
-      document
-        .querySelectorAll<HTMLButtonElement>('#pathway-explorer .pathway-chip')
-        .forEach((chip) => {
-          const active = (chip.dataset.pathwayInst ?? '').toLowerCase() === nextInst.toLowerCase();
-          chip.classList.toggle('is-active', active);
-          chip.setAttribute('aria-pressed', String(active));
-        });
-      const resultsEl = document.getElementById('pathway-results');
-      if (resultsEl) {
-        resultsEl.innerHTML = renderPathwayResults(
-          sectorRoster(),
-          pathwayInstitution,
-          pathwayStage,
-          import.meta.env.BASE_URL,
-        );
-      }
       return;
     }
     const rankedItem = target.closest<HTMLButtonElement>('[data-search]');
-    if (rankedItem && rankedItem.dataset.search) {
+    if (rankedItem?.dataset.search) {
       const rankedScope = rankedItem.dataset.scope;
       setSearchValue(
         rankedScope && KEYWORD_LABELS[rankedScope]
@@ -1584,14 +1499,7 @@ async function init() {
       filterState.track = 'all';
       fieldSelect.value = 'all';
       trackSelect.value = 'all';
-      if (rankedItem.dataset.country) {
-        const loc = ['United States', 'USA'].includes(rankedItem.dataset.country)
-          ? 'US'
-          : rankedItem.dataset.country;
-        filterState.location = locationOptions.includes(loc) ? loc : 'World';
-        filterState.state = rankedItem.dataset.state || '';
-        update({ fromSearch: false });
-      } else if (rankedItem.closest('[data-insights-scope="World"]')) {
+      if (rankedItem.closest('[data-insights-scope="World"]')) {
         filterState.location = 'World';
         filterState.state = '';
         update({ fromSearch: false });
@@ -1599,178 +1507,6 @@ async function init() {
         update({ fromSearch: true });
       }
     }
-  });
-
-  document.getElementById('roster').addEventListener('keydown', (event) => {
-    const targetEl = event.target as HTMLElement;
-    if (event.key === 'Enter' && targetEl.id === 'pathway-institution-input') {
-      event.preventDefault();
-      document.getElementById('pathway-explore-btn')?.click();
-      return;
-    }
-    if (event.key !== 'Enter' && event.key !== ' ') return;
-    const country = targetEl.closest<SVGElement>('.world-map-country, .world-map-pin');
-    if (!country) return;
-    event.preventDefault();
-    event.stopPropagation();
-    country.dispatchEvent(new MouseEvent('click', { bubbles: true }));
-  });
-
-  document.getElementById('roster').addEventListener('change', (event) => {
-    const targetEl = event.target as HTMLElement;
-    if (targetEl.id === 'pathway-institution-input') {
-      document.getElementById('pathway-explore-btn')?.click();
-    }
-  });
-
-  // mousemove fires continuously while the pointer is over the insights dashboard, so the chart's
-  // serialized point list is parsed once per <svg> element and cached against it rather than on
-  // every event. The chart is re-rendered (new element) whenever the metric changes.
-  type GrowthPoint = [number, string, number, string?, string?];
-  const growthPointsCache = new WeakMap<SVGSVGElement, GrowthPoint[]>();
-  function growthPointsOf(svg: SVGSVGElement): GrowthPoint[] {
-    const cached = growthPointsCache.get(svg);
-    if (cached) return cached;
-    let parsed: GrowthPoint[] = [];
-    try {
-      parsed = JSON.parse(svg.dataset.points || '[]') as GrowthPoint[];
-    } catch {
-      parsed = [];
-    }
-    growthPointsCache.set(svg, parsed);
-    return parsed;
-  }
-
-  // World map hover tooltip & highlight, plus growth chart crosshairs
-  let lastHoveredMapSection: HTMLElement | null = null;
-  let lastHoveredCountry = '';
-  document.getElementById('roster').addEventListener('mousemove', (e) => {
-    if (!filterState.insights && !filterState.health) return;
-    const target = e.target as HTMLElement;
-
-    const mapSection = target.closest<HTMLElement>('.world-map-section');
-    if (lastHoveredMapSection && lastHoveredMapSection !== mapSection) {
-      lastHoveredMapSection.querySelector('.world-map-tooltip')?.setAttribute('hidden', '');
-      lastHoveredMapSection
-        .querySelectorAll('.is-hovered')
-        .forEach((el) => el.classList.remove('is-hovered'));
-      lastHoveredCountry = '';
-    }
-    lastHoveredMapSection = mapSection;
-
-    if (mapSection) {
-      const mapWrap = mapSection.querySelector<HTMLElement>('.world-map-svg-wrap');
-      const tooltip = mapSection.querySelector<HTMLElement>('.world-map-tooltip');
-      const countryEl = target.closest<HTMLElement | SVGElement>(
-        '.world-map-country, .world-map-pin, .world-map-chip',
-      );
-      if (countryEl?.dataset.country) {
-        const { country, count, flag, share } = countryEl.dataset;
-        if (country !== lastHoveredCountry) {
-          lastHoveredCountry = country;
-          const numCount = parseInt(count || '0', 10);
-          const isOrigin = country === 'Vietnam';
-
-          mapSection
-            .querySelectorAll('.world-map-country, .world-map-pin, .world-map-chip')
-            .forEach((el) => {
-              el.classList.toggle('is-hovered', el.getAttribute('data-country') === country);
-            });
-
-          if (tooltip) {
-            tooltip.innerHTML = `
-            <div class="tooltip-header">
-              <span class="tooltip-flag">${flag || '🌐'}</span>
-              <span class="tooltip-title">${escapeHtml(country)}</span>
-            </div>
-            ${
-              isOrigin
-                ? `
-              <div class="tooltip-stat"><strong>Origin</strong> of Vietnamese diaspora</div>
-              <div class="tooltip-action">Heritage &amp; roots</div>
-            `
-                : `
-              <div class="tooltip-stat">
-                <strong>${numCount.toLocaleString()}</strong> ${numCount === 1 ? 'person' : 'people'}
-                ${share ? `<span class="tooltip-share">(${share}% of diaspora)</span>` : ''}
-              </div>
-              <div class="tooltip-action">Click to filter roster by ${escapeHtml(country)}</div>
-            `
-            }
-          `;
-            tooltip.removeAttribute('hidden');
-          }
-        }
-        if (tooltip && mapWrap) {
-          const wrapRect = mapWrap.getBoundingClientRect();
-          const mouseX = e.clientX - wrapRect.left;
-          const mouseY = e.clientY - wrapRect.top;
-          const left = Math.max(10, Math.min(wrapRect.width - 230, mouseX + 15));
-          const top = Math.max(10, Math.min(wrapRect.height - 100, mouseY + 15));
-          tooltip.style.left = `${left}px`;
-          tooltip.style.top = `${top}px`;
-        }
-      } else if (lastHoveredCountry) {
-        lastHoveredCountry = '';
-        mapSection
-          .querySelectorAll('.is-hovered')
-          .forEach((el) => el.classList.remove('is-hovered'));
-        if (tooltip) tooltip.setAttribute('hidden', '');
-      }
-    }
-    // Growth chart hover
-    const svg = target.closest?.('.growth-chart') as SVGSVGElement | null;
-    document.querySelectorAll<SVGSVGElement>('.growth-chart').forEach((el) => {
-      if (el !== svg) {
-        el.querySelector('.growth-crosshair')?.setAttribute('hidden', '');
-        el.parentElement?.querySelector('.growth-tooltip')?.setAttribute('hidden', '');
-      }
-    });
-    if (!svg) return;
-    const points = growthPointsOf(svg);
-    if (!points.length) return;
-    const rect = svg.getBoundingClientRect();
-    const vbWidth = svg.viewBox.baseVal.width || 640;
-    const x = ((e.clientX - rect.left) / rect.width) * vbWidth;
-    let nearest = points[0];
-    let bestDist = Math.abs(points[0][0] - x);
-    for (const p of points) {
-      const d = Math.abs(p[0] - x);
-      if (d < bestDist) {
-        bestDist = d;
-        nearest = p;
-      }
-    }
-    const [nx, date, val, unit, pluralUnit] = nearest;
-    const unitLabel =
-      val === 1 ? unit || svg.dataset.unit || 'item' : pluralUnit || svg.dataset.plural || 'items';
-    const crosshair = svg.querySelector<SVGLineElement>('.growth-crosshair');
-    if (crosshair) {
-      crosshair.setAttribute('x1', String(nx));
-      crosshair.setAttribute('x2', String(nx));
-      crosshair.removeAttribute('hidden');
-    }
-    const tooltip = svg.parentElement?.querySelector<HTMLElement>('.growth-tooltip');
-    if (tooltip) {
-      tooltip.textContent = `${formatRosterDate(`${date}T00:00:00Z`)}: ${val.toLocaleString()} ${unitLabel}`;
-      tooltip.removeAttribute('hidden');
-      tooltip.style.left = `${(nx / vbWidth) * 100}%`;
-    }
-  });
-  document.getElementById('roster').addEventListener('mouseleave', () => {
-    document.querySelectorAll<SVGSVGElement>('.growth-chart').forEach((el) => {
-      el.querySelector('.growth-crosshair')?.setAttribute('hidden', '');
-      el.parentElement?.querySelector('.growth-tooltip')?.setAttribute('hidden', '');
-    });
-
-    document
-      .querySelectorAll<HTMLElement>('.world-map-tooltip')
-      .forEach((el) => el.setAttribute('hidden', ''));
-    document
-      .querySelectorAll(
-        '.world-map-country.is-hovered, .world-map-pin.is-hovered, .world-map-chip.is-hovered',
-      )
-      .forEach((el) => el.classList.remove('is-hovered'));
   });
 
   setupBackToTop(document.getElementById('back-to-top'));

@@ -281,8 +281,8 @@ const VIETNAMESE_PLACE =
 const LOOKUP = new Map<string, AlmaMaterInfo>();
 const BY_SHORT = new Map<string, AlmaMaterInfo>();
 for (const info of ALMA_MATERS) {
-  LOOKUP.set(info.name.toLowerCase(), info);
-  for (const variant of info.variants ?? []) LOOKUP.set(variant, info);
+  LOOKUP.set(aliasKey(info.name), info);
+  for (const variant of info.variants ?? []) LOOKUP.set(aliasKey(variant), info);
   if (info.short) BY_SHORT.set(info.short.toLowerCase(), info);
 }
 
@@ -315,11 +315,6 @@ export function almaMaterInfo(name: string | undefined): AlmaMaterInfo | undefin
   return LOOKUP.get(aliasKey(name)) ?? BY_SHORT.get(name.trim().toLowerCase());
 }
 
-/** The label to show: the acronym students use when there is one, else the full name. */
-export function almaMaterLabel(name: string): string {
-  return almaMaterInfo(name)?.short ?? canonicalAlmaMater(name);
-}
-
 /** Extra search terms for a degree institution, so "Trained: HCMUS" finds every spelling. */
 export function almaMaterSearchTerms(name: string | undefined): string[] {
   const info = almaMaterInfo(name);
@@ -334,4 +329,19 @@ export function almaMaterPath(name: string): string {
     .replace(/[^a-z0-9]+/g, '-')
     .replace(/^-|-$/g, '');
   return `alumni/${base}.html`;
+}
+
+const VIETNAMESE_INSTITUTION_PATTERN =
+  /\b(vietnam|viet nam|hanoi|ha noi|ho chi minh|saigon|hue university|da nang|danang|can tho|thai nguyen|vinh university|nha trang|quy nhon|da lat|dalat|hai phong|bach khoa|ngoai thuong|quoc gia|ton duc thang|fpt university|foreign trade university|national economics university|diplomatic academy of vietnam|banking academy|academy of finance|vnu|hust|hcmut|hcmus|hnue|ftu|neu|uet|uit|university of medicine and pharmacy|university of transport|university of agriculture|water resources university|thuyloi|phenikaa|vinuniversity|fulbright university vietnam|duy tan|van lang|hoa sen|rmit vietnam|vietnamese-german university)\b/i;
+
+// Foreign schools whose names contain a Vietnamese keyword ("University of Agriculture", "UiT", "Transport").
+const NON_VIETNAMESE_INSTITUTION_PATTERN =
+  /tokyo university of agriculture|arctic university of norway|\bzilina\b/i;
+
+export function isVietnameseInstitution(name: string | undefined): boolean {
+  if (!name) return false;
+  const normalized = stripDiacritics(name);
+  if (NON_VIETNAMESE_INSTITUTION_PATTERN.test(normalized)) return false;
+  if (almaMaterInfo(name) || almaMaterInfo(normalized)) return true;
+  return VIETNAMESE_INSTITUTION_PATTERN.test(normalized);
 }
