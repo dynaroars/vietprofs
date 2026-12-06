@@ -6,12 +6,47 @@
     "university": "Princeton University",
     "reason": "No longer an eligible appointment: the official Princeton CS profile (cs.princeton.edu/people/profile/td8762) and faculty listing give his title as Visiting Research Scholar and say he was \"previously an assistant professor\" at Princeton; he is chief scientist of Together AI. His own pages (tridao.me, dao-lab.ai) still say Assistant Professor. Owner-approved removal (#247). Re-add through a candidate Issue if a current tenure-line appointment turns up."
   },
+  "vp-0255": {
+    "replacedBy": null,
+    "retiredAt": "2026-11-19",
+    "name": "Khiem Pham-Nguyen",
+    "university": "Boston University",
+    "reason": "Clinical Assistant Professor of Orthodontics at BU's dental school, but his BU profile (https://www.bu.edu/dental/profile/khiem-pham-nguyen/, supplied by the owner 2026-11-19) says he 'maintains a private practice in South Boston and Weymouth, MA' and shows no full-time appointment. U.S. clinicians in private practice need an official page showing a full-time university appointment (ROSTER_MAINTENANCE.md, owner decision 2026-11-01). Re-add under this id if one turns up."
+  },
   "vp-0435": {
     "replacedBy": null,
     "retiredAt": "2026-09-27",
     "name": "Ngoc Tran",
     "university": "The University of Texas at Austin",
     "reason": "Left academia: her own site (princengoc.github.io/about.html) says her academic career ended in 2022 and she has since worked at the Chicago Trading Company; the UT Austin math profile is gone (#198)."
+  },
+  "vp-0491": {
+    "replacedBy": null,
+    "retiredAt": "2026-11-17",
+    "name": "Toan Thang Phan",
+    "university": "National University of Singapore",
+    "reason": "Adjunct appointment: the official NUS Discovery profile (https://discovery.nus.edu.sg/974-toan-thang-phan, read 2026-11-17) gives his title as \"Adjunct Research Associate Professor\", Surgery, and says he is a founding director and CSO of the CellResearch Corporation group of companies. Adjunct posts are excluded (ROSTER_MAINTENANCE.md). No protected directFields. From #1319. Re-add on evidence of a full-time non-adjunct appointment."
+  },
+  "vp-0493": {
+    "replacedBy": null,
+    "retiredAt": "2026-11-18",
+    "name": "Quang-Cuong Pham",
+    "university": "Nanyang Technological University",
+    "reason": "Left NTU: the official DR-NTU person record (HR source workday-hr::10003263, API https://dr.ntu.edu.sg/server/api/core/items/f789ac63-2d5b-4884-b5fa-ae6c52a793ed, read 2026-11-18) is deactivated with ntu.person.enddate 2025-01-03. His Eureka Robotics Series A release (PRNewswire, 2024-12-12) names him only as Co-founder & CEO; the 'on leave' mentions are undated and older, and personal.ntu.edu.sg/cuong was last updated 2021. Eureka Robotics is a startup, not an eligible corporate research lab. From #1322. Re-add under this id on evidence of a current eligible appointment."
+  },
+  "vp-0634": {
+    "replacedBy": null,
+    "retiredAt": "2026-11-22",
+    "name": "Giang Nghiem",
+    "university": "Leibniz University Hannover",
+    "reason": "Not an eligible appointment: the official institute page (https://www.gif.uni-hannover.de/de/nghiem) lists him under 'Wissenschaftliche Mitarbeiterinnen und Mitarbeiter' with the career entry 'seit 02/2020 Post Doc (Akademischer Rat)', not as a professor. His own site calls him a Lecturer. Postdoctoral appointments are excluded (ROSTER_MAINTENANCE.md). Found in #1348. Re-add under this id if a professorship (e.g. Juniorprofessur) is documented."
+  },
+  "vp-0671": {
+    "replacedBy": null,
+    "retiredAt": "2026-11-24",
+    "name": "Vinh Q. Nguyen - The University of Hong Kong",
+    "university": "The University of Hong Kong",
+    "reason": "Left the University of Hong Kong: his HKU Business School profile (https://www.hkubs.hku.hk/people/vinh-q-nguyen) now redirects to the school home page, and his own site (https://sites.google.com/view/vinhnguyenresearch/teaching, read 2026-11-24) lists HKU teaching 2018-2024 and describes him as 'Financial Economist & Educator, Washington DC-Baltimore Area', teaching one GWU course since Fall 2025. No eligible current appointment found: he is not in the GW School of Business faculty directory. Found in #1357. Re-add under this id if a full-time faculty appointment is documented."
   },
   "vp-0701": {
     "replacedBy": null,
@@ -20,12 +55,26 @@
     "university": "The University of Sydney",
     "reason": "Removed (f52d4b6, d80fa64)."
   },
+  "vp-0706": {
+    "replacedBy": "vp-0702",
+    "retiredAt": "2026-11-25",
+    "name": "Hieu Pham Trung Nguyen",
+    "university": "Texas Tech University",
+    "reason": "Duplicate of vp-0702 (same person: McGill PhD 2012 and Ajou MS in both; his CV hosted on the Texas Tech ECE site, https://www.depts.ttu.edu/ece/faculty/hieu_nguyen/CV_HieuPTNguyen-26.pdf, lists NJIT Assistant then Associate Professor before Texas Tech, and the NJIT page now returns 404). Kept the older id with the current Texas Tech facts. From #1361."
+  },
   "vp-0719": {
     "replacedBy": "vp-0718",
     "retiredAt": "2026-09-27",
     "name": "Hai Tran - Embry-Riddle Aeronautical University",
     "university": "Embry-Riddle Aeronautical University",
     "reason": "Duplicate of vp-0718 (same person entered twice; found by find-roster-matches --roster); merged 2026-09-27."
+  },
+  "vp-0722": {
+    "replacedBy": null,
+    "retiredAt": "2026-11-25",
+    "name": "Duy Duong-Tran",
+    "university": "United States Naval Academy",
+    "reason": "No longer an eligible appointment: his own site (https://sites.google.com/view/dduongtr/home, read 2026-11-25) says he 'served as a tenure-track Assistant Professor in the Department of Mathematics at the United States Naval Academy' from 2023-2026 and is now Assistant Director of Graduate Studies in Data Science at Harvard; the Harvard SEAS person page (https://seas.harvard.edu/person/duy-duong-tran) gives that staff title and no faculty rank. Program administration is not an eligible track (ROSTER_MAINTENANCE.md, Admin and Staff). No protected directFields. From #1362. Re-add under this id on evidence of a current faculty or eligible research appointment."
   },
   "vp-0803": {
     "replacedBy": "vp-0494",
@@ -76,12 +125,33 @@
     "university": "Stanford University",
     "reason": "No longer at Stanford: profiles.stanford.edu, med.stanford.edu, and stanfordhealthcare.org pages all return 404 and he is absent from the Primary Care and Population Health directory; current listings place him in private practice in Santa Clara (#198). Re-add through a candidate Issue if a current academic appointment turns up."
   },
+  "vp-0882": {
+    "replacedBy": null,
+    "retiredAt": "2026-12-03",
+    "name": "Tridu Huynh",
+    "university": "Stanford University",
+    "reason": "No longer an eligible appointment: the official Stanford profile (https://profiles.stanford.edu/tridu-huynh and https://medicine.stanford.edu/profiles/tridu-huynh, read 2026-12-03) now gives only 'Affiliate, Genetics', and the CAP record (profiles.stanford.edu/proxy/api/cap/profiles/352453) has capFaculty false with no faculty title; the earlier bio (search-index copy) listed him as Clinical Assistant Professor of Medicine. Affiliate appointments are excluded (ROSTER_MAINTENANCE.md); no other faculty appointment found by search. No protected directFields. From #1397. Re-add under this id on evidence of a current faculty appointment."
+  },
+  "vp-1016": {
+    "replacedBy": null,
+    "retiredAt": "2026-12-05",
+    "name": "Hoai-Luu Q. Nguyen",
+    "university": "University of California, Berkeley",
+    "reason": "Left UC Berkeley Haas School of Business: her own site (https://www.econimate.com/about, read 2026-12-05) states she was a faculty member at Haas before starting econimate, and she is absent from Haas faculty directories. From #1430. Re-add under this id if a current faculty appointment is documented."
+  },
   "vp-1044": {
     "replacedBy": null,
     "retiredAt": "2026-09-22",
     "name": "Joseph Duong Vu",
     "university": "DePaul University",
     "reason": "Removed: not on DePaul faculty page (#29, bd3cca1)."
+  },
+  "vp-1090": {
+    "replacedBy": null,
+    "retiredAt": "2026-11-13",
+    "name": "Thuong Nguyen",
+    "university": "Victoria University of Wellington",
+    "reason": "Left academia: the Oranga Tamariki Evidence Centre Winter 2023 newsletter (https://www.ot.govt.nz/assets/Uploads/About-us/Research/About-our-research/Newsletters/News-Letter-Winter-2023.pdf, \"Meet Thuong Nguyen\") says she served as a statistics lecturer at Victoria University of Wellington, then worked in Stats NZ census methodology, and joined the Evidence Centre (a ministry analytics unit, not an eligible Gov & Labs role). The stored VUW profile now 404s and the live SMS staff directory does not list her. From #1260. Re-add on evidence of a current eligible appointment."
   },
   "vp-1127": {
     "replacedBy": "vp-0526",
@@ -706,20 +776,6 @@
     "university": "University of Mindanao",
     "reason": "Not a Vietnamese or Vietnamese-diaspora scholar: Chinese-Filipino name (Cristy Grace Ngo, University of Mindanao); no Vietnamese signal, and Ngo is also a Chinese-Filipino surname. Added in error by the 2026-11-10 Codex batch audit of #1044, which matched a surname or given name shared with Vietnamese; owner-approved removal 2026-11-10."
   },
-  "vp-2967": {
-    "replacedBy": "vp-2123",
-    "retiredAt": "2026-11-11",
-    "name": "Son Le - George Mason University",
-    "university": "George Mason University",
-    "reason": "Duplicate of vp-2123 (Son Le): same Brown PhD and HUST undergrad; the NIST page is stale, his GMU profile says he left NIST by 2021 and joined GMU in fall 2026"
-  },
-  "vp-3015": {
-    "replacedBy": null,
-    "retiredAt": "2026-11-11",
-    "name": "Huy D. Tran",
-    "university": "Argonne National Laboratory",
-    "reason": "No longer eligible: his own ORCID (https://orcid.org/0000-0001-5001-7300) lists Argonne Applied Materials Division 'Postdoctoral Appointee' since 2024-10-14 with no end date, a fixed-term postdoc; Argonne profile blocked (403) to us. From #1116 side finding. Re-add on evidence of a staff appointment."
-  },
   "vp-2956": {
     "replacedBy": null,
     "retiredAt": "2026-11-11",
@@ -747,6 +803,13 @@
     "name": "Bich T. Vu",
     "university": "MIT Lincoln Laboratory",
     "reason": "No longer eligible: MIT Lincoln Laboratory technical staff (https://www.ll.mit.edu/biographies/bich-t-vu); MS SUNY Buffalo 2015, and no papers in 2023-2026 found on Crossref, Europe PMC or the web. From #1099. Re-add on a doctorate or two recent papers."
+  },
+  "vp-2967": {
+    "replacedBy": "vp-2123",
+    "retiredAt": "2026-11-11",
+    "name": "Son Le - George Mason University",
+    "university": "George Mason University",
+    "reason": "Duplicate of vp-2123 (Son Le): same Brown PhD and HUST undergrad; the NIST page is stale, his GMU profile says he left NIST by 2021 and joined GMU in fall 2026"
   },
   "vp-2970": {
     "replacedBy": null,
@@ -776,6 +839,13 @@
     "university": "NVIDIA Research",
     "reason": "No evidence of a current role: the only source was a 2014 cuDNN paper page; BS Duke, no doctorate, and no recent NVIDIA research papers found. From #1099."
   },
+  "vp-2998": {
+    "replacedBy": null,
+    "retiredAt": "2026-11-19",
+    "name": "Thu Nguyen-Phuoc",
+    "university": "Meta FAIR",
+    "reason": "Left Meta: her own page (https://monkeyoverflow.com/about, read 2026-11-19) says 'I'm currently at Prometheus, working on AI for the physical world. ... Before Prometheus, I was a Senior AI Research Scientist at Meta Reality Labs.' No source gives her title or site at Prometheus (likely Project Prometheus, the physical-AI startup), and no 2025-26 paper carries that affiliation, so a current research role isn't shown. From #1332. Re-add under this id on evidence of a research title at an organization that publishes research."
+  },
   "vp-3001": {
     "replacedBy": null,
     "retiredAt": "2026-11-11",
@@ -797,81 +867,18 @@
     "university": "NASA Glenn Research Center",
     "reason": "No current evidence: only a 2007 conference bio at NASA Glenn; the Case School of Engineering directory page has an old publication list with no title or appointment, and no NASA or CWRU page shows a current role. From #1099. Re-add on evidence of a current appointment."
   },
+  "vp-3015": {
+    "replacedBy": null,
+    "retiredAt": "2026-11-11",
+    "name": "Huy D. Tran",
+    "university": "Argonne National Laboratory",
+    "reason": "No longer eligible: his own ORCID (https://orcid.org/0000-0001-5001-7300) lists Argonne Applied Materials Division 'Postdoctoral Appointee' since 2024-10-14 with no end date, a fixed-term postdoc; Argonne profile blocked (403) to us. From #1116 side finding. Re-add on evidence of a staff appointment."
+  },
   "vp-3027": {
     "replacedBy": null,
     "retiredAt": "2026-11-11",
     "name": "Benjamin J. Tran",
     "university": "Air Force Research Laboratory",
     "reason": "No longer eligible: https://potomacofficersclub.com/speakers/benjamin-tran puts him at AFLCMC as Chief, ISR/SOF Capabilities Development Office (acquisition leadership, not research); BS Toledo, no doctorate or publication record found. From #1099."
-  },
-  "vp-1090": {
-    "replacedBy": null,
-    "retiredAt": "2026-11-13",
-    "name": "Thuong Nguyen",
-    "university": "Victoria University of Wellington",
-    "reason": "Left academia: the Oranga Tamariki Evidence Centre Winter 2023 newsletter (https://www.ot.govt.nz/assets/Uploads/About-us/Research/About-our-research/Newsletters/News-Letter-Winter-2023.pdf, \"Meet Thuong Nguyen\") says she served as a statistics lecturer at Victoria University of Wellington, then worked in Stats NZ census methodology, and joined the Evidence Centre (a ministry analytics unit, not an eligible Gov & Labs role). The stored VUW profile now 404s and the live SMS staff directory does not list her. From #1260. Re-add on evidence of a current eligible appointment."
-  },
-  "vp-0491": {
-    "replacedBy": null,
-    "retiredAt": "2026-11-17",
-    "name": "Toan Thang Phan",
-    "university": "National University of Singapore",
-    "reason": "Adjunct appointment: the official NUS Discovery profile (https://discovery.nus.edu.sg/974-toan-thang-phan, read 2026-11-17) gives his title as \"Adjunct Research Associate Professor\", Surgery, and says he is a founding director and CSO of the CellResearch Corporation group of companies. Adjunct posts are excluded (ROSTER_MAINTENANCE.md). No protected directFields. From #1319. Re-add on evidence of a full-time non-adjunct appointment."
-  },
-  "vp-0493": {
-    "replacedBy": null,
-    "retiredAt": "2026-11-18",
-    "name": "Quang-Cuong Pham",
-    "university": "Nanyang Technological University",
-    "reason": "Left NTU: the official DR-NTU person record (HR source workday-hr::10003263, API https://dr.ntu.edu.sg/server/api/core/items/f789ac63-2d5b-4884-b5fa-ae6c52a793ed, read 2026-11-18) is deactivated with ntu.person.enddate 2025-01-03. His Eureka Robotics Series A release (PRNewswire, 2024-12-12) names him only as Co-founder & CEO; the 'on leave' mentions are undated and older, and personal.ntu.edu.sg/cuong was last updated 2021. Eureka Robotics is a startup, not an eligible corporate research lab. From #1322. Re-add under this id on evidence of a current eligible appointment."
-  },
-  "vp-2998": {
-    "replacedBy": null,
-    "retiredAt": "2026-11-19",
-    "name": "Thu Nguyen-Phuoc",
-    "university": "Meta FAIR",
-    "reason": "Left Meta: her own page (https://monkeyoverflow.com/about, read 2026-11-19) says 'I'm currently at Prometheus, working on AI for the physical world. ... Before Prometheus, I was a Senior AI Research Scientist at Meta Reality Labs.' No source gives her title or site at Prometheus (likely Project Prometheus, the physical-AI startup), and no 2025-26 paper carries that affiliation, so a current research role isn't shown. From #1332. Re-add under this id on evidence of a research title at an organization that publishes research."
-  },
-  "vp-0255": {
-    "replacedBy": null,
-    "retiredAt": "2026-11-19",
-    "name": "Khiem Pham-Nguyen",
-    "university": "Boston University",
-    "reason": "Clinical Assistant Professor of Orthodontics at BU's dental school, but his BU profile (https://www.bu.edu/dental/profile/khiem-pham-nguyen/, supplied by the owner 2026-11-19) says he 'maintains a private practice in South Boston and Weymouth, MA' and shows no full-time appointment. U.S. clinicians in private practice need an official page showing a full-time university appointment (ROSTER_MAINTENANCE.md, owner decision 2026-11-01). Re-add under this id if one turns up."
-  },
-  "vp-0634": {
-    "replacedBy": null,
-    "retiredAt": "2026-11-22",
-    "name": "Giang Nghiem",
-    "university": "Leibniz University Hannover",
-    "reason": "Not an eligible appointment: the official institute page (https://www.gif.uni-hannover.de/de/nghiem) lists him under 'Wissenschaftliche Mitarbeiterinnen und Mitarbeiter' with the career entry 'seit 02/2020 Post Doc (Akademischer Rat)', not as a professor. His own site calls him a Lecturer. Postdoctoral appointments are excluded (ROSTER_MAINTENANCE.md). Found in #1348. Re-add under this id if a professorship (e.g. Juniorprofessur) is documented."
-  },
-  "vp-0671": {
-    "replacedBy": null,
-    "retiredAt": "2026-11-24",
-    "name": "Vinh Q. Nguyen - The University of Hong Kong",
-    "university": "The University of Hong Kong",
-    "reason": "Left the University of Hong Kong: his HKU Business School profile (https://www.hkubs.hku.hk/people/vinh-q-nguyen) now redirects to the school home page, and his own site (https://sites.google.com/view/vinhnguyenresearch/teaching, read 2026-11-24) lists HKU teaching 2018-2024 and describes him as 'Financial Economist & Educator, Washington DC-Baltimore Area', teaching one GWU course since Fall 2025. No eligible current appointment found: he is not in the GW School of Business faculty directory. Found in #1357. Re-add under this id if a full-time faculty appointment is documented."
-  },
-  "vp-0706": {
-    "replacedBy": "vp-0702",
-    "retiredAt": "2026-11-25",
-    "name": "Hieu Pham Trung Nguyen",
-    "university": "Texas Tech University",
-    "reason": "Duplicate of vp-0702 (same person: McGill PhD 2012 and Ajou MS in both; his CV hosted on the Texas Tech ECE site, https://www.depts.ttu.edu/ece/faculty/hieu_nguyen/CV_HieuPTNguyen-26.pdf, lists NJIT Assistant then Associate Professor before Texas Tech, and the NJIT page now returns 404). Kept the older id with the current Texas Tech facts. From #1361."
-  },
-  "vp-0722": {
-    "replacedBy": null,
-    "retiredAt": "2026-11-25",
-    "name": "Duy Duong-Tran",
-    "university": "United States Naval Academy",
-    "reason": "No longer an eligible appointment: his own site (https://sites.google.com/view/dduongtr/home, read 2026-11-25) says he 'served as a tenure-track Assistant Professor in the Department of Mathematics at the United States Naval Academy' from 2023-2026 and is now Assistant Director of Graduate Studies in Data Science at Harvard; the Harvard SEAS person page (https://seas.harvard.edu/person/duy-duong-tran) gives that staff title and no faculty rank. Program administration is not an eligible track (ROSTER_MAINTENANCE.md, Admin and Staff). No protected directFields. From #1362. Re-add under this id on evidence of a current faculty or eligible research appointment."
-  },
-  "vp-0882": {
-    "replacedBy": null,
-    "retiredAt": "2026-12-03",
-    "name": "Tridu Huynh",
-    "university": "Stanford University",
-    "reason": "No longer an eligible appointment: the official Stanford profile (https://profiles.stanford.edu/tridu-huynh and https://medicine.stanford.edu/profiles/tridu-huynh, read 2026-12-03) now gives only 'Affiliate, Genetics', and the CAP record (profiles.stanford.edu/proxy/api/cap/profiles/352453) has capFaculty false with no faculty title; the earlier bio (search-index copy) listed him as Clinical Assistant Professor of Medicine. Affiliate appointments are excluded (ROSTER_MAINTENANCE.md); no other faculty appointment found by search. No protected directFields. From #1397. Re-add under this id on evidence of a current faculty appointment."
   }
 }
