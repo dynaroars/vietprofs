@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-04T00:00:00.000Z",
+  "updatedAt": "2026-12-07T00:00:00.000Z",
   "relationships": [
     {
       "id": "rel-coauthor-vp-0015-vp-0018",
@@ -5954,6 +5954,178 @@
       "verifiedAt": "2026-12-04T00:00:00.000Z",
       "direct": false,
       "notes": ""
+    },
+    {
+      "id": "rel-doctoral-advisor-vp-1156-vp-5520",
+      "type": "doctoral-advisor",
+      "sourceId": "vp-1156",
+      "targetId": "vp-5520",
+      "sources": [
+        "https://experts.deakin.edu.au/9318-ly-tran/teaching",
+        "https://experts.deakin.edu.au/44109-diep-nguyen",
+        "https://icis.vju.vnu.edu.vn/storage/speaker/documents/8/1773300003_8.Diep%20Nguyen_CV%20ICIS%202026.pdf"
+      ],
+      "evidence": "Ly Tran's official Deakin Experts profile lists, under Completed Doctoral Supervision, \"Building academics' capacity for internationalisation in Australian and Vietnamese universities\" by Diep Nguyen, School of Education, 2021. Diep Nguyen's Deakin profile and CV give her Deakin School of Education PhD (2017-2021) on building academics' capacity for internationalisation.",
+      "works": [],
+      "verifiedAt": "2026-12-07T00:00:00.000Z",
+      "direct": false,
+      "notes": ""
+    },
+    {
+      "id": "rel-doctoral-advisor-vp-5523-vp-1699",
+      "type": "doctoral-advisor",
+      "sourceId": "vp-5523",
+      "targetId": "vp-1699",
+      "sources": [
+        "https://www.deakin.edu.au/about-deakin/people/hoa-nguyen",
+        "https://www.rmit.edu.au/profiles/t/thao-tran2"
+      ],
+      "evidence": "Hoa Nguyen's official Deakin staff profile lists, under Completed Doctoral Supervision, \"Three Essays on Liquidity Creation\" by Vuong Thao Tran, Finance Discipline Group, 2017. Tran's RMIT profile records a Deakin University PhD in finance.",
+      "works": [],
+      "verifiedAt": "2026-12-07T00:00:00.000Z",
+      "direct": false,
+      "notes": "Hoa Nguyen may have been an associate supervisor; the profile does not name the principal supervisor."
+    },
+    {
+      "id": "rel-coauthor-vp-1156-vp-5520",
+      "type": "coauthor",
+      "sourceId": "vp-1156",
+      "targetId": "vp-5520",
+      "sources": [
+        "https://experts.deakin.edu.au/9318-ly-tran",
+        "https://experts.deakin.edu.au/44109-diep-nguyen",
+        "https://doi.org/10.1177/14782103231163480",
+        "https://doi.org/10.1016/j.ijer.2025.102865",
+        "https://doi.org/10.4324/9781003611790"
+      ],
+      "evidence": "Crossref records list Ly Thi Tran (ORCID 0000-0001-6543-6559) and Diep Thi Bich Nguyen (ORCID 0000-0002-2227-4796, the ORCID on her Deakin profile) as coauthors, both at Deakin School of Education, on these works; OpenAlex lists 15 shared items (book chapters of the same monograph counted once here).",
+      "works": [
+        {
+          "identifier": "doi:10.1177/14782103231163480",
+          "title": "COVID-19, geopolitics and risk management: Towards framing a reciprocal, coordinated, responsive and empathetic international education sector",
+          "date": "2023-03-27",
+          "url": "https://doi.org/10.1177/14782103231163480"
+        },
+        {
+          "identifier": "doi:10.4324/9781003611790",
+          "title": "Australian Student Mobility to the Indo-Pacific Through the New Colombo Plan: Impacts, Challenges, and Regional Engagement",
+          "date": "2025-08-13",
+          "url": "https://doi.org/10.4324/9781003611790"
+        },
+        {
+          "identifier": "doi:10.1016/j.ijer.2025.102865",
+          "title": "From hosting to regional engagement: A capability approach to understanding international education and public diplomacy from the Indo Pacific community perspective",
+          "date": "2025-11-21",
+          "url": "https://doi.org/10.1016/j.ijer.2025.102865"
+        }
+      ],
+      "verifiedAt": "2026-12-07T00:00:00.000Z",
+      "direct": false,
+      "notes": ""
+    },
+    {
+      "id": "rel-coauthor-vp-1699-vp-5523",
+      "type": "coauthor",
+      "sourceId": "vp-1699",
+      "targetId": "vp-5523",
+      "sources": [
+        "https://www.rmit.edu.au/profiles/t/thao-tran2",
+        "https://experts.deakin.edu.au/783-hoa-nguyen",
+        "https://doi.org/10.1111/acfi.12183",
+        "https://doi.org/10.1016/j.irfa.2016.09.010",
+        "https://doi.org/10.1111/acfi.13212"
+      ],
+      "evidence": "Crossref records list Vuong Thao Tran (Deakin Business School, later RMIT, ORCID 0000-0001-7907-4819) and Hoa Nguyen (Deakin Department of Finance; OpenAlex author with ORCID 0000-0003-0813-4997, the ORCID on her Deakin profile) as coauthors on these banking and finance articles.",
+      "works": [
+        {
+          "identifier": "doi:10.1111/acfi.12183",
+          "title": "Herding behaviour in the Australian loan market and its impact on bank loan quality",
+          "date": "2015-11-30",
+          "url": "https://doi.org/10.1111/acfi.12183"
+        },
+        {
+          "identifier": "doi:10.1016/j.irfa.2016.09.010",
+          "title": "Liquidity creation, regulatory capital, and bank profitability",
+          "date": "2016-12-01",
+          "url": "https://doi.org/10.1016/j.irfa.2016.09.010"
+        },
+        {
+          "identifier": "doi:10.1111/acfi.13212",
+          "title": "Competition, liquidity creation and bank stability",
+          "date": "2023-12-28",
+          "url": "https://doi.org/10.1111/acfi.13212"
+        }
+      ],
+      "verifiedAt": "2026-12-07T00:00:00.000Z",
+      "direct": false,
+      "notes": ""
+    },
+    {
+      "id": "rel-coauthor-vp-4588-vp-5510",
+      "type": "coauthor",
+      "sourceId": "vp-4588",
+      "targetId": "vp-5510",
+      "sources": [
+        "https://www.inova.org/doctors/veronica-nguyen-md",
+        "https://profiles.stanford.edu/nikki-duong",
+        "https://doi.org/10.1002/hep4.2094",
+        "https://doi.org/10.1080/17474124.2025.2592105"
+      ],
+      "evidence": "Crossref records list Nikki Duong (Virginia GI fellowship in 2022, Stanford Gastroenterology and Hepatology in 2025; OpenAlex author with ORCID 0000-0002-3141-6485) and Veronica Nguyen (MedStar Georgetown transplant hepatology in 2022, Inova in 2025, matching her Inova bio's Georgetown transplant-hepatology training and UVA appointment) as coauthors on two hepatology reviews.",
+      "works": [
+        {
+          "identifier": "doi:10.1002/hep4.2094",
+          "title": "Approach to the patient with decompensated cirrhosis and aortic stenosis during liver transplantation evaluation",
+          "date": "2022-09-27",
+          "url": "https://doi.org/10.1002/hep4.2094"
+        },
+        {
+          "identifier": "doi:10.1080/17474124.2025.2592105",
+          "title": "A contemporary review of care gaps in hepatocellular carcinoma surveillance",
+          "date": "2025-11-22",
+          "url": "https://doi.org/10.1080/17474124.2025.2592105"
+        }
+      ],
+      "verifiedAt": "2026-12-07T00:00:00.000Z",
+      "direct": false,
+      "notes": ""
+    },
+    {
+      "id": "rel-coauthor-vp-2657-vp-5510",
+      "type": "coauthor",
+      "sourceId": "vp-2657",
+      "targetId": "vp-5510",
+      "sources": [
+        "https://profiles.stanford.edu/mindie-nguyen",
+        "https://profiles.stanford.edu/nikki-duong",
+        "https://doi.org/10.1080/17474124.2025.2592105",
+        "https://doi.org/10.1016/s0016-5085(26)03699-1",
+        "https://doi.org/10.1016/s0016-5085(26)03860-6"
+      ],
+      "evidence": "Crossref records list Nikki Duong and Mindie H. Nguyen, both Stanford Division of Gastroenterology and Hepatology, as coauthors on a 2025 review and two distinct 2026 Gastroenterology (DDW) meeting abstracts on hepatitis B; duplicate GIE printings of the same abstracts are counted once.",
+      "works": [
+        {
+          "identifier": "doi:10.1080/17474124.2025.2592105",
+          "title": "A contemporary review of care gaps in hepatocellular carcinoma surveillance",
+          "date": "2025-11-22",
+          "url": "https://doi.org/10.1080/17474124.2025.2592105"
+        },
+        {
+          "identifier": "doi:10.1016/s0016-5085(26)03699-1",
+          "title": "A systematic review of global stigma and discrimination experienced by individuals with hepatitis B virus infection",
+          "date": "2026-05-01",
+          "url": "https://doi.org/10.1016/s0016-5085(26)03699-1"
+        },
+        {
+          "identifier": "doi:10.1016/s0016-5085(26)03860-6",
+          "title": "Prevalence of disclosure fear in patients with chronic hepatitis B: a systematic review and meta-analysis",
+          "date": "2026-05-01",
+          "url": "https://doi.org/10.1016/s0016-5085(26)03860-6"
+        }
+      ],
+      "verifiedAt": "2026-12-07T00:00:00.000Z",
+      "direct": false,
+      "notes": "Two of the three works are meeting abstracts."
     }
   ]
 }
