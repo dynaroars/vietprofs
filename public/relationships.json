@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-07T00:00:00.000Z",
+  "updatedAt": "2026-12-08T00:00:00.000Z",
   "relationships": [
     {
       "id": "rel-coauthor-vp-0015-vp-0018",
@@ -6126,6 +6126,108 @@
       "verifiedAt": "2026-12-07T00:00:00.000Z",
       "direct": false,
       "notes": "Two of the three works are meeting abstracts."
+    },
+    {
+      "id": "rel-coauthor-vp-3987-vp-5547",
+      "type": "coauthor",
+      "sourceId": "vp-3987",
+      "targetId": "vp-5547",
+      "sources": [
+        "https://profiles.ucla.edu/charles.pham",
+        "https://dhs.lacounty.gov/harbor-ucla-medical-center/gme/hospital-medicine/",
+        "https://doi.org/10.1186/s13256-020-02592-6",
+        "https://doi.org/10.12788/jhm.3556",
+        "https://doi.org/10.12788/jhm.3711",
+        "https://doi.org/10.1177/2050313x221135347",
+        "https://doi.org/10.1002/jhm.13341"
+      ],
+      "evidence": "Crossref records list Charles D. Pham and Duong T. (Tommy) Hua, both Division of Hospital Medicine, Department of Medicine, Harbor-UCLA Medical Center, as coauthors on five works (2021-2024); Charles Pham's UCLA Profiles page lists the same five PubMed-indexed papers and Hua, Duong as coauthor.",
+      "works": [
+        {
+          "identifier": "doi:10.1186/s13256-020-02592-6",
+          "title": "Clostridium difficile appendicitis in an immunocompromised patient: a case report and review of the literature",
+          "date": "2021-01-05",
+          "url": "https://doi.org/10.1186/s13256-020-02592-6"
+        },
+        {
+          "identifier": "doi:10.12788/jhm.3556",
+          "title": "Clinical Guideline Highlights for the Hospitalist: Management of Acute and Chronic Pain in Sickle Cell Disease",
+          "date": "2021-03-17",
+          "url": "https://doi.org/10.12788/jhm.3556"
+        },
+        {
+          "identifier": "doi:10.12788/jhm.3711",
+          "title": "Clinical Guideline Highlights for the Hospitalist: Management of Upper Gastrointestinal and Ulcer Bleeding",
+          "date": "2021-11-17",
+          "url": "https://doi.org/10.12788/jhm.3711"
+        },
+        {
+          "identifier": "doi:10.1177/2050313x221135347",
+          "title": "A case of Citrobacter koseri renal abscess and review of the literature",
+          "date": "2022",
+          "url": "https://doi.org/10.1177/2050313x221135347"
+        },
+        {
+          "identifier": "doi:10.1002/jhm.13341",
+          "title": "Clinical guideline highlights for the hospitalist: Diagnosis and treatment of diabetes-related foot infections",
+          "date": "2024-03-25",
+          "url": "https://doi.org/10.1002/jhm.13341"
+        }
+      ],
+      "verifiedAt": "2026-12-08T00:00:00.000Z",
+      "direct": false,
+      "notes": ""
+    },
+    {
+      "id": "rel-coauthor-vp-5314-vp-5530",
+      "type": "coauthor",
+      "sourceId": "vp-5314",
+      "targetId": "vp-5530",
+      "sources": [
+        "https://www.liparad.uvsq.fr/equipes",
+        "https://www.ephe.psl.eu/marc-bui",
+        "https://doi.org/10.1051/ro:1999102",
+        "https://doi.org/10.1007/978-3-540-39884-4_4",
+        "https://doi.org/10.1109/ispdc.2003.1267640",
+        "https://doi.org/10.1007/11553762_1",
+        "https://doi.org/10.4236/ajor.2013.31a019"
+      ],
+      "evidence": "Crossref records list Alain Bui and Marc Bui as coauthors on five distributed-computing works (1999-2013), several with Thibault Bernard and Soufian Ben Amor, who are listed with Alain Bui on the LIPARAD (UVSQ) team page; OpenAlex affiliates Marc Bui on these works with EPHE and Universite Paris 8, matching his EPHE profile (professor of computer science at Paris 8, directeur d'etudes at EPHE).",
+      "works": [
+        {
+          "identifier": "doi:10.1051/ro:1999102",
+          "title": "On the hierarchy of functioning rules in distributed computing",
+          "date": "1999-01",
+          "url": "https://doi.org/10.1051/ro:1999102"
+        },
+        {
+          "identifier": "doi:10.1007/978-3-540-39884-4_4",
+          "title": "Randomly Distributed Tasks in Bounded Time",
+          "date": "2003",
+          "url": "https://doi.org/10.1007/978-3-540-39884-4_4"
+        },
+        {
+          "identifier": "doi:10.1109/ispdc.2003.1267640",
+          "title": "A new method to automatically compute processing times for random walks based distributed algorithms",
+          "date": "2004-07-08",
+          "url": "https://doi.org/10.1109/ispdc.2003.1267640"
+        },
+        {
+          "identifier": "doi:10.1007/11553762_1",
+          "title": "Random Walks in Distributed Computing: A Survey",
+          "date": "2006",
+          "url": "https://doi.org/10.1007/11553762_1"
+        },
+        {
+          "identifier": "doi:10.4236/ajor.2013.31a019",
+          "title": "Smart Grid and Optimization",
+          "date": "2013",
+          "url": "https://doi.org/10.4236/ajor.2013.31a019"
+        }
+      ],
+      "verifiedAt": "2026-12-08T00:00:00.000Z",
+      "direct": false,
+      "notes": ""
     }
   ]
 }
