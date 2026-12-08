@@ -26,6 +26,7 @@ const schemaFile = resolve('public/roster.schema.json');
 // faculty pages, or an explicit maiden-name pattern) — see the git history for the check —
 // are allowlisted so the test doesn't force a wrong "fix" on them.
 const surnameFirstAllowlist = new Set<string>([
+  'Duong Tu', // UMN Urology (med.umn.edu/bio/duong-tu) lists "Duong Tu, MD"; publishes as Duong D. Tu, so Tu is the Western-order surname.
   'Nguyen Park', // GW PA Studies faculty list "Nguyen Park"; Nguyen is her given name, Park her surname (her essay names Vietnamese as her family language).
   'Le My Tran Ozor', // Texas State profile: given name Le My, Vietnamese surname Tran retained before married surname Ozor.
   'Mai Linh Spencer', // UC Law SF; Vietnamese given name Mai Linh with non-Vietnamese surname Spencer.
