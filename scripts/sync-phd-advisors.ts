@@ -23,7 +23,8 @@ for (const edge of database.relationships) {
   const advisors = advisee.phdAdvisors ?? [];
   const tokens = nameTokens(advisor.name);
   if (advisors.some((name) => namesMatch(nameTokens(name), tokens))) continue;
-  advisee.phdAdvisors = [...advisors, advisor.name];
+  // Drop a roster disambiguation suffix ("Hoa Nguyen - Deakin University") from the copied name.
+  advisee.phdAdvisors = [...advisors, advisor.name.split(' - ')[0].trim()];
   changed += 1;
 }
 if (changed > 0) {
