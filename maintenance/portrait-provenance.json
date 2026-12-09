@@ -9755,20 +9755,18 @@
     },
     "vp-1103": {
       "name": "Van Thanh Huynh",
-      "outcome": "not_found",
-      "pageUrl": "https://experts.deakin.edu.au/37675-van-thanh-huynh/about",
-      "imageUrl": "https://experts.deakin.edu.au/37675-van-thanh-huynh/thumbnail",
-      "sourceType": "official_faculty",
-      "confidence": "HIGH",
+      "outcome": "found",
+      "pageUrl": "https://sites.google.com/view/vthuynh",
+      "imageUrl": "https://sites.google.com/sitesv-images-rt/APXyLQcXmFhe9sg7eOCdPEM1MTa0N_LBSvMsP0svTvdTnL0xhhGKxgleDJqZQv1Lj6XAspbQ5bc1dk4i4bws_mH9nMOxxURE_B_BoGzwCQaBtLQXh3xqAr4rgJjjoq1rXVTrZkKs9cmow5RzQinLLqkUhegI-D9pocHN0gFwPmyxplGyD6bPBm2uxUnOZdu0ufULBU0ZJazo8R7BUDhR2iE=w1280",
+      "sourceType": "personal_homepage",
+      "confidence": "MEDIUM",
       "identitySignals": [
         "name",
         "institution",
-        "department",
-        "rank",
-        "stored_roster_url"
+        "linked_from_official_profile"
       ],
-      "retrievedAt": "2026-11-14T22:42:03.460Z",
-      "note": "candidate failed face check: none (0 faces)"
+      "retrievedAt": "2026-12-09T05:24:50.243Z",
+      "note": "stored after visual review: head-and-shoulders crop (top 757x950) of the full-length photo on his homepage, which the Deakin Experts profile links; the official thumbnail has no face"
     },
     "vp-1131": {
       "name": "Nhan Nguyen",
