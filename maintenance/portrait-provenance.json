@@ -51285,6 +51285,71 @@
       ],
       "retrievedAt": "2026-12-08T03:25:54.918Z",
       "note": "MEDIUM candidate was a site UI image (usc-ctsi.jpg), not a headshot; rejected by the 2026-12-08 audit"
+    },
+    "vp-5556": {
+      "name": "Samantha Bui",
+      "outcome": "found",
+      "pageUrl": "https://www.hi.no/en/hi/about-us/employees/samantha-bui",
+      "imageUrl": "https://www.hi.no/resources/profiles/IMG_7932.1.jpg/square300",
+      "sourceType": "official_faculty",
+      "confidence": "MEDIUM",
+      "identitySignals": [
+        "institution",
+        "department",
+        "rank",
+        "stored_roster_url",
+        "profile_markup"
+      ],
+      "retrievedAt": "2026-12-09T03:21:10.975Z",
+      "note": "MEDIUM candidate stored after visual review"
+    },
+    "vp-5557": {
+      "name": "Tang Nguyen",
+      "outcome": "found",
+      "pageUrl": "https://profiles.hopkinsmedicine.org/provider/tang-nguyen/2707199",
+      "imageUrl": "https://image-service-api.prd2.healthsparq.com/api/image?url=https%3A%2F%2Fcdn-images.kyruus.com%2Fprovidermatch%2Fjohnshopkins%2Fphotos%2Forig%2Fnguyen-thang-1992155378.jpg&w=200&h=250&f=jpeg&fp=auto&limit-resize=false",
+      "sourceType": "official_faculty",
+      "confidence": "HIGH",
+      "identitySignals": [
+        "name",
+        "institution",
+        "department",
+        "rank",
+        "stored_roster_url"
+      ],
+      "retrievedAt": "2026-12-09T03:20:43.896Z"
+    },
+    "vp-5558": {
+      "name": "Jennifer E. Diep",
+      "outcome": "found",
+      "pageUrl": "https://profiles.hopkinsmedicine.org/provider/jennifer-e-diep/2707371",
+      "imageUrl": "https://cdn-images.kyruus.com/providermatch/johnshopkins/photos/orig/diep-jennifer-1356784573.jpg",
+      "sourceType": "official_faculty",
+      "confidence": "HIGH",
+      "identitySignals": [
+        "name",
+        "institution",
+        "department",
+        "rank",
+        "stored_roster_url"
+      ],
+      "retrievedAt": "2026-12-09T03:20:45.963Z"
+    },
+    "vp-5561": {
+      "name": "Trung Hieu Tran - Aston University",
+      "outcome": "found",
+      "pageUrl": "https://research.aston.ac.uk/en/persons/dr-trung-hieu-tran/",
+      "imageUrl": "https://research.aston.ac.uk/files-asset/201645449/TrungHieu_Photo.jpg?w=160&f=jpg",
+      "sourceType": "official_faculty",
+      "confidence": "HIGH",
+      "identitySignals": [
+        "name",
+        "institution",
+        "department",
+        "rank",
+        "stored_roster_url"
+      ],
+      "retrievedAt": "2026-12-09T03:20:48.170Z"
     }
   }
 }
