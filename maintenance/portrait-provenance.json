@@ -987,10 +987,18 @@
     },
     "vp-1124": {
       "name": "Quynh Doan",
-      "outcome": "not_found",
-      "identitySignals": [],
-      "retrievedAt": "2026-10-14T11:58:39.546Z",
-      "note": "no identity-verified candidate exposed by inspected pages"
+      "outcome": "found",
+      "pageUrl": "https://www.bcchr.ca/research/find-a-researcher/quynh-doan/",
+      "imageUrl": "https://www.bcchr.ca/wp-content/uploads/2026/04/575-206.jpeg",
+      "sourceType": "official_faculty",
+      "confidence": "MEDIUM",
+      "identitySignals": [
+        "name",
+        "institution",
+        "profile_markup"
+      ],
+      "retrievedAt": "2026-12-10T05:27:42.477Z",
+      "note": "MEDIUM candidate stored after visual review"
     },
     "vp-1129": {
       "name": "Nha Nguyen",
@@ -1036,10 +1044,19 @@
     },
     "vp-1148": {
       "name": "Hao Phan",
-      "outcome": "not_found",
-      "identitySignals": [],
-      "retrievedAt": "2026-10-14T11:59:11.807Z",
-      "note": "no identity-verified candidate exposed by inspected pages"
+      "outcome": "found",
+      "pageUrl": "https://libguides.niu.edu/prf.php?id=58c972d2-7cdb-11ed-9922-0ad758b798c3",
+      "imageUrl": "https://d2jv02qf7xgjwx.cloudfront.net/accounts/19136/profiles/15263/Portrait_Hao__2_.jpg",
+      "sourceType": "official_faculty",
+      "confidence": "MEDIUM",
+      "identitySignals": [
+        "institution",
+        "department",
+        "stored_roster_url",
+        "profile_markup"
+      ],
+      "retrievedAt": "2026-12-10T05:27:43.369Z",
+      "note": "MEDIUM candidate stored after visual review"
     },
     "vp-1149": {
       "name": "Amy Pham",
@@ -20629,19 +20646,19 @@
     },
     "vp-1143": {
       "name": "Minh Tam Truong",
-      "outcome": "needs_review",
-      "pageUrl": "https://scholar.google.com/citations?user=LuVYu_gAAAAJ&hl=en",
-      "imageUrl": "https://scholar.googleusercontent.com/citations?view_op=medium_photo&user=LuVYu_gAAAAJ&citpid=1",
-      "sourceType": "scholar_profile",
+      "outcome": "found",
+      "pageUrl": "https://www.bmc.org/about-us/directory/doctor/minh-t-truong-md",
+      "imageUrl": "https://assets.bmc.org/transform/7c8b9db4-5ee3-4f2c-9a95-ecaab8891b0f/Minh-Tam-Truong__web?io=transform:fill,width:600,height:900",
+      "sourceType": "official_faculty",
       "confidence": "MEDIUM",
       "identitySignals": [
         "name",
-        "stored_roster_url",
-        "scholar_profile",
-        "institution"
+        "institution",
+        "profile_markup",
+        "scholar_profile"
       ],
-      "retrievedAt": "2026-11-14T22:42:30.663Z",
-      "note": "candidate requires visual review before acceptance"
+      "retrievedAt": "2026-12-10T05:28:08.359Z",
+      "note": "MEDIUM candidate stored after visual review"
     },
     "vp-1172": {
       "name": "Sara Quach Thaichon",
