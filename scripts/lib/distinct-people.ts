@@ -1,6 +1,7 @@
 // Pairs of roster entries confirmed to be distinct people despite sharing a name/institution/PhD.
 // Shared between scripts/validate-data.ts and scripts/find-roster-matches.ts.
 export const DISTINCT_PEOPLE = new Set<string>([
+  'vp-5580 vp-5581', // Jenny Nguyen (Plastic Surgery; MD Texas Tech) and Jenny Nguyen (Hospital Medicine; BS LSU 2015, MD LSUHSC 2019), Baylor College of Medicine: separate BCM people-search pages 27547 and 27695 (#1465)
   'vp-2203 vp-5128', // Khoa B. Nguyen (Dermatology) and Dieu-Thu Khoa Nguyen (HS Associate Clinical Professor of Medicine, Olive View), UCLA: separate profiles.ucla.edu pages, different departments
   'vp-4696 vp-5151', // David Truong Bui (Anesthesiology, surname Bui) and David Truong (DPM, Orthopaedic Surgery), UT Southwestern: different surnames and departments
   'vp-1892 vp-5061', // Yen Tran (Associate Professor, innovation; ORCID 0009-0007-6169-9918) and Yen Tran (Assistant Professor, finance, joined 2025; ORCID 0000-0001-5336-3284), Heriot-Watt EBS: separate portal profiles
