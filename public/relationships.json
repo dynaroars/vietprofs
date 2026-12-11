@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-08T00:00:00.000Z",
+  "updatedAt": "2026-12-11T14:00:00.000Z",
   "relationships": [
     {
       "id": "rel-coauthor-vp-0015-vp-0018",
@@ -6226,6 +6226,50 @@
         }
       ],
       "verifiedAt": "2026-12-08T00:00:00.000Z",
+      "direct": false,
+      "notes": ""
+    },
+    {
+      "id": "rel-coauthor-vp-4314-vp-5622",
+      "type": "coauthor",
+      "sourceId": "vp-4314",
+      "targetId": "vp-5622",
+      "sources": [
+        "https://radiology.uchicago.edu/faculty/patrick-tran-md",
+        "https://radiology.uchicago.edu/faculty/thuong-g-van-ha-md-fsir",
+        "https://doi.org/10.1016/j.carj.2019.06.003",
+        "https://doi.org/10.1177/15266028251325088",
+        "https://doi.org/10.1186/s42155-025-00623-1",
+        "https://doi.org/10.1016/j.jvir.2026.108926"
+      ],
+      "evidence": "Patrick Tran's official UChicago Radiology profile lists all four works (PMIDs 31570169, 40079540, 41364309, 42379392), and Thuong G. Van Ha's official UChicago Radiology profile lists three of them (40079540, 41364309, 42379392). PubMed and OpenAlex affiliate both authors with the University of Chicago Department of Radiology (Vascular and Interventional Radiology) on the 2025-2026 works; on the 2019 review Tran is affiliated with Rush Medical College, matching his profile's MD (Rush, 2019).",
+      "works": [
+        {
+          "identifier": "doi:10.1016/j.carj.2019.06.003",
+          "title": "Inferior Vena Cava Filter Evaluation and Management for the Diagnostic Radiologist: A Comprehensive Review Including Inferior Vena Cava Filter-Related Complications and PRESERVE Trial Filters",
+          "date": "2019-11-01",
+          "url": "https://doi.org/10.1016/j.carj.2019.06.003"
+        },
+        {
+          "identifier": "doi:10.1177/15266028251325088",
+          "title": "Inferior Vena Cava Filter Placed in Neurologic Intensive Care Unit: Effectiveness, Retrieval Rate, and Mortality",
+          "date": "2025-03-13",
+          "url": "https://doi.org/10.1177/15266028251325088"
+        },
+        {
+          "identifier": "doi:10.1186/s42155-025-00623-1",
+          "title": "Transhepatic access closure for islet cell transplant in anticoagulated patients: a comparison of microfibrillar collagen paste, coils, and coil plus gel foam",
+          "date": "2025-12-09",
+          "url": "https://doi.org/10.1186/s42155-025-00623-1"
+        },
+        {
+          "identifier": "doi:10.1016/j.jvir.2026.108926",
+          "title": "Radiation Segmentectomy versus Combined Chemoembolization plus Microwave Ablation: Histopathologic Tumor Necrosis in Hepatocellular Carcinoma Measuring up to 5 cm",
+          "date": "2026-06-30",
+          "url": "https://doi.org/10.1016/j.jvir.2026.108926"
+        }
+      ],
+      "verifiedAt": "2026-12-11T14:00:00.000Z",
       "direct": false,
       "notes": ""
     }
