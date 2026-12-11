@@ -13139,7 +13139,8 @@
     "department": "Linguistics",
     "rank": "Assistant Professor",
     "phdInstitution": "University of Chicago",
-    "phdYear": 2022
+    "phdYear": 2022,
+    "msInstitution": "University of Chicago"
   },
   {
     "id": "vp-0415",
@@ -13167,7 +13168,16 @@
     "postdocInstitution": "Vanderbilt University",
     "scholarUrl": "https://scholar.google.com/citations?user=2qVV6uQAAAAJ",
     "phdYear": 2004,
-    "undergradInstitution": "Texas A&M University"
+    "undergradInstitution": "Texas A&M University",
+    "honors": [
+      {
+        "name": "AAAS Fellow",
+        "year": 2022,
+        "category": "fellow",
+        "organization": "American Association for the Advancement of Science",
+        "source": "https://www.aaas.org/page/2022-fellows-0"
+      }
+    ]
   },
   {
     "id": "vp-0416",
@@ -13193,9 +13203,10 @@
     "portrait": "portraits/423-thao-bui-queens-college-city-university-of-new-york.webp",
     "portraitSource": "https://www.qc.cuny.edu/academics/economics/wp-content/uploads/sites/252/2023/11/Bui_s-150x150.jpg",
     "websiteUrl": "https://sites.google.com/view/thaobui/home",
-    "undergradInstitution": "University of Chicago",
-    "msInstitution": "University of Kansas",
-    "undergradYear": 2023
+    "undergradInstitution": "LAB University of Applied Sciences",
+    "msInstitution": "Ohio University",
+    "undergradYear": 2013,
+    "phdYear": 2023
   },
   {
     "id": "vp-0417",
@@ -13318,10 +13329,10 @@
     "phdYear": 1990,
     "phdInstitution": "University of California, Berkeley",
     "country": "United States",
-    "undergradInstitution": "San Jose State University",
+    "undergradInstitution": "University of California, Berkeley",
     "portrait": "portraits/428-thuy-t-le-san-jose-state-university.webp",
     "portraitSource": "https://www.sjsu.edu/people/thuy.le/pics/Thuy-Le.jpg",
-    "msInstitution": "San Jose State University",
+    "msInstitution": "University of California, Berkeley",
     "websiteUrl": "https://www.sjsu.edu/ee/resources/laboratories/quantum-computing-and-embedded-systems-Laboratory/index.php",
     "undergradYear": 1985
   },
@@ -13349,7 +13360,12 @@
     "undergradInstitution": "University of Minnesota",
     "portrait": "portraits/429-nicholas-q-tran-santa-clara-university.webp",
     "portraitSource": "https://www.scu.edu/media/college-of-arts-and-sciences/math-and-cs/faculty-amp-staff/Tran2022.JPG",
-    "websiteUrl": "https://algoplexity.com/~ntran/"
+    "websiteUrl": "https://algoplexity.com/~ntran/",
+    "undergradYear": 1987,
+    "phdYear": 1992,
+    "phdAdvisors": [
+      "Oscar H. Ibarra"
+    ]
   },
   {
     "id": "vp-0423",
@@ -13375,7 +13391,10 @@
     "portraitSource": "https://www.scu.edu/media/school-of-engineering/photos/faculty-staff/AH405474.jpg",
     "undergradInstitution": "Portland State University",
     "undergradYear": 1994,
-    "msInstitution": "Portland State University"
+    "msInstitution": "Portland State University",
+    "phdAdvisors": [
+      "Christof Teuscher"
+    ]
   },
   {
     "id": "vp-0424",
@@ -13478,8 +13497,7 @@
     "country": "United States",
     "portrait": "portraits/435-minhhuyen-t-nguyen-temple-university.webp",
     "portraitSource": "https://www.foxchase.org/sites/default/files/photo/MinhuyenNguyen640x860Revised.jpg",
-    "mdInstitution": "Harvard Medical School",
-    "undergradYear": 1987
+    "mdInstitution": "Harvard Medical School"
   },
   {
     "id": "vp-0428",
@@ -13506,7 +13524,18 @@
     "country": "United States",
     "portrait": "portraits/436-phuoc-t-tran-the-university-of-texas-md-anderson-cancer-center.webp",
     "portraitSource": "https://faculty.mdanderson.org/content/dam/mdanderson/images/fis/phuoc_t__tran.jpg",
-    "undergradInstitution": "University of California, San Diego"
+    "undergradInstitution": "University of California, San Diego",
+    "undergradYear": 1996,
+    "postdocInstitution": "Stanford University",
+    "honors": [
+      {
+        "name": "Sally Cooper Murray Endowed Chair in Cancer Research",
+        "year": 2026,
+        "category": "distinguished_professorship",
+        "organization": "The University of Texas MD Anderson Cancer Center",
+        "source": "https://faculty.mdanderson.org/profiles/phuoc_t__tran.html"
+      }
+    ]
   },
   {
     "id": "vp-0429",
@@ -13527,10 +13556,10 @@
     "department": "Anesthesiology and Perioperative Medicine",
     "rank": "Professor",
     "country": "United States",
-    "undergradInstitution": "University of Dallas, Dallas, Texas",
+    "undergradInstitution": "University of Dallas",
     "portrait": "portraits/437-thao-p-bui-the-university-of-texas-md-anderson-cancer-center.webp",
     "portraitSource": "https://faculty.mdanderson.org/content/dam/mdanderson/images/fis/thao_bui.jpg",
-    "undergradYear": 1992,
+    "undergradYear": 1987,
     "mdInstitution": "The University of Texas Southwestern Medical Center"
   },
   {
@@ -13555,7 +13584,7 @@
     "portrait": "portraits/438-hop-s-tran-cao-the-university-of-texas-md-anderson-cancer-center.webp",
     "portraitSource": "https://faculty.mdanderson.org/content/dam/mdanderson/images/fis/hop_trancao.jpg",
     "mdInstitution": "University of California, San Diego",
-    "undergradYear": 2013,
+    "undergradYear": 2000,
     "scholarUrl": "https://scholar.google.com/citations?user=X3HpyUYAAAAJ",
     "undergradInstitution": "University of California, Los Angeles"
   },
@@ -13591,7 +13620,7 @@
     ],
     "mdInstitution": "The George Washington University",
     "msInstitution": "Harvard University",
-    "undergradYear": 2016,
+    "undergradYear": 1997,
     "undergradInstitution": "University of California, Irvine"
   },
   {
@@ -13614,8 +13643,7 @@
     "country": "United States",
     "portrait": "portraits/440-christopher-nguyen-the-university-of-texas-md-anderson-cancer-center.webp",
     "portraitSource": "https://faculty.mdanderson.org/content/dam/mdanderson/images/fis/christopher_nguyen.jpg",
-    "mdInstitution": "McGill University",
-    "undergradYear": 2021
+    "mdInstitution": "McGill University"
   },
   {
     "id": "vp-0433",
@@ -13640,7 +13668,7 @@
     "portraitSource": "https://faculty.mdanderson.org/content/dam/mdanderson/images/fis/sydney_pham.jpg",
     "mdInstitution": "The University of Texas Medical Branch",
     "undergradInstitution": "University of Texas at Austin",
-    "undergradYear": 2017
+    "undergradYear": 2012
   },
   {
     "id": "vp-0434",
