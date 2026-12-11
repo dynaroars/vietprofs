@@ -30,6 +30,8 @@ export const DISTINCT_PEOPLE = new Set<string>([
   'vp-0150 vp-3663', // Nguyen Pham (Marketing, Monmouth) and Pham Huy Nguyen (soft robotics, Empa, PhD 2020): both ASU PhDs, different fields and profiles
   'vp-1135 vp-2974', // Tuan Minh Nguyen (Materials Science Division, UC Irvine PhD) and Tuan H. Nguyen (Global Security Directorate / CGSR, Iowa State PhD), Lawrence Livermore National Laboratory: separate LLNL profiles
   'vp-0105 vp-5573', // Tran B. Nguyen (Environmental Toxicology, UC Davis, PhD) and Quy Nguyen-Hoang Tran (Internal Medicine hospitalist, profiles.ucdavis.edu/quy.tran): separate UC Davis profiles, different fields
+  'vp-4702 vp-5602', // Huong T. Le-Petross (Professor, Breast and Abdominal Imaging; profiles/huong_le-petross) and Huong Le (Assistant Professor, Rheumatology; MD UTMB 2018; profiles/huong_le), MD Anderson: separate faculty pages (#1473)
+  'vp-5609 vp-5610', // Linh Nguyen (Assistant Professor, Anesthesiology, 2026 hire) and Linh Nguyen, MD, MEd, EdD (Associate Professor, Geriatric and Palliative Medicine; MD UT Health San Antonio 2006), UTHealth Houston: separate McGovern faculty pages (#1473)
 ]);
 
 export function areDistinctPeople(idA: string, idB: string): boolean {
