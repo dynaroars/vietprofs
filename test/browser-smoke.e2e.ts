@@ -355,14 +355,27 @@ test('mobile pages avoid horizontal overflow and provide usable tap targets', as
   await page.close();
 });
 
-test('directory renders the complete result list without lazy-scroll batches', async () => {
+test('directory renders progressively in batches and loads more on click or scroll', async () => {
   const page = await context.newPage();
   await page.goto(`${baseUrl}/`, { waitUntil: 'networkidle' });
   const expected = await page.evaluate(
     async () => (await (await fetch('/data.json')).json()).length,
   );
-  assert.equal(await page.locator('.entry').count(), expected);
-  assert.equal(await page.locator('#roster-sentinel').count(), 0);
+  const initialCount = await page.locator('.entry').count();
+  assert.ok(initialCount > 0 && initialCount < expected);
+  assert.equal(await page.locator('#roster-sentinel').count(), 1);
+  await page.locator('.roster-load-more').click();
+  await page.waitForFunction(
+    (prev) => document.querySelectorAll('.entry').length > prev,
+    initialCount,
+  );
+  const afterClick = await page.locator('.entry').count();
+  assert.ok(afterClick > initialCount);
+  await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight));
+  await page.waitForFunction(
+    (prev) => document.querySelectorAll('.entry').length > prev,
+    afterClick,
+  );
   await page.close();
 });
 

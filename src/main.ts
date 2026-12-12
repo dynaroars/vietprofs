@@ -268,7 +268,7 @@ function renderShell() {
           ${renderShareMenu({ title: 'VietProfs: Vietnamese scholars and scientists worldwide' })}
         </nav>
     </div>
-    <div class="roster" id="roster"></div>
+    <div class="roster" id="roster"><p class="empty-state">Loading directory…</p></div>
     ${renderAddFab('submit.html')}
     <button type="button" id="back-to-top" class="back-to-top" aria-label="Back to top" title="Back to top" hidden>
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -414,6 +414,18 @@ function sortRoster(roster: Roster, order: string): Roster {
   return keyed.map((entry) => entry.person);
 }
 
+const ROSTER_BATCH_SIZE = 60;
+let rosterObserver: IntersectionObserver | null = null;
+let renderRosterSeq = 0;
+
+function cancelRosterBatching() {
+  renderRosterSeq++;
+  if (rosterObserver) {
+    rosterObserver.disconnect();
+    rosterObserver = null;
+  }
+}
+
 function renderRoster(
   roster: Roster,
   {
@@ -424,6 +436,7 @@ function renderRoster(
     availableRegionHubs = new Set<string>(),
   }: RenderOptions = {},
 ) {
+  cancelRosterBatching();
   const rosterEl = document.getElementById('roster');
   const countEl = document.getElementById('result-count');
   const institutions = new Set(roster.map((p) => p.university)).size;
@@ -474,21 +487,75 @@ function renderRoster(
   }
 
   const favorites = new Set(loadFavorites());
-  rosterEl.innerHTML = roster
-    .map((person) => {
-      const countryTarget =
-        person.country && !['United States', 'US', 'USA'].includes(person.country)
-          ? person.country
-          : 'United States';
-      return renderRosterEntry(
-        person,
-        import.meta.env.BASE_URL,
-        availableRegionHubs.has(countryTarget),
-        activeSector,
-        favorites,
-      );
-    })
-    .join('');
+  const renderCard = (person: RosterEntry) => {
+    const countryTarget =
+      person.country && !['United States', 'US', 'USA'].includes(person.country)
+        ? person.country
+        : 'United States';
+    return renderRosterEntry(
+      person,
+      import.meta.env.BASE_URL,
+      availableRegionHubs.has(countryTarget),
+      activeSector,
+      favorites,
+    );
+  };
+
+  const seq = renderRosterSeq;
+  let rendered = Math.min(ROSTER_BATCH_SIZE, roster.length);
+  rosterEl.innerHTML = roster.slice(0, rendered).map(renderCard).join('');
+
+  if (rendered >= roster.length) return;
+
+  const sentinel = document.createElement('div');
+  sentinel.id = 'roster-sentinel';
+  sentinel.className = 'roster-sentinel';
+  const loadMoreBtn = document.createElement('button');
+  loadMoreBtn.type = 'button';
+  loadMoreBtn.className = 'roster-load-more';
+  const updateButtonLabel = () => {
+    loadMoreBtn.textContent = `Show more (${rendered.toLocaleString()} of ${roster.length.toLocaleString()})`;
+  };
+  updateButtonLabel();
+  sentinel.append(loadMoreBtn);
+  rosterEl.append(sentinel);
+
+  const appendNextBatch = () => {
+    if (seq !== renderRosterSeq || rendered >= roster.length) return;
+    const nextEnd = Math.min(rendered + ROSTER_BATCH_SIZE, roster.length);
+    const html = roster.slice(rendered, nextEnd).map(renderCard).join('');
+    sentinel.insertAdjacentHTML('beforebegin', html);
+    rendered = nextEnd;
+    if (rendered >= roster.length) {
+      sentinel.remove();
+      if (rosterObserver) {
+        rosterObserver.disconnect();
+        rosterObserver = null;
+      }
+    } else {
+      updateButtonLabel();
+      // Re-observe so continuous scrolling to the bottom keeps loading even if
+      // the sentinel never leaves the 600px rootMargin.
+      if (rosterObserver) {
+        rosterObserver.unobserve(sentinel);
+        rosterObserver.observe(sentinel);
+      }
+    }
+  };
+
+  loadMoreBtn.addEventListener('click', appendNextBatch);
+
+  if (typeof IntersectionObserver !== 'undefined') {
+    rosterObserver = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((entry) => entry.isIntersecting)) {
+          appendNextBatch();
+        }
+      },
+      { rootMargin: '600px 0px' },
+    );
+    rosterObserver.observe(sentinel);
+  }
 }
 
 async function init() {
@@ -506,7 +573,11 @@ async function init() {
       '<p class="empty-state">Could not load the roster. Please refresh the page or try again later.</p>';
     return;
   }
-  const relationshipDatabase = await relationshipsPromise;
+  let relationshipDatabase: Awaited<ReturnType<typeof loadRelationships>> = {
+    version: 1,
+    updatedAt: '',
+    relationships: [],
+  };
   const searchIndex = buildSearchIndex(roster);
   const fieldByPerson = new WeakMap<RosterEntry, string>(
     roster.map((person) => [
@@ -1217,6 +1288,7 @@ async function init() {
   let specialViewSeq = 0;
 
   function renderSpecialView(kind: 'health' | 'insights') {
+    cancelRosterBatching();
     const seq = ++specialViewSeq;
     const countEl = document.getElementById('result-count');
     const rosterEl = document.getElementById('roster');
@@ -1584,6 +1656,16 @@ async function init() {
   const shouldFocusSearch = new URLSearchParams(window.location.search).get('focus') === 'search';
   update();
   if (shouldFocusSearch) focusQuietly(searchInput);
+
+  void relationshipsPromise.then((db) => {
+    relationshipDatabase = db;
+    if (!filterState.health && !filterState.insights) {
+      const { scope, query } = effectiveSearch();
+      if (scope === 'connection' || (scope === 'all' && query)) {
+        update();
+      }
+    }
+  });
 
   console.info(`%cVietProfs ${__BUILD_COMMIT__}`, 'color:#2e9e64;font-weight:bold;font-size:16px');
 }

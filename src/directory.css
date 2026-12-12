@@ -200,6 +200,31 @@
   position: relative;
   padding: 0.75rem 0.65rem;
   border-bottom: 1px solid var(--border-color);
+  content-visibility: auto;
+  contain-intrinsic-size: auto 130px;
+}
+
+.roster-sentinel {
+  display: flex;
+  justify-content: center;
+  padding: 1.25rem 0.65rem;
+}
+
+.roster-load-more {
+  min-height: 44px;
+  padding: 0.5rem 1.25rem;
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius, 6px);
+  background: var(--bg-surface, var(--bg-color));
+  color: var(--text-secondary);
+  font: 500 var(--text-sm) var(--font-body);
+  cursor: pointer;
+}
+
+.roster-load-more:hover,
+.roster-load-more:focus-visible {
+  border-color: var(--accent);
+  color: var(--accent);
 }
 
 .entry:hover {
