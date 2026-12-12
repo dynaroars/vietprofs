@@ -6,6 +6,7 @@
 //   npm run sweep-committees -- --source=aiml --orcid
 //   npm run sweep-committees -- --source=finance
 //   npm run sweep-committees -- --source=journals
+//   npm run sweep-committees -- --cspicks
 //   npm run sweep-committees -- --url=https://neurips.cc/Conferences/2026/ProgramCommittee --orcid
 //
 // Writes JSON output to maintenance/committee-leads.json (gitignored) and prints a summary.
@@ -59,6 +60,8 @@ const { values: cli } = parseArgs({
   options: {
     source: { type: 'string', default: 'aiml' },
     url: { type: 'string' },
+    cspicks: { type: 'boolean', default: false },
+    'cspicks-path': { type: 'string', default: '../cspicks/csconfs/data/conferences.json' },
     orcid: { type: 'boolean', default: false },
     'min-confs': { type: 'string', default: '1' },
     out: { type: 'string', default: 'maintenance/committee-leads.json' },
@@ -373,6 +376,29 @@ async function queryOrcidLabs(
   }
 }
 
+async function loadCspicksSources(filePath: string): Promise<SourceDef[]> {
+  const raw = JSON.parse(await readFile(filePath, 'utf8')) as Array<{
+    name?: string;
+    year?: number;
+    link?: string | null;
+  }>;
+  const currentYear = new Date().getFullYear();
+  const seenUrls = new Set<string>();
+  const out: SourceDef[] = [];
+  for (const conf of raw) {
+    if (!conf.name || !conf.year || !conf.link) continue;
+    if (conf.year < currentYear - 1 || conf.year > currentYear + 1) continue;
+    const match = conf.link.match(/^(https?:\/\/[^/]+\/Conferences\/\d{4})/i);
+    if (!match) continue;
+    const url = `${match[1]}/ProgramCommittee`;
+    if (seenUrls.has(url)) continue;
+    seenUrls.add(url);
+    const slug = `${conf.name.toLowerCase().replace(/[^a-z0-9]+/g, '')}${conf.year}`;
+    out.push({ id: slug, url, parser: 'virtual-pc' });
+  }
+  return out;
+}
+
 async function main(): Promise<void> {
   const roster = JSON.parse(await readFile('public/data.json', 'utf8')) as RosterEntry[];
   const retiredRaw = JSON.parse(await readFile('maintenance/retired-ids.json', 'utf8')) as
@@ -388,13 +414,15 @@ async function main(): Promise<void> {
           parser: cli.url.includes('nature.com') ? 'nature-editors' : 'virtual-pc',
         },
       ]
-    : cli.source === 'all'
-      ? [...PRESETS.aiml, ...PRESETS.finance, ...PRESETS.journals]
-      : (PRESETS[cli.source] ?? []);
+    : cli.cspicks
+      ? await loadCspicksSources(cli['cspicks-path'])
+      : cli.source === 'all'
+        ? [...PRESETS.aiml, ...PRESETS.finance, ...PRESETS.journals]
+        : (PRESETS[cli.source] ?? []);
 
   if (sources.length === 0) {
     console.error(
-      `Unknown --source=${cli.source}. Use aiml, finance, journals, all, or --url=<url>.`,
+      `No sources resolved (source=${cli.source}, cspicks=${cli.cspicks}). Use aiml, finance, journals, all, --cspicks, or --url=<url>.`,
     );
     process.exit(1);
   }
