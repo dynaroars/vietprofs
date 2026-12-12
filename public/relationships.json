@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-11T14:00:00.000Z",
+  "updatedAt": "2026-12-12T14:15:00.000Z",
   "relationships": [
     {
       "id": "rel-coauthor-vp-0015-vp-0018",
@@ -6270,6 +6270,515 @@
         }
       ],
       "verifiedAt": "2026-12-11T14:00:00.000Z",
+      "direct": false,
+      "notes": ""
+    },
+    {
+      "id": "rel-doctoral-advisor-vp-0048-vp-5642",
+      "type": "doctoral-advisor",
+      "sourceId": "vp-0048",
+      "targetId": "vp-5642",
+      "sources": [
+        "https://optimization.web.unc.edu/?p=62",
+        "https://nhanph.github.io/files/NhanPham_CV.pdf"
+      ],
+      "evidence": "UNC's optimization group page lists Nhan (Nate) Pham H. as a PhD student in Operations Research with 'Advisor: Prof. Quoc Tran-Dinh'; Pham's CV gives the Ph.D. in Operations Research (UNC Chapel Hill STOR, 2017-2021) and names Dr. Quoc Tran-Dinh as supervisor of his graduate research projects.",
+      "works": [],
+      "verifiedAt": "2026-12-12T14:15:00.000Z",
+      "direct": false,
+      "notes": ""
+    },
+    {
+      "id": "rel-coauthor-vp-0048-vp-5642",
+      "type": "coauthor",
+      "sourceId": "vp-0048",
+      "targetId": "vp-5642",
+      "sources": [
+        "https://nhanph.github.io/files/NhanPham_CV.pdf",
+        "https://openalex.org/A5011485086",
+        "https://openalex.org/A5056282016"
+      ],
+      "evidence": "OpenAlex author A5011485086 (Nhan H. Pham, ORCID 0000-0002-4490-8649, UNC Chapel Hill/IBM) and the listed works also appear on Pham's CV; the coauthor is Quoc Tran-Dinh of UNC Chapel Hill Statistics and Operations Research (OpenAlex A5056282016), matching vp-0048.",
+      "works": [
+        {
+          "identifier": "doi:10.1007/s10107-020-01583-1",
+          "title": "A hybrid stochastic optimization framework for composite nonconvex optimization",
+          "date": "2021-01-04",
+          "url": "https://doi.org/10.1007/s10107-020-01583-1"
+        },
+        {
+          "identifier": "doi:10.48550/arxiv.2103.03452",
+          "title": "FedDR -- Randomized Douglas-Rachford Splitting Algorithms for Nonconvex Federated Composite Optimization",
+          "date": "2021-12-06",
+          "url": "https://doi.org/10.48550/arXiv.2103.03452"
+        },
+        {
+          "identifier": "doi:10.48550/arxiv.2002.07290",
+          "title": "Stochastic Gauss-Newton Algorithms for Nonconvex Compositional Optimization",
+          "date": "2020-02-17",
+          "url": "https://doi.org/10.48550/arXiv.2002.07290"
+        },
+        {
+          "identifier": "doi:10.48550/arxiv.2003.00430",
+          "title": "A Hybrid Stochastic Policy Gradient Algorithm for Reinforcement Learning",
+          "date": "2020-03-01",
+          "url": "https://doi.org/10.48550/arXiv.2003.00430"
+        }
+      ],
+      "verifiedAt": "2026-12-12T14:15:00.000Z",
+      "direct": false,
+      "notes": ""
+    },
+    {
+      "id": "rel-coauthor-vp-2930-vp-5642",
+      "type": "coauthor",
+      "sourceId": "vp-2930",
+      "targetId": "vp-5642",
+      "sources": [
+        "https://nhanph.github.io/files/NhanPham_CV.pdf",
+        "https://openalex.org/A5011485086",
+        "https://openalex.org/A5049043092"
+      ],
+      "evidence": "OpenAlex author A5011485086 (Nhan H. Pham, ORCID 0000-0002-4490-8649, UNC Chapel Hill/IBM) and the listed works also appear on Pham's CV; the coauthor is Lam M. Nguyen of IBM Research (OpenAlex A5049043092), whom the CV names as a supervisor and collaborator, matching vp-2930.",
+      "works": [
+        {
+          "identifier": "doi:10.1007/s10107-020-01583-1",
+          "title": "A hybrid stochastic optimization framework for composite nonconvex optimization",
+          "date": "2021-01-04",
+          "url": "https://doi.org/10.1007/s10107-020-01583-1"
+        },
+        {
+          "identifier": "doi:10.48550/arxiv.2103.03452",
+          "title": "FedDR -- Randomized Douglas-Rachford Splitting Algorithms for Nonconvex Federated Composite Optimization",
+          "date": "2021-12-06",
+          "url": "https://doi.org/10.48550/arXiv.2103.03452"
+        },
+        {
+          "identifier": "doi:10.48550/arxiv.2002.07290",
+          "title": "Stochastic Gauss-Newton Algorithms for Nonconvex Compositional Optimization",
+          "date": "2020-02-17",
+          "url": "https://doi.org/10.48550/arXiv.2002.07290"
+        },
+        {
+          "identifier": "doi:10.23919/acc50511.2021.9482638",
+          "title": "Regression Optimization for System-level Production Control",
+          "date": "2021-05-25",
+          "url": "https://doi.org/10.23919/ACC50511.2021.9482638"
+        }
+      ],
+      "verifiedAt": "2026-12-12T14:15:00.000Z",
+      "direct": false,
+      "notes": ""
+    },
+    {
+      "id": "rel-coauthor-vp-3111-vp-5642",
+      "type": "coauthor",
+      "sourceId": "vp-3111",
+      "targetId": "vp-5642",
+      "sources": [
+        "https://nhanph.github.io/files/NhanPham_CV.pdf",
+        "https://openalex.org/A5011485086",
+        "https://openalex.org/A5036688203"
+      ],
+      "evidence": "OpenAlex author A5011485086 (Nhan H. Pham, ORCID 0000-0002-4490-8649, UNC Chapel Hill/IBM) and the listed works also appear on Pham's CV; the coauthor is Dzung T. Phan of IBM Research (OpenAlex A5036688203), whom the CV names as an IBM internship supervisor, matching vp-3111.",
+      "works": [
+        {
+          "identifier": "doi:10.1007/s10107-020-01583-1",
+          "title": "A hybrid stochastic optimization framework for composite nonconvex optimization",
+          "date": "2021-01-04",
+          "url": "https://doi.org/10.1007/s10107-020-01583-1"
+        },
+        {
+          "identifier": "doi:10.48550/arxiv.2003.00430",
+          "title": "A Hybrid Stochastic Policy Gradient Algorithm for Reinforcement Learning",
+          "date": "2020-03-01",
+          "url": "https://doi.org/10.48550/arXiv.2003.00430"
+        },
+        {
+          "identifier": "doi:10.23919/acc50511.2021.9482638",
+          "title": "Regression Optimization for System-level Production Control",
+          "date": "2021-05-25",
+          "url": "https://doi.org/10.23919/ACC50511.2021.9482638"
+        }
+      ],
+      "verifiedAt": "2026-12-12T14:15:00.000Z",
+      "direct": false,
+      "notes": ""
+    },
+    {
+      "id": "rel-coauthor-vp-0013-vp-5642",
+      "type": "coauthor",
+      "sourceId": "vp-0013",
+      "targetId": "vp-5642",
+      "sources": [
+        "https://nhanph.github.io/files/NhanPham_CV.pdf",
+        "https://openalex.org/A5011485086",
+        "https://openalex.org/A5060555317"
+      ],
+      "evidence": "OpenAlex author A5011485086 (Nhan H. Pham, ORCID 0000-0002-4490-8649, UNC Chapel Hill/IBM) and the listed works also appear on Pham's CV; the coauthor is Hung Manh La of the University of Nevada, Reno (OpenAlex A5060555317), whom the CV names as Pham's graduate research supervisor at UNR, matching vp-0013.",
+      "works": [
+        {
+          "identifier": "doi:10.1017/s0263574717000601",
+          "title": "Automated robotic monitoring and inspection of steel structures and bridges",
+          "date": "2018-01-11",
+          "url": "https://doi.org/10.1017/S0263574717000601"
+        },
+        {
+          "identifier": "doi:10.1109/icra.2017.7989421",
+          "title": "Autonomous robotic system using non-destructive evaluation methods for bridge deck inspection",
+          "date": "2017-05-01",
+          "url": "https://doi.org/10.1109/ICRA.2017.7989421"
+        },
+        {
+          "identifier": "doi:10.1109/allerton.2016.7852280",
+          "title": "Design and implementation of an autonomous robot for steel bridge inspection",
+          "date": "2016-09-01",
+          "url": "https://doi.org/10.1109/ALLERTON.2016.7852280"
+        },
+        {
+          "identifier": "doi:10.22260/isarc2016/0018",
+          "title": "Visual and 3D Mapping for Steel Bridge Inspection Using a Climbing Robot",
+          "date": "2016-07-21",
+          "url": "https://doi.org/10.22260/ISARC2016/0018"
+        }
+      ],
+      "verifiedAt": "2026-12-12T14:15:00.000Z",
+      "direct": false,
+      "notes": ""
+    },
+    {
+      "id": "rel-coauthor-vp-1322-vp-5642",
+      "type": "coauthor",
+      "sourceId": "vp-1322",
+      "targetId": "vp-5642",
+      "sources": [
+        "https://nhanph.github.io/files/NhanPham_CV.pdf",
+        "https://openalex.org/A5011485086",
+        "https://openalex.org/A5035207859"
+      ],
+      "evidence": "OpenAlex author A5011485086 (Nhan H. Pham, ORCID 0000-0002-4490-8649, UNC Chapel Hill/IBM) and the listed works also appear on Pham's CV; the CV lists both works as 'T. T. Doan, L. M. Nguyen, N. H. Pham, and J. Romberg', and the coauthor is Thinh T. Doan (OpenAlex A5035207859, optimization/RL, then Georgia Tech), matching vp-1322.",
+      "works": [
+        {
+          "identifier": "doi:10.48550/arxiv.2002.02873",
+          "title": "Convergence Rates of Accelerated Markov Gradient Descent with Applications in Reinforcement Learning",
+          "date": "2020-02-07",
+          "url": "https://doi.org/10.48550/arXiv.2002.02873"
+        },
+        {
+          "identifier": "doi:10.48550/arxiv.2003.10973",
+          "title": "Finite-Time Analysis of Stochastic Gradient Descent under Markov Randomness",
+          "date": "2020-03-24",
+          "url": "https://doi.org/10.48550/arXiv.2003.10973"
+        }
+      ],
+      "verifiedAt": "2026-12-12T14:15:00.000Z",
+      "direct": false,
+      "notes": ""
+    },
+    {
+      "id": "rel-coauthor-vp-0549-vp-5642",
+      "type": "coauthor",
+      "sourceId": "vp-0549",
+      "targetId": "vp-5642",
+      "sources": [
+        "https://nhanph.github.io/files/NhanPham_CV.pdf",
+        "https://openalex.org/A5011485086",
+        "https://openalex.org/A5069849643"
+      ],
+      "evidence": "OpenAlex author A5011485086 (Nhan H. Pham, ORCID 0000-0002-4490-8649, UNC Chapel Hill/IBM) and the listed works also appear on Pham's CV; the CV lists both bridge-inspection works with 'Q. P. Ha', the University of Technology Sydney robotics professor (OpenAlex A5069849643), matching vp-0549.",
+      "works": [
+        {
+          "identifier": "doi:10.1017/s0263574717000601",
+          "title": "Automated robotic monitoring and inspection of steel structures and bridges",
+          "date": "2018-01-11",
+          "url": "https://doi.org/10.1017/S0263574717000601"
+        },
+        {
+          "identifier": "doi:10.22260/isarc2016/0018",
+          "title": "Visual and 3D Mapping for Steel Bridge Inspection Using a Climbing Robot",
+          "date": "2016-07-21",
+          "url": "https://doi.org/10.22260/ISARC2016/0018"
+        }
+      ],
+      "verifiedAt": "2026-12-12T14:15:00.000Z",
+      "direct": false,
+      "notes": ""
+    },
+    {
+      "id": "rel-coauthor-vp-0500-vp-5647",
+      "type": "coauthor",
+      "sourceId": "vp-0500",
+      "targetId": "vp-5647",
+      "sources": [
+        "https://orcid.org/0000-0002-4745-2579",
+        "https://openalex.org/A5053574580",
+        "https://openalex.org/A5036447132",
+        "https://arxiv.org/abs/2302.05917",
+        "https://arxiv.org/abs/2305.15927"
+      ],
+      "evidence": "Tung-Long Vuong's ORCID record gives a Monash University PhD; OpenAlex A5053574580 lists him with Monash affiliation on these discrete-representation and domain-adaptation works, and the arXiv records list 'Tung-Long Vuong' as author; the coauthor is Dinh Phung of Monash University (OpenAlex A5036447132), matching vp-0500.",
+      "works": [
+        {
+          "identifier": "doi:10.52202/068431-1701",
+          "title": "MoVQ: Modulating Quantized Vectors for High-Fidelity Image Generation",
+          "date": "2022-01-01",
+          "url": "https://doi.org/10.52202/068431-1701"
+        },
+        {
+          "identifier": "doi:10.48550/arxiv.2302.05917",
+          "title": "Vector Quantized Wasserstein Auto-Encoder",
+          "date": "2023-02-12",
+          "url": "https://doi.org/10.48550/arXiv.2302.05917"
+        },
+        {
+          "identifier": "doi:10.52202/075280-1343",
+          "title": "Flat Seeking Bayesian Neural Networks",
+          "date": "2023-01-01",
+          "url": "https://doi.org/10.52202/075280-1343"
+        },
+        {
+          "identifier": "doi:10.48550/arxiv.2305.15927",
+          "title": "Parameter Estimation in DAGs from Incomplete Data via Optimal Transport",
+          "date": "2024-07-08",
+          "url": "https://doi.org/10.48550/arXiv.2305.15927"
+        },
+        {
+          "identifier": "doi:10.1109/cvpr52734.2025.01860",
+          "title": "Preserving Clusters in Prompt Learning for Unsupervised Domain Adaptation",
+          "date": "2025-06-10",
+          "url": "https://doi.org/10.1109/CVPR52734.2025.01860"
+        }
+      ],
+      "verifiedAt": "2026-12-12T14:15:00.000Z",
+      "direct": false,
+      "notes": ""
+    },
+    {
+      "id": "rel-coauthor-vp-0560-vp-5647",
+      "type": "coauthor",
+      "sourceId": "vp-0560",
+      "targetId": "vp-5647",
+      "sources": [
+        "https://orcid.org/0000-0002-4745-2579",
+        "https://openalex.org/A5053574580",
+        "https://openalex.org/A5102780660",
+        "https://arxiv.org/abs/2302.05917",
+        "https://arxiv.org/abs/2305.15927"
+      ],
+      "evidence": "Tung-Long Vuong's ORCID record gives a Monash University PhD; OpenAlex A5053574580 lists him with Monash affiliation on these discrete-representation and domain-adaptation works, and the arXiv records list 'Tung-Long Vuong' as author; the coauthor is Trung Le of Monash University, Dinh Phung's long-time collaborator (OpenAlex A5102780660, Monash affiliation on the CVPR 2025 paper), matching vp-0560.",
+      "works": [
+        {
+          "identifier": "doi:10.48550/arxiv.2302.05917",
+          "title": "Vector Quantized Wasserstein Auto-Encoder",
+          "date": "2023-02-12",
+          "url": "https://doi.org/10.48550/arXiv.2302.05917"
+        },
+        {
+          "identifier": "doi:10.52202/075280-1343",
+          "title": "Flat Seeking Bayesian Neural Networks",
+          "date": "2023-01-01",
+          "url": "https://doi.org/10.52202/075280-1343"
+        },
+        {
+          "identifier": "doi:10.48550/arxiv.2305.15927",
+          "title": "Parameter Estimation in DAGs from Incomplete Data via Optimal Transport",
+          "date": "2024-07-08",
+          "url": "https://doi.org/10.48550/arXiv.2305.15927"
+        },
+        {
+          "identifier": "doi:10.1109/cvpr52734.2025.01860",
+          "title": "Preserving Clusters in Prompt Learning for Unsupervised Domain Adaptation",
+          "date": "2025-06-10",
+          "url": "https://doi.org/10.1109/CVPR52734.2025.01860"
+        }
+      ],
+      "verifiedAt": "2026-12-12T14:15:00.000Z",
+      "direct": false,
+      "notes": ""
+    },
+    {
+      "id": "rel-coauthor-vp-0559-vp-5647",
+      "type": "coauthor",
+      "sourceId": "vp-0559",
+      "targetId": "vp-5647",
+      "sources": [
+        "https://orcid.org/0000-0002-4745-2579",
+        "https://openalex.org/A5053574580",
+        "https://openalex.org/A5025723803"
+      ],
+      "evidence": "Tung-Long Vuong's ORCID record gives a Monash University PhD; OpenAlex A5053574580 lists him with Monash affiliation on these discrete-representation and domain-adaptation works, and the arXiv records list 'Tung-Long Vuong' as author; the coauthor is Thanh-Toan Do of Monash University (OpenAlex A5025723803, Monash affiliation on the CVPR 2025 paper), matching vp-0559.",
+      "works": [
+        {
+          "identifier": "doi:10.52202/075280-1343",
+          "title": "Flat Seeking Bayesian Neural Networks",
+          "date": "2023-01-01",
+          "url": "https://doi.org/10.52202/075280-1343"
+        },
+        {
+          "identifier": "doi:10.1109/cvpr52734.2025.01860",
+          "title": "Preserving Clusters in Prompt Learning for Unsupervised Domain Adaptation",
+          "date": "2025-06-10",
+          "url": "https://doi.org/10.1109/CVPR52734.2025.01860"
+        }
+      ],
+      "verifiedAt": "2026-12-12T14:15:00.000Z",
+      "direct": false,
+      "notes": ""
+    },
+    {
+      "id": "rel-coauthor-vp-3337-vp-5641",
+      "type": "coauthor",
+      "sourceId": "vp-3337",
+      "targetId": "vp-5641",
+      "sources": [
+        "https://honghuy127.github.io/publications/",
+        "https://openalex.org/A5101654553",
+        "https://openalex.org/A5039727302"
+      ],
+      "evidence": "Huy H. Nguyen's own publication list (honghuy127.github.io) lists these works with H.-Q. Nguyen-Son, both at the National Institute of Informatics / SOKENDAI in Isao Echizen's group; OpenAlex A5101654553 (Huy H. Nguyen, ORCID 0000-0002-2000-7977) and A5039727302 (Hoang-Quoc Nguyen-Son) carry the same works, matching vp-5641 and vp-3337.",
+      "works": [
+        {
+          "identifier": "doi:10.1007/978-3-319-31960-5_4",
+          "title": "Discriminating Between Computer-Generated Facial Images and Natural Ones Using Smoothness Property and Local Entropy",
+          "date": "2016-03-31",
+          "url": "https://doi.org/10.1007/978-3-319-31960-5_4"
+        },
+        {
+          "identifier": "doi:10.1109/wifs.2017.8267657",
+          "title": "An approach for gait anonymization using deep learning",
+          "date": "2017-12-01",
+          "url": "https://doi.org/10.1109/WIFS.2017.8267657"
+        },
+        {
+          "identifier": "doi:10.1109/apsipa.2017.8282270",
+          "title": "Identifying computer-generated text using statistical analysis",
+          "date": "2017-12-01",
+          "url": "https://doi.org/10.1109/APSIPA.2017.8282270"
+        },
+        {
+          "identifier": "doi:10.1145/3230833.3230863",
+          "title": "Modular Convolutional Neural Network for Discriminating between Computer-Generated Images and Photographic Images",
+          "date": "2018-08-27",
+          "url": "https://doi.org/10.1145/3230833.3230863"
+        },
+        {
+          "identifier": "doi:10.1016/j.jisa.2019.03.002",
+          "title": "Spatio-temporal generative adversarial network for gait anonymization",
+          "date": "2019-04-11",
+          "url": "https://doi.org/10.1016/j.jisa.2019.03.002"
+        },
+        {
+          "identifier": "doi:10.1109/apsec60848.2023.00056",
+          "title": "Quality Assurance of A GPT-Based Sentiment Analysis System: Adversarial Review Data Generation and Detection",
+          "date": "2023-12-04",
+          "url": "https://doi.org/10.1109/APSEC60848.2023.00056"
+        }
+      ],
+      "verifiedAt": "2026-12-12T14:15:00.000Z",
+      "direct": false,
+      "notes": ""
+    },
+    {
+      "id": "rel-coauthor-vp-1864-vp-5643",
+      "type": "coauthor",
+      "sourceId": "vp-1864",
+      "targetId": "vp-5643",
+      "sources": [
+        "https://openalex.org/A5084289174",
+        "https://openalex.org/A5016799625",
+        "https://arxiv.org/abs/2610.24532"
+      ],
+      "evidence": "OpenAlex A5084289174 (Danh Le-Phuoc, ORCID 0000-0003-2480-9261) lists him with Technische Universität Berlin/Fraunhofer FOKUS on both works, and the coauthor Tung Kieu is listed with Aalborg University (OpenAlex A5016799625), matching vp-5643 and vp-1864.",
+      "works": [
+        {
+          "identifier": "doi:10.18653/v1/2025.findings-emnlp.1165",
+          "title": "SLM-Bench: A Comprehensive Benchmark of Small Language Models on Environmental Impacts",
+          "date": "2025-11-01",
+          "url": "https://doi.org/10.18653/v1/2025.findings-emnlp.1165"
+        },
+        {
+          "identifier": "doi:10.48550/arxiv.2610.24532",
+          "title": "Contrastive Hypergraph Source-free Domain Adaptive Object Detection in Adverse Weather Conditions--Extended Version",
+          "date": "2026-10-17",
+          "url": "https://doi.org/10.48550/arXiv.2610.24532"
+        }
+      ],
+      "verifiedAt": "2026-12-12T14:15:00.000Z",
+      "direct": false,
+      "notes": ""
+    },
+    {
+      "id": "rel-coauthor-vp-1321-vp-5643",
+      "type": "coauthor",
+      "sourceId": "vp-1321",
+      "targetId": "vp-5643",
+      "sources": [
+        "https://openalex.org/A5084289174",
+        "https://openalex.org/A5040231655"
+      ],
+      "evidence": "OpenAlex A5084289174 (Danh Le-Phuoc, ORCID 0000-0003-2480-9261) lists him with Technische Universität Berlin on both works, and the coauthor Nghia Duong-Trung is listed with the German Research Center for Artificial Intelligence (OpenAlex A5040231655), matching vp-5643 and vp-1321.",
+      "works": [
+        {
+          "identifier": "doi:10.1007/978-3-031-50396-2_14",
+          "title": "Temporal Saliency Detection Towards Explainable Transformer-Based Timeseries Forecasting",
+          "date": "2024-01-21",
+          "url": "https://doi.org/10.1007/978-3-031-50396-2_14"
+        },
+        {
+          "identifier": "doi:10.18653/v1/2025.findings-emnlp.1165",
+          "title": "SLM-Bench: A Comprehensive Benchmark of Small Language Models on Environmental Impacts",
+          "date": "2025-11-01",
+          "url": "https://doi.org/10.18653/v1/2025.findings-emnlp.1165"
+        }
+      ],
+      "verifiedAt": "2026-12-12T14:15:00.000Z",
+      "direct": false,
+      "notes": ""
+    },
+    {
+      "id": "rel-coauthor-vp-0100-vp-5644",
+      "type": "coauthor",
+      "sourceId": "vp-0100",
+      "targetId": "vp-5644",
+      "sources": [
+        "https://duyhominhnguyen.github.io/",
+        "https://openalex.org/A5050539353",
+        "https://openalex.org/A5112412955"
+      ],
+      "evidence": "Duy M. H. Nguyen's own site lists these works with Nhat Ho; OpenAlex A5050539353 (Duy M. H. Nguyen, ORCID 0009-0004-0370-6161, University of Stuttgart/DFKI) carries them and lists the coauthor Nhat Ho with The University of Texas at Austin, matching vp-5644 and vp-0100.",
+      "works": [
+        {
+          "identifier": "doi:10.1609/aaai.v37i12.26687",
+          "title": "Joint Self-Supervised Image-Volume Representation Learning with Intra-inter Contrastive Clustering",
+          "date": "2023-06-26",
+          "url": "https://doi.org/10.1609/aaai.v37i12.26687"
+        },
+        {
+          "identifier": "doi:10.52202/075280-1212",
+          "title": "LVM-Med: Learning Large-Scale Self-Supervised Vision Models for Medical Imaging via Second-order Graph Matching",
+          "date": "2023-01-01",
+          "url": "https://doi.org/10.52202/075280-1212"
+        },
+        {
+          "identifier": "doi:10.48550/arxiv.2402.01975",
+          "title": "Structure-Aware E(3)-Invariant Molecular Conformer Aggregation Networks",
+          "date": "2024-07-08",
+          "url": "https://doi.org/10.48550/arXiv.2402.01975"
+        },
+        {
+          "identifier": "doi:10.48550/arxiv.2502.03029",
+          "title": "On Zero-Initialized Attention: Optimal Prompt and Gating Factor Estimation",
+          "date": "2025-07-13",
+          "url": "https://doi.org/10.48550/arXiv.2502.03029"
+        },
+        {
+          "identifier": "doi:10.52202/085713-3657",
+          "title": "ExGra-Med: Extended Context Graph Alignment for Medical Vision-Language Models",
+          "date": "2025-01-01",
+          "url": "https://doi.org/10.52202/085713-3657"
+        }
+      ],
+      "verifiedAt": "2026-12-12T14:15:00.000Z",
       "direct": false,
       "notes": ""
     }
