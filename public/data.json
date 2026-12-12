@@ -71292,13 +71292,13 @@
   },
   {
     "id": "vp-2925",
-    "name": "Cuong Nguyen - Adobe Research",
-    "university": "Adobe Research",
+    "name": "Cuong Nguyen - Google",
+    "university": "Google",
     "institutionType": "Corporate research lab",
     "city": "San Francisco",
     "state": "California",
     "country": "United States",
-    "department": "Adobe Research",
+    "department": "Research",
     "rank": "Researcher",
     "track": "Industry Research",
     "researchAreas": [
@@ -71314,7 +71314,10 @@
     "scholarUrl": "https://scholar.google.com/citations?user=yBl_j4gAAAAJ",
     "linkedinUrl": "https://www.linkedin.com/in/cuong-nguyen-06484128/",
     "portrait": "portraits/vp-2925-cuong-nguyen-adobe-research.webp",
-    "portraitSource": "https://research.adobe.com/wp-content/uploads/2017/11/cunguyen.00.png"
+    "portraitSource": "https://research.adobe.com/wp-content/uploads/2017/11/cunguyen.00.png",
+    "phdAdvisors": [
+      "Feng Liu"
+    ]
   },
   {
     "id": "vp-2926",
@@ -127236,5 +127239,365 @@
     ],
     "mdInstitution": "University of Texas Southwestern Medical Center",
     "profileUrl": "https://medicine.iu.edu/faculty/70471/pham-tiffany"
+  },
+  {
+    "id": "vp-0003",
+    "name": "Tri Dao",
+    "vietnameseName": "Đào Tri",
+    "university": "Together AI",
+    "institutionType": "Corporate research lab",
+    "department": "Research",
+    "rank": "Researcher",
+    "track": "Industry Research",
+    "confirmed": false,
+    "city": "San Francisco",
+    "state": "California",
+    "country": "United States",
+    "researchAreas": [
+      "Machine Learning Systems",
+      "Efficient Transformers",
+      "State Space Models",
+      "Hardware-Aware Algorithms"
+    ],
+    "profileUrl": "https://tridao.me/",
+    "scholarUrl": "https://scholar.google.com/citations?user=NQRw0bQAAAAJ",
+    "linkedinUrl": "https://www.linkedin.com/in/tri-dao-71544155/",
+    "phdInstitution": "Stanford University",
+    "phdYear": 2023,
+    "phdAdvisors": [
+      "Christopher Ré",
+      "Stefano Ermon"
+    ],
+    "msInstitution": "Stanford University",
+    "undergradInstitution": "Stanford University",
+    "honors": [
+      {
+        "name": "AI2050 Early Career Fellow",
+        "year": 2025,
+        "category": "career_award",
+        "organization": "Schmidt Sciences",
+        "source": "https://ai2050.schmidtsciences.org/fellow/tri-dao/"
+      }
+    ],
+    "portrait": "portraits/vp-0003-tri-dao.webp",
+    "portraitSource": "https://engineering.princeton.edu/wp-content/uploads/2025/02/tri-dao-card-1-150x150.png"
+  },
+  {
+    "id": "vp-5641",
+    "name": "Huy H. Nguyen",
+    "vietnameseName": "Nguyễn Hồng Huy",
+    "university": "SB Intuitions",
+    "institutionType": "Corporate research lab",
+    "department": "R&D Division, Responsible AI Team",
+    "rank": "Researcher",
+    "track": "Industry Research",
+    "confirmed": false,
+    "city": "Tokyo",
+    "country": "Japan",
+    "researchAreas": [
+      "AI Safety",
+      "Multimedia Forensics",
+      "Deepfake Detection",
+      "Adversarial Machine Learning",
+      "Trustworthy Generative AI"
+    ],
+    "profileUrl": "https://honghuy127.github.io/",
+    "scholarUrl": "https://scholar.google.com/citations?user=8q1km_cAAAAJ",
+    "linkedinUrl": "https://www.linkedin.com/in/nhhuy",
+    "phdInstitution": "The Graduate University for Advanced Studies, SOKENDAI",
+    "phdYear": 2022,
+    "phdAdvisors": [
+      "Junichi Yamagishi",
+      "Isao Echizen"
+    ],
+    "postdocInstitution": "National Institute of Informatics",
+    "undergradInstitution": "Vietnam National University, Ho Chi Minh City – University of Science",
+    "undergradYear": 2013,
+    "honors": [
+      {
+        "name": "BTAS/IJCB 5-Year Highest Impact Award",
+        "year": 2023,
+        "category": "major_award",
+        "organization": "IEEE/IAPR International Joint Conference on Biometrics",
+        "source": "https://honghuy127.github.io/files/CV.pdf"
+      },
+      {
+        "name": "BTAS/IJCB 5-Year Highest Impact Award",
+        "year": 2024,
+        "category": "major_award",
+        "organization": "IEEE/IAPR International Joint Conference on Biometrics",
+        "source": "https://honghuy127.github.io/files/CV.pdf"
+      }
+    ],
+    "portrait": "portraits/vp-5641-huy-h-nguyen.webp",
+    "portraitSource": "https://honghuy127.github.io/images/profile-384.jpg"
+  },
+  {
+    "id": "vp-5642",
+    "name": "Nhan H. Pham",
+    "university": "JPMorganChase",
+    "institutionType": "Corporate research lab",
+    "department": "AI & Machine Learning",
+    "rank": "Researcher",
+    "track": "Industry Research",
+    "confirmed": false,
+    "city": "New York",
+    "state": "New York",
+    "country": "United States",
+    "researchAreas": [
+      "Stochastic Optimization",
+      "Large Language Models",
+      "Text-to-SQL",
+      "Federated Learning",
+      "Reinforcement Learning"
+    ],
+    "profileUrl": "https://nhpham.com/",
+    "scholarUrl": "https://scholar.google.com/citations?user=nB_GbvYAAAAJ",
+    "linkedinUrl": "https://www.linkedin.com/in/nhanph/",
+    "phdInstitution": "University of North Carolina at Chapel Hill",
+    "phdYear": 2021,
+    "undergradInstitution": "Ho Chi Minh City University of Technology",
+    "undergradYear": 2013,
+    "portrait": "portraits/vp-5642-nhan-h-pham.webp",
+    "portraitSource": "https://nhpham.com/images/NP_Profile.jpg"
+  },
+  {
+    "id": "vp-5643",
+    "name": "Danh Le-Phuoc",
+    "university": "Technical University of Berlin",
+    "department": "Faculty IV – Electrical Engineering and Computer Science (PICOM.AI Lab)",
+    "rank": "Researcher",
+    "track": "Research",
+    "confirmed": false,
+    "city": "Berlin",
+    "country": "Germany",
+    "researchAreas": [
+      "Pervasive Intelligence",
+      "Semantic Stream Processing",
+      "Knowledge Graphs",
+      "Neural-Symbolic AI",
+      "Edge AI"
+    ],
+    "profileUrl": "https://danhlephuoc.info/",
+    "scholarUrl": "https://scholar.google.de/citations?user=7-k4HCoAAAAJ",
+    "linkedinUrl": "https://www.linkedin.com/in/danhlephuoc/",
+    "phdInstitution": "University of Galway",
+    "phdYear": 2013,
+    "phdAdvisors": [
+      "Manfred Hauswirth"
+    ],
+    "postdocInstitution": "University of Galway",
+    "portrait": "portraits/vp-5643-danh-le-phuoc.webp",
+    "portraitSource": "https://danhlephuoc.info/static/img/450x600.jpg"
+  },
+  {
+    "id": "vp-5644",
+    "name": "Duy M. H. Nguyen",
+    "university": "German Research Center for Artificial Intelligence",
+    "institutionType": "Independent nonprofit research institute",
+    "department": "Interactive Machine Learning",
+    "rank": "Researcher",
+    "track": "Research",
+    "confirmed": false,
+    "city": "Stuttgart",
+    "country": "Germany",
+    "researchAreas": [
+      "Multimodal Machine Learning",
+      "Physical AI",
+      "Vision-Language-Action Models",
+      "Medical Foundation Models",
+      "Structured Learning"
+    ],
+    "profileUrl": "https://duyhominhnguyen.github.io/",
+    "scholarUrl": "https://scholar.google.com/citations?user=dXEb3PMAAAAJ",
+    "phdInstitution": "University of Stuttgart",
+    "phdYear": 2026,
+    "phdAdvisors": [
+      "Mathias Niepert",
+      "Daniel Sonntag"
+    ],
+    "msInstitution": "Saarland University",
+    "undergradInstitution": "Vietnam National University, Ho Chi Minh City",
+    "undergradYear": 2015,
+    "portrait": "portraits/vp-5644-duy-m-h-nguyen.webp",
+    "portraitSource": "https://duyhominhnguyen.github.io/assets/img/prof_pic.jpg"
+  },
+  {
+    "id": "vp-5645",
+    "name": "Calvin-Khang Ta",
+    "university": "Voia",
+    "institutionType": "Corporate research lab",
+    "department": "Research",
+    "rank": "Researcher",
+    "track": "Industry Research",
+    "confirmed": false,
+    "city": "Sunnyvale",
+    "state": "California",
+    "country": "United States",
+    "researchAreas": [
+      "Computer Vision",
+      "Generative Models",
+      "Neural Video Compression",
+      "Visual Effects"
+    ],
+    "profileUrl": "https://tacalvin.com/",
+    "scholarUrl": "https://scholar.google.com/citations?user=uuOml7gAAAAJ",
+    "linkedinUrl": "https://www.linkedin.com/in/calvin-khang-ta",
+    "phdInstitution": "University of California, Riverside",
+    "phdYear": 2024,
+    "phdAdvisors": [
+      "Amit K. Roy-Chowdhury"
+    ]
+  },
+  {
+    "id": "vp-5646",
+    "name": "Long Pham - Oracle",
+    "university": "Oracle",
+    "institutionType": "Corporate research lab",
+    "department": "Oracle Labs",
+    "rank": "Researcher",
+    "track": "Industry Research",
+    "confirmed": false,
+    "city": "Austin",
+    "state": "Texas",
+    "country": "United States",
+    "researchAreas": [
+      "Programming Languages",
+      "Static Analysis",
+      "Type Systems",
+      "Probabilistic Programming"
+    ],
+    "profileUrl": "https://www.cs.cmu.edu/~longp/",
+    "linkedinUrl": "https://www.linkedin.com/in/long-thanh-pham-a4b615104/",
+    "phdInstitution": "Carnegie Mellon University",
+    "phdYear": 2025,
+    "phdAdvisors": [
+      "Jan Hoffmann"
+    ],
+    "msInstitution": "University of Oxford",
+    "undergradInstitution": "University of Oxford",
+    "undergradYear": 2019,
+    "portrait": "portraits/vp-5646-long-pham-oracle.webp",
+    "portraitSource": "https://www.cs.cmu.edu/~longp/author/long-pham/avatar_huf33b5833cb4510ce12aa98238b97eca6_2426086_270x270_fill_q90_lanczos_center.jpg"
+  },
+  {
+    "id": "vp-5647",
+    "name": "Tung-Long Vuong",
+    "university": "Amazon Science",
+    "institutionType": "Corporate research lab",
+    "department": "Applied Science",
+    "rank": "Researcher",
+    "track": "Industry Research",
+    "confirmed": false,
+    "city": "Seattle",
+    "state": "Washington",
+    "country": "United States",
+    "researchAreas": [
+      "Discrete Representation Learning",
+      "Generative Models",
+      "Computer Vision",
+      "Recommender Systems"
+    ],
+    "profileUrl": "https://orcid.org/0000-0002-4745-2579",
+    "phdInstitution": "Monash University",
+    "undergradInstitution": "Vietnam National University, Hanoi – University of Engineering and Technology",
+    "undergradYear": 2016
+  },
+  {
+    "id": "vp-5648",
+    "name": "Anh L. Tran",
+    "vietnameseName": "Trần Lương Anh",
+    "university": "City St George's, University of London",
+    "department": "Bayes Business School, Faculty of Finance",
+    "rank": "Professor",
+    "track": "Tenure-line",
+    "city": "London",
+    "country": "United Kingdom",
+    "researchAreas": [
+      "Empirical Corporate Finance",
+      "Mergers and Acquisitions",
+      "Corporate Governance",
+      "Executive Compensation",
+      "Institutional Investors"
+    ],
+    "profileUrl": "https://www.bayes.citystgeorges.ac.uk/faculties-and-research/experts/anh-tran",
+    "websiteUrl": "https://www.anhluongtran.com/"
+  },
+  {
+    "id": "vp-5649",
+    "name": "Thien T. Nguyen",
+    "university": "Board of Governors of the Federal Reserve System",
+    "institutionType": "Policy & international organization",
+    "department": "Division of Research and Statistics",
+    "rank": "Researcher",
+    "track": "Policy & Think Tank",
+    "confirmed": false,
+    "city": "Washington",
+    "state": "District of Columbia",
+    "country": "United States",
+    "researchAreas": [
+      "Macroeconomics",
+      "Asset Pricing",
+      "Banking Regulation",
+      "Fiscal Policy",
+      "Public Debt"
+    ],
+    "profileUrl": "https://efa2025.efa-meetings.org/program-committee/",
+    "phdInstitution": "University of Pennsylvania",
+    "phdYear": 2014
+  },
+  {
+    "id": "vp-5650",
+    "name": "Xuan-Phi Nguyen",
+    "university": "Salesforce AI Research",
+    "institutionType": "Corporate research lab",
+    "department": "AI Research",
+    "rank": "Researcher",
+    "track": "Industry Research",
+    "confirmed": false,
+    "city": "Palo Alto",
+    "state": "California",
+    "country": "United States",
+    "researchAreas": [
+      "Large Language Models",
+      "Agentic Reinforcement Learning",
+      "Natural Language Processing",
+      "Neural Machine Translation"
+    ],
+    "profileUrl": "https://xuanphinguyen.github.io/",
+    "scholarUrl": "https://scholar.google.com/citations?user=HN8VxX4AAAAJ",
+    "linkedinUrl": "https://www.linkedin.com/in/xuanphinguyen",
+    "phdInstitution": "Nanyang Technological University",
+    "phdAdvisors": [
+      "Shafiq Joty"
+    ],
+    "portrait": "portraits/vp-5650-xuan-phi-nguyen.webp",
+    "portraitSource": "https://xuanphinguyen.github.io/images/profile_photo.jpeg"
+  },
+  {
+    "id": "vp-5651",
+    "name": "Linh Tran - Meta AI",
+    "university": "Meta AI",
+    "institutionType": "Corporate research lab",
+    "department": "Research",
+    "rank": "Researcher",
+    "track": "Industry Research",
+    "confirmed": false,
+    "city": "London",
+    "country": "United Kingdom",
+    "researchAreas": [
+      "Deep Generative Models",
+      "Diffusion Models",
+      "Computer Vision",
+      "Machine Learning"
+    ],
+    "profileUrl": "https://www.linht.com/",
+    "phdInstitution": "Imperial College London",
+    "phdYear": 2021,
+    "phdAdvisors": [
+      "Maja Pantic"
+    ],
+    "portrait": "portraits/vp-5651-linh-tran-meta-ai.webp",
+    "portraitSource": "https://avatars.githubusercontent.com/u/66437131?v=4"
   }
 ]
