@@ -56,7 +56,9 @@ export default defineConfig({
     {
       name: 'version-share-script',
       transformIndexHtml: (html) =>
-        html.replace('src="./share.js"', `src="./share.js?v=${shareVersion}"`),
+        html
+          .replace('src="./share.js"', `src="./share.js?v=${shareVersion}"`)
+          .replace('href="./data.json"', `href="./data.json?v=${commit}"`),
     },
   ],
   build: {
