@@ -17550,7 +17550,7 @@
       "name": "Quoc V. Le",
       "outcome": "found",
       "pageUrl": "https://cs.stanford.edu/~quocle/",
-      "imageUrl": "https://cs.stanford.edu/~quocle/",
+      "imageUrl": "https://cs.stanford.edu/~quocle/quoc5.jpg",
       "sourceType": "personal_homepage",
       "confidence": "HIGH",
       "identitySignals": [
@@ -17558,13 +17558,14 @@
         "institution",
         "stored_roster_url"
       ],
-      "retrievedAt": "2026-11-11T18:00:00.000Z"
+      "retrievedAt": "2026-12-12T06:00:00.000Z",
+      "note": "2026-12-12 audit #1395: replaced with quoc5.jpg, the only photo on his homepage (253x253); the old stored photo was not on the page"
     },
     "vp-2914": {
       "name": "Minh-Thang Luong",
       "outcome": "found",
       "pageUrl": "https://research.google/people/105176/",
-      "imageUrl": "https://research.google/people/105176/",
+      "imageUrl": "https://storage.googleapis.com/gweb-research2023-media/pubtools/3729.png",
       "sourceType": "personal_homepage",
       "confidence": "HIGH",
       "identitySignals": [
@@ -17572,7 +17573,8 @@
         "institution",
         "stored_roster_url"
       ],
-      "retrievedAt": "2026-11-11T18:00:00.000Z"
+      "retrievedAt": "2026-12-12T06:00:00.000Z",
+      "note": "2026-12-12 audit #1395: direct image URL from his Google Research page; same photo as stored"
     },
     "vp-2915": {
       "name": "Trieu H. Trinh",
