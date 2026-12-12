@@ -33,6 +33,7 @@ try {
   const text = (
     await page
       .locator('body')
+      // biome-ignore lint/performance/useDomNodeTextContent: innerText excludes script/style tags and returns rendered page text
       .innerText()
       .catch(() => '')
   )
