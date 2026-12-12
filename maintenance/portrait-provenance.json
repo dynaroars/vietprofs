@@ -52463,6 +52463,184 @@
       "imageUrl": "https://www.cs.ait.ac.th/~dung/Site/Home_files/dung.jpg",
       "sourceType": "personal_homepage",
       "confidence": "MEDIUM"
+    },
+    "vp-5624": {
+      "name": "Loan Le",
+      "outcome": "found",
+      "pageUrl": "https://scholar.google.com/citations?user=C--l5w0AAAAJ&hl=en",
+      "imageUrl": "https://scholar.googleusercontent.com/citations?view_op=medium_photo&user=C--l5w0AAAAJ&citpid=8",
+      "sourceType": "scholar_profile",
+      "confidence": "HIGH",
+      "identitySignals": [
+        "name",
+        "stored_roster_url",
+        "scholar_profile",
+        "institution"
+      ],
+      "retrievedAt": "2026-12-12T03:21:12.615Z"
+    },
+    "vp-5625": {
+      "name": "Minh Tran",
+      "outcome": "not_found",
+      "identitySignals": [],
+      "retrievedAt": "2026-12-12T03:21:14.702Z",
+      "note": "no identity-verified candidate exposed by inspected pages"
+    },
+    "vp-5626": {
+      "name": "Stefan Pham",
+      "outcome": "not_found",
+      "pageUrl": "https://www.fokus.fraunhofer.de/en/usr/stefan_pham.html",
+      "imageUrl": "https://www.fokus.fraunhofer.de/content/businesscards/fokus/fame/stefan_pham/jcr:content/businesscard/image.img.1col.jpg/1780494068048/FAME-Stefan-Pham-2023-1200x675-mfr.jpg",
+      "sourceType": "official_faculty",
+      "confidence": "HIGH",
+      "identitySignals": [
+        "name",
+        "department",
+        "stored_roster_url"
+      ],
+      "retrievedAt": "2026-12-12T03:21:16.800Z",
+      "note": "candidate failed 120x120 or portrait-aspect validation"
+    },
+    "vp-5627": {
+      "name": "Kim L. Huynh",
+      "outcome": "found",
+      "pageUrl": "https://profiles.ucalgary.ca/kim-huynh",
+      "imageUrl": "https://profiles.ucalgary.ca/sites/default/files/styles/ucws_profile_picture/public/2023-07/Kim%20torso%281%29%20copy.jpg?itok=hYy9LzRp",
+      "sourceType": "official_faculty",
+      "confidence": "HIGH",
+      "identitySignals": [
+        "name",
+        "institution",
+        "stored_roster_url"
+      ],
+      "retrievedAt": "2026-12-12T05:00:00.000Z",
+      "note": "2026-12-12 audit #1482: the only profile photo on her UCalgary page (260x320, one person); viewed by eye"
+    },
+    "vp-5628": {
+      "name": "Hung Cao",
+      "outcome": "found",
+      "pageUrl": "https://www.unb.ca/faculty-staff/directory/computer-science/cao-hung.html",
+      "imageUrl": "https://www.unb.ca/faculty-staff/directory/_resources/img/computer-science/hung-cao.jpg",
+      "sourceType": "official_faculty",
+      "confidence": "HIGH",
+      "identitySignals": [
+        "name",
+        "institution",
+        "department",
+        "rank",
+        "stored_roster_url"
+      ],
+      "retrievedAt": "2026-12-12T03:21:20.191Z"
+    },
+    "vp-5629": {
+      "name": "Truong Vo-Van",
+      "outcome": "found",
+      "pageUrl": "https://www.concordia.ca/faculty/truong-vovan.html",
+      "imageUrl": "https://www.concordia.ca/services/profile/media.8907.512.jpg",
+      "sourceType": "official_faculty",
+      "confidence": "HIGH",
+      "identitySignals": [
+        "name",
+        "institution",
+        "stored_roster_url"
+      ],
+      "retrievedAt": "2026-12-12T05:00:00.000Z",
+      "note": "2026-12-12 audit #1482: \"Headshot image\" on his Concordia profile (512x512, one person); viewed by eye"
+    },
+    "vp-5630": {
+      "name": "Matthew Tran",
+      "outcome": "found",
+      "pageUrl": "https://www.cincinnatichildrens.org/bio/t/matthew-tran",
+      "imageUrl": "https://cincinnatichildrens.widen.net/content/u0mppawwbn/jpeg/20260813_Matthew%20Tran_mb003.jpeg?w=320&h=480&keep=c&crop=yes&quality=80&x.app=portals",
+      "sourceType": "official_faculty",
+      "confidence": "HIGH",
+      "identitySignals": [
+        "name",
+        "institution",
+        "department",
+        "rank",
+        "stored_roster_url"
+      ],
+      "retrievedAt": "2026-12-12T03:21:23.004Z"
+    },
+    "vp-5631": {
+      "name": "David Vu",
+      "outcome": "not_found",
+      "identitySignals": [],
+      "retrievedAt": "2026-12-12T03:21:23.931Z",
+      "note": "no identity-verified candidate exposed by inspected pages"
+    },
+    "vp-5632": {
+      "name": "Nga Pham",
+      "outcome": "not_found",
+      "identitySignals": [],
+      "retrievedAt": "2026-12-12T05:00:00.000Z",
+      "note": "2026-12-12 audit #1482: portrait stored by hand from the Emory directory profile https://med.emory.edu/directory/profile/?u=NBPHAM (alt \"Head shot of Nga Pham\", 180x180), which serves it only as an inline data: URI, so there is no image URL to record; viewed by eye"
+    },
+    "vp-5633": {
+      "name": "Stephanie Tran",
+      "outcome": "not_found",
+      "identitySignals": [],
+      "retrievedAt": "2026-12-12T03:21:25.421Z",
+      "note": "no identity-verified candidate exposed by inspected pages"
+    },
+    "vp-5634": {
+      "name": "Suong Nguyen",
+      "outcome": "not_found",
+      "identitySignals": [],
+      "retrievedAt": "2026-12-12T05:00:00.000Z",
+      "note": "2026-12-12 audit #1482: portrait stored by hand from the Emory directory profile https://med.emory.edu/directory/profile/?u=SNGUYE3 (alt \"Head shot of Suong Nguyen\", 180x180), which serves it only as an inline data: URI, so there is no image URL to record; viewed by eye"
+    },
+    "vp-5635": {
+      "name": "Tina Phan",
+      "outcome": "not_found",
+      "identitySignals": [],
+      "retrievedAt": "2026-12-12T03:21:26.850Z",
+      "note": "no identity-verified candidate exposed by inspected pages"
+    },
+    "vp-5636": {
+      "name": "Thai Trinh",
+      "outcome": "not_found",
+      "identitySignals": [],
+      "retrievedAt": "2026-12-12T05:00:00.000Z",
+      "note": "2026-12-12 audit #1482: portrait stored by hand from the Emory directory profile https://med.emory.edu/directory/profile/?u=TDTRINH (alt \"Head shot of Thai Trinh\", 180x180), which serves it only as an inline data: URI, so there is no image URL to record; viewed by eye"
+    },
+    "vp-5637": {
+      "name": "Thi Tran",
+      "outcome": "not_found",
+      "identitySignals": [],
+      "retrievedAt": "2026-12-12T03:21:28.416Z",
+      "note": "no identity-verified candidate exposed by inspected pages"
+    },
+    "vp-5638": {
+      "name": "Henry Tran",
+      "outcome": "found",
+      "pageUrl": "https://medicine.iu.edu/faculty/21963/tran-henry",
+      "imageUrl": "https://mc-34647c8d-0ad3-4e6c-832a-7092-cdn.azureedge.net/-/media/project/facultyprofileimages/2021/02/05/19/49/21963-henry-tran.webp?rev=6cb5edc6a5bf4256a42251b351b43afb&la=en&h=600&w=400&hash=791AADED95F747628231C5FA0AEB3D33",
+      "sourceType": "official_faculty",
+      "confidence": "HIGH",
+      "identitySignals": [
+        "name",
+        "institution",
+        "department",
+        "rank",
+        "stored_roster_url"
+      ],
+      "retrievedAt": "2026-12-12T03:21:29.447Z"
+    },
+    "vp-5639": {
+      "name": "Vu H. Duong",
+      "outcome": "not_found",
+      "identitySignals": [],
+      "retrievedAt": "2026-12-12T03:21:30.824Z",
+      "note": "no identity-verified candidate exposed by inspected pages"
+    },
+    "vp-5640": {
+      "name": "Tiffany T. Pham",
+      "outcome": "not_found",
+      "identitySignals": [],
+      "retrievedAt": "2026-12-12T03:21:32.067Z",
+      "note": "no identity-verified candidate exposed by inspected pages"
     }
   }
 }
