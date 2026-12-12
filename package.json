@@ -40,7 +40,8 @@
     "sync-phd-advisors": "node scripts/sync-phd-advisors.ts",
     "advisor-leads": "node scripts/advisor-leads.ts",
     "advisor-fill": "node scripts/advisor-fill.ts",
-    "lab-alumni-leads": "node scripts/lab-alumni-leads.ts"
+    "lab-alumni-leads": "node scripts/lab-alumni-leads.ts",
+    "sweep-committees": "node scripts/sweep-committees.ts"
   },
   "devDependencies": {
     "@axe-core/playwright": "^4.14.1",
