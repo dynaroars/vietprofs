@@ -1,4 +1,5 @@
 import { execFile } from 'node:child_process';
+import { existsSync } from 'node:fs';
 import { mkdir, readFile, rename, unlink, writeFile } from 'node:fs/promises';
 import { extname, join, resolve } from 'node:path';
 import { promisify } from 'node:util';
@@ -390,7 +391,25 @@ async function startBrowser(): Promise<boolean> {
   if (renderBrowser === undefined) {
     try {
       const { chromium } = await import('playwright');
-      renderBrowser = (await chromium.launch()) as unknown as RenderBrowser;
+      try {
+        renderBrowser = (await chromium.launch()) as unknown as RenderBrowser;
+      } catch (launchError) {
+        const fallbacks = [
+          process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH,
+          '/opt/pw-browsers/chromium',
+          '/usr/bin/chromium',
+          '/usr/bin/chromium-browser',
+        ].filter((p): p is string => Boolean(p) && existsSync(p as string));
+        for (const executablePath of fallbacks) {
+          try {
+            renderBrowser = (await chromium.launch({ executablePath })) as unknown as RenderBrowser;
+            break;
+          } catch {
+            // try next fallback
+          }
+        }
+        if (renderBrowser === undefined) throw launchError;
+      }
     } catch (error) {
       console.error(`headless fallback unavailable: ${String(error).split('\n')[0]}`);
       renderBrowser = null;

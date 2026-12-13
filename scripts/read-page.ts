@@ -5,6 +5,7 @@
 // Fallback for scheduled runs when WebFetch or curl gets a 403, an empty JavaScript shell, or
 // a bot wall: a real browser often gets through. Needs `npx playwright install chromium` (the
 // cloud environment's setup script installs it). Exit code 2 means the page still failed.
+import fs from 'node:fs';
 import { parseArgs } from 'node:util';
 import { chromium } from 'playwright';
 
@@ -21,7 +22,28 @@ if (!url) {
   process.exit(1);
 }
 
-const browser = await chromium.launch();
+async function launchChromium() {
+  try {
+    return await chromium.launch();
+  } catch (error) {
+    const fallbacks = [
+      process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH,
+      '/opt/pw-browsers/chromium',
+      '/usr/bin/chromium',
+      '/usr/bin/chromium-browser',
+    ].filter((p): p is string => Boolean(p) && fs.existsSync(p as string));
+    for (const executablePath of fallbacks) {
+      try {
+        return await chromium.launch({ executablePath });
+      } catch {
+        // try next fallback
+      }
+    }
+    throw error;
+  }
+}
+
+const browser = await launchChromium();
 try {
   const page = await browser.newPage({
     userAgent:
