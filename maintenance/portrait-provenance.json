@@ -3858,10 +3858,18 @@
     },
     "vp-1693": {
       "name": "Viet Duc Le",
-      "outcome": "not_found",
-      "identitySignals": [],
-      "retrievedAt": "2026-11-14T22:51:52.980Z",
-      "note": "candidate rejected on visual review: distant or small figure, not a usable headshot"
+      "outcome": "found",
+      "pageUrl": "https://scholar.google.com/citations?user=dhtOatgAAAAJ&hl=en",
+      "imageUrl": "https://scholar.googleusercontent.com/citations?view_op=medium_photo&user=dhtOatgAAAAJ",
+      "sourceType": "scholar_profile",
+      "confidence": "MEDIUM",
+      "identitySignals": [
+        "name",
+        "institution",
+        "stored_roster_url"
+      ],
+      "retrievedAt": "2026-12-13T06:16:24.549Z",
+      "note": "recovered from stored Google Scholar profile photo (per ROSTER_MAINTENANCE.md exception), face-checked and visually verified"
     },
     "vp-1694": {
       "name": "Amy Nguyen-Chyung",
@@ -3990,10 +3998,18 @@
     },
     "vp-1675": {
       "name": "Viet Tran",
-      "outcome": "not_found",
-      "identitySignals": [],
-      "retrievedAt": "2026-11-14T22:51:52.980Z",
-      "note": "candidate rejected on visual review: default faculty image"
+      "outcome": "found",
+      "pageUrl": "https://scholar.google.com/citations?user=WkVrK_UAAAAJ&hl=en&authuser=1",
+      "imageUrl": "https://scholar.googleusercontent.com/citations?view_op=medium_photo&user=WkVrK_UAAAAJ",
+      "sourceType": "scholar_profile",
+      "confidence": "MEDIUM",
+      "identitySignals": [
+        "name",
+        "institution",
+        "stored_roster_url"
+      ],
+      "retrievedAt": "2026-12-13T06:16:24.549Z",
+      "note": "recovered from stored Google Scholar profile photo (per ROSTER_MAINTENANCE.md exception), face-checked and visually verified"
     },
     "vp-1676": {
       "name": "Justin Hung Nguyen",
@@ -4468,10 +4484,18 @@
     },
     "vp-1539": {
       "name": "Thoa Thieu",
-      "outcome": "not_found",
-      "identitySignals": [],
-      "retrievedAt": "2026-11-14T22:51:52.980Z",
-      "note": "candidate rejected on visual review: group photo"
+      "outcome": "found",
+      "pageUrl": "https://scholar.google.com/citations?user=XCbOvfsAAAAJ",
+      "imageUrl": "https://scholar.googleusercontent.com/citations?view_op=medium_photo&user=XCbOvfsAAAAJ",
+      "sourceType": "scholar_profile",
+      "confidence": "MEDIUM",
+      "identitySignals": [
+        "name",
+        "institution",
+        "stored_roster_url"
+      ],
+      "retrievedAt": "2026-12-13T06:16:24.549Z",
+      "note": "recovered from stored Google Scholar profile photo (per ROSTER_MAINTENANCE.md exception), face-checked and visually verified"
     },
     "vp-1544": {
       "name": "Tuan Anh Le",
@@ -4843,10 +4867,18 @@
     },
     "vp-1937": {
       "name": "Tuan Nam Ly",
-      "outcome": "not_found",
-      "identitySignals": [],
-      "retrievedAt": "2026-10-14T13:02:30.076Z",
-      "note": "no identity-verified candidate exposed by inspected pages"
+      "outcome": "found",
+      "pageUrl": "https://scholar.google.com/citations?user=4n6BDKIAAAAJ",
+      "imageUrl": "https://scholar.googleusercontent.com/citations?view_op=medium_photo&user=4n6BDKIAAAAJ",
+      "sourceType": "scholar_profile",
+      "confidence": "MEDIUM",
+      "identitySignals": [
+        "name",
+        "institution",
+        "stored_roster_url"
+      ],
+      "retrievedAt": "2026-12-13T06:16:24.549Z",
+      "note": "recovered from stored Google Scholar profile photo (per ROSTER_MAINTENANCE.md exception), face-checked and visually verified"
     },
     "vp-1938": {
       "name": "Hoang Anh Pham",
@@ -7119,10 +7151,18 @@
     },
     "vp-1902": {
       "name": "Minh Nhut Le",
-      "outcome": "not_found",
-      "identitySignals": [],
-      "retrievedAt": "2026-10-14T12:53:49.065Z",
-      "note": "no identity-verified candidate exposed by inspected pages"
+      "outcome": "found",
+      "pageUrl": "https://scholar.google.com/citations?user=wdgMpmEAAAAJ",
+      "imageUrl": "https://scholar.googleusercontent.com/citations?view_op=medium_photo&user=wdgMpmEAAAAJ",
+      "sourceType": "scholar_profile",
+      "confidence": "MEDIUM",
+      "identitySignals": [
+        "name",
+        "institution",
+        "stored_roster_url"
+      ],
+      "retrievedAt": "2026-12-13T06:16:24.549Z",
+      "note": "recovered from stored Google Scholar profile photo (per ROSTER_MAINTENANCE.md exception), face-checked and visually verified"
     },
     "vp-1903": {
       "name": "Quynh-Trang Nguyen",
@@ -8270,20 +8310,18 @@
     },
     "vp-1860": {
       "name": "Thanh-Ngo Nguyen",
-      "outcome": "not_found",
-      "pageUrl": "https://kis.pwr.edu.pl/en/structure/division-of-information-systems/computational-collective-intelligence-group",
-      "imageUrl": "https://staff-ksi.pwr.edu.pl/photos/thanh_ngo_nguyen.jpg",
-      "sourceType": "official_faculty",
-      "confidence": "HIGH",
+      "outcome": "found",
+      "pageUrl": "https://scholar.google.com/citations?user=z0WbbusAAAAJ",
+      "imageUrl": "https://scholar.googleusercontent.com/citations?view_op=medium_photo&user=z0WbbusAAAAJ",
+      "sourceType": "scholar_profile",
+      "confidence": "MEDIUM",
       "identitySignals": [
         "name",
         "institution",
-        "department",
-        "rank",
         "stored_roster_url"
       ],
-      "retrievedAt": "2026-12-09T11:12:32.162Z",
-      "note": "candidate failed 120x120 or portrait-aspect validation"
+      "retrievedAt": "2026-12-13T06:16:24.549Z",
+      "note": "recovered from stored Google Scholar profile photo (per ROSTER_MAINTENANCE.md exception), face-checked and visually verified"
     },
     "vp-1861": {
       "name": "Petr Nguyen",
@@ -8477,18 +8515,18 @@
     },
     "vp-1846": {
       "name": "Ngan Thi Kim Nguyen",
-      "outcome": "not_found",
-      "pageUrl": "https://www.nutrition.ntnu.edu.tw/index.php/en/faculty_en/thi-kim-ngan-nguyen_en/",
-      "imageUrl": "https://www.nutrition.ntnu.edu.tw/wp-content/uploads/-Mary-Nguyen-Thi-Kim-Ngan-e1686583395576.jpeg",
-      "sourceType": "official_faculty",
-      "confidence": "HIGH",
+      "outcome": "found",
+      "pageUrl": "https://scholar.google.com/citations?user=9ABfapUAAAAJ",
+      "imageUrl": "https://scholar.googleusercontent.com/citations?view_op=medium_photo&user=9ABfapUAAAAJ",
+      "sourceType": "scholar_profile",
+      "confidence": "MEDIUM",
       "identitySignals": [
         "name",
-        "department",
+        "institution",
         "stored_roster_url"
       ],
-      "retrievedAt": "2026-12-09T11:12:26.607Z",
-      "note": "candidate failed 120x120 or portrait-aspect validation"
+      "retrievedAt": "2026-12-13T06:16:24.549Z",
+      "note": "recovered from stored Google Scholar profile photo (per ROSTER_MAINTENANCE.md exception), face-checked and visually verified"
     },
     "vp-1840": {
       "name": "Quang Nhat Tran",
@@ -9768,27 +9806,33 @@
     },
     "vp-0595": {
       "name": "Khuong An Nguyen",
-      "outcome": "not_found",
-      "identitySignals": [],
-      "retrievedAt": "2026-11-14T22:51:52.980Z",
-      "note": "candidate rejected on visual review: distant or small figure, not a usable headshot"
-    },
-    "vp-0784": {
-      "name": "Hien Thi Thu Nguyen",
-      "outcome": "not_found",
-      "pageUrl": "https://vbn.aau.dk/en/persons/httn/",
-      "imageUrl": "https://vbn.aau.dk/files-asset/716574842/HienThiThuNguyen.jpg?w=160&f=jpg",
-      "sourceType": "official_faculty",
-      "confidence": "HIGH",
+      "outcome": "found",
+      "pageUrl": "https://scholar.google.com/citations?user=XVvcUCEAAAAJ",
+      "imageUrl": "https://scholar.googleusercontent.com/citations?view_op=medium_photo&user=XVvcUCEAAAAJ",
+      "sourceType": "scholar_profile",
+      "confidence": "MEDIUM",
       "identitySignals": [
         "name",
         "institution",
-        "department",
-        "rank",
         "stored_roster_url"
       ],
-      "retrievedAt": "2026-11-14T22:40:07.691Z",
-      "note": "candidate failed face check: none (0 faces)"
+      "retrievedAt": "2026-12-13T06:16:24.549Z",
+      "note": "recovered from stored Google Scholar profile photo (per ROSTER_MAINTENANCE.md exception), face-checked and visually verified"
+    },
+    "vp-0784": {
+      "name": "Hien Thi Thu Nguyen",
+      "outcome": "found",
+      "pageUrl": "https://scholar.google.com/citations?user=J8206BcAAAAJ",
+      "imageUrl": "https://scholar.googleusercontent.com/citations?view_op=medium_photo&user=J8206BcAAAAJ",
+      "sourceType": "scholar_profile",
+      "confidence": "MEDIUM",
+      "identitySignals": [
+        "name",
+        "institution",
+        "stored_roster_url"
+      ],
+      "retrievedAt": "2026-12-13T06:16:24.549Z",
+      "note": "recovered from stored Google Scholar profile photo (per ROSTER_MAINTENANCE.md exception), face-checked and visually verified"
     },
     "vp-0841": {
       "name": "Dinh Thai Hoang",
@@ -14214,10 +14258,18 @@
     },
     "vp-2566": {
       "name": "Joanne Trinh",
-      "outcome": "not_found",
-      "identitySignals": [],
-      "retrievedAt": "2026-11-04T23:17:41.164Z",
-      "note": "no identity-verified candidate exposed by inspected pages"
+      "outcome": "found",
+      "pageUrl": "https://scholar.google.com/citations?user=yIIOf10AAAAJ",
+      "imageUrl": "https://scholar.googleusercontent.com/citations?view_op=medium_photo&user=yIIOf10AAAAJ",
+      "sourceType": "scholar_profile",
+      "confidence": "MEDIUM",
+      "identitySignals": [
+        "name",
+        "institution",
+        "stored_roster_url"
+      ],
+      "retrievedAt": "2026-12-13T06:16:24.549Z",
+      "note": "recovered from stored Google Scholar profile photo (per ROSTER_MAINTENANCE.md exception), face-checked and visually verified"
     },
     "vp-2567": {
       "name": "Lemy Duong-Godefroy",
@@ -14265,10 +14317,18 @@
     },
     "vp-2571": {
       "name": "Le Hung Tran",
-      "outcome": "not_found",
-      "identitySignals": [],
-      "retrievedAt": "2026-11-04T23:21:44.760Z",
-      "note": "no identity-verified candidate exposed by inspected pages"
+      "outcome": "found",
+      "pageUrl": "https://scholar.google.com/citations?user=b9HDXdkAAAAJ",
+      "imageUrl": "https://scholar.googleusercontent.com/citations?view_op=medium_photo&user=b9HDXdkAAAAJ",
+      "sourceType": "scholar_profile",
+      "confidence": "MEDIUM",
+      "identitySignals": [
+        "name",
+        "institution",
+        "stored_roster_url"
+      ],
+      "retrievedAt": "2026-12-13T06:16:24.549Z",
+      "note": "recovered from stored Google Scholar profile photo (per ROSTER_MAINTENANCE.md exception), face-checked and visually verified"
     },
     "vp-2572": {
       "name": "Hoc Khiem Trieu",
@@ -15309,10 +15369,18 @@
     },
     "vp-2718": {
       "name": "Truong Phung",
-      "outcome": "not_found",
-      "identitySignals": [],
-      "retrievedAt": "2026-11-10T03:14:53.828Z",
-      "note": "no identity-verified candidate exposed by inspected pages"
+      "outcome": "found",
+      "pageUrl": "https://scholar.google.com/citations?user=DyGlzxMAAAAJ",
+      "imageUrl": "https://scholar.googleusercontent.com/citations?view_op=medium_photo&user=DyGlzxMAAAAJ",
+      "sourceType": "scholar_profile",
+      "confidence": "MEDIUM",
+      "identitySignals": [
+        "name",
+        "institution",
+        "stored_roster_url"
+      ],
+      "retrievedAt": "2026-12-13T06:16:24.549Z",
+      "note": "recovered from stored Google Scholar profile photo (per ROSTER_MAINTENANCE.md exception), face-checked and visually verified"
     },
     "vp-2719": {
       "name": "Mindy Truong",
@@ -15491,10 +15559,18 @@
     },
     "vp-2732": {
       "name": "Kelly Trinh",
-      "outcome": "not_found",
-      "identitySignals": [],
-      "retrievedAt": "2026-11-10T03:21:04.334Z",
-      "note": "no identity-verified candidate exposed by inspected pages"
+      "outcome": "found",
+      "pageUrl": "https://scholar.google.com/citations?user=5ab27T8AAAAJ",
+      "imageUrl": "https://scholar.googleusercontent.com/citations?view_op=medium_photo&user=5ab27T8AAAAJ",
+      "sourceType": "scholar_profile",
+      "confidence": "MEDIUM",
+      "identitySignals": [
+        "name",
+        "institution",
+        "stored_roster_url"
+      ],
+      "retrievedAt": "2026-12-13T06:16:24.549Z",
+      "note": "recovered from stored Google Scholar profile photo (per ROSTER_MAINTENANCE.md exception), face-checked and visually verified"
     },
     "vp-2733": {
       "name": "Dzung Dinh",
@@ -15812,20 +15888,18 @@
     },
     "vp-2756": {
       "name": "Justin C. Bui",
-      "outcome": "not_found",
-      "pageUrl": "https://engineering.nyu.edu/faculty/justin-bui",
-      "imageUrl": "https://engineering.nyu.edu/sites/default/files/styles/cinema_medium_default_1x/public/2026-09/Bui.jpg?h=8f9cfe54&itok=bHnfuvzm",
-      "sourceType": "official_faculty",
+      "outcome": "found",
+      "pageUrl": "https://scholar.google.com/citations?user=rghrdnYAAAAJ",
+      "imageUrl": "https://scholar.googleusercontent.com/citations?view_op=medium_photo&user=rghrdnYAAAAJ",
+      "sourceType": "scholar_profile",
       "confidence": "MEDIUM",
       "identitySignals": [
         "name",
         "institution",
-        "department",
-        "rank",
         "stored_roster_url"
       ],
-      "retrievedAt": "2026-11-10T15:40:24.871Z",
-      "note": "Review rejected 2026-11-25: aspect 1.78 exceeds gate"
+      "retrievedAt": "2026-12-13T06:16:24.549Z",
+      "note": "recovered from stored Google Scholar profile photo (per ROSTER_MAINTENANCE.md exception), face-checked and visually verified"
     },
     "vp-2758": {
       "name": "Vinh Bui",
@@ -19034,10 +19108,18 @@
     },
     "vp-3040": {
       "name": "Hue V. Nguyen",
-      "outcome": "not_found",
-      "identitySignals": [],
-      "retrievedAt": "2026-11-14T22:13:33.800Z",
-      "note": "no identity-verified candidate exposed by inspected pages"
+      "outcome": "found",
+      "pageUrl": "https://scholar.google.com/citations?user=h_MrG74AAAAJ",
+      "imageUrl": "https://scholar.googleusercontent.com/citations?view_op=medium_photo&user=h_MrG74AAAAJ",
+      "sourceType": "scholar_profile",
+      "confidence": "MEDIUM",
+      "identitySignals": [
+        "name",
+        "institution",
+        "stored_roster_url"
+      ],
+      "retrievedAt": "2026-12-13T06:16:24.549Z",
+      "note": "recovered from stored Google Scholar profile photo (per ROSTER_MAINTENANCE.md exception), face-checked and visually verified"
     },
     "vp-3041": {
       "name": "Martin Lam Nguyen",
@@ -19057,10 +19139,18 @@
     },
     "vp-3042": {
       "name": "Viet Lai",
-      "outcome": "not_found",
-      "identitySignals": [],
-      "retrievedAt": "2026-11-14T22:13:45.391Z",
-      "note": "no identity-verified candidate exposed by inspected pages"
+      "outcome": "found",
+      "pageUrl": "https://scholar.google.com/citations?user=TtxmNccAAAAJ",
+      "imageUrl": "https://scholar.googleusercontent.com/citations?view_op=medium_photo&user=TtxmNccAAAAJ",
+      "sourceType": "scholar_profile",
+      "confidence": "MEDIUM",
+      "identitySignals": [
+        "name",
+        "institution",
+        "stored_roster_url"
+      ],
+      "retrievedAt": "2026-12-13T06:16:24.549Z",
+      "note": "recovered from stored Google Scholar profile photo (per ROSTER_MAINTENANCE.md exception), face-checked and visually verified"
     },
     "vp-3043": {
       "name": "Prune Truong",
@@ -19087,10 +19177,18 @@
     },
     "vp-3045": {
       "name": "Van Nguyen Nguyen",
-      "outcome": "not_found",
-      "identitySignals": [],
-      "retrievedAt": "2026-11-14T22:14:17.811Z",
-      "note": "no identity-verified candidate exposed by inspected pages"
+      "outcome": "found",
+      "pageUrl": "https://scholar.google.com/citations?user=wctJ37UAAAAJ",
+      "imageUrl": "https://scholar.googleusercontent.com/citations?view_op=medium_photo&user=wctJ37UAAAAJ",
+      "sourceType": "scholar_profile",
+      "confidence": "MEDIUM",
+      "identitySignals": [
+        "name",
+        "institution",
+        "stored_roster_url"
+      ],
+      "retrievedAt": "2026-12-13T06:16:24.549Z",
+      "note": "recovered from stored Google Scholar profile photo (per ROSTER_MAINTENANCE.md exception), face-checked and visually verified"
     },
     "vp-3046": {
       "name": "Hai Xuan Pham",
@@ -19791,10 +19889,18 @@
     },
     "vp-3127": {
       "name": "Thang Doan",
-      "outcome": "not_found",
-      "identitySignals": [],
-      "retrievedAt": "2026-11-14T22:51:52.980Z",
-      "note": "candidate rejected on visual review: face check found 2 faces; left for a better source"
+      "outcome": "found",
+      "pageUrl": "https://scholar.google.com/citations?user=UYO_Vj4AAAAJ",
+      "imageUrl": "https://scholar.googleusercontent.com/citations?view_op=medium_photo&user=UYO_Vj4AAAAJ",
+      "sourceType": "scholar_profile",
+      "confidence": "MEDIUM",
+      "identitySignals": [
+        "name",
+        "institution",
+        "stored_roster_url"
+      ],
+      "retrievedAt": "2026-12-13T06:16:24.549Z",
+      "note": "recovered from stored Google Scholar profile photo (per ROSTER_MAINTENANCE.md exception), face-checked and visually verified"
     },
     "vp-3128": {
       "name": "Vuong Nguyen",
@@ -19889,10 +19995,18 @@
     },
     "vp-3136": {
       "name": "Cindy M. Nguyen",
-      "outcome": "not_found",
-      "identitySignals": [],
-      "retrievedAt": "2026-11-14T22:51:52.980Z",
-      "note": "candidate rejected on visual review: distant travel photo, not a headshot"
+      "outcome": "found",
+      "pageUrl": "https://scholar.google.com/citations?user=ckr1ZcIAAAAJ",
+      "imageUrl": "https://scholar.googleusercontent.com/citations?view_op=medium_photo&user=ckr1ZcIAAAAJ",
+      "sourceType": "scholar_profile",
+      "confidence": "MEDIUM",
+      "identitySignals": [
+        "name",
+        "institution",
+        "stored_roster_url"
+      ],
+      "retrievedAt": "2026-12-13T06:16:24.549Z",
+      "note": "recovered from stored Google Scholar profile photo (per ROSTER_MAINTENANCE.md exception), face-checked and visually verified"
     },
     "vp-3137": {
       "name": "Tam Nguyen - EnKoat",
@@ -20170,10 +20284,18 @@
     },
     "vp-3164": {
       "name": "Ngoc Phuoc An Vo",
-      "outcome": "not_found",
-      "identitySignals": [],
-      "retrievedAt": "2026-11-14T22:51:52.980Z",
-      "note": "candidate rejected on visual review: event banner"
+      "outcome": "found",
+      "pageUrl": "https://scholar.google.com/citations?user=3Lvu6tQAAAAJ",
+      "imageUrl": "https://scholar.googleusercontent.com/citations?view_op=medium_photo&user=3Lvu6tQAAAAJ",
+      "sourceType": "scholar_profile",
+      "confidence": "MEDIUM",
+      "identitySignals": [
+        "name",
+        "institution",
+        "stored_roster_url"
+      ],
+      "retrievedAt": "2026-12-13T06:16:24.549Z",
+      "note": "recovered from stored Google Scholar profile photo (per ROSTER_MAINTENANCE.md exception), face-checked and visually verified"
     },
     "vp-3165": {
       "name": "Son Van Nguyen",
@@ -20463,10 +20585,18 @@
     },
     "vp-3213": {
       "name": "Hung Quoc Nguyen",
-      "outcome": "not_found",
-      "identitySignals": [],
-      "retrievedAt": "2026-11-14T22:51:52.980Z",
-      "note": "candidate rejected on visual review: distant or small figure, not a usable headshot"
+      "outcome": "found",
+      "pageUrl": "https://scholar.google.com/citations?user=5o4yCtMAAAAJ",
+      "imageUrl": "https://scholar.googleusercontent.com/citations?view_op=medium_photo&user=5o4yCtMAAAAJ",
+      "sourceType": "scholar_profile",
+      "confidence": "MEDIUM",
+      "identitySignals": [
+        "name",
+        "institution",
+        "stored_roster_url"
+      ],
+      "retrievedAt": "2026-12-13T06:16:24.549Z",
+      "note": "recovered from stored Google Scholar profile photo (per ROSTER_MAINTENANCE.md exception), face-checked and visually verified"
     },
     "vp-3217": {
       "name": "An H.T. Phung",
@@ -20631,10 +20761,18 @@
     },
     "vp-3301": {
       "name": "Cong Truc Huynh",
-      "outcome": "not_found",
-      "identitySignals": [],
-      "retrievedAt": "2026-11-14T22:51:52.980Z",
-      "note": "candidate rejected on visual review: department logo"
+      "outcome": "found",
+      "pageUrl": "https://scholar.google.com/citations?user=RsdxKVAAAAAJ",
+      "imageUrl": "https://scholar.googleusercontent.com/citations?view_op=medium_photo&user=RsdxKVAAAAAJ",
+      "sourceType": "scholar_profile",
+      "confidence": "MEDIUM",
+      "identitySignals": [
+        "name",
+        "institution",
+        "stored_roster_url"
+      ],
+      "retrievedAt": "2026-12-13T06:16:24.549Z",
+      "note": "recovered from stored Google Scholar profile photo (per ROSTER_MAINTENANCE.md exception), face-checked and visually verified"
     },
     "vp-3302": {
       "name": "Y Hoang",
@@ -20890,19 +21028,18 @@
     },
     "vp-2983": {
       "name": "Vu Nguyen - Amazon Science",
-      "outcome": "not_found",
-      "pageUrl": "https://www.amazon.science/author/vu-nguyen",
-      "imageUrl": "https://cdn.amazon.science/dims4/default/5e7b277/2147483647/strip/true/crop/1200x630+0+0/resize/1200x630!/quality/90/?url=https%3A%2F%2Famzn-science-production-science.s3.us-east-1.amazonaws.com%2Fscience%2F7c%2F4e%2Fd4e963d24f6c966def82a45d2bf1%2Famazon-science-og-image-squid.png",
-      "sourceType": "official_faculty",
-      "confidence": "HIGH",
+      "outcome": "found",
+      "pageUrl": "https://scholar.google.com/citations?user=5RQyC9cAAAAJ",
+      "imageUrl": "https://scholar.googleusercontent.com/citations?view_op=medium_photo&user=5RQyC9cAAAAJ",
+      "sourceType": "scholar_profile",
+      "confidence": "MEDIUM",
       "identitySignals": [
         "name",
         "institution",
-        "department",
         "stored_roster_url"
       ],
-      "retrievedAt": "2026-12-02T17:23:26.925Z",
-      "note": "candidate failed 120x120 or portrait-aspect validation"
+      "retrievedAt": "2026-12-13T06:16:24.549Z",
+      "note": "recovered from stored Google Scholar profile photo (per ROSTER_MAINTENANCE.md exception), face-checked and visually verified"
     },
     "vp-3318": {
       "name": "Howard Hang",
@@ -21477,18 +21614,18 @@
     },
     "vp-3607": {
       "name": "Huy V. Vo",
-      "outcome": "not_found",
-      "pageUrl": "https://huyvvo.github.io/",
-      "sourceType": "official_faculty",
+      "outcome": "found",
+      "pageUrl": "https://scholar.google.com/citations?user=gIf5VqUAAAAJ",
+      "imageUrl": "https://scholar.googleusercontent.com/citations?view_op=medium_photo&user=gIf5VqUAAAAJ",
+      "sourceType": "scholar_profile",
       "confidence": "MEDIUM",
       "identitySignals": [
+        "name",
         "institution",
-        "department",
-        "stored_roster_url",
-        "profile_markup"
+        "stored_roster_url"
       ],
-      "retrievedAt": "2026-11-17T19:16:42.763Z",
-      "note": "review --store failed: 120x120 or portrait-aspect validation"
+      "retrievedAt": "2026-12-13T06:16:24.549Z",
+      "note": "recovered from stored Google Scholar profile photo (per ROSTER_MAINTENANCE.md exception), face-checked and visually verified"
     },
     "vp-3608": {
       "name": "Dieu-Thu Le",
@@ -22272,19 +22409,18 @@
     },
     "vp-3664": {
       "name": "Tung D. Le",
-      "outcome": "not_found",
-      "pageUrl": "https://tungld.github.io/",
-      "sourceType": "personal_homepage",
+      "outcome": "found",
+      "pageUrl": "https://scholar.google.com/citations?user=uuV9qHcAAAAJ",
+      "imageUrl": "https://scholar.googleusercontent.com/citations?view_op=medium_photo&user=uuV9qHcAAAAJ",
+      "sourceType": "scholar_profile",
       "confidence": "MEDIUM",
       "identitySignals": [
         "name",
         "institution",
-        "department",
-        "rank",
         "stored_roster_url"
       ],
-      "retrievedAt": "2026-11-17T21:21:08.218Z",
-      "note": "review --store failed: 120x120 or portrait-aspect validation"
+      "retrievedAt": "2026-12-13T06:16:24.549Z",
+      "note": "recovered from stored Google Scholar profile photo (per ROSTER_MAINTENANCE.md exception), face-checked and visually verified"
     },
     "vp-3665": {
       "name": "Viet Duong",
@@ -22304,20 +22440,18 @@
     },
     "vp-3666": {
       "name": "Anh Khoa Augustin Lu",
-      "outcome": "not_found",
-      "pageUrl": "https://samurai.nims.go.jp/profiles/lu_augustin?locale=en",
-      "imageUrl": "https://samurai.nims.go.jp/profiles/lu_augustin.png",
-      "sourceType": "official_faculty",
-      "confidence": "HIGH",
+      "outcome": "found",
+      "pageUrl": "https://scholar.google.com/citations?user=Zlwk-msAAAAJ",
+      "imageUrl": "https://scholar.googleusercontent.com/citations?view_op=medium_photo&user=Zlwk-msAAAAJ",
+      "sourceType": "scholar_profile",
+      "confidence": "MEDIUM",
       "identitySignals": [
         "name",
         "institution",
-        "department",
-        "rank",
         "stored_roster_url"
       ],
-      "retrievedAt": "2026-12-13T05:57:31.621Z",
-      "note": "candidate image could not be downloaded"
+      "retrievedAt": "2026-12-13T06:16:24.549Z",
+      "note": "recovered from stored Google Scholar profile photo (per ROSTER_MAINTENANCE.md exception), face-checked and visually verified"
     },
     "vp-3667": {
       "name": "Dat T. Nguyen",
@@ -22810,19 +22944,18 @@
     },
     "vp-3710": {
       "name": "Tan Van Vu",
-      "outcome": "not_found",
-      "pageUrl": "https://kdb.iimc.kyoto-u.ac.jp/profile/en.c8e6ca487bb5493a.html",
-      "sourceType": "official_faculty",
+      "outcome": "found",
+      "pageUrl": "https://scholar.google.com/citations?user=0_k3JnoAAAAJ",
+      "imageUrl": "https://scholar.googleusercontent.com/citations?view_op=medium_photo&user=0_k3JnoAAAAJ",
+      "sourceType": "scholar_profile",
       "confidence": "MEDIUM",
       "identitySignals": [
         "name",
         "institution",
-        "department",
-        "rank",
         "stored_roster_url"
       ],
-      "retrievedAt": "2026-11-18T02:39:12.245Z",
-      "note": "review triage rejected: placeholder, icon, stock/non-person image, or wrong-person directory image"
+      "retrievedAt": "2026-12-13T06:16:24.549Z",
+      "note": "recovered from stored Google Scholar profile photo (per ROSTER_MAINTENANCE.md exception), face-checked and visually verified"
     },
     "vp-3711": {
       "name": "Duc-Phi Do",
@@ -22885,10 +23018,18 @@
     },
     "vp-3717": {
       "name": "Minh Tu Pham",
-      "outcome": "not_found",
-      "identitySignals": [],
-      "retrievedAt": "2026-11-18T02:40:04.256Z",
-      "note": "no identity-verified candidate exposed by inspected pages"
+      "outcome": "found",
+      "pageUrl": "https://scholar.google.com/citations?user=3hNhP-0AAAAJ",
+      "imageUrl": "https://scholar.googleusercontent.com/citations?view_op=medium_photo&user=3hNhP-0AAAAJ",
+      "sourceType": "scholar_profile",
+      "confidence": "MEDIUM",
+      "identitySignals": [
+        "name",
+        "institution",
+        "stored_roster_url"
+      ],
+      "retrievedAt": "2026-12-13T06:16:24.549Z",
+      "note": "recovered from stored Google Scholar profile photo (per ROSTER_MAINTENANCE.md exception), face-checked and visually verified"
     },
     "vp-3718": {
       "name": "Oanh Kieu Nguyen",
@@ -29533,19 +29674,18 @@
     },
     "vp-4979": {
       "name": "Thuy Le - University of Michigan",
-      "outcome": "not_found",
-      "pageUrl": "https://sph.umich.edu/faculty-profiles/le-thuy.html",
-      "imageUrl": "https://sph.umich.edu/images/thuyttle.jpeg",
-      "sourceType": "official_faculty",
-      "confidence": "HIGH",
+      "outcome": "found",
+      "pageUrl": "https://scholar.google.com/citations?user=iEDYo-8AAAAJ",
+      "imageUrl": "https://scholar.googleusercontent.com/citations?view_op=medium_photo&user=iEDYo-8AAAAJ",
+      "sourceType": "scholar_profile",
+      "confidence": "MEDIUM",
       "identitySignals": [
         "name",
         "institution",
-        "department",
         "stored_roster_url"
       ],
-      "retrievedAt": "2026-12-02T17:26:04.996Z",
-      "note": "candidate failed 120x120 or portrait-aspect validation"
+      "retrievedAt": "2026-12-13T06:16:24.549Z",
+      "note": "recovered from stored Google Scholar profile photo (per ROSTER_MAINTENANCE.md exception), face-checked and visually verified"
     },
     "vp-4980": {
       "name": "Quan D. Mai",
@@ -38235,16 +38375,18 @@
     },
     "vp-3887": {
       "name": "Thu Hang Bui",
-      "outcome": "not_found",
-      "pageUrl": "https://eng.ubbcluj.ro/cadre-didactice-titulare/",
-      "sourceType": "official_faculty",
+      "outcome": "found",
+      "pageUrl": "https://scholar.google.com/citations?user=98mdZFAAAAAJ",
+      "imageUrl": "https://scholar.googleusercontent.com/citations?view_op=medium_photo&user=98mdZFAAAAAJ",
+      "sourceType": "scholar_profile",
       "confidence": "MEDIUM",
       "identitySignals": [
-        "stored_roster_url",
-        "profile_markup"
+        "name",
+        "institution",
+        "stored_roster_url"
       ],
-      "retrievedAt": "2026-12-02T13:56:22.674Z",
-      "note": "review triage rejected: placeholder, icon, stock/non-person image, or wrong-person directory image"
+      "retrievedAt": "2026-12-13T06:16:24.549Z",
+      "note": "recovered from stored Google Scholar profile photo (per ROSTER_MAINTENANCE.md exception), face-checked and visually verified"
     },
     "vp-3888": {
       "name": "Quang Hiep Bui",
@@ -40605,20 +40747,18 @@
     },
     "vp-4056": {
       "name": "Anh Vuong Persson",
-      "outcome": "not_found",
-      "pageUrl": "https://giesbusiness.illinois.edu/profile/anh-persson",
-      "imageUrl": "https://digitalmeasuresgies.s3.us-east-2.amazonaws.com/business_public/portrait/apersson-L.jpg",
-      "sourceType": "official_faculty",
-      "confidence": "HIGH",
+      "outcome": "found",
+      "pageUrl": "https://scholar.google.com/citations?user=Hq8fDVEAAAAJ",
+      "imageUrl": "https://scholar.googleusercontent.com/citations?view_op=medium_photo&user=Hq8fDVEAAAAJ",
+      "sourceType": "scholar_profile",
+      "confidence": "MEDIUM",
       "identitySignals": [
         "name",
         "institution",
-        "department",
-        "rank",
         "stored_roster_url"
       ],
-      "retrievedAt": "2026-12-02T17:25:10.474Z",
-      "note": "candidate failed 120x120 or portrait-aspect validation"
+      "retrievedAt": "2026-12-13T06:16:24.549Z",
+      "note": "recovered from stored Google Scholar profile photo (per ROSTER_MAINTENANCE.md exception), face-checked and visually verified"
     },
     "vp-4058": {
       "name": "Huu Nguyen",
@@ -45317,20 +45457,18 @@
     },
     "vp-2644": {
       "name": "Tan-Phat Huynh",
-      "outcome": "not_found",
-      "pageUrl": "https://research.abo.fi/en/persons/tan-phat-huynh/",
-      "imageUrl": "https://research.abo.fi/files-asset/24984965/Huynh_Tan_Phat-15_preview.jpeg?w=160&f=jpg",
-      "sourceType": "official_faculty",
-      "confidence": "HIGH",
+      "outcome": "found",
+      "pageUrl": "https://scholar.google.com/citations?user=tQB7A4UAAAAJ",
+      "imageUrl": "https://scholar.googleusercontent.com/citations?view_op=medium_photo&user=tQB7A4UAAAAJ",
+      "sourceType": "scholar_profile",
+      "confidence": "MEDIUM",
       "identitySignals": [
         "name",
         "institution",
-        "department",
-        "rank",
         "stored_roster_url"
       ],
-      "retrievedAt": "2026-12-02T17:23:08.537Z",
-      "note": "candidate failed 120x120 or portrait-aspect validation"
+      "retrievedAt": "2026-12-13T06:16:24.549Z",
+      "note": "recovered from stored Google Scholar profile photo (per ROSTER_MAINTENANCE.md exception), face-checked and visually verified"
     },
     "vp-2645": {
       "name": "Luat T. Vuong",
@@ -46858,20 +46996,18 @@
     },
     "vp-3421": {
       "name": "Tho Le",
-      "outcome": "not_found",
-      "pageUrl": "https://polytechnic.purdue.edu/profile/thovle",
-      "imageUrl": "https://polytechnic.purdue.edu/sites/default/files/styles/featured_image/public/article-images/LeTho-NSF%20Award-featured.jpg?itok=fkmDgJOA",
-      "sourceType": "official_faculty",
-      "confidence": "HIGH",
+      "outcome": "found",
+      "pageUrl": "https://scholar.google.com/citations?hl=en&user=e5FTFqgAAAAJ",
+      "imageUrl": "https://scholar.googleusercontent.com/citations?view_op=medium_photo&user=e5FTFqgAAAAJ",
+      "sourceType": "scholar_profile",
+      "confidence": "MEDIUM",
       "identitySignals": [
         "name",
         "institution",
-        "department",
-        "rank",
         "stored_roster_url"
       ],
-      "retrievedAt": "2026-12-02T17:23:38.346Z",
-      "note": "candidate failed 120x120 or portrait-aspect validation"
+      "retrievedAt": "2026-12-13T06:16:24.549Z",
+      "note": "recovered from stored Google Scholar profile photo (per ROSTER_MAINTENANCE.md exception), face-checked and visually verified"
     },
     "vp-3422": {
       "name": "Phuong Tung Hoang",
@@ -47889,19 +48025,18 @@
     },
     "vp-3497": {
       "name": "Allie Tran",
-      "outcome": "not_found",
-      "pageUrl": "https://allietran.com/",
-      "sourceType": "official_faculty",
+      "outcome": "found",
+      "pageUrl": "https://scholar.google.ch/citations?user=FWVnlZkAAAAJ",
+      "imageUrl": "https://scholar.googleusercontent.com/citations?view_op=medium_photo&user=FWVnlZkAAAAJ",
+      "sourceType": "scholar_profile",
       "confidence": "MEDIUM",
       "identitySignals": [
+        "name",
         "institution",
-        "department",
-        "rank",
-        "stored_roster_url",
-        "profile_markup"
+        "stored_roster_url"
       ],
-      "retrievedAt": "2026-12-13T05:41:18.364Z",
-      "note": "visual review rejected: cartoon/digital illustration (me-dracula.png), not a photograph"
+      "retrievedAt": "2026-12-13T06:16:24.549Z",
+      "note": "recovered from stored Google Scholar profile photo (per ROSTER_MAINTENANCE.md exception), face-checked and visually verified"
     },
     "vp-3498": {
       "name": "Tuan Khai Vu",
@@ -49101,18 +49236,18 @@
     },
     "vp-3577": {
       "name": "Duy Ho",
-      "outcome": "not_found",
-      "pageUrl": "https://github.com/duyhho",
-      "sourceType": "official_faculty",
+      "outcome": "found",
+      "pageUrl": "https://scholar.google.com/citations?user=FwwK_JQAAAAJ",
+      "imageUrl": "https://scholar.googleusercontent.com/citations?view_op=medium_photo&user=FwwK_JQAAAAJ",
+      "sourceType": "scholar_profile",
       "confidence": "MEDIUM",
       "identitySignals": [
+        "name",
         "institution",
-        "rank",
-        "stored_roster_url",
-        "profile_markup"
+        "stored_roster_url"
       ],
-      "retrievedAt": "2026-12-02T15:36:40.286Z",
-      "note": "review triage rejected: placeholder, icon, stock/non-person image, or wrong-person directory image"
+      "retrievedAt": "2026-12-13T06:16:24.549Z",
+      "note": "recovered from stored Google Scholar profile photo (per ROSTER_MAINTENANCE.md exception), face-checked and visually verified"
     },
     "vp-3578": {
       "name": "Toan Duc Cao",
@@ -49132,20 +49267,18 @@
     },
     "vp-3579": {
       "name": "Dzung Dinh Luong",
-      "outcome": "not_found",
-      "pageUrl": "https://engineering.nyu.edu/faculty/dung-dzung-luong",
-      "imageUrl": "https://t.co/i/adsct?bci=3&dv=America%2FNew_York%26en-US%26Google%20Inc.%26Linux%20x86_64%26255%261280%26720%2624%2624%261280%26720%260%26na%261&eci=2&event_id=bf71dc86-ee24-455c-9394-ceb6d3ab562e&events=%5B%5B%22pageview%22%2C%7B%7D%5D%5D&integration=advertiser&p_id=Twitter&p_user_id=0&pl_id=3efa312a-8d99-4fde-bf6a-e14a929b27bd&tw_ch_fvl=Not%3AA-Brand%2F8.0.0.0%2CChromium%2F156.0.8078.4%2CHeadlessChrome%2F156.0.8078.4&tw_document_href=https%3A%2F%2Fengineering.nyu.edu%2Ffaculty%2Fdung-dzung-luong&tw_engaged_ms=3&tw_iframe_status=0&tw_order_quantity=0&tw_pid_src=1&tw_sale_amount=0&tw_session_count=1&tw_session_id=1797141437140-165463083&tw_session_start=1&twpid=tw.1797141437140.526325211394942436&txn_id=o5sl1&type=javascript&version=2.4.14",
-      "sourceType": "official_faculty",
-      "confidence": "HIGH",
+      "outcome": "found",
+      "pageUrl": "https://scholar.google.com/citations?user=E70YzQEAAAAJ",
+      "imageUrl": "https://scholar.googleusercontent.com/citations?view_op=medium_photo&user=E70YzQEAAAAJ",
+      "sourceType": "scholar_profile",
+      "confidence": "MEDIUM",
       "identitySignals": [
         "name",
         "institution",
-        "department",
-        "rank",
         "stored_roster_url"
       ],
-      "retrievedAt": "2026-12-13T05:57:15.272Z",
-      "note": "candidate image could not be downloaded"
+      "retrievedAt": "2026-12-13T06:16:24.549Z",
+      "note": "recovered from stored Google Scholar profile photo (per ROSTER_MAINTENANCE.md exception), face-checked and visually verified"
     },
     "vp-3580": {
       "name": "Cuong T. Nguyen",
@@ -49690,19 +49823,18 @@
     },
     "vp-3780": {
       "name": "Hoang Linh Doan Kaestner",
-      "outcome": "not_found",
-      "pageUrl": "https://faculty.smu.edu.sg/profile/kaestner-doan-hoang-linh-8386",
-      "sourceType": "official_faculty",
+      "outcome": "found",
+      "pageUrl": "https://scholar.google.com/citations?user=Esqp2v8AAAAJ",
+      "imageUrl": "https://scholar.googleusercontent.com/citations?view_op=medium_photo&user=Esqp2v8AAAAJ",
+      "sourceType": "scholar_profile",
       "confidence": "MEDIUM",
       "identitySignals": [
         "name",
         "institution",
-        "department",
-        "rank",
         "stored_roster_url"
       ],
-      "retrievedAt": "2026-12-02T15:42:36.086Z",
-      "note": "review --store failed: 120x120 or portrait-aspect validation"
+      "retrievedAt": "2026-12-13T06:16:24.549Z",
+      "note": "recovered from stored Google Scholar profile photo (per ROSTER_MAINTENANCE.md exception), face-checked and visually verified"
     },
     "vp-3781": {
       "name": "Thuc Hue Ly",
@@ -50303,18 +50435,18 @@
     },
     "vp-3830": {
       "name": "Hong Quang Pham",
-      "outcome": "not_found",
-      "pageUrl": "https://www.salesforce.com/blog/author/hong-quang-pham/",
-      "sourceType": "official_faculty",
+      "outcome": "found",
+      "pageUrl": "https://scholar.google.com/citations?user=WC7Bu_kAAAAJ",
+      "imageUrl": "https://scholar.googleusercontent.com/citations?view_op=medium_photo&user=WC7Bu_kAAAAJ",
+      "sourceType": "scholar_profile",
       "confidence": "MEDIUM",
       "identitySignals": [
+        "name",
         "institution",
-        "department",
-        "stored_roster_url",
-        "profile_markup"
+        "stored_roster_url"
       ],
-      "retrievedAt": "2026-12-02T15:52:38.940Z",
-      "note": "review triage rejected: placeholder, icon, stock/non-person image, or wrong-person directory image"
+      "retrievedAt": "2026-12-13T06:16:24.549Z",
+      "note": "recovered from stored Google Scholar profile photo (per ROSTER_MAINTENANCE.md exception), face-checked and visually verified"
     },
     "vp-3831": {
       "name": "Thi Thanh Hao Dau",
