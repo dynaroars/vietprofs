@@ -4183,10 +4183,18 @@
     },
     "vp-1603": {
       "name": "Lan Anh Hoang",
-      "outcome": "not_found",
-      "identitySignals": [],
-      "retrievedAt": "2026-12-13T05:52:34.739Z",
-      "note": "no identity-verified candidate exposed by inspected pages"
+      "outcome": "found",
+      "pageUrl": "https://findanexpert.unimelb.edu.au/profile/350058-lan-anh-hoang",
+      "imageUrl": "https://pictures.staff.unimelb.edu.au/fae/index_eis.php?cid=86cElUCUXh1eqzxTfFOKtKpSvwaZHw5vAUEDXLW1gfM%3D&h=XxRBxaWKvV3Q6i3DgZnrOj%2BUNGjG9dqVtKqRr4Rrj2E%3D",
+      "sourceType": "official_faculty",
+      "confidence": "HIGH",
+      "identitySignals": [
+        "name",
+        "institution",
+        "stored_roster_url"
+      ],
+      "retrievedAt": "2026-12-13T06:13:55.107Z",
+      "note": "recovered from official profile/personal homepage (non-named CDN/og:image), face-checked and visually verified"
     },
     "vp-1604": {
       "name": "Manh Hoang",
@@ -5283,10 +5291,18 @@
     },
     "vp-1975": {
       "name": "Phuong Nguyen",
-      "outcome": "not_found",
-      "identitySignals": [],
-      "retrievedAt": "2026-12-13T05:52:45.389Z",
-      "note": "no identity-verified candidate exposed by inspected pages"
+      "outcome": "found",
+      "pageUrl": "https://findanexpert.unimelb.edu.au/profile/1128667-phuong-nguyen",
+      "imageUrl": "https://pictures.staff.unimelb.edu.au/fae/index_eis.php?cid=86cElUCUXh1eqzxTfFOKtKpSvwaZHw5vAUEDXLW1gfM%3D&h=6sOYyCwaJCYDMxmdvPIe9mD%2FWD5lf8utn1%2FMndr82v8%3D",
+      "sourceType": "official_faculty",
+      "confidence": "HIGH",
+      "identitySignals": [
+        "name",
+        "institution",
+        "stored_roster_url"
+      ],
+      "retrievedAt": "2026-12-13T06:13:55.107Z",
+      "note": "recovered from official profile/personal homepage (non-named CDN/og:image), face-checked and visually verified"
     },
     "vp-1976": {
       "name": "Tram Tran",
@@ -6714,10 +6730,18 @@
     },
     "vp-2072": {
       "name": "Bang Bui",
-      "outcome": "not_found",
-      "identitySignals": [],
-      "retrievedAt": "2026-10-14T13:09:14.797Z",
-      "note": "no identity-verified candidate exposed by inspected pages"
+      "outcome": "found",
+      "pageUrl": "https://findanexpert.unimelb.edu.au/profile/5133-bang-bui",
+      "imageUrl": "https://pictures.staff.unimelb.edu.au/fae/index_eis.php?cid=86cElUCUXh1eqzxTfFOKtKpSvwaZHw5vAUEDXLW1gfM%3D&h=icUwXEzEEMFx9OLGM7dAcShoR2Gk5szuThgK9IGhVc0%3D",
+      "sourceType": "official_faculty",
+      "confidence": "HIGH",
+      "identitySignals": [
+        "name",
+        "institution",
+        "stored_roster_url"
+      ],
+      "retrievedAt": "2026-12-13T06:13:55.107Z",
+      "note": "recovered from official profile/personal homepage (non-named CDN/og:image), face-checked and visually verified"
     },
     "vp-2073": {
       "name": "Xuan Vu",
@@ -8628,10 +8652,18 @@
     },
     "vp-1789": {
       "name": "Manh Linh Nguyen",
-      "outcome": "not_found",
-      "identitySignals": [],
-      "retrievedAt": "2026-10-23T11:03:15.568Z",
-      "note": "no identity-verified candidate exposed by inspected pages"
+      "outcome": "found",
+      "pageUrl": "https://sites.google.com/view/mlnguyen",
+      "imageUrl": "https://sites.google.com/sitesv-images-rt/APXyLQcIOm6hGF1jZQNNkS8vWkqRkpjWIiHehcEEFdr07w3OgvHpZP4AeCzJSz4p0W0SwaMA3sIOgdDvCJRGfgJPGPbdk8egP2-q-eXGWnMUB31dRMEM8SXVFEHly8g_fcvosQ7e-NgyunStNwjQH0ChN2SkqS_IYmDRLfxmOq3zotDXqQd40GpXx2zOUKMeXgM_zHAG3YtdEMFKW2acmznwNJ5yBfwp-Ufrynd7nxTddHA=w1280",
+      "sourceType": "personal_homepage",
+      "confidence": "HIGH",
+      "identitySignals": [
+        "name",
+        "institution",
+        "stored_roster_url"
+      ],
+      "retrievedAt": "2026-12-13T06:13:55.107Z",
+      "note": "recovered from official profile/personal homepage (non-named CDN/og:image), face-checked and visually verified"
     },
     "vp-1790": {
       "name": "Nhien Nguyen",
@@ -10750,10 +10782,18 @@
     },
     "vp-2301": {
       "name": "Jonathan Anh Quan Duong",
-      "outcome": "not_found",
-      "identitySignals": [],
-      "retrievedAt": "2026-11-04T21:53:19.838Z",
-      "note": "no identity-verified candidate exposed by inspected pages"
+      "outcome": "found",
+      "pageUrl": "https://med.stanford.edu/profiles/jonathan-duong",
+      "imageUrl": "https://med.stanford.edu/services/api/cap/profiles/photocache.349237.jpg",
+      "sourceType": "official_faculty",
+      "confidence": "HIGH",
+      "identitySignals": [
+        "name",
+        "institution",
+        "stored_roster_url"
+      ],
+      "retrievedAt": "2026-12-13T06:13:55.107Z",
+      "note": "recovered from official profile/personal homepage (non-named CDN/og:image), face-checked and visually verified"
     },
     "vp-2302": {
       "name": "Julie Huynh",
@@ -10910,24 +10950,48 @@
     },
     "vp-2317": {
       "name": "Paula Tran",
-      "outcome": "not_found",
-      "identitySignals": [],
-      "retrievedAt": "2026-11-04T21:55:51.483Z",
-      "note": "no identity-verified candidate exposed by inspected pages"
+      "outcome": "found",
+      "pageUrl": "https://med.stanford.edu/profiles/paula-tran",
+      "imageUrl": "https://med.stanford.edu/services/api/cap/profiles/photocache.150568.jpg",
+      "sourceType": "official_faculty",
+      "confidence": "HIGH",
+      "identitySignals": [
+        "name",
+        "institution",
+        "stored_roster_url"
+      ],
+      "retrievedAt": "2026-12-13T06:13:55.107Z",
+      "note": "recovered from official profile/personal homepage (non-named CDN/og:image), face-checked and visually verified"
     },
     "vp-2318": {
       "name": "Quan Le Tran",
-      "outcome": "not_found",
-      "identitySignals": [],
-      "retrievedAt": "2026-11-04T21:56:58.169Z",
-      "note": "no identity-verified candidate exposed by inspected pages"
+      "outcome": "found",
+      "pageUrl": "https://med.stanford.edu/profiles/quan-tran",
+      "imageUrl": "https://med.stanford.edu/services/api/cap/profiles/photocache.203735.jpg",
+      "sourceType": "official_faculty",
+      "confidence": "HIGH",
+      "identitySignals": [
+        "name",
+        "institution",
+        "stored_roster_url"
+      ],
+      "retrievedAt": "2026-12-13T06:13:55.107Z",
+      "note": "recovered from official profile/personal homepage (non-named CDN/og:image), face-checked and visually verified"
     },
     "vp-2319": {
       "name": "Tho Duc Pham",
-      "outcome": "not_found",
-      "identitySignals": [],
-      "retrievedAt": "2026-11-04T21:57:04.221Z",
-      "note": "no identity-verified candidate exposed by inspected pages"
+      "outcome": "found",
+      "pageUrl": "https://med.stanford.edu/profiles/tho-duc-pham",
+      "imageUrl": "https://med.stanford.edu/services/api/cap/profiles/photocache.59229.jpg",
+      "sourceType": "official_faculty",
+      "confidence": "HIGH",
+      "identitySignals": [
+        "name",
+        "institution",
+        "stored_roster_url"
+      ],
+      "retrievedAt": "2026-12-13T06:13:55.107Z",
+      "note": "recovered from official profile/personal homepage (non-named CDN/og:image), face-checked and visually verified"
     },
     "vp-2320": {
       "name": "An Pham - University of Texas Southwestern Medical Center",
@@ -12861,10 +12925,18 @@
     },
     "vp-2463": {
       "name": "Ngoc Nhi Nguyen",
-      "outcome": "not_found",
-      "identitySignals": [],
-      "retrievedAt": "2026-11-04T22:33:23.060Z",
-      "note": "no identity-verified candidate exposed by inspected pages"
+      "outcome": "found",
+      "pageUrl": "https://sites.google.com/view/ngocnhinguyen/accueil",
+      "imageUrl": "https://sites.google.com/sitesv-images-rt/APXyLQf49t0o0uZda5ffsaz3MYNArM7iej4ZPNju4kUz1t-A6WvnixKpDryhId7SyiHM5xzPQmG8Smn9TAeoUdxUHQehdDXhZaKgoMN7yErggFVfOIEF4niX6Hj3aabwYOSKMyzc3UmbpTNElQwPKd9lSrn4H9khpauwm2tjGlPGSAdKw3f1DtKpVmfrQG9wh0mHM_5cizzh_JdPtBKFrKtp8tXD-9eTU7Vb8EhEnOSVyIE=w1280",
+      "sourceType": "personal_homepage",
+      "confidence": "HIGH",
+      "identitySignals": [
+        "name",
+        "institution",
+        "stored_roster_url"
+      ],
+      "retrievedAt": "2026-12-13T06:13:55.107Z",
+      "note": "recovered from official profile/personal homepage (non-named CDN/og:image), face-checked and visually verified"
     },
     "vp-2464": {
       "name": "Duc Khiem Huynh",
@@ -14015,10 +14087,18 @@
     },
     "vp-2554": {
       "name": "Ai-Thu Dang",
-      "outcome": "not_found",
-      "identitySignals": [],
-      "retrievedAt": "2026-11-04T23:12:46.106Z",
-      "note": "no identity-verified candidate exposed by inspected pages"
+      "outcome": "found",
+      "pageUrl": "https://sites.google.com/site/aithudang/home",
+      "imageUrl": "https://sites.google.com/sitesv-images-rt/APXyLQcB-M9znckg8D1DGV6iuwPq9CvbP5rF2foUCZHVq4LZz2NNSlXPzNnwNvtQIlCEl7IXEVdh6F2W0RTF6dDNgwSE2JQnZ_Xmnsfinvyf8MEDVxTIIWOjBHYhof02heE3B8gg_jpmhUjEMhDAbanvCZPwaxL2B5SjUJ5tEQsgzjegS1be5YuOTTgQT7_SEu5h2gTLnywZ1N3NCo1_vuld03xW2iIc-a_6pIPDxA=w1280",
+      "sourceType": "personal_homepage",
+      "confidence": "HIGH",
+      "identitySignals": [
+        "name",
+        "institution",
+        "stored_roster_url"
+      ],
+      "retrievedAt": "2026-12-13T06:13:55.107Z",
+      "note": "recovered from official profile/personal homepage (non-named CDN/og:image), face-checked and visually verified"
     },
     "vp-2555": {
       "name": "Anh Ngoc Lai",
@@ -17952,10 +18032,18 @@
     },
     "vp-2937": {
       "name": "Ha Minh Nguyen",
-      "outcome": "not_found",
-      "identitySignals": [],
-      "retrievedAt": "2026-11-11T17:16:07.843Z",
-      "note": "no identity-verified candidate exposed by inspected pages"
+      "outcome": "found",
+      "pageUrl": "https://sites.google.com/view/hanguyenecon/",
+      "imageUrl": "https://sites.google.com/sitesv-images-rt/APXyLQd72rGndpNNWtviEZe5GxlAPsIKr8tq6sqz3aX2-5pyp0TLtxDXoxvDeKYeDhxJ8ke4n7-80ifoP_HgBh1O8-i7eJY8jqpaFEjC3Ow4gHYJR4bYyTQfLuQX1Q_TW4PJjIcutEJPHS_WPzoILcr8W3q-nC9wGHKSjyLGDxC7ODrtoifl-vxstfT6K3AyLZTocEXtcaXYlSKiGHiBv89KlOlN3P-nch_LiEyTQ8Sz=w1280",
+      "sourceType": "personal_homepage",
+      "confidence": "HIGH",
+      "identitySignals": [
+        "name",
+        "institution",
+        "stored_roster_url"
+      ],
+      "retrievedAt": "2026-12-13T06:13:55.107Z",
+      "note": "recovered from official profile/personal homepage (non-named CDN/og:image), face-checked and visually verified"
     },
     "vp-2938": {
       "name": "Quy-Toan Do",
@@ -22548,10 +22636,18 @@
     },
     "vp-3692": {
       "name": "Tung Mai",
-      "outcome": "not_found",
-      "identitySignals": [],
-      "retrievedAt": "2026-11-18T02:29:23.037Z",
-      "note": "no identity-verified candidate exposed by inspected pages"
+      "outcome": "found",
+      "pageUrl": "https://sites.google.com/view/tungtmai/",
+      "imageUrl": "https://sites.google.com/sitesv-images-rt/APXyLQdYL_nXQ_liF2ZQd0nTQnXaQOXTTdFwYxbFqrfD7q-1a66kkMTkRPrxAxPRe3nyZy_ngsvNsI1BXKaAAL-lmpgXeJ2YOqdS9AKeQFD5QlNv13U7p2jwyTNBeVWNmJGSB4spDDz1LeoN_z3NtmYvT0wjqzQp3XFuRa9yXis4TlTgE7-BSqJO5l6TgIbmtVNxrigPfj5qNgQ6x5AC=w1280",
+      "sourceType": "personal_homepage",
+      "confidence": "HIGH",
+      "identitySignals": [
+        "name",
+        "institution",
+        "stored_roster_url"
+      ],
+      "retrievedAt": "2026-12-13T06:13:55.107Z",
+      "note": "recovered from official profile/personal homepage (non-named CDN/og:image), face-checked and visually verified"
     },
     "vp-3693": {
       "name": "Ai Vu Hong",
@@ -31540,19 +31636,18 @@
     },
     "vp-5136": {
       "name": "Alan Dang",
-      "outcome": "not_found",
+      "outcome": "found",
       "pageUrl": "https://profiles.ucsf.edu/alan.dang",
+      "imageUrl": "https://researcherprofiles.org/profile/Modules/CustomViewPersonGeneralInfo/PhotoHandler.ashx?NodeID=175487&cachekey=6a20003e-8612-4817-b006-c470e9735e95",
       "sourceType": "official_faculty",
-      "confidence": "MEDIUM",
+      "confidence": "HIGH",
       "identitySignals": [
+        "name",
         "institution",
-        "department",
-        "rank",
-        "stored_roster_url",
-        "profile_markup"
+        "stored_roster_url"
       ],
-      "retrievedAt": "2026-12-02T12:57:32.899Z",
-      "note": "review triage rejected: placeholder, icon, stock/non-person image, or wrong-person directory image"
+      "retrievedAt": "2026-12-13T06:13:55.107Z",
+      "note": "recovered from official profile/personal homepage (non-named CDN/og:image), face-checked and visually verified"
     },
     "vp-5137": {
       "name": "Alexis Dang",
@@ -31637,17 +31732,33 @@
     },
     "vp-5142": {
       "name": "Ariya Nu Chau",
-      "outcome": "not_found",
-      "identitySignals": [],
-      "retrievedAt": "2026-12-02T12:57:41.567Z",
-      "note": "no identity-verified candidate exposed by inspected pages"
+      "outcome": "found",
+      "pageUrl": "https://med.stanford.edu/profiles/ariya-chau",
+      "imageUrl": "https://med.stanford.edu/services/api/cap/profiles/photocache.297435.jpg",
+      "sourceType": "official_faculty",
+      "confidence": "HIGH",
+      "identitySignals": [
+        "name",
+        "institution",
+        "stored_roster_url"
+      ],
+      "retrievedAt": "2026-12-13T06:13:55.107Z",
+      "note": "recovered from official profile/personal homepage (non-named CDN/og:image), face-checked and visually verified"
     },
     "vp-5143": {
       "name": "Megen Le Vo",
-      "outcome": "not_found",
-      "identitySignals": [],
-      "retrievedAt": "2026-12-02T12:57:59.112Z",
-      "note": "no identity-verified candidate exposed by inspected pages"
+      "outcome": "found",
+      "pageUrl": "https://med.stanford.edu/profiles/megen-vo",
+      "imageUrl": "https://med.stanford.edu/services/api/cap/profiles/photocache.186523.jpg",
+      "sourceType": "official_faculty",
+      "confidence": "HIGH",
+      "identitySignals": [
+        "name",
+        "institution",
+        "stored_roster_url"
+      ],
+      "retrievedAt": "2026-12-13T06:13:55.107Z",
+      "note": "recovered from official profile/personal homepage (non-named CDN/og:image), face-checked and visually verified"
     },
     "vp-5144": {
       "name": "Peter G. Phung",
@@ -35849,10 +35960,18 @@
     },
     "vp-4652": {
       "name": "Robert Tri Bao Diep",
-      "outcome": "not_found",
-      "identitySignals": [],
-      "retrievedAt": "2026-12-02T13:34:42.200Z",
-      "note": "no identity-verified candidate exposed by inspected pages"
+      "outcome": "found",
+      "pageUrl": "https://med.stanford.edu/profiles/robert-diep",
+      "imageUrl": "https://med.stanford.edu/services/api/cap/profiles/photocache.267184.jpg",
+      "sourceType": "official_faculty",
+      "confidence": "HIGH",
+      "identitySignals": [
+        "name",
+        "institution",
+        "stored_roster_url"
+      ],
+      "retrievedAt": "2026-12-13T06:13:55.107Z",
+      "note": "recovered from official profile/personal homepage (non-named CDN/og:image), face-checked and visually verified"
     },
     "vp-4653": {
       "name": "Alexander N. Dang",
@@ -43770,10 +43889,18 @@
     },
     "vp-4296": {
       "name": "Khoa Thomas Pham",
-      "outcome": "not_found",
-      "identitySignals": [],
-      "retrievedAt": "2026-12-02T14:42:38.840Z",
-      "note": "no identity-verified candidate exposed by inspected pages"
+      "outcome": "found",
+      "pageUrl": "https://med.stanford.edu/profiles/khoa-thomas-pham",
+      "imageUrl": "https://med.stanford.edu/services/api/cap/profiles/photocache.59246.jpg",
+      "sourceType": "official_faculty",
+      "confidence": "HIGH",
+      "identitySignals": [
+        "name",
+        "institution",
+        "stored_roster_url"
+      ],
+      "retrievedAt": "2026-12-13T06:13:55.107Z",
+      "note": "recovered from official profile/personal homepage (non-named CDN/og:image), face-checked and visually verified"
     },
     "vp-4297": {
       "name": "William Q. Duong",
@@ -44088,17 +44215,33 @@
     },
     "vp-4320": {
       "name": "Judy Nguyen",
-      "outcome": "not_found",
-      "identitySignals": [],
-      "retrievedAt": "2026-12-02T14:45:20.766Z",
-      "note": "no identity-verified candidate exposed by inspected pages"
+      "outcome": "found",
+      "pageUrl": "https://med.stanford.edu/profiles/judy-nguyen",
+      "imageUrl": "https://med.stanford.edu/services/api/cap/profiles/photocache.138445.jpg",
+      "sourceType": "official_faculty",
+      "confidence": "HIGH",
+      "identitySignals": [
+        "name",
+        "institution",
+        "stored_roster_url"
+      ],
+      "retrievedAt": "2026-12-13T06:13:55.107Z",
+      "note": "recovered from official profile/personal homepage (non-named CDN/og:image), face-checked and visually verified"
     },
     "vp-4321": {
       "name": "Eric Tranvinh",
-      "outcome": "not_found",
-      "identitySignals": [],
-      "retrievedAt": "2026-12-02T14:45:42.135Z",
-      "note": "no identity-verified candidate exposed by inspected pages"
+      "outcome": "found",
+      "pageUrl": "https://med.stanford.edu/profiles/eric-tranvinh",
+      "imageUrl": "https://med.stanford.edu/services/api/cap/profiles/photocache.59392.jpg",
+      "sourceType": "official_faculty",
+      "confidence": "HIGH",
+      "identitySignals": [
+        "name",
+        "institution",
+        "stored_roster_url"
+      ],
+      "retrievedAt": "2026-12-13T06:13:55.107Z",
+      "note": "recovered from official profile/personal homepage (non-named CDN/og:image), face-checked and visually verified"
     },
     "vp-4322": {
       "name": "Nghi C. Nguyen",
@@ -49368,10 +49511,18 @@
     },
     "vp-3767": {
       "name": "Tat Dat To",
-      "outcome": "not_found",
-      "identitySignals": [],
-      "retrievedAt": "2026-12-02T15:40:31.728Z",
-      "note": "no identity-verified candidate exposed by inspected pages"
+      "outcome": "found",
+      "pageUrl": "https://sites.google.com/site/totatdatmath/home",
+      "imageUrl": "https://sites.google.com/sitesv-images-rt/APXyLQdLO9GcrTpOZae48qaq-kjLWZhboyv6WLNLIBXczWgzQpLVw2YQ6fkjkdu8twQBXv8BtTSuo9ZW68zqKOw-QUUcDA3vNUkzok9Kcaor4bK7keoIYp0fd20nu0fG3HXsxioIZeVNj5ua_q3yr31wA21Zt2OZqW5r2ZAYm1dYT7qj10zs6FDfVaj3unVFU56w_D4YgRBwHXWEYSJr=w1280",
+      "sourceType": "personal_homepage",
+      "confidence": "HIGH",
+      "identitySignals": [
+        "name",
+        "institution",
+        "stored_roster_url"
+      ],
+      "retrievedAt": "2026-12-13T06:13:55.107Z",
+      "note": "recovered from official profile/personal homepage (non-named CDN/og:image), face-checked and visually verified"
     },
     "vp-3768": {
       "name": "Jasmine Trang Ha",
