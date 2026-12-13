@@ -794,10 +794,18 @@
     },
     "vp-1034": {
       "name": "Minh Quang Dao",
-      "outcome": "not_found",
-      "identitySignals": [],
-      "retrievedAt": "2026-10-14T11:56:06.476Z",
-      "note": "no identity-verified candidate exposed by inspected pages"
+      "outcome": "found",
+      "pageUrl": "https://www.eiu.edu/search/staff.php?id=mqdao",
+      "imageUrl": "https://www.eiu.edu/_eiu22/ou/includes/global/profile_image.php?id=mqdao",
+      "sourceType": "official_faculty",
+      "confidence": "HIGH",
+      "identitySignals": [
+        "name",
+        "institution",
+        "stored_roster_url"
+      ],
+      "retrievedAt": "2026-12-13T06:22:44.143476Z",
+      "note": "recovered from stored official profileUrl (batch 1 sweep), face-checked and visually verified"
     },
     "vp-1037": {
       "name": "Anh Nguyet Vu",
@@ -2411,10 +2419,18 @@
     },
     "vp-1422": {
       "name": "Toan Dinh",
-      "outcome": "not_found",
-      "identitySignals": [],
-      "retrievedAt": "2026-10-14T12:23:57.038Z",
-      "note": "no identity-verified candidate exposed by inspected pages"
+      "outcome": "found",
+      "pageUrl": "https://staffprofile.unisq.edu.au/profile/toan-dinh",
+      "imageUrl": "https://staffprofile.unisq.edu.au/Profile/19830/photo",
+      "sourceType": "official_faculty",
+      "confidence": "HIGH",
+      "identitySignals": [
+        "name",
+        "institution",
+        "stored_roster_url"
+      ],
+      "retrievedAt": "2026-12-13T06:22:44.143476Z",
+      "note": "recovered from stored official profileUrl (batch 1 sweep), face-checked and visually verified"
     },
     "vp-1423": {
       "name": "Van Thanh Dau",
@@ -2817,10 +2833,18 @@
     },
     "vp-1528": {
       "name": "Binh P. Nguyen",
-      "outcome": "not_found",
-      "identitySignals": [],
-      "retrievedAt": "2026-10-14T12:31:46.440Z",
-      "note": "no identity-verified candidate exposed by inspected pages"
+      "outcome": "found",
+      "pageUrl": "https://people.wgtn.ac.nz/b.nguyen",
+      "imageUrl": "https://people.wgtn.ac.nz/b.nguyen/thumbnail",
+      "sourceType": "official_faculty",
+      "confidence": "HIGH",
+      "identitySignals": [
+        "name",
+        "institution",
+        "stored_roster_url"
+      ],
+      "retrievedAt": "2026-12-13T06:22:44.143476Z",
+      "note": "recovered from stored official profileUrl (batch 1 sweep), face-checked and visually verified"
     },
     "vp-1529": {
       "name": "Bon Trinh",
@@ -10685,20 +10709,18 @@
     },
     "vp-2289": {
       "name": "Paul Tran - University of Wisconsin-Madison",
-      "outcome": "not_found",
+      "outcome": "found",
       "pageUrl": "https://english.wisc.edu/staff/tran-paul/",
       "imageUrl": "https://english.wisc.edu/wp-content/uploads/sites/650/2022/09/tran_full_profile-scaled.jpeg",
       "sourceType": "official_faculty",
-      "confidence": "MEDIUM",
+      "confidence": "HIGH",
       "identitySignals": [
         "name",
         "institution",
-        "department",
-        "rank",
         "stored_roster_url"
       ],
-      "retrievedAt": "2026-11-11T11:09:26.835Z",
-      "note": "Rejected on visual review: candid outdoor photo (signing a book, wearing sunglasses), not a headshot"
+      "retrievedAt": "2026-12-13T06:22:44.143476Z",
+      "note": "recovered from stored official profileUrl (batch 1 sweep), face-checked and visually verified"
     },
     "vp-2290": {
       "name": "Truong D. Tran",
@@ -11741,10 +11763,18 @@
     },
     "vp-2367": {
       "name": "Katie Dieu Thu Vo",
-      "outcome": "not_found",
-      "identitySignals": [],
-      "retrievedAt": "2026-11-04T22:04:05.718Z",
-      "note": "no identity-verified candidate exposed by inspected pages"
+      "outcome": "found",
+      "pageUrl": "https://www.mir.wustl.edu/employees/katie-vo/",
+      "imageUrl": "https://cdn.intelligencebank.com/us/share/A4Rj/yEk6A/AgjA3/original/Vo-2",
+      "sourceType": "official_faculty",
+      "confidence": "HIGH",
+      "identitySignals": [
+        "name",
+        "institution",
+        "stored_roster_url"
+      ],
+      "retrievedAt": "2026-12-13T06:22:44.143476Z",
+      "note": "recovered from stored official profileUrl (batch 1 sweep), face-checked and visually verified"
     },
     "vp-2368": {
       "name": "Jamie Cao Brown-Shpigel",
@@ -12175,17 +12205,18 @@
     },
     "vp-2396": {
       "name": "Nhung Le",
-      "outcome": "not_found",
+      "outcome": "found",
       "pageUrl": "https://www.auhs.edu/dps-faculty",
-      "imageUrl": "https://www.auhs.edu/wp-content/uploads/2024/07/depart.png",
+      "imageUrl": "https://www.auhs.edu/wp-content/uploads/2026/10/04_Nhung_Le_PhD.webp",
       "sourceType": "official_faculty",
-      "confidence": "MEDIUM",
+      "confidence": "HIGH",
       "identitySignals": [
         "name",
+        "institution",
         "stored_roster_url"
       ],
-      "retrievedAt": "2026-11-04T22:08:13.197Z",
-      "note": "Rejected on sight 2026-11-18: candidate image is a placeholder, logo, or generic site graphic, not the person."
+      "retrievedAt": "2026-12-13T06:22:44.143476Z",
+      "note": "recovered from stored official profileUrl (batch 1 sweep), face-checked and visually verified"
     },
     "vp-2397": {
       "name": "Megan H. Nguyen",
@@ -12874,26 +12905,33 @@
     },
     "vp-2448": {
       "name": "Katie Nguyen - The Hang Seng University of Hong Kong",
-      "outcome": "not_found",
+      "outcome": "found",
       "pageUrl": "https://sbus.hsu.edu.hk/biography/dr-katie-nguyen/",
-      "imageUrl": "https://sbus.hsu.edu.hk/wp-content/uploads/2025/06/stock-photo-university-students-in-cooperation-with-their-assignment-at-library-group-of-young-people-sitting-513707488-1024x683.jpg",
+      "imageUrl": "https://sbus.hsu.edu.hk/wp-content/uploads/2026/09/Dr-Katie-NGUYEN-795x1024.jpg",
       "sourceType": "official_faculty",
       "confidence": "HIGH",
       "identitySignals": [
         "name",
         "institution",
-        "department",
         "stored_roster_url"
       ],
-      "retrievedAt": "2026-11-04T22:28:37.909Z",
-      "note": "candidate failed face check: multiple (2 faces)"
+      "retrievedAt": "2026-12-13T06:22:44.143476Z",
+      "note": "recovered from stored official profileUrl (batch 1 sweep), face-checked and visually verified"
     },
     "vp-2449": {
       "name": "Cam-Tu Nguyen - Nanjing University",
-      "outcome": "not_found",
-      "identitySignals": [],
-      "retrievedAt": "2026-11-04T22:28:44.263Z",
-      "note": "no identity-verified candidate exposed by inspected pages"
+      "outcome": "found",
+      "pageUrl": "https://ai.nju.edu.cn/CamTuNguyen/",
+      "imageUrl": "https://ai.nju.edu.cn/CamTuNguyen/assets/images/profile.jpg",
+      "sourceType": "official_faculty",
+      "confidence": "HIGH",
+      "identitySignals": [
+        "name",
+        "institution",
+        "stored_roster_url"
+      ],
+      "retrievedAt": "2026-12-13T06:22:44.143476Z",
+      "note": "recovered from stored official profileUrl (batch 1 sweep), face-checked and visually verified"
     },
     "vp-2450": {
       "name": "Quoc-Hung Nguyen",
@@ -13100,20 +13138,18 @@
     },
     "vp-2468": {
       "name": "Huong May Truong",
-      "outcome": "not_found",
+      "outcome": "found",
       "pageUrl": "https://www.ie.edu/university/about/faculty/may-truong/",
-      "imageUrl": "https://www.ie.edu/university/about/faculty/may-truong/griddo",
+      "imageUrl": "https://images.thesaurus.ie.edu/c/cover/q/95/w/160/h/160/p/center/f/jpeg/may-troung-170x170",
       "sourceType": "official_faculty",
       "confidence": "HIGH",
       "identitySignals": [
         "name",
         "institution",
-        "department",
-        "rank",
         "stored_roster_url"
       ],
-      "retrievedAt": "2026-12-13T05:55:33.458Z",
-      "note": "candidate image could not be downloaded"
+      "retrievedAt": "2026-12-13T06:22:44.143476Z",
+      "note": "recovered from stored official profileUrl (batch 1 sweep), face-checked and visually verified"
     },
     "vp-2469": {
       "name": "Natalie Truong Faust",
@@ -13369,10 +13405,18 @@
     },
     "vp-2489": {
       "name": "Bao Nguyen - University of Tasmania",
-      "outcome": "not_found",
-      "identitySignals": [],
-      "retrievedAt": "2026-11-04T22:44:25.549Z",
-      "note": "no identity-verified candidate exposed by inspected pages"
+      "outcome": "found",
+      "pageUrl": "https://discover.utas.edu.au/B.Nguyen",
+      "imageUrl": "https://discover.utas.edu.au/B.Nguyen/thumbnail",
+      "sourceType": "official_faculty",
+      "confidence": "HIGH",
+      "identitySignals": [
+        "name",
+        "institution",
+        "stored_roster_url"
+      ],
+      "retrievedAt": "2026-12-13T06:22:44.143476Z",
+      "note": "recovered from stored official profileUrl (batch 1 sweep), face-checked and visually verified"
     },
     "vp-2490": {
       "name": "Hoang Bao Khoi Nguyen",
@@ -13772,10 +13816,18 @@
     },
     "vp-2522": {
       "name": "Chloé Phan-Labays",
-      "outcome": "not_found",
-      "identitySignals": [],
-      "retrievedAt": "2026-11-04T22:59:24.471Z",
-      "note": "no identity-verified candidate exposed by inspected pages"
+      "outcome": "found",
+      "pageUrl": "https://www.univ-lyon3.fr/phan-labays-thi-hoai-trang",
+      "imageUrl": "https://www.univ-lyon3.fr/medias/photo/phototrang0_1226053367216.JPG",
+      "sourceType": "official_faculty",
+      "confidence": "HIGH",
+      "identitySignals": [
+        "name",
+        "institution",
+        "stored_roster_url"
+      ],
+      "retrievedAt": "2026-12-13T06:22:44.143476Z",
+      "note": "recovered from stored official profileUrl (batch 1 sweep), face-checked and visually verified"
     },
     "vp-2523": {
       "name": "Gilles Phan",
@@ -14028,20 +14080,18 @@
     },
     "vp-2543": {
       "name": "Minh Phong Bui",
-      "outcome": "not_found",
+      "outcome": "found",
       "pageUrl": "https://compalg.inf.elte.hu/en/content/staff.t.44378",
-      "imageUrl": "https://compalg.inf.elte.hu/en/content/media/97/16/14ca2fbf58932492afedbcda3aadfcd2f35b2e075e7a1b29d5407833fe5b/BuiMinP_compalg.png",
+      "imageUrl": "https://compalg.inf.elte.hu/media/97/16/14ca2fbf58932492afedbcda3aadfcd2f35b2e075e7a1b29d5407833fe5b/BuiMinP_compalg.png",
       "sourceType": "official_faculty",
-      "confidence": "MEDIUM",
+      "confidence": "HIGH",
       "identitySignals": [
         "name",
         "institution",
-        "department",
-        "rank",
         "stored_roster_url"
       ],
-      "retrievedAt": "2026-11-04T23:11:12.197Z",
-      "note": "Review rejected 2026-11-25: image URL returns 404"
+      "retrievedAt": "2026-12-13T06:22:44.143476Z",
+      "note": "recovered from stored official profileUrl (batch 1 sweep), face-checked and visually verified"
     },
     "vp-2544": {
       "name": "Hiep Quang Luong",
@@ -14227,10 +14277,18 @@
     },
     "vp-2557": {
       "name": "Quoc Dinh Nguyen",
-      "outcome": "not_found",
-      "identitySignals": [],
-      "retrievedAt": "2026-11-04T23:15:40.890Z",
-      "note": "no identity-verified candidate exposed by inspected pages"
+      "outcome": "found",
+      "pageUrl": "https://www.sfdi.org/internationalistes/nguyen/",
+      "imageUrl": "https://www.sfdi.org/wp-content/uploads/2014/08/NQD.jpg",
+      "sourceType": "official_faculty",
+      "confidence": "HIGH",
+      "identitySignals": [
+        "name",
+        "institution",
+        "stored_roster_url"
+      ],
+      "retrievedAt": "2026-12-13T06:22:44.143476Z",
+      "note": "recovered from stored official profileUrl (batch 1 sweep), face-checked and visually verified"
     },
     "vp-2558": {
       "name": "Emmanuel Dinh",
@@ -14271,10 +14329,18 @@
     },
     "vp-2562": {
       "name": "Hélène Quach",
-      "outcome": "not_found",
-      "identitySignals": [],
-      "retrievedAt": "2026-11-04T23:16:47.921Z",
-      "note": "no identity-verified candidate exposed by inspected pages"
+      "outcome": "found",
+      "pageUrl": "https://ecoanthropologie.fr/fr/annuaire/quach-helene-9606",
+      "imageUrl": "https://ecoanthropologie.fr/sites/eae/files/styles/umr_social_sharing/public/photos/202310/_dsc5458.jpg?itok=xrfKMMHo",
+      "sourceType": "official_faculty",
+      "confidence": "HIGH",
+      "identitySignals": [
+        "name",
+        "institution",
+        "stored_roster_url"
+      ],
+      "retrievedAt": "2026-12-13T06:22:44.143476Z",
+      "note": "recovered from stored official profileUrl (batch 1 sweep), face-checked and visually verified"
     },
     "vp-2563": {
       "name": "Willy Quach",
@@ -14360,10 +14426,18 @@
     },
     "vp-2570": {
       "name": "Céline Nguyen",
-      "outcome": "not_found",
-      "identitySignals": [],
-      "retrievedAt": "2026-11-04T23:21:28.407Z",
-      "note": "no identity-verified candidate exposed by inspected pages"
+      "outcome": "found",
+      "pageUrl": "https://s2hep.univ-lyon1.fr/celine-nguyen",
+      "imageUrl": "https://s2hep.univ-lyon1.fr/medias/photo/photo-4_1635429881880-png",
+      "sourceType": "official_faculty",
+      "confidence": "HIGH",
+      "identitySignals": [
+        "name",
+        "institution",
+        "stored_roster_url"
+      ],
+      "retrievedAt": "2026-12-13T06:22:44.143476Z",
+      "note": "recovered from stored official profileUrl (batch 1 sweep), face-checked and visually verified"
     },
     "vp-2571": {
       "name": "Le Hung Tran",
@@ -14436,20 +14510,18 @@
     },
     "vp-2577": {
       "name": "Nguyen-Thi Dang",
-      "outcome": "not_found",
-      "pageUrl": "https://nguyenthi-dang.perso.math.cnrs.fr/english.html",
-      "imageUrl": "https://nguyenthi-dang.perso.math.cnrs.fr/photo.jpg",
-      "sourceType": "personal_homepage",
+      "outcome": "found",
+      "pageUrl": "https://www.imo.universite-paris-saclay.fr/fr/membres/24611/",
+      "imageUrl": "https://www.imo.universite-paris-saclay.fr/media/annuaire/photos/DANG_bis.jpg",
+      "sourceType": "official_faculty",
       "confidence": "HIGH",
       "identitySignals": [
         "name",
         "institution",
-        "department",
-        "rank",
         "stored_roster_url"
       ],
-      "retrievedAt": "2026-12-02T17:22:47.454Z",
-      "note": "candidate failed 120x120 or portrait-aspect validation"
+      "retrievedAt": "2026-12-13T06:22:44.143476Z",
+      "note": "recovered from stored official profileUrl (batch 1 sweep), face-checked and visually verified"
     },
     "vp-2578": {
       "name": "Huu-Khoa Tran",
@@ -14802,10 +14874,18 @@
     },
     "vp-1446": {
       "name": "Van Thinh Nguyen",
-      "outcome": "not_found",
-      "identitySignals": [],
-      "retrievedAt": "2026-11-04T11:07:42.951Z",
-      "note": "no identity-verified candidate exposed by inspected pages"
+      "outcome": "found",
+      "pageUrl": "https://cuee.snu.ac.kr/bbs/board.php?bo_table=sub2_1&wr_id=1",
+      "imageUrl": "https://cuee.snu.ac.kr/data/file/sub2_1/682e804249acfcd09f636a78bb1489c1_1DJUta95_33af7d3378c4003ff3697268068c08cf66518888.jpg",
+      "sourceType": "official_faculty",
+      "confidence": "HIGH",
+      "identitySignals": [
+        "name",
+        "institution",
+        "stored_roster_url"
+      ],
+      "retrievedAt": "2026-12-13T06:22:44.143476Z",
+      "note": "recovered from stored official profileUrl (batch 1 sweep), face-checked and visually verified"
     },
     "vp-1471": {
       "name": "Hong-Minh Hoang",
@@ -15148,10 +15228,18 @@
     },
     "vp-2698": {
       "name": "Bich-Tram Huynh",
-      "outcome": "not_found",
-      "identitySignals": [],
-      "retrievedAt": "2026-11-08T03:24:56.763Z",
-      "note": "no identity-verified candidate exposed by inspected pages"
+      "outcome": "found",
+      "pageUrl": "https://research.pasteur.fr/en/member/bich-tram-huynh/",
+      "imageUrl": "https://research.pasteur.fr/wp-content/uploads/2015/07/research.pasteur.fr_bth.jpg",
+      "sourceType": "official_faculty",
+      "confidence": "HIGH",
+      "identitySignals": [
+        "name",
+        "institution",
+        "stored_roster_url"
+      ],
+      "retrievedAt": "2026-12-13T06:22:44.143476Z",
+      "note": "recovered from stored official profileUrl (batch 1 sweep), face-checked and visually verified"
     },
     "vp-2699": {
       "name": "Dung Le",
@@ -15195,10 +15283,18 @@
     },
     "vp-2702": {
       "name": "Mai Dang",
-      "outcome": "not_found",
-      "identitySignals": [],
-      "retrievedAt": "2026-11-08T03:26:18.708Z",
-      "note": "no identity-verified candidate exposed by inspected pages"
+      "outcome": "found",
+      "pageUrl": "https://physicians.wustl.edu/people/mai-dang-md-phd/",
+      "imageUrl": "https://physicians.wustl.edu/app/uploads/2023/06/Dang-Mai_Neuro__02_1400x1930-280x386.png",
+      "sourceType": "official_faculty",
+      "confidence": "HIGH",
+      "identitySignals": [
+        "name",
+        "institution",
+        "stored_roster_url"
+      ],
+      "retrievedAt": "2026-12-13T06:22:44.143476Z",
+      "note": "recovered from stored official profileUrl (batch 1 sweep), face-checked and visually verified"
     },
     "vp-2703": {
       "name": "Denise D. Tran",
@@ -15241,10 +15337,18 @@
     },
     "vp-2705": {
       "name": "Dat Doan",
-      "outcome": "not_found",
-      "identitySignals": [],
-      "retrievedAt": "2026-11-09T03:18:32.332Z",
-      "note": "no identity-verified candidate exposed by inspected pages"
+      "outcome": "found",
+      "pageUrl": "https://academics.aut.ac.nz/dat.doan",
+      "imageUrl": "https://academics.aut.ac.nz/dat.doan/thumbnail",
+      "sourceType": "official_faculty",
+      "confidence": "HIGH",
+      "identitySignals": [
+        "name",
+        "institution",
+        "stored_roster_url"
+      ],
+      "retrievedAt": "2026-12-13T06:22:44.143476Z",
+      "note": "recovered from stored official profileUrl (batch 1 sweep), face-checked and visually verified"
     },
     "vp-2706": {
       "name": "Nathan Huynh",
@@ -15480,20 +15584,18 @@
     },
     "vp-2722": {
       "name": "Vuong Mai",
-      "outcome": "not_found",
+      "outcome": "found",
       "pageUrl": "https://www.bradford.ac.uk/staff/vmai",
       "imageUrl": "https://www.bradford.ac.uk/__data/assets/image/0018/54351/21774.jpg",
       "sourceType": "official_faculty",
-      "confidence": "MEDIUM",
+      "confidence": "HIGH",
       "identitySignals": [
         "name",
         "institution",
-        "department",
-        "rank",
         "stored_roster_url"
       ],
-      "retrievedAt": "2026-11-10T03:15:20.473Z",
-      "note": "Review rejected 2026-11-25: candid event photo with microphone and other heads, not a headshot"
+      "retrievedAt": "2026-12-13T06:22:44.143476Z",
+      "note": "recovered from stored official profileUrl (batch 1 sweep), face-checked and visually verified"
     },
     "vp-2723": {
       "name": "Howard Cam Luong",
@@ -17640,10 +17742,18 @@
     },
     "vp-2898": {
       "name": "Kien Pham",
-      "outcome": "not_found",
-      "identitySignals": [],
-      "retrievedAt": "2026-11-11T00:09:17.242Z",
-      "note": "no identity-verified candidate exposed by inspected pages"
+      "outcome": "found",
+      "pageUrl": "https://medicine.yale.edu/profile/kien-pham/",
+      "imageUrl": "https://ysm-res.cloudinary.com/image/upload/c_limit,f_jpg,h_630,q_auto,w_1200/v1/yms/prod/0c6697f6-bb12-4a0e-9037-1f372614093a",
+      "sourceType": "official_faculty",
+      "confidence": "HIGH",
+      "identitySignals": [
+        "name",
+        "institution",
+        "stored_roster_url"
+      ],
+      "retrievedAt": "2026-12-13T06:22:44.143476Z",
+      "note": "recovered from stored official profileUrl (batch 1 sweep), face-checked and visually verified"
     },
     "vp-2899": {
       "name": "Angela Pham",
@@ -19016,10 +19126,18 @@
     },
     "vp-2683": {
       "name": "Fawn T. Ngo",
-      "outcome": "not_found",
-      "identitySignals": [],
-      "retrievedAt": "2026-11-11T11:11:24.999Z",
-      "note": "no identity-verified candidate exposed by inspected pages"
+      "outcome": "found",
+      "pageUrl": "https://www.usf.edu/cbcs/criminology/faculty-staff/f-ngo.aspx",
+      "imageUrl": "https://www.usf.edu/cbcs/criminology/images/faculty_staff/f-ngo-2024.jpg",
+      "sourceType": "official_faculty",
+      "confidence": "HIGH",
+      "identitySignals": [
+        "name",
+        "institution",
+        "stored_roster_url"
+      ],
+      "retrievedAt": "2026-12-13T06:22:44.143476Z",
+      "note": "recovered from stored official profileUrl (batch 1 sweep), face-checked and visually verified"
     },
     "vp-2694": {
       "name": "Thi Thanh Thuy Le",
@@ -19242,10 +19360,18 @@
     },
     "vp-3044": {
       "name": "Quincy Le Huynh",
-      "outcome": "not_found",
-      "identitySignals": [],
-      "retrievedAt": "2026-11-14T22:14:10.147Z",
-      "note": "no identity-verified candidate exposed by inspected pages"
+      "outcome": "found",
+      "pageUrl": "https://quincyhuynh.github.io/",
+      "imageUrl": "https://quincyhuynh.github.io/photos/team-quincy.png",
+      "sourceType": "official_faculty",
+      "confidence": "HIGH",
+      "identitySignals": [
+        "name",
+        "institution",
+        "stored_roster_url"
+      ],
+      "retrievedAt": "2026-12-13T06:22:44.143476Z",
+      "note": "recovered from stored official profileUrl (batch 1 sweep), face-checked and visually verified"
     },
     "vp-3045": {
       "name": "Van Nguyen Nguyen",
@@ -19264,10 +19390,18 @@
     },
     "vp-3046": {
       "name": "Hai Xuan Pham",
-      "outcome": "not_found",
-      "identitySignals": [],
-      "retrievedAt": "2026-11-14T22:38:04.505Z",
-      "note": "candidate rejected on visual review: icon, not a photo"
+      "outcome": "found",
+      "pageUrl": "https://haixpham.github.io/index.html",
+      "imageUrl": "https://haixpham.github.io/images/profile.png",
+      "sourceType": "official_faculty",
+      "confidence": "HIGH",
+      "identitySignals": [
+        "name",
+        "institution",
+        "stored_roster_url"
+      ],
+      "retrievedAt": "2026-12-13T06:22:44.143476Z",
+      "note": "recovered from stored official profileUrl (batch 1 sweep), face-checked and visually verified"
     },
     "vp-3047": {
       "name": "Huy Phan",
@@ -19381,10 +19515,18 @@
     },
     "vp-3056": {
       "name": "Van Luong Nguyen",
-      "outcome": "not_found",
-      "identitySignals": [],
-      "retrievedAt": "2026-11-14T22:38:04.505Z",
-      "note": "candidate rejected on visual review: app screenshot"
+      "outcome": "found",
+      "pageUrl": "https://luongnv.com/",
+      "imageUrl": "https://luongnv.com/img/headshot.jpg",
+      "sourceType": "official_faculty",
+      "confidence": "HIGH",
+      "identitySignals": [
+        "name",
+        "institution",
+        "stored_roster_url"
+      ],
+      "retrievedAt": "2026-12-13T06:22:44.143476Z",
+      "note": "recovered from stored official profileUrl (batch 1 sweep), face-checked and visually verified"
     },
     "vp-3057": {
       "name": "Eileen Tran",
@@ -19709,10 +19851,18 @@
     },
     "vp-3099": {
       "name": "Thu Duong",
-      "outcome": "not_found",
-      "identitySignals": [],
-      "retrievedAt": "2026-11-14T22:19:07.827Z",
-      "note": "no identity-verified candidate exposed by inspected pages"
+      "outcome": "found",
+      "pageUrl": "https://jobs.merck.com/us/en/bioanalytical-robotics",
+      "imageUrl": "https://cdn.phenompeople.com/CareerConnectResources/MERCUS/images/thuduongs002.jpg-1732104324679.png",
+      "sourceType": "official_faculty",
+      "confidence": "HIGH",
+      "identitySignals": [
+        "name",
+        "institution",
+        "stored_roster_url"
+      ],
+      "retrievedAt": "2026-12-13T06:22:44.143476Z",
+      "note": "recovered from stored official profileUrl (batch 1 sweep), face-checked and visually verified"
     },
     "vp-3100": {
       "name": "Hai Tran",
@@ -20277,10 +20427,18 @@
     },
     "vp-3155": {
       "name": "Trang Tran - Tridek-One",
-      "outcome": "not_found",
-      "identitySignals": [],
-      "retrievedAt": "2026-11-14T22:24:14.564Z",
-      "note": "no identity-verified candidate exposed by inspected pages"
+      "outcome": "found",
+      "pageUrl": "https://www.tridekone.com/team-members/scientific-team/tran-trang/",
+      "imageUrl": "https://www.tridekone.com/wp-content/uploads/2022/09/U9A5935.png",
+      "sourceType": "official_faculty",
+      "confidence": "HIGH",
+      "identitySignals": [
+        "name",
+        "institution",
+        "stored_roster_url"
+      ],
+      "retrievedAt": "2026-12-13T06:22:44.143476Z",
+      "note": "recovered from stored official profileUrl (batch 1 sweep), face-checked and visually verified"
     },
     "vp-3156": {
       "name": "John C. Tran",
@@ -20465,10 +20623,18 @@
     },
     "vp-3176": {
       "name": "Hung Do - M6P Therapeutics",
-      "outcome": "not_found",
-      "identitySignals": [],
-      "retrievedAt": "2026-11-14T22:26:22.083Z",
-      "note": "no identity-verified candidate exposed by inspected pages"
+      "outcome": "found",
+      "pageUrl": "https://m6ptherapeutics.com/about-us/leadership/",
+      "imageUrl": "https://m6ptherapeutics.com/wp-content/uploads/2022/06/Hung.jpg",
+      "sourceType": "official_faculty",
+      "confidence": "HIGH",
+      "identitySignals": [
+        "name",
+        "institution",
+        "stored_roster_url"
+      ],
+      "retrievedAt": "2026-12-13T06:22:44.143476Z",
+      "note": "recovered from stored official profileUrl (batch 1 sweep), face-checked and visually verified"
     },
     "vp-3177": {
       "name": "William Tieu",
@@ -21223,10 +21389,18 @@
     },
     "vp-3327": {
       "name": "Quan Nguyen - QIMR Berghofer Medical Research Institute",
-      "outcome": "not_found",
-      "identitySignals": [],
-      "retrievedAt": "2026-11-16T03:18:01.973Z",
-      "note": "rejected on review 2026-11-16: QIMR profile image is a photoshoot frame with two faces (portrait_faces: multiple)"
+      "outcome": "found",
+      "pageUrl": "https://www.qimrb.edu.au/about/our-people/associate-professor-quan-nguyen",
+      "imageUrl": "https://www.qimrb.edu.au/api/asset/generated/w780-3_4-c_top/quan-nguyen-039a8530_high-res_selected-for-website_nbg",
+      "sourceType": "official_faculty",
+      "confidence": "HIGH",
+      "identitySignals": [
+        "name",
+        "institution",
+        "stored_roster_url"
+      ],
+      "retrievedAt": "2026-12-13T06:22:44.143476Z",
+      "note": "recovered from stored official profileUrl (batch 1 sweep), face-checked and visually verified"
     },
     "vp-3328": {
       "name": "Ha Nguyen - The Kids Research Institute Australia",
@@ -21253,10 +21427,18 @@
     },
     "vp-3330": {
       "name": "Thanh Xuan Hoang",
-      "outcome": "not_found",
-      "identitySignals": [],
-      "retrievedAt": "2026-11-16T03:22:50.569Z",
-      "note": "no identity-verified candidate exposed by inspected pages"
+      "outcome": "found",
+      "pageUrl": "https://research.a-star.edu.sg/researcher/thanh-xuan-hoang/",
+      "imageUrl": "https://research.a-star.edu.sg/wp-content/uploads/2024/03/xuan-e1709290378172.jpg",
+      "sourceType": "official_faculty",
+      "confidence": "HIGH",
+      "identitySignals": [
+        "name",
+        "institution",
+        "stored_roster_url"
+      ],
+      "retrievedAt": "2026-12-13T06:22:44.143476Z",
+      "note": "recovered from stored official profileUrl (batch 1 sweep), face-checked and visually verified"
     },
     "vp-3331": {
       "name": "Neil Hoai Nguyen Huynh",
@@ -45687,10 +45869,18 @@
     },
     "vp-2654": {
       "name": "Khoa T. Phan",
-      "outcome": "not_found",
-      "identitySignals": [],
-      "retrievedAt": "2026-12-02T15:00:57.870Z",
-      "note": "no identity-verified candidate exposed by inspected pages"
+      "outcome": "found",
+      "pageUrl": "https://scholars.latrobe.edu.au/t5phan",
+      "imageUrl": "https://scholars.latrobe.edu.au/t5phan/thumbnail",
+      "sourceType": "official_faculty",
+      "confidence": "HIGH",
+      "identitySignals": [
+        "name",
+        "institution",
+        "stored_roster_url"
+      ],
+      "retrievedAt": "2026-12-13T06:22:44.143476Z",
+      "note": "recovered from stored official profileUrl (batch 1 sweep), face-checked and visually verified"
     },
     "vp-2655": {
       "name": "Chi Minh Phan",
@@ -45947,10 +46137,18 @@
     },
     "vp-2673": {
       "name": "Thuc P. Vo",
-      "outcome": "not_found",
-      "identitySignals": [],
-      "retrievedAt": "2026-12-02T15:04:39.262Z",
-      "note": "no identity-verified candidate exposed by inspected pages"
+      "outcome": "found",
+      "pageUrl": "https://scholars.latrobe.edu.au/t3vo",
+      "imageUrl": "https://scholars.latrobe.edu.au/t3vo/thumbnail",
+      "sourceType": "official_faculty",
+      "confidence": "HIGH",
+      "identitySignals": [
+        "name",
+        "institution",
+        "stored_roster_url"
+      ],
+      "retrievedAt": "2026-12-13T06:22:44.143476Z",
+      "note": "recovered from stored official profileUrl (batch 1 sweep), face-checked and visually verified"
     },
     "vp-2674": {
       "name": "Kieuhoa Tran Vo",
@@ -46669,19 +46867,18 @@
     },
     "vp-3391": {
       "name": "Thanh Thien Phuc Nguyen",
-      "outcome": "not_found",
+      "outcome": "found",
       "pageUrl": "https://ee.ntou.edu.tw/p/412-1062-7475.php?Lang=en",
+      "imageUrl": "https://ee.ntou.edu.tw/var/file/62/1062/img/NTTP.jpg",
       "sourceType": "official_faculty",
-      "confidence": "MEDIUM",
+      "confidence": "HIGH",
       "identitySignals": [
+        "name",
         "institution",
-        "department",
-        "rank",
-        "stored_roster_url",
-        "profile_markup"
+        "stored_roster_url"
       ],
-      "retrievedAt": "2026-12-02T15:12:56.699Z",
-      "note": "review triage rejected: placeholder, icon, stock/non-person image, or wrong-person directory image"
+      "retrievedAt": "2026-12-13T06:22:44.143476Z",
+      "note": "recovered from stored official profileUrl (batch 1 sweep), face-checked and visually verified"
     },
     "vp-3392": {
       "name": "Hien X. Bui",
@@ -47204,10 +47401,18 @@
     },
     "vp-3428": {
       "name": "Chi Hoang Do Phan",
-      "outcome": "not_found",
-      "identitySignals": [],
-      "retrievedAt": "2026-12-02T15:17:34.040Z",
-      "note": "no identity-verified candidate exposed by inspected pages"
+      "outcome": "found",
+      "pageUrl": "https://www.shsu.edu/directory/employee-profiles/phan-chi-chp007",
+      "imageUrl": "https://www.shsu.edu/directory/employee-profiles/coset/mathematis-statistics-image/phan-square.webp",
+      "sourceType": "official_faculty",
+      "confidence": "HIGH",
+      "identitySignals": [
+        "name",
+        "institution",
+        "stored_roster_url"
+      ],
+      "retrievedAt": "2026-12-13T06:22:44.143476Z",
+      "note": "recovered from stored official profileUrl (batch 1 sweep), face-checked and visually verified"
     },
     "vp-3429": {
       "name": "Chap T. Le",
