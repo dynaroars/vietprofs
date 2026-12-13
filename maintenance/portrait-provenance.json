@@ -52701,6 +52701,269 @@
       "identitySignals": [],
       "retrievedAt": "2026-12-12T05:32:12.676Z",
       "note": "links 2026-12-12: fetcher MEDIUM candidate rejected by eye (ciml-portrait-pierremilpied: Pierre Milpied, another CIML member); no photo of him on CIML pages"
+    },
+    "vp-5652": {
+      "name": "Ha Hoang - University of Tasmania",
+      "outcome": "not_found",
+      "identitySignals": [],
+      "retrievedAt": "2026-12-13T03:21:06.791Z",
+      "note": "no identity-verified candidate exposed by inspected pages"
+    },
+    "vp-5653": {
+      "name": "Hung Nguyen - University of Tasmania",
+      "outcome": "not_found",
+      "identitySignals": [],
+      "retrievedAt": "2026-12-13T03:21:09.148Z",
+      "note": "no identity-verified candidate exposed by inspected pages"
+    },
+    "vp-5654": {
+      "name": "Brandon Tran",
+      "outcome": "found",
+      "pageUrl": "https://news.fullcoll.edu/48-fullerton-college-professors-achieve-tenure/",
+      "imageUrl": "https://news.fullcoll.edu/wp-content/uploads/2020/06/TranBrandon.jpg",
+      "sourceType": "official_faculty",
+      "confidence": "HIGH",
+      "identitySignals": [
+        "name",
+        "institution",
+        "department",
+        "stored_roster_url"
+      ],
+      "retrievedAt": "2026-12-13T03:22:23.969Z",
+      "note": "MEDIUM candidate stored after visual review"
+    },
+    "vp-5655": {
+      "name": "Kara Pham",
+      "outcome": "not_found",
+      "pageUrl": "https://news.fullcoll.edu/fc-welcomes-more-than-40-new-faculty/",
+      "sourceType": "official_faculty",
+      "identitySignals": [
+        "institution",
+        "department",
+        "stored_roster_url",
+        "profile_markup"
+      ],
+      "retrievedAt": "2026-12-13T03:21:17.176Z",
+      "note": "audit 2026-12-13: rejected by eye: fetcher candidate AFC05015-125x125.jpeg is a campus building, not a person"
+    },
+    "vp-5656": {
+      "name": "Minh Quoc Bui",
+      "outcome": "found",
+      "pageUrl": "https://math.fullcoll.edu/faculty/",
+      "imageUrl": "https://math.fullcoll.edu/wp-content/uploads/sites/66/2020/03/Bui-Minh.gif",
+      "sourceType": "official_faculty",
+      "confidence": "HIGH",
+      "identitySignals": [
+        "name",
+        "institution",
+        "department",
+        "stored_roster_url"
+      ],
+      "retrievedAt": "2026-12-13T03:22:24.581Z",
+      "note": "MEDIUM candidate stored after visual review"
+    },
+    "vp-5657": {
+      "name": "Greg Nguyen",
+      "outcome": "not_found",
+      "identitySignals": [],
+      "retrievedAt": "2026-12-13T03:21:26.661Z",
+      "note": "no identity-verified candidate exposed by inspected pages"
+    },
+    "vp-5658": {
+      "name": "Dao Vo",
+      "outcome": "found",
+      "pageUrl": "https://news.fullcoll.edu/22-new-faculty-join-fullerton-college/",
+      "imageUrl": "https://news.fullcoll.edu/wp-content/uploads/2017/09/Vo-Dao.jpg",
+      "sourceType": "official_faculty",
+      "confidence": "HIGH",
+      "identitySignals": [
+        "name",
+        "institution",
+        "department",
+        "stored_roster_url"
+      ],
+      "retrievedAt": "2026-12-13T03:22:25.385Z",
+      "note": "MEDIUM candidate stored after visual review"
+    },
+    "vp-5659": {
+      "name": "Stephanie Tran - Cypress College",
+      "outcome": "found",
+      "pageUrl": "https://www.cypresscollege.edu/faculty-roster/stephanie-tran/",
+      "imageUrl": "https://www.cypresscollege.edu/wp-content/uploads/Page_Featured-Image_Faculty-Profile_Stephanie-Tran-1536x2048.jpeg",
+      "sourceType": "official_faculty",
+      "confidence": "HIGH",
+      "identitySignals": [
+        "name",
+        "institution",
+        "department",
+        "rank",
+        "stored_roster_url"
+      ],
+      "retrievedAt": "2026-12-13T03:22:26.231Z",
+      "note": "MEDIUM candidate stored after visual review"
+    },
+    "vp-5660": {
+      "name": "Kelly Nguyen - Cypress College",
+      "outcome": "not_found",
+      "identitySignals": [],
+      "retrievedAt": "2026-12-13T03:21:30.723Z",
+      "note": "no identity-verified candidate exposed by inspected pages"
+    },
+    "vp-5661": {
+      "name": "Hoa Tran",
+      "outcome": "not_found",
+      "identitySignals": [],
+      "retrievedAt": "2026-12-13T03:21:31.925Z",
+      "note": "no identity-verified candidate exposed by inspected pages"
+    },
+    "vp-5662": {
+      "name": "Orchid Nguyen",
+      "outcome": "not_found",
+      "identitySignals": [],
+      "retrievedAt": "2026-12-13T03:21:32.612Z",
+      "note": "no identity-verified candidate exposed by inspected pages"
+    },
+    "vp-5663": {
+      "name": "Haley Nguyen",
+      "outcome": "not_found",
+      "identitySignals": [],
+      "retrievedAt": "2026-12-13T03:21:34.189Z",
+      "note": "no identity-verified candidate exposed by inspected pages"
+    },
+    "vp-5664": {
+      "name": "Alissa Duong",
+      "outcome": "not_found",
+      "identitySignals": [],
+      "retrievedAt": "2026-12-13T03:21:35.242Z",
+      "note": "no identity-verified candidate exposed by inspected pages"
+    },
+    "vp-5665": {
+      "name": "BaoChi Nguyen",
+      "outcome": "found",
+      "pageUrl": "https://www.mtsac.edu/profiles/bnguyen56.html",
+      "imageUrl": "https://www.mtsac.edu/math/images/NguyenBaochi.jpg",
+      "sourceType": "official_faculty",
+      "confidence": "HIGH",
+      "identitySignals": [
+        "name",
+        "institution",
+        "department",
+        "rank",
+        "stored_roster_url"
+      ],
+      "retrievedAt": "2026-12-13T03:22:26.613Z",
+      "note": "MEDIUM candidate stored after visual review"
+    },
+    "vp-5666": {
+      "name": "Hoang-Quyen Nguyen",
+      "outcome": "not_found",
+      "identitySignals": [],
+      "retrievedAt": "2026-12-13T03:21:39.557Z",
+      "note": "no identity-verified candidate exposed by inspected pages"
+    },
+    "vp-5667": {
+      "name": "Loni Nguyen",
+      "outcome": "not_found",
+      "identitySignals": [],
+      "retrievedAt": "2026-12-13T03:21:41.706Z",
+      "note": "no identity-verified candidate exposed by inspected pages"
+    },
+    "vp-5668": {
+      "name": "Thang Nguyen - Mt. San Antonio College",
+      "outcome": "not_found",
+      "pageUrl": "https://www.mtsac.edu/profiles/tnguyen433.html",
+      "sourceType": "official_faculty",
+      "identitySignals": [
+        "name",
+        "institution",
+        "department",
+        "rank",
+        "stored_roster_url"
+      ],
+      "retrievedAt": "2026-12-13T03:21:43.854Z",
+      "note": "audit 2026-12-13: rejected by eye: fetcher candidate is the Mt. SAC location map"
+    },
+    "vp-5669": {
+      "name": "Thuy Vi Pham",
+      "outcome": "not_found",
+      "identitySignals": [],
+      "retrievedAt": "2026-12-13T03:21:45.635Z",
+      "note": "no identity-verified candidate exposed by inspected pages"
+    },
+    "vp-5670": {
+      "name": "Frank Tran",
+      "outcome": "not_found",
+      "pageUrl": "https://www.mtsac.edu/profiles/ftran.html",
+      "sourceType": "official_faculty",
+      "identitySignals": [
+        "name",
+        "institution",
+        "department",
+        "rank",
+        "stored_roster_url"
+      ],
+      "retrievedAt": "2026-12-13T03:21:48.286Z",
+      "note": "audit 2026-12-13: rejected by eye: TranFrank.jpg is a small, distant figure at a desk in a cluttered office; not a usable headshot"
+    },
+    "vp-5671": {
+      "name": "Tuan Vo",
+      "outcome": "found",
+      "pageUrl": "https://www.mtsac.edu/profiles/tvo.html",
+      "imageUrl": "https://www.mtsac.edu/math/faculty/images/VoTuan.jpg",
+      "sourceType": "official_faculty",
+      "confidence": "HIGH",
+      "identitySignals": [
+        "name",
+        "institution",
+        "department",
+        "rank",
+        "stored_roster_url"
+      ],
+      "retrievedAt": "2026-12-13T03:22:27.467Z",
+      "note": "MEDIUM candidate stored after visual review"
+    },
+    "vp-5672": {
+      "name": "Benjamin Vu - Mt. San Antonio College",
+      "outcome": "not_found",
+      "pageUrl": "https://www.mtsac.edu/profiles/bvu8.html",
+      "sourceType": "official_faculty",
+      "identitySignals": [
+        "name",
+        "institution",
+        "department",
+        "rank",
+        "stored_roster_url"
+      ],
+      "retrievedAt": "2026-12-13T03:21:52.553Z",
+      "note": "audit 2026-12-13: rejected by eye: fetcher candidate is the Mt. SAC location map"
+    },
+    "vp-5673": {
+      "name": "Sean Nguyen",
+      "outcome": "not_found",
+      "identitySignals": [],
+      "retrievedAt": "2026-12-13T03:21:54.304Z",
+      "note": "no identity-verified candidate exposed by inspected pages"
+    },
+    "vp-5674": {
+      "name": "Danny Vo",
+      "outcome": "not_found",
+      "identitySignals": [],
+      "retrievedAt": "2026-12-13T03:21:54.597Z",
+      "note": "no identity-verified candidate exposed by inspected pages"
+    },
+    "vp-5675": {
+      "name": "Trinh Tran - City College of San Francisco",
+      "outcome": "not_found",
+      "identitySignals": [],
+      "retrievedAt": "2026-12-13T03:21:54.864Z",
+      "note": "no identity-verified candidate exposed by inspected pages"
+    },
+    "vp-5676": {
+      "name": "Phong D. Pham",
+      "outcome": "not_found",
+      "identitySignals": [],
+      "retrievedAt": "2026-12-13T03:21:55.741Z",
+      "note": "no identity-verified candidate exposed by inspected pages"
     }
   }
 }
