@@ -52964,6 +52964,117 @@
       "identitySignals": [],
       "retrievedAt": "2026-12-13T03:21:55.741Z",
       "note": "no identity-verified candidate exposed by inspected pages"
+    },
+    "vp-5494": {
+      "name": "Anh Le - Cedars-Sinai Medical Center",
+      "outcome": "found",
+      "pageUrl": "https://researchers.cedars-sinai.edu/Anh.Le",
+      "imageUrl": "https://researchers.cedars-sinai.edu/Anh.Le/thumbnail",
+      "sourceType": "official_faculty",
+      "confidence": "HIGH",
+      "identitySignals": [
+        "name",
+        "institution",
+        "department",
+        "rank",
+        "stored_roster_url"
+      ],
+      "retrievedAt": "2026-12-13T05:32:50.764Z"
+    },
+    "vp-5495": {
+      "name": "Dylan Nguyen",
+      "outcome": "not_found",
+      "identitySignals": [],
+      "retrievedAt": "2026-12-13T05:32:56.074Z",
+      "note": "no identity-verified candidate exposed by inspected pages"
+    },
+    "vp-5496": {
+      "name": "Teresa X. Nguyen",
+      "outcome": "found",
+      "pageUrl": "https://www.goldenwestcollege.edu/esl/meet-our-faculty/index.html",
+      "imageUrl": "https://www.goldenwestcollege.edu/Links/images/academic-senate/ipd/teresa-nguyen.jpg",
+      "sourceType": "official_faculty",
+      "confidence": "HIGH",
+      "identitySignals": [
+        "name",
+        "institution",
+        "department",
+        "stored_roster_url"
+      ],
+      "retrievedAt": "2026-12-13T05:33:03.566Z"
+    },
+    "vp-5604": {
+      "name": "Sylvia Doan",
+      "outcome": "not_found",
+      "identitySignals": [],
+      "retrievedAt": "2026-12-13T05:33:05.097Z",
+      "note": "no identity-verified candidate exposed by inspected pages"
+    },
+    "vp-5605": {
+      "name": "David K. Do",
+      "outcome": "not_found",
+      "identitySignals": [],
+      "retrievedAt": "2026-12-13T05:33:14.134Z",
+      "note": "no identity-verified candidate exposed by inspected pages"
+    },
+    "vp-5618": {
+      "name": "Huong Le-Dao",
+      "outcome": "not_found",
+      "identitySignals": [],
+      "retrievedAt": "2026-12-13T05:33:24.508Z",
+      "note": "no identity-verified candidate exposed by inspected pages"
+    },
+    "vp-5645": {
+      "name": "Calvin-Khang Ta",
+      "outcome": "found",
+      "pageUrl": "https://scholar.google.com/citations?user=uuOml7gAAAAJ&hl=en",
+      "imageUrl": "https://scholar.googleusercontent.com/citations?view_op=medium_photo&user=uuOml7gAAAAJ&citpid=1",
+      "sourceType": "scholar_profile",
+      "confidence": "HIGH",
+      "identitySignals": [
+        "name",
+        "stored_roster_url",
+        "scholar_profile",
+        "institution"
+      ],
+      "retrievedAt": "2026-12-13T05:33:37.945Z"
+    },
+    "vp-5647": {
+      "name": "Tung-Long Vuong",
+      "outcome": "needs_review",
+      "pageUrl": "https://orcid.org/0000-0002-4745-2579",
+      "imageUrl": "https://orcid.org/assets/vectors/profile-not-verified.svg",
+      "sourceType": "official_faculty",
+      "confidence": "MEDIUM",
+      "identitySignals": [
+        "stored_roster_url",
+        "profile_markup"
+      ],
+      "retrievedAt": "2026-12-13T05:33:53.533Z",
+      "note": "candidate requires visual review before acceptance"
+    },
+    "vp-5648": {
+      "name": "Anh L. Tran",
+      "outcome": "found",
+      "pageUrl": "https://www.bayes.citystgeorges.ac.uk/faculties-and-research/experts/anh-tran",
+      "imageUrl": "https://www.bayes.citystgeorges.ac.uk/__data/assets/image/0007/977191/Anh-Tran-500px.jpg",
+      "sourceType": "official_faculty",
+      "confidence": "HIGH",
+      "identitySignals": [
+        "name",
+        "institution",
+        "department",
+        "rank",
+        "stored_roster_url"
+      ],
+      "retrievedAt": "2026-12-13T05:33:58.400Z"
+    },
+    "vp-5649": {
+      "name": "Thien T. Nguyen",
+      "outcome": "not_found",
+      "identitySignals": [],
+      "retrievedAt": "2026-12-13T05:34:18.875Z",
+      "note": "no identity-verified candidate exposed by inspected pages"
     }
   }
 }
