@@ -1247,10 +1247,18 @@
     },
     "vp-1196": {
       "name": "Long Tien Truong",
-      "outcome": "not_found",
-      "identitySignals": [],
-      "retrievedAt": "2026-10-14T12:00:26.940Z",
-      "note": "no identity-verified candidate exposed by inspected pages"
+      "outcome": "found",
+      "pageUrl": "https://scholar.google.com/citations?user=CwWh5JEAAAAJ&hl=en",
+      "imageUrl": "https://scholar.googleusercontent.com/citations?view_op=medium_photo&user=CwWh5JEAAAAJ&citpid=1",
+      "sourceType": "scholar_profile",
+      "confidence": "HIGH",
+      "identitySignals": [
+        "name",
+        "stored_roster_url",
+        "scholar_profile",
+        "institution"
+      ],
+      "retrievedAt": "2026-12-12T05:31:15.175Z"
     },
     "vp-1198": {
       "name": "Lam Thi Mai Huynh",
@@ -1286,10 +1294,20 @@
     },
     "vp-1201": {
       "name": "Huong Thanh Bui",
-      "outcome": "not_found",
-      "identitySignals": [],
-      "retrievedAt": "2026-10-14T12:00:50.200Z",
-      "note": "no identity-verified candidate exposed by inspected pages"
+      "outcome": "needs_review",
+      "pageUrl": "https://researcher.apu.ac.jp/apuhp/KgApp?Language=2&resId=S001538",
+      "imageUrl": "https://researcher.apu.ac.jp/apuhp/KgApp?fname=pymdegeyiggyogoiyoyoyesyso.png",
+      "sourceType": "official_faculty",
+      "confidence": "MEDIUM",
+      "identitySignals": [
+        "institution",
+        "department",
+        "rank",
+        "stored_roster_url",
+        "profile_markup"
+      ],
+      "retrievedAt": "2026-12-12T05:31:31.581Z",
+      "note": "candidate requires visual review before acceptance"
     },
     "vp-1202": {
       "name": "Anh Van Vo",
@@ -1311,23 +1329,47 @@
     "vp-1203": {
       "name": "Anh-Huy Phan",
       "outcome": "not_found",
-      "identitySignals": [],
-      "retrievedAt": "2026-11-14T22:51:52.980Z",
-      "note": "candidate rejected on visual review: photo of another person (Artem Abakumov)"
+      "pageUrl": "https://www.skoltech.ru/en/persons/an-khuey-fan",
+      "imageUrl": "https://www.skoltech.ru/en/persons/s_320x320/https://back.skoltech.ru/storage/app/media/phan-anh-huy.jpg",
+      "sourceType": "official_faculty",
+      "confidence": "HIGH",
+      "identitySignals": [
+        "name",
+        "institution",
+        "stored_roster_url"
+      ],
+      "retrievedAt": "2026-12-12T05:31:34.627Z",
+      "note": "candidate image could not be downloaded"
     },
     "vp-1205": {
       "name": "Tao Pham Dinh",
-      "outcome": "not_found",
-      "identitySignals": [],
-      "retrievedAt": "2026-11-01T17:26:21.817Z",
-      "note": "no identity-verified candidate exposed by inspected pages"
+      "outcome": "found",
+      "pageUrl": "https://scholar.google.com/citations?user=9IGkmdgAAAAJ&hl=en",
+      "imageUrl": "https://scholar.googleusercontent.com/citations?view_op=medium_photo&user=9IGkmdgAAAAJ&citpid=4",
+      "sourceType": "scholar_profile",
+      "confidence": "HIGH",
+      "identitySignals": [
+        "name",
+        "stored_roster_url",
+        "scholar_profile",
+        "institution"
+      ],
+      "retrievedAt": "2026-12-12T05:31:42.755Z"
     },
     "vp-1206": {
       "name": "Tuan Kim Vu",
-      "outcome": "not_found",
-      "identitySignals": [],
-      "retrievedAt": "2026-10-14T12:01:37.338Z",
-      "note": "no identity-verified candidate exposed by inspected pages"
+      "outcome": "found",
+      "pageUrl": "https://scholar.google.com/citations?user=66Vr6dsAAAAJ&hl=en",
+      "imageUrl": "https://scholar.googleusercontent.com/citations?view_op=medium_photo&user=66Vr6dsAAAAJ&citpid=1",
+      "sourceType": "scholar_profile",
+      "confidence": "HIGH",
+      "identitySignals": [
+        "name",
+        "stored_roster_url",
+        "scholar_profile",
+        "institution"
+      ],
+      "retrievedAt": "2026-12-12T05:31:58.477Z"
     },
     "vp-1207": {
       "name": "The Anh Bui",
@@ -1393,15 +1435,23 @@
       "name": "Hoai-Nam Truong",
       "outcome": "not_found",
       "identitySignals": [],
-      "retrievedAt": "2026-10-14T12:02:13.950Z",
+      "retrievedAt": "2026-12-12T05:32:19.740Z",
       "note": "no identity-verified candidate exposed by inspected pages"
     },
     "vp-1218": {
       "name": "Bao-Lam Huynh",
-      "outcome": "not_found",
-      "identitySignals": [],
-      "retrievedAt": "2026-10-14T12:02:34.158Z",
-      "note": "no identity-verified candidate exposed by inspected pages"
+      "outcome": "found",
+      "pageUrl": "https://scholar.google.com/citations?user=T4f7kT4AAAAJ&hl=en",
+      "imageUrl": "https://scholar.googleusercontent.com/citations?view_op=medium_photo&user=T4f7kT4AAAAJ&citpid=1",
+      "sourceType": "scholar_profile",
+      "confidence": "HIGH",
+      "identitySignals": [
+        "name",
+        "stored_roster_url",
+        "scholar_profile",
+        "institution"
+      ],
+      "retrievedAt": "2026-12-12T05:32:36.948Z"
     },
     "vp-1220": {
       "name": "Anh-Vu Vo",
@@ -52643,6 +52693,14 @@
       "identitySignals": [],
       "retrievedAt": "2026-12-12T03:21:32.067Z",
       "note": "no identity-verified candidate exposed by inspected pages"
+    },
+    "vp-1213": {
+      "name": "Thien-Phong Vu Manh",
+      "outcome": "not_found",
+      "pageUrl": "https://ciml.univ-mrs.fr/en/team/cellules-dendritiques-et-defense-antivirale/",
+      "identitySignals": [],
+      "retrievedAt": "2026-12-12T05:32:12.676Z",
+      "note": "links 2026-12-12: fetcher MEDIUM candidate rejected by eye (ciml-portrait-pierremilpied: Pierre Milpied, another CIML member); no photo of him on CIML pages"
     }
   }
 }
