@@ -455,6 +455,17 @@ institution and no `phdAdvisors`, CS and STEM first, skipping ids checked recent
    can leave the catalog public. Use only the published metadata in that case. A combined
    advisor or committee chair label is ambiguous. Look for an explicit doctoral role in
    another source.
+   For UC [eScholarship](https://help.escholarship.org/support/solutions/articles/9000147730-escholarship-api/),
+   use the public `https://escholarship.org/uc/item/<id>` permalink as `source`. The checker
+   reads the matching item through the public API. Verify the author's identity, doctoral
+   program, thesis title and campus. A UC electronic thesis (ETD) can be a master's thesis.
+   Check the abstract for a statement that this work is a dissertation. If it offers no
+   such statement, supply `degreeSource`, an HTTPS link to a CV, title page or university
+   record identifying the author and exact doctoral dissertation title. For `quote` use all
+   the role and name pairs in catalog order, for example `ADVISOR Lee, Jane ADVISOR Park, Ann`.
+   Supply `Jane Lee` and `Ann Park` as the display names. Keep initials and accents. The checker
+   verifies the author, campus, year, doctoral evidence and complete list. Space consecutive
+   runs to respect the [two requests per minute limit](https://help.escholarship.org/support/solutions/articles/9000223035-about-escholarship-apis).
    For a DSpace record, open the single archived item at
    `https://<university-repository>/server/api/core/items/<uuid>`. Check the author, topic,
    doctoral program, degree and year. A search response may mix several authors and degrees.
