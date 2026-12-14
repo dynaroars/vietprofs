@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-14T05:08:08.134Z",
+  "updatedAt": "2026-12-14T05:45:19.133Z",
   "relationships": [
     {
       "id": "rel-coauthor-vp-0015-vp-0018",
@@ -9994,6 +9994,705 @@
         }
       ],
       "verifiedAt": "2026-12-14T05:08:08.134Z",
+      "direct": false,
+      "notes": ""
+    },
+    {
+      "id": "rel-coauthor-vp-3063-vp-3276",
+      "type": "coauthor",
+      "sourceId": "vp-3063",
+      "targetId": "vp-3276",
+      "sources": [
+        "https://aclanthology.org/2025.trl-1.5/",
+        "https://aclanthology.org/2025.naacl-long.620/",
+        "https://aclanthology.org/2025.naacl-industry.64/",
+        "https://aclanthology.org/P19-3009/",
+        "https://duyvuleo.github.io/publications.html",
+        "https://science.fpt.edu.vn/FETC25/Keynote",
+        "https://duyvuleo.github.io/"
+      ],
+      "evidence": "The Oracle Digital Assistant paper uses Vu Cong Duy Hoang. His publication list gives Cong Duy Vu Hoang for the same paper. The SQLong and Distill-C author lists and the CodeLLMs paper name both researchers at Oracle. Duong’s conference biography identifies his Oracle AI group in Australia.",
+      "works": [
+        {
+          "identifier": "doi:10.18653/v1/2025.trl-1.5",
+          "title": "SQLong: Enhanced NL2SQL for Longer Contexts with LLMs",
+          "date": "2025-07",
+          "url": "https://aclanthology.org/2025.trl-1.5/"
+        },
+        {
+          "identifier": "doi:10.18653/v1/2025.naacl-long.620",
+          "title": "Mastering the Craft of Data Synthesis for CodeLLMs",
+          "date": "2025-04",
+          "url": "https://aclanthology.org/2025.naacl-long.620/"
+        },
+        {
+          "identifier": "doi:10.18653/v1/2025.naacl-industry.64",
+          "title": "Distill-C: Enhanced NL2SQL via Distilled Customization with LLMs",
+          "date": "2025-04",
+          "url": "https://aclanthology.org/2025.naacl-industry.64/"
+        },
+        {
+          "identifier": "doi:10.18653/v1/P19-3009",
+          "title": "An adaptable task-oriented dialog system for stand-alone embedded devices",
+          "date": "2019-07",
+          "url": "https://aclanthology.org/P19-3009/"
+        }
+      ],
+      "verifiedAt": "2026-12-14T05:45:19.133Z",
+      "direct": false,
+      "notes": ""
+    },
+    {
+      "id": "rel-coauthor-vp-3063-vp-3277",
+      "type": "coauthor",
+      "sourceId": "vp-3063",
+      "targetId": "vp-3277",
+      "sources": [
+        "https://aclanthology.org/2025.trl-1.5/",
+        "https://aclanthology.org/2025.naacl-long.620/",
+        "https://duyvuleo.github.io/publications.html",
+        "https://science.fpt.edu.vn/FETC25/Keynote",
+        "https://science.psu.edu/stat/alumni/members"
+      ],
+      "evidence": "The SQLong repository names Duy Quang Vu. The Oracle PDF uses Duy Vu and lists the separate Thanh Tien Vu. Penn State identifies Duy Vu as an Oracle conversational AI researcher. The CodeLLMs paper repeats the Oracle team, including Long Duong, whose conference biography names the Oracle AI group.",
+      "works": [
+        {
+          "identifier": "doi:10.18653/v1/2025.trl-1.5",
+          "title": "SQLong: Enhanced NL2SQL for Longer Contexts with LLMs",
+          "date": "2025-07",
+          "url": "https://aclanthology.org/2025.trl-1.5/"
+        },
+        {
+          "identifier": "doi:10.18653/v1/2025.naacl-long.620",
+          "title": "Mastering the Craft of Data Synthesis for CodeLLMs",
+          "date": "2025-04",
+          "url": "https://aclanthology.org/2025.naacl-long.620/"
+        }
+      ],
+      "verifiedAt": "2026-12-14T05:45:19.133Z",
+      "direct": false,
+      "notes": ""
+    },
+    {
+      "id": "rel-coauthor-vp-3276-vp-3277",
+      "type": "coauthor",
+      "sourceId": "vp-3276",
+      "targetId": "vp-3277",
+      "sources": [
+        "https://aclanthology.org/2025.trl-1.5/",
+        "https://aclanthology.org/2025.naacl-long.620/",
+        "https://duyvuleo.github.io/publications.html",
+        "https://duyvuleo.github.io/",
+        "https://science.psu.edu/stat/alumni/members"
+      ],
+      "evidence": "The SQLong repository names Duy Quang Vu. The Oracle PDF uses Duy Vu and lists the separate Thanh Tien Vu. Penn State identifies Duy Vu as an Oracle conversational AI researcher. The CodeLLMs paper repeats the Oracle team, including Cong Duy Vu Hoang, who lists both papers on his site.",
+      "works": [
+        {
+          "identifier": "doi:10.18653/v1/2025.trl-1.5",
+          "title": "SQLong: Enhanced NL2SQL for Longer Contexts with LLMs",
+          "date": "2025-07",
+          "url": "https://aclanthology.org/2025.trl-1.5/"
+        },
+        {
+          "identifier": "doi:10.18653/v1/2025.naacl-long.620",
+          "title": "Mastering the Craft of Data Synthesis for CodeLLMs",
+          "date": "2025-04",
+          "url": "https://aclanthology.org/2025.naacl-long.620/"
+        }
+      ],
+      "verifiedAt": "2026-12-14T05:45:19.133Z",
+      "direct": false,
+      "notes": ""
+    },
+    {
+      "id": "rel-patent-coinventor-vp-3063-vp-3275",
+      "type": "patent-coinventor",
+      "sourceId": "vp-3063",
+      "targetId": "vp-3275",
+      "sources": [
+        "https://patentsgazette.uspto.gov/week38/OG/html/1550-4/US12743418-20260922.html",
+        "https://duyvuleo.github.io/publications.html",
+        "https://science.fpt.edu.vn/FETC25/Keynote",
+        "https://daiquocnguyen.github.io/",
+        "https://aclanthology.org/P19-3009/",
+        "https://patents.google.com/patent/US11574636B2/en",
+        "https://patents.google.com/patent/US12743418B2/en",
+        "https://patents.google.com/patent/US12694019B1/en"
+      ],
+      "evidence": "Long Duong’s Oracle Digital Assistant paper and US 11,574,636 name the same ten contributors, including Thanh Long Duong on the patent. Dai Quoc Nguyen identifies his Oracle applied science role. The SQLong team recurs on the two grants. The USPTO Gazette names both on Oracle’s NL2SQL grant. Each counted US grant lists both as inventors and has a distinct patent and application number.",
+      "works": [
+        {
+          "identifier": "us:12743418",
+          "title": "In-context learning for NL2SQL with pattern based retrieval",
+          "date": "2026-09-22",
+          "url": "https://patents.google.com/patent/US12743418B2/en"
+        },
+        {
+          "identifier": "us:12694019",
+          "title": "Form conversion using preference alignment training",
+          "date": "2026-07-28",
+          "url": "https://patents.google.com/patent/US12694019B1/en"
+        }
+      ],
+      "verifiedAt": "2026-12-14T05:45:19.133Z",
+      "direct": false,
+      "notes": ""
+    },
+    {
+      "id": "rel-patent-coinventor-vp-3063-vp-3276",
+      "type": "patent-coinventor",
+      "sourceId": "vp-3063",
+      "targetId": "vp-3276",
+      "sources": [
+        "https://patentsgazette.uspto.gov/week38/OG/html/1550-4/US12743418-20260922.html",
+        "https://duyvuleo.github.io/publications.html",
+        "https://science.fpt.edu.vn/FETC25/Keynote",
+        "https://duyvuleo.github.io/",
+        "https://aclanthology.org/P19-3009/",
+        "https://patents.google.com/patent/US11574636B2/en",
+        "https://patents.google.com/patent/US12801598B2/en",
+        "https://patents.google.com/patent/US12775613B2/en",
+        "https://patents.google.com/patent/US12762119B2/en",
+        "https://patents.google.com/patent/US12743418B2/en",
+        "https://patents.google.com/patent/US12699692B2/en",
+        "https://patents.google.com/patent/US12694019B1/en",
+        "https://patents.google.com/patent/US12664159B2/en",
+        "https://patents.google.com/patent/US12608373B2/en",
+        "https://patents.google.com/patent/US12602617B2/en",
+        "https://patents.google.com/patent/US12602545B2/en",
+        "https://patents.google.com/patent/US12579137B2/en",
+        "https://patents.google.com/patent/US12573380B2/en",
+        "https://patents.google.com/patent/US12572852B2/en",
+        "https://patents.google.com/patent/US12572755B2/en",
+        "https://patents.google.com/patent/US12566921B2/en",
+        "https://patents.google.com/patent/US12554929B2/en",
+        "https://patents.google.com/patent/US12541672B2/en",
+        "https://patents.google.com/patent/US12530349B2/en",
+        "https://patents.google.com/patent/US12518098B2/en",
+        "https://patents.google.com/patent/US12518129B2/en",
+        "https://patents.google.com/patent/US12512091B2/en",
+        "https://patents.google.com/patent/US12511492B2/en",
+        "https://patents.google.com/patent/US12475325B2/en",
+        "https://patents.google.com/patent/US12430330B2/en",
+        "https://patents.google.com/patent/US12430329B2/en",
+        "https://patents.google.com/patent/US12412034B2/en",
+        "https://patents.google.com/patent/US12405975B2/en",
+        "https://patents.google.com/patent/US12361219B2/en",
+        "https://patents.google.com/patent/US12307336B2/en",
+        "https://patents.google.com/patent/US12299402B2/en",
+        "https://patents.google.com/patent/US12288550B2/en",
+        "https://patents.google.com/patent/US12210842B2/en",
+        "https://patents.google.com/patent/US12210830B2/en",
+        "https://patents.google.com/patent/US12153885B2/en",
+        "https://patents.google.com/patent/US12019994B2/en",
+        "https://patents.google.com/patent/US12014146B2/en",
+        "https://patents.google.com/patent/US11972220B2/en",
+        "https://patents.google.com/patent/US11763092B2/en"
+      ],
+      "evidence": "Long Duong’s Oracle Digital Assistant paper and US 11,574,636 name the same ten contributors, including Thanh Long Duong on the patent. Cong Duy Vu Hoang’s personal site identifies his Oracle role and links his publications and patent portfolio, including the earlier Vu Cong Duy Hoang name order. The USPTO Gazette names both on Oracle’s NL2SQL grant. Each counted US grant lists both as inventors and has a distinct patent and application number.",
+      "works": [
+        {
+          "identifier": "us:12801598",
+          "title": "Execution and semantic error correction capabilities for natural language to logical form model",
+          "date": "2026-11-17",
+          "url": "https://patents.google.com/patent/US12801598B2/en"
+        },
+        {
+          "identifier": "us:12775613",
+          "title": "SQL fixit—automated generation of fine-tuning data using LLMS",
+          "date": "2026-10-27",
+          "url": "https://patents.google.com/patent/US12775613B2/en"
+        },
+        {
+          "identifier": "us:12762119",
+          "title": "System and method of selective fine-tuning for custom training of a natural language to logical form model",
+          "date": "2026-10-13",
+          "url": "https://patents.google.com/patent/US12762119B2/en"
+        },
+        {
+          "identifier": "us:12743418",
+          "title": "In-context learning for NL2SQL with pattern based retrieval",
+          "date": "2026-09-22",
+          "url": "https://patents.google.com/patent/US12743418B2/en"
+        },
+        {
+          "identifier": "us:12699692",
+          "title": "Techniques for efficient encoding in neural semantic parsing systems",
+          "date": "2026-08-04",
+          "url": "https://patents.google.com/patent/US12699692B2/en"
+        },
+        {
+          "identifier": "us:12694019",
+          "title": "Form conversion using preference alignment training",
+          "date": "2026-07-28",
+          "url": "https://patents.google.com/patent/US12694019B1/en"
+        },
+        {
+          "identifier": "us:12664159",
+          "title": "Techniques for transforming natural language conversation into a visualization representation",
+          "date": "2026-06-23",
+          "url": "https://patents.google.com/patent/US12664159B2/en"
+        },
+        {
+          "identifier": "us:12608373",
+          "title": "Detecting out-of-domain, out-of-scope, and confusion-span (OOCS) input for a natural language to logical form model",
+          "date": "2026-04-21",
+          "url": "https://patents.google.com/patent/US12608373B2/en"
+        },
+        {
+          "identifier": "us:12602617",
+          "title": "Data manufacturing frameworks for synthesizing synthetic training data to facilitate training a natural language to logical form model",
+          "date": "2026-04-14",
+          "url": "https://patents.google.com/patent/US12602617B2/en"
+        },
+        {
+          "identifier": "us:12602545",
+          "title": "Wide and deep network for language detection using hash embeddings",
+          "date": "2026-04-14",
+          "url": "https://patents.google.com/patent/US12602545B2/en"
+        },
+        {
+          "identifier": "us:12579137",
+          "title": "Output interpretation for a meaning representation language system",
+          "date": "2026-03-17",
+          "url": "https://patents.google.com/patent/US12579137B2/en"
+        },
+        {
+          "identifier": "us:12573380",
+          "title": "Transforming natural language to a logical form",
+          "date": "2026-03-10",
+          "url": "https://patents.google.com/patent/US12573380B2/en"
+        },
+        {
+          "identifier": "us:12572852",
+          "title": "Lexical dropout for natural language processing",
+          "date": "2026-03-10",
+          "url": "https://patents.google.com/patent/US12572852B2/en"
+        },
+        {
+          "identifier": "us:12572755",
+          "title": "System and method for augmenting training data for natural language to meaning representation language systems",
+          "date": "2026-03-10",
+          "url": "https://patents.google.com/patent/US12572755B2/en"
+        },
+        {
+          "identifier": "us:12566921",
+          "title": "Gazetteer integration for neural named entity recognition",
+          "date": "2026-03-03",
+          "url": "https://patents.google.com/patent/US12566921B2/en"
+        },
+        {
+          "identifier": "us:12554929",
+          "title": "Techniques for using named entity recognition to resolve entity expression in transforming natural language to a meaning representation language",
+          "date": "2026-02-17",
+          "url": "https://patents.google.com/patent/US12554929B2/en"
+        },
+        {
+          "identifier": "us:12541672",
+          "title": "Addressing catastrophic forgetting and over-generalization while training a natural language to a meaning representation language system",
+          "date": "2026-02-03",
+          "url": "https://patents.google.com/patent/US12541672B2/en"
+        },
+        {
+          "identifier": "us:12530349",
+          "title": "Techniques for augmenting training data for aggregation and sorting database operations in a natural language to database query system",
+          "date": "2026-01-20",
+          "url": "https://patents.google.com/patent/US12530349B2/en"
+        },
+        {
+          "identifier": "us:12518098",
+          "title": "Fusion of word embeddings and word scores for text classification",
+          "date": "2026-01-06",
+          "url": "https://patents.google.com/patent/US12518098B2/en"
+        },
+        {
+          "identifier": "us:12518129",
+          "title": "Method and system for over-prediction in neural networks",
+          "date": "2026-01-06",
+          "url": "https://patents.google.com/patent/US12518129B2/en"
+        },
+        {
+          "identifier": "us:12512091",
+          "title": "Fine-tuning multi-head network from a single transformer layer of pre-trained language model",
+          "date": "2025-12-30",
+          "url": "https://patents.google.com/patent/US12512091B2/en"
+        },
+        {
+          "identifier": "us:12511492",
+          "title": "Enhanced logits for natural language processing",
+          "date": "2025-12-30",
+          "url": "https://patents.google.com/patent/US12511492B2/en"
+        },
+        {
+          "identifier": "us:12475325",
+          "title": "Model robustness on operators and triggering keywords in natural language to a meaning representation language system",
+          "date": "2025-11-18",
+          "url": "https://patents.google.com/patent/US12475325B2/en"
+        },
+        {
+          "identifier": "us:12430330",
+          "title": "Calibrating confidence scores of a machine learning model trained as a natural language interface",
+          "date": "2025-09-30",
+          "url": "https://patents.google.com/patent/US12430330B2/en"
+        },
+        {
+          "identifier": "us:12430329",
+          "title": "Transforming natural language to structured query language based on multi- task learning and joint training",
+          "date": "2025-09-30",
+          "url": "https://patents.google.com/patent/US12430329B2/en"
+        },
+        {
+          "identifier": "us:12412034",
+          "title": "Transforming natural language to structured query language based on scalable search and content-based schema linking",
+          "date": "2025-09-09",
+          "url": "https://patents.google.com/patent/US12412034B2/en"
+        },
+        {
+          "identifier": "us:12405975",
+          "title": "Method and system for constraint based hyperparameter tuning",
+          "date": "2025-09-02",
+          "url": "https://patents.google.com/patent/US12405975B2/en"
+        },
+        {
+          "identifier": "us:12361219",
+          "title": "Context tag integration with named entity recognition models",
+          "date": "2025-07-15",
+          "url": "https://patents.google.com/patent/US12361219B2/en"
+        },
+        {
+          "identifier": "us:12307336",
+          "title": "Data manufacturing frameworks for synthesizing synthetic training data to facilitate training a natural language to logical form model",
+          "date": "2025-05-20",
+          "url": "https://patents.google.com/patent/US12307336B2/en"
+        },
+        {
+          "identifier": "us:12299402",
+          "title": "Techniques for out-of-domain (OOD) detection",
+          "date": "2025-05-13",
+          "url": "https://patents.google.com/patent/US12299402B2/en"
+        },
+        {
+          "identifier": "us:12288550",
+          "title": "Framework for focused training of language models and techniques for end-to-end hypertuning of the framework",
+          "date": "2025-04-29",
+          "url": "https://patents.google.com/patent/US12288550B2/en"
+        },
+        {
+          "identifier": "us:12210842",
+          "title": "Distance-based logit value for natural language processing",
+          "date": "2025-01-28",
+          "url": "https://patents.google.com/patent/US12210842B2/en"
+        },
+        {
+          "identifier": "us:12210830",
+          "title": "System and techniques for handling long text for pre-trained language models",
+          "date": "2025-01-28",
+          "url": "https://patents.google.com/patent/US12210830B2/en"
+        },
+        {
+          "identifier": "us:12153885",
+          "title": "Multi-feature balancing for natural language processors",
+          "date": "2024-11-26",
+          "url": "https://patents.google.com/patent/US12153885B2/en"
+        },
+        {
+          "identifier": "us:12019994",
+          "title": "Distance-based logit value for natural language processing",
+          "date": "2024-06-25",
+          "url": "https://patents.google.com/patent/US12019994B2/en"
+        },
+        {
+          "identifier": "us:12014146",
+          "title": "Techniques for out-of-domain (OOD) detection",
+          "date": "2024-06-18",
+          "url": "https://patents.google.com/patent/US12014146B2/en"
+        },
+        {
+          "identifier": "us:11972220",
+          "title": "Enhanced logits for natural language processing",
+          "date": "2024-04-30",
+          "url": "https://patents.google.com/patent/US11972220B2/en"
+        },
+        {
+          "identifier": "us:11763092",
+          "title": "Techniques for out-of-domain (OOD) detection",
+          "date": "2023-09-19",
+          "url": "https://patents.google.com/patent/US11763092B2/en"
+        },
+        {
+          "identifier": "us:11574636",
+          "title": "Task-oriented dialog suitable for a standalone device",
+          "date": "2023-02-07",
+          "url": "https://patents.google.com/patent/US11574636B2/en"
+        }
+      ],
+      "verifiedAt": "2026-12-14T05:45:19.133Z",
+      "direct": false,
+      "notes": ""
+    },
+    {
+      "id": "rel-patent-coinventor-vp-3063-vp-3277",
+      "type": "patent-coinventor",
+      "sourceId": "vp-3063",
+      "targetId": "vp-3277",
+      "sources": [
+        "https://patentsgazette.uspto.gov/week38/OG/html/1550-4/US12743418-20260922.html",
+        "https://duyvuleo.github.io/publications.html",
+        "https://science.fpt.edu.vn/FETC25/Keynote",
+        "https://science.psu.edu/stat/alumni/members",
+        "https://aclanthology.org/P19-3009/",
+        "https://patents.google.com/patent/US11574636B2/en",
+        "https://aclanthology.org/2025.trl-1.5/",
+        "https://patents.google.com/patent/US12801598B2/en",
+        "https://patents.google.com/patent/US12743418B2/en",
+        "https://patents.google.com/patent/US12694019B1/en",
+        "https://patents.google.com/patent/US12632786B2/en",
+        "https://patents.google.com/patent/US12602545B2/en",
+        "https://patents.google.com/patent/US12554934B2/en",
+        "https://patents.google.com/patent/US12530545B2/en",
+        "https://patents.google.com/patent/US12518098B2/en",
+        "https://patents.google.com/patent/US12361219B2/en",
+        "https://patents.google.com/patent/US12299402B2/en",
+        "https://patents.google.com/patent/US12288550B2/en",
+        "https://patents.google.com/patent/US12014146B2/en",
+        "https://patents.google.com/patent/US11763092B2/en"
+      ],
+      "evidence": "Long Duong’s Oracle Digital Assistant paper and US 11,574,636 name the same ten contributors, including Thanh Long Duong on the patent. Penn State lists Duy Vu at Oracle in conversational AI. The SQLong record gives Duy Quang Vu, and the Oracle byline uses Duy Vu, separately from Thanh Tien Vu. The USPTO Gazette names both on Oracle’s NL2SQL grant. Each counted US grant lists both as inventors and has a distinct patent and application number.",
+      "works": [
+        {
+          "identifier": "us:12801598",
+          "title": "Execution and semantic error correction capabilities for natural language to logical form model",
+          "date": "2026-11-17",
+          "url": "https://patents.google.com/patent/US12801598B2/en"
+        },
+        {
+          "identifier": "us:12743418",
+          "title": "In-context learning for NL2SQL with pattern based retrieval",
+          "date": "2026-09-22",
+          "url": "https://patents.google.com/patent/US12743418B2/en"
+        },
+        {
+          "identifier": "us:12694019",
+          "title": "Form conversion using preference alignment training",
+          "date": "2026-07-28",
+          "url": "https://patents.google.com/patent/US12694019B1/en"
+        },
+        {
+          "identifier": "us:12632786",
+          "title": "Named entity bias detection and mitigation techniques for sentence sentiment analysis",
+          "date": "2026-05-19",
+          "url": "https://patents.google.com/patent/US12632786B2/en"
+        },
+        {
+          "identifier": "us:12602545",
+          "title": "Wide and deep network for language detection using hash embeddings",
+          "date": "2026-04-14",
+          "url": "https://patents.google.com/patent/US12602545B2/en"
+        },
+        {
+          "identifier": "us:12554934",
+          "title": "Multi-task model with context masking",
+          "date": "2026-02-17",
+          "url": "https://patents.google.com/patent/US12554934B2/en"
+        },
+        {
+          "identifier": "us:12530545",
+          "title": "Data augmentation and batch balancing for training multi-lingual model",
+          "date": "2026-01-20",
+          "url": "https://patents.google.com/patent/US12530545B2/en"
+        },
+        {
+          "identifier": "us:12518098",
+          "title": "Fusion of word embeddings and word scores for text classification",
+          "date": "2026-01-06",
+          "url": "https://patents.google.com/patent/US12518098B2/en"
+        },
+        {
+          "identifier": "us:12361219",
+          "title": "Context tag integration with named entity recognition models",
+          "date": "2025-07-15",
+          "url": "https://patents.google.com/patent/US12361219B2/en"
+        },
+        {
+          "identifier": "us:12299402",
+          "title": "Techniques for out-of-domain (OOD) detection",
+          "date": "2025-05-13",
+          "url": "https://patents.google.com/patent/US12299402B2/en"
+        },
+        {
+          "identifier": "us:12288550",
+          "title": "Framework for focused training of language models and techniques for end-to-end hypertuning of the framework",
+          "date": "2025-04-29",
+          "url": "https://patents.google.com/patent/US12288550B2/en"
+        },
+        {
+          "identifier": "us:12014146",
+          "title": "Techniques for out-of-domain (OOD) detection",
+          "date": "2024-06-18",
+          "url": "https://patents.google.com/patent/US12014146B2/en"
+        },
+        {
+          "identifier": "us:11763092",
+          "title": "Techniques for out-of-domain (OOD) detection",
+          "date": "2023-09-19",
+          "url": "https://patents.google.com/patent/US11763092B2/en"
+        }
+      ],
+      "verifiedAt": "2026-12-14T05:45:19.133Z",
+      "direct": false,
+      "notes": ""
+    },
+    {
+      "id": "rel-patent-coinventor-vp-3275-vp-3276",
+      "type": "patent-coinventor",
+      "sourceId": "vp-3275",
+      "targetId": "vp-3276",
+      "sources": [
+        "https://patentsgazette.uspto.gov/week38/OG/html/1550-4/US12743418-20260922.html",
+        "https://duyvuleo.github.io/publications.html",
+        "https://daiquocnguyen.github.io/",
+        "https://duyvuleo.github.io/",
+        "https://patents.google.com/patent/US12743418B2/en",
+        "https://patents.google.com/patent/US12694019B1/en"
+      ],
+      "evidence": "Dai Quoc Nguyen identifies his Oracle applied science role. The SQLong team recurs on the two grants. Cong Duy Vu Hoang’s personal site identifies his Oracle role and links his publications and patent portfolio, including the earlier Vu Cong Duy Hoang name order. The USPTO Gazette names both on Oracle’s NL2SQL grant. Each counted US grant lists both as inventors and has a distinct patent and application number.",
+      "works": [
+        {
+          "identifier": "us:12743418",
+          "title": "In-context learning for NL2SQL with pattern based retrieval",
+          "date": "2026-09-22",
+          "url": "https://patents.google.com/patent/US12743418B2/en"
+        },
+        {
+          "identifier": "us:12694019",
+          "title": "Form conversion using preference alignment training",
+          "date": "2026-07-28",
+          "url": "https://patents.google.com/patent/US12694019B1/en"
+        }
+      ],
+      "verifiedAt": "2026-12-14T05:45:19.133Z",
+      "direct": false,
+      "notes": ""
+    },
+    {
+      "id": "rel-patent-coinventor-vp-3275-vp-3277",
+      "type": "patent-coinventor",
+      "sourceId": "vp-3275",
+      "targetId": "vp-3277",
+      "sources": [
+        "https://patentsgazette.uspto.gov/week38/OG/html/1550-4/US12743418-20260922.html",
+        "https://duyvuleo.github.io/publications.html",
+        "https://daiquocnguyen.github.io/",
+        "https://science.psu.edu/stat/alumni/members",
+        "https://aclanthology.org/2025.trl-1.5/",
+        "https://patents.google.com/patent/US12743418B2/en",
+        "https://patents.google.com/patent/US12694019B1/en"
+      ],
+      "evidence": "Dai Quoc Nguyen identifies his Oracle applied science role. The SQLong team recurs on the two grants. Penn State lists Duy Vu at Oracle in conversational AI. The SQLong record gives Duy Quang Vu, and the Oracle byline uses Duy Vu, separately from Thanh Tien Vu. The USPTO Gazette names both on Oracle’s NL2SQL grant. Each counted US grant lists both as inventors and has a distinct patent and application number.",
+      "works": [
+        {
+          "identifier": "us:12743418",
+          "title": "In-context learning for NL2SQL with pattern based retrieval",
+          "date": "2026-09-22",
+          "url": "https://patents.google.com/patent/US12743418B2/en"
+        },
+        {
+          "identifier": "us:12694019",
+          "title": "Form conversion using preference alignment training",
+          "date": "2026-07-28",
+          "url": "https://patents.google.com/patent/US12694019B1/en"
+        }
+      ],
+      "verifiedAt": "2026-12-14T05:45:19.133Z",
+      "direct": false,
+      "notes": ""
+    },
+    {
+      "id": "rel-patent-coinventor-vp-3276-vp-3277",
+      "type": "patent-coinventor",
+      "sourceId": "vp-3276",
+      "targetId": "vp-3277",
+      "sources": [
+        "https://patentsgazette.uspto.gov/week38/OG/html/1550-4/US12743418-20260922.html",
+        "https://duyvuleo.github.io/publications.html",
+        "https://duyvuleo.github.io/",
+        "https://science.psu.edu/stat/alumni/members",
+        "https://aclanthology.org/2025.trl-1.5/",
+        "https://patents.google.com/patent/US12801598B2/en",
+        "https://patents.google.com/patent/US12743418B2/en",
+        "https://patents.google.com/patent/US12694019B1/en",
+        "https://patents.google.com/patent/US12602545B2/en",
+        "https://patents.google.com/patent/US12518098B2/en",
+        "https://patents.google.com/patent/US12361219B2/en",
+        "https://patents.google.com/patent/US12299402B2/en",
+        "https://patents.google.com/patent/US12288550B2/en",
+        "https://patents.google.com/patent/US12014146B2/en",
+        "https://patents.google.com/patent/US11763092B2/en"
+      ],
+      "evidence": "Cong Duy Vu Hoang’s personal site identifies his Oracle role and links his publications and patent portfolio, including the earlier Vu Cong Duy Hoang name order. Penn State lists Duy Vu at Oracle in conversational AI. The SQLong record gives Duy Quang Vu, and the Oracle byline uses Duy Vu, separately from Thanh Tien Vu. The USPTO Gazette names both on Oracle’s NL2SQL grant. Each counted US grant lists both as inventors and has a distinct patent and application number.",
+      "works": [
+        {
+          "identifier": "us:12801598",
+          "title": "Execution and semantic error correction capabilities for natural language to logical form model",
+          "date": "2026-11-17",
+          "url": "https://patents.google.com/patent/US12801598B2/en"
+        },
+        {
+          "identifier": "us:12743418",
+          "title": "In-context learning for NL2SQL with pattern based retrieval",
+          "date": "2026-09-22",
+          "url": "https://patents.google.com/patent/US12743418B2/en"
+        },
+        {
+          "identifier": "us:12694019",
+          "title": "Form conversion using preference alignment training",
+          "date": "2026-07-28",
+          "url": "https://patents.google.com/patent/US12694019B1/en"
+        },
+        {
+          "identifier": "us:12602545",
+          "title": "Wide and deep network for language detection using hash embeddings",
+          "date": "2026-04-14",
+          "url": "https://patents.google.com/patent/US12602545B2/en"
+        },
+        {
+          "identifier": "us:12518098",
+          "title": "Fusion of word embeddings and word scores for text classification",
+          "date": "2026-01-06",
+          "url": "https://patents.google.com/patent/US12518098B2/en"
+        },
+        {
+          "identifier": "us:12361219",
+          "title": "Context tag integration with named entity recognition models",
+          "date": "2025-07-15",
+          "url": "https://patents.google.com/patent/US12361219B2/en"
+        },
+        {
+          "identifier": "us:12299402",
+          "title": "Techniques for out-of-domain (OOD) detection",
+          "date": "2025-05-13",
+          "url": "https://patents.google.com/patent/US12299402B2/en"
+        },
+        {
+          "identifier": "us:12288550",
+          "title": "Framework for focused training of language models and techniques for end-to-end hypertuning of the framework",
+          "date": "2025-04-29",
+          "url": "https://patents.google.com/patent/US12288550B2/en"
+        },
+        {
+          "identifier": "us:12014146",
+          "title": "Techniques for out-of-domain (OOD) detection",
+          "date": "2024-06-18",
+          "url": "https://patents.google.com/patent/US12014146B2/en"
+        },
+        {
+          "identifier": "us:11763092",
+          "title": "Techniques for out-of-domain (OOD) detection",
+          "date": "2023-09-19",
+          "url": "https://patents.google.com/patent/US11763092B2/en"
+        }
+      ],
+      "verifiedAt": "2026-12-14T05:45:19.133Z",
       "direct": false,
       "notes": ""
     }
