@@ -193,7 +193,7 @@ permanence and faculty-equivalence evidence as every other Research-track candid
 For every alumni-network sweep, retain a resumable source record in
 `maintenance/network-discovery.json`: seed member, scan date, source URLs, candidate and aliases,
 reported institution, status (`included`, `already-listed`, `excluded`, or `unresolved`), evidence,
-and next action. Record student, postdoctoral, corporate, Vietnam-based, and other ineligible
+and next action. Record student, postdoctoral, non-research corporate, Vietnam-based, and other ineligible
 outcomes with their reason. An unsuccessful identity or appointment search remains `unresolved`.
 
 ### Database-driven multi-channel lead discovery
@@ -524,7 +524,7 @@ Entries from an external dataset or lead list are **leads only**: the source doe
    - Exclude researchers whose primary, full-time appointment is at a Vietnamese university or institute (e.g., VNU, Hanoi Medical University, Pasteur Institute Ho Chi Minh City, VinUni), even if they hold adjunct, honorary, or visiting positions abroad. Mark `status: "excluded"` with `reason: "Primary academic affiliation is based in Vietnam (...) "`.
 
 3. **Academic Position & Track Eligibility Standard:**
-   - Verify that the candidate holds an eligible, continuing faculty appointment at an accredited university or eligible public/nonprofit research institute:
+   - Apply the sector-specific inclusion standard above, including the separate government, corporate research and policy tracks. For faculty and research institutes, check the appointment against the appropriate track, including
      - `Tenure-line`: Assistant Professor, Associate Professor, Full Professor, Chaired Professor.
      - `Research`: Faculty-equivalent permanent researchers (e.g., CNRS *Directeur/Chargé de Recherche*, INRIA Research Scientist, CSIRO Group Leader / Senior Principal Research Scientist, RIKEN Unit Leader, U.S. National Lab Staff/Senior/Distinguished Scientist, AFRL Principal Engineer).
      - `Clinical`: Continuing, full-time clinical-faculty appointment (e.g., Clinical Assistant/Associate/Full Professor, PU-PH / MCU-PH hospital-university practitioners in France).
@@ -938,7 +938,7 @@ order:
    batch.
 ## Education-field consistency sweep
 
-Run `npm run --silent audit-roster` for read-only coverage and review lists. See [the December audit](ROSTER_AUDIT.md) for the sample, the optional Git import check and source-specific follow-up strategies.
+Run `npm run audit-roster --silent` for read-only coverage and review lists. See [the December audit](ROSTER_AUDIT.md) for the sample, the optional Git import check and source-specific follow-up strategies.
 
 This is a separate, cheaper technique from the periodic full-roster refresh above. It targets
 records already in `public/data.json` whose education fields are structurally incomplete, using
@@ -968,17 +968,22 @@ page as proof no degree exists.
 
 ## Periodic link-health sweep
 
-`npm run check-links` fetches every stored URL (profile, website, Scholar, portrait source, and
-honor sources) and reports any that don't resolve. It's network-dependent and slow (2,500+
-requests), so it's not part of `npm test` — run it occasionally, or after a batch import, rather
-than on every change. A shared/invalid Scholar ID copied across a batch of entries is the failure
-mode this caught once already (see git history); `npm test` now blocks a duplicate `scholarUrl`
-across two different people as a permanent regression check, but a URL can still go dead on its own
-later, which only this sweep catches.
+Run `npm run check-links -- --verify-profiles --report /tmp/link-findings.json` to reproduce the
+monthly check. It checks profile, website, Scholar, LinkedIn, portrait and honor URLs, and inspects
+profile HTML for soft 404s and name mentions. For a focused pass add `--field profileUrl` or
+`--id vp-0020`. Without `--verify-profiles`, the default check usually requests only headers.
+These network requests are separate from `npm test`.
 
-Every broken or uncheckable URL is also looked up in the Wayback Machine (`--no-wayback` skips
-this), and the report gives the most recent archived copy. Use that snapshot to see what the page
-held and to search for where the person moved. It is not evidence that the link is still right.
+The workflow saves the full JSON as the **link-findings** artifact. The tracking Issue has a
+limited preview. Start with `broken` (HTTP 404 or 410 and DNS failures), then inspect `warnings`
+(e.g. directory redirects, missing names, soft 404s). `unverifiable` includes challenges, empty
+pages, PDFs, timeouts and failed body reads. Try another official page or a browser. A full name
+match alone cannot verify identity, rank or institution. Never retire an ID from a link check alone.
+
+By default the checker tries the Wayback Machine for up to 500 eligible broken or unverifiable
+URLs, with broken ones first. It skips LinkedIn and Google Scholar. Use `--wayback-limit N` or
+`--no-wayback` to change this behavior. A snapshot can help trace a move. Verify the current
+appointment with live evidence.
 
 When it reports a broken URL, don't just delete the field — visit the person's other stored URLs
 or search for their current page first, since a moved/renamed page is far more common than a

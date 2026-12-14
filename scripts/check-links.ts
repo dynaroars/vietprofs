@@ -9,20 +9,22 @@
  *   npm run check-links -- --field profileUrl   # Check only profile URLs
  *   npm run check-links -- --field portraitSource # Check only portrait sources
  *   npm run check-links -- --portraits          # Check portrait source URLs & local portrait files
- *   npm run check-links -- --verify-content     # Fetch HTML & verify person's name exists (soft 404 check)
+ *   npm run check-links -- --verify-content     # Inspect HTML for soft 404s and profile names
+ *   npm run check-links -- --verify-profiles --report findings.json # Inspect profile HTML only
  *   npm run check-links -- --id vp-0020         # Check all URLs for a specific person
  *   npm run check-links -- --no-wayback         # Skip archived-copy lookups for failed URLs
  *
- * Every URL that is broken or could not be checked is looked up in the Wayback Machine, so the
+ * Up to 500 eligible failed URLs are looked up in the Wayback Machine by default. The
  * report says whether an archived copy exists and when it was taken. An archived copy helps find
  * where a person moved or what a dead page showed; it never confirms a current appointment.
  */
 
 import { existsSync, statSync } from 'node:fs';
 import { resolve } from 'node:path';
-import { readFile } from 'node:fs/promises';
+import { readFile, writeFile } from 'node:fs/promises';
 import { parseArgs } from 'node:util';
 import type { RosterEntry } from '../src/data.ts';
+import { inspectHtml } from './lib/link-content.ts';
 import { runPool } from './lib/utils.ts';
 import { findSnapshot, waybackEligible, type Snapshot } from './wayback.ts';
 
@@ -62,6 +64,8 @@ const { values: cli } = parseArgs({
     field: { type: 'string' },
     concurrency: { type: 'string' },
     timeout: { type: 'string' },
+    'verify-profiles': { type: 'boolean', default: false },
+    report: { type: 'string' },
     'verify-content': { type: 'boolean', default: false },
     'verify-identity': { type: 'boolean', default: false },
     portraits: { type: 'boolean', default: false },
@@ -79,7 +83,9 @@ Options:
   --id <id>             Filter by person ID or name substring (e.g. --id vp-0020)
   --field <field>       Filter by field (e.g. profileUrl, websiteUrl, portraitSource)
   --portraits           Audit portrait images (HTTP image MIME type & local file integrity)
-  --verify-content      Fetch HTML and verify faculty name appears on the page
+  --verify-content      Inspect HTML for soft 404s and profile name mentions
+  --verify-profiles     Limit HTML inspection to profile URLs
+  --report <file>       Save broken, warning and unverifiable results as JSON
   --concurrency <N>     Number of parallel requests (default: 16)
   --timeout <ms>        Request timeout in milliseconds (default: 12000)
   --no-wayback          Don't look up archived copies of broken or uncheckable URLs
@@ -190,18 +196,9 @@ process.on('uncaughtException', (error: NodeJS.ErrnoException) => {
 const USER_AGENT =
   'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0 Safari/537.36';
 
-const SOFT_404_PATTERNS = [
-  /<title>[^<]*(404|not found|page not found|error|access denied|does not exist)[^<]*<\/title>/i,
-  /<h1>[^<]*(page not found|404|not found|user not found|profile not found)[^<]*<\/h1>/i,
-  /this page could not be found/i,
-  /the requested URL was not found/i,
-  /profile no longer available/i,
-  /employee not found/i,
-  /faculty member not found/i,
-];
-
 async function checkOne(entry: UrlEntry): Promise<CheckResult> {
-  const isGetRequired = verifyContent || entry.field === 'portraitSource';
+  const inspect = verifyContent || (cli['verify-profiles'] && entry.field === 'profileUrl');
+  const isGetRequired = inspect || entry.field === 'portraitSource';
   const fetchWith = (method: 'HEAD' | 'GET') =>
     fetch(entry.url, {
       method,
@@ -229,7 +226,6 @@ async function checkOne(entry: UrlEntry): Promise<CheckResult> {
     const finalUrl = res.url;
 
     let warning: string | undefined;
-    let errorDetail: string | undefined;
 
     if (!res.ok && !DEAD_STATUSES.has(res.status)) {
       return {
@@ -241,10 +237,10 @@ async function checkOne(entry: UrlEntry): Promise<CheckResult> {
     }
 
     // Check Redirects to directory roots
-    if (finalUrl && finalUrl !== entry.url) {
+    if (res.ok && finalUrl && finalUrl !== entry.url) {
       try {
         const origPath = new URL(entry.url).pathname;
-        const finalPath = new URL(finalUrl).pathname;
+        const finalPath = new URL(finalUrl).pathname.replace(/\/+$/, '') || '/';
         if (
           origPath.length > 5 &&
           (finalPath === '/' ||
@@ -252,7 +248,7 @@ async function checkOne(entry: UrlEntry): Promise<CheckResult> {
             finalPath === '/people' ||
             finalPath === '/directory')
         ) {
-          warning = `Redirected to generic root directory (${finalUrl}) - likely retired profile`;
+          warning = `Redirected to a directory root (${new URL(finalUrl).hostname}${finalPath}). Check manually.`;
         }
       } catch {}
     }
@@ -265,47 +261,32 @@ async function checkOne(entry: UrlEntry): Promise<CheckResult> {
       }
     }
 
-    // Soft 404 and Name Mention Validation
-    if (verifyContent && res.ok) {
-      try {
-        const contentType = res.headers.get('content-type') || '';
-        if (contentType.includes('text/html')) {
-          const text = await res.text();
-
-          for (const pattern of SOFT_404_PATTERNS) {
-            if (pattern.test(text)) {
-              warning = `Soft 404 detected on page content`;
-              break;
-            }
-          }
-
-          if (!warning && entry.field === 'profileUrl') {
-            // Strip only the " - University" disambiguation suffix; a bare hyphen is part of names
-            // like "Anh-Thu Nguyen".
-            const tokens = entry.name.split(' - ')[0].trim().split(/\s+/);
-            const lastName = tokens[tokens.length - 1];
-            const firstName = tokens[0];
-            const lowerText = text.toLowerCase();
-
-            if (
-              lastName &&
-              !lowerText.includes(lastName.toLowerCase()) &&
-              !lowerText.includes(firstName.toLowerCase())
-            ) {
-              warning = `Page does not mention name "${entry.name}" (possible wrong link or generic page)`;
-            }
-          }
-        }
-      } catch {}
+    if (inspect && res.ok) {
+      const mime = res.headers.get('content-type')?.toLowerCase() ?? '';
+      if (mime.includes('text/html') || mime.includes('application/xhtml+xml')) {
+        const check = inspectHtml(
+          await res.text(),
+          entry.field === 'profileUrl' ? entry.name : undefined,
+        );
+        if (check.unverifiable)
+          return { ...entry, status: res.status, ok: false, unverifiable: check.unverifiable };
+        warning = check.warning ?? warning;
+      } else if (entry.field === 'profileUrl' && !warning) {
+        return {
+          ...entry,
+          status: res.status,
+          ok: false,
+          unverifiable: 'Non-HTML profile. Verify manually.',
+        };
+      }
     }
 
     return {
       ...entry,
       status: res.status,
       ok: res.ok,
-      redirectUrl: finalUrl !== entry.url ? finalUrl : undefined,
+      redirectUrl: finalUrl && finalUrl !== entry.url ? finalUrl.split(/[?#]/)[0] : undefined,
       warning,
-      errorDetail,
     };
   } catch (err: unknown) {
     const errorMsg = err instanceof Error ? err.message : String(err);
@@ -348,13 +329,19 @@ const archived = results.filter((r) => r.archived);
 const archivedLine = (r: CheckResult) =>
   r.archived ? `\n    Archived ${r.archived.date}: ${r.archived.viewUrl}` : '';
 const warnings = results.filter((r) => r.warning);
+if (cli.report) {
+  await writeFile(
+    cli.report,
+    `${JSON.stringify({ checked: results.length, broken, warnings, unverifiable }, null, 2)}\n`,
+  );
+}
 const successful = results.filter((r) => r.ok && !r.warning);
 
 console.log(`📊 Link & Content Verification Summary:`);
-console.log(`   ✅ Healthy:   ${successful.length}`);
+console.log(`   ✅ Reachable without warnings:   ${successful.length}`);
 console.log(`   ⚠️  Warnings:  ${warnings.length}`);
 console.log(`   🚨 Broken:    ${broken.length}`);
-console.log(`   🔒 Could not check (blocked/rate-limited/timeout): ${unverifiable.length}`);
+console.log(`   🔒 Could not verify (access, timeout or content): ${unverifiable.length}`);
 console.log(
   `   🗄️  Archived copy found: ${archived.length}` +
     (useWayback

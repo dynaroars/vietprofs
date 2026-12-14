@@ -96,7 +96,7 @@ Outside the cloud:
 
 | What | Where | When | Notes |
 | :-- | :-- | :-- | :-- |
-| Link-health report | GitHub Action `.github/workflows/link-health.yml` | 1st of month, 08:00 UTC; manual via `gh workflow run link-health.yml` | Opens a fresh "Link-health report (automated)" Issue each month and closes the previous one as superseded (unfinished entries reappear in the new report if still failing). No model involved. |
+| Link-health report | GitHub Action `.github/workflows/link-health.yml` | 1st of month, 08:00 UTC; manual via `gh workflow run link-health.yml` | Saves the full `link-findings` JSON artifact including unverifiable URLs. Broken links or profile and content warnings open a fresh "Link-health report (automated)" Issue with a preview, superseding the previous report. No model involved. |
 | Automation watchdog | GitHub Action `.github/workflows/automation-watchdog.yml` | Mon and Thu 12:00 UTC; manual via `gh workflow run automation-watchdog.yml` | Opens or comments on one "Automation watchdog (automated)" Issue when a PR has been open more than 5 days (auditor stopped or PR stuck) or a producer has had no output of its own for about two cron cycles (discover, links, relationships 4 days; honors 6; portraits and advisors 15; keep these in step with the Schedule table); closes it when checks pass. No model involved. |
 | Browser tests | GitHub Action `.github/workflows/browser-tests.yml` | On pushes and PRs to `main` that change code or pages; manual via `gh workflow run browser-tests.yml` | Runs `npm run test:e2e` (Playwright). Skipped when only roster, portrait, relationship, maintenance, paper, `TASKS/`, or Markdown files change, so data routines never wait on it; it does not gate the Pages deploy. A red run on a code PR means don't merge it yet. No model involved. |
 | Branch cleanup | GitHub Action `.github/workflows/delete-pr-branches.yml` | Whenever a PR is merged or closed; sweep Mondays 13:00 UTC; manual via `gh workflow run delete-pr-branches.yml` | Deletes a PR's branch once all its PRs are closed, because cloud agents can't delete branches. Keeps `main`, branches with an open PR, and branches that never had a PR. No model involved. |
@@ -318,7 +318,8 @@ Playbooks: "Periodic full-roster refresh" steps 1-4 in `ROSTER_MAINTENANCE.md`, 
 and "Periodic link-health sweep". Cap: 2 batches of 15 entries. Handle entries from the open
 link-health report Issue first, then continue in id order from `nextId` in
 `maintenance/links-rotation.json`, wrapping at the end of the roster. That rotation reaches every
-entry, not only ones missing a link, so each person is re-checked about every six months.
+entry, including those with links. At 30 distinct checks per run and six runs per week,
+5,512 entries take at least 31 weeks. Report work and retries can extend that interval.
 
 **Every run opens a PR, even when no entry changed.** The PR sets `nextId` to the id after the
 last entry it fully checked, `updatedAt` to today, and `lastPr` to the previous links PR number.
@@ -467,7 +468,9 @@ employers), and `TASKS/candidate_intake.md` (eligibility and enrichment).
 2. **Skip covered ground:** read the `[scheduled:discover]` Issues of the last 30 days (open and
    closed) and skip leads, gap universities, seed labs, or fields they already list.
    `maintenance/discovery-leads.json` is gitignored, so the Issue body is the only record that
-   survives between runs.
+   survives between runs. For `labs` and the Crossref part of `coauthors`, record the last ID
+   in `seedIds.labs` or `seedIds.crossref` and any failed seeds in Coverage. Resume the same
+   channel with `--after=vp-####` using that ID. The default slice rotates weekly.
 3. **Dedup and verify:** for each lead, `npm run find-roster-matches -- "<Name>" --url <url> ...`
    and `gh issue list --state all --search '"<Name>"'`. A roster hit is a move or promotion: file a
    side-finding Issue for that id instead. Otherwise verify eligibility live on the official page

@@ -21,37 +21,53 @@ jobs:
           cache: npm
       - run: npm ci
       - name: Check stored URLs
-        id: check
-        # A non-zero exit only means broken links were found; the report step decides what to do.
-        continue-on-error: true
-        run: npm run check-links -- --concurrency 8 2>&1 | tee link-report.txt
-        shell: bash {0}
+        run: |
+          status=0
+          npm run --silent check-links -- --concurrency 8 --verify-profiles --report link-findings.json > link-report.txt || status=$?
+          # Broken links produce exit 1. Missing output or a crash should fail the job.
+          if ! grep -q 'Link & Content Verification Summary' link-report.txt || ! jq -e \
+            '.checked > 0 and (.broken | type == "array") and (.warnings | type == "array") and (.unverifiable | type == "array")' \
+            link-findings.json >/dev/null; then
+            echo "::error::check-links did not complete."
+            exit 1
+          fi
+          if [[ $status -ne 0 ]] && ! { [[ $status -eq 1 ]] && jq -e '.broken | length > 0' link-findings.json >/dev/null; }; then
+            exit "$status"
+          fi
+          grep -A5 'Link & Content Verification Summary' link-report.txt
+      - uses: actions/upload-artifact@v7
+        with:
+          name: link-findings
+          path: link-findings.json
+          if-no-files-found: error
       - name: Open or update the link-health Issue
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          if ! grep -q 'Link & Content Verification Summary' link-report.txt; then
-            echo "::error::check-links did not finish; see the 'Check stored URLs' step."
-            exit 1
-          fi
-          if ! grep -q 'BROKEN LINKS' link-report.txt; then
-            echo "No broken links found."
+          if jq -e '(.broken | length) == 0 and (.warnings | length) == 0' link-findings.json >/dev/null; then
+            echo "No broken links or warnings."
             exit 0
           fi
           title="Link-health report (automated)"
           {
-            echo "Automated \`npm run check-links\` run from $(date -u +%Y-%m-%d) ([workflow run](${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}))."
+            echo "Automated \`npm run check-links -- --verify-profiles\` run from $(date -u +%Y-%m-%d) ([workflow run](${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}))."
             echo
-            echo "GitHub runners are blocked or rate-limited by some university sites, so a 403 or timeout here is a lead, not proof. The auditor should re-check each entry from a normal network and follow the dead-link steps in ROSTER_MAINTENANCE.md (\"Periodic link-health sweep\") before changing data."
+            echo "Download the link-findings artifact from the workflow run for the complete JSON, including URLs the checker could not verify. This preview is limited to the first 56 KB."
+            echo
+            echo "Check broken URLs first. A name warning can reflect name order, initials or page layout. Re-check each profile and current appointment manually before changing data. See the periodic link-health sweep in ROSTER_MAINTENANCE.md."
             echo
             echo '```'
-            sed -n '/Link & Content Verification Summary/,$p' link-report.txt | head -c 60000
+            python3 - <<'PY'
+          from pathlib import Path
+          report = Path("link-report.txt").read_text()
+          preview = report[report.index("📊 Link & Content Verification Summary"):].encode()[:56000]
+          print(preview.decode(errors="ignore").rsplit("\n", 1)[0])
+          PY
             echo '```'
           } > body.md
-          # One Issue per monthly report: open the new one, then close last month's as superseded,
-          # so the auditor always works from a current snapshot instead of an ever-growing thread.
-          previous=$(gh issue list --state open --search "\"$title\" in:title" --json number --jq '.[].number')
+          # Supersede only earlier reports with this exact title after creating the new one.
+          previous=$(gh issue list --state open --search "\"$title\" in:title" --json number,title --jq '.[] | select(.title == "Link-health report (automated)") | .number')
           new_url=$(gh issue create --title "$title" --body-file body.md)
           for n in $previous; do
-            gh issue close "$n" --comment "Superseded by $new_url. Entries still failing are listed there; resolved ones dropped out."
+            gh issue close "$n" --comment "Superseded by $new_url. See the new report and its full workflow artifact for the latest results."
           done
