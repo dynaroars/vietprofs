@@ -72,6 +72,23 @@ test('French supervision requires a valid cue and distinct advisor names', () =>
   }
 });
 
+test('German supervision accepts explicit wording and rejects other training', () => {
+  const quote = 'Die Dissertation wurde unter der Betreuung von Prof. Dr. F. Noé verfasst.';
+  assert.equal(checkAdvisorPassage(quote, quote, ['F. Noé']), null);
+  assert.equal(checkAdvisorPassage(quote, quote, ['Frank Noé']), 'advisor not in quote: Frank Noé');
+  const page = 'Promotion betreut von Ann Müller';
+  assert.equal(checkAdvisorPassage(page, page, ['Ann Müller']), null);
+  const office = 'Betreuung der Studierenden durch Ann Müller';
+  assert.equal(checkAdvisorPassage(office, office, ['Ann Müller']), 'quote has no advisor cue');
+  for (const degree of ['Masterarbeit', 'Bachelorarbeit', 'Diplomarbeit']) {
+    const line = `${degree} betreut durch Ann Müller`;
+    assert.equal(
+      checkAdvisorPassage(line, line, ['Ann Müller']),
+      'quote identifies other training',
+    );
+  }
+});
+
 test('explicit completion adds co-advisors in source order without losing prior names', () => {
   const current = ['Ann Louise Smith'];
   assert.deepEqual(completeAdvisorList(current, ['Bao Pham', 'Ann Smith']), [
