@@ -18564,16 +18564,19 @@
     },
     "vp-2948": {
       "name": "Vina Nguyen",
-      "outcome": "not_found",
-      "pageUrl": "https://www.brandeis.edu/global/alumni/profiles/vina-nguyen.html",
-      "sourceType": "personal_homepage",
+      "outcome": "found",
+      "pageUrl": "https://scholar.google.com/citations?user=TyWvH8cAAAAJ",
+      "sourceType": "scholar_profile",
       "confidence": "MEDIUM",
       "identitySignals": [
         "name",
-        "stored_roster_url"
+        "institution",
+        "personal homepage",
+        "research"
       ],
-      "retrievedAt": "2026-11-11T17:17:37.836Z",
-      "note": "review triage rejected: placeholder, icon, stock/non-person image, or wrong-person directory image"
+      "retrievedAt": "2026-12-14T15:29:18.546Z",
+      "note": "Visually reviewed the Scholar profile photo of Huong D. Nguyen (Vina). The page has a verified IMF domain and links her own website, which links back to this Scholar ID. The CV and IMF publication confirm the career move.",
+      "imageUrl": "https://scholar.googleusercontent.com/citations?view_op=medium_photo&user=TyWvH8cAAAAJ&citpid=3"
     },
     "vp-2949": {
       "name": "Benoît Nguyen",
