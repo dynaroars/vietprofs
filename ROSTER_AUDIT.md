@@ -338,7 +338,7 @@ The groups can differ in other ways, including previous review effort and the av
 ## Follow-up results
 
 We compared [main at 55e98cf9](https://github.com/dynaroars/vietprofs/tree/55e98cf9) and a local copy with the [63 audit PRs](maintenance/audit-proposals.tsv) through [#1636](https://github.com/dynaroars/vietprofs/pull/1636).
-The PRs propose 2,012 field changes on 873 people.
+The PRs propose 2,013 field changes on 873 people.
 Twenty-six people appear in two PRs.
 All 5,512 IDs, their order and all protected values stayed the same.
 Two other branches, [#1513](https://github.com/dynaroars/vietprofs/pull/1513) and [#1531](https://github.com/dynaroars/vietprofs/pull/1531), are outside this comparison.
@@ -364,7 +364,7 @@ The `sharedIds` column identifies people whose other fields appear in another PR
 Two PRs update maintenance records only.
 For each head, compare the roster with its merge base against `55e98cf9` and group changes by ID and field.
 Apply a change in a scratch copy only if the old value still matches.
-None of the 2,012 changes overlapped on the same field of the same person.
+None of the 2,013 changes overlapped on the same field of the same person.
 For maintenance records, compare by ID and include the 43 portrait files separately.
 Let `npm test` stamp update times, then run the comparison above.
 Count each person once for each outcome.
@@ -384,7 +384,9 @@ See the [137 individual checks](https://github.com/dynaroars/vietprofs/pull/1527
 Before [86f20d62](https://github.com/dynaroars/vietprofs/commit/86f20d62), 11 entries listed Medicine as the PhD major and one listed Dentistry.
 [One correction](https://github.com/dynaroars/vietprofs/pull/1580) and [seven more](https://github.com/dynaroars/vietprofs/pull/1626) remove medical schools from the PhD field.
 [Tri Giang Phan](https://github.com/dynaroars/vietprofs/pull/1636) and [Joe T. Nguyen](https://github.com/dynaroars/vietprofs/pull/1627) earned separate research doctorates.
-The [UNSW biography](https://www.unsw.edu.au/staff/tri-phan) lists a 1994 MBBS and a 2004 PhD from the University of Sydney.
+The [UNSW biography](https://www.unsw.edu.au/staff/tri-phan) confirms Phan’s 1994 medical degree from Sydney and names his PhD supervisors.
+The Centenary Institute lists the same thesis under [2004 submissions](https://www.centenary.org.au/wp-content/uploads/2015/05/CentenaryAnnualReport2004.pdf#page=29) and [2005 awards](https://www.centenary.org.au/wp-content/uploads/2015/05/CentenaryAnnualReport2005.pdf#page=39).
+The proposal uses 2005 for the doctorate.
 The [LSU medical degree](https://github.com/dynaroars/vietprofs/issues/1624) and [Charité Dr. med.](https://github.com/dynaroars/vietprofs/issues/1634) still need review.
 The [granting school for Chau T. Dang](https://github.com/dynaroars/vietprofs/issues/1625) is a separate question.
 
