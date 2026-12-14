@@ -71010,7 +71010,6 @@
     "department": "Discovery Loop",
     "rank": "Researcher",
     "track": "Industry Research",
-    "confirmed": false,
     "researchAreas": [
       "Deep Learning",
       "Automated Machine Learning",
@@ -71020,11 +71019,14 @@
     "phdInstitution": "Stanford University",
     "phdYear": 2013,
     "undergradInstitution": "Australian National University",
-    "profileUrl": "https://cs.stanford.edu/~quocle/",
+    "profileUrl": "https://www.discoveryloop.com/",
     "scholarUrl": "https://scholar.google.com/citations?user=vfT6-XIAAAAJ",
     "linkedinUrl": "https://www.linkedin.com/in/quoc-le-531a7413/",
     "portrait": "portraits/vp-2913-quoc-v-le.webp",
-    "portraitSource": "https://cs.stanford.edu/~quocle/quoc5.jpg"
+    "portraitSource": "https://cs.stanford.edu/~quocle/quoc5.jpg",
+    "phdAdvisors": [
+      "Andrew Ng"
+    ]
   },
   {
     "id": "vp-2914",
@@ -71230,7 +71232,7 @@
     "phdInstitution": "University of Michigan",
     "phdYear": 2017,
     "undergradInstitution": "University of Texas at Dallas",
-    "profileUrl": "https://scholar.google.com/citations?user=Zorb5T4AAAAJ",
+    "profileUrl": "https://orcid.org/0000-0001-9490-2563",
     "scholarUrl": "https://scholar.google.com/citations?user=Zorb5T4AAAAJ",
     "linkedinUrl": "https://www.linkedin.com/in/duchoangle/",
     "portrait": "portraits/vp-2921-duc-le.webp",
@@ -71239,11 +71241,11 @@
   {
     "id": "vp-2922",
     "name": "Eric-Tuan Le",
-    "university": "Meta AI",
+    "university": "Anthropic",
     "institutionType": "Corporate research lab",
-    "city": "London",
-    "country": "United Kingdom",
-    "department": "Meta AI",
+    "city": "Zurich",
+    "country": "Switzerland",
+    "department": "Anthropic",
     "rank": "Researcher",
     "track": "Industry Research",
     "confirmed": false,
@@ -71256,11 +71258,11 @@
     "phdInstitution": "University College London",
     "phdYear": 2024,
     "undergradInstitution": "CentraleSupélec",
-    "profileUrl": "https://scholar.google.com/citations?user=-UB3zm8AAAAJ",
+    "profileUrl": "https://www.linkedin.com/in/erictuanle/",
     "scholarUrl": "https://scholar.google.com/citations?user=-UB3zm8AAAAJ",
     "portrait": "portraits/vp-2922-eric-tuan-le.webp",
     "portraitSource": "https://scholar.google.com/citations?user=-UB3zm8AAAAJ",
-    "websiteUrl": "http://www.erictuanle.com/"
+    "linkedinUrl": "https://www.linkedin.com/in/erictuanle/"
   },
   {
     "id": "vp-2923",
@@ -71364,7 +71366,7 @@
     ],
     "phdInstitution": "Monash University",
     "phdYear": 2020,
-    "profileUrl": "https://scholar.google.com/citations?user=ehs5ImcAAAAJ",
+    "profileUrl": "https://www.linkedin.com/in/quanhungtran/",
     "scholarUrl": "https://scholar.google.com/citations?user=ehs5ImcAAAAJ",
     "linkedinUrl": "https://www.linkedin.com/in/quanhungtran/"
   },
@@ -72696,14 +72698,15 @@
     ],
     "phdInstitution": "Arizona State University",
     "phdYear": 2015,
-    "profileUrl": "https://scholar.google.com/citations?user=fjQpwC0AAAAJ",
-    "websiteUrl": "https://github.com/nguyenvo09",
+    "profileUrl": "https://www.linkedin.com/in/nguyenhavo/",
     "portrait": "portraits/vp-2988-nguyen-ha-vo.webp",
     "portraitSource": "https://scholar.googleusercontent.com/citations?view_op=medium_photo&user=fjQpwC0AAAAJ",
     "vietnameseNameInferred": "Võ Nguyên Hà",
     "phdAdvisors": [
       "Chitta Ranjan Baral"
-    ]
+    ],
+    "linkedinUrl": "https://www.linkedin.com/in/nguyenhavo/",
+    "scholarUrl": "https://scholar.google.com/citations?user=fjQpwC0AAAAJ"
   },
   {
     "id": "vp-2989",
@@ -72850,9 +72853,16 @@
     ],
     "phdInstitution": "University of Pittsburgh",
     "phdYear": 2014,
-    "profileUrl": "https://scholar.google.com/citations?user=rtM1UQ8AAAAJ",
+    "profileUrl": "https://www.linkedin.com/in/quangnguyen10/",
     "portrait": "portraits/vp-2995-quang-nguyen-microsoft-research.webp",
-    "portraitSource": "https://scholar.googleusercontent.com/citations?view_op=medium_photo&user=rtM1UQ8AAAAJ"
+    "portraitSource": "https://scholar.googleusercontent.com/citations?view_op=medium_photo&user=rtM1UQ8AAAAJ",
+    "linkedinUrl": "https://www.linkedin.com/in/quangnguyen10/",
+    "scholarUrl": "https://scholar.google.com/citations?user=rtM1UQ8AAAAJ",
+    "undergradInstitution": "Moscow State University",
+    "undergradYear": 2006,
+    "phdAdvisors": [
+      "Milos Hauskrecht"
+    ]
   },
   {
     "id": "vp-2997",
@@ -72871,13 +72881,13 @@
       "Efficient Deep Learning"
     ],
     "undergradInstitution": "Duke University",
-    "profileUrl": "https://research.google/people/philippham/",
-    "scholarUrl": "https://scholar.google.com/citations?user=0RvAVR4AAAAJ",
+    "profileUrl": "https://www.linkedin.com/in/phillypham",
     "confirmed": false,
     "portrait": "portraits/vp-2997-philip-pham.webp",
     "portraitSource": "https://storage.googleapis.com/gweb-research2023-media/pubtools/5263.png",
     "undergradYear": 2011,
-    "msInstitution": "University of Pennsylvania"
+    "msInstitution": "University of Pennsylvania",
+    "linkedinUrl": "https://www.linkedin.com/in/phillypham"
   },
   {
     "id": "vp-2999",
@@ -72901,7 +72911,8 @@
     "profileUrl": "https://scholar.google.com/citations?user=r7yTfboAAAAJ",
     "portrait": "portraits/vp-2999-duc-dung-nguyen.webp",
     "portraitSource": "https://scholar.googleusercontent.com/citations?view_op=medium_photo&user=r7yTfboAAAAJ",
-    "vietnameseNameInferred": "Nguyễn Đức Dũng"
+    "vietnameseNameInferred": "Nguyễn Đức Dũng",
+    "scholarUrl": "https://scholar.google.com/citations?user=r7yTfboAAAAJ"
   },
   {
     "id": "vp-3000",
@@ -72923,7 +72934,7 @@
     "phdInstitution": "Saarland University",
     "phdYear": 2014,
     "profileUrl": "https://scholar.google.com/citations?user=k08X7QsAAAAJ",
-    "websiteUrl": "http://www.mpi-inf.mpg.de/~nguyen/"
+    "scholarUrl": "https://scholar.google.com/citations?user=k08X7QsAAAAJ"
   },
   {
     "id": "vp-3002",
@@ -73783,19 +73794,22 @@
     "department": "Adobe Research",
     "rank": "Researcher",
     "track": "Industry Research",
-    "confirmed": false,
     "researchAreas": [
       "Natural language processing",
       "Multilinguality",
       "Vision-language alignment"
     ],
     "phdInstitution": "University of Oregon",
-    "profileUrl": "https://laiviet.github.io/",
+    "profileUrl": "https://research.adobe.com/person/viet-lai/",
     "msInstitution": "Japan Advanced Institute of Science and Technology",
     "scholarUrl": "https://scholar.google.com/citations?user=TtxmNccAAAAJ",
     "phdAdvisors": [
       "Thien Huu Nguyen"
-    ]
+    ],
+    "websiteUrl": "https://laiviet.github.io/",
+    "phdYear": 2023,
+    "undergradInstitution": "Posts and Telecommunications Institute of Technology",
+    "undergradYear": 2016
   },
   {
     "id": "vp-3043",
@@ -73841,7 +73855,10 @@
     "linkedinUrl": "https://www.linkedin.com/in/quincylehuynh/",
     "msInstitution": "University of California, Berkeley",
     "undergradInstitution": "University of California, Berkeley",
-    "undergradYear": 2017
+    "undergradYear": 2017,
+    "phdAdvisors": [
+      "Steven Conolly"
+    ]
   },
   {
     "id": "vp-3045",
@@ -73865,7 +73882,11 @@
     "profileUrl": "https://nv-nguyen.github.io/",
     "linkedinUrl": "https://www.linkedin.com/in/nv-nguyen",
     "vietnameseNameInferred": "Nguyễn Văn Nguyên",
-    "scholarUrl": "https://scholar.google.com/citations?user=wctJ37UAAAAJ"
+    "scholarUrl": "https://scholar.google.com/citations?user=wctJ37UAAAAJ",
+    "msInstitution": "École normale supérieure Paris-Saclay",
+    "phdAdvisors": [
+      "Vincent Lepetit"
+    ]
   },
   {
     "id": "vp-3046",
@@ -73886,7 +73907,12 @@
     "phdInstitution": "Rutgers University",
     "phdYear": 2018,
     "profileUrl": "https://haixpham.github.io/index.html",
-    "vietnameseNameInferred": "Phạm Xuân Hải"
+    "vietnameseNameInferred": "Phạm Xuân Hải",
+    "undergradInstitution": "Hanoi University of Science and Technology",
+    "undergradYear": 2008,
+    "phdAdvisors": [
+      "Vladimir Pavlovic"
+    ]
   },
   {
     "id": "vp-3047",
@@ -73911,7 +73937,13 @@
     "portrait": "portraits/vp-3047-huy-phan.webp",
     "portraitSource": "https://pquochuy.github.io/images/DSC_0196_crop.jpg",
     "postdocInstitution": "University of Oxford",
-    "scholarUrl": "https://scholar.google.com/citations?user=RegoACcAAAAJ"
+    "scholarUrl": "https://scholar.google.com/citations?user=RegoACcAAAAJ",
+    "undergradInstitution": "University of Science, Vietnam National University Ho Chi Minh City",
+    "undergradYear": 2007,
+    "msInstitution": "Nanyang Technological University",
+    "phdAdvisors": [
+      "Alfred Mertins"
+    ]
   },
   {
     "id": "vp-3048",
@@ -73924,7 +73956,6 @@
     "department": "Guide Labs",
     "rank": "Researcher",
     "track": "Industry Research",
-    "confirmed": false,
     "researchAreas": [
       "Model interpretability",
       "Language models",
@@ -73932,7 +73963,7 @@
     ],
     "phdInstitution": "Auburn University",
     "phdYear": 2025,
-    "profileUrl": "https://giangnguyen2412.github.io/",
+    "profileUrl": "https://www.guidelabs.ai/post/reward-hacking-defenses/",
     "linkedinUrl": "https://www.linkedin.com/in/giang-nguyen-941b44130/",
     "portrait": "portraits/vp-3048-giang-nguyen-guide-labs.webp",
     "portraitSource": "https://giangnguyen2412.github.io/assets/images/profile2.jpg",
@@ -73940,7 +73971,10 @@
     "scholarUrl": "https://scholar.google.com/citations?user=l_kfXecAAAAJ",
     "phdAdvisors": [
       "Anh Totti Nguyen"
-    ]
+    ],
+    "websiteUrl": "https://giangnguyen2412.github.io/",
+    "undergradInstitution": "Hanoi University of Science and Technology",
+    "undergradYear": 2016
   },
   {
     "id": "vp-3049",
@@ -74079,14 +74113,15 @@
       "Internet of Things security",
       "Intrusion detection"
     ],
-    "profileUrl": "https://vinhhoala.github.io/",
+    "profileUrl": "https://montimage.com/about#:~:text=Maxime%20Vinh%20Hoa%20La",
     "phdInstitution": "Télécom SudParis",
     "phdYear": 2016,
-    "confirmed": false,
     "vietnameseNameInferred": "La Vĩnh Hòa Maxime",
     "msInstitution": "Pierre and Marie Curie University",
     "undergradInstitution": "Hanoi University of Science and Technology",
-    "undergradYear": 2012
+    "undergradYear": 2012,
+    "websiteUrl": "https://vinhhoala.github.io/",
+    "linkedinUrl": "https://www.linkedin.com/in/hoalavinh/"
   },
   {
     "id": "vp-3055",
@@ -74103,9 +74138,14 @@
       "Protocol testing",
       "Programmable data planes"
     ],
-    "profileUrl": "https://www.linkedin.com/in/nhnghia",
+    "profileUrl": "https://montimage.com/about#:~:text=Huu%2DNghia%20Nguyen",
     "linkedinUrl": "https://www.linkedin.com/in/nhnghia",
-    "confirmed": false
+    "phdYear": 2013,
+    "phdInstitution": "Université Paris-Sud",
+    "phdAdvisors": [
+      "Fatiha Zaïdi",
+      "Pascal Poizat"
+    ]
   },
   {
     "id": "vp-3056",
@@ -74122,11 +74162,11 @@
       "Digital twins",
       "Network security"
     ],
-    "profileUrl": "https://luongnv.com/",
+    "profileUrl": "https://montimage.com/about#:~:text=Van%20Luong%20Nguyen",
     "msInstitution": "Télécom SudParis",
     "linkedinUrl": "https://www.linkedin.com/in/luongnv89",
-    "confirmed": false,
-    "vietnameseNameInferred": "Nguyễn Văn Lương"
+    "vietnameseNameInferred": "Nguyễn Văn Lương",
+    "websiteUrl": "https://luongnv.com/"
   },
   {
     "id": "vp-3057",
@@ -74302,7 +74342,13 @@
     "portrait": "portraits/vp-3064-lucas-vinh-tran.webp",
     "portraitSource": "https://scholar.googleusercontent.com/citations?view_op=medium_photo&user=iR9kGH8AAAAJ&citpid=7",
     "vietnameseNameInferred": "Trần Vinh Lucas",
-    "undergradInstitution": "Nanyang Technological University"
+    "undergradInstitution": "Nanyang Technological University",
+    "undergradYear": 2016,
+    "phdAdvisors": [
+      "Gao Cong",
+      "Xiaoli Li",
+      "See-Kiong Ng"
+    ]
   },
   {
     "id": "vp-3065",
@@ -74323,7 +74369,12 @@
     "profileUrl": "https://www.linkedin.com/in/garwingtruong",
     "linkedinUrl": "https://www.linkedin.com/in/garwingtruong",
     "phdInstitution": "The University of Western Australia",
-    "department": "Research and Development"
+    "department": "Research and Development",
+    "postdocInstitution": "National Institute of Standards and Technology",
+    "phdAdvisors": [
+      "Andre Luiten",
+      "Eric F. May"
+    ]
   },
   {
     "id": "vp-3066",
@@ -74345,7 +74396,8 @@
     "profileUrl": "https://www.linkedin.com/in/janna-duong-67139320",
     "linkedinUrl": "https://www.linkedin.com/in/janna-duong-67139320",
     "phdInstitution": "University of New South Wales",
-    "phdYear": 2013
+    "phdYear": 2013,
+    "postdocInstitution": "GlaxoSmithKline"
   },
   {
     "id": "vp-3067",
@@ -74368,7 +74420,9 @@
     "linkedinUrl": "https://www.linkedin.com/in/bangtruong",
     "phdInstitution": "Auburn University",
     "phdYear": 2023,
-    "undergradInstitution": "University of Medicine and Pharmacy at Ho Chi Minh City"
+    "undergradInstitution": "University of Medicine and Pharmacy at Ho Chi Minh City",
+    "msInstitution": "Auburn University",
+    "undergradYear": 2017
   },
   {
     "id": "vp-3068",
@@ -74490,7 +74544,8 @@
     "profileUrl": "https://www.linkedin.com/in/trong-pham-82689815",
     "linkedinUrl": "https://www.linkedin.com/in/trong-pham-82689815",
     "phdInstitution": "University of Delaware",
-    "phdYear": 2015
+    "phdYear": 2015,
+    "postdocInstitution": "University of Delaware"
   },
   {
     "id": "vp-3074",
@@ -74531,7 +74586,8 @@
     "state": "California",
     "profileUrl": "https://www.linkedin.com/in/peter-bui-phd-facmg-9386a64",
     "linkedinUrl": "https://www.linkedin.com/in/peter-bui-phd-facmg-9386a64",
-    "department": "Nichols Institute San Juan Capistrano"
+    "department": "Nichols Institute San Juan Capistrano",
+    "phdInstitution": "University of California, Los Angeles"
   },
   {
     "id": "vp-3076",
@@ -74735,6 +74791,9 @@
       "Enzymology",
       "Protein biochemistry",
       "Antiviral pharmacology"
+    ],
+    "phdAdvisors": [
+      "Karen Anderson"
     ]
   },
   {
@@ -74757,7 +74816,8 @@
       "Biologics engineering",
       "Gene therapy",
       "Immunology"
-    ]
+    ],
+    "postdocInstitution": "Cornell University"
   },
   {
     "id": "vp-3086",
@@ -74845,7 +74905,11 @@
       "Signal processing"
     ],
     "department": "Applied Science",
-    "vietnameseNameInferred": "Dương Ngọc Remi"
+    "vietnameseNameInferred": "Dương Ngọc Remi",
+    "phdAdvisors": [
+      "Rémi Gribonval",
+      "Emmanuel Vincent"
+    ]
   },
   {
     "id": "vp-3090",
@@ -74866,7 +74930,12 @@
       "Quantum machine learning",
       "Topological data analysis"
     ],
-    "vietnameseNameInferred": "Trần Quốc Hoàn"
+    "vietnameseNameInferred": "Trần Quốc Hoàn",
+    "undergradInstitution": "The University of Tokyo",
+    "undergradYear": 2014,
+    "msInstitution": "The University of Tokyo",
+    "phdYear": 2020,
+    "postdocInstitution": "The University of Tokyo"
   },
   {
     "id": "vp-3091",
@@ -74875,17 +74944,18 @@
     "rank": "Researcher",
     "confirmed": false,
     "name": "Wilfried Dinh",
-    "university": "Bayer",
-    "department": "Translational Medicine",
-    "city": "Wuppertal",
-    "state": "North Rhine-Westphalia",
+    "university": "Boehringer Ingelheim",
+    "department": "Clinical Programs",
+    "city": "Ingelheim am Rhein",
+    "state": "Rhineland-Palatinate",
     "country": "Germany",
-    "profileUrl": "https://pubmed.ncbi.nlm.nih.gov/42302188/",
+    "profileUrl": "https://www.linkedin.com/in/wilfried-dinh/",
     "researchAreas": [
       "Clinical cardiovascular research",
       "Heart failure",
       "Cardiorenal medicine"
-    ]
+    ],
+    "linkedinUrl": "https://www.linkedin.com/in/wilfried-dinh/"
   },
   {
     "id": "vp-3092",
@@ -74958,7 +75028,7 @@
     "university": "VASP Software GmbH",
     "city": "Vienna",
     "country": "Austria",
-    "profileUrl": "https://alpha.vasp.at/info/team/",
+    "profileUrl": "https://vasp.at/info/team/",
     "phdInstitution": "University of Geneva",
     "phdYear": 2005,
     "researchAreas": [
@@ -74989,6 +75059,9 @@
       "Health economics",
       "Outcomes research",
       "Hematology"
+    ],
+    "phdAdvisors": [
+      "Karen L. Rascati"
     ]
   },
   {
@@ -75047,7 +75120,6 @@
     "institutionType": "Corporate research lab",
     "track": "Industry Research",
     "rank": "Researcher",
-    "confirmed": false,
     "name": "Thu Duong",
     "university": "Merck",
     "city": "West Point",
@@ -75233,7 +75305,11 @@
     "phdYear": 2011,
     "undergradInstitution": "College of Staten Island, City University of New York",
     "undergradYear": 2004,
-    "confirmed": false
+    "confirmed": false,
+    "msInstitution": "Brown University",
+    "phdAdvisors": [
+      "Harvey F. Silverman"
+    ]
   },
   {
     "id": "vp-3108",
@@ -75261,7 +75337,11 @@
     "department": "Robotics Research",
     "portrait": "portraits/vp-3108-joanne-truong.webp",
     "portraitSource": "https://github.com/joannetruong/website_media/raw/master/index/truong_joanne.jpg",
-    "scholarUrl": "https://scholar.google.com/citations?user=tlbCMqsAAAAJ"
+    "scholarUrl": "https://scholar.google.com/citations?user=tlbCMqsAAAAJ",
+    "phdAdvisors": [
+      "Dhruv Batra",
+      "Sonia Chernova"
+    ]
   },
   {
     "id": "vp-3109",
@@ -75307,7 +75387,10 @@
     "linkedinUrl": "https://www.linkedin.com/in/krisnaduongly",
     "phdInstitution": "Johns Hopkins University",
     "undergradInstitution": "Swarthmore College",
-    "confirmed": false
+    "confirmed": false,
+    "postdocInstitution": "Fox Chase Cancer Center",
+    "undergradYear": 2005,
+    "phdYear": 2011
   },
   {
     "id": "vp-3111",
@@ -75359,7 +75442,10 @@
     "linkedinUrl": "https://www.linkedin.com/in/long-vu-4aab5b54",
     "phdInstitution": "University of Illinois Urbana-Champaign",
     "confirmed": false,
-    "department": "Text2SQL"
+    "department": "Text2SQL",
+    "undergradInstitution": "Vietnam National University, Hanoi",
+    "undergradYear": 2001,
+    "phdYear": 2010
   },
   {
     "id": "vp-3113",
@@ -75670,7 +75756,10 @@
       "Human-computer interaction",
       "Augmented and virtual reality",
       "Generative AI"
-    ]
+    ],
+    "msInstitution": "University of California, Santa Barbara",
+    "undergradInstitution": "University of California, Riverside",
+    "undergradYear": 2015
   },
   {
     "id": "vp-3126",
@@ -75956,7 +76045,12 @@
     "institutionType": "Corporate research lab",
     "track": "Industry Research",
     "rank": "Researcher",
-    "department": "Research"
+    "department": "Research",
+    "phdYear": 2024,
+    "undergradYear": 2019,
+    "phdAdvisors": [
+      "Gordon Wetzstein"
+    ]
   },
   {
     "id": "vp-3137",
@@ -76103,7 +76197,9 @@
     "rank": "Researcher",
     "portrait": "portraits/vp-3142-hung-q-pham.webp",
     "portraitSource": "https://hungqpham.com/_astro/photo.BzmLVhTO_5UqG9.webp",
-    "postdocInstitution": "Columbia University"
+    "postdocInstitution": "Columbia University",
+    "undergradYear": 2011,
+    "phdYear": 2021
   },
   {
     "id": "vp-3143",
@@ -76117,7 +76213,7 @@
     "linkedinUrl": "https://www.linkedin.com/in/phuc-nguyen-60b4a22b",
     "confirmed": false,
     "phdInstitution": "University of California, Irvine",
-    "phdYear": 2018,
+    "phdYear": 2019,
     "researchAreas": [
       "Machine learning",
       "Autonomous driving",
@@ -76126,7 +76222,14 @@
     ],
     "institutionType": "Corporate research lab",
     "track": "Industry Research",
-    "rank": "Researcher"
+    "rank": "Researcher",
+    "msInstitution": "University of California, San Diego",
+    "undergradInstitution": "University of California, Berkeley",
+    "undergradYear": 2010,
+    "phdAdvisors": [
+      "Charless Fowlkes",
+      "Deva Ramanan"
+    ]
   },
   {
     "id": "vp-3144",
@@ -76200,7 +76303,10 @@
     ],
     "institutionType": "Corporate research lab",
     "track": "Industry Research",
-    "rank": "Researcher"
+    "rank": "Researcher",
+    "phdAdvisors": [
+      "Nikolaus Schultz"
+    ]
   },
   {
     "id": "vp-3147",
@@ -76322,7 +76428,10 @@
     "track": "Industry Research",
     "rank": "Researcher",
     "portrait": "portraits/vp-3151-hoang-nguyen-servicenow.webp",
-    "portraitSource": "https://scholar.googleusercontent.com/citations?view_op=medium_photo&user=YKcLxDQAAAAJ&citpid=1"
+    "portraitSource": "https://scholar.googleusercontent.com/citations?view_op=medium_photo&user=YKcLxDQAAAAJ&citpid=1",
+    "phdAdvisors": [
+      "Philip S. Yu"
+    ]
   },
   {
     "id": "vp-3152",
@@ -76391,7 +76500,9 @@
       "Encapsulation and delivery systems",
       "Food digestion"
     ],
-    "vietnameseNameInferred": "Lê Hoàng Du"
+    "vietnameseNameInferred": "Lê Hoàng Du",
+    "undergradInstitution": "Ho Chi Minh City University of Technology",
+    "undergradYear": 2011
   },
   {
     "id": "vp-3155",
@@ -76436,7 +76547,9 @@
       "Protein biotransformation",
       "Top-down proteomics",
       "Analytical method development"
-    ]
+    ],
+    "undergradYear": 2004,
+    "phdYear": 2008
   },
   {
     "id": "vp-3157",
@@ -76466,7 +76579,8 @@
       "Computer vision"
     ],
     "vietnameseNameInferred": "Nguyễn Lương Phát",
-    "postdocInstitution": "Toyota Motor Europe"
+    "postdocInstitution": "Toyota Motor Europe",
+    "phdYear": 2021
   },
   {
     "id": "vp-3158",
@@ -76495,7 +76609,10 @@
       "Biomolecular simulation",
       "Molecular visualization"
     ],
-    "vietnameseNameInferred": "Nguyễn Minh Hải"
+    "vietnameseNameInferred": "Nguyễn Minh Hải",
+    "phdAdvisors": [
+      "Carlos Simmerling"
+    ]
   },
   {
     "id": "vp-3159",
@@ -76574,7 +76691,10 @@
     "portrait": "portraits/vp-3161-hoang-minh-le.webp",
     "portraitSource": "http://hoangminhle.github.io/images/hoang.jpg",
     "vietnameseNameInferred": "Lê Minh Hoàng",
-    "phdYear": 2019
+    "phdYear": 2019,
+    "phdAdvisors": [
+      "Yisong Yue"
+    ]
   },
   {
     "id": "vp-3162",
@@ -76612,7 +76732,7 @@
     "city": "Santa Clara",
     "state": "California",
     "country": "United States",
-    "profileUrl": "https://www.linkedin.com/in/binh-le-2236a190",
+    "profileUrl": "https://binh.graphics/about.php",
     "websiteUrl": "https://binh.graphics/",
     "linkedinUrl": "https://www.linkedin.com/in/binh-le-2236a190",
     "phdInstitution": "University of Houston",
@@ -76625,7 +76745,10 @@
       "Geometric modeling",
       "Skinning and mesh deformation"
     ],
-    "vietnameseNameInferred": "Lê Huy Bình"
+    "vietnameseNameInferred": "Lê Huy Bình",
+    "phdAdvisors": [
+      "Zhigang Deng"
+    ]
   },
   {
     "id": "vp-3164",
@@ -76700,6 +76823,9 @@
       "Optical communications",
       "Photonic integrated circuits",
       "Optical transceivers"
+    ],
+    "phdAdvisors": [
+      "Liam P. Barry"
     ]
   },
   {
@@ -76747,6 +76873,10 @@
       "Mechanistic drug-disease modeling",
       "Oncology",
       "Clinical pharmacokinetics and pharmacodynamics"
+    ],
+    "phdAdvisors": [
+      "Emmanuelle Comets",
+      "Christine Veyrat-Follet"
     ]
   },
   {
@@ -76835,7 +76965,8 @@
       "Single-cell genomics",
       "Transcriptomics",
       "Cancer biology"
-    ]
+    ],
+    "phdYear": 2013
   },
   {
     "id": "vp-3173",
@@ -77022,12 +77153,11 @@
     "institutionType": "Corporate research lab",
     "track": "Industry Research",
     "rank": "Researcher",
-    "confirmed": false,
     "department": "Research and Development",
     "city": "San Diego",
     "state": "California",
     "country": "United States",
-    "profileUrl": "https://www.linkedin.com/in/sang-van-601a6215",
+    "profileUrl": "https://paramitatherapeutics.com/about",
     "linkedinUrl": "https://www.linkedin.com/in/sang-van-601a6215",
     "phdInstitution": "University of California, San Diego",
     "undergradInstitution": "University of California, San Diego",
@@ -77036,7 +77166,10 @@
       "Medicinal chemistry",
       "Multivalent drug conjugates",
       "Cancer therapeutics"
-    ]
+    ],
+    "msInstitution": "San Diego State University",
+    "undergradYear": 1997,
+    "phdYear": 2002
   },
   {
     "id": "vp-3181",
@@ -77058,7 +77191,11 @@
       "Disease resistance",
       "Oilseed genetics"
     ],
-    "vietnameseNameInferred": "Nguyễn Ninh Thuận"
+    "vietnameseNameInferred": "Nguyễn Ninh Thuận",
+    "phdAdvisors": [
+      "Dominique Van Der Straeten",
+      "Monica Höfte"
+    ]
   },
   {
     "id": "vp-3182",
@@ -77083,7 +77220,10 @@
       "Plant growth modeling",
       "Agricultural data science",
       "Experimental design"
-    ]
+    ],
+    "phdYear": 2011,
+    "undergradInstitution": "Dartmouth College",
+    "undergradYear": 2004
   },
   {
     "id": "vp-3183",
@@ -77138,7 +77278,8 @@
         "organization": "SPIE",
         "source": "https://www.hrl.com/news/featured/2023/02/24/dr-minh-nguyen-of-hrl-laboratories-named-spie-fellow"
       }
-    ]
+    ],
+    "postdocInstitution": "Los Alamos National Laboratory"
   },
   {
     "id": "vp-3185",
@@ -77247,7 +77388,7 @@
     "city": "Glenview",
     "state": "Illinois",
     "country": "United States",
-    "profileUrl": "https://www.linkedin.com/posts/bichvanpham_are-you-looking-to-disrupt-the-status-quo-activity-7493405205800103936-Cl0Z",
+    "profileUrl": "https://www.linkedin.com/in/bichvanpham",
     "linkedinUrl": "https://www.linkedin.com/in/bichvanpham",
     "phdInstitution": "Purdue University",
     "undergradInstitution": "Northwestern University",
@@ -77556,7 +77697,9 @@
       "Molecular biophysics",
       "Structural biology"
     ],
-    "vietnameseNameInferred": "Nguyễn Ngọc Mai Vy"
+    "vietnameseNameInferred": "Nguyễn Ngọc Mai Vy",
+    "undergradInstitution": "University of California, Los Angeles",
+    "undergradYear": 2019
   },
   {
     "id": "vp-3203",
@@ -77633,7 +77776,10 @@
       "Heterogeneous catalysis",
       "Operando molecular spectroscopy"
     ],
-    "vietnameseNameInferred": "Nguyễn Đình Thu"
+    "vietnameseNameInferred": "Nguyễn Đình Thu",
+    "undergradInstitution": "Ho Chi Minh City University of Technology",
+    "undergradYear": 2016,
+    "phdYear": 2023
   },
   {
     "id": "vp-3206",
@@ -77829,7 +77975,7 @@
     "department": "Advanced AI Innovation Center, Social Intelligence Research Department",
     "city": "Kokubunji",
     "country": "Japan",
-    "profileUrl": "https://kuniong.github.io/",
+    "profileUrl": "https://kuniong.github.io/cv/",
     "linkedinUrl": "https://www.linkedin.com/in/hung-nguyen-925135112",
     "scholarUrl": "https://scholar.google.com/citations?user=5o4yCtMAAAAJ",
     "phdInstitution": "University of Tsukuba",
@@ -77846,7 +77992,9 @@
     "vietnameseNameInferred": "Nguyễn Quốc Hùng",
     "phdAdvisors": [
       "Tuan Phung-Duc"
-    ]
+    ],
+    "undergradYear": 2017,
+    "websiteUrl": "https://kuniong.github.io/"
   },
   {
     "id": "vp-3214",
@@ -77952,6 +78100,13 @@
       "Renewable polymer materials",
       "Composite coatings",
       "Silk-based materials"
+    ],
+    "postdocInstitution": "University of California, San Diego",
+    "phdYear": 2018,
+    "phdAdvisors": [
+      "Ryuichi Sugimoto",
+      "Nagatoshi Nishiwaki",
+      "Kazuya Kobiro"
     ]
   },
   {
@@ -78053,7 +78208,8 @@
       "Scientific instrumentation",
       "Computational molecular design"
     ],
-    "state": "New York"
+    "state": "New York",
+    "msInstitution": "Yale University"
   },
   {
     "id": "vp-3222",
@@ -78175,7 +78331,10 @@
       "Wireless communications",
       "Stochastic network modeling"
     ],
-    "vietnameseNameInferred": "Nguyễn Văn Minh"
+    "vietnameseNameInferred": "Nguyễn Văn Minh",
+    "phdAdvisors": [
+      "François Baccelli"
+    ]
   },
   {
     "id": "vp-3227",
@@ -78274,6 +78433,9 @@
       "Generative recommendation systems",
       "Representation learning",
       "Interpretable machine learning"
+    ],
+    "phdAdvisors": [
+      "Hady W. Lauw"
     ]
   },
   {
@@ -78395,7 +78557,8 @@
       "Protein engineering",
       "Antibody–drug conjugates",
       "Oncology and immunology biotherapeutics"
-    ]
+    ],
+    "postdocInstitution": "Novartis Institute of Functional Genomics"
   },
   {
     "id": "vp-3236",
@@ -78584,7 +78747,7 @@
     "city": "Chicago",
     "state": "Illinois",
     "country": "United States",
-    "profileUrl": "https://www.linkedin.com/in/trietsnguyen",
+    "profileUrl": "https://orcid.org/0000-0002-4001-9844",
     "linkedinUrl": "https://www.linkedin.com/in/trietsnguyen",
     "phdInstitution": "University of Notre Dame",
     "phdYear": 2018,
@@ -78593,6 +78756,10 @@
       "Quantum chemistry",
       "Quantum simulation algorithms",
       "Materials and molecular modeling"
+    ],
+    "scholarUrl": "https://scholar.google.com/citations?user=hbiOCGoAAAAJ",
+    "phdAdvisors": [
+      "John A. Parkhill"
     ]
   },
   {
@@ -78905,7 +79072,9 @@
       "Polymeric nanocarriers",
       "Targeted drug delivery",
       "Antibody-nanogel conjugates"
-    ]
+    ],
+    "undergradInstitution": "Central Michigan University",
+    "msInstitution": "Central Michigan University"
   },
   {
     "id": "vp-3257",
@@ -78977,7 +79146,8 @@
       "Linker synthesis",
       "Infectious disease therapeutics",
       "Diagnostic assay development"
-    ]
+    ],
+    "postdocInstitution": "University of Strathclyde"
   },
   {
     "id": "vp-3260",
@@ -79031,7 +79201,9 @@
       "3D computer vision",
       "Spatial reasoning",
       "Computational imaging"
-    ]
+    ],
+    "undergradYear": 2019,
+    "phdYear": 2025
   },
   {
     "id": "vp-3262",
@@ -79086,6 +79258,10 @@
       "Agentic systems",
       "Knowledge distillation",
       "Natural language processing"
+    ],
+    "phdAdvisors": [
+      "François Yvon",
+      "Josep Crego"
     ]
   },
   {
@@ -79113,7 +79289,10 @@
       "Metamaterials",
       "Material characterization"
     ],
-    "vietnameseNameInferred": "Nguyễn Trần Quang Khải"
+    "vietnameseNameInferred": "Nguyễn Trần Quang Khải",
+    "phdAdvisors": [
+      "Fabien Ferrero"
+    ]
   },
   {
     "id": "vp-3265",
@@ -79222,7 +79401,8 @@
       "Approximate computing",
       "AI safety"
     ],
-    "vietnameseNameInferred": "Đoàn Anh Vũ"
+    "vietnameseNameInferred": "Đoàn Anh Vũ",
+    "postdocInstitution": "Technical University of Munich"
   },
   {
     "id": "vp-3269",
@@ -79278,7 +79458,8 @@
       "Ultrafine bubbles",
       "Fuel oxidation stability"
     ],
-    "vietnameseNameInferred": "Nguyễn Huỳnh Phương Uyên"
+    "vietnameseNameInferred": "Nguyễn Huỳnh Phương Uyên",
+    "undergradYear": 2008
   },
   {
     "id": "vp-3271",
@@ -79332,7 +79513,9 @@
       "Virtual try-on",
       "Image restoration"
     ],
-    "vietnameseNameInferred": "Hồ Minh Mẫn"
+    "vietnameseNameInferred": "Hồ Minh Mẫn",
+    "undergradYear": 2017,
+    "phdYear": 2022
   },
   {
     "id": "vp-3273",
@@ -79393,7 +79576,8 @@
     ],
     "postdocInstitution": "National University of Singapore",
     "phdAdvisors": [
-      "Nam-Trung Nguyen"
+      "Nam-Trung Nguyen",
+      "Charles Yang Chun"
     ]
   },
   {
@@ -79425,8 +79609,11 @@
     ],
     "vietnameseNameInferred": "Nguyễn Quốc Đại",
     "phdAdvisors": [
-      "Dinh Phung"
-    ]
+      "Dinh Phung",
+      "Tu Dinh Nguyen",
+      "Geoff Webb"
+    ],
+    "phdYear": 2021
   },
   {
     "id": "vp-3276",
@@ -79581,12 +79768,11 @@
     "institutionType": "Corporate research lab",
     "track": "Industry Research",
     "rank": "Researcher",
-    "confirmed": false,
     "department": "Research and Development",
     "city": "Brooklyn",
     "state": "New York",
     "country": "United States",
-    "profileUrl": "https://www.linkedin.com/in/minhnhattran",
+    "profileUrl": "https://heliotropephotonics.com/team/",
     "linkedinUrl": "https://www.linkedin.com/in/minhnhattran",
     "portrait": "portraits/vp-3281-minh-tran-heliotrope-photonics.webp",
     "portraitSource": "https://engineering.nyu.edu/sites/default/files/2021-10/Minh.jpg",
@@ -79606,12 +79792,11 @@
     "institutionType": "Corporate research lab",
     "track": "Industry Research",
     "rank": "Researcher",
-    "confirmed": false,
     "department": "Strain Engineering",
     "city": "San Diego",
     "state": "California",
     "country": "United States",
-    "profileUrl": "https://www.linkedin.com/in/tyler-dang-phd-5b2b75215",
+    "profileUrl": "https://www.primrosebio.com/team/",
     "linkedinUrl": "https://www.linkedin.com/in/tyler-dang-phd-5b2b75215",
     "scholarUrl": "https://scholar.google.com/citations?user=lM1LB5EAAAAJ",
     "portrait": "portraits/vp-3282-tyler-dang.webp",
@@ -79624,7 +79809,9 @@
       "Microbial genomics",
       "Protein expression",
       "Microbial diagnostics"
-    ]
+    ],
+    "undergradInstitution": "University of California, Riverside",
+    "undergradYear": 2011
   },
   {
     "id": "vp-3283",
@@ -79704,7 +79891,9 @@
       "Structure-based drug discovery",
       "Membrane proteins",
       "Antibody mechanisms"
-    ]
+    ],
+    "postdocInstitution": "University of California, Los Angeles",
+    "undergradYear": 2009
   },
   {
     "id": "vp-3286",
@@ -79847,7 +80036,7 @@
     "city": "North Chicago",
     "state": "Illinois",
     "country": "United States",
-    "profileUrl": "https://www.us.elsevierhealth.com/pharmacovigilance-9780443118814.html",
+    "profileUrl": "https://www.luc.edu/stritch/molecularpharmacologyandneuroscience/people/faculty/profiles/doanthaot.shtml",
     "researchAreas": [
       "Clinical trial safety",
       "Pharmacovigilance",
@@ -80014,7 +80203,9 @@
       "Wound healing",
       "Collagen hydrogels",
       "Tissue engineering"
-    ]
+    ],
+    "undergradYear": 2013,
+    "phdYear": 2020
   },
   {
     "id": "vp-3298",
@@ -87057,7 +87248,6 @@
     "department": "valeo.ai",
     "rank": "Researcher",
     "track": "Industry Research",
-    "confirmed": false,
     "researchAreas": [
       "Computer Vision",
       "Autonomous Driving",
@@ -87065,14 +87255,18 @@
       "Visual Foundation Models",
       "Generative Modeling"
     ],
-    "profileUrl": "https://tuanhungvu.github.io/",
+    "profileUrl": "https://www.valeo.com/en/valeo-ai/",
     "scholarUrl": "https://scholar.google.com/citations?user=QIHrPZQAAAAJ",
     "phdInstitution": "École Normale Supérieure",
     "phdYear": 2018,
     "portrait": "portraits/vp-3603-tuan-hung-vu.webp",
     "portraitSource": "https://tuanhungvu.github.io/images/ava.jpg",
     "linkedinUrl": "https://www.linkedin.com/in/tuanhungvu",
-    "msInstitution": "École Normale Supérieure Paris-Saclay"
+    "msInstitution": "École Normale Supérieure Paris-Saclay",
+    "websiteUrl": "https://tuanhungvu.github.io/",
+    "phdAdvisors": [
+      "Ivan Laptev"
+    ]
   },
   {
     "id": "vp-3604",
@@ -87099,7 +87293,16 @@
     "portraitSource": "https://dongquan-vu.github.io/img/avatar.jpg",
     "vietnameseNameInferred": "Vũ Đông Quân",
     "linkedinUrl": "https://www.linkedin.com/in/dquanvu",
-    "scholarUrl": "https://scholar.google.com/citations?user=wf3jDuUAAAAJ"
+    "scholarUrl": "https://scholar.google.com/citations?user=wf3jDuUAAAAJ",
+    "undergradInstitution": "Ho Chi Minh City University of Education",
+    "undergradYear": 2014,
+    "msInstitution": "Université Paris-Saclay",
+    "postdocInstitution": "CNRS (Centre National de la Recherche Scientifique)",
+    "phdAdvisors": [
+      "Patrick Loiseau",
+      "Alonso Silva",
+      "Gérard Burnside"
+    ]
   },
   {
     "id": "vp-3605",
@@ -87167,7 +87370,11 @@
     "phdInstitution": "École normale supérieure",
     "phdYear": 2022,
     "msInstitution": "École Normale Supérieure Paris-Saclay",
-    "scholarUrl": "https://scholar.google.com/citations?user=gIf5VqUAAAAJ"
+    "scholarUrl": "https://scholar.google.com/citations?user=gIf5VqUAAAAJ",
+    "phdAdvisors": [
+      "Jean Ponce",
+      "Patrick Pérez"
+    ]
   },
   {
     "id": "vp-3608",
@@ -87232,11 +87439,14 @@
     ],
     "profileUrl": "https://tuanle618.github.io/",
     "phdInstitution": "Freie Universität Berlin",
-    "phdYear": 2022,
+    "phdYear": 2025,
     "portrait": "portraits/vp-3610-tuan-le-pfizer.webp",
     "portraitSource": "https://tuanle618.github.io/assets/img/prof_pic.jpg",
     "linkedinUrl": "https://www.linkedin.com/in/tuan-le618",
-    "scholarUrl": "https://scholar.google.com/citations?user=Fk1A1p4AAAAJ"
+    "scholarUrl": "https://scholar.google.com/citations?user=Fk1A1p4AAAAJ",
+    "phdAdvisors": [
+      "F. Noé"
+    ]
   },
   {
     "id": "vp-3611",
@@ -88095,7 +88305,14 @@
     "portrait": "portraits/vp-3650-tuan-dung-ngo.webp",
     "portraitSource": "https://dtngo.com/pfp-1.png",
     "vietnameseNameInferred": "Ngô Tuấn Dũng",
-    "undergradInstitution": "Dickinson College"
+    "undergradInstitution": "Dickinson College",
+    "undergradYear": 2019,
+    "phdYear": 2024,
+    "linkedinUrl": "https://www.linkedin.com/in/ngod207",
+    "phdAdvisors": [
+      "Steven Wu",
+      "Maria Gini"
+    ]
   },
   {
     "id": "vp-3651",
@@ -88257,20 +88474,23 @@
     "department": "valeo.ai",
     "rank": "Researcher",
     "track": "Industry Research",
-    "confirmed": false,
     "researchAreas": [
       "Computer Vision",
       "3D Scene Understanding",
       "Autonomous Driving"
     ],
-    "profileUrl": "https://anhquancao.github.io/",
+    "profileUrl": "https://valeoai.github.io/team/",
     "phdInstitution": "Université Paris Sciences et Lettres",
     "phdYear": 2024,
     "portrait": "portraits/vp-3657-anh-quan-cao.webp",
     "portraitSource": "https://anhquancao.github.io/media/profile.png",
     "msInstitution": "École Polytechnique",
     "scholarUrl": "https://scholar.google.com/citations?user=ygOSeCQAAAAJ",
-    "undergradInstitution": "University of Science and Technology of Hanoi"
+    "undergradInstitution": "University of Science and Technology of Hanoi",
+    "websiteUrl": "https://anhquancao.github.io/",
+    "phdAdvisors": [
+      "Raoul de Charette"
+    ]
   },
   {
     "id": "vp-3658",
@@ -88518,7 +88738,13 @@
     "portrait": "portraits/vp-3667-dat-t-nguyen.webp",
     "portraitSource": "https://dattnguyen.com/assets/img/profile_pic.jpg?v=3c11aaf588a7bd338a5e6be223819492",
     "linkedinUrl": "https://www.linkedin.com/in/dat-t-nguyen1",
-    "scholarUrl": "https://scholar.google.com/citations?user=5RFK1ksAAAAJ"
+    "scholarUrl": "https://scholar.google.com/citations?user=5RFK1ksAAAAJ",
+    "undergradInstitution": "National University of Singapore",
+    "undergradYear": 2019,
+    "phdYear": 2023,
+    "phdAdvisors": [
+      "John Ho"
+    ]
   },
   {
     "id": "vp-3668",
@@ -88547,7 +88773,10 @@
     "linkedinUrl": "https://www.linkedin.com/in/huyvnphan",
     "msInstitution": "Rutgers University",
     "undergradInstitution": "Rutgers University",
-    "undergradYear": 2018
+    "undergradYear": 2018,
+    "phdAdvisors": [
+      "Bo Yuan"
+    ]
   },
   {
     "id": "vp-3669",
@@ -88572,7 +88801,14 @@
     "phdYear": 2024,
     "portrait": "portraits/vp-3669-huy-anh-nguyen.webp",
     "portraitSource": "https://www.cs.cmu.edu/~hn1/img/avatar.jpg",
-    "vietnameseNameInferred": "Nguyễn Huy Anh"
+    "vietnameseNameInferred": "Nguyễn Huy Anh",
+    "undergradInstitution": "Lafayette College",
+    "undergradYear": 2018,
+    "msInstitution": "Carnegie Mellon University",
+    "phdAdvisors": [
+      "Bruce M. McLaren",
+      "John Stamper"
+    ]
   },
   {
     "id": "vp-3670",
@@ -89050,7 +89286,8 @@
     ],
     "postdocInstitution": "University of California, Irvine",
     "undergradInstitution": "Stony Brook University",
-    "undergradYear": 2013
+    "undergradYear": 2013,
+    "phdYear": 2018
   },
   {
     "id": "vp-3693",
@@ -92612,7 +92849,12 @@
     "postdocInstitution": "Massachusetts Institute of Technology",
     "scholarUrl": "https://scholar.google.com/citations?user=tkceMM0AAAAJ",
     "portrait": "portraits/vp-3866-tuan-anh-le-google-deepmind.webp",
-    "portraitSource": "https://www.tuananhle.co.uk/assets/tuananh2_small.jpg"
+    "portraitSource": "https://www.tuananhle.co.uk/assets/tuananh2_small.jpg",
+    "msInstitution": "University of Oxford",
+    "phdAdvisors": [
+      "Frank Wood",
+      "Yee Whye Teh"
+    ]
   },
   {
     "id": "vp-3867",
@@ -92855,9 +93097,17 @@
       "Power Electronics",
       "Electric Vehicles"
     ],
-    "profileUrl": "https://sites.google.com/site/nmkhai00/",
+    "profileUrl": "https://sites.google.com/view/minhkhai-nguyen/cv",
     "phdInstitution": "Chonnam National University",
-    "phdYear": 2010
+    "phdYear": 2010,
+    "undergradInstitution": "Ho Chi Minh City University of Technology",
+    "undergradYear": 2005,
+    "msInstitution": "Chonnam National University",
+    "postdocInstitution": "Wayne State University",
+    "scholarUrl": "https://scholar.google.com/citations?user=C97yknsAAAAJ",
+    "phdAdvisors": [
+      "Young-Cheol Lim"
+    ]
   },
   {
     "id": "vp-3879",
@@ -93156,7 +93406,10 @@
     "phdYear": 2020,
     "scholarUrl": "https://scholar.google.com/citations?user=x5n0r4QAAAAJ",
     "portrait": "portraits/vp-3893-long-b-nguyen.webp",
-    "portraitSource": "https://scholar.googleusercontent.com/citations?view_op=medium_photo&user=x5n0r4QAAAAJ&citpid=3"
+    "portraitSource": "https://scholar.googleusercontent.com/citations?view_op=medium_photo&user=x5n0r4QAAAAJ&citpid=3",
+    "undergradInstitution": "The University of Texas at Dallas",
+    "undergradYear": 2011,
+    "msInstitution": "University of Maryland"
   },
   {
     "id": "vp-3894",
@@ -123800,7 +124053,8 @@
       "Philipp Koehn"
     ],
     "linkedinUrl": "https://www.linkedin.com/in/hieu-hoang-25b5393",
-    "scholarUrl": "https://scholar.google.com/citations?user=j1CxU9wAAAAJ"
+    "scholarUrl": "https://scholar.google.com/citations?user=j1CxU9wAAAAJ",
+    "phdYear": 2013
   },
   {
     "id": "vp-5453",
@@ -124083,7 +124337,10 @@
     "linkedinUrl": "https://www.linkedin.com/in/mary-phuong/",
     "confirmed": false,
     "portrait": "portraits/vp-5466-mary-phuong.webp",
-    "portraitSource": "https://cdn.prod.website-files.com/6909901117f6b8d83783ca73/6a0404f1636f2ec2a58a4bfd_photo1.jpeg"
+    "portraitSource": "https://cdn.prod.website-files.com/6909901117f6b8d83783ca73/6a0404f1636f2ec2a58a4bfd_photo1.jpeg",
+    "phdAdvisors": [
+      "Christoph H. Lampert"
+    ]
   },
   {
     "id": "vp-5467",
@@ -124109,12 +124366,13 @@
     ],
     "msInstitution": "University of Oxford",
     "undergradInstitution": "École Polytechnique",
-    "profileUrl": "https://scholar.google.com/citations?user=u3QYKhkAAAAJ",
+    "profileUrl": "https://www.academie-technologies.fr/en/woman-in-tech/do-virginie/",
     "websiteUrl": "https://virginie-do.github.io/",
     "scholarUrl": "https://scholar.google.com/citations?user=u3QYKhkAAAAJ",
     "confirmed": false,
     "portrait": "portraits/vp-5467-virginie-do.webp",
-    "portraitSource": "https://virginie-do.github.io/files/01-Virginie%20Do-META-PleaseCreditEddieJuddPhotographyWherePossible.jpg"
+    "portraitSource": "https://virginie-do.github.io/files/01-Virginie%20Do-META-PleaseCreditEddieJuddPhotographyWherePossible.jpg",
+    "linkedinUrl": "https://www.linkedin.com/in/virginie-do-08914312b/"
   },
   {
     "id": "vp-5468",
@@ -124134,7 +124392,7 @@
     ],
     "phdInstitution": "City University of New York",
     "phdYear": 2022,
-    "profileUrl": "https://scholar.google.com/citations?user=Nss6O2oAAAAJ",
+    "profileUrl": "https://www.linkedin.com/in/trinhvietanh/",
     "websiteUrl": "http://www.trinhvietanh.com/",
     "scholarUrl": "https://scholar.google.com/citations?user=Nss6O2oAAAAJ",
     "confirmed": false,
@@ -124142,7 +124400,11 @@
     "portraitSource": "http://www.trinhvietanh.com/profile_picture.jpg",
     "phdAdvisors": [
       "Michael Mandel"
-    ]
+    ],
+    "linkedinUrl": "https://www.linkedin.com/in/trinhvietanh/",
+    "undergradInstitution": "Hanoi University of Science and Technology",
+    "undergradYear": 2008,
+    "msInstitution": "City University of New York"
   },
   {
     "id": "vp-5469",
@@ -124163,12 +124425,14 @@
     ],
     "phdInstitution": "University of Maryland, College Park",
     "phdYear": 2017,
-    "profileUrl": "https://scholar.google.com/citations?user=pVTeodYAAAAJ",
+    "profileUrl": "https://orcid.org/0009-0001-4602-0029",
     "scholarUrl": "https://scholar.google.com/citations?user=pVTeodYAAAAJ",
     "confirmed": false,
     "portrait": "portraits/vp-5469-khoa-trinh.webp",
     "portraitSource": "http://web.archive.org/web/20240421191128im_/https://www.cs.umd.edu/~khoa/img/temp.jpg",
-    "websiteUrl": "http://www.cs.umd.edu/~khoa/"
+    "phdAdvisors": [
+      "Aravind Srinivasan"
+    ]
   },
   {
     "id": "vp-5470",
@@ -124188,7 +124452,8 @@
     ],
     "profileUrl": "https://www.linkedin.com/in/xuan-hong-quanganh-dang-843682a2/",
     "linkedinUrl": "https://www.linkedin.com/in/xuan-hong-quanganh-dang-843682a2/",
-    "confirmed": false
+    "confirmed": false,
+    "postdocInstitution": "University of Melbourne"
   },
   {
     "id": "vp-5471",
@@ -127302,7 +127567,6 @@
     "department": "Research",
     "rank": "Researcher",
     "track": "Industry Research",
-    "confirmed": false,
     "city": "San Francisco",
     "state": "California",
     "country": "United States",
@@ -127312,7 +127576,7 @@
       "State Space Models",
       "Hardware-Aware Algorithms"
     ],
-    "profileUrl": "https://tridao.me/",
+    "profileUrl": "https://www.together.ai/about-us",
     "scholarUrl": "https://scholar.google.com/citations?user=NQRw0bQAAAAJ",
     "linkedinUrl": "https://www.linkedin.com/in/tri-dao-71544155/",
     "phdInstitution": "Stanford University",
@@ -127333,7 +127597,8 @@
       }
     ],
     "portrait": "portraits/vp-0003-tri-dao.webp",
-    "portraitSource": "https://engineering.princeton.edu/wp-content/uploads/2025/02/tri-dao-card-1-150x150.png"
+    "portraitSource": "https://engineering.princeton.edu/wp-content/uploads/2025/02/tri-dao-card-1-150x150.png",
+    "websiteUrl": "https://tridao.me/"
   },
   {
     "id": "vp-5641",
@@ -127503,7 +127768,9 @@
     "phdYear": 2024,
     "phdAdvisors": [
       "Amit K. Roy-Chowdhury"
-    ]
+    ],
+    "undergradInstitution": "University of California, Riverside",
+    "undergradYear": 2019
   },
   {
     "id": "vp-5646",
@@ -127523,7 +127790,7 @@
       "Type Systems",
       "Probabilistic Programming"
     ],
-    "profileUrl": "https://www.cs.cmu.edu/~longp/",
+    "profileUrl": "https://orcid.org/0000-0001-5153-8140",
     "linkedinUrl": "https://www.linkedin.com/in/long-thanh-pham-a4b615104/",
     "phdInstitution": "Carnegie Mellon University",
     "phdYear": 2025,
@@ -127610,7 +127877,6 @@
     "department": "AI Research",
     "rank": "Researcher",
     "track": "Industry Research",
-    "confirmed": false,
     "city": "Palo Alto",
     "state": "California",
     "country": "United States",
@@ -127620,7 +127886,7 @@
       "Natural Language Processing",
       "Neural Machine Translation"
     ],
-    "profileUrl": "https://xuanphinguyen.github.io/",
+    "profileUrl": "https://www.salesforce.com/blog/author/xuan-phi-nguyen/",
     "scholarUrl": "https://scholar.google.com/citations?user=HN8VxX4AAAAJ",
     "linkedinUrl": "https://www.linkedin.com/in/xuanphinguyen",
     "phdInstitution": "Nanyang Technological University",
@@ -127628,7 +127894,11 @@
       "Shafiq Joty"
     ],
     "portrait": "portraits/vp-5650-xuan-phi-nguyen.webp",
-    "portraitSource": "https://xuanphinguyen.github.io/images/profile_photo.jpeg"
+    "portraitSource": "https://xuanphinguyen.github.io/images/profile_photo.jpeg",
+    "websiteUrl": "https://xuanphinguyen.github.io/",
+    "phdYear": 2023,
+    "undergradInstitution": "Nanyang Technological University",
+    "undergradYear": 2019
   },
   {
     "id": "vp-5651",
@@ -127647,7 +127917,7 @@
       "Computer Vision",
       "Machine Learning"
     ],
-    "profileUrl": "https://www.linht.com/",
+    "profileUrl": "https://github.com/narthnil",
     "phdInstitution": "Imperial College London",
     "phdYear": 2021,
     "phdAdvisors": [
