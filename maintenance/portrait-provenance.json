@@ -364,6 +364,21 @@
       "retrievedAt": "2026-09-15T04:08:35.158Z",
       "note": "portrait or portraitSource is protected by directFields"
     },
+    "vp-0954": {
+      "name": "Tan Vo-Thanh",
+      "outcome": "found",
+      "pageUrl": "https://www.emlv.fr/en/teacher-researcher/tan-vo-thanh/",
+      "sourceType": "official_faculty",
+      "confidence": "HIGH",
+      "identitySignals": [
+        "name",
+        "institution",
+        "stored_roster_url"
+      ],
+      "imageUrl": "https://www.emlv.fr/wp-content/uploads/sites/2/2025/09/Tan-Vo-Thanh-Excelia1.png",
+      "retrievedAt": "2026-12-14T03:21:45.000Z",
+      "note": "Official profile links the moved image. WebP at quality 75 reproduces the stored bytes exactly. Visual and face checks passed."
+    },
     "vp-1176": {
       "name": "Tuan Anh Nguyen - Swinburne University of Technology",
       "outcome": "found",
@@ -4696,6 +4711,21 @@
       "confidence": "HIGH",
       "pageUrl": "https://surgery.ucsf.edu/bio/binh-n-trinh",
       "sourceType": "official_faculty"
+    },
+    "vp-1880": {
+      "name": "Hoai Anh Tran",
+      "outcome": "found",
+      "pageUrl": "https://mau.se/en/persons/hoai.anh.tran/",
+      "sourceType": "official_faculty",
+      "confidence": "HIGH",
+      "identitySignals": [
+        "name",
+        "institution",
+        "stored_roster_url"
+      ],
+      "imageUrl": "https://api.mau.se/photos/kshatr.jpg",
+      "retrievedAt": "2026-12-14T03:21:47.000Z",
+      "note": "Official profile links the moved image. WebP at quality 86 reproduces the stored bytes exactly. Visual and face checks passed."
     },
     "vp-1918": {
       "name": "Lisa Tran - Utrecht University",
@@ -9558,7 +9588,7 @@
       "name": "Darin F. Quach",
       "outcome": "found",
       "pageUrl": "https://psychiatry.wustl.edu/people/darin-f-quach/",
-      "imageUrl": "https://psychiatry.wustl.edu/app/uploads/2026/11/QuachD-280x386.jpg",
+      "imageUrl": "https://psychiatry.wustl.edu/app/uploads/2026/12/QuachD-280x386.jpg",
       "sourceType": "official_faculty",
       "confidence": "MEDIUM",
       "identitySignals": [
@@ -9568,8 +9598,8 @@
         "rank",
         "stored_roster_url"
       ],
-      "retrievedAt": "2026-11-01T17:05:22.661Z",
-      "note": "MEDIUM candidate stored after visual review"
+      "retrievedAt": "2026-12-14T03:21:49.000Z",
+      "note": "Official profile links the moved image. WebP at quality 86 reproduces the stored bytes exactly. Visual and face checks passed."
     },
     "vp-2225": {
       "name": "Lien Quach",
@@ -13628,7 +13658,7 @@
       "name": "Marie-Noémie Thai",
       "outcome": "found",
       "pageUrl": "https://www.esilv.fr/team/marie-noemie-thai/",
-      "imageUrl": "https://www.esilv.fr/ecole-ingenieur/wp-content/uploads/2016/09/marienoemie-thai.jpg",
+      "imageUrl": "https://www.esilv.fr/wp-content/uploads/sites/3/2016/09/marienoemie-thai.jpg",
       "sourceType": "official_faculty",
       "confidence": "HIGH",
       "identitySignals": [
@@ -13636,7 +13666,8 @@
         "institution",
         "stored_roster_url"
       ],
-      "retrievedAt": "2026-11-04T22:48:19.622Z"
+      "retrievedAt": "2026-12-14T03:21:50.000Z",
+      "note": "Official profile links the moved image. WebP at quality 86 reproduces the stored bytes exactly. Visual and face checks passed."
     },
     "vp-2505": {
       "name": "Dinh Tri Vo",
@@ -17418,7 +17449,7 @@
       "name": "Lily Vuong",
       "outcome": "found",
       "pageUrl": "https://cas.uoregon.edu/directory/religious-studies/all/lvuong",
-      "imageUrl": "https://cas.uoregon.edu/sites/default/files/uo_profiles/lvuong_cas_d13fd6.png",
+      "imageUrl": "https://cas.uoregon.edu/sites/default/files/uo_profiles/lvuong_cas_69250e.png",
       "sourceType": "official_faculty",
       "confidence": "MEDIUM",
       "identitySignals": [
@@ -17428,8 +17459,8 @@
         "rank",
         "stored_roster_url"
       ],
-      "retrievedAt": "2026-11-10T23:40:10.952Z",
-      "note": "MEDIUM candidate stored after visual review"
+      "retrievedAt": "2026-12-14T03:23:03.000Z",
+      "note": "Official profile links the moved image. WebP at quality 86 reproduces the stored bytes exactly. Visual and face checks passed."
     },
     "vp-2875": {
       "name": "Vivien Nguyen",
