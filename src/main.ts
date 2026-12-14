@@ -17,6 +17,7 @@ import {
   fieldPath,
   fieldRegionPath,
   filterRoster,
+  hasEnoughPeopleForIndexedHub,
   hasEnoughPeopleForRosterHub,
   institutionTypeOf,
   loadRelationships,
@@ -24,10 +25,12 @@ import {
   locationMatches,
   personPath,
   regionPath,
+  ROSTER_CONTINENTS,
   SECTORS,
   SECTOR_LABELS,
   sectorOf,
   type Sector,
+  universityPath,
   uniqueCities,
   uniqueCountries,
   uniqueDepartments,
@@ -39,6 +42,12 @@ import {
   type Roster,
   type RosterEntry,
 } from './data.ts';
+import {
+  almaMaterInfo,
+  almaMaterPath,
+  canonicalAlmaMater,
+  isVietnameseInstitution,
+} from './alma-mater.ts';
 import { abbreviateInsightText, escapeHtml, isUnitedStates, showToast } from './utils.ts';
 import { applyFavoriteToggle, fieldDropdownLabel, renderRosterEntry } from './render.ts';
 import {
@@ -261,14 +270,15 @@ function renderShell() {
     <div class="result-row">
       <p class="result-count" id="result-count" aria-live="polite"></p>
       <nav class="site-nav" aria-label="Site">
-          ${siteNavLink('index.html?view=insights', 'Diaspora Insights & Pathways', ICONS.insights, ' data-view="insights"')}
+          ${siteNavLink('./?view=insights', 'Diaspora Insights & Pathways', ICONS.insights, ' data-view="insights" rel="nofollow"')}
           ${siteNavLink('connections.html', 'Research Connections', ICONS.connections)}
-          ${siteNavLink('index.html?view=health', 'Data Health & Completeness', ICONS.health, ' data-view="health"')}
+          ${siteNavLink('./?view=health', 'Data Health & Completeness', ICONS.health, ' data-view="health" rel="nofollow"')}
           ${siteNavLink(`${import.meta.env.BASE_URL}vietprofs.pdf`, 'Read the paper (PDF)', PAPER_ICON, EXTERNAL)}
           ${renderShareMenu({ title: 'VietProfs: Vietnamese scholars and scientists worldwide' })}
         </nav>
     </div>
     <div class="roster" id="roster"><p class="empty-state">Loading directory…</p></div>
+    <section class="directory-browse" id="directory-browse" aria-label="Browse VietProfs directory"></section>
     ${renderAddFab('submit.html')}
     <button type="button" id="back-to-top" class="back-to-top" aria-label="Back to top" title="Back to top" hidden>
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -588,11 +598,13 @@ async function init() {
   const personFieldOf = (person: RosterEntry): string =>
     fieldByPerson.get(person) ??
     fieldOf(person.department, person.university, person.researchAreas);
-  // Single O(N) tally for country, continent, field, and track counts used at startup.
+  // Single O(N) tally for country, continent, field, track, organization, and alma mater counts used at startup.
   const allCountryCounts = new Map<string, number>();
   const allContinentCounts = new Map<string, number>();
   const fieldCounts = new Map<string, number>();
   const trackCounts = new Map<string, number>();
+  const universityCounts = new Map<string, number>();
+  const alumniCounts = new Map<string, number>();
   for (const person of roster) {
     const rawCountry = person.country || 'United States';
     const countryKey = isUnitedStates(rawCountry) ? 'US' : rawCountry;
@@ -602,6 +614,21 @@ async function init() {
     const f = personFieldOf(person);
     fieldCounts.set(f, (fieldCounts.get(f) ?? 0) + 1);
     if (person.track) trackCounts.set(person.track, (trackCounts.get(person.track) ?? 0) + 1);
+    if (person.university) {
+      universityCounts.set(person.university, (universityCounts.get(person.university) ?? 0) + 1);
+    }
+    const schools = new Set(
+      [
+        person.undergradInstitution,
+        person.msInstitution,
+        person.mdInstitution,
+        person.phdInstitution,
+        person.postdocInstitution,
+      ]
+        .map((school) => canonicalAlmaMater(school))
+        .filter((school): school is string => Boolean(school) && isVietnameseInstitution(school)),
+    );
+    for (const school of schools) alumniCounts.set(school, (alumniCounts.get(school) ?? 0) + 1);
   }
   const availableRegionHubs = new Set<string>();
   for (const [key, count] of allCountryCounts) {
@@ -611,6 +638,87 @@ async function init() {
   }
   for (const [cont, count] of allContinentCounts) {
     if (hasEnoughPeopleForRosterHub(count)) availableRegionHubs.add(cont);
+  }
+
+  const browseEl = document.getElementById('directory-browse');
+  if (browseEl) {
+    const base = import.meta.env.BASE_URL;
+    const renderLinks = (items: Array<{ label: string; href: string }>) =>
+      items
+        .map(({ label, href }) => `<a href="${escapeHtml(href)}">${escapeHtml(label)}</a>`)
+        .join('');
+    const fieldLinks = FIELDS.map((field) => ({
+      field,
+      count: fieldCounts.get(field) ?? 0,
+    }))
+      .filter(({ count }) => hasEnoughPeopleForIndexedHub(count))
+      .sort((a, b) => b.count - a.count || a.field.localeCompare(b.field))
+      .map(({ field, count }) => ({
+        label: `${field} (${count})`,
+        href: `${base}${fieldPath(field)}`,
+      }));
+    const regionLinks = [
+      ...ROSTER_CONTINENTS.map((continent) => ({
+        name: continent as string,
+        count: allContinentCounts.get(continent) ?? 0,
+      })),
+      ...[...allCountryCounts.entries()].map(([key, count]) => ({
+        name: key === 'US' ? 'United States' : key,
+        count,
+      })),
+    ]
+      .filter(({ count }) => hasEnoughPeopleForIndexedHub(count))
+      .sort((a, b) => b.count - a.count || a.name.localeCompare(b.name))
+      .map(({ name, count }) => ({
+        label: `${name} (${count})`,
+        href: `${base}${regionPath(name)}`,
+      }));
+    const alumniLinks = [...alumniCounts.entries()]
+      .filter(([, count]) => hasEnoughPeopleForIndexedHub(count))
+      .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))
+      .slice(0, 24)
+      .map(([school, count]) => ({
+        label: `${almaMaterInfo(school)?.short ?? school} (${count})`,
+        href: `${base}${almaMaterPath(school)}`,
+      }));
+    const universityLinks = [...universityCounts.entries()]
+      .filter(([, count]) => hasEnoughPeopleForIndexedHub(count))
+      .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))
+      .slice(0, 24)
+      .map(([university, count]) => ({
+        label: `${university} (${count})`,
+        href: `${base}${universityPath(university)}`,
+      }));
+    browseEl.innerHTML = `
+      <h2 class="directory-browse-heading">Browse VietProfs</h2>
+      <p class="directory-browse-intro"><strong>VietProfs</strong> is an open, verified directory of ${roster.length.toLocaleString('en-US')} Vietnamese and Vietnamese-diaspora scholars, researchers, and scientists across ${allCountryCounts.size} countries and ${universityCounts.size.toLocaleString('en-US')} universities, research institutes, and corporate labs worldwide.</p>
+      <div class="directory-browse-groups">
+        <div class="directory-browse-group">
+          <h3>Disciplines</h3>
+          <div class="directory-browse-links">${renderLinks(fieldLinks)}</div>
+        </div>
+        <div class="directory-browse-group">
+          <h3>Regions</h3>
+          <div class="directory-browse-links">${renderLinks(regionLinks)}</div>
+        </div>
+        <div class="directory-browse-group">
+          <h3>Vietnamese Alma Maters</h3>
+          <div class="directory-browse-links">${renderLinks(alumniLinks)}</div>
+        </div>
+        <div class="directory-browse-group">
+          <h3>Top Organizations</h3>
+          <div class="directory-browse-links">${renderLinks(universityLinks)}</div>
+        </div>
+        <div class="directory-browse-group">
+          <h3>Resources</h3>
+          <div class="directory-browse-links">
+            <a href="${escapeHtml(`${base}connections.html`)}">Research Connections</a>
+            <a href="${escapeHtml(`${base}submit.html`)}">Submit or Update an Entry</a>
+            <a href="${escapeHtml(`${base}vietprofs.pdf`)}" target="_blank" rel="noopener noreferrer">Read the Paper (PDF)</a>
+          </div>
+        </div>
+      </div>
+    `;
   }
 
   const activeTracks = [

@@ -18,9 +18,9 @@ export const ICONS: Record<Destination, string> = {
 };
 
 const LINKS: Array<[Destination, string, string]> = [
-  ['directory', 'index.html', 'Back to Directory'],
-  ['health', 'index.html?view=health', 'Data Health & Completeness'],
-  ['insights', 'index.html?view=insights', 'Diaspora Insights & Pathways'],
+  ['directory', '', 'Back to Directory'],
+  ['health', '?view=health', 'Data Health & Completeness'],
+  ['insights', '?view=insights', 'Diaspora Insights & Pathways'],
   ['connections', 'connections.html', 'Research Connections'],
   ['submit', 'submit.html', 'Submit / Update'],
 ];
@@ -28,7 +28,8 @@ const LINKS: Array<[Destination, string, string]> = [
 export function renderSeeAlso(base: string, current?: Destination): string {
   const links = LINKS.filter(([key]) => key !== current).map(([key, href, label]) => {
     const name = escapeHtml(label);
-    return `<a class="see-also-link" href="${escapeHtml(`${base}${href}`)}" aria-label="${name}" title="${name}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${ICONS[key]}"/></svg></a>`;
+    const rel = href.includes('?') ? ' rel="nofollow"' : '';
+    return `<a class="see-also-link" href="${escapeHtml(`${base}${href}`)}"${rel} aria-label="${name}" title="${name}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${ICONS[key]}"/></svg></a>`;
   });
   return `<section class="man-section see-also">
           <h2>SEE ALSO</h2>

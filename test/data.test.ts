@@ -1216,7 +1216,8 @@ test('labs.html and industry.html redirect to the sector filter on the single di
     const html = readFileSync(new URL(`../${sector}.html`, import.meta.url), 'utf8');
     assert.match(html, new RegExp(`http-equiv="refresh" content="0; url=\\./\\?sector=${sector}"`));
     assert.match(html, new RegExp(`location\\.replace\\('\\./\\?sector=${sector}'`));
-    assert.match(html, new RegExp(`rel="canonical" href="[^"]+/\\?sector=${sector}"`));
+    assert.match(html, /name="robots" content="noindex"/);
+    assert.doesNotMatch(html, /rel="canonical"/);
     assert.doesNotMatch(html, /data-roster/);
   }
 });

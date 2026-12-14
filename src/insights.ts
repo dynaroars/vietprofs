@@ -467,7 +467,7 @@ export function renderHealthPanel(
         </div>
         <nav class="html-standalone-links" aria-label="Standalone HTML pages">
           <span>${htmlInventory.standalone} standalone:</span>
-          <a href="${safeBase}index.html">Directory</a>
+          <a href="${safeBase}">Directory</a>
           <a href="${safeBase}connections.html">Connections</a>
           <a href="${safeBase}submit.html">Submit / Update</a>
           <a href="${safeBase}404.html">404</a>

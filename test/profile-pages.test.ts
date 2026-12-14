@@ -5,6 +5,7 @@ import {
   fieldPath,
   fieldRegionPath,
   fieldSlug,
+  hasEnoughPeopleForIndexedHub,
   hasEnoughPeopleForRosterHub,
   personPath,
   regionPath,
@@ -43,6 +44,8 @@ test('discipline and region hub paths generate clean canonical filenames', () =>
   );
   assert.equal(hasEnoughPeopleForRosterHub(2), false);
   assert.equal(hasEnoughPeopleForRosterHub(3), true);
+  assert.equal(hasEnoughPeopleForIndexedHub(9), false);
+  assert.equal(hasEnoughPeopleForIndexedHub(10), true);
 });
 
 test('generated profile pages use shared styles without page-specific CSS', async () => {
@@ -206,4 +209,27 @@ test('social preview cards and SEO metadata cover primary entry points', async (
   );
   assert.match(generator, /function renderIndexFallback/);
   assert.match(generator, /<loc>\$\{siteUrl\}\/connections\.html<\/loc>/);
+  assert.match(generator, /<sitemapindex xmlns=/);
+  assert.match(generator, /sitemaps\/core\.xml/);
+  assert.match(generator, /sitemaps\/hubs\.xml/);
+  assert.match(generator, /sitemaps\/people\.xml/);
+  assert.match(generator, /noindex, follow/);
+  assert.match(generator, /function buildProfileSummary/);
+  assert.doesNotMatch(generator, /index\.html\?/);
+
+  const robotsTxt = await readFile(new URL('../public/robots.txt', import.meta.url), 'utf8');
+  assert.match(robotsTxt, /^Disallow: \/index\.html$/m);
+  assert.match(robotsTxt, /^Disallow: \/\?$/m);
+  assert.match(robotsTxt, /^Disallow: \/submit\.html\?$/m);
+  assert.doesNotMatch(robotsTxt, /Disallow: \/\*\?\*/);
+
+  for (const redirectPage of ['labs.html', 'industry.html']) {
+    const html = await readFile(new URL(`../${redirectPage}`, import.meta.url), 'utf8');
+    assert.match(html, /name="robots" content="noindex"/);
+    assert.doesNotMatch(html, /rel="canonical"/);
+  }
+
+  const seeAlso = await readFile(new URL('../src/see-also.ts', import.meta.url), 'utf8');
+  assert.doesNotMatch(seeAlso, /index\.html/);
+  assert.match(seeAlso, /rel="nofollow"/);
 });
