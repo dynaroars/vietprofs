@@ -5,10 +5,12 @@ import { stripDiacritics } from '../../src/utils.ts';
 import { isMinnesotaTwinCities } from './minnesota-register.ts';
 
 const cambridge = 'api.repository.cam.ac.uk';
+const western = 'uwo.scholaris.ca';
 const cornell = 'ecommons.cornell.edu';
 const chair = 'dc.contributor.chair';
 const institutions = new Map([
   [cornell, 'Cornell University'],
+  [western, 'Western University'],
   [cambridge, 'University of Cambridge'],
   ['conservancy.umn.edu', 'University of Minnesota'],
   ['dr.lib.iastate.edu', 'Iowa State University'],
@@ -121,6 +123,17 @@ function doctoralItem(host: string, metadata: Record<string, unknown>) {
     const genre = values(metadata, 'dc.type.genre');
     return (
       kind[0] === 'Text' && genre?.length === 1 && genre[0] === 'Dissertation' && degrees.length > 0
+    );
+  }
+  // Scholarship@Western migrated both master's and doctoral theses. Require
+  // an original ETD identifier and an explicit Western PhD on the same item.
+  if (host === western) {
+    return (
+      kind[0] === 'thesis' &&
+      single('dc.publisher') === 'The University of Western Ontario' &&
+      /^https:\/\/ir\.lib\.uwo\.ca\/etd\/\d+$/.test(single('uwo.identifier') ?? '') &&
+      !!single('thesis.degree.discipline') &&
+      single('thesis.degree.name') === 'Ph D'
     );
   }
   if (kind[0] !== 'Thesis') return false;

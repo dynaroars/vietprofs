@@ -63,6 +63,39 @@ test('DSpace rejects other graduates, conflicting degrees and incomplete metadat
   ])
     assert.ok(checkMetadata(changes));
 });
+test('Western requires the original ETD, publisher, discipline and explicit doctoral degree', () => {
+  const item = url.replace('utoronto.', 'uwo.');
+  const western = {
+    'dc.contributor.author': metadata['dc.contributor.author'],
+    'dc.contributor.advisor': metadata['dc.contributor.advisor'],
+    'dc.type': fields('thesis'),
+    'dc.publisher': fields('The University of Western Ontario'),
+    'uwo.identifier': fields('https://ir.lib.uwo.ca/etd/1234'),
+    'thesis.degree.discipline': fields('Business'),
+    'thesis.degree.name': fields('Ph D'),
+  };
+  const check = (changes: Record<string, unknown>, institution = 'Western University') =>
+    checkDSpaceRecord({
+      ...entry,
+      url: item,
+      responseUrl: item,
+      institution,
+      json: { ...json, metadata: { ...western, ...changes } },
+    });
+  assert.equal(check({}), null);
+  assert.ok(check({}, 'University of Toronto'));
+  for (const changes of [
+    { 'dc.type': fields('Thesis') },
+    { 'dc.publisher': fields('Another University') },
+    { 'uwo.identifier': fields('https://ir.lib.uwo.ca/faculty/1234') },
+    { 'thesis.degree.name': fields('M Sc') },
+    { 'thesis.degree.level': fields('Masters') },
+    { 'thesis.degree.discipline': [] },
+    { 'dc.contributor.advisor': fields('Jones, Ann') },
+  ])
+    assert.ok(check(changes));
+});
+
 test('Toronto accepts a doctoral thesis with a supplementary video only on the same item', () => {
   const media = { 'dc.type': fields('Thesis', 'Video'), 'dc.description.degree': fields('PhD') };
   assert.equal(checkMetadata(media), null);

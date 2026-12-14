@@ -488,6 +488,11 @@ institution and no `phdAdvisors`, CS and STEM first, skipping ids checked recent
    the upload date. If the catalog and signed dissertation differ on who supervised the
    doctorate, check the graduate program's register and faculty CVs. Leave unresolved
    conflicts for review even when a source passes the automated check.
+   [Scholarship@Western](https://uwo.scholaris.ca/) preserves the old
+   `ir.lib.uwo.ca/etd/` number in `uwo.identifier`. Check the publisher,
+   discipline and `thesis.degree.name` on that record. Both master's and
+   doctoral works have type `thesis`. Compare all advisor fields with
+   the PDF cover, including joint supervisors.
    Cambridge's [Apollo](https://www.repository.cam.ac.uk/) lists ordered `cam.supervisor`
    fields at `https://api.repository.cam.ac.uk/server/api/core/items/<uuid>`.
    Check the qualification and awarding university. A `cam.supervisor.orcid`
