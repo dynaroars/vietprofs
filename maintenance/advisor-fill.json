@@ -1579,9 +1579,13 @@
       "note": "Checked personal site and official profile (and CV/bio pages where linked); no explicit PhD advisor statement."
     },
     "vp-0929": {
-      "checkedAt": "2026-11-28",
-      "outcome": "not-found",
-      "note": "Checked personal site and official profile (and CV/bio pages where linked); no explicit PhD advisor statement."
+      "checkedAt": "2026-12-14",
+      "outcome": "applied",
+      "advisors": [
+        "Van Anh Ho",
+        "Nak Young Chong"
+      ],
+      "source": "https://dspace.jaist.ac.jp/dspace/bitstream/10119/17790/2/paper.pdf"
     },
     "vp-0930": {
       "checkedAt": "2026-11-28",
@@ -1589,9 +1593,12 @@
       "note": "Checked personal site and official profile (and CV/bio pages where linked); no explicit PhD advisor statement."
     },
     "vp-0931": {
-      "checkedAt": "2026-11-28",
-      "outcome": "not-found",
-      "note": "Checked personal site and official profile (and CV/bio pages where linked); no explicit PhD advisor statement."
+      "checkedAt": "2026-12-14",
+      "outcome": "applied",
+      "advisors": [
+        "Le Minh Nguyen"
+      ],
+      "source": "https://dspace.jaist.ac.jp/dspace/bitstream/10119/16169/2/paper.pdf"
     },
     "vp-0937": {
       "checkedAt": "2026-11-28",
@@ -1976,6 +1983,15 @@
       "checkedAt": "2026-11-28",
       "outcome": "not-found",
       "note": "Checked site, CV page; no advisor named; thesis not located."
+    },
+    "vp-1402": {
+      "checkedAt": "2026-12-14",
+      "outcome": "applied",
+      "advisors": [
+        "Van-Nam Huynh",
+        "Takashi Hashimoto"
+      ],
+      "source": "https://dspace.jaist.ac.jp/dspace/bitstream/10119/16759/2/paper.pdf"
     },
     "vp-1404": {
       "checkedAt": "2026-11-28",
@@ -2603,6 +2619,15 @@
         "Sivakumar Appa Iyer"
       ],
       "source": "https://dr.ntu.edu.sg/server/api/core/items/3cb41c31-1e32-489d-91f9-0b51ce039fca"
+    },
+    "vp-3518": {
+      "checkedAt": "2026-12-14",
+      "outcome": "applied",
+      "advisors": [
+        "Van Anh Ho",
+        "Yonghoon Ji"
+      ],
+      "source": "https://dspace.jaist.ac.jp/dspace/bitstream/10119/19401/6/paper.pdf"
     },
     "vp-3519": {
       "checkedAt": "2026-12-14",
