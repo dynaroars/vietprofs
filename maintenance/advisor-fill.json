@@ -993,9 +993,15 @@
       "source": "https://www.cirrelt.ca/cirrelt/images/file/soutenancethesetienmai-2016-03-11.pdf"
     },
     "vp-0499": {
-      "checkedAt": "2026-11-28",
-      "outcome": "not-found",
-      "note": "Checked personal website, official profile page, and web searches for dissertation/repository metadata; no page explicitly naming the PhD advisor found (unfetchable repositories or none). Unverified search leads not recorded."
+      "checkedAt": "2026-12-14",
+      "outcome": "applied",
+      "advisors": [
+        "W. Ken Busfield",
+        "Ian D Jenkins",
+        "Ezio Rizzardo",
+        "David H Solomon"
+      ],
+      "source": "https://research-repository.griffith.edu.au/server/api/core/items/e1635c5b-475e-4e1f-99be-5c0085dc6e62"
     },
     "vp-0500": {
       "checkedAt": "2026-12-04",
@@ -1702,6 +1708,15 @@
       "outcome": "not-found",
       "note": "Checked personal website, official profile, and available dissertation/genealogy sources; no page explicitly naming the PhD advisor was fetched"
     },
+    "vp-1077": {
+      "checkedAt": "2026-12-14",
+      "outcome": "applied",
+      "advisors": [
+        "Abdul Sattar",
+        "Duc Nghia Pham"
+      ],
+      "source": "https://research-repository.griffith.edu.au/server/api/core/items/a5bbad31-d883-56f8-9854-2f85a6aad348"
+    },
     "vp-1088": {
       "checkedAt": "2026-11-28",
       "outcome": "applied",
@@ -1806,6 +1821,15 @@
       "checkedAt": "2026-11-28",
       "outcome": "not-found",
       "note": "Checked personal website, official profile, and available dissertation/genealogy sources; no page explicitly naming the PhD advisor was fetched"
+    },
+    "vp-1201": {
+      "checkedAt": "2026-12-14",
+      "outcome": "applied",
+      "advisors": [
+        "Hugh Wilkins",
+        "Young-Sook Lee"
+      ],
+      "source": "https://research-repository.griffith.edu.au/server/api/core/items/b7429295-95ca-5124-bde0-778b14dbf1fa"
     },
     "vp-1220": {
       "checkedAt": "2026-11-28",
@@ -2125,6 +2149,25 @@
       "checkedAt": "2026-11-28",
       "outcome": "not-found",
       "note": "Checked TH Köln profile/site; no advisor named."
+    },
+    "vp-1991": {
+      "checkedAt": "2026-12-14",
+      "outcome": "applied",
+      "advisors": [
+        "Ronald J. Quinn",
+        "Ngoc B. Pham"
+      ],
+      "source": "https://research-repository.griffith.edu.au/server/api/core/bitstreams/f7b24e73-8422-59f7-a4d4-96a82ac3c0d5/content"
+    },
+    "vp-1994": {
+      "checkedAt": "2026-12-14",
+      "outcome": "applied",
+      "advisors": [
+        "Tom Nguyen",
+        "Abdulnasser Hatemi-J",
+        "Christine Smith"
+      ],
+      "source": "https://research-repository.griffith.edu.au/server/api/core/items/90e20c62-0db9-4521-b91d-59c29e507572"
     },
     "vp-1996": {
       "checkedAt": "2026-12-14",
