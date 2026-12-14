@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-14T18:20:22.280Z",
+  "updatedAt": "2026-12-14T18:24:51.781Z",
   "relationships": [
     {
       "id": "rel-coauthor-vp-0015-vp-0018",
@@ -1877,9 +1877,14 @@
         "https://profiles.uts.edu.au/diep.nguyen",
         "https://sites.google.com/view/dinh-thai-hoang/home",
         "https://arxiv.org/abs/2005.02816",
-        "https://opus.lib.uts.edu.au/bitstream/10453/142003/3/Learning%20Latent%20Representation%20for%20IoT%20Anomaly%20Detection.pdf"
+        "https://opus.lib.uts.edu.au/bitstream/10453/142003/3/Learning%20Latent%20Representation%20for%20IoT%20Anomaly%20Detection.pdf",
+        "https://opus.lib.uts.edu.au/bitstream/10453/158061/1/01front.pdf",
+        "https://sites.google.com/view/dinh-thai-hoang/publications",
+        "https://sites.google.com/view/diep-n-nguyen/publications",
+        "https://sites.google.com/view/dinh-thai-hoang/research-group",
+        "https://www.liverpool.ac.uk/people/huynh-nguyen"
       ],
-      "evidence": "Diep N. Nguyen (vp-0548) and Dinh Thai Hoang (vp-0841) are both faculty in UTS's School of Electrical and Data Engineering / 5G-6G wireless research group, identity-resolved via matching middle initials and shared UTS affiliation. Two retained works list both as authors. (A search initially misattributed these to a same-batch entry, \"Duong Tuan Hoang\"; the actual coauthor, identity-resolved against the exact author string \"Dinh Thai Hoang\", is the separate roster entry vp-0841.)",
+      "evidence": "Diep N. Nguyen (vp-0548) and Dinh Thai Hoang (vp-0841) are both faculty in UTS's School of Electrical and Data Engineering / 5G-6G wireless research group, identity-resolved via matching middle initials and shared UTS affiliation. Two retained works list both as authors. (A search initially misattributed these to a same-batch entry, \"Duong Tuan Hoang\"; the actual coauthor, identity-resolved against the exact author string \"Dinh Thai Hoang\", is the separate roster entry vp-0841.) The two UTS publication lists and the student bibliography identify additional joint works with Nguyen Van Huynh. The UTS profile for Hoang Dinh links the bibliography under Dinh Thai Hoang.",
       "works": [
         {
           "identifier": "arXiv:2005.02816",
@@ -1892,9 +1897,105 @@
           "title": "Learning Latent Representation for IoT Anomaly Detection",
           "date": "2020",
           "url": "https://opus.lib.uts.edu.au/bitstream/10453/142003/3/Learning%20Latent%20Representation%20for%20IoT%20Anomaly%20Detection.pdf"
+        },
+        {
+          "identifier": "doi:10.1109/glocom.2018.8647856",
+          "title": "Offloading Energy Efficiency with Delay Constraint for Cooperative Mobile Edge Computing Networks",
+          "date": "2018-12",
+          "url": "https://doi.org/10.1109/glocom.2018.8647856"
+        },
+        {
+          "identifier": "doi:10.1109/jsac.2019.2904371",
+          "title": "Optimal and Fast Real-Time Resource Slicing With Deep Dueling Neural Networks",
+          "date": "2019-06",
+          "url": "https://doi.org/10.1109/jsac.2019.2904371"
+        },
+        {
+          "identifier": "doi:10.1109/tcomm.2019.2913871",
+          "title": "Optimal and Low-Complexity Dynamic Spectrum Access for RF-Powered Ambient Backscatter System With Online Reinforcement Learning",
+          "date": "2019-08",
+          "url": "https://doi.org/10.1109/tcomm.2019.2913871"
+        },
+        {
+          "identifier": "doi:10.1109/jsac.2019.2933889",
+          "title": "“Jam Me If You Can:” Defeating Jammer With Deep Dueling Neural Network Architecture and Ambient Backscattering Augmented Communications",
+          "date": "2019-11",
+          "url": "https://doi.org/10.1109/jsac.2019.2933889"
+        },
+        {
+          "identifier": "doi:10.1109/lwc.2019.2947417",
+          "title": "Ambient Backscatter: A Novel Method to Defend Jamming Attacks for Wireless Networks",
+          "date": "2020-02",
+          "url": "https://doi.org/10.1109/lwc.2019.2947417"
+        },
+        {
+          "identifier": "doi:10.1109/tcomm.2021.3088305",
+          "title": "Optimal Beam Association for High Mobility mmWave Vehicular Networks: Lightweight Parallel Reinforcement Learning Approach",
+          "date": "2021-09",
+          "url": "https://doi.org/10.1109/tcomm.2021.3088305"
+        },
+        {
+          "identifier": "doi:10.1109/twc.2021.3078439",
+          "title": "DeepFake: Deep Dueling-Based Deception Strategy to Defeat Reactive Jammers",
+          "date": "2021-10",
+          "url": "https://doi.org/10.1109/twc.2021.3078439"
+        },
+        {
+          "identifier": "doi:10.1109/twc.2021.3077018",
+          "title": "Time Scheduling and Energy Trading for Heterogeneous Wireless-Powered and Backscattering-Based IoT Networks",
+          "date": "2021-10",
+          "url": "https://doi.org/10.1109/twc.2021.3077018"
+        },
+        {
+          "identifier": "doi:10.1109/jsac.2021.3118432",
+          "title": "Joint Coding and Scheduling Optimization for Distributed Learning Over Wireless Edge Networks",
+          "date": "2022-02",
+          "url": "https://doi.org/10.1109/jsac.2021.3118432"
+        },
+        {
+          "identifier": "doi:10.1109/twc.2022.3158189",
+          "title": "Defeating Super-Reactive Jammers With Deception Strategy: Modeling, Signal Detection, and Performance Analysis",
+          "date": "2022-09",
+          "url": "https://doi.org/10.1109/twc.2022.3158189"
+        },
+        {
+          "identifier": "doi:10.1109/wcnc55385.2023.10118774",
+          "title": "Defeating Eavesdroppers with Ambient Backscatter Communications",
+          "date": "2023-03",
+          "url": "https://doi.org/10.1109/wcnc55385.2023.10118774"
+        },
+        {
+          "identifier": "doi:10.1109/jiot.2022.3151201",
+          "title": "Joint Speed Control and Energy Replenishment Optimization for UAV-Assisted IoT Data Collection With Deep Reinforcement Transfer Learning",
+          "date": "2023-04-01",
+          "url": "https://doi.org/10.1109/jiot.2022.3151201"
+        },
+        {
+          "identifier": "doi:10.1002/9781119873747",
+          "title": "Deep Reinforcement Learning for Wireless Communications and Networking",
+          "date": "2023-06-30",
+          "url": "https://doi.org/10.1002/9781119873747"
+        },
+        {
+          "identifier": "doi:10.1109/tccn.2024.3485648",
+          "title": "DDPG-E2E: A Novel Policy Gradient Approach for End-to-End Communication Systems",
+          "date": "2025-06",
+          "url": "https://doi.org/10.1109/tccn.2024.3485648"
+        },
+        {
+          "identifier": "doi:10.1109/jiot.2025.3536702",
+          "title": "Securing MIMO Wiretap Channel With Learning-Based Friendly Jamming Under Imperfect CSI",
+          "date": "2025-06-01",
+          "url": "https://doi.org/10.1109/jiot.2025.3536702"
+        },
+        {
+          "identifier": "doi:10.1109/tcomm.2026.3675471",
+          "title": "Deep Learning-Driven Friendly Jamming for Secure Multicarrier ISAC Under Channel Uncertainty",
+          "date": "2026",
+          "url": "https://doi.org/10.1109/tcomm.2026.3675471"
         }
       ],
-      "verifiedAt": "2026-09-28T06:59:56.533Z",
+      "verifiedAt": "2026-12-14T18:24:51.781Z",
       "direct": false,
       "notes": ""
     },
@@ -16916,6 +17017,277 @@
         }
       ],
       "verifiedAt": "2026-12-14T18:20:22.280Z",
+      "direct": false,
+      "notes": ""
+    },
+    {
+      "id": "rel-doctoral-advisor-vp-0548-vp-1264",
+      "type": "doctoral-advisor",
+      "sourceId": "vp-0548",
+      "targetId": "vp-1264",
+      "sources": [
+        "https://opus.lib.uts.edu.au/bitstream/10453/158061/1/01front.pdf",
+        "https://opus.lib.uts.edu.au/handle/10453/158061",
+        "https://sites.google.com/view/dinh-thai-hoang/research-group",
+        "https://www.liverpool.ac.uk/people/huynh-nguyen",
+        "https://profiles.uts.edu.au/diep.nguyen",
+        "https://sites.google.com/view/diep-n-nguyen/research"
+      ],
+      "evidence": "The UTS doctoral title page names Diep N. Nguyen first. His research page identifies Nguyen Van Huynh as a PhD student and Google fellow. Liverpool confirms the fellowship and the UTS doctorate, and the supervision list gives the thesis title and later appointment.",
+      "works": [],
+      "verifiedAt": "2026-12-14T18:24:51.781Z",
+      "direct": false,
+      "notes": ""
+    },
+    {
+      "id": "rel-doctoral-advisor-vp-0841-vp-1264",
+      "type": "doctoral-advisor",
+      "sourceId": "vp-0841",
+      "targetId": "vp-1264",
+      "sources": [
+        "https://opus.lib.uts.edu.au/bitstream/10453/158061/1/01front.pdf",
+        "https://opus.lib.uts.edu.au/handle/10453/158061",
+        "https://sites.google.com/view/dinh-thai-hoang/research-group",
+        "https://www.liverpool.ac.uk/people/huynh-nguyen",
+        "https://profiles.uts.edu.au/Hoang.Dinh",
+        "https://sites.google.com/view/dinh-thai-hoang/"
+      ],
+      "evidence": "The UTS doctoral title page lists Hoang Dinh as the second supervisor. The UTS profile for Hoang Dinh links Dinh Thai Hoang’s site, which names Huynh Nguyen under the same dissertation title and follows his appointments through Liverpool.",
+      "works": [],
+      "verifiedAt": "2026-12-14T18:24:51.781Z",
+      "direct": false,
+      "notes": ""
+    },
+    {
+      "id": "rel-coauthor-vp-0548-vp-1264",
+      "type": "coauthor",
+      "sourceId": "vp-0548",
+      "targetId": "vp-1264",
+      "sources": [
+        "https://opus.lib.uts.edu.au/bitstream/10453/158061/1/01front.pdf",
+        "https://sites.google.com/view/dinh-thai-hoang/publications",
+        "https://sites.google.com/view/diep-n-nguyen/publications",
+        "https://sites.google.com/view/dinh-thai-hoang/research-group",
+        "https://www.liverpool.ac.uk/people/huynh-nguyen",
+        "https://profiles.uts.edu.au/diep.nguyen"
+      ],
+      "evidence": "The UTS dissertation bibliography uses N. V. Huynh and D. N. Nguyen. Crossref expands these names to Nguyen Van Huynh and Diep N. Nguyen. Both supervisors list the work, with the graduate’s new affiliation documented in the group alumni list.",
+      "works": [
+        {
+          "identifier": "doi:10.1109/glocom.2018.8647856",
+          "title": "Offloading Energy Efficiency with Delay Constraint for Cooperative Mobile Edge Computing Networks",
+          "date": "2018-12",
+          "url": "https://doi.org/10.1109/glocom.2018.8647856"
+        },
+        {
+          "identifier": "doi:10.1109/jsac.2019.2904371",
+          "title": "Optimal and Fast Real-Time Resource Slicing With Deep Dueling Neural Networks",
+          "date": "2019-06",
+          "url": "https://doi.org/10.1109/jsac.2019.2904371"
+        },
+        {
+          "identifier": "doi:10.1109/tcomm.2019.2913871",
+          "title": "Optimal and Low-Complexity Dynamic Spectrum Access for RF-Powered Ambient Backscatter System With Online Reinforcement Learning",
+          "date": "2019-08",
+          "url": "https://doi.org/10.1109/tcomm.2019.2913871"
+        },
+        {
+          "identifier": "doi:10.1109/jsac.2019.2933889",
+          "title": "“Jam Me If You Can:” Defeating Jammer With Deep Dueling Neural Network Architecture and Ambient Backscattering Augmented Communications",
+          "date": "2019-11",
+          "url": "https://doi.org/10.1109/jsac.2019.2933889"
+        },
+        {
+          "identifier": "doi:10.1109/lwc.2019.2947417",
+          "title": "Ambient Backscatter: A Novel Method to Defend Jamming Attacks for Wireless Networks",
+          "date": "2020-02",
+          "url": "https://doi.org/10.1109/lwc.2019.2947417"
+        },
+        {
+          "identifier": "doi:10.1109/tcomm.2021.3088305",
+          "title": "Optimal Beam Association for High Mobility mmWave Vehicular Networks: Lightweight Parallel Reinforcement Learning Approach",
+          "date": "2021-09",
+          "url": "https://doi.org/10.1109/tcomm.2021.3088305"
+        },
+        {
+          "identifier": "doi:10.1109/twc.2021.3078439",
+          "title": "DeepFake: Deep Dueling-Based Deception Strategy to Defeat Reactive Jammers",
+          "date": "2021-10",
+          "url": "https://doi.org/10.1109/twc.2021.3078439"
+        },
+        {
+          "identifier": "doi:10.1109/twc.2021.3077018",
+          "title": "Time Scheduling and Energy Trading for Heterogeneous Wireless-Powered and Backscattering-Based IoT Networks",
+          "date": "2021-10",
+          "url": "https://doi.org/10.1109/twc.2021.3077018"
+        },
+        {
+          "identifier": "doi:10.1109/jsac.2021.3118432",
+          "title": "Joint Coding and Scheduling Optimization for Distributed Learning Over Wireless Edge Networks",
+          "date": "2022-02",
+          "url": "https://doi.org/10.1109/jsac.2021.3118432"
+        },
+        {
+          "identifier": "doi:10.1109/twc.2022.3158189",
+          "title": "Defeating Super-Reactive Jammers With Deception Strategy: Modeling, Signal Detection, and Performance Analysis",
+          "date": "2022-09",
+          "url": "https://doi.org/10.1109/twc.2022.3158189"
+        },
+        {
+          "identifier": "doi:10.1109/wcnc55385.2023.10118774",
+          "title": "Defeating Eavesdroppers with Ambient Backscatter Communications",
+          "date": "2023-03",
+          "url": "https://doi.org/10.1109/wcnc55385.2023.10118774"
+        },
+        {
+          "identifier": "doi:10.1109/jiot.2022.3151201",
+          "title": "Joint Speed Control and Energy Replenishment Optimization for UAV-Assisted IoT Data Collection With Deep Reinforcement Transfer Learning",
+          "date": "2023-04-01",
+          "url": "https://doi.org/10.1109/jiot.2022.3151201"
+        },
+        {
+          "identifier": "doi:10.1002/9781119873747",
+          "title": "Deep Reinforcement Learning for Wireless Communications and Networking",
+          "date": "2023-06-30",
+          "url": "https://doi.org/10.1002/9781119873747"
+        },
+        {
+          "identifier": "doi:10.1109/tccn.2024.3485648",
+          "title": "DDPG-E2E: A Novel Policy Gradient Approach for End-to-End Communication Systems",
+          "date": "2025-06",
+          "url": "https://doi.org/10.1109/tccn.2024.3485648"
+        },
+        {
+          "identifier": "doi:10.1109/jiot.2025.3536702",
+          "title": "Securing MIMO Wiretap Channel With Learning-Based Friendly Jamming Under Imperfect CSI",
+          "date": "2025-06-01",
+          "url": "https://doi.org/10.1109/jiot.2025.3536702"
+        },
+        {
+          "identifier": "doi:10.1109/tcomm.2026.3675471",
+          "title": "Deep Learning-Driven Friendly Jamming for Secure Multicarrier ISAC Under Channel Uncertainty",
+          "date": "2026",
+          "url": "https://doi.org/10.1109/tcomm.2026.3675471"
+        }
+      ],
+      "verifiedAt": "2026-12-14T18:24:51.781Z",
+      "direct": false,
+      "notes": ""
+    },
+    {
+      "id": "rel-coauthor-vp-0841-vp-1264",
+      "type": "coauthor",
+      "sourceId": "vp-0841",
+      "targetId": "vp-1264",
+      "sources": [
+        "https://opus.lib.uts.edu.au/bitstream/10453/158061/1/01front.pdf",
+        "https://sites.google.com/view/dinh-thai-hoang/publications",
+        "https://sites.google.com/view/diep-n-nguyen/publications",
+        "https://sites.google.com/view/dinh-thai-hoang/research-group",
+        "https://www.liverpool.ac.uk/people/huynh-nguyen",
+        "https://profiles.uts.edu.au/Hoang.Dinh",
+        "https://sites.google.com/view/dinh-thai-hoang/"
+      ],
+      "evidence": "The UTS group list connects Huynh Nguyen in Liverpool to the thesis by Huynh Nguyen Van. Its bibliography and the faculty publication lists use D. T. Hoang. The UTS profile and Crossref records identify this author as Dinh Thai Hoang.",
+      "works": [
+        {
+          "identifier": "doi:10.1109/glocom.2018.8647856",
+          "title": "Offloading Energy Efficiency with Delay Constraint for Cooperative Mobile Edge Computing Networks",
+          "date": "2018-12",
+          "url": "https://doi.org/10.1109/glocom.2018.8647856"
+        },
+        {
+          "identifier": "doi:10.1109/jsac.2019.2904371",
+          "title": "Optimal and Fast Real-Time Resource Slicing With Deep Dueling Neural Networks",
+          "date": "2019-06",
+          "url": "https://doi.org/10.1109/jsac.2019.2904371"
+        },
+        {
+          "identifier": "doi:10.1109/tcomm.2019.2913871",
+          "title": "Optimal and Low-Complexity Dynamic Spectrum Access for RF-Powered Ambient Backscatter System With Online Reinforcement Learning",
+          "date": "2019-08",
+          "url": "https://doi.org/10.1109/tcomm.2019.2913871"
+        },
+        {
+          "identifier": "doi:10.1109/jsac.2019.2933889",
+          "title": "“Jam Me If You Can:” Defeating Jammer With Deep Dueling Neural Network Architecture and Ambient Backscattering Augmented Communications",
+          "date": "2019-11",
+          "url": "https://doi.org/10.1109/jsac.2019.2933889"
+        },
+        {
+          "identifier": "doi:10.1109/lwc.2019.2947417",
+          "title": "Ambient Backscatter: A Novel Method to Defend Jamming Attacks for Wireless Networks",
+          "date": "2020-02",
+          "url": "https://doi.org/10.1109/lwc.2019.2947417"
+        },
+        {
+          "identifier": "doi:10.1109/tcomm.2021.3088305",
+          "title": "Optimal Beam Association for High Mobility mmWave Vehicular Networks: Lightweight Parallel Reinforcement Learning Approach",
+          "date": "2021-09",
+          "url": "https://doi.org/10.1109/tcomm.2021.3088305"
+        },
+        {
+          "identifier": "doi:10.1109/twc.2021.3078439",
+          "title": "DeepFake: Deep Dueling-Based Deception Strategy to Defeat Reactive Jammers",
+          "date": "2021-10",
+          "url": "https://doi.org/10.1109/twc.2021.3078439"
+        },
+        {
+          "identifier": "doi:10.1109/twc.2021.3077018",
+          "title": "Time Scheduling and Energy Trading for Heterogeneous Wireless-Powered and Backscattering-Based IoT Networks",
+          "date": "2021-10",
+          "url": "https://doi.org/10.1109/twc.2021.3077018"
+        },
+        {
+          "identifier": "doi:10.1109/jsac.2021.3118432",
+          "title": "Joint Coding and Scheduling Optimization for Distributed Learning Over Wireless Edge Networks",
+          "date": "2022-02",
+          "url": "https://doi.org/10.1109/jsac.2021.3118432"
+        },
+        {
+          "identifier": "doi:10.1109/twc.2022.3158189",
+          "title": "Defeating Super-Reactive Jammers With Deception Strategy: Modeling, Signal Detection, and Performance Analysis",
+          "date": "2022-09",
+          "url": "https://doi.org/10.1109/twc.2022.3158189"
+        },
+        {
+          "identifier": "doi:10.1109/wcnc55385.2023.10118774",
+          "title": "Defeating Eavesdroppers with Ambient Backscatter Communications",
+          "date": "2023-03",
+          "url": "https://doi.org/10.1109/wcnc55385.2023.10118774"
+        },
+        {
+          "identifier": "doi:10.1109/jiot.2022.3151201",
+          "title": "Joint Speed Control and Energy Replenishment Optimization for UAV-Assisted IoT Data Collection With Deep Reinforcement Transfer Learning",
+          "date": "2023-04-01",
+          "url": "https://doi.org/10.1109/jiot.2022.3151201"
+        },
+        {
+          "identifier": "doi:10.1002/9781119873747",
+          "title": "Deep Reinforcement Learning for Wireless Communications and Networking",
+          "date": "2023-06-30",
+          "url": "https://doi.org/10.1002/9781119873747"
+        },
+        {
+          "identifier": "doi:10.1109/tccn.2024.3485648",
+          "title": "DDPG-E2E: A Novel Policy Gradient Approach for End-to-End Communication Systems",
+          "date": "2025-06",
+          "url": "https://doi.org/10.1109/tccn.2024.3485648"
+        },
+        {
+          "identifier": "doi:10.1109/jiot.2025.3536702",
+          "title": "Securing MIMO Wiretap Channel With Learning-Based Friendly Jamming Under Imperfect CSI",
+          "date": "2025-06-01",
+          "url": "https://doi.org/10.1109/jiot.2025.3536702"
+        },
+        {
+          "identifier": "doi:10.1109/tcomm.2026.3675471",
+          "title": "Deep Learning-Driven Friendly Jamming for Secure Multicarrier ISAC Under Channel Uncertainty",
+          "date": "2026",
+          "url": "https://doi.org/10.1109/tcomm.2026.3675471"
+        }
+      ],
+      "verifiedAt": "2026-12-14T18:24:51.781Z",
       "direct": false,
       "notes": ""
     }
