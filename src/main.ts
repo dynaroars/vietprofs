@@ -208,6 +208,9 @@ function siteNavLink(href: string, label: string, icon: string, attrs = ''): str
 }
 
 function renderShell() {
+  // Keep prerendered directory intro & hub links in the DOM while data.json loads so crawlers
+  // (like Googlebot Smartphone) never snapshot an empty "Loading directory…" shell.
+  const prerenderedBrowse = app.querySelector('.prerendered-directory')?.innerHTML ?? '';
   app.innerHTML = `
     <header>
       <div class="title-row">
@@ -278,7 +281,7 @@ function renderShell() {
         </nav>
     </div>
     <div class="roster" id="roster"><p class="empty-state">Loading directory…</p></div>
-    <section class="directory-browse" id="directory-browse" aria-label="Browse VietProfs directory"></section>
+    <section class="directory-browse" id="directory-browse" aria-label="Browse VietProfs directory">${prerenderedBrowse}</section>
     ${renderAddFab('submit.html')}
     <button type="button" id="back-to-top" class="back-to-top" aria-label="Back to top" title="Back to top" hidden>
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -568,16 +571,39 @@ function renderRoster(
   }
 }
 
+function dailyShuffle<T>(items: readonly T[]): T[] {
+  // Deterministic UTC-day seed so visitors and search crawlers see a stable default roster
+  // throughout the day while still rotating fairly every day.
+  const dayKey = new Date().toISOString().slice(0, 10);
+  let seed = 2166136261;
+  for (let i = 0; i < dayKey.length; i += 1) {
+    seed ^= dayKey.charCodeAt(i);
+    seed = Math.imul(seed, 16777619);
+  }
+  const nextRand = () => {
+    seed = (seed + 0x6d2b79f5) | 0;
+    let t = Math.imul(seed ^ (seed >>> 15), 1 | seed);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+  const copy = [...items];
+  for (let i = copy.length - 1; i > 0; i -= 1) {
+    const j = Math.floor(nextRand() * (i + 1));
+    [copy[i], copy[j]] = [copy[j], copy[i]];
+  }
+  return copy;
+}
+
 async function init() {
   renderShell();
 
   let roster: Roster;
   const relationshipsPromise = loadRelationships();
   try {
-    // Keep one randomized order for the session so the default directory view is less
-    // predictable, without reshuffling every time a filter or search is changed.
+    // Keep one randomized order for the day so the default directory view is fair without
+    // reshuffling on every reload or crawl.
     const rawRoster = await loadRoster();
-    roster = shuffle(rawRoster);
+    roster = dailyShuffle(rawRoster);
   } catch {
     document.getElementById('roster').innerHTML =
       '<p class="empty-state">Could not load the roster. Please refresh the page or try again later.</p>';
