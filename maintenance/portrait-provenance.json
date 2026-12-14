@@ -53874,6 +53874,23 @@
       ],
       "retrievedAt": "2026-12-13T06:24:12.030265Z",
       "note": "recovered from stored official profileUrl (batch 2 sweep), face-checked and visually verified"
+    },
+    "vp-1385": {
+      "name": "Tuyen Pham",
+      "outcome": "found",
+      "pageUrl": "https://www.ohio.edu/directory/tuyen-pham",
+      "imageUrl": "https://www.ohio.edu/directory/sites/ohio.edu.directory/files/styles/profile_portrait/public/2022-01/tuyen-pham.jpg?itok=n5QqyYXX",
+      "sourceType": "official_faculty",
+      "confidence": "HIGH",
+      "identitySignals": [
+        "name",
+        "institution",
+        "rank",
+        "field",
+        "doctoral institution"
+      ],
+      "note": "Candidate stored after visual review",
+      "retrievedAt": "2026-12-14T12:27:03.834Z"
     }
   }
 }

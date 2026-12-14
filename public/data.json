@@ -10303,7 +10303,12 @@
     "websiteUrl": "https://matthewbui.com/",
     "portrait": "portraits/309-matthew-bui-university-of-michigan.webp",
     "portraitSource": "https://images.squarespace-cdn.com/content/v1/541b28ace4b0504622449b83/603ed1a9-b3e8-4a77-92c3-9950050ffc9a/UMSI_MatthewBui_03102023_07.jpg",
-    "postdocInstitution": "New York University"
+    "postdocInstitution": "New York University",
+    "phdYear": 2020,
+    "undergradYear": 2012,
+    "phdAdvisors": [
+      "Sandra Ball-Rokeach"
+    ]
   },
   {
     "id": "vp-0306",
@@ -11669,7 +11674,10 @@
     "portrait": "portraits/358-tuan-hoang-pepperdine-university.webp",
     "portraitSource": "https://seaver.pepperdine.edu/academics/faculty/images/tuan-hoang.jpg",
     "websiteUrl": "https://tuannyriver.com/",
-    "msInstitution": "University of Notre Dame"
+    "msInstitution": "University of Notre Dame",
+    "phdAdvisors": [
+      "Wilson Miscamble"
+    ]
   },
   {
     "id": "vp-0355",
@@ -36771,9 +36779,11 @@
     "websiteUrl": "https://sites.google.com/ismll.de/duongtrungnghia",
     "scholarUrl": "https://scholar.google.com/citations?user=kzKJhREAAAAJ",
     "linkedinUrl": "https://www.linkedin.com/in/duongtrungnghia/",
-    "undergradInstitution": "IU International University",
+    "undergradInstitution": "Can Tho University",
     "portrait": "portraits/vp-1321-nghia-duong-trung.webp",
-    "portraitSource": "https://scholar.googleusercontent.com/citations?view_op=medium_photo&user=kzKJhREAAAAJ&citpid=3"
+    "portraitSource": "https://scholar.googleusercontent.com/citations?view_op=medium_photo&user=kzKJhREAAAAJ&citpid=3",
+    "undergradYear": 2008,
+    "msInstitution": "Heilbronn University"
   },
   {
     "id": "vp-1322",
@@ -38324,8 +38334,7 @@
   {
     "id": "vp-1385",
     "name": "Tuyen Pham",
-    "profileUrl": "https://www.ohio.edu/voinovich-school/people/tuyen-pham",
-    "confirmed": false,
+    "profileUrl": "https://www.ohio.edu/directory/tuyen-pham",
     "university": "Ohio University",
     "city": "Athens",
     "state": "Ohio",
@@ -38343,9 +38352,12 @@
     ],
     "phdInstitution": "West Virginia University",
     "portrait": "portraits/vp-1385-tuyen-pham.webp",
-    "portraitSource": "https://www.ohio.edu/directory/sites/ohio.edu.directory/files/styles/profile_portrait/public/2026-06/abbiw.jpg?itok=xgFBv6Qt",
-    "phdYear": 2016,
-    "vietnameseNameInferred": "Phạm Tuyên"
+    "portraitSource": "https://www.ohio.edu/directory/sites/ohio.edu.directory/files/styles/profile_portrait/public/2022-01/tuyen-pham.jpg?itok=n5QqyYXX",
+    "phdYear": 2022,
+    "vietnameseNameInferred": "Phạm Tuyên",
+    "msInstitution": "Western Kentucky University",
+    "undergradInstitution": "University of Science, Vietnam National University Ho Chi Minh City",
+    "linkedinUrl": "https://www.linkedin.com/in/tuyen-pham-a80b21aa/"
   },
   {
     "id": "vp-1386",
@@ -42397,7 +42409,8 @@
     "portraitSource": "https://www.nwmissouri.edu/business/images/people/Hung-Cao.jpg",
     "msInstitution": "University of Memphis",
     "undergradInstitution": "National Economics University",
-    "websiteUrl": "https://sites.google.com/view/hung-cao"
+    "websiteUrl": "https://sites.google.com/view/hung-cao",
+    "undergradYear": 2007
   },
   {
     "id": "vp-1569",
@@ -55196,7 +55209,9 @@
     "phdYear": 2022,
     "phdInstitution": "University of Arizona",
     "portraitSource": "https://www.marquette.edu/political-science/directory/images/mai-truong.jpg",
-    "portrait": "portraits/vp-2155-mai-truong.webp"
+    "portrait": "portraits/vp-2155-mai-truong.webp",
+    "msInstitution": "University of Sussex",
+    "undergradInstitution": "Hanoi University of Science and Technology"
   },
   {
     "id": "vp-2156",
@@ -56372,7 +56387,14 @@
     "phdInstitution": "Princeton University",
     "portrait": "portraits/vp-2207-trung-v-phan.webp",
     "portraitSource": "https://www.pitzer.edu/sites/default/files/styles/768x1052/public/2025-09/768x1052-TrP.jpg?h=e9d2da78&itok=AF-Gszu_",
-    "undergradInstitution": "Massachusetts Institute of Technology"
+    "undergradInstitution": "Massachusetts Institute of Technology",
+    "undergradYear": 2015,
+    "phdYear": 2021,
+    "msInstitution": "Princeton University",
+    "postdocInstitution": "Yale University; Johns Hopkins University",
+    "phdAdvisors": [
+      "Robert H. Austin"
+    ]
   },
   {
     "id": "vp-2208",
@@ -69337,7 +69359,10 @@
     "undergradYear": 1981,
     "portrait": "portraits/vp-2806-phuoc-dai-ha.webp",
     "portraitSource": "https://www.towson.edu/fcsm/images/ha-phuoc-sq.jpg",
-    "vietnameseNameInferred": "Hà Phước Đại"
+    "vietnameseNameInferred": "Hà Phước Đại",
+    "phdAdvisors": [
+      "Loyal Durand"
+    ]
   },
   {
     "id": "vp-2807",
@@ -78363,6 +78388,10 @@
       "Robotics",
       "Research automation",
       "High-throughput pharmaceutical experimentation"
+    ],
+    "postdocInstitution": "Harvard Medical School; Boston Children's Hospital",
+    "phdAdvisors": [
+      "Jaydev P. Desai"
     ]
   },
   {
@@ -84793,7 +84822,8 @@
     "postdocInstitution": "Dartmouth College",
     "websiteUrl": "https://www.yarranhominh.com",
     "portrait": "portraits/vp-3461-yarran-hominh.webp",
-    "portraitSource": "https://i0.wp.com/yarranhominh.com/wp-content/uploads/2020/08/IMG-3067-2.jpg?w=1170&#038;ssl=1"
+    "portraitSource": "https://i0.wp.com/yarranhominh.com/wp-content/uploads/2020/08/IMG-3067-2.jpg?w=1170&#038;ssl=1",
+    "phdYear": 2021
   },
   {
     "id": "vp-3462",
@@ -87589,10 +87619,11 @@
     "msInstitution": "University of Arizona",
     "profileUrl": "https://caem.engineering.arizona.edu/faculty-staff/faculty/cac-dao",
     "country": "United States",
-    "undergradInstitution": "University of Arizona",
+    "undergradInstitution": "Phu Tho Polytechnic University; University of Arizona",
     "websiteUrl": "http://www.u.arizona.edu/~cmd/",
     "portrait": "portraits/vp-3581-cac-m-dao.webp",
-    "portraitSource": "https://caem.engineering.arizona.edu/sites/default/files/styles/az_medium/public/2025-05/Cac-Dao.jpg.webp?itok=tmZ8YA4v"
+    "portraitSource": "https://caem.engineering.arizona.edu/sites/default/files/styles/az_medium/public/2025-05/Cac-Dao.jpg.webp?itok=tmZ8YA4v",
+    "undergradYear": 1998
   },
   {
     "id": "vp-3582",
@@ -91549,7 +91580,12 @@
     "linkedinUrl": "https://www.linkedin.com/in/phuong-m-cao",
     "undergradInstitution": "Hanoi University of Science and Technology",
     "portrait": "portraits/vp-3760-phuong-m-cao.webp",
-    "portraitSource": "https://pcao3.web.engr.illinois.edu/assets/pcao3.png"
+    "portraitSource": "https://pcao3.web.engr.illinois.edu/assets/pcao3.png",
+    "phdYear": 2026,
+    "phdAdvisors": [
+      "Ravishankar Iyer",
+      "Zbigniew Kalbarczyk"
+    ]
   },
   {
     "id": "vp-3761",
@@ -98878,7 +98914,8 @@
     "phdYear": 2024,
     "vietnameseNameInferred": "Nguyễn Hữu Hoàng",
     "portrait": "portraits/vp-4122-hoang-huu-nguyen.webp",
-    "portraitSource": "https://www.utc.edu/sites/default/files/styles/card_image_tablet/public/2025-01/nguyen-huu-hoang-eric-24-370_0.JPG?itok=e9nGpZkY"
+    "portraitSource": "https://www.utc.edu/sites/default/files/styles/card_image_tablet/public/2025-01/nguyen-huu-hoang-eric-24-370_0.JPG?itok=e9nGpZkY",
+    "postdocInstitution": "University of Tennessee at Chattanooga"
   },
   {
     "id": "vp-4123",
@@ -122524,7 +122561,12 @@
     "phdYear": 2025,
     "msInstitution": "Universidad Carlos III de Madrid",
     "undergradInstitution": "Banking University of Ho Chi Minh City",
-    "undergradYear": 2014
+    "undergradYear": 2014,
+    "phdAdvisors": [
+      "Juan Manuel García Lara",
+      "Beatriz García Osma",
+      "Encarna Guillamon Saorin"
+    ]
   },
   {
     "id": "vp-5320",
