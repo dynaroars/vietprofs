@@ -2149,6 +2149,9 @@
         "name": "NSF CAREER Award",
         "organization": "National Science Foundation"
       }
+    ],
+    "phdAdvisors": [
+      "Lawrence C Evans"
     ]
   },
   {
@@ -4556,8 +4559,12 @@
     "portrait": "portraits/119-thang-pham-virginia-tech.webp",
     "portraitSource": "https://mse.vt.edu/content/mse_vt_edu/en/faculty-staff/Faculty/thangpham/_jcr_content/bio-image.img.jpg/1728394595885.jpg",
     "msInstitution": "University of California, Berkeley",
-    "postdocInstitution": "Northwestern University",
-    "websiteUrl": "https://sites.google.com/view/nanoqm/home"
+    "postdocInstitution": "Massachusetts Institute of Technology; Northwestern University",
+    "websiteUrl": "https://sites.google.com/view/nanoqm/home",
+    "phdAdvisors": [
+      "Alex K. Zettl",
+      "Oscar D. Dubon"
+    ]
   },
   {
     "id": "vp-0119",
@@ -6853,7 +6860,10 @@
       }
     ],
     "portrait": "portraits/189-mike-hoa-nguyen-university-of-california-los-angeles.webp",
-    "portraitSource": "https://seis.ucla.edu/wp-content/uploads/2025/05/Mike-Hoa-Nguyen-1500px-768x764.webp"
+    "portraitSource": "https://seis.ucla.edu/wp-content/uploads/2025/05/Mike-Hoa-Nguyen-1500px-768x764.webp",
+    "phdAdvisors": [
+      "Mitchell J Chang"
+    ]
   },
   {
     "id": "vp-0189",
@@ -6983,7 +6993,7 @@
     "msInstitution": "Michigan State University",
     "undergradInstitution": "University of California, Los Angeles",
     "undergradYear": 2010,
-    "postdocInstitution": "University of California, San Diego",
+    "postdocInstitution": "Brown University; University of California, San Diego",
     "honors": [
       {
         "name": "Council of American Overseas Research Centers–National Endowment for the Humanities Research Fellowship",
@@ -7015,7 +7025,10 @@
       }
     ],
     "portrait": "portraits/193-cindy-anh-nguyen-university-of-california-los-angeles.webp",
-    "portraitSource": "https://seis.ucla.edu/wp-content/uploads/2024/03/Cindy-Nguyen-scaled.webp"
+    "portraitSource": "https://seis.ucla.edu/wp-content/uploads/2024/03/Cindy-Nguyen-scaled.webp",
+    "phdAdvisors": [
+      "Peter Zinoman"
+    ]
   },
   {
     "id": "vp-0193",
@@ -7074,7 +7087,10 @@
     "undergradYear": 2003,
     "portrait": "portraits/195-nu-anh-tran-university-of-connecticut.webp",
     "portraitSource": "https://history.media.uconn.edu/wp-content/uploads/sites/36/2022/05/Tran-nuAnh-400-x-400.jpg",
-    "phdYear": 2013
+    "phdYear": 2013,
+    "phdAdvisors": [
+      "Peter Zinoman"
+    ]
   },
   {
     "id": "vp-0195",
@@ -8169,7 +8185,10 @@
     "websiteUrl": "http://www.tranvictoria.com/",
     "msInstitution": "University of California, Los Angeles",
     "portrait": "portraits/0224-victoria-tran-reed-college.webp",
-    "portraitSource": "https://soc.ucla.edu/wp-content/uploads/2020/12/Headshot-2024-2-773x1030.jpeg"
+    "portraitSource": "https://soc.ucla.edu/wp-content/uploads/2020/12/Headshot-2024-2-773x1030.jpeg",
+    "phdAdvisors": [
+      "Min Zhou"
+    ]
   },
   {
     "id": "vp-0225",
@@ -12425,7 +12444,11 @@
     "websiteUrl": "https://www.csun.edu/~qhuynh",
     "directFields": [
       "vietnameseName"
-    ]
+    ],
+    "phdAdvisors": [
+      "Verónica Benet-Martínez"
+    ],
+    "postdocInstitution": "San Diego State University"
   },
   {
     "id": "vp-0383",
@@ -13140,7 +13163,11 @@
     "undergradInstitution": "Dartmouth College",
     "phdYear": 2022,
     "msInstitution": "University of California, San Diego",
-    "postdocInstitution": "Pennsylvania State University"
+    "postdocInstitution": "Pennsylvania State University",
+    "phdAdvisors": [
+      "Shelley Streeby",
+      "Erin Suzuki"
+    ]
   },
   {
     "id": "vp-0409",
@@ -15230,11 +15257,15 @@
     "phdYear": 2011,
     "phdInstitution": "University of California, Berkeley",
     "country": "United States",
-    "undergradInstitution": "University of California-Santa Barbara",
+    "undergradInstitution": "University of California, Santa Barbara",
     "undergradYear": 2005,
-    "msInstitution": "University of Chicago",
+    "msInstitution": "Stanford University",
     "portrait": "portraits/494-kimberly-kay-hoang-university-of-chicago.webp",
-    "portraitSource": "https://sociology.uchicago.edu/sites/default/files/2023-07/hoang_headshot_2023.png"
+    "portraitSource": "https://sociology.uchicago.edu/sites/default/files/2023-07/hoang_headshot_2023.png",
+    "phdAdvisors": [
+      "Raka Ray"
+    ],
+    "postdocInstitution": "Rice University"
   },
   {
     "id": "vp-0484",
@@ -16713,7 +16744,13 @@
     ],
     "portrait": "portraits/546-kevin-pham-university-of-amsterdam.webp",
     "portraitSource": "https://www.uva.nl/files/asset/a765f089-4533-4f17-aef0-15ea2f2a7d89",
-    "websiteUrl": "https://www.kevindoanpham.com"
+    "websiteUrl": "https://www.kevindoanpham.com",
+    "phdAdvisors": [
+      "Farah Godrej"
+    ],
+    "msInstitution": "University of Amsterdam",
+    "undergradInstitution": "University of California, Irvine",
+    "undergradYear": 2010
   },
   {
     "id": "vp-0530",
@@ -23046,7 +23083,11 @@
     "portraitSource": "https://ed.unc.edu/wp-content/uploads/2024/07/nguyen_feature_directory.jpg",
     "msInstitution": "University of California, Irvine",
     "undergradInstitution": "Duke University",
-    "undergradYear": 2018
+    "undergradYear": 2018,
+    "phdAdvisors": [
+      "June Ahn",
+      "Rossella Santagata"
+    ]
   },
   {
     "id": "vp-0755",
@@ -23716,7 +23757,10 @@
     "phdInstitution": "University of California, Irvine",
     "phdYear": 2017,
     "undergradInstitution": "University of California, Irvine",
-    "undergradYear": 2004
+    "undergradYear": 2004,
+    "phdAdvisors": [
+      "Daniel Gajski"
+    ]
   },
   {
     "id": "vp-0783",
@@ -41464,7 +41508,11 @@
       "name"
     ],
     "undergradInstitution": "University of California, Irvine",
-    "undergradYear": 2007
+    "undergradYear": 2007,
+    "phdAdvisors": [
+      "John R Steel"
+    ],
+    "postdocInstitution": "Carnegie Mellon University"
   },
   {
     "id": "vp-1528",
@@ -43212,7 +43260,11 @@
     "phdYear": 2012,
     "postdocInstitution": "Duke University",
     "undergradYear": 2005,
-    "websiteUrl": "https://uwaterloo.ca/scholar/a34pham"
+    "websiteUrl": "https://uwaterloo.ca/scholar/a34pham",
+    "phdAdvisors": [
+      "David L Sedlak",
+      "Fiona M Doyle"
+    ]
   },
   {
     "id": "vp-1602",
@@ -55818,7 +55870,10 @@
     "undergradInstitution": "Stanford University",
     "undergradYear": 2013,
     "portrait": "portraits/vp-2169-teresa-p-nguyen.webp",
-    "portraitSource": "https://psychology.sonoma.edu/sites/default/files/styles/square_800_x_800/public/nguyen_teresa_0.jpg?h=15b16c41&itok=cLwUKSDb"
+    "portraitSource": "https://psychology.sonoma.edu/sites/default/files/styles/square_800_x_800/public/nguyen_teresa_0.jpg?h=15b16c41&itok=cLwUKSDb",
+    "phdAdvisors": [
+      "Thomas N. Bradbury"
+    ]
   },
   {
     "id": "vp-2170",
@@ -68884,7 +68939,7 @@
     "phdYear": 2024,
     "undergradInstitution": "Columbia University",
     "undergradYear": 2019,
-    "postdocInstitution": "Massachusetts Institute of Technology",
+    "postdocInstitution": "California Institute of Technology; Massachusetts Institute of Technology",
     "websiteUrl": "https://www.justincbui.com/",
     "researchAreas": [
       "Electrochemical engineering",
@@ -68896,7 +68951,11 @@
     "scholarUrl": "https://scholar.google.com/citations?user=rghrdnYAAAAJ",
     "state": "New York",
     "portrait": "portraits/vp-2756-justin-c-bui.webp",
-    "portraitSource": "https://scholar.googleusercontent.com/citations?view_op=medium_photo&user=rghrdnYAAAAJ"
+    "portraitSource": "https://scholar.googleusercontent.com/citations?view_op=medium_photo&user=rghrdnYAAAAJ",
+    "phdAdvisors": [
+      "Alexis T. Bell",
+      "Adam Z. Weber"
+    ]
   },
   {
     "id": "vp-2758",
@@ -83847,7 +83906,11 @@
     "undergradInstitution": "University of California, Santa Barbara",
     "undergradYear": 2015,
     "portrait": "portraits/vp-3407-an-bui.webp",
-    "portraitSource": "https://es.ucsb.edu/sites/default/files/styles/max_325x325/public/2026-08/IMG_9141.png?itok=T-dAUzCl"
+    "portraitSource": "https://es.ucsb.edu/sites/default/files/styles/max_325x325/public/2026-08/IMG_9141.png?itok=T-dAUzCl",
+    "phdAdvisors": [
+      "Hillary S Young",
+      "Carla M D'Antonio"
+    ]
   },
   {
     "id": "vp-3408",
@@ -88120,7 +88183,11 @@
     "websiteUrl": "https://duyngostats.github.io/DuyNgo/",
     "country": "United States",
     "portrait": "portraits/vp-3587-duy-ngo.webp",
-    "portraitSource": "https://files.wmich.edu/s3fs-public/styles/directory_portrait/public/portraits/duy_1.jpg?h=bb9a2b77&itok=1fecJSpq"
+    "portraitSource": "https://files.wmich.edu/s3fs-public/styles/directory_portrait/public/portraits/duy_1.jpg?h=bb9a2b77&itok=1fecJSpq",
+    "phdAdvisors": [
+      "Hernando Ombao",
+      "Babak Shahbaba"
+    ]
   },
   {
     "id": "vp-3588",
@@ -117673,12 +117740,18 @@
       "Executive functioning",
       "Family and sibling relationships"
     ],
-    "profileUrl": "https://www.csusm.edu/psychology/directory.html",
+    "profileUrl": "https://www.csusm.edu/profiles/index.html?u=jphung",
     "websiteUrl": "https://jnphung.wixsite.com/afclab",
     "phdInstitution": "University of California, Irvine",
     "phdYear": 2017,
     "portrait": "portraits/vp-5051-janice-ngoc-phung.webp",
-    "portraitSource": "https://www.csusm.edu/psychology/images/dir/jphung.jpg"
+    "portraitSource": "https://www.csusm.edu/psychology/images/dir/jphung.jpg",
+    "phdAdvisors": [
+      "Wendy A Goldberg"
+    ],
+    "undergradInstitution": "University of California, Los Angeles",
+    "undergradYear": 2009,
+    "msInstitution": "University of California, Irvine"
   },
   {
     "id": "vp-5052",
