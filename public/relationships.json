@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-14T03:57:17.393Z",
+  "updatedAt": "2026-12-14T04:32:36.087Z",
   "relationships": [
     {
       "id": "rel-coauthor-vp-0015-vp-0018",
@@ -653,12 +653,28 @@
       "sourceId": "vp-0500",
       "targetId": "vp-1501",
       "sources": [
+        "https://www.ecu.edu.au/schools/science/staff/profiles/lecturers/dr-viet-huynh",
+        "https://viethh.github.io/publications/",
+        "https://dinhphung.com/index.php?n=Main.Supervision",
+        "https://dinhphung.com/index.php?n=Main.PubByYear",
+        "https://dinhphung.com/index.php?n=Main.Publications",
         "https://research.monash.edu/en/publications/streaming-clustering-with-bayesian-nonparametric-models/",
-        "https://research.monash.edu/en/publications/learning-conditional-latent-structures-from-multiple-data-sources/",
-        "https://www.ecu.edu.au/schools/science/staff/profiles/lecturers/dr-viet-huynh"
+        "https://research.monash.edu/en/publications/learning-conditional-latent-structures-from-multiple-data-sources/"
       ],
-      "evidence": "Monash University’s research records and Viet Huynh’s official ECU publication list establish their coauthorship on both retained works. The names, research areas, and Deakin/Monash/ECU career chronology resolve the authors to roster members vp-0500 and vp-1501.",
+      "evidence": "Huynh’s ECU profile and publication list, Phung’s bibliographies and their Deakin and Monash appointments connect the Bayesian modeling, point pattern and optimization bylines. The published chapter on distance awareness supersedes its preprint.",
       "works": [
+        {
+          "identifier": "doi:10.1007/978-3-319-18038-0_27",
+          "title": "Learning conditional latent structures from multiple data sources",
+          "date": "2015",
+          "url": "https://doi.org/10.1007/978-3-319-18038-0_27"
+        },
+        {
+          "identifier": "doi:10.1109/dsaa.2017.78",
+          "title": "Forward-Backward Smoothing for Hidden Markov Models of Point Pattern Data",
+          "date": "2017-10",
+          "url": "https://doi.org/10.1109/dsaa.2017.78"
+        },
         {
           "identifier": "doi:10.1016/j.neucom.2017.02.078",
           "title": "Streaming clustering with Bayesian nonparametric models",
@@ -666,13 +682,37 @@
           "url": "https://doi.org/10.1016/j.neucom.2017.02.078"
         },
         {
-          "identifier": "doi:10.1007/978-3-319-18038-0_27",
-          "title": "Learning conditional latent structures from multiple data sources",
-          "date": "2015",
-          "url": "https://doi.org/10.1007/978-3-319-18038-0_27"
+          "identifier": "doi:10.1109/ijcnn48605.2020.9206718",
+          "title": "Stein Variational Gradient Descent with Variance Reduction",
+          "date": "2020-07",
+          "url": "https://doi.org/10.1109/ijcnn48605.2020.9206718"
+        },
+        {
+          "identifier": "doi:10.1109/ijcnn48605.2020.9206842",
+          "title": "OptiGAN: Generative Adversarial Networks for Goal Optimized Sequence Generation",
+          "date": "2020-07",
+          "url": "https://doi.org/10.1109/ijcnn48605.2020.9206842"
+        },
+        {
+          "identifier": "doi:10.24963/ijcai.2021/607",
+          "title": "Optimal Transport for Deep Generative Models: State of the Art and Research Challenges",
+          "date": "2021-08",
+          "url": "https://doi.org/10.24963/ijcai.2021/607"
+        },
+        {
+          "identifier": "doi:10.24963/ijcai.2021/638",
+          "title": "Topic Modelling Meets Deep Neural Networks: A Survey",
+          "date": "2021-08",
+          "url": "https://doi.org/10.24963/ijcai.2021/638"
+        },
+        {
+          "identifier": "doi:10.1007/978-3-031-78189-6_22",
+          "title": "Neural Topic Model with Distance Awareness",
+          "date": "2024-12-11",
+          "url": "https://doi.org/10.1007/978-3-031-78189-6_22"
         }
       ],
-      "verifiedAt": "2026-09-23T06:17:56.286Z",
+      "verifiedAt": "2026-12-14T04:32:36.087Z",
       "direct": false,
       "notes": ""
     },
@@ -682,33 +722,23 @@
       "sourceId": "vp-0500",
       "targetId": "vp-3275",
       "sources": [
+        "https://daiquocnguyen.github.io/",
+        "https://daiquocnguyen.github.io/publications/",
+        "https://api.figshare.com/v2/articles/14450496",
+        "https://dinhphung.com/index.php?n=Main.Supervision",
+        "https://aclanthology.org/N19-1226.pdf",
+        "https://aclanthology.org/2020.acl-main.313.pdf",
+        "https://aclanthology.org/N18-2053/",
+        "https://proceedings.mlr.press/v157/nguyen21a.html",
         "https://openalex.org/A5067423247"
       ],
-      "evidence": "OpenAlex records Dai Quoc Nguyen (University of Melbourne and Monash University, later Oracle) and Dinh Phung (Monash University) as coauthors on these knowledge-graph and graph-neural-network papers; the affiliations, field and his Melbourne PhD and Monash period match vp-3275 and vp-0500.",
+      "evidence": "The Monash thesis and publication list identify Dai Quoc Nguyen. NAACL 2019 gives Monash for Dai Quoc Nguyen and Dinh Phung and Melbourne for their coauthor Dat Quoc Nguyen. ACL gives the publication months. ReGVD has ACM and IEEE identifiers for one work.",
       "works": [
         {
-          "identifier": "doi:10.18653/v1/n19-1226",
-          "title": "A Capsule Network-based Embedding Model for Knowledge Graph Completion and Search Personalization",
-          "date": "2019-01-01",
-          "url": "https://doi.org/10.18653/v1/n19-1226"
-        },
-        {
-          "identifier": "doi:10.1145/3510454.3516865",
-          "title": "ReGVD: Revisiting Graph Neural Networks for Vulnerability Detection",
-          "date": "2022-05-01",
-          "url": "https://doi.org/10.1145/3510454.3516865"
-        },
-        {
-          "identifier": "doi:10.1145/3487553.3524258",
-          "title": "Universal Graph Transformer Self-Attention Networks",
-          "date": "2022-04-25",
-          "url": "https://doi.org/10.1145/3487553.3524258"
-        },
-        {
-          "identifier": "doi:10.1145/3487553.3524251",
-          "title": "QuatRE: Relation-Aware Quaternions for Knowledge Graph Embeddings",
-          "date": "2022-04-25",
-          "url": "https://doi.org/10.1145/3487553.3524251"
+          "identifier": "doi:10.18653/v1/n18-2053",
+          "title": "A Novel Embedding Model for Knowledge Base Completion Based on Convolutional Neural Network",
+          "date": "2018-06",
+          "url": "https://doi.org/10.18653/v1/n18-2053"
         },
         {
           "identifier": "doi:10.3233/sw-180318",
@@ -717,22 +747,16 @@
           "url": "https://doi.org/10.3233/sw-180318"
         },
         {
-          "identifier": "doi:10.1145/3488560.3502183",
-          "title": "Node Co-occurrence based Graph Neural Networks for Knowledge Graph Link Prediction",
-          "date": "2022-02-11",
-          "url": "https://doi.org/10.1145/3488560.3502183"
+          "identifier": "doi:10.18653/v1/n19-1226",
+          "title": "A Capsule Network-based Embedding Model for Knowledge Graph Completion and Search Personalization",
+          "date": "2019-06",
+          "url": "https://doi.org/10.18653/v1/n19-1226"
         },
         {
           "identifier": "doi:10.18653/v1/2020.acl-main.313",
           "title": "A Relational Memory-based Embedding Model for Triple Classification and Search Personalization",
-          "date": "2020-01-01",
+          "date": "2020-07",
           "url": "https://doi.org/10.18653/v1/2020.acl-main.313"
-        },
-        {
-          "identifier": "doi:10.1007/978-3-031-33455-9_16",
-          "title": "Two-View Graph Neural Networks for Knowledge Graph Completion",
-          "date": "2023-01-01",
-          "url": "https://doi.org/10.1007/978-3-031-33455-9_16"
         },
         {
           "identifier": "doi:10.1145/3340531.3417455",
@@ -743,11 +767,47 @@
         {
           "identifier": "doi:10.1007/978-3-030-67664-3_22",
           "title": "A Self-attention Network Based Node Embedding Model",
-          "date": "2021-01-01",
+          "date": "2021",
           "url": "https://doi.org/10.1007/978-3-030-67664-3_22"
+        },
+        {
+          "identifier": "https://proceedings.mlr.press/v157/nguyen21a.html",
+          "title": "Quaternion Graph Neural Networks",
+          "date": "2021-11",
+          "url": "https://proceedings.mlr.press/v157/nguyen21a.html"
+        },
+        {
+          "identifier": "doi:10.1145/3488560.3502183",
+          "title": "Node Co-occurrence based Graph Neural Networks for Knowledge Graph Link Prediction",
+          "date": "2022-02-11",
+          "url": "https://doi.org/10.1145/3488560.3502183"
+        },
+        {
+          "identifier": "doi:10.1145/3487553.3524251",
+          "title": "QuatRE: Relation-Aware Quaternions for Knowledge Graph Embeddings",
+          "date": "2022-04-25",
+          "url": "https://doi.org/10.1145/3487553.3524251"
+        },
+        {
+          "identifier": "doi:10.1145/3487553.3524258",
+          "title": "Universal Graph Transformer Self-Attention Networks",
+          "date": "2022-04-25",
+          "url": "https://doi.org/10.1145/3487553.3524258"
+        },
+        {
+          "identifier": "doi:10.1145/3510454.3516865",
+          "title": "ReGVD: Revisiting Graph Neural Networks for Vulnerability Detection",
+          "date": "2022-05-21",
+          "url": "https://doi.org/10.1145/3510454.3516865"
+        },
+        {
+          "identifier": "doi:10.1007/978-3-031-33455-9_16",
+          "title": "Two-View Graph Neural Networks for Knowledge Graph Completion",
+          "date": "2023",
+          "url": "https://doi.org/10.1007/978-3-031-33455-9_16"
         }
       ],
-      "verifiedAt": "2026-11-12T23:08:57.000Z",
+      "verifiedAt": "2026-12-14T04:32:36.087Z",
       "direct": false,
       "notes": ""
     },
@@ -1836,27 +1896,87 @@
       "sourceId": "vp-0559",
       "targetId": "vp-0560",
       "sources": [
+        "https://www.trungle.org/",
+        "https://www.trungle.org/publications",
+        "https://arxiv.org/pdf/2501.12666",
+        "https://sites.google.com/view/thanhtoando/publications",
+        "https://aclanthology.org/2026.acl-long.2092.pdf",
+        "https://aclanthology.org/2026.emnlp-main.228.pdf",
         "https://sites.google.com/view/thanhtoando",
         "https://research.monash.edu/en/persons/trung-le",
         "https://arxiv.org/abs/2306.04178",
         "https://arxiv.org/abs/2302.02713"
       ],
-      "evidence": "Thanh-Toan Do (vp-0559) and Trung Le (vp-0560) are both faculty in the Department of Data Science and AI at Monash University, identity-resolved via their official Monash profiles and consistent coauthor network (both regularly publish with Dinh Phung). Two retained NeurIPS 2023 works list both as authors.",
+      "evidence": "Do and Le both list the computer vision, optimization and machine learning studies. The two 2026 ACL Anthology papers give Monash affiliations for both authors. The published NeurIPS records replace two preprints of the same papers.",
       "works": [
         {
-          "identifier": "arXiv:2306.04178",
+          "identifier": "doi:10.52202/075280-1045",
           "title": "Optimal Transport Model Distributional Robustness",
           "date": "2023",
-          "url": "https://arxiv.org/abs/2306.04178"
+          "url": "https://doi.org/10.52202/075280-1045"
         },
         {
-          "identifier": "arXiv:2302.02713",
+          "identifier": "doi:10.52202/075280-1343",
           "title": "Flat Seeking Bayesian Neural Networks",
           "date": "2023",
-          "url": "https://arxiv.org/abs/2302.02713"
+          "url": "https://doi.org/10.52202/075280-1343"
+        },
+        {
+          "identifier": "doi:10.52202/075280-3534",
+          "title": "Model and Feature Diversity for Bayesian Neural Networks in Mutual Learning",
+          "date": "2023",
+          "url": "https://doi.org/10.52202/075280-3534"
+        },
+        {
+          "identifier": "doi:10.1109/wacv57701.2024.00227",
+          "title": "Frequency Attention for Knowledge Distillation",
+          "date": "2024-01-03",
+          "url": "https://doi.org/10.1109/wacv57701.2024.00227"
+        },
+        {
+          "identifier": "doi:10.1007/978-3-031-73383-3_14",
+          "title": "MetaAug: Meta-data Augmentation for Post-training Quantization",
+          "date": "2024-11-03",
+          "url": "https://doi.org/10.1007/978-3-031-73383-3_14"
+        },
+        {
+          "identifier": "doi:10.1007/978-3-031-91907-7_3",
+          "title": "DiffAugment: Diffusion Based Long-Tailed Visual Relationship Recognition",
+          "date": "2025",
+          "url": "https://doi.org/10.1007/978-3-031-91907-7_3"
+        },
+        {
+          "identifier": "doi:10.52202/085713-5776",
+          "title": "Geometry-Aware Collaborative Multi-Solutions Optimizer for Model Fine-Tuning with Parameter Efficiency",
+          "date": "2025",
+          "url": "https://doi.org/10.52202/085713-5776"
+        },
+        {
+          "identifier": "doi:10.1109/cvpr52734.2025.00936",
+          "title": "Enhancing Dataset Distillation via Non-Critical Region Refinement",
+          "date": "2025-06-10",
+          "url": "https://doi.org/10.1109/cvpr52734.2025.00936"
+        },
+        {
+          "identifier": "doi:10.1109/cvpr52734.2025.01860",
+          "title": "Preserving Clusters in Prompt Learning for Unsupervised Domain Adaptation",
+          "date": "2025-06-10",
+          "url": "https://doi.org/10.1109/cvpr52734.2025.01860"
+        },
+        {
+          "identifier": "doi:10.18653/v1/2026.acl-long.2092",
+          "title": "Layer-Wise High-Impact Parameter Ratio Optimization in Post-Training Quantization for Large Language Models",
+          "date": "2026-07",
+          "url": "https://doi.org/10.18653/v1/2026.acl-long.2092"
+        },
+        {
+          "identifier": "doi:10.18653/2026.emnlp-main.228",
+          "title": "SUGAR: Spectral and Geometry-Aware Alignment for Matryoshka Representation Distillation",
+          "date": "2026-10",
+          "url": "https://doi.org/10.18653/2026.emnlp-main.228"
         }
       ],
-      "verifiedAt": "2026-09-28T06:59:56.533Z",
+      "verifiedAt": "2026-12-14T04:32:36.087Z",
       "direct": false,
       "notes": ""
     },
@@ -3867,6 +3987,9 @@
       "sourceId": "vp-1836",
       "targetId": "vp-1837",
       "sources": [
+        "https://ba-ngu.vo-au.com/cv.html",
+        "https://ba-ngu.vo-au.com/publications.html",
+        "https://researchmgt.monash.edu/ws/portalfiles/portal/271755485/248940584_oa.pdf",
         "https://profiles.curtin.edu.au/5016-ba-tuong-vo",
         "https://profiles.curtin.edu.au/3596-bangu-vo",
         "https://doi.org/10.1109/tsp.2013.2259822",
@@ -3874,7 +3997,7 @@
         "https://doi.org/10.1109/tsp.2019.2928953",
         "https://doi.org/10.1109/tsp.2024.3472068"
       ],
-      "evidence": "Crossref author lists for four IEEE Transactions on Signal Processing works name Ba-Tuong Vo (vp-1836) and Ba-Ngu Vo (vp-1837). Identity signals: both roster entries hold Curtin University appointments with official Curtin profiles, and the works are in the labeled random finite set / multi-object tracking area of both researchers.",
+      "evidence": "The IEEE signal processing papers, Ba-Ngu Vo’s publication list and the joint Pattern Recognition article identify the two Curtin researchers by their distinct full given names. Two ICPR papers list separate point pattern classification and clustering results.",
       "works": [
         {
           "identifier": "doi:10.1109/tsp.2013.2259822",
@@ -3889,6 +4012,24 @@
           "url": "https://doi.org/10.1109/tsp.2014.2364014"
         },
         {
+          "identifier": "doi:10.1109/icpr.2016.7900030",
+          "title": "Model-based classification and novelty detection for point pattern data",
+          "date": "2016-12",
+          "url": "https://doi.org/10.1109/icpr.2016.7900030"
+        },
+        {
+          "identifier": "doi:10.1109/icpr.2016.7900123",
+          "title": "Clustering for point pattern data",
+          "date": "2016-12",
+          "url": "https://doi.org/10.1109/icpr.2016.7900123"
+        },
+        {
+          "identifier": "doi:10.1016/j.patcog.2018.07.008",
+          "title": "Model-based learning for point pattern data",
+          "date": "2018-12",
+          "url": "https://doi.org/10.1016/j.patcog.2018.07.008"
+        },
+        {
           "identifier": "doi:10.1109/tsp.2019.2928953",
           "title": "A Multi-Scan Labeled Random Finite Set Model for Multi-Object State Estimation",
           "date": "2019",
@@ -3901,7 +4042,7 @@
           "url": "https://doi.org/10.1109/tsp.2024.3472068"
         }
       ],
-      "verifiedAt": "2026-10-31T14:09:18.000Z",
+      "verifiedAt": "2026-12-14T04:32:36.087Z",
       "direct": false,
       "notes": ""
     },
@@ -8054,6 +8195,1775 @@
         }
       ],
       "verifiedAt": "2026-12-14T03:57:17.393Z",
+      "direct": false,
+      "notes": ""
+    },
+    {
+      "id": "rel-doctoral-advisor-vp-0500-vp-3275",
+      "type": "doctoral-advisor",
+      "sourceId": "vp-0500",
+      "targetId": "vp-3275",
+      "sources": [
+        "https://dinhphung.com/index.php?n=Main.Supervision",
+        "https://api.figshare.com/v2/articles/14450496",
+        "https://api.figshare.com/v2/file/download/27643737",
+        "https://daiquocnguyen.github.io/"
+      ],
+      "evidence": "The Monash thesis record names Dinh Phung as principal supervisor and records the award in 2021. The signed declaration names Phung, Tu Dinh Nguyen and Geoff Webb. The title page dates submission to December 2020. Phung’s list connects the graduate to Oracle.",
+      "works": [],
+      "verifiedAt": "2026-12-14T04:32:36.087Z",
+      "direct": false,
+      "notes": ""
+    },
+    {
+      "id": "rel-doctoral-advisor-vp-0500-vp-0739",
+      "type": "doctoral-advisor",
+      "sourceId": "vp-0500",
+      "targetId": "vp-0739",
+      "sources": [
+        "https://dinhphung.com/index.php?n=Main.Supervision",
+        "https://api.figshare.com/v2/file/download/37730019",
+        "https://trangvu.github.io/",
+        "https://trangvu.github.io/publications/",
+        "https://aclanthology.org/2023.findings-emnlp.885.pdf"
+      ],
+      "evidence": "Phung lists Trang Vu’s 2022 Monash doctorate under completed supervision. The thesis under Thuy-Trang Vu gives the same title and identifies Haffari and Phung. The publications and Monash email connect both forms of the name.",
+      "works": [],
+      "verifiedAt": "2026-12-14T04:32:36.087Z",
+      "direct": false,
+      "notes": ""
+    },
+    {
+      "id": "rel-doctoral-advisor-vp-0500-vp-0797",
+      "type": "doctoral-advisor",
+      "sourceId": "vp-0500",
+      "targetId": "vp-0797",
+      "sources": [
+        "https://dinhphung.com/index.php?n=Main.Supervision",
+        "https://api.figshare.com/v2/articles/31453750",
+        "https://api.figshare.com/v2/file/download/62334316",
+        "https://truyentran.github.io/truyen_fullcv_CS.pdf",
+        "https://a2i2.deakin.edu.au/truyen-tran/"
+      ],
+      "evidence": "Phung lists the conditional random fields dissertation of Truyen T. Tran and names Venkatesh, Phung and Bui as supervisors. Curtin’s thesis confirms the author and Phung’s role. Tran’s CV gives the Curtin doctorate and subsequent Deakin appointment.",
+      "works": [],
+      "verifiedAt": "2026-12-14T04:32:36.087Z",
+      "direct": false,
+      "notes": ""
+    },
+    {
+      "id": "rel-doctoral-advisor-vp-0500-vp-4916",
+      "type": "doctoral-advisor",
+      "sourceId": "vp-0500",
+      "targetId": "vp-4916",
+      "sources": [
+        "https://dinhphung.com/index.php?n=Main.Supervision",
+        "https://experts.deakin.edu.au/6853-thin-nguyen",
+        "https://dinhphung.com/index.php?n=Main.PubByYear",
+        "https://link.springer.com/book/10.1007/978-3-319-49586-6"
+      ],
+      "evidence": "Phung names himself and Brett Adams as the supervisors of Thin K. Nguyen’s social media doctorate and identifies the graduate at Deakin. Nguyen’s Deakin biography confirms Curtin computer science in 2012. The papers connect both supervisors with Thin Nguyen.",
+      "works": [],
+      "verifiedAt": "2026-12-14T04:32:36.087Z",
+      "direct": false,
+      "notes": ""
+    },
+    {
+      "id": "rel-doctoral-advisor-vp-0500-vp-2983",
+      "type": "doctoral-advisor",
+      "sourceId": "vp-0500",
+      "targetId": "vp-2983",
+      "sources": [
+        "https://dinhphung.com/index.php?n=Main.Supervision",
+        "https://ntienvu.github.io/",
+        "https://ntienvu.github.io/cv.html",
+        "https://www.robots.ox.ac.uk/~vu/CV.html",
+        "https://www.amazon.science/author/vu-nguyen"
+      ],
+      "evidence": "Vu Nguyen’s CV and Oxford page identify Dinh Phung and Svetha Venkatesh as the Deakin PhD supervisors. The thesis title and Oxford appointment match Phung’s listing under Tien-Vu Nguyen. Nguyen’s current site links the same Scholar profile and Amazon appointment.",
+      "works": [],
+      "verifiedAt": "2026-12-14T04:32:36.087Z",
+      "direct": false,
+      "notes": ""
+    },
+    {
+      "id": "rel-postdoctoral-mentor-vp-0500-vp-0560",
+      "type": "postdoctoral-mentor",
+      "sourceId": "vp-0500",
+      "targetId": "vp-0560",
+      "sources": [
+        "https://dinhphung.com/index.php?n=Main.Supervision",
+        "https://www.trungle.org/",
+        "https://www.trungle.org/publications",
+        "https://arxiv.org/pdf/2501.12666"
+      ],
+      "evidence": "Phung’s postdoctoral supervision list names Trung Le for 2016–2020 and identifies the Monash appointment and optimization research. Le’s site links the same Scholar ID. The Monash paper gives both university email addresses.",
+      "works": [],
+      "verifiedAt": "2026-12-14T04:32:36.087Z",
+      "direct": false,
+      "notes": ""
+    },
+    {
+      "id": "rel-postdoctoral-mentor-vp-0500-vp-0797",
+      "type": "postdoctoral-mentor",
+      "sourceId": "vp-0500",
+      "targetId": "vp-0797",
+      "sources": [
+        "https://dinhphung.com/index.php?n=Main.Supervision",
+        "https://truyentran.github.io/truyen_fullcv_CS.pdf",
+        "https://a2i2.deakin.edu.au/truyen-tran/"
+      ],
+      "evidence": "Phung identifies postdoctoral supervision of Truyen Tran with Svetha Venkatesh in 2008–2012. Tran’s CV lists the Curtin postdoctoral role after his doctorate, followed by his move to Deakin.",
+      "works": [],
+      "verifiedAt": "2026-12-14T04:32:36.087Z",
+      "direct": false,
+      "notes": ""
+    },
+    {
+      "id": "rel-postdoctoral-mentor-vp-0500-vp-4916",
+      "type": "postdoctoral-mentor",
+      "sourceId": "vp-0500",
+      "targetId": "vp-4916",
+      "sources": [
+        "https://dinhphung.com/index.php?n=Main.Supervision",
+        "https://experts.deakin.edu.au/6853-thin-nguyen",
+        "https://ducthanhnguyen.weebly.com/research.html"
+      ],
+      "evidence": "Phung separately lists postdoctoral supervision of Thin Nguyen in social media analysis for 2012–2017. The entry identifies the Deakin researcher, whose profile confirms the 2012 Curtin doctorate and mental health research.",
+      "works": [],
+      "verifiedAt": "2026-12-14T04:32:36.087Z",
+      "direct": false,
+      "notes": ""
+    },
+    {
+      "id": "rel-postdoctoral-mentor-vp-0500-vp-1501",
+      "type": "postdoctoral-mentor",
+      "sourceId": "vp-0500",
+      "targetId": "vp-1501",
+      "sources": [
+        "https://dinhphung.com/index.php?n=Main.Supervision",
+        "https://www.ecu.edu.au/schools/science/staff/profiles/lecturers/dr-viet-huynh",
+        "https://viethh.github.io/"
+      ],
+      "evidence": "Phung’s postdoctoral supervision list identifies Viet Huynh for 2017–2022 and links him to Edith Cowan. Huynh’s research biography and university profile distinguish the preceding Deakin doctorate from the postdoctoral work.",
+      "works": [],
+      "verifiedAt": "2026-12-14T04:32:36.087Z",
+      "direct": false,
+      "notes": ""
+    },
+    {
+      "id": "rel-grant-collaborator-vp-0500-vp-0560",
+      "type": "grant-collaborator",
+      "sourceId": "vp-0500",
+      "targetId": "vp-0560",
+      "sources": [
+        "https://dataportal.arc.gov.au/NCGP/Web/Grant/Grant/DP230101176",
+        "https://dataportal.arc.gov.au/NCGP/Web/Grant/Grant/DP250100262",
+        "https://dinhphung.com/index.php?n=Main.Grant",
+        "https://www.trungle.org/",
+        "https://arxiv.org/pdf/2501.12666"
+      ],
+      "evidence": "The Australian Research Council names Dinh Phung and Trung Le as Chief Investigators on both funded Monash Discovery Projects. The titles match Phung’s grant list and Monash’s projects for the machine learning researcher Trung Le.",
+      "works": [
+        {
+          "identifier": "arc:DP230101176",
+          "title": "Exploiting Geometries of Learning for Fast, Adaptive and Robust AI",
+          "date": "2023-05-08",
+          "url": "https://dataportal.arc.gov.au/NCGP/Web/Grant/Grant/DP230101176"
+        },
+        {
+          "identifier": "arc:DP250100262",
+          "title": "Can Machines Unlearn? Toward Next-Generation Safe Artificial Intelligence",
+          "date": "2025-08-07",
+          "url": "https://dataportal.arc.gov.au/NCGP/Web/Grant/Grant/DP250100262"
+        }
+      ],
+      "verifiedAt": "2026-12-14T04:32:36.087Z",
+      "direct": false,
+      "notes": ""
+    },
+    {
+      "id": "rel-grant-collaborator-vp-0500-vp-0797",
+      "type": "grant-collaborator",
+      "sourceId": "vp-0500",
+      "targetId": "vp-0797",
+      "sources": [
+        "https://dataportal.arc.gov.au/NCGP/Web/Grant/Grant/IH170100013",
+        "https://dinhphung.com/index.php?n=Main.Grant",
+        "https://truyentran.github.io/truyen_fullcv_CS.pdf",
+        "https://a2i2.deakin.edu.au/truyen-tran/",
+        "https://dinhphung.com"
+      ],
+      "evidence": "At announcement the Australian Research Council named Dinh Phung and Truyen Tran as Chief Investigators on the Deakin digital health hub. The current investigator list retains Tran and omits Phung. This records their roles at award.",
+      "works": [
+        {
+          "identifier": "arc:IH170100013",
+          "title": "ARC Research Hub for Digital Enhanced Living",
+          "date": "2018-03-15",
+          "url": "https://dataportal.arc.gov.au/NCGP/Web/Grant/Grant/IH170100013"
+        }
+      ],
+      "verifiedAt": "2026-12-14T04:32:36.087Z",
+      "direct": false,
+      "notes": ""
+    },
+    {
+      "id": "rel-grant-collaborator-vp-0500-vp-1315",
+      "type": "grant-collaborator",
+      "sourceId": "vp-0500",
+      "targetId": "vp-1315",
+      "sources": [
+        "https://dataportal.arc.gov.au/NCGP/Web/Grant/Grant/LE230100039",
+        "https://dinhphung.com/index.php?n=Main.Grant",
+        "https://www.uow.edu.au/~phung",
+        "https://documents.uow.edu.au/~phung/research.html"
+      ],
+      "evidence": "The Australian Research Council names Dinh Phung and Son Lam Phung as Chief Investigators on the University of Wollongong infrastructure award. The project title matches Dinh Phung’s grant list. Wollongong identifies Son Lam Phung in engineering and machine learning.",
+      "works": [
+        {
+          "identifier": "arc:LE230100039",
+          "title": "Towards a Green and Sustainable Energy-efficient Metaverse",
+          "date": "2023-12-31",
+          "url": "https://dataportal.arc.gov.au/NCGP/Web/Grant/Grant/LE230100039"
+        }
+      ],
+      "verifiedAt": "2026-12-14T04:32:36.087Z",
+      "direct": false,
+      "notes": ""
+    },
+    {
+      "id": "rel-grant-collaborator-vp-0500-vp-1837",
+      "type": "grant-collaborator",
+      "sourceId": "vp-0500",
+      "targetId": "vp-1837",
+      "sources": [
+        "https://dataportal.arc.gov.au/NCGP/Web/Grant/Grant/LE130100156",
+        "https://dinhphung.com/index.php?n=Main.Grant",
+        "https://ba-ngu.vo-au.com/cv.html",
+        "https://www.curtin.edu.au/news/media-release/eureka-award-winners-join-curtin/"
+      ],
+      "evidence": "The Australian Research Council lists Dinh Phung and Ba-Ngu Vo as Chief Investigators. Phung names Vo on this computer vision infrastructure project. Vo’s CV and Curtin’s announcement document the move from the participating University of Western Australia to Curtin in 2012.",
+      "works": [
+        {
+          "identifier": "arc:LE130100156",
+          "title": "Computational infrastructure for machine learning in computer vision",
+          "date": "2013-01-01",
+          "url": "https://dataportal.arc.gov.au/NCGP/Web/Grant/Grant/LE130100156"
+        }
+      ],
+      "verifiedAt": "2026-12-14T04:32:36.087Z",
+      "direct": false,
+      "notes": ""
+    },
+    {
+      "id": "rel-coauthor-vp-0500-vp-0739",
+      "type": "coauthor",
+      "sourceId": "vp-0500",
+      "targetId": "vp-0739",
+      "sources": [
+        "https://trangvu.github.io/",
+        "https://trangvu.github.io/publications/",
+        "https://dinhphung.com/index.php?n=Main.Supervision",
+        "https://aclanthology.org/2020.emnlp-main.497.pdf",
+        "https://aclanthology.org/2023.findings-emnlp.885.pdf",
+        "https://aclanthology.org/2026.findings-aacl.68.pdf",
+        "https://arxiv.org/abs/2605.07257"
+      ],
+      "evidence": "Vu’s publication list and eleven ACL papers identify her as Thuy-Trang Vu at Monash with Phung. The 2023 EMNLP paper connects the shortened byline to her university email. The book chapter and BMVC paper also match her list. Each paper counts once.",
+      "works": [
+        {
+          "identifier": "doi:10.18653/v1/p19-1401",
+          "title": "Learning How to Active Learn by Dreaming",
+          "date": "2019-07",
+          "url": "https://doi.org/10.18653/v1/p19-1401"
+        },
+        {
+          "identifier": "doi:10.18653/v1/2020.emnlp-main.497",
+          "title": "Effective Unsupervised Domain Adaptation with Adversarially Trained Language Models",
+          "date": "2020-11",
+          "url": "https://doi.org/10.18653/v1/2020.emnlp-main.497"
+        },
+        {
+          "identifier": "doi:10.18653/v1/2021.emnlp-main.268",
+          "title": "Generalised Unsupervised Domain Adaptation of Neural Machine Translation with Cross-Lingual Data Selection",
+          "date": "2021-11",
+          "url": "https://doi.org/10.18653/v1/2021.emnlp-main.268"
+        },
+        {
+          "identifier": "doi:10.18653/v1/2022.findings-acl.49",
+          "title": "Domain Generalisation of NMT: Fusing Adapters with Leave-One-Domain-Out Training",
+          "date": "2022-05",
+          "url": "https://doi.org/10.18653/v1/2022.findings-acl.49"
+        },
+        {
+          "identifier": "doi:10.18653/v1/2022.wmt-1.34",
+          "title": "Can Domains Be Transferred across Languages in Multi-Domain Multilingual Neural Machine Translation?",
+          "date": "2022-12",
+          "url": "https://doi.org/10.18653/v1/2022.wmt-1.34"
+        },
+        {
+          "identifier": "doi:10.18653/v1/2023.findings-emnlp.885",
+          "title": "Systematic Assessment of Factual Knowledge in Large Language Models",
+          "date": "2023-12",
+          "url": "https://doi.org/10.18653/v1/2023.findings-emnlp.885"
+        },
+        {
+          "identifier": "doi:10.18653/v1/2024.findings-acl.168",
+          "title": "Direct Evaluation of Chain-of-Thought in Multi-hop Reasoning with Knowledge Graphs",
+          "date": "2024-08",
+          "url": "https://doi.org/10.18653/v1/2024.findings-acl.168"
+        },
+        {
+          "identifier": "doi:10.1007/978-981-96-0351-0_10",
+          "title": "Active Continual Learning: On Balancing Knowledge Retention and Learnability",
+          "date": "2024-11-20",
+          "url": "https://doi.org/10.1007/978-981-96-0351-0_10"
+        },
+        {
+          "identifier": "doi:10.18653/v1/2025.conll-1.6",
+          "title": "Planning for Success: Exploring LLM Long-term Planning Capabilities in Table Understanding",
+          "date": "2025-07",
+          "url": "https://doi.org/10.18653/v1/2025.conll-1.6"
+        },
+        {
+          "identifier": "doi:10.5244/c.40.381",
+          "title": "Adaptive Subspace Projection for Generative Personalization",
+          "date": "2026",
+          "url": "https://doi.org/10.5244/c.40.381"
+        },
+        {
+          "identifier": "doi:10.18653/v1/2026.acl-long.1247",
+          "title": "LiveCultureBench: a Multi-Agent, Multi-Cultural Benchmark for Large Language Models in Dynamic Social Simulations",
+          "date": "2026-07",
+          "url": "https://doi.org/10.18653/v1/2026.acl-long.1247"
+        },
+        {
+          "identifier": "doi:10.18653/2026.emnlp-main.2640",
+          "title": "TriAlign: Towards Universal Truth Consistency in Personalized LLM Alignment",
+          "date": "2026-10",
+          "url": "https://doi.org/10.18653/2026.emnlp-main.2640"
+        },
+        {
+          "identifier": "doi:10.18653/2026.findings-aacl.68",
+          "title": "The Social Cost of Intelligence: Emergence, Propagation, and Amplification of Stereotypical Bias in Multi-Agent Systems",
+          "date": "2026-11",
+          "url": "https://doi.org/10.18653/2026.findings-aacl.68"
+        }
+      ],
+      "verifiedAt": "2026-12-14T04:32:36.087Z",
+      "direct": false,
+      "notes": ""
+    },
+    {
+      "id": "rel-coauthor-vp-0500-vp-0797",
+      "type": "coauthor",
+      "sourceId": "vp-0500",
+      "targetId": "vp-0797",
+      "sources": [
+        "https://dinhphung.com/index.php?n=Main.Supervision",
+        "https://a2i2.deakin.edu.au/truyen-tran/",
+        "https://truyentran.github.io/truyen_fullcv_CS.pdf",
+        "https://dinhphung.com/index.php?n=Main.PubByYear",
+        "https://dinhphung.com/index.php?n=Main.Publications"
+      ],
+      "evidence": "Tran’s Deakin profile, thesis history and CV identify the same researcher from Curtin through Deakin. The CV and Phung’s bibliographies match the joint work in graphical models and clinical prediction. The two 2016 accounts of ward outflow count once. The chronic disease paper also names Thin Nguyen, Wei Luo and Svetha Venkatesh.",
+      "works": [
+        {
+          "identifier": "doi:10.1007/978-3-642-13672-6_28",
+          "title": "Classification and Pattern Discovery of Mood in Weblogs",
+          "date": "2010",
+          "url": "https://doi.org/10.1007/978-3-642-13672-6_28"
+        },
+        {
+          "identifier": "doi:10.1145/1835804.1835951",
+          "title": "Nonnegative shared subspace learning and its application to social media retrieval",
+          "date": "2010-07-25",
+          "url": "https://doi.org/10.1145/1835804.1835951"
+        },
+        {
+          "identifier": "doi:10.1145/1878151.1878159",
+          "title": "Hyper-community detection in the blogosphere",
+          "date": "2010-10-25",
+          "url": "https://doi.org/10.1145/1878151.1878159"
+        },
+        {
+          "identifier": "doi:10.1109/icme.2012.131",
+          "title": "Learning Boltzmann Distance Metric for Face Recognition",
+          "date": "2012-07",
+          "url": "https://doi.org/10.1109/icme.2012.131"
+        },
+        {
+          "identifier": "doi:10.1007/978-3-642-37453-1_11",
+          "title": "Latent Patient Profile Modelling and Applications with Mixed-Variate Restricted Boltzmann Machine",
+          "date": "2013",
+          "url": "https://doi.org/10.1007/978-3-642-37453-1_11"
+        },
+        {
+          "identifier": "doi:10.1109/icme.2013.6607435",
+          "title": "Learning sparse latent representation and distance metric for image retrieval",
+          "date": "2013-07",
+          "url": "https://doi.org/10.1109/icme.2013.6607435"
+        },
+        {
+          "identifier": "doi:10.1145/2487575.2488196",
+          "title": "An integrated framework for suicide risk prediction",
+          "date": "2013-08-11",
+          "url": "https://doi.org/10.1145/2487575.2488196"
+        },
+        {
+          "identifier": "doi:10.1007/978-3-319-11749-2_21",
+          "title": "iPoll: Automatic Polling Using Online Search",
+          "date": "2014",
+          "url": "https://doi.org/10.1007/978-3-319-11749-2_21"
+        },
+        {
+          "identifier": "doi:10.1186/1471-244x-14-76",
+          "title": "Risk stratification using data from electronic medical records better predicts suicide risks than clinician assessments",
+          "date": "2014-03-14",
+          "url": "https://doi.org/10.1186/1471-244x-14-76"
+        },
+        {
+          "identifier": "doi:10.1007/s10115-014-0740-4",
+          "title": "Stabilized sparse ordinal regression for medical risk stratification",
+          "date": "2014-03-17",
+          "url": "https://doi.org/10.1007/s10115-014-0740-4"
+        },
+        {
+          "identifier": "doi:10.1071/ah14059",
+          "title": "Predicting unplanned readmission after myocardial infarction from routinely collected administrative hospital data",
+          "date": "2014-07-08",
+          "url": "https://doi.org/10.1071/ah14059"
+        },
+        {
+          "identifier": "doi:10.1007/s10732-014-9270-1",
+          "title": "Tree-based iterated local search for Markov random fields with applications in image analysis",
+          "date": "2014-11-20",
+          "url": "https://doi.org/10.1007/s10732-014-9270-1"
+        },
+        {
+          "identifier": "doi:10.1186/s12859-014-0425-8",
+          "title": "A framework for feature extraction from hospital medical data with applications in risk prediction",
+          "date": "2014-12",
+          "url": "https://doi.org/10.1186/s12859-014-0425-8"
+        },
+        {
+          "identifier": "doi:10.1007/978-3-319-18032-8_26",
+          "title": "Stabilizing Sparse Cox Model Using Statistic and Semantic Structures in Electronic Medical Records",
+          "date": "2015",
+          "url": "https://doi.org/10.1007/978-3-319-18032-8_26"
+        },
+        {
+          "identifier": "doi:10.1609/aaai.v29i1.9553",
+          "title": "Tensor-Variate Restricted Boltzmann Machines",
+          "date": "2015-02-21",
+          "url": "https://doi.org/10.1609/aaai.v29i1.9553"
+        },
+        {
+          "identifier": "doi:10.1136/jech-2014-204523",
+          "title": "Web search activity data accurately predict population chronic disease risk in the USA",
+          "date": "2015-03-24",
+          "url": "https://doi.org/10.1136/jech-2014-204523"
+        },
+        {
+          "identifier": "doi:10.1016/j.jbi.2015.01.012",
+          "title": "Learning vector representation of medical objects via EMR-driven nonnegative restricted Boltzmann machines (eNRBM)",
+          "date": "2015-04",
+          "url": "https://doi.org/10.1016/j.jbi.2015.01.012"
+        },
+        {
+          "identifier": "doi:10.1109/jbhi.2014.2353031",
+          "title": "Stabilizing High-Dimensional Prediction Models Using Feature Graphs",
+          "date": "2015-05",
+          "url": "https://doi.org/10.1109/jbhi.2014.2353031"
+        },
+        {
+          "identifier": "doi:10.1371/journal.pone.0125602",
+          "title": "Is Demography Destiny? Application of Machine Learning Techniques to Accurately Predict Population Health Outcomes from a Minimal Demographic Dataset",
+          "date": "2015-05-04",
+          "url": "https://doi.org/10.1371/journal.pone.0125602"
+        },
+        {
+          "identifier": "doi:10.1007/s10115-015-0840-9",
+          "title": "Modelling human preferences for ranking and collaborative filtering: a probabilistic ordered partition approach",
+          "date": "2015-05-13",
+          "url": "https://doi.org/10.1007/s10115-015-0840-9"
+        },
+        {
+          "identifier": "doi:10.1007/978-3-319-31750-2_3",
+          "title": "DeepCare: A Deep Dynamic Memory Model for Predictive Medicine",
+          "date": "2016",
+          "url": "https://doi.org/10.1007/978-3-319-31750-2_3"
+        },
+        {
+          "identifier": "doi:10.1007/978-3-319-42996-0_2",
+          "title": "Neural Choice by Elimination via Highway Networks",
+          "date": "2016",
+          "url": "https://doi.org/10.1007/978-3-319-42996-0_2"
+        },
+        {
+          "identifier": "doi:10.1007/978-3-319-49586-6_46",
+          "title": "Stabilizing Linear Prediction Models Using Autoencoder",
+          "date": "2016",
+          "url": "https://doi.org/10.1007/978-3-319-49586-6_46"
+        },
+        {
+          "identifier": "doi:10.1007/978-3-319-49586-6_8",
+          "title": "Outlier Detection on Mixed-Type Data: An Energy-Based Approach",
+          "date": "2016",
+          "url": "https://doi.org/10.1007/978-3-319-49586-6_8"
+        },
+        {
+          "identifier": "doi:10.1016/j.ins.2015.08.023",
+          "title": "Graph-induced restricted Boltzmann machines for document modeling",
+          "date": "2016-01",
+          "url": "https://doi.org/10.1016/j.ins.2015.08.023"
+        },
+        {
+          "identifier": "doi:10.1136/bmjopen-2015-010732",
+          "title": "Consistency of the Health of the Nation Outcome Scales (HoNOS) at inpatient-to-community transition",
+          "date": "2016-04",
+          "url": "https://doi.org/10.1136/bmjopen-2015-010732"
+        },
+        {
+          "identifier": "doi:10.1016/j.heliyon.2016.e00119",
+          "title": "Screening for post 32-week preterm birth risk: how helpful is routine perinatal data collection?",
+          "date": "2016-06",
+          "url": "https://doi.org/10.1016/j.heliyon.2016.e00119"
+        },
+        {
+          "identifier": "doi:10.2196/medinform.5650",
+          "title": "Forecasting Daily Patient Outflow From a Ward Having No Real-Time Clinical Data",
+          "date": "2016-07-21",
+          "url": "https://doi.org/10.2196/medinform.5650"
+        },
+        {
+          "identifier": "doi:10.1016/j.ins.2016.06.027",
+          "title": "Collaborative filtering via sparse Markov random fields",
+          "date": "2016-11",
+          "url": "https://doi.org/10.1016/j.ins.2016.06.027"
+        },
+        {
+          "identifier": "doi:10.1109/icpr.2016.7900183",
+          "title": "Faster training of very deep networks via p-norm gates",
+          "date": "2016-12",
+          "url": "https://doi.org/10.1109/icpr.2016.7900183"
+        },
+        {
+          "identifier": "doi:10.2196/jmir.5870",
+          "title": "Guidelines for Developing and Reporting Machine Learning Predictive Models in Biomedical Research: A Multidisciplinary View",
+          "date": "2016-12-16",
+          "url": "https://doi.org/10.2196/jmir.5870"
+        },
+        {
+          "identifier": "doi:10.1609/aaai.v31i1.10851",
+          "title": "Column Networks for Collective Classification",
+          "date": "2017-02-13",
+          "url": "https://doi.org/10.1609/aaai.v31i1.10851"
+        },
+        {
+          "identifier": "doi:10.1016/j.artint.2017.02.003",
+          "title": "Hierarchical semi-Markov conditional random fields for deep recursive sequential data",
+          "date": "2017-05",
+          "url": "https://doi.org/10.1016/j.artint.2017.02.003"
+        },
+        {
+          "identifier": "doi:10.1016/j.jbi.2017.04.001",
+          "title": "Predicting healthcare trajectories from medical records: A deep learning approach",
+          "date": "2017-05",
+          "url": "https://doi.org/10.1016/j.jbi.2017.04.001"
+        },
+        {
+          "identifier": "doi:10.1609/aaai.v26i1.8201",
+          "title": "A Sequential Decision Approach to Ordinal Preferences in Recommender Systems",
+          "date": "2021-09-20",
+          "url": "https://doi.org/10.1609/aaai.v26i1.8201"
+        },
+        {
+          "identifier": "doi:10.3389/fneur.2021.670379",
+          "title": "Application of Machine Learning Techniques to Identify Data Reliability and Factors Affecting Outcome After Stroke Using Electronic Administrative Records",
+          "date": "2021-09-27",
+          "url": "https://doi.org/10.3389/fneur.2021.670379"
+        }
+      ],
+      "verifiedAt": "2026-12-14T04:32:36.087Z",
+      "direct": false,
+      "notes": ""
+    },
+    {
+      "id": "rel-coauthor-vp-0500-vp-4916",
+      "type": "coauthor",
+      "sourceId": "vp-0500",
+      "targetId": "vp-4916",
+      "sources": [
+        "https://dinhphung.com/index.php?n=Main.Supervision",
+        "https://experts.deakin.edu.au/6853-thin-nguyen",
+        "https://ducthanhnguyen.weebly.com/research.html",
+        "https://researchmgt.monash.edu/ws/portalfiles/portal/285320423/285245089_oa.pdf",
+        "https://dinhphung.com/index.php?n=Main.PubByYear",
+        "https://dinhphung.com/index.php?n=Main.Publications",
+        "https://link.springer.com/book/10.1007/978-3-319-49586-6"
+      ],
+      "evidence": "Phung’s supervision record links Thin K. Nguyen at Curtin to Thin Nguyen at Deakin. The bylines match Phung’s bibliographies, the Deakin team and the coauthors Brett Adams and Svetha Venkatesh. The two articles on discovery of mental health communities count once.",
+      "works": [
+        {
+          "identifier": "doi:10.1007/978-3-642-13672-6_28",
+          "title": "Classification and Pattern Discovery of Mood in Weblogs",
+          "date": "2010",
+          "url": "https://doi.org/10.1007/978-3-642-13672-6_28"
+        },
+        {
+          "identifier": "doi:10.1145/1878151.1878159",
+          "title": "Hyper-community detection in the blogosphere",
+          "date": "2010-10-25",
+          "url": "https://doi.org/10.1145/1878151.1878159"
+        },
+        {
+          "identifier": "doi:10.1007/978-3-642-24434-6_17",
+          "title": "Prediction of Age, Sentiment, and Connectivity from Social Media Text",
+          "date": "2011",
+          "url": "https://doi.org/10.1007/978-3-642-24434-6_17"
+        },
+        {
+          "identifier": "doi:10.1007/978-3-642-28320-8_5",
+          "title": "Emotional Reactions to Real-World Events in Social Networks",
+          "date": "2012",
+          "url": "https://doi.org/10.1007/978-3-642-28320-8_5"
+        },
+        {
+          "identifier": "doi:10.1007/s10115-012-0494-9",
+          "title": "Event extraction using behaviors of sentiment signals and burst structure in social media",
+          "date": "2012-10-20",
+          "url": "https://doi.org/10.1007/s10115-012-0494-9"
+        },
+        {
+          "identifier": "doi:10.1007/s10115-013-0628-8",
+          "title": "Mood sensing from social media texts and its applications",
+          "date": "2013-03-21",
+          "url": "https://doi.org/10.1007/s10115-013-0628-8"
+        },
+        {
+          "identifier": "doi:10.1109/icme.2013.6607615",
+          "title": "Analysis of psycholinguistic processes and topics in online autism communities",
+          "date": "2013-07",
+          "url": "https://doi.org/10.1109/icme.2013.6607615"
+        },
+        {
+          "identifier": "doi:10.1109/tmm.2013.2264274",
+          "title": "Connectivity, Online Social Capital, and Mood: A Bayesian Nonparametric Analysis",
+          "date": "2013-10",
+          "url": "https://doi.org/10.1109/tmm.2013.2264274"
+        },
+        {
+          "identifier": "doi:10.1007/978-3-319-11746-1_35",
+          "title": "Affective, Linguistic and Topic Patterns in Online Autism Communities",
+          "date": "2014",
+          "url": "https://doi.org/10.1007/978-3-319-11746-1_35"
+        },
+        {
+          "identifier": "doi:10.1007/978-3-319-11749-2_21",
+          "title": "iPoll: Automatic Polling Using Online Search",
+          "date": "2014",
+          "url": "https://doi.org/10.1007/978-3-319-11749-2_21"
+        },
+        {
+          "identifier": "doi:10.1007/978-3-319-11749-2_30",
+          "title": "Effect of Mood, Social Connectivity and Age in Online Depression Community via Topic and Linguistic Analysis",
+          "date": "2014",
+          "url": "https://doi.org/10.1007/978-3-319-11749-2_30"
+        },
+        {
+          "identifier": "doi:10.1109/taffc.2014.2315623",
+          "title": "Affective and Content Analysis of Online Depression Communities",
+          "date": "2014-07-01",
+          "url": "https://doi.org/10.1109/taffc.2014.2315623"
+        },
+        {
+          "identifier": "doi:10.1109/dsaa.2014.7058113",
+          "title": "Analysis of circadian rhythms from online communities of individuals with affective disorders",
+          "date": "2014-10",
+          "url": "https://doi.org/10.1109/dsaa.2014.7058113"
+        },
+        {
+          "identifier": "doi:10.1007/978-3-319-26187-4_17",
+          "title": "Differentiating Sub-groups of Online Depression-Related Communities Using Textual Cues",
+          "date": "2015",
+          "url": "https://doi.org/10.1007/978-3-319-26187-4_17"
+        },
+        {
+          "identifier": "doi:10.1136/jech-2014-204523",
+          "title": "Web search activity data accurately predict population chronic disease risk in the USA",
+          "date": "2015-03-24",
+          "url": "https://doi.org/10.1136/jech-2014-204523"
+        },
+        {
+          "identifier": "doi:10.1371/journal.pone.0125602",
+          "title": "Is Demography Destiny? Application of Machine Learning Techniques to Accurately Predict Population Health Outcomes from a Minimal Demographic Dataset",
+          "date": "2015-05-04",
+          "url": "https://doi.org/10.1371/journal.pone.0125602"
+        },
+        {
+          "identifier": "doi:10.1109/taffc.2015.2400912",
+          "title": "Autism Blogs: Expressed Emotion, Language Styles and Concerns in Personal and Community Settings",
+          "date": "2015-07-01",
+          "url": "https://doi.org/10.1109/taffc.2015.2400912"
+        },
+        {
+          "identifier": "doi:10.1007/s11042-015-3128-x",
+          "title": "Using linguistic and topic analysis to classify sub-groups of online depression communities",
+          "date": "2015-12-21",
+          "url": "https://doi.org/10.1007/s11042-015-3128-x"
+        },
+        {
+          "identifier": "doi:10.1007/978-3-319-48743-4_11",
+          "title": "Large-Scale Stylistic Analysis of Formality in Academia and Social Media",
+          "date": "2016",
+          "url": "https://doi.org/10.1007/978-3-319-48743-4_11"
+        },
+        {
+          "identifier": "doi:10.1007/978-3-319-48743-4_12",
+          "title": "Discriminative Cues for Different Stages of Smoking Cessation in Online Community",
+          "date": "2016",
+          "url": "https://doi.org/10.1007/978-3-319-48743-4_12"
+        },
+        {
+          "identifier": "doi:10.1007/978-3-319-49586-6_2",
+          "title": "Textual Cues for Online Depression in Community and Personal Settings",
+          "date": "2016",
+          "url": "https://doi.org/10.1007/978-3-319-49586-6_2"
+        },
+        {
+          "identifier": "doi:10.1109/icme.2016.7552947",
+          "title": "Discovering latent affective dynamics among individuals in online mental health-related communities",
+          "date": "2016-07",
+          "url": "https://doi.org/10.1109/icme.2016.7552947"
+        },
+        {
+          "identifier": "doi:10.1109/jbhi.2016.2543741",
+          "title": "A Framework for Classifying Online Mental Health-Related Communities With an Interest in Depression",
+          "date": "2016-07",
+          "url": "https://doi.org/10.1109/jbhi.2016.2543741"
+        },
+        {
+          "identifier": "doi:10.1109/rivf.2016.7800270",
+          "title": "Effect of social capital on emotion, language style and latent topics in online depression community",
+          "date": "2016-11",
+          "url": "https://doi.org/10.1109/rivf.2016.7800270"
+        },
+        {
+          "identifier": "doi:10.1145/3041021.3054136",
+          "title": "Prediction of Population Health Indices from Social Media using Kernel-based Textual and Temporal Features",
+          "date": "2017",
+          "url": "https://doi.org/10.1145/3041021.3054136"
+        },
+        {
+          "identifier": "doi:10.1016/j.ijmedinf.2017.03.013",
+          "title": "Estimation of the prevalence of adverse drug reactions from social media",
+          "date": "2017-06",
+          "url": "https://doi.org/10.1016/j.ijmedinf.2017.03.013"
+        },
+        {
+          "identifier": "doi:10.1007/s41060-017-0073-y",
+          "title": "Latent sentiment topic modelling and nonparametric discovery of online mental health-related communities",
+          "date": "2017-09-30",
+          "url": "https://doi.org/10.1007/s41060-017-0073-y"
+        },
+        {
+          "identifier": "doi:10.1016/j.dss.2017.06.010",
+          "title": "Kernel-based features for predicting population health indices from geocoded social media data",
+          "date": "2017-10",
+          "url": "https://doi.org/10.1016/j.dss.2017.06.010"
+        },
+        {
+          "identifier": "doi:10.1109/dsaa.2017.31",
+          "title": "Animal Recognition and Identification with Deep Convolutional Neural Networks for Automated Wildlife Monitoring",
+          "date": "2017-10",
+          "url": "https://doi.org/10.1109/dsaa.2017.31"
+        },
+        {
+          "identifier": "doi:10.1007/978-3-030-02925-8_7",
+          "title": "Jointly Predicting Affective and Mental Health Scores Using Deep Neural Networks of Visual Cues on the Web",
+          "date": "2018",
+          "url": "https://doi.org/10.1007/978-3-030-02925-8_7"
+        },
+        {
+          "identifier": "doi:10.1016/j.jocs.2017.08.011",
+          "title": "Academia versus social media: A psycho-linguistic analysis",
+          "date": "2018-03",
+          "url": "https://doi.org/10.1016/j.jocs.2017.08.011"
+        },
+        {
+          "identifier": "doi:10.1016/j.future.2018.01.014",
+          "title": "Using spatiotemporal distribution of geocoded Twitter data to predict US county-level health indices",
+          "date": "2020-09",
+          "url": "https://doi.org/10.1016/j.future.2018.01.014"
+        },
+        {
+          "identifier": "doi:10.1609/icwsm.v5i1.14151",
+          "title": "Towards Discovery of Influence and Personality Traits through Social Link Prediction",
+          "date": "2021-08-03",
+          "url": "https://doi.org/10.1609/icwsm.v5i1.14151"
+        },
+        {
+          "identifier": "doi:10.1609/icwsm.v6i1.14290",
+          "title": "A Sentiment-Aware Approach to Community Formation in Social Media",
+          "date": "2021-08-03",
+          "url": "https://doi.org/10.1609/icwsm.v6i1.14290"
+        },
+        {
+          "identifier": "doi:10.1609/icwsm.v7i1.14395",
+          "title": "Online Social Capital: Mood, Topical and Psycholinguistic Analysis",
+          "date": "2021-08-03",
+          "url": "https://doi.org/10.1609/icwsm.v7i1.14395"
+        }
+      ],
+      "verifiedAt": "2026-12-14T04:32:36.087Z",
+      "direct": false,
+      "notes": ""
+    },
+    {
+      "id": "rel-coauthor-vp-0797-vp-4916",
+      "type": "coauthor",
+      "sourceId": "vp-0797",
+      "targetId": "vp-4916",
+      "sources": [
+        "https://a2i2.deakin.edu.au/truyen-tran/",
+        "https://truyentran.github.io/truyen_fullcv_CS.pdf",
+        "https://experts.deakin.edu.au/6853-thin-nguyen",
+        "https://dinhphung.com/index.php?n=Main.Supervision",
+        "https://dinhphung.com/index.php?n=Main.PubByYear"
+      ],
+      "evidence": "Tran lists the polling, weblog and health studies on his CV. The researchers’ Curtin and Deakin histories and the Phung and Venkatesh bylines also identify the two authors on the chronic disease paper.",
+      "works": [
+        {
+          "identifier": "doi:10.1007/978-3-642-13672-6_28",
+          "title": "Classification and Pattern Discovery of Mood in Weblogs",
+          "date": "2010",
+          "url": "https://doi.org/10.1007/978-3-642-13672-6_28"
+        },
+        {
+          "identifier": "doi:10.1145/1878151.1878159",
+          "title": "Hyper-community detection in the blogosphere",
+          "date": "2010-10-25",
+          "url": "https://doi.org/10.1145/1878151.1878159"
+        },
+        {
+          "identifier": "doi:10.1007/978-3-319-11749-2_21",
+          "title": "iPoll: Automatic Polling Using Online Search",
+          "date": "2014",
+          "url": "https://doi.org/10.1007/978-3-319-11749-2_21"
+        },
+        {
+          "identifier": "doi:10.1136/jech-2014-204523",
+          "title": "Web search activity data accurately predict population chronic disease risk in the USA",
+          "date": "2015-03-24",
+          "url": "https://doi.org/10.1136/jech-2014-204523"
+        },
+        {
+          "identifier": "doi:10.1371/journal.pone.0125602",
+          "title": "Is Demography Destiny? Application of Machine Learning Techniques to Accurately Predict Population Health Outcomes from a Minimal Demographic Dataset",
+          "date": "2015-05-04",
+          "url": "https://doi.org/10.1371/journal.pone.0125602"
+        }
+      ],
+      "verifiedAt": "2026-12-14T04:32:36.087Z",
+      "direct": false,
+      "notes": ""
+    },
+    {
+      "id": "rel-coauthor-vp-0500-vp-0560",
+      "type": "coauthor",
+      "sourceId": "vp-0500",
+      "targetId": "vp-0560",
+      "sources": [
+        "https://www.trungle.org/",
+        "https://www.trungle.org/publications",
+        "https://arxiv.org/pdf/2501.12666",
+        "https://dinhphung.com/index.php?n=Main.PubByYear",
+        "https://dinhphung.com/index.php?n=Main.Publications",
+        "https://dinhphung.com/index.php?n=Main.Supervision",
+        "https://zhoumingyi.github.io/publications/",
+        "https://aclanthology.org/2026.acl-long.2092.pdf"
+      ],
+      "evidence": "The researchers’ bibliographies and the Monash emails on the sharpness paper resolve both names. The ACM paper on perceptual alignment is also listed by coauthor Mingyi Zhou. The two deposits of ReGVD count once. One version of each GoGP and binary function scope study is retained.",
+      "works": [
+        {
+          "identifier": "doi:10.1007/978-3-319-18032-8_15",
+          "title": "Fast One-Class Support Vector Machine for Novelty Detection",
+          "date": "2015",
+          "url": "https://doi.org/10.1007/978-3-319-18032-8_15"
+        },
+        {
+          "identifier": "doi:10.1007/978-3-319-31753-3_3",
+          "title": "Sparse Adaptive Multi-hyperplane Machine",
+          "date": "2016",
+          "url": "https://doi.org/10.1007/978-3-319-31753-3_3"
+        },
+        {
+          "identifier": "doi:10.1109/icdm.2016.0145",
+          "title": "One-Pass Logistic Regression for Label-Drift and Large-Scale Classification on Distributed Systems",
+          "date": "2016-12",
+          "url": "https://doi.org/10.1109/icdm.2016.0145"
+        },
+        {
+          "identifier": "doi:10.1109/icpr.2016.7899683",
+          "title": "Distributed data augmented support vector machine on Spark",
+          "date": "2016-12",
+          "url": "https://doi.org/10.1109/icpr.2016.7899683"
+        },
+        {
+          "identifier": "doi:10.24963/ijcai.2017/354",
+          "title": "Large-scale Online Kernel Learning with Random Feature Reparameterization",
+          "date": "2017-08",
+          "url": "https://doi.org/10.24963/ijcai.2017/354"
+        },
+        {
+          "identifier": "doi:10.24963/ijcai.2017/355",
+          "title": "Discriminative Bayesian Nonparametric Clustering",
+          "date": "2017-08",
+          "url": "https://doi.org/10.24963/ijcai.2017/355"
+        },
+        {
+          "identifier": "doi:10.1109/icdm.2017.35",
+          "title": "GoGP: Fast Online Regression with Gaussian Processes",
+          "date": "2017-11",
+          "url": "https://doi.org/10.1109/icdm.2017.35"
+        },
+        {
+          "identifier": "doi:10.1007/978-3-030-02925-8_7",
+          "title": "Jointly Predicting Affective and Mental Health Scores Using Deep Neural Networks of Visual Cues on the Web",
+          "date": "2018",
+          "url": "https://doi.org/10.1007/978-3-030-02925-8_7"
+        },
+        {
+          "identifier": "doi:10.24963/ijcai.2018/326",
+          "title": "Geometric Enclosing Networks",
+          "date": "2018-07",
+          "url": "https://doi.org/10.24963/ijcai.2018/326"
+        },
+        {
+          "identifier": "doi:10.1145/3219819.3220015",
+          "title": "Robust Bayesian Kernel Machine via Stein Variational Gradient Descent for Big Data",
+          "date": "2018-07-19",
+          "url": "https://doi.org/10.1145/3219819.3220015"
+        },
+        {
+          "identifier": "doi:10.1109/icpr.2018.8545139",
+          "title": "Bayesian Multi-Hyperplane Machine for Pattern Recognition",
+          "date": "2018-08",
+          "url": "https://doi.org/10.1109/icpr.2018.8545139"
+        },
+        {
+          "identifier": "doi:10.1109/ijcnn.2019.8851923",
+          "title": "Deep Domain Adaptation for Vulnerable Code Function Identification",
+          "date": "2019-07",
+          "url": "https://doi.org/10.1109/ijcnn.2019.8851923"
+        },
+        {
+          "identifier": "doi:10.1609/aaai.v33i01.33015216",
+          "title": "Robust Anomaly Detection in Videos Using Multilevel Representations",
+          "date": "2019-07-17",
+          "url": "https://doi.org/10.1609/aaai.v33i01.33015216"
+        },
+        {
+          "identifier": "doi:10.24963/ijcai.2019/305",
+          "title": "Three-Player Wasserstein GAN via Amortised Duality",
+          "date": "2019-08",
+          "url": "https://doi.org/10.24963/ijcai.2019/305"
+        },
+        {
+          "identifier": "doi:10.24963/ijcai.2019/391",
+          "title": "Learning Generative Adversarial Networks from Multiple Data Sources",
+          "date": "2019-08",
+          "url": "https://doi.org/10.24963/ijcai.2019/391"
+        },
+        {
+          "identifier": "doi:10.1007/978-3-030-47426-3_54",
+          "title": "Dual-Component Deep Domain Adaptation: A New Approach for Cross Project Software Vulnerability Detection",
+          "date": "2020",
+          "url": "https://doi.org/10.1007/978-3-030-47426-3_54"
+        },
+        {
+          "identifier": "doi:10.1007/978-3-030-47426-3_55",
+          "title": "Code Action Network for Binary Function Scope Identification",
+          "date": "2020",
+          "url": "https://doi.org/10.1007/978-3-030-47426-3_55"
+        },
+        {
+          "identifier": "doi:10.1007/978-3-030-47436-2_13",
+          "title": "Deep Cost-Sensitive Kernel Machine for Binary Software Vulnerability Detection",
+          "date": "2020",
+          "url": "https://doi.org/10.1007/978-3-030-47436-2_13"
+        },
+        {
+          "identifier": "doi:10.1007/978-3-030-58583-9_13",
+          "title": "Improving Adversarial Robustness by Enforcing Local and Global Compactness",
+          "date": "2020",
+          "url": "https://doi.org/10.1007/978-3-030-58583-9_13"
+        },
+        {
+          "identifier": "doi:10.18653/v1/2020.coling-main.456",
+          "title": "Explain by Evidence: An Explainable Memory-based Neural Network for Question Answering",
+          "date": "2020",
+          "url": "https://doi.org/10.18653/v1/2020.coling-main.456"
+        },
+        {
+          "identifier": "doi:10.1109/ijcnn48605.2020.9206718",
+          "title": "Stein Variational Gradient Descent with Variance Reduction",
+          "date": "2020-07",
+          "url": "https://doi.org/10.1109/ijcnn48605.2020.9206718"
+        },
+        {
+          "identifier": "doi:10.1109/ijcnn48605.2020.9206842",
+          "title": "OptiGAN: Generative Adversarial Networks for Goal Optimized Sequence Generation",
+          "date": "2020-07",
+          "url": "https://doi.org/10.1109/ijcnn48605.2020.9206842"
+        },
+        {
+          "identifier": "doi:10.1109/icpr48806.2021.9412526",
+          "title": "Explain2Attack: Text Adversarial Attacks via Cross-Domain Interpretability",
+          "date": "2021-01-10",
+          "url": "https://doi.org/10.1109/icpr48806.2021.9412526"
+        },
+        {
+          "identifier": "doi:10.1609/aaai.v35i8.16843",
+          "title": "Improving Ensemble Robustness by Collaboratively Promoting and Demoting Adversarial Robustness",
+          "date": "2021-05-18",
+          "url": "https://doi.org/10.1609/aaai.v35i8.16843"
+        },
+        {
+          "identifier": "doi:10.1109/ijcnn52387.2021.9533907",
+          "title": "Information-theoretic Source Code Vulnerability Highlighting",
+          "date": "2021-07-18",
+          "url": "https://doi.org/10.1109/ijcnn52387.2021.9533907"
+        },
+        {
+          "identifier": "doi:10.24963/ijcai.2021/394",
+          "title": "TIDOT: A Teacher Imitation Learning Approach for Domain Adaptation with Optimal Transport",
+          "date": "2021-08",
+          "url": "https://doi.org/10.24963/ijcai.2021/394"
+        },
+        {
+          "identifier": "doi:10.1109/iccv48922.2021.00922",
+          "title": "STEM: An approach to Multi-source Domain Adaptation with Guarantees",
+          "date": "2021-10",
+          "url": "https://doi.org/10.1109/iccv48922.2021.00922"
+        },
+        {
+          "identifier": "doi:10.52202/068431-1645",
+          "title": "Stochastic Multiple Target Sampling Gradient Descent",
+          "date": "2022",
+          "url": "https://doi.org/10.52202/068431-1645"
+        },
+        {
+          "identifier": "doi:10.1007/s10994-021-06075-7",
+          "title": "Improving kernel online learning with a snapshot memory",
+          "date": "2022-01-07",
+          "url": "https://doi.org/10.1007/s10994-021-06075-7"
+        },
+        {
+          "identifier": "doi:10.1145/3510454.3516865",
+          "title": "ReGVD: Revisiting Graph Neural Networks for Vulnerability Detection",
+          "date": "2022-05-21",
+          "url": "https://doi.org/10.1145/3510454.3516865"
+        },
+        {
+          "identifier": "doi:10.1109/tkde.2020.3041509",
+          "title": "Robust Variational Learning for Multiclass Kernel Models With Stein Refinement",
+          "date": "2022-09-01",
+          "url": "https://doi.org/10.1109/tkde.2020.3041509"
+        },
+        {
+          "identifier": "doi:10.1145/3540250.3549098",
+          "title": "VulRepair: a T5-based automated software vulnerability repair",
+          "date": "2022-11-07",
+          "url": "https://doi.org/10.1145/3540250.3549098"
+        },
+        {
+          "identifier": "doi:10.1007/978-3-031-43907-0_18",
+          "title": "Cross-Adversarial Local Distribution Regularization for Semi-supervised Medical Image Segmentation",
+          "date": "2023",
+          "url": "https://doi.org/10.1007/978-3-031-43907-0_18"
+        },
+        {
+          "identifier": "doi:10.52202/075280-1045",
+          "title": "Optimal Transport Model Distributional Robustness",
+          "date": "2023",
+          "url": "https://doi.org/10.52202/075280-1045"
+        },
+        {
+          "identifier": "doi:10.52202/075280-1343",
+          "title": "Flat Seeking Bayesian Neural Networks",
+          "date": "2023",
+          "url": "https://doi.org/10.52202/075280-1343"
+        },
+        {
+          "identifier": "doi:10.52202/075280-3534",
+          "title": "Model and Feature Diversity for Bayesian Neural Networks in Mutual Learning",
+          "date": "2023",
+          "url": "https://doi.org/10.52202/075280-3534"
+        },
+        {
+          "identifier": "doi:10.1109/wacv56688.2023.00466",
+          "title": "Adversarial local distribution regularization for knowledge distillation",
+          "date": "2023-01",
+          "url": "https://doi.org/10.1109/wacv56688.2023.00466"
+        },
+        {
+          "identifier": "doi:10.1145/3580305.3599343",
+          "title": "Feature-based Learning for Diverse and Privacy-Preserving Counterfactual Explanations",
+          "date": "2023-08-04",
+          "url": "https://doi.org/10.1145/3580305.3599343"
+        },
+        {
+          "identifier": "doi:10.1109/tse.2023.3305244",
+          "title": "VulExplainer: A Transformer-Based Hierarchical Distillation for Explaining Vulnerability Types",
+          "date": "2023-10-01",
+          "url": "https://doi.org/10.1109/tse.2023.3305244"
+        },
+        {
+          "identifier": "doi:10.1007/s10664-023-10346-3",
+          "title": "AIBugHunter: A Practical tool for predicting, classifying and repairing software vulnerabilities",
+          "date": "2023-11-20",
+          "url": "https://doi.org/10.1007/s10664-023-10346-3"
+        },
+        {
+          "identifier": "doi:10.52202/079017-0144",
+          "title": "Explicit Eigenvalue Regularization Improves Sharpness-Aware Minimization",
+          "date": "2024",
+          "url": "https://doi.org/10.52202/079017-0144"
+        },
+        {
+          "identifier": "doi:10.52202/079017-4230",
+          "title": "Erasing Undesirable Concepts in Diffusion Models with Adversarial Preservation",
+          "date": "2024",
+          "url": "https://doi.org/10.52202/079017-4230"
+        },
+        {
+          "identifier": "doi:10.1109/wacv57701.2024.00227",
+          "title": "Frequency Attention for Knowledge Distillation",
+          "date": "2024-01-03",
+          "url": "https://doi.org/10.1109/wacv57701.2024.00227"
+        },
+        {
+          "identifier": "doi:10.1145/3632746",
+          "title": "Vision Transformer Inspired Automated Vulnerability Repair",
+          "date": "2024-03-15",
+          "url": "https://doi.org/10.1145/3632746"
+        },
+        {
+          "identifier": "doi:10.1109/cvpr52733.2024.02252",
+          "title": "NAYER: Noisy Layer Data Generation for Efficient and Effective Data-free Knowledge Distillation",
+          "date": "2024-06-16",
+          "url": "https://doi.org/10.1109/cvpr52733.2024.02252"
+        },
+        {
+          "identifier": "doi:10.1109/cvpr52733.2024.02253",
+          "title": "Text-Enhanced Data-Free Approach for Federated Class-Incremental Learning",
+          "date": "2024-06-16",
+          "url": "https://doi.org/10.1109/cvpr52733.2024.02253"
+        },
+        {
+          "identifier": "doi:10.1145/3664602",
+          "title": "Deep Domain Adaptation With Max-Margin Principle for Cross-Project Imbalanced Software Vulnerability Detection",
+          "date": "2024-06-27",
+          "url": "https://doi.org/10.1145/3664602"
+        },
+        {
+          "identifier": "doi:10.1007/978-3-031-73383-3_14",
+          "title": "MetaAug: Meta-data Augmentation for Post-training Quantization",
+          "date": "2024-11-03",
+          "url": "https://doi.org/10.1007/978-3-031-73383-3_14"
+        },
+        {
+          "identifier": "doi:10.52202/085713-2286",
+          "title": "Unveiling m-Sharpness Through the Structure of Stochastic Gradient Noise",
+          "date": "2025",
+          "url": "https://doi.org/10.52202/085713-2286"
+        },
+        {
+          "identifier": "doi:10.52202/085713-5776",
+          "title": "Geometry-Aware Collaborative Multi-Solutions Optimizer for Model Fine-Tuning with Parameter Efficiency",
+          "date": "2025",
+          "url": "https://doi.org/10.52202/085713-5776"
+        },
+        {
+          "identifier": "doi:10.1109/cvpr52734.2025.00936",
+          "title": "Enhancing Dataset Distillation via Non-Critical Region Refinement",
+          "date": "2025-06-10",
+          "url": "https://doi.org/10.1109/cvpr52734.2025.00936"
+        },
+        {
+          "identifier": "doi:10.1109/cvpr52734.2025.01860",
+          "title": "Preserving Clusters in Prompt Learning for Unsupervised Domain Adaptation",
+          "date": "2025-06-10",
+          "url": "https://doi.org/10.1109/cvpr52734.2025.01860"
+        },
+        {
+          "identifier": "doi:10.1016/j.cviu.2025.104392",
+          "title": "HVQ-VAE: Variational auto-encoder with hyperbolic vector quantization",
+          "date": "2025-07",
+          "url": "https://doi.org/10.1016/j.cviu.2025.104392"
+        },
+        {
+          "identifier": "doi:10.1109/iccv51701.2025.00235",
+          "title": "Beyond Losses Reweighting: Empowering Multi-Task Learning via the Generalization Perspective",
+          "date": "2025-10-19",
+          "url": "https://doi.org/10.1109/iccv51701.2025.00235"
+        },
+        {
+          "identifier": "doi:10.1109/tr.2025.3605871",
+          "title": "DeepVulMatch: Learning and Matching Latent Vulnerability Representations for Dual-Granularity Vulnerability Detection",
+          "date": "2025-12",
+          "url": "https://doi.org/10.1109/tr.2025.3605871"
+        },
+        {
+          "identifier": "doi:10.1007/978-3-032-37225-3_14",
+          "title": "Co-steer: Cross-Modal Collaborative Steering for Jailbreaking MLLMs",
+          "date": "2026",
+          "url": "https://doi.org/10.1007/978-3-032-37225-3_14"
+        },
+        {
+          "identifier": "doi:10.1145/3770855.3817672",
+          "title": "Ordering-based Causal Discovery via Generalized Score Matching",
+          "date": "2026-08-08",
+          "url": "https://doi.org/10.1145/3770855.3817672"
+        },
+        {
+          "identifier": "doi:10.1145/3770855.3818201",
+          "title": "Efficient Test-Time Scaling for LLM-based Time Series Forecasting",
+          "date": "2026-08-08",
+          "url": "https://doi.org/10.1145/3770855.3818201"
+        },
+        {
+          "identifier": "doi:10.1145/3767308.3836000",
+          "title": "Perceptual Alignment Reveals Vulnerability in Unlearned Diffusion Models",
+          "date": "2026-11-09",
+          "url": "https://doi.org/10.1145/3767308.3836000"
+        }
+      ],
+      "verifiedAt": "2026-12-14T04:32:36.087Z",
+      "direct": false,
+      "notes": ""
+    },
+    {
+      "id": "rel-coauthor-vp-0560-vp-1501",
+      "type": "coauthor",
+      "sourceId": "vp-0560",
+      "targetId": "vp-1501",
+      "sources": [
+        "https://www.trungle.org/",
+        "https://www.trungle.org/publications",
+        "https://arxiv.org/pdf/2501.12666",
+        "https://www.ecu.edu.au/schools/science/staff/profiles/lecturers/dr-viet-huynh",
+        "https://viethh.github.io/publications/",
+        "https://dinhphung.com/index.php?n=Main.PubByYear",
+        "https://dinhphung.com/index.php?n=Main.Supervision"
+      ],
+      "evidence": "Both publication lists match the two IJCNN papers with Dinh Phung. The supervision history and Monash and Edith Cowan profiles resolve the authors from the same research team.",
+      "works": [
+        {
+          "identifier": "doi:10.1109/ijcnn48605.2020.9206718",
+          "title": "Stein Variational Gradient Descent with Variance Reduction",
+          "date": "2020-07",
+          "url": "https://doi.org/10.1109/ijcnn48605.2020.9206718"
+        },
+        {
+          "identifier": "doi:10.1109/ijcnn48605.2020.9206842",
+          "title": "OptiGAN: Generative Adversarial Networks for Goal Optimized Sequence Generation",
+          "date": "2020-07",
+          "url": "https://doi.org/10.1109/ijcnn48605.2020.9206842"
+        }
+      ],
+      "verifiedAt": "2026-12-14T04:32:36.087Z",
+      "direct": false,
+      "notes": ""
+    },
+    {
+      "id": "rel-coauthor-vp-0500-vp-0559",
+      "type": "coauthor",
+      "sourceId": "vp-0500",
+      "targetId": "vp-0559",
+      "sources": [
+        "https://sites.google.com/view/thanhtoando/publications",
+        "https://www.trungle.org/publications",
+        "https://dinhphung.com",
+        "https://sites.google.com/view/thanhtoando"
+      ],
+      "evidence": "The bylines name Thanh-Toan Do, Dinh Phung and Trung Le. Do and Le each list all eight studies. The Monash research profiles, including Do’s computer vision and Phung’s machine learning work, distinguish them from other authors.",
+      "works": [
+        {
+          "identifier": "doi:10.52202/075280-1045",
+          "title": "Optimal Transport Model Distributional Robustness",
+          "date": "2023",
+          "url": "https://doi.org/10.52202/075280-1045"
+        },
+        {
+          "identifier": "doi:10.52202/075280-1343",
+          "title": "Flat Seeking Bayesian Neural Networks",
+          "date": "2023",
+          "url": "https://doi.org/10.52202/075280-1343"
+        },
+        {
+          "identifier": "doi:10.52202/075280-3534",
+          "title": "Model and Feature Diversity for Bayesian Neural Networks in Mutual Learning",
+          "date": "2023",
+          "url": "https://doi.org/10.52202/075280-3534"
+        },
+        {
+          "identifier": "doi:10.1109/wacv57701.2024.00227",
+          "title": "Frequency Attention for Knowledge Distillation",
+          "date": "2024-01-03",
+          "url": "https://doi.org/10.1109/wacv57701.2024.00227"
+        },
+        {
+          "identifier": "doi:10.1007/978-3-031-73383-3_14",
+          "title": "MetaAug: Meta-data Augmentation for Post-training Quantization",
+          "date": "2024-11-03",
+          "url": "https://doi.org/10.1007/978-3-031-73383-3_14"
+        },
+        {
+          "identifier": "doi:10.52202/085713-5776",
+          "title": "Geometry-Aware Collaborative Multi-Solutions Optimizer for Model Fine-Tuning with Parameter Efficiency",
+          "date": "2025",
+          "url": "https://doi.org/10.52202/085713-5776"
+        },
+        {
+          "identifier": "doi:10.1109/cvpr52734.2025.00936",
+          "title": "Enhancing Dataset Distillation via Non-Critical Region Refinement",
+          "date": "2025-06-10",
+          "url": "https://doi.org/10.1109/cvpr52734.2025.00936"
+        },
+        {
+          "identifier": "doi:10.1109/cvpr52734.2025.01860",
+          "title": "Preserving Clusters in Prompt Learning for Unsupervised Domain Adaptation",
+          "date": "2025-06-10",
+          "url": "https://doi.org/10.1109/cvpr52734.2025.01860"
+        }
+      ],
+      "verifiedAt": "2026-12-14T04:32:36.087Z",
+      "direct": false,
+      "notes": ""
+    },
+    {
+      "id": "rel-coauthor-vp-0500-vp-1837",
+      "type": "coauthor",
+      "sourceId": "vp-0500",
+      "targetId": "vp-1837",
+      "sources": [
+        "https://ba-ngu.vo-au.com/cv.html",
+        "https://ba-ngu.vo-au.com/publications.html",
+        "https://researchmgt.monash.edu/ws/portalfiles/portal/271755485/248940584_oa.pdf",
+        "https://dinhphung.com/index.php?n=Main.PubByYear",
+        "https://dinhphung.com/index.php?n=Main.Grant"
+      ],
+      "evidence": "Ba-Ngu Vo lists the tracking and point pattern studies, and Phung lists the shared papers including the DSAA work with Nhan Dam and Viet Huynh. The 2018 article identifies the Curtin and Monash authors separately.",
+      "works": [
+        {
+          "identifier": "doi:10.1109/tsp.2014.2364014",
+          "title": "Labeled Random Finite Sets and the Bayes Multi-Target Tracking Filter",
+          "date": "2014-12",
+          "url": "https://doi.org/10.1109/tsp.2014.2364014"
+        },
+        {
+          "identifier": "doi:10.1109/icpr.2016.7900030",
+          "title": "Model-based classification and novelty detection for point pattern data",
+          "date": "2016-12",
+          "url": "https://doi.org/10.1109/icpr.2016.7900030"
+        },
+        {
+          "identifier": "doi:10.1109/icpr.2016.7900123",
+          "title": "Clustering for point pattern data",
+          "date": "2016-12",
+          "url": "https://doi.org/10.1109/icpr.2016.7900123"
+        },
+        {
+          "identifier": "doi:10.1109/dsaa.2017.78",
+          "title": "Forward-Backward Smoothing for Hidden Markov Models of Point Pattern Data",
+          "date": "2017-10",
+          "url": "https://doi.org/10.1109/dsaa.2017.78"
+        },
+        {
+          "identifier": "doi:10.1016/j.patcog.2018.07.008",
+          "title": "Model-based learning for point pattern data",
+          "date": "2018-12",
+          "url": "https://doi.org/10.1016/j.patcog.2018.07.008"
+        }
+      ],
+      "verifiedAt": "2026-12-14T04:32:36.087Z",
+      "direct": false,
+      "notes": ""
+    },
+    {
+      "id": "rel-coauthor-vp-0500-vp-1836",
+      "type": "coauthor",
+      "sourceId": "vp-0500",
+      "targetId": "vp-1836",
+      "sources": [
+        "https://ba-ngu.vo-au.com/publications.html",
+        "https://researchmgt.monash.edu/ws/portalfiles/portal/271755485/248940584_oa.pdf",
+        "https://dinhphung.com/index.php?n=Main.PubByYear"
+      ],
+      "evidence": "The publications identify both Ba-Tuong Vo and Ba-Ngu Vo on the same author lists with Dinh Phung. Their Pattern Recognition article assigns both Vos to Curtin and Phung to Monash.",
+      "works": [
+        {
+          "identifier": "doi:10.1109/tsp.2014.2364014",
+          "title": "Labeled Random Finite Sets and the Bayes Multi-Target Tracking Filter",
+          "date": "2014-12",
+          "url": "https://doi.org/10.1109/tsp.2014.2364014"
+        },
+        {
+          "identifier": "doi:10.1109/icpr.2016.7900030",
+          "title": "Model-based classification and novelty detection for point pattern data",
+          "date": "2016-12",
+          "url": "https://doi.org/10.1109/icpr.2016.7900030"
+        },
+        {
+          "identifier": "doi:10.1109/icpr.2016.7900123",
+          "title": "Clustering for point pattern data",
+          "date": "2016-12",
+          "url": "https://doi.org/10.1109/icpr.2016.7900123"
+        },
+        {
+          "identifier": "doi:10.1016/j.patcog.2018.07.008",
+          "title": "Model-based learning for point pattern data",
+          "date": "2018-12",
+          "url": "https://doi.org/10.1016/j.patcog.2018.07.008"
+        }
+      ],
+      "verifiedAt": "2026-12-14T04:32:36.087Z",
+      "direct": false,
+      "notes": ""
+    },
+    {
+      "id": "rel-coauthor-vp-0100-vp-0500",
+      "type": "coauthor",
+      "sourceId": "vp-0100",
+      "targetId": "vp-0500",
+      "sources": [
+        "https://nhatptnk8912.github.io/",
+        "https://stat.utexas.edu/directory/nhat-ho",
+        "https://nhatptnk8912.github.io/publications_year.html",
+        "https://openaccess.thecvf.com/content/ICCV2025/papers/Phan_Beyond_Losses_Reweighting_Empowering_Multi-Task_Learning_via_the_Generalization_Perspective_ICCV_2025_paper.pdf#page=11",
+        "https://ngoc.io/files/posters/2022_mt-sgd.pdf",
+        "https://arxiv.org/pdf/2110.15538.pdf"
+      ],
+      "evidence": "Ho’s Texas profile and publication list identify the authors. The ICCV and ICASSP papers identify Ho at UT Austin and Phung at Monash. The earlier paper names both with Hoang Phan, Ngoc Tran and Trung Le.",
+      "works": [
+        {
+          "identifier": "doi:10.52202/068431-1645",
+          "title": "Stochastic Multiple Target Sampling Gradient Descent",
+          "date": "2022",
+          "url": "https://doi.org/10.52202/068431-1645"
+        },
+        {
+          "identifier": "doi:10.1109/icassp49357.2023.10097156",
+          "title": "On Cross-Layer Alignment for Model Fusion of Heterogeneous Neural Networks",
+          "date": "2023-06-04",
+          "url": "https://doi.org/10.1109/icassp49357.2023.10097156"
+        },
+        {
+          "identifier": "doi:10.1109/iccv51701.2025.00235",
+          "title": "Beyond Losses Reweighting: Empowering Multi-Task Learning via the Generalization Perspective",
+          "date": "2025-10-19",
+          "url": "https://doi.org/10.1109/iccv51701.2025.00235"
+        }
+      ],
+      "verifiedAt": "2026-12-14T04:32:36.087Z",
+      "direct": false,
+      "notes": ""
+    },
+    {
+      "id": "rel-coauthor-vp-0100-vp-0560",
+      "type": "coauthor",
+      "sourceId": "vp-0100",
+      "targetId": "vp-0560",
+      "sources": [
+        "https://nhatptnk8912.github.io/publications_year.html",
+        "https://openaccess.thecvf.com/content/ICCV2025/papers/Phan_Beyond_Losses_Reweighting_Empowering_Multi-Task_Learning_via_the_Generalization_Perspective_ICCV_2025_paper.pdf#page=11",
+        "https://ngoc.io/files/posters/2022_mt-sgd.pdf",
+        "https://www.trungle.org/",
+        "https://www.trungle.org/publications",
+        "https://arxiv.org/pdf/2501.12666"
+      ],
+      "evidence": "Ho and Le list both papers. The ICCV paper assigns Nhat Ho to UT Austin and Trung Le to Monash. The earlier work shares Hoang Phan, Ngoc Tran and Dinh Phung.",
+      "works": [
+        {
+          "identifier": "doi:10.52202/068431-1645",
+          "title": "Stochastic Multiple Target Sampling Gradient Descent",
+          "date": "2022",
+          "url": "https://doi.org/10.52202/068431-1645"
+        },
+        {
+          "identifier": "doi:10.1109/iccv51701.2025.00235",
+          "title": "Beyond Losses Reweighting: Empowering Multi-Task Learning via the Generalization Perspective",
+          "date": "2025-10-19",
+          "url": "https://doi.org/10.1109/iccv51701.2025.00235"
+        }
+      ],
+      "verifiedAt": "2026-12-14T04:32:36.087Z",
+      "direct": false,
+      "notes": ""
+    },
+    {
+      "id": "rel-coauthor-vp-0500-vp-1397",
+      "type": "coauthor",
+      "sourceId": "vp-0500",
+      "targetId": "vp-1397",
+      "sources": [
+        "https://ducthanhnguyen.weebly.com/",
+        "https://ducthanhnguyen.weebly.com/uploads/2/7/4/1/27413149/cv.pdf",
+        "https://ducthanhnguyen.weebly.com/research.html",
+        "https://researchmgt.monash.edu/ws/portalfiles/portal/285320423/285245089_oa.pdf",
+        "https://dinhphung.com/index.php?n=Main.PubByYear",
+        "https://dinhphung.com/index.php?n=Main.Publications",
+        "https://experts.deakin.edu.au/6853-thin-nguyen"
+      ],
+      "evidence": "Duc Thanh Nguyen’s CV and publications list and Phung’s bibliography resolve the shared public health and social media research. Their 2017 proceedings paper identifies the Deakin team and distinguishes Duc Thanh Nguyen from Thin Nguyen.",
+      "works": [
+        {
+          "identifier": "doi:10.1145/3041021.3054136",
+          "title": "Prediction of Population Health Indices from Social Media using Kernel-based Textual and Temporal Features",
+          "date": "2017",
+          "url": "https://doi.org/10.1145/3041021.3054136"
+        },
+        {
+          "identifier": "doi:10.1016/j.dss.2017.06.010",
+          "title": "Kernel-based features for predicting population health indices from geocoded social media data",
+          "date": "2017-10",
+          "url": "https://doi.org/10.1016/j.dss.2017.06.010"
+        },
+        {
+          "identifier": "doi:10.1007/978-3-030-02925-8_7",
+          "title": "Jointly Predicting Affective and Mental Health Scores Using Deep Neural Networks of Visual Cues on the Web",
+          "date": "2018",
+          "url": "https://doi.org/10.1007/978-3-030-02925-8_7"
+        },
+        {
+          "identifier": "doi:10.1016/j.future.2018.01.014",
+          "title": "Using spatiotemporal distribution of geocoded Twitter data to predict US county-level health indices",
+          "date": "2020-09",
+          "url": "https://doi.org/10.1016/j.future.2018.01.014"
+        }
+      ],
+      "verifiedAt": "2026-12-14T04:32:36.087Z",
+      "direct": false,
+      "notes": ""
+    },
+    {
+      "id": "rel-coauthor-vp-1397-vp-4916",
+      "type": "coauthor",
+      "sourceId": "vp-1397",
+      "targetId": "vp-4916",
+      "sources": [
+        "https://ducthanhnguyen.weebly.com/",
+        "https://ducthanhnguyen.weebly.com/uploads/2/7/4/1/27413149/cv.pdf",
+        "https://ducthanhnguyen.weebly.com/research.html",
+        "https://researchmgt.monash.edu/ws/portalfiles/portal/285320423/285245089_oa.pdf",
+        "https://experts.deakin.edu.au/6853-thin-nguyen",
+        "https://experts.deakin.edu.au/6853-thin-nguyen/publications"
+      ],
+      "evidence": "Duc Thanh Nguyen’s publication list includes all twelve works. The Deakin biography, faculty CV, 2017 paper and recurring bylines distinguish Thin Nguyen and Duc Thanh Nguyen on social media health research, computer vision and causal learning.",
+      "works": [
+        {
+          "identifier": "doi:10.1145/3041021.3054136",
+          "title": "Prediction of Population Health Indices from Social Media using Kernel-based Textual and Temporal Features",
+          "date": "2017",
+          "url": "https://doi.org/10.1145/3041021.3054136"
+        },
+        {
+          "identifier": "doi:10.1016/j.dss.2017.06.010",
+          "title": "Kernel-based features for predicting population health indices from geocoded social media data",
+          "date": "2017-10",
+          "url": "https://doi.org/10.1016/j.dss.2017.06.010"
+        },
+        {
+          "identifier": "doi:10.1007/978-3-030-02925-8_7",
+          "title": "Jointly Predicting Affective and Mental Health Scores Using Deep Neural Networks of Visual Cues on the Web",
+          "date": "2018",
+          "url": "https://doi.org/10.1007/978-3-030-02925-8_7"
+        },
+        {
+          "identifier": "doi:10.1109/lsp.2018.2862645",
+          "title": "Improving Chamfer Template Matching Using Image Segmentation",
+          "date": "2018-11",
+          "url": "https://doi.org/10.1109/lsp.2018.2862645"
+        },
+        {
+          "identifier": "doi:10.1007/978-981-15-1699-3_5",
+          "title": "SPDF: Set Probabilistic Distance Features for Prediction of Population Health Outcomes via Social Media",
+          "date": "2019",
+          "url": "https://doi.org/10.1007/978-981-15-1699-3_5"
+        },
+        {
+          "identifier": "doi:10.1007/978-981-15-1699-3_6",
+          "title": "Estimating County Health Indices Using Graph Neural Networks",
+          "date": "2019",
+          "url": "https://doi.org/10.1007/978-981-15-1699-3_6"
+        },
+        {
+          "identifier": "doi:10.1016/j.jbi.2019.103277",
+          "title": "An empirical study on prediction of population health through social media",
+          "date": "2019-11",
+          "url": "https://doi.org/10.1016/j.jbi.2019.103277"
+        },
+        {
+          "identifier": "doi:10.1007/978-3-030-63820-7_10",
+          "title": "MrPC: Causal Structure Learning in Distributed Systems",
+          "date": "2020",
+          "url": "https://doi.org/10.1007/978-3-030-63820-7_10"
+        },
+        {
+          "identifier": "doi:10.1016/j.future.2018.01.014",
+          "title": "Using spatiotemporal distribution of geocoded Twitter data to predict US county-level health indices",
+          "date": "2020-09",
+          "url": "https://doi.org/10.1016/j.future.2018.01.014"
+        },
+        {
+          "identifier": "doi:10.1007/s11042-020-10034-0",
+          "title": "A graph-based approach for population health analysis using Geo-tagged tweets",
+          "date": "2020-10-26",
+          "url": "https://doi.org/10.1007/s11042-020-10034-0"
+        },
+        {
+          "identifier": "doi:10.1109/tmm.2021.3063612",
+          "title": "Deep Auto-Encoders With Sequential Learning for Multimodal Dimensional Emotion Recognition",
+          "date": "2022",
+          "url": "https://doi.org/10.1109/tmm.2021.3063612"
+        },
+        {
+          "identifier": "doi:10.1145/3580305.3599270",
+          "title": "Causal Inference via Style Transfer for Out-of-distribution Generalisation",
+          "date": "2023-08-04",
+          "url": "https://doi.org/10.1145/3580305.3599270"
+        }
+      ],
+      "verifiedAt": "2026-12-14T04:32:36.087Z",
+      "direct": false,
+      "notes": ""
+    },
+    {
+      "id": "rel-coauthor-vp-0500-vp-2983",
+      "type": "coauthor",
+      "sourceId": "vp-0500",
+      "targetId": "vp-2983",
+      "sources": [
+        "https://ntienvu.github.io/",
+        "https://ntienvu.github.io/cv.html",
+        "https://ntienvu.github.io/publications.html",
+        "https://dinhphung.com/index.php?n=Main.Supervision",
+        "https://dinhphung.com/index.php?n=Main.PubByYear",
+        "https://dinhphung.com/index.php?n=Main.Publications",
+        "https://www.trungle.org/publications"
+      ],
+      "evidence": "The doctoral title and publication history resolve Tien-Vu Nguyen as Vu Nguyen, now at Amazon. Nguyen’s list matches the Bayesian dissertation research, SECC, GoGP and other machine learning papers. Phung’s list documents the shared Deakin coauthors. Related versions of SECC and GoGP count once.",
+      "works": [
+        {
+          "identifier": "doi:10.1007/978-3-319-18038-0_26",
+          "title": "A Bayesian Nonparametric Approach to Multilevel Regression",
+          "date": "2015",
+          "url": "https://doi.org/10.1007/978-3-319-18038-0_26"
+        },
+        {
+          "identifier": "doi:10.1007/s40745-015-0030-3",
+          "title": "Bayesian Nonparametric Approaches to Abnormality Detection in Video Surveillance",
+          "date": "2015-03",
+          "url": "https://doi.org/10.1007/s40745-015-0030-3"
+        },
+        {
+          "identifier": "doi:10.1007/978-3-319-31753-3_3",
+          "title": "Sparse Adaptive Multi-hyperplane Machine",
+          "date": "2016",
+          "url": "https://doi.org/10.1007/978-3-319-31753-3_3"
+        },
+        {
+          "identifier": "doi:10.1109/percom.2016.7456501",
+          "title": "SECC: Simultaneous extraction of context and community from pervasive signals",
+          "date": "2016-03",
+          "url": "https://doi.org/10.1109/percom.2016.7456501"
+        },
+        {
+          "identifier": "doi:10.1109/icdm.2016.0145",
+          "title": "One-Pass Logistic Regression for Label-Drift and Large-Scale Classification on Distributed Systems",
+          "date": "2016-12",
+          "url": "https://doi.org/10.1109/icdm.2016.0145"
+        },
+        {
+          "identifier": "doi:10.1109/icpr.2016.7899683",
+          "title": "Distributed data augmented support vector machine on Spark",
+          "date": "2016-12",
+          "url": "https://doi.org/10.1109/icpr.2016.7899683"
+        },
+        {
+          "identifier": "doi:10.1109/icpr.2016.7900198",
+          "title": "MCNC: Multi-Channel Nonparametric Clustering from heterogeneous data",
+          "date": "2016-12",
+          "url": "https://doi.org/10.1109/icpr.2016.7900198"
+        },
+        {
+          "identifier": "doi:10.24963/ijcai.2017/355",
+          "title": "Discriminative Bayesian Nonparametric Clustering",
+          "date": "2017-08",
+          "url": "https://doi.org/10.24963/ijcai.2017/355"
+        },
+        {
+          "identifier": "doi:10.1109/icdm.2017.35",
+          "title": "GoGP: Fast Online Regression with Gaussian Processes",
+          "date": "2017-11",
+          "url": "https://doi.org/10.1109/icdm.2017.35"
+        }
+      ],
+      "verifiedAt": "2026-12-14T04:32:36.087Z",
+      "direct": false,
+      "notes": ""
+    },
+    {
+      "id": "rel-coauthor-vp-0560-vp-2983",
+      "type": "coauthor",
+      "sourceId": "vp-0560",
+      "targetId": "vp-2983",
+      "sources": [
+        "https://ntienvu.github.io/",
+        "https://ntienvu.github.io/cv.html",
+        "https://ntienvu.github.io/publications.html",
+        "https://www.trungle.org/",
+        "https://www.trungle.org/publications",
+        "https://arxiv.org/pdf/2501.12666",
+        "https://dinhphung.com/index.php?n=Main.PubByYear"
+      ],
+      "evidence": "Nguyen’s publications identify the Deakin work with Le, including GoGP, one-pass regression and the Bayesian clustering paper. Le and Phung list all five titles. The related journal version of GoGP is excluded.",
+      "works": [
+        {
+          "identifier": "doi:10.1007/978-3-319-31753-3_3",
+          "title": "Sparse Adaptive Multi-hyperplane Machine",
+          "date": "2016",
+          "url": "https://doi.org/10.1007/978-3-319-31753-3_3"
+        },
+        {
+          "identifier": "doi:10.1109/icdm.2016.0145",
+          "title": "One-Pass Logistic Regression for Label-Drift and Large-Scale Classification on Distributed Systems",
+          "date": "2016-12",
+          "url": "https://doi.org/10.1109/icdm.2016.0145"
+        },
+        {
+          "identifier": "doi:10.1109/icpr.2016.7899683",
+          "title": "Distributed data augmented support vector machine on Spark",
+          "date": "2016-12",
+          "url": "https://doi.org/10.1109/icpr.2016.7899683"
+        },
+        {
+          "identifier": "doi:10.24963/ijcai.2017/355",
+          "title": "Discriminative Bayesian Nonparametric Clustering",
+          "date": "2017-08",
+          "url": "https://doi.org/10.24963/ijcai.2017/355"
+        },
+        {
+          "identifier": "doi:10.1109/icdm.2017.35",
+          "title": "GoGP: Fast Online Regression with Gaussian Processes",
+          "date": "2017-11",
+          "url": "https://doi.org/10.1109/icdm.2017.35"
+        }
+      ],
+      "verifiedAt": "2026-12-14T04:32:36.087Z",
       "direct": false,
       "notes": ""
     }
