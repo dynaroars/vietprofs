@@ -81,6 +81,20 @@ JS
 
 The old gap mode counted institution mentions across degrees and postdocs and included former appointments. Of 134 targets, 32 fall below five distinct people. Excluding emeritus and deceased appointments from current counts adds three, leaving 105 provisional targets. For example, MIT has 66 mentions from 54 people and two active roster entries. Check campus aliases first. The audit lists 21 pairs of similar institution names in `possibleVariants`, including translated labels, typographic variants and genuinely distinct campuses. Five of the pairs surfaced by checking translations are French. For example, the eight active entries under “Aix-Marseille Université” would be easy to miss when searching for “Aix-Marseille University”. Each pair is a prompt for manual review. The audit keeps the counts separate. “The University of Texas Medical Branch” appears empty while “The University of Texas Medical Branch at Galveston” has 14 active records. A training count is only a search priority. The guide now refers to the sector-specific eligibility criteria for corporate research staff and scientific program officers during triage.
 
+### Search French doctoral records in both directions
+
+Download the compressed JSON Lines file from [ABES on data.gouv.fr](https://www.data.gouv.fr/datasets/theses-soutenues-en-france-depuis-1985). Keep the file and results outside the repository. For a reproducible example, the [17 November 2026 export](https://static.data.gouv.fr/resources/theses-soutenues-en-france-depuis-1985/20261119-135227/2026-11-17-02-00-01-datagouv-results.jsonl.gz) has SHA-1 `ed6cae4d231e9dfcac81cd16b6bf319f0bd303f8`.
+
+```sh
+npm run --silent thesis-leads -- --file /tmp/theses-soutenues.jsonl.gz --since 2015 > /tmp/thesis-leads.json
+jq '.authorLeads[] | select(.rosterIds | length == 1)' /tmp/thesis-leads.json
+jq '.supervisorLeads[] | select(.rosterIds == [])' /tmp/thesis-leads.json
+```
+
+- **Authors.** Search all years for missing doctoral fields. Compare normalized name tokens, including sourced Vietnamese forms, with at least two tokens and a defense within two years of a known degree year. Review every possible ID. A single hit can still be a namesake. Check the subject and institution against a CV or university page. Verify the actual award year separately.
+- **Supervisors.** `--since` applies only to supervisor discovery. The bulk screen looks for a surname and a given name from the project's lexicon. This can miss people. It cannot establish heritage or a current appointment. IdRef distinguishes homonyms where available. Run `npm run find-roster-matches` with all identity URLs, including for results with no ID matches here, and check current eligibility before filing a candidate Issue.
+- **Verification.** Open the linked thesis and check each explicit role. `advisor-fill` can verify the corresponding `.rdf` record. Keep names, ordering and institutional roles separate. The command writes only a review report to standard output and counts skipped records. The two discovery examples [#1544](https://github.com/dynaroars/vietprofs/issues/1544) and [#1545](https://github.com/dynaroars/vietprofs/issues/1545) include the extra evidence needed for review.
+
 ### Proposed pilots within existing batch limits
 
 | Priority | First comparison | Measure and decision |
