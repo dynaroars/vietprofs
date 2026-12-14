@@ -15,6 +15,9 @@
 // ["Ann Smith (PhD supervisor)", "Joe Tran (PhD co-supervisor)"]. Confirm the identity and
 // doctoral role manually before submitting a finding. --complete allows a sourced superset of an
 // existing list, retaining every existing advisor and their spelling.
+// For a formal ANU supervisory panel, quote the complete list starting at
+// "supervisory panel" and use the ANU thesis PDF or its repository text file.
+// Verify each role and compare any other sources for omissions before applying.
 import { execFileSync } from 'node:child_process';
 import { readFile, writeFile } from 'node:fs/promises';
 import { parseArgs } from 'node:util';
@@ -22,12 +25,14 @@ import { type RosterEntry, fieldOf } from '../src/data.ts';
 import {
   advisorPageText,
   checkAdvisorPassage,
+  checkANUPanel,
   checkThesesFrRecord,
   completeAdvisorList,
 } from './lib/advisor-evidence.ts';
-import { checkDSpaceRecord } from './lib/dspace-advisors.ts';
+import { checkCornellApproval, checkDSpaceRecord, checkEPFLRecord } from './lib/dspace-advisors.ts';
 import { checkUCRecord, isUCItem, loadUCItems } from './lib/escholarship-advisors.ts';
 import { checkFigshareRecord } from './lib/figshare-advisors.ts';
+import { checkVaasaDissertation, readVaasaPage } from './lib/vaasa-advisors.ts';
 import { checkMinnesotaRegister } from './lib/minnesota-register.ts';
 
 const LOG = 'maintenance/advisor-fill.json';
@@ -130,6 +135,36 @@ async function checkSource(
   titlePage?: string,
 ) {
   const { buf, res } = await download(url);
+  if ([url, res.url].some((u) => u && new URL(u).hostname === 'osuva.uwasa.fi')) {
+    if (Array.isArray(quote) || buf.subarray(0, 4).toString() !== '%PDF')
+      return 'expected a Vaasa dissertation PDF and the complete supervisor table';
+    return checkVaasaDissertation({
+      url,
+      responseUrl: res.url,
+      graduate: entry.name,
+      institution: entry.phdInstitution,
+      year: entry.phdYear,
+      quote,
+      advisors,
+      readPage: (page) => readVaasaPage(buf, page),
+    });
+  }
+  if (
+    [url, res.url].some((u) => u && new URL(u).hostname === 'infoscience.epfl.ch') &&
+    buf.subarray(0, 4).toString() !== '%PDF'
+  ) {
+    if (Array.isArray(quote)) return 'expected all ordered EPFL advisor fields';
+    return checkEPFLRecord({
+      url,
+      responseUrl: res.url,
+      html: buf.toString('utf8'),
+      graduate: entry.name,
+      institution: entry.phdInstitution,
+      year: entry.phdYear,
+      quote,
+      advisors,
+    });
+  }
   // A search page or redirected item can display an unrelated advisor.
   if (
     [url, res.url].some((u) => u && new URL(u).hostname === 'escholarship.org') &&
@@ -156,6 +191,7 @@ async function checkSource(
       responseUrl: res.url,
       xml: buf.toString('utf8'),
       graduate: entry.name,
+      year: entry.phdYear,
       quote,
       advisors,
     });
@@ -212,6 +248,33 @@ async function checkSource(
       cover,
       quote,
       advisors,
+    });
+  }
+  if (
+    entry.phdInstitution === 'Cornell University' &&
+    typeof quote === 'string' &&
+    /\(Chairperson\)/i.test(quote)
+  ) {
+    if (buf.subarray(0, 4).toString() !== '%PDF') return 'expected a Cornell dissertation PDF';
+    return checkCornellApproval({
+      url,
+      responseUrl: res.url,
+      page: documentText(buf),
+      quote,
+      advisors,
+      graduate: entry.name,
+      institution: entry.phdInstitution,
+    });
+  }
+  if (typeof quote === 'string' && /\bsupervisory\s+panel\b/i.test(quote)) {
+    return checkANUPanel({
+      url,
+      responseUrl: res.url,
+      page: documentText(buf),
+      quote,
+      advisors,
+      graduate: entry.name,
+      institution: entry.phdInstitution,
     });
   }
   return checkAdvisorPassage(documentText(buf), quote, advisors, entry.phdInstitution);

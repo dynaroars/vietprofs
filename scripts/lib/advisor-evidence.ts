@@ -126,6 +126,97 @@ function checkAdvisorBlocks(page: string, quotes: string[], advisors: string[]) 
   return null;
 }
 
+// At ANU the formally appointed PhD panel consists of supervisors and advisors.
+// https://www.anu.edu.au/students/program-administration/enrolment/enrol-for-the-first-time-as-a-research-student
+// Restrict this wording to an ANU doctoral thesis. A general committee, another
+// student's panel, or a thank-you to an individual cannot supply this list.
+export function checkANUPanel({
+  url,
+  responseUrl,
+  page,
+  institution,
+  graduate,
+  advisors,
+  quote,
+}: {
+  url: string;
+  responseUrl: string;
+  page: string;
+  institution?: string;
+  graduate: string;
+  advisors: string[];
+  quote: string;
+}): string | null {
+  if (
+    institution !== 'Australian National University' ||
+    url !== responseUrl ||
+    !/^https:\/\/openresearch-repository\.anu\.edu\.au\/server\/api\/core\/bitstreams\/[\da-f]{8}-(?:[\da-f]{4}-){3}[\da-f]{12}\/content$/.test(
+      url,
+    )
+  )
+    return 'expected a single ANU thesis file';
+
+  const front = page.slice(0, 20000).normalize('NFKC').replace(/\s+/g, ' ');
+  const title = normalized(front.slice(0, 1200));
+  const author = nameTokens(graduate);
+  const submission =
+    /\b(?:thesis submitted|submitted to the school of .{1,150} in partial fulfil{1,2}ment of the requirements) for the degree of (?:the )?doctor of philosophy\b/.exec(
+      title,
+    );
+  if (
+    !submission ||
+    author.length < 2 ||
+    !title
+      .slice(0, submission.index)
+      .trim()
+      .split(' ')
+      .some((_, i, words) => {
+        const window = words.slice(i, i + author.length + 3);
+        return author.every((token) => window.includes(token));
+      })
+  )
+    return 'expected the graduate on the ANU doctoral title page';
+
+  const panels = [...front.matchAll(/\bsupervisory panel\b/gi)];
+  if (panels.length !== 1) return 'expected one named supervisory panel';
+  const start = panels[0].index;
+  const before = front.slice(0, start);
+  const local = front.slice(start, start + 500);
+  const formal =
+    /^Supervisory Panel (?=Professor |Dr\.? )/.test(local) &&
+    !/\bAcknowledg(?:e)?ments\b/i.test(before);
+  if (!formal && !/\b(?:thank|thanks to) my $/i.test(before))
+    return 'not the graduate’s own supervisory panel';
+
+  // Read the whole list from the file, without letting the quote decide
+  // where the list ends. Distinguish the standalone heading from prose.
+  const list = formal
+    ? /^(Supervisory Panel [^;:]+?) \d+ Acknowledg(?:e)?ments\b/.exec(local)
+    : /^(supervisory panel(?:, especially|[:,])? .+?)(?= for their |(?<!\bDr|\bProf)\. )/i.exec(
+        local,
+      );
+  if (!list || list[1] !== quote.normalize('NFKC').trim().replace(/\s+/g, ' '))
+    return 'expected the full supervisory panel passage';
+
+  const fields = list[1]
+    .replace(/^supervisory panel(?:, especially|[:,])? /i, '')
+    .replace(/, (?:my panel chair|my principal supervisor|Chair)\b/gi, '')
+    .replace(/\bAssociate Prof/g, 'Prof')
+    .split(/, (?:and )?| and | (?=(?:Prof(?:essor)?|Dr)\.? )/)
+    .map((s) => normalized(s.replace(/^(?:Prof(?:essor)?|Dr)\.? /i, '')));
+  if (
+    fields.length < 2 ||
+    fields.length !== advisors.length ||
+    new Set(fields).size !== fields.length ||
+    fields.some(
+      (s, i) =>
+        !s.includes(' ') || s !== normalized(advisors[i]) || namesMatch(nameTokens(s), author),
+    )
+  )
+    return 'unverified or incomplete supervisory panel';
+  return null;
+}
+
 export function checkAdvisorPassage(
   page: string,
   quote: string | string[],
@@ -206,6 +297,7 @@ interface ThesisRecord {
   responseUrl: string;
   xml: string;
   graduate: string;
+  year?: number;
   quote: string;
   advisors: string[];
 }
@@ -215,6 +307,7 @@ export function checkThesesFrRecord({
   responseUrl,
   xml,
   graduate,
+  year,
   quote,
   advisors,
 }: ThesisRecord) {
@@ -233,15 +326,37 @@ export function checkThesesFrRecord({
     return 'unrecognized thesis record';
   const parts = records[1].split('</bibo:Thesis>');
   if (parts.length !== 2) return 'unrecognized thesis record';
-  const body = parts[0].replace(/\s+/g, ' ');
+  const body = parts[0]
+    .replace(/<!--([\s\S]*?)-->/g, (comment, label) =>
+      label === 'Directeur de thèse / Thesis advisor' ? comment : ' ',
+    )
+    .replace(/\s+/g, ' ');
   const author =
-    /<marcrel:aut> <foaf:Person rdf:about="([^"]+)"> <foaf:name>([^<]+)<\/foaf:name> <\/foaf:Person> <\/marcrel:aut>/.exec(
+    /<marcrel:aut> <foaf:Person(?: rdf:about="([^"]+)")?> <foaf:name>([^<]+)<\/foaf:name> <\/foaf:Person> <\/marcrel:aut>/.exec(
       body,
     );
   if (!author || body.match(/<marcrel:aut\b/g)?.length !== 1)
     return 'missing or ambiguous thesis author';
   if (!namesMatch(nameTokens(graduate), nameTokens(author[2])))
     return 'thesis author does not match roster name';
+  // An older record may have no author IdRef. In that case a subset
+  // match is too weak. Require the full byline in display order, three
+  // distinct name tokens and the defense year (not the NNT prefix).
+  if (!author[1]) {
+    const byline = /^([\p{L}\p{M} -]+), ([\p{L}\p{M} -]+)$/u.exec(author[2]);
+    const accepted = /<dcterms:dateAccepted>(\d{4})-\d{2}-\d{2}<\/dcterms:dateAccepted>/.exec(body);
+    if (
+      !byline ||
+      nameTokens(graduate).length < 3 ||
+      normalized(`${byline[2]} ${byline[1]}`) !== normalized(graduate.split(' - ')[0]) ||
+      !year ||
+      body.match(/<dc:date\b/g)?.length !== 1 ||
+      !body.includes(`<dc:date>${year}</dc:date>`) ||
+      body.match(/<dcterms:dateAccepted\b/g)?.length !== 1 ||
+      accepted?.[1] !== String(year)
+    )
+      return 'verify full author and defense year for thesis without an author IdRef';
+  }
   const entries = [
     ...body.matchAll(
       /<!--(Directeur de thèse \/ Thesis advisor)--><marcrel:ths> <foaf:Person rdf:about="([^"]+)"> <foaf:name>([^<,]+), ([^<,]+)<\/foaf:name> <\/foaf:Person> <\/marcrel:ths>/g,

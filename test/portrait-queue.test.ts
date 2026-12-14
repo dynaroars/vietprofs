@@ -24,7 +24,7 @@ function fixture(t: TestContext) {
       cwd,
       stdio: 'pipe',
     });
-  return { run, file, ledger, roster };
+  return { run, file, ledger, roster, cwd };
 }
 
 test('portrait sync repairs absent batch numbers and preserves attempts across repeated runs', (t) => {
@@ -92,4 +92,117 @@ test('portrait sync does not overwrite unreadable queue or provenance JSON', (t)
   assert.throws(() => run('--sync'), /SyntaxError/);
   assert.equal(readFileSync(ledger, 'utf8'), '{');
   assert.equal(readFileSync(file, 'utf8'), '[]');
+});
+
+test('review excludes old tracking links without changing the evidence ledger', (t) => {
+  const { file, ledger, roster, cwd } = fixture(t);
+  const records = [
+    { id: 'vp-1001', imageUrl: 'https://dx.mountain.com/spx?plh=/people/linh-tran' },
+    { id: 'vp-1002', imageUrl: 'https://example.edu/images/linh-tran.jpg' },
+  ];
+  const entries = Object.fromEntries(
+    records.map(({ id, imageUrl }) => [
+      id,
+      { outcome: 'needs_review', imageUrl, retrievedAt: '2026-01-01' },
+    ]),
+  );
+  const source = JSON.stringify({ version: 1, entries });
+  writeFileSync(ledger, source);
+  writeFileSync(roster, JSON.stringify(records.map(({ id }) => ({ id }))));
+  writeFileSync(file, '[]');
+  const reviewed = execFileSync(
+    process.execPath,
+    [resolve('scripts/fetch-portraits.ts'), '--review'],
+    {
+      cwd,
+      encoding: 'utf8',
+    },
+  );
+  assert.deepEqual(JSON.parse(reviewed), [records[1]]);
+  assert.equal(readFileSync(ledger, 'utf8'), source);
+});
+
+test('a preview or unsuccessful replacement preserves the published photo evidence', (t) => {
+  if (process.platform === 'win32') return t.skip('The offline curl fixture uses a POSIX shell');
+  const { file, ledger, roster, cwd } = fixture(t);
+  const published = {
+    id: 'vp-1001',
+    name: 'Linh Tran',
+    university: 'Example University',
+    profileUrl: 'https://example.edu/linh',
+    portrait: 'portraits/linh.webp',
+    portraitSource: 'https://example.edu/original.jpg',
+  };
+  const records = [
+    published,
+    { ...published, id: 'vp-1002', directFields: ['portraitSource'] },
+    {
+      id: 'vp-1003',
+      name: 'Anh Dao',
+      university: published.university,
+      profileUrl: 'https://example.edu/anh',
+    },
+  ];
+  const previous = {
+    outcome: 'found',
+    imageUrl: published.portraitSource,
+    note: 'Checked the staff card',
+  };
+  const entries = { 'vp-1001': previous, 'vp-1002': previous };
+  const source = JSON.stringify({ version: 1, entries });
+  const queue = '[{"id":"vp-1003","batch":1,"status":"pending"}]';
+  writeFileSync(ledger, source);
+  writeFileSync(roster, JSON.stringify(records));
+  writeFileSync(file, queue);
+  writeFileSync(
+    join(cwd, 'maintenance/portrait-audit-sample.json'),
+    JSON.stringify({
+      knownGood: ['vp-1001'],
+      missing: ['vp-1003'],
+      knownBad: [],
+      blocked: [],
+      commonNames: [],
+    }),
+  );
+  // A named candidate is returned for the stored portrait. The short second
+  // response fails the download size check, before any decoding or detection.
+  writeFileSync(
+    join(cwd, 'curl'),
+    `#!/bin/sh
+for arg do url="$arg"; done
+case "$url" in
+  */linh) echo 'Example University <img src="/linh-tran.jpg">' ;;
+  */anh) echo 'Example University <img src="/profile.jpg">' ;;
+  *) echo 'short' ;;
+esac
+`,
+    { mode: 0o755 },
+  );
+  const python = join(cwd, 'python');
+  writeFileSync(python, '#!/bin/sh\n[ "$1" = "-c" ]\n', { mode: 0o755 });
+  const run = (...args: string[]) =>
+    JSON.parse(
+      execFileSync(
+        process.execPath,
+        [resolve('scripts/fetch-portraits.ts'), '--no-render', '--no-wayback', ...args],
+        { cwd, encoding: 'utf8', env: { ...process.env, PATH: cwd, PORTRAIT_PYTHON: python } },
+      ),
+    ).results;
+  const preview = run('--sample');
+  assert.equal(preview[0].imageUrl, 'https://example.edu/linh-tran.jpg');
+  assert.equal(preview[1].imageUrl, 'https://example.edu/profile.jpg');
+  assert.equal(readFileSync(ledger, 'utf8'), source);
+  assert.equal(readFileSync(file, 'utf8'), queue);
+  const attempts = run('--ids=vp-1001,vp-1002,vp-1003', '--apply', '--replace');
+  assert.equal(attempts[0].result, 'not_found');
+  assert.equal(attempts[1].result, 'protected');
+  assert.equal(attempts[2].result, 'needs_review');
+  const saved = JSON.parse(readFileSync(ledger, 'utf8')).entries;
+  assert.deepEqual(saved['vp-1001'], previous);
+  assert.deepEqual(saved['vp-1002'], previous);
+  assert.equal(saved['vp-1003'].imageUrl, 'https://example.edu/profile.jpg');
+  assert.deepEqual(JSON.parse(readFileSync(file, 'utf8')), [
+    { id: 'vp-1003', batch: 1, status: 'unresolved' },
+  ]);
+  assert.equal(readFileSync(roster, 'utf8'), JSON.stringify(records));
 });

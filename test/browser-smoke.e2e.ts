@@ -1,17 +1,15 @@
 import { test, before, after } from 'node:test';
 // Browser tests intentionally exercise the built application through Playwright.
 import assert from 'node:assert/strict';
-import { spawn, type ChildProcess } from 'node:child_process';
 import { createRequire } from 'node:module';
-import { get } from 'node:http';
 import type { Browser, BrowserContext } from 'playwright';
+import { preview, type PreviewServer } from 'vite';
 import { sectorOf, type RosterEntry } from '../src/data.ts';
 
 const require = createRequire(import.meta.url);
 const { chromium } = require('playwright');
 const AxeBuilder = require('@axe-core/playwright').default || require('@axe-core/playwright');
-const port = 4179;
-let server: ChildProcess;
+let server: PreviewServer;
 let browser: Browser;
 let context: BrowserContext;
 let baseUrl: string;
@@ -33,39 +31,23 @@ async function attrOf(locator: TextSource, name: string): Promise<string> {
   return value ?? '';
 }
 
-async function waitForServer(url: string) {
-  for (let attempt = 0; attempt < 40; attempt += 1) {
-    try {
-      const status = await new Promise<number>((resolve, reject) => {
-        const request = get(url, (response) => {
-          response.resume();
-          resolve(response.statusCode ?? 0);
-        });
-        request.once('error', reject);
-      });
-      if (status >= 200 && status < 500) return;
-    } catch {
-      // Vite is still starting.
-    }
-    await new Promise((resolve) => setTimeout(resolve, 100));
-  }
-  throw new Error(`Timed out waiting for ${url}`);
-}
-
 before(async () => {
-  server = spawn('npm', ['run', 'preview', '--', '--host', '127.0.0.1', '--port', String(port)], {
-    stdio: 'ignore',
-  });
-  baseUrl = `http://127.0.0.1:${port}`;
-  await waitForServer(`${baseUrl}/`);
+  // Each suite must exercise its own build, even when other worktrees run concurrently.
+  const host = '127.0.0.1';
+  server = await preview({ preview: { host, port: 0 }, logLevel: 'error' });
+  const address = server.httpServer.address();
+  assert.ok(address && typeof address !== 'string', 'expected a listening preview server');
+  baseUrl = `http://${host}:${address.port}`;
   browser = await chromium.launch({ headless: true });
   context = await browser.newContext();
 });
 
 after(async () => {
-  await context?.close();
-  await browser?.close();
-  server?.kill();
+  try {
+    await context?.close();
+  } finally {
+    await Promise.all([browser?.close(), server?.close()]);
+  }
 });
 
 test('directory loads and searching changes the roster', async () => {
@@ -1385,6 +1367,33 @@ test('Gov & Labs and Industry profile pages avoid academic wording and universit
       for (const key of ['worksFor', 'affiliation']) {
         assert.doesNotMatch(person[key]['@type'], /College|University|Educational/, `${id} ${key}`);
       }
+    }
+  } finally {
+    await page.close();
+  }
+});
+
+test('profiles name each degree institution once and exclude postdoc-only hosts from alumniOf', async () => {
+  const roster: RosterEntry[] = await (await context.request.get(`${baseUrl}/data.json`)).json();
+  const page = await context.newPage();
+  try {
+    for (const person of roster) {
+      const degreeFields = [
+        person.undergradInstitution,
+        person.msInstitution,
+        person.phdInstitution,
+        person.mdInstitution,
+      ];
+      if (![...degreeFields, person.postdocInstitution].some((s) => s?.includes(';'))) continue;
+      const expected = new Set(degreeFields.flatMap((s) => s?.split('; ') ?? []));
+      await page.goto(`${baseUrl}/people/${person.id}.html`, { waitUntil: 'domcontentloaded' });
+      const data = JSON.parse(await textOf(page.locator('script[type="application/ld+json"]')));
+      const profile = data['@graph'].find(
+        (item: { '@type': string }) => item['@type'] === 'Person',
+      );
+      const names: string[] = (profile.alumniOf ?? []).map((s: { name: string }) => s.name);
+      assert.equal(names.length, expected.size, person.id);
+      assert.deepEqual(new Set(names), expected, person.id);
     }
   } finally {
     await page.close();
