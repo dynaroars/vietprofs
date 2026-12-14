@@ -130,6 +130,15 @@ someone looks at it. Until 2026-10-14 nobody did, so most found photos were neve
 node scripts/fetch-portraits.ts --review        # needs_review candidates still missing a portrait
 ```
 
+A URL in a query string can be a tracking referrer. The scanner ignores
+known beacons and sharing widgets, including old entries in `--review` and
+`--store`. It uses the image path and labels for name evidence. Image
+optimizers can supply a nested image filename. A social preview alone
+(`social_preview`) requires manual review. A generic `profile_markup` lead
+must be the only candidate on its page. For directories, check the individual
+profile and the image label on that person's card, including the original
+language if the English page lacks a label.
+
 For each one, reject it on sight if the URL is a logo, a default or placeholder avatar, or another
 person's name. Otherwise open `pageUrl` and confirm the image is the one beside this person's
 name: the caption or alt text that names them, not a neighboring card, a lab banner, or the page's
