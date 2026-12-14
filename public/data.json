@@ -4136,6 +4136,7 @@
     "portrait": "portraits/107-dinh-liem-nguyen-kansas-state-university.webp",
     "portraitSource": "https://sites.google.com/site/dinhliemnguyen/home",
     "phdAdvisors": [
+      "Armin Lechleiter",
       "Houssem Haddar"
     ]
   },
@@ -34487,7 +34488,8 @@
     "phdInstitution": "University of California, Santa Cruz",
     "phdYear": 2002,
     "portrait": "portraits/vp-1240-kim-vy-tran.webp",
-    "portraitSource": "https://astronomy.fas.harvard.edu/sites/g/files/omnuum6286/files/styles/hwp_4_5__480x600/public/astronomy/files/202209-vy-small.jpg?itok=H5S3QRcK"
+    "portraitSource": "https://astronomy.fas.harvard.edu/sites/g/files/omnuum6286/files/styles/hwp_4_5__480x600/public/astronomy/files/202209-vy-small.jpg?itok=H5S3QRcK",
+    "postdocInstitution": "Center for Astrophysics | Harvard & Smithsonian; Leiden Observatory; ETH Zurich"
   },
   {
     "id": "vp-1241",
@@ -34532,14 +34534,34 @@
       "Cilia and Flagella",
       "Macromolecular Complexes"
     ],
-    "undergradInstitution": "National University of Singapore",
+    "undergradInstitution": "University of New South Wales",
     "undergradYear": 2004,
     "phdInstitution": "ETH Zurich",
     "phdYear": 2009,
     "websiteUrl": "https://huy-bui.lab.mcgill.ca/",
     "portrait": "portraits/vp-1242-khanh-huy-bui.webp",
     "portraitSource": "https://www.mcgill.ca/anatomy/files/anatomy/styles/medium_focal__220_x_220_/public/huy_bui_-_1042.jpg?itok=dEfGccq5",
-    "msInstitution": "Chalmers University of Technology"
+    "msInstitution": "Chalmers University of Technology",
+    "postdocInstitution": "Paul Scherrer Institute; European Molecular Biology Laboratory",
+    "honors": [
+      {
+        "name": "Canada Research Chair in Cryo-Electron Tomography (Tier II)",
+        "year": 2015,
+        "category": "distinguished_professorship",
+        "organization": "Government of Canada",
+        "source": "https://huy-bui.lab.mcgill.ca/_files/ugd/01b648_8b4ff72e66b443c9b0590a50f5b3d1a2.pdf"
+      },
+      {
+        "name": "CIFAR Azrieli Global Scholar",
+        "year": 2017,
+        "category": "career_award",
+        "organization": "Canadian Institute for Advanced Research",
+        "source": "https://cifar.ca/wp-content/uploads/2020/11/annualreport_20172018.pdf"
+      }
+    ],
+    "phdAdvisors": [
+      "Takashi Ishikawa"
+    ]
   },
   {
     "id": "vp-1243",
@@ -51969,7 +51991,7 @@
     "portrait": "portraits/vp-2029-huong-nguyen.webp",
     "portraitSource": "https://scholars.latrobe.edu.au/h26nguyen/thumbnail",
     "linkedinUrl": "https://www.linkedin.com/in/dr-huong-nguyen-9b03b02a",
-    "postdocInstitution": "University of Melbourne",
+    "postdocInstitution": "University of Melbourne; Swinburne University of Technology",
     "scholarUrl": "https://scholar.google.com/citations?user=cZddP_UAAAAJ",
     "websiteUrl": "https://huong-nguyen.com/"
   },
@@ -53074,7 +53096,13 @@
     "portrait": "portraits/vp-2078-ha-vu-deakin-university.webp",
     "portraitSource": "https://experts.deakin.edu.au/9079-ha-vu/thumbnail",
     "phdYear": 2010,
-    "websiteUrl": "https://sites.google.com/view/havu-havueconomics-drhavu"
+    "websiteUrl": "https://sites.google.com/view/havu-havueconomics-drhavu",
+    "undergradInstitution": "Australian National University",
+    "phdAdvisors": [
+      "Jeff Borland",
+      "John Creedy",
+      "Lixin Cai"
+    ]
   },
   {
     "id": "vp-2079",
@@ -53822,7 +53850,7 @@
     "state": "Connecticut",
     "country": "United States",
     "department": "Department of Physics",
-    "rank": "Professor",
+    "rank": "Assistant Professor",
     "track": "Tenure-line",
     "researchAreas": [
       "Attosecond Physics",
@@ -53835,7 +53863,11 @@
     "portrait": "portraits/vp-2113-anh-thu-le.webp",
     "portraitSource": "https://physics.media.uconn.edu/wp-content/uploads/sites/2234/2021/08/AT-Le_photo-150x150-1.jpg",
     "undergradInstitution": "Belarusian State University",
-    "websiteUrl": "https://legroup.physics.uconn.edu/"
+    "websiteUrl": "https://legroup.physics.uconn.edu/",
+    "undergradYear": 1990,
+    "phdAdvisors": [
+      "L. I. Komarov"
+    ]
   },
   {
     "id": "vp-2114",
@@ -54736,7 +54768,10 @@
       "name"
     ],
     "portrait": "portraits/vp-2153-hung-phan.webp",
-    "portraitSource": "https://www.uml.edu/Images/Phan-Hung-800_tcm18-325921.jpg"
+    "portraitSource": "https://www.uml.edu/Images/Phan-Hung-800_tcm18-325921.jpg",
+    "phdAdvisors": [
+      "Boris Mordukhovich"
+    ]
   },
   {
     "id": "vp-2154",
@@ -55333,7 +55368,12 @@
     "phdInstitution": "University of California, Los Angeles",
     "phdYear": 2010,
     "portrait": "portraits/vp-2177-thai-hoang-le.webp",
-    "portraitSource": "https://secure22.olemiss.edu/myprofile/ShowProfilePhoto.jsp?hide=1&perno=00037537&t=2_1793540825075"
+    "portraitSource": "https://secure22.olemiss.edu/myprofile/ShowProfilePhoto.jsp?hide=1&perno=00037537&t=2_1793540825075",
+    "undergradInstitution": "École Polytechnique",
+    "msInstitution": "Université Pierre et Marie Curie",
+    "phdAdvisors": [
+      "Terence Tao"
+    ]
   },
   {
     "id": "vp-2178",
@@ -62906,7 +62946,10 @@
     ],
     "portrait": "portraits/vp-2528-trang-thanh-tran.webp",
     "portraitSource": "https://www.icla.ygu.ac.jp/wp-content/uploads/2025/09/ThrangThanhTran.png",
-    "vietnameseNameInferred": "Trần Thanh Trang"
+    "vietnameseNameInferred": "Trần Thanh Trang",
+    "phdAdvisors": [
+      "Andreas Menzel"
+    ]
   },
   {
     "id": "vp-2530",
@@ -63055,7 +63098,10 @@
       "Cancer Biomarkers"
     ],
     "portrait": "portraits/vp-2535-thang-pham-amsterdam-umc.webp",
-    "portraitSource": "https://pure.amsterdamumc.nl/files-asset/101957105/thang01r.jpg?w=160&f=jpg"
+    "portraitSource": "https://pure.amsterdamumc.nl/files-asset/101957105/thang01r.jpg?w=160&f=jpg",
+    "phdAdvisors": [
+      "Arnold W.M. Smeulders"
+    ]
   },
   {
     "id": "vp-2536",
@@ -65436,7 +65482,10 @@
     "phdInstitution": "Columbia University",
     "phdYear": 2018,
     "portrait": "portraits/vp-2637-anh-h-nguyen.webp",
-    "portraitSource": "https://www.andrew.cmu.edu/user/anhnguye/Anh-Nguyen-circle.png"
+    "portraitSource": "https://www.andrew.cmu.edu/user/anhnguye/Anh-Nguyen-circle.png",
+    "phdAdvisors": [
+      "Kate Ho"
+    ]
   },
   {
     "id": "vp-2638",
@@ -70145,7 +70194,11 @@
     ],
     "portrait": "portraits/vp-2870-tammy-thanh-tran.webp",
     "portraitSource": "https://psychology.gatech.edu/sites/default/files/headshot_1.jpeg",
-    "vietnameseNameInferred": "Trần Thanh Tammy"
+    "vietnameseNameInferred": "Trần Thanh Tammy",
+    "phdAdvisors": [
+      "Michela Gallagher",
+      "Arnold Bakker"
+    ]
   },
   {
     "id": "vp-2871",
@@ -71716,7 +71769,10 @@
     "profileUrl": "https://www.federalreserve.gov/econres/trang-t-hoang.htm",
     "websiteUrl": "https://trang-hoang.com",
     "portrait": "portraits/vp-2936-trang-t-hoang.webp",
-    "portraitSource": "https://www.federalreserve.gov/econres/images/trang-t-hoang.jpg"
+    "portraitSource": "https://www.federalreserve.gov/econres/images/trang-t-hoang.jpg",
+    "phdAdvisors": [
+      "Joel Rodrigue"
+    ]
   },
   {
     "id": "vp-2937",
@@ -72910,7 +72966,10 @@
     "scholarUrl": "https://scholar.google.com/citations?user=SmqouhIAAAAJ",
     "websiteUrl": "https://machineslearner.com/",
     "portrait": "portraits/vp-2994-khanh-nguyen-microsoft-research.webp",
-    "portraitSource": "https://scholar.googleusercontent.com/citations?view_op=medium_photo&user=SmqouhIAAAAJ&citpid=2"
+    "portraitSource": "https://scholar.googleusercontent.com/citations?view_op=medium_photo&user=SmqouhIAAAAJ&citpid=2",
+    "phdAdvisors": [
+      "Hal Daumé III"
+    ]
   },
   {
     "id": "vp-2995",
@@ -81004,7 +81063,12 @@
     "profileUrl": "https://www.digiarc.aist.go.jp/en/team/ccart/",
     "websiteUrl": "https://researchmap.jp/NguyenTT",
     "portrait": "portraits/vp-3336-truong-thao-nguyen.webp",
-    "portraitSource": "https://www.digiarc.aist.go.jp/en/team/ccart/img/photo-nguyen.jpg"
+    "portraitSource": "https://www.digiarc.aist.go.jp/en/team/ccart/img/photo-nguyen.jpg",
+    "phdAdvisors": [
+      "Michihiro Koibuchi",
+      "Yusheng Ji",
+      "Kensuke Fukuda"
+    ]
   },
   {
     "id": "vp-3337",
@@ -81546,7 +81610,11 @@
     "phdYear": 2014,
     "undergradInstitution": "University of Melbourne",
     "undergradYear": 2010,
-    "postdocInstitution": "University of Oregon"
+    "postdocInstitution": "University of Oregon",
+    "phdAdvisors": [
+      "Craig Westerland",
+      "Paul Norbury"
+    ]
   },
   {
     "id": "vp-3360",
@@ -83305,11 +83373,16 @@
     "city": "Huntington",
     "state": "West Virginia",
     "researchAreas": [
-      "Mathematics"
+      "Inverse Problems",
+      "Computational Imaging",
+      "Applied Partial Differential Equations",
+      "Machine Learning"
     ],
     "phdAdvisors": [
       "Dinh-Liem Nguyen"
-    ]
+    ],
+    "undergradInstitution": "Ho Chi Minh City University of Education",
+    "undergradYear": 2018
   },
   {
     "id": "vp-3437",
@@ -92138,7 +92211,10 @@
     "phdYear": 2010,
     "msInstitution": "Ho Chi Minh City University of Technology",
     "undergradInstitution": "Ho Chi Minh City University of Technology",
-    "undergradYear": 1996
+    "undergradYear": 1996,
+    "phdAdvisors": [
+      "Soontorn Oraintara"
+    ]
   },
   {
     "id": "vp-3840",
@@ -99577,7 +99653,10 @@
     "undergradYear": 2014,
     "msInstitution": "Michigan State University",
     "phdInstitution": "University of North Texas",
-    "phdYear": 2021
+    "phdYear": 2021,
+    "phdAdvisors": [
+      "Allen Hightower"
+    ]
   },
   {
     "id": "vp-4217",
@@ -110932,7 +111011,11 @@
     "vietnameseNameInferred": "Từ Hoàng Long",
     "websiteUrl": "https://tu-lab.org/",
     "portrait": "portraits/vp-4807-long-hoang-tu.webp",
-    "portraitSource": "https://ysm-res.cloudinary.com/image/upload/c_crop,x_700,y_0,w_1600,h_2000/c_fill,f_auto,q_auto:eco,dpr_1,w_650/v1/yms/prod/a71b69c0-6725-4a37-9cc0-48955a3316f3"
+    "portraitSource": "https://ysm-res.cloudinary.com/image/upload/c_crop,x_700,y_0,w_1600,h_2000/c_fill,f_auto,q_auto:eco,dpr_1,w_650/v1/yms/prod/a71b69c0-6725-4a37-9cc0-48955a3316f3",
+    "mdInstitution": "University of Connecticut School of Medicine",
+    "phdAdvisors": [
+      "Howard Forman"
+    ]
   },
   {
     "id": "vp-4808",
