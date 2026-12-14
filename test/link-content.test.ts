@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { inspectHtml } from '../scripts/lib/link-content.ts';
+import { inspectHtml, redirectWarning } from '../scripts/lib/link-content.ts';
 
 test('name screening accepts accents, reversed order, name initials and inline markup', () => {
   for (const html of [
@@ -73,15 +73,22 @@ test('profile-only mode separates failures and warnings, preserving unknowns in 
   t.after(() => rm(dir, { recursive: true, force: true }));
   const script = new URL('../scripts/check-links.ts', import.meta.url);
   await mkdir(join(dir, 'public'));
-  const rows = ['good', 'wrong', 'gone', 'challenge', 'error', 'pdf', 'directory', 'headGone'].map(
-    (key) => ({
-      id: key,
-      name: 'Minh Le',
-      profileUrl: `https://example.org/profile/${key}`,
-      websiteUrl:
-        key === 'headGone' ? 'https://example.org/retry' : 'https://example.org/portfolio',
-    }),
-  );
+  const rows = [
+    'good',
+    'wrong',
+    'gone',
+    'challenge',
+    'error',
+    'pdf',
+    'directory',
+    'headGone',
+    'search',
+  ].map((key) => ({
+    id: key,
+    name: 'Minh Le',
+    profileUrl: `https://example.org/profile/${key}`,
+    websiteUrl: key === 'headGone' ? 'https://example.org/retry' : 'https://example.org/portfolio',
+  }));
   await writeFile(join(dir, 'public/data.json'), JSON.stringify(rows));
   const runner = `
     globalThis.fetch = async (url, options) => {
@@ -95,6 +102,7 @@ test('profile-only mode separates failures and warnings, preserving unknowns in 
       });
       if (key === 'error') res.text = async () => { throw new Error('body failed') };
       if (['gone', 'directory'].includes(key)) Object.defineProperty(res, 'url', {value:'https://example.org/people?session=private'});
+      if (key === 'search') Object.defineProperty(res, 'url', {value:'https://example.org/search?q=private'});
       return res;
     };
     process.argv = ['node','check-links','--verify-profiles','--no-wayback','--report','findings.json'];
@@ -110,10 +118,67 @@ test('profile-only mode separates failures and warnings, preserving unknowns in 
   const json = await readFile(join(dir, 'findings.json'), 'utf8');
   const report = JSON.parse(json);
   const ids = (records: { id: string }[]) => records.map((r) => r.id);
-  assert.equal(report.checked, 16);
+  assert.equal(report.checked, 18);
   assert.deepEqual(ids(report.broken), ['gone']);
-  assert.deepEqual(ids(report.warnings), ['wrong', 'directory']);
+  assert.deepEqual(ids(report.warnings), ['wrong', 'directory', 'search']);
   assert.deepEqual(ids(report.unverifiable), ['challenge', 'error', 'pdf']);
   assert.doesNotMatch(json, /private/);
-  assert.match(run.stdout, /Reachable without warnings:\s+10/);
+  assert.match(run.stdout, /Reachable without warnings:\s+11/);
+});
+
+test('a redirect can lose a profile even when search results include the name', () => {
+  assert.deepEqual(inspectHtml('<h1>Search results</h1><li>Hoa Nguyen (8)</li>', 'Hoa Nguyen'), {});
+  const src = 'https://example.org/author/hoa-nguyen';
+  for (const path of [
+    '/search',
+    '/search?q=mai+le',
+    '/school/search-results/',
+    '/en/staff',
+    '/department/people/',
+    '/Directory.aspx',
+    '/',
+    '/faculty',
+    '/researchers?utm_source=site',
+    '/directory?session=abcd',
+    '/search?lang=en&sort=name',
+  ]) {
+    assert.match(
+      redirectWarning(src, `https://www.example.org${path}`, 'profileUrl') ?? '',
+      /Check manually/,
+    );
+  }
+  const lost = redirectWarning(
+    'https://example.org/staff?id=123',
+    'https://example.org/staff/?lang=en',
+    'profileUrl',
+  );
+  assert.ok(lost);
+  assert.doesNotMatch(lost, /123|lang/);
+});
+
+test('URL normalization and retained person parameters are not lost-profile warnings', () => {
+  const host = 'https://example.org';
+  for (const [a, b] of [
+    ['/staff', '/staff/'],
+    ['/a/profile', '/people?id=2'],
+    ['/people?id=1', '/people/?id=1'],
+    ['/staff#le', '/staff'],
+    ['/author/mai-le', '/people/mai-le/'],
+    ['/Search?q=le', '/search/?q=le'],
+    ['/faculty/mai-le', '/directory?person=mai+le'],
+    ['/profile', '/?person=123'],
+    ['/people/', '/people/?hl=en'],
+    ['/staff/name', '/people?profile_id=123'],
+    ['/staff/name', '/people?resId=A10'],
+  ]) {
+    assert.equal(redirectWarning(`${host}${a}`, `${host}${b}`, 'profileUrl'), undefined);
+  }
+  assert.equal(redirectWarning('bad', 'https://example.org/', 'profileUrl'), undefined);
+  assert.equal(
+    redirectWarning('https://example.org/lab', 'https://example.org/staff', 'websiteUrl'),
+    undefined,
+  );
+  assert.ok(
+    redirectWarning('https://example.org/~faculty-member', 'https://example.org/', 'websiteUrl'),
+  );
 });
