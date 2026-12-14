@@ -15107,7 +15107,12 @@
     "country": "United States",
     "portrait": "portraits/492-phuong-dao-the-university-of-texas-at-austin.webp",
     "portraitSource": "https://directory.cns.utexas.edu/sites/default/files/2026-06/Profile_Picture_PhuongDao_2_0.png",
-    "websiteUrl": "https://daolab.weebly.com/"
+    "websiteUrl": "https://daolab.weebly.com/",
+    "undergradInstitution": "Hanoi University of Mining and Geology",
+    "msInstitution": "National Central University",
+    "phdAdvisors": [
+      "Yuhong He"
+    ]
   },
   {
     "id": "vp-0482",
@@ -18185,7 +18190,11 @@
     "undergradYear": 2009,
     "portrait": "portraits/600-alex-nguyen-ba-university-of-toronto.webp",
     "portraitSource": "https://csb.utoronto.ca/wp-content/uploads/2020/08/Alex_Nguyen_600x600.jpg",
-    "websiteUrl": "https://annb-lab.github.io"
+    "websiteUrl": "https://annb-lab.github.io",
+    "postdocInstitution": "Harvard University",
+    "phdAdvisors": [
+      "Alan Moses"
+    ]
   },
   {
     "id": "vp-0582",
@@ -46738,7 +46747,12 @@
     "vietnameseNameInferred": "Trần Steven",
     "phdInstitution": "University of Toronto",
     "undergradInstitution": "University of Toronto",
-    "postdocInstitution": "California Institute of Technology"
+    "postdocInstitution": "California Institute of Technology",
+    "phdYear": 2016,
+    "undergradYear": 2012,
+    "phdAdvisors": [
+      "Robert Gerlai"
+    ]
   },
   {
     "id": "vp-1763",
@@ -67000,7 +67014,10 @@
     "phdInstitution": "University of Toronto",
     "phdYear": 2009,
     "portrait": "portraits/vp-2677-francis-minhthang-bui.webp",
-    "portraitSource": "https://engineering.usask.ca/images/depts/ece/bui-profile.png"
+    "portraitSource": "https://engineering.usask.ca/images/depts/ece/bui-profile.png",
+    "phdAdvisors": [
+      "Dimitrios Hatzinakos"
+    ]
   },
   {
     "id": "vp-2678",
@@ -69317,9 +69334,16 @@
       "Radioactive element chemistry and processing"
     ],
     "phdInstitution": "University of Toronto",
-    "phdYear": 2022,
+    "phdYear": 2023,
     "undergradInstitution": "University of Waterloo",
-    "undergradYear": 2017
+    "undergradYear": 2017,
+    "postdocInstitution": "Lawrence Livermore National Laboratory",
+    "phdAdvisors": [
+      "Alexander F. Yakunin",
+      "Radhakrishnan Mahadevan"
+    ],
+    "portrait": "portraits/vp-2787-patrick-diep.webp",
+    "portraitSource": "https://news.engineering.utoronto.ca/wp-content/uploads/sites/18/bb-plugin/cache/Patrick-Diep-v2-portrait-b224deb1cf355b7c4db3110d6cfc4925-ni6vpe08gr15.jpg"
   },
   {
     "id": "vp-2801",
@@ -75725,7 +75749,11 @@
     ],
     "phdAdvisors": [
       "Kevin Truong"
-    ]
+    ],
+    "phdYear": 2011,
+    "postdocInstitution": "Sunnybrook Research Institute",
+    "portrait": "portraits/vp-3086-elizabeth-pham.webp",
+    "portraitSource": "https://www.immuno-oncologysummit.com/images/default-source/speakerphotos/pham_elizabeth-jpg_7cffb541-ef17-4b39-b973-acf714fd127e.tmb-.jpg?Status=Master&sfvrsn=3fe8fe06_0"
   },
   {
     "id": "vp-3087",
@@ -75862,6 +75890,11 @@
       "Protein engineering",
       "Structural biology",
       "Cell therapy"
+    ],
+    "phdYear": 2024,
+    "phdAdvisors": [
+      "Radhakrishnan Mahadevan",
+      "Alexei Savchenko"
     ]
   },
   {
@@ -79903,7 +79936,13 @@
       "Neurodegeneration",
       "Epilepsy",
       "iPSC-derived microglia"
-    ]
+    ],
+    "phdYear": 2021,
+    "phdAdvisors": [
+      "Ana C. Andreazza"
+    ],
+    "portrait": "portraits/vp-3252-angela-duong.webp",
+    "portraitSource": "https://www.utoronto.ca/sites/default/files/angeladuong-square_0.jpg"
   },
   {
     "id": "vp-3253",
@@ -84920,7 +84959,14 @@
     "phdInstitution": "University of Toronto",
     "profileUrl": "https://www.holycross.edu/academics/people/peter-nguyen",
     "portrait": "portraits/vp-3458-peter-nguyen-college-of-the-holy-cross.webp",
-    "portraitSource": "https://www.holycross.edu/sites/default/files/styles/portrait_full_xxsml/public/image/people-headshot-photo/2026/08/revpeternguyensj_aug2024_10x15lg_1_1.jpg.webp?itok=KWLbRTat"
+    "portraitSource": "https://www.holycross.edu/sites/default/files/styles/portrait_full_xxsml/public/image/people-headshot-photo/2026/08/revpeternguyensj_aug2024_10x15lg_1_1.jpg.webp?itok=KWLbRTat",
+    "phdYear": 2016,
+    "undergradInstitution": "University of Chicago",
+    "undergradYear": 1996,
+    "msInstitution": "Loyola University Chicago",
+    "phdAdvisors": [
+      "Gill Goulding"
+    ]
   },
   {
     "id": "vp-3459",
@@ -88955,7 +89001,14 @@
     "portraitSource": "https://www.uhnresearch.ca/images/people/PI-Profile-Quynh_Pham_2023.jpg",
     "phdInstitution": "University of Toronto",
     "undergradInstitution": "University of Ottawa",
-    "msInstitution": "Queen Mary University of London"
+    "msInstitution": "Queen Mary University of London",
+    "phdYear": 2019,
+    "scholarUrl": "https://scholar.google.com/citations?user=XWNlr6QAAAAJ",
+    "linkedinUrl": "https://www.linkedin.com/in/qtnpham",
+    "websiteUrl": "https://www.centrefordigitaltherapeutics.ca/",
+    "phdAdvisors": [
+      "Joseph A. Cafazzo"
+    ]
   },
   {
     "id": "vp-3632",
@@ -113934,7 +113987,13 @@
     "phdInstitution": "University of Toronto",
     "phdYear": 2004,
     "portrait": "portraits/vp-4887-hoang-truong.webp",
-    "portraitSource": "https://elts.ucla.edu/wp-content/uploads/2016/10/hoang-160x160-1.jpg"
+    "portraitSource": "https://elts.ucla.edu/wp-content/uploads/2016/10/hoang-160x160-1.jpg",
+    "undergradInstitution": "University of British Columbia",
+    "undergradYear": 1995,
+    "msInstitution": "University of Toronto",
+    "phdAdvisors": [
+      "Rocco Capozzi"
+    ]
   },
   {
     "id": "vp-4888",
@@ -114857,10 +114916,12 @@
     "researchAreas": [
       "Operations"
     ],
-    "profileUrl": "https://utsc.calendar.utoronto.ca/management-intro",
+    "profileUrl": "https://www.utsc.utoronto.ca/mgmt/vinh-quan",
     "phdInstitution": "University of Toronto",
     "msInstitution": "University of Toronto",
-    "undergradInstitution": "University of Toronto"
+    "undergradInstitution": "University of Toronto",
+    "portrait": "portraits/vp-4929-vinh-quan.webp",
+    "portraitSource": "https://www.utsc.utoronto.ca/mgmt/sites/utsc.utoronto.ca.mgmt/files/styles/portrait/public/images/people/VinhPicLarge.jpg?h=3a611143&itok=jPdkeWcN"
   },
   {
     "id": "vp-4930",

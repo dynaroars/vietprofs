@@ -16429,10 +16429,18 @@
     },
     "vp-2787": {
       "name": "Patrick Diep",
-      "outcome": "not_found",
-      "identitySignals": [],
-      "retrievedAt": "2026-11-10T16:06:15.236Z",
-      "note": "no identity-verified candidate exposed by inspected pages"
+      "outcome": "found",
+      "identitySignals": [
+        "name",
+        "institution",
+        "research area"
+      ],
+      "retrievedAt": "2026-12-14T09:05:56.151Z",
+      "note": "MEDIUM candidate stored after visual review",
+      "pageUrl": "https://news.engineering.utoronto.ca/grads-to-watch-2023/",
+      "imageUrl": "https://news.engineering.utoronto.ca/wp-content/uploads/sites/18/bb-plugin/cache/Patrick-Diep-v2-portrait-b224deb1cf355b7c4db3110d6cfc4925-ni6vpe08gr15.jpg",
+      "sourceType": "authoritative_academic",
+      "confidence": "MEDIUM"
     },
     "vp-2801": {
       "name": "Mai-Ly Nguyen Steers",
@@ -19786,10 +19794,18 @@
     },
     "vp-3086": {
       "name": "Elizabeth Pham",
-      "outcome": "not_found",
-      "identitySignals": [],
-      "retrievedAt": "2026-11-14T22:18:04.868Z",
-      "note": "no identity-verified candidate exposed by inspected pages"
+      "outcome": "found",
+      "identitySignals": [
+        "name",
+        "institution",
+        "research area"
+      ],
+      "retrievedAt": "2026-12-14T09:05:56.507Z",
+      "note": "MEDIUM candidate stored after visual review",
+      "pageUrl": "https://www.immuno-oncologysummit.com/20/speaker-biographies",
+      "imageUrl": "https://www.immuno-oncologysummit.com/images/default-source/speakerphotos/pham_elizabeth-jpg_7cffb541-ef17-4b39-b973-acf714fd127e.tmb-.jpg?Status=Master&sfvrsn=3fe8fe06_0",
+      "sourceType": "authoritative_academic",
+      "confidence": "MEDIUM"
     },
     "vp-3087": {
       "name": "Huy Tran",
@@ -20936,10 +20952,18 @@
     },
     "vp-3252": {
       "name": "Angela Duong",
-      "outcome": "not_found",
-      "identitySignals": [],
-      "retrievedAt": "2026-11-14T22:31:45.190Z",
-      "note": "no identity-verified candidate exposed by inspected pages"
+      "outcome": "found",
+      "identitySignals": [
+        "name",
+        "doctoral institution",
+        "research area"
+      ],
+      "retrievedAt": "2026-12-14T09:05:56.736Z",
+      "note": "MEDIUM candidate stored after visual review",
+      "pageUrl": "https://www.utoronto.ca/news/researchers-shrink-brain-tumours-gold-nanoparticles-develop-mini-brains-study-psychiatric",
+      "imageUrl": "https://www.utoronto.ca/sites/default/files/angeladuong-square_0.jpg",
+      "sourceType": "authoritative_academic",
+      "confidence": "MEDIUM"
     },
     "vp-3256": {
       "name": "Uyen (Jennie) Huynh",
@@ -29419,10 +29443,18 @@
     },
     "vp-4929": {
       "name": "Vinh Quan",
-      "outcome": "not_found",
-      "identitySignals": [],
-      "retrievedAt": "2026-12-02T12:39:26.052Z",
-      "note": "no identity-verified candidate exposed by inspected pages"
+      "outcome": "found",
+      "identitySignals": [
+        "name",
+        "institution",
+        "rank"
+      ],
+      "retrievedAt": "2026-12-14T09:05:57.250Z",
+      "note": "Candidate stored after visual review",
+      "pageUrl": "https://www.utsc.utoronto.ca/mgmt/vinh-quan",
+      "imageUrl": "https://www.utsc.utoronto.ca/mgmt/sites/utsc.utoronto.ca.mgmt/files/styles/portrait/public/images/people/VinhPicLarge.jpg?h=3a611143&itok=jPdkeWcN",
+      "sourceType": "official_faculty",
+      "confidence": "HIGH"
     },
     "vp-4930": {
       "name": "Trung Ngoc Le",
