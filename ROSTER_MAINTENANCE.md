@@ -591,8 +591,9 @@ later qualify again. None of that is a new person, so none of it gets a new ID.
   retired ID reappears in the roster without being removed from the ledger.
 - **`npm test` blocks the common duplicates:** the same Scholar profile, LinkedIn slug, or homepage
   (in any URL form) on two entries, and matching names at one institution. A pair confirmed to be
-  different people goes in `DISTINCT_PEOPLE` in `scripts/validate-data.ts` with how it was
-  confirmed. `npm run find-roster-matches -- --roster` lists the remaining likely pairs (for
+  different people goes in `DISTINCT_PEOPLE` in `scripts/lib/distinct-people.ts` with how it was
+  confirmed. This exempts shared lab pages and name matches. Personal Scholar or LinkedIn
+  accounts shared across IDs still require correction, even when used as a primary profile. `npm run find-roster-matches -- --roster` lists the remaining likely pairs (for
   example, same name and PhD at different institutions).
 - **Never remove an entry silently.** Removing someone (ineligible, deceased without a record, a
   merge) needs its reason in the commit message and a row in `maintenance/retired-ids.json`.
