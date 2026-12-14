@@ -35417,7 +35417,7 @@
   },
   {
     "id": "vp-1275",
-    "name": "M. Hong Nguyen",
+    "name": "Minh-Hong Nguyen",
     "vietnameseName": "Nguyễn Minh Hồng",
     "university": "University of Pittsburgh",
     "department": "Division of Infectious Diseases",
@@ -35426,7 +35426,7 @@
     "city": "Pittsburgh",
     "state": "Pennsylvania",
     "country": "United States",
-    "profileUrl": "https://www.dom.pitt.edu/",
+    "profileUrl": "https://people.dom.pitt.edu/people/minh-hong-nguyen-md",
     "researchAreas": [
       "Infectious Diseases",
       "Transplant Infectious Diseases",
@@ -35434,8 +35434,11 @@
       "Medical Mycology",
       "Genomic Epidemiology"
     ],
-    "phdInstitution": "Temple University School of Medicine",
-    "phdYear": 1988
+    "mdInstitution": "Temple University School of Medicine",
+    "undergradInstitution": "Elizabeth College",
+    "undergradYear": 1984,
+    "portrait": "portraits/vp-1275-minh-hong-nguyen.webp",
+    "portraitSource": "https://people.dom.pitt.edu/sites/default/files/styles/person_image/public/person-img/Nguyen_M_ID.png?h=d72ff27f&itok=PPo8RO5z"
   },
   {
     "id": "vp-1276",
@@ -35580,7 +35583,7 @@
     "vietnameseName": "Lưu Thúy Mai",
     "university": "Université de Montréal",
     "department": "Département de Pédiatrie",
-    "rank": "Associate Professor",
+    "rank": "Professor",
     "track": "Clinical",
     "city": "Montreal",
     "state": "Quebec",
@@ -35593,8 +35596,6 @@
       "Health Trajectories in Adults Born Preterm",
       "Neurodevelopmental Assessment"
     ],
-    "phdInstitution": "McGill University",
-    "phdYear": 2001,
     "mdInstitution": "McGill University",
     "msInstitution": "McGill University"
   },
@@ -35687,7 +35688,7 @@
     "city": "New York",
     "state": "New York",
     "country": "United States",
-    "profileUrl": "https://www.mskcc.org/cancer-care/doctors/chau-dang",
+    "profileUrl": "https://vivo.weill.cornell.edu/display/cwid-ctd2001",
     "researchAreas": [
       "Breast Medical Oncology",
       "HER2-Positive Breast Cancer",
@@ -35695,11 +35696,11 @@
       "Cardiac Safety in Oncology",
       "Clinical Trials"
     ],
-    "phdInstitution": "Pennsylvania State University College of Medicine",
-    "phdYear": 1993,
     "portrait": "portraits/vp-1286-chau-t-dang.webp",
     "portraitSource": "https://www.mskcc.org/sites/default/files/styles/width_600/public/node/153/image/140723-dang-026.jpg",
-    "mdInstitution": "Medical University of South Carolina"
+    "mdInstitution": "Medical University of South Carolina",
+    "undergradInstitution": "Clemson University",
+    "undergradYear": 1988
   },
   {
     "id": "vp-1287",
@@ -35744,13 +35745,13 @@
       "Clinical Competency Evaluation",
       "Global Surgery"
     ],
-    "phdInstitution": "University of California, San Francisco",
-    "phdYear": 2003,
     "websiteUrl": "https://pedsurglab.ucsf.edu/bio/lan-vu-md",
     "portrait": "portraits/vp-1288-lan-vu.webp",
     "portraitSource": "https://pedsurglab.ucsf.edu/sites/default/files/styles/max_1300x1300/public/2023-10/Dr-Lan-Vu.jpg.webp?itok=mQLHd8VN",
     "mdInstitution": "University of California, San Francisco",
-    "msInstitution": "University of California, San Francisco"
+    "msInstitution": "University of California, San Francisco",
+    "undergradInstitution": "University of California, Berkeley",
+    "undergradYear": 1998
   },
   {
     "id": "vp-1289",
@@ -35795,12 +35796,26 @@
       "Clinical Cardiology",
       "Curriculum Innovation"
     ],
-    "phdInstitution": "University of Michigan Medical School",
-    "phdYear": 1999,
     "portrait": "portraits/vp-1290-binh-an-p-phan.webp",
     "portraitSource": "https://researcherprofiles.org/profile/Modules/CustomViewPersonGeneralInfo/PhotoHandler.ashx?NodeID=176433&cachekey=7318a704-b75f-4582-97da-a45bca267df6",
     "mdInstitution": "University of Michigan",
-    "postdocInstitution": "University of Washington"
+    "postdocInstitution": "University of Washington",
+    "honors": [
+      {
+        "name": "Gifted Teacher Award",
+        "category": "major_award",
+        "organization": "American College of Cardiology",
+        "source": "https://www.acc.org/Latest-in-Cardiology/Articles/2026/01/08/18/49/ACC-Announces-2026-Distinguished-Award-Recipients",
+        "year": 2026
+      },
+      {
+        "name": "Fellow of the American College of Cardiology",
+        "category": "fellow",
+        "organization": "American College of Cardiology",
+        "source": "https://www.acc.org/Latest-in-Cardiology/Articles/2026/01/08/18/49/ACC-Announces-2026-Distinguished-Award-Recipients",
+        "year": null
+      }
+    ]
   },
   {
     "id": "vp-1291",
@@ -35861,11 +35876,11 @@
     "university": "University of California, San Diego",
     "department": "Division of Cardiovascular Medicine",
     "rank": "Assistant Professor",
-    "track": "Tenure-line",
+    "track": "Clinical",
     "city": "La Jolla",
     "state": "California",
     "country": "United States",
-    "profileUrl": "https://providers.ucsd.edu/details/1831553718/cardiology-transplantation",
+    "profileUrl": "https://profiles.ucsd.edu/quan.bui",
     "researchAreas": [
       "Advanced Heart Failure",
       "Mechanical Circulatory Support",
@@ -35873,10 +35888,11 @@
       "Hypertrophic Cardiomyopathy",
       "Cardiac Amyloidosis"
     ],
-    "phdInstitution": "University of Colorado School of Medicine",
-    "phdYear": 2013,
     "portrait": "portraits/vp-1293-quan-m-bui.webp",
-    "portraitSource": "https://dyn.mktgcdn.com/p/uho1X6zPMNHLX2w_tQ76NUA2jCHl5LesH12CLJ-Eslo/width=500,height=500,format=webp"
+    "portraitSource": "https://dyn.mktgcdn.com/p/uho1X6zPMNHLX2w_tQ76NUA2jCHl5LesH12CLJ-Eslo/width=500,height=500,format=webp",
+    "mdInstitution": "University of Colorado School of Medicine",
+    "undergradInstitution": "Stanford University",
+    "undergradYear": 2012
   },
   {
     "id": "vp-1294",
@@ -35919,10 +35935,9 @@
       "Workflow Optimization",
       "Interstitial Lung Disease"
     ],
-    "phdInstitution": "University of Pennsylvania Perelman School of Medicine",
-    "phdYear": 2002,
     "portrait": "portraits/vp-1295-phuong-anh-t-duong.webp",
-    "portraitSource": "https://nyulangone.org/images/doctors/d/duong/1841342144/phuong-anh-t-duong-square.jpg"
+    "portraitSource": "https://nyulangone.org/images/doctors/d/duong/1841342144/phuong-anh-t-duong-square.jpg",
+    "mdInstitution": "University of Pennsylvania"
   },
   {
     "id": "vp-1296",
@@ -66193,7 +66208,16 @@
     "undergradInstitution": "Nong Lam University",
     "undergradYear": 2005,
     "portrait": "portraits/vp-2672-hiep-l-x-vu.webp",
-    "portraitSource": "https://animalscience.unl.edu/sites/unl.edu.ianr.casnr.animal-science/files/styles/1_1_720x720/public/node/person/photo/2023-07/HiepVu_sq.jpg?itok=3LJfwLy1"
+    "portraitSource": "https://animalscience.unl.edu/sites/unl.edu.ianr.casnr.animal-science/files/styles/1_1_720x720/public/node/person/photo/2023-07/HiepVu_sq.jpg?itok=3LJfwLy1",
+    "honors": [
+      {
+        "name": "Susan J. Rosowski Professorship",
+        "category": "distinguished_professorship",
+        "organization": "University of Nebraska–Lincoln",
+        "year": 2026,
+        "source": "https://news.unl.edu/article/eleven-faculty-earn-professorships"
+      }
+    ]
   },
   {
     "id": "vp-2673",
@@ -94735,7 +94759,8 @@
     "phdInstitution": "University of California, San Francisco",
     "phdYear": 2011,
     "portrait": "portraits/vp-3969-chi-t-viet.webp",
-    "portraitSource": "https://llu.edu/sites/llu.edu/files/styles/focal_point_portrait_300x400/public/faculty/70WILcJktcqlLO03YXAxIsPfuGIjkcMS8u3wlI0-908.jpeg?itok=KbN6Ergr"
+    "portraitSource": "https://llu.edu/sites/llu.edu/files/styles/focal_point_portrait_300x400/public/faculty/70WILcJktcqlLO03YXAxIsPfuGIjkcMS8u3wlI0-908.jpeg?itok=KbN6Ergr",
+    "mdInstitution": "New York University"
   },
   {
     "id": "vp-3970",
@@ -98669,7 +98694,8 @@
     "phdInstitution": "Columbia University",
     "phdYear": 1998,
     "portrait": "portraits/vp-4168-vinh-p-pham.webp",
-    "portraitSource": "https://nyulangone.org/images/doctors/p/pham/1700985199/vinh-p-pham-square.jpg"
+    "portraitSource": "https://nyulangone.org/images/doctors/p/pham/1700985199/vinh-p-pham-square.jpg",
+    "mdInstitution": "Columbia University"
   },
   {
     "id": "vp-4169",
@@ -101010,7 +101036,10 @@
     "phdInstitution": "Harvard Medical School",
     "phdYear": 2016,
     "portrait": "portraits/vp-4292-anthony-t-nguyen.webp",
-    "portraitSource": "https://researchers.cedars-sinai.edu/Anthony.Nguyen/thumbnail"
+    "portraitSource": "https://researchers.cedars-sinai.edu/Anthony.Nguyen/thumbnail",
+    "undergradInstitution": "Stanford University",
+    "undergradYear": 2010,
+    "mdInstitution": "Harvard Medical School"
   },
   {
     "id": "vp-4293",
@@ -102455,12 +102484,13 @@
     "researchAreas": [
       "Pathology"
     ],
-    "profileUrl": "https://medicine.uams.edu/pathology/faculty/",
+    "profileUrl": "https://uams-triprofiles.uams.edu/profiles/display/26483379",
     "phdInstitution": "University of Arkansas for Medical Sciences",
     "track": "Clinical",
     "vietnameseNameInferred": "Phan Công Đan",
     "portrait": "portraits/vp-4368-dan-cong-phan.webp",
-    "portraitSource": "https://medicine.uams.edu/pathology/wp-content/uploads/sites/24/2025/08/Phan_Dan_MD-web-250x327.jpg"
+    "portraitSource": "https://medicine.uams.edu/pathology/wp-content/uploads/sites/24/2025/08/Phan_Dan_MD-web-250x327.jpg",
+    "mdInstitution": "University of Arkansas for Medical Sciences"
   },
   {
     "id": "vp-4369",
@@ -108394,7 +108424,9 @@
     "profileUrl": "https://medschool.kp.org/faculty/members/vivienne-hau",
     "phdInstitution": "University of Arizona College of Medicine",
     "portrait": "portraits/vp-4677-vivienne-sinh-hau.webp",
-    "portraitSource": "https://medschool.kp.org/content/dam/kp/som/homepage/faculty/members/hau-vivienne-02-960x960.jpg"
+    "portraitSource": "https://medschool.kp.org/content/dam/kp/som/homepage/faculty/members/hau-vivienne-02-960x960.jpg",
+    "mdInstitution": "University of Arizona",
+    "undergradInstitution": "University of Arizona"
   },
   {
     "id": "vp-4678",
@@ -113465,7 +113497,11 @@
     "phdInstitution": "University of Manitoba",
     "portrait": "portraits/vp-4930-trung-ngoc-le.webp",
     "portraitSource": "https://otolaryngology.utoronto.ca/sites/default/files/styles/square_1_1_600/public/LeT.png?itok=V7eWeeGG",
-    "msInstitution": "University of Manitoba"
+    "msInstitution": "University of Manitoba",
+    "mdInstitution": "University of Manitoba",
+    "undergradYear": 2001,
+    "undergradInstitution": "University of Manitoba",
+    "phdYear": 2010
   },
   {
     "id": "vp-4931",
