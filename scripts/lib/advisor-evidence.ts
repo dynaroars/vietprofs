@@ -52,6 +52,78 @@ export function checkAdvisorPassage(
   return null;
 }
 
+// In theses.fr RDF the bilingual label is in a comment. Only use it with the
+// adjacent MARC thesis-advisor field in the matching national thesis record.
+// Other comments, abstracts and committee lists are never evidence.
+interface ThesisRecord {
+  url: string;
+  responseUrl: string;
+  xml: string;
+  graduate: string;
+  quote: string;
+  advisors: string[];
+}
+
+export function checkThesesFrRecord({
+  url,
+  responseUrl,
+  xml,
+  graduate,
+  quote,
+  advisors,
+}: ThesisRecord) {
+  const nnt = /^https:\/\/(?:www\.)?theses\.fr\/(\d{4}[A-Z0-9]{8})\.rdf$/.exec(url)?.[1];
+  // The permanent record link redirects to the catalog's export for the same NNT.
+  if (responseUrl !== url && responseUrl !== `https://theses.fr/api/v1/export/rdf/${nnt}`)
+    return 'thesis record redirected';
+  const records = xml.split('<bibo:Thesis ');
+  if (
+    !nnt ||
+    records.length !== 2 ||
+    !records[1].startsWith(`rdf:about="http://www.theses.fr/${nnt}/id">`) ||
+    !xml.includes('xmlns:marcrel="http://www.loc.gov/loc.terms/relators/"') ||
+    /<!DOCTYPE|<!\[CDATA\[/i.test(xml)
+  )
+    return 'unrecognized thesis record';
+  const parts = records[1].split('</bibo:Thesis>');
+  if (parts.length !== 2) return 'unrecognized thesis record';
+  const body = parts[0].replace(/\s+/g, ' ');
+  const author =
+    /<marcrel:aut> <foaf:Person rdf:about="([^"]+)"> <foaf:name>([^<]+)<\/foaf:name> <\/foaf:Person> <\/marcrel:aut>/.exec(
+      body,
+    );
+  if (!author || body.match(/<marcrel:aut\b/g)?.length !== 1)
+    return 'missing or ambiguous thesis author';
+  if (!namesMatch(nameTokens(graduate), nameTokens(author[2])))
+    return 'thesis author does not match roster name';
+  const entries = [
+    ...body.matchAll(
+      /<!--(Directeur de thèse \/ Thesis advisor)--><marcrel:ths> <foaf:Person rdf:about="([^"]+)"> <foaf:name>([^<,]+), ([^<,]+)<\/foaf:name> <\/foaf:Person> <\/marcrel:ths>/g,
+    ),
+  ];
+  if (
+    !entries.length ||
+    entries.length !== advisors.length ||
+    body.match(/<marcrel:ths\b/g)?.length !== entries.length ||
+    !body.includes(entries.map((m) => m[0]).join(' '))
+  )
+    return 'missing or incomplete thesis advisor list';
+  const names: string[] = [];
+  const fields: string[] = [];
+  const ids = new Set<string>();
+  for (const [index, [, label, id, family, given]] of entries.entries()) {
+    const display = `${family}, ${given}`;
+    if (id === author[1] || namesMatch(nameTokens(display), nameTokens(author[2])))
+      return 'thesis author listed as advisor';
+    if (ids.has(id) || normalized(`${given} ${family}`) !== normalized(advisors[index]))
+      return 'thesis advisors do not match in order';
+    ids.add(id);
+    names.push(display);
+    fields.push(`${label} ${display}`);
+  }
+  return checkAdvisorPassage(fields.join(' '), quote, names);
+}
+
 // Only for explicit completions. The full list has to be in the new source.
 // Keep an existing, more detailed spelling and never drop an earlier advisor.
 export function completeAdvisorList(current: string[], proposed: string[]): string[] | null {

@@ -441,6 +441,13 @@ institution and no `phdAdvisors`, CS and STEM first, skipping ids checked recent
    and the doctoral role yourself. Other results are logged as held or not found. PDF sources
    need `pdftotext` (install `poppler-utils` if it is missing). Don't edit `phdAdvisors` by hand
    to get around a hold.
+   For a French thesis, check the author, topic and school in the [national catalog](https://theses.fr/).
+   Its [open dataset](https://www.data.gouv.fr/fr/datasets/theses-soutenues-en-france-depuis-1985/)
+   can help locate a thesis number (NNT). Use `https://theses.fr/<NNT>.rdf` as a single-record
+   source. Copy the adjacent `Directeur de thèse / Thesis advisor` labels and `Family, Given`
+   values in order from the `marcrel:ths` fields for the quote. Enter each advisor as
+   `Given Family`. The checker compares the record identifier, author and complete supervisor
+   list. Also check the dissertation or CV for co-supervisors missing from the catalog.
    For an existing partial list, give the full set in source order and use `--complete --dry`.
    Check each match before running with `--complete`. Every existing advisor must match one
    name unambiguously and retain their spelling. An incomplete or failed extension leaves
