@@ -16,6 +16,7 @@
     "preview": "vite preview",
     "typecheck": "tsc --noEmit",
     "analyze": "node scripts/analyze-roster.ts",
+    "audit-roster": "node scripts/audit-roster.ts",
     "figures": "npm run build && node scripts/capture-figures.ts",
     "og-image": "node scripts/generate-og-image.ts",
     "validate-data": "node scripts/validate-data.ts",
