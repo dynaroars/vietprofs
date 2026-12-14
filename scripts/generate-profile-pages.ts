@@ -11,6 +11,7 @@ import {
   fieldPath,
   fieldRegionPath,
   FIELDS,
+  hasEnoughPeopleForIndexedHub,
   hasEnoughPeopleForRosterHub,
   personPath,
   regionPath,
@@ -116,6 +117,7 @@ function renderPageHead(opts: {
   twitterCard: 'summary' | 'summary_large_image';
   rootPrefix: string;
   jsonLd: string;
+  robots?: string;
 }): string {
   return `<!doctype html>
 <html lang="en">
@@ -123,7 +125,7 @@ function renderPageHead(opts: {
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="${escapeHtml(opts.description)}">
-  <meta name="robots" content="index, follow">
+  <meta name="robots" content="${escapeHtml(opts.robots ?? 'index, follow')}">
   <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#15181c" media="(prefers-color-scheme: dark)">
   <link rel="canonical" href="${opts.canonicalUrl}">
@@ -156,6 +158,7 @@ interface RelatedContext {
   universityHubs: ReadonlySet<string>;
   fieldHubs: ReadonlySet<string>;
   alumniHubs: ReadonlyMap<string, string>;
+  duplicateNameUniversity: ReadonlySet<string>;
 }
 
 function pairHash(a: string, b: string) {
@@ -235,6 +238,68 @@ const TRACK_SECTION: Record<string, number> = {
   'Government & Defense': 10,
 };
 
+function indefiniteArticle(phrase: string): 'a' | 'an' {
+  if (/^(?:uni|use|eur|one)/i.test(phrase)) return 'a';
+  return /^[aeiou]/i.test(phrase) ? 'an' : 'a';
+}
+
+function joinNaturalList(items: string[]): string {
+  if (items.length <= 1) return items[0] ?? '';
+  if (items.length === 2) return `${items[0]} and ${items[1]}`;
+  return `${items.slice(0, -1).join(', ')}, and ${items.at(-1)}`;
+}
+
+function buildProfileSummary(
+  person: RosterEntry,
+  name: string,
+  nativeName: string,
+  locationText: string,
+): { summary: string; metaDescription: string } {
+  const rank = canonicalRank(person);
+  const verb = person.track === 'Deceased' ? 'was' : 'is';
+  const nativeSuffix = nativeName && nativeName !== name ? ` (${nativeName})` : '';
+  const deptClause =
+    person.department && person.department !== person.university ? ` in ${person.department}` : '';
+  const orgClause = person.university ? ` at ${person.university}` : '';
+  const locClause = locationText ? ` (${locationText})` : '';
+  const roleSentence = rank
+    ? /^Emeritus$/i.test(rank)
+      ? `${name}${nativeSuffix} ${verb} Emeritus${deptClause}${orgClause}${locClause}.`
+      : `${name}${nativeSuffix} ${verb} ${indefiniteArticle(rank)} ${rank}${deptClause}${orgClause}${locClause}.`
+    : `${name}${nativeSuffix} ${verb}${deptClause}${orgClause}${locClause}.`;
+
+  const sentences = [roleSentence];
+  if (person.researchAreas?.length) {
+    sentences.push(`Research areas include ${joinNaturalList(person.researchAreas.slice(0, 4))}.`);
+  }
+  if (person.phdInstitution) {
+    sentences.push(
+      `Earned a PhD from ${person.phdInstitution}${person.phdYear ? ` (${person.phdYear})` : ''}.`,
+    );
+  } else if (person.mdInstitution) {
+    sentences.push(`Earned an MD from ${person.mdInstitution}.`);
+  } else if (person.undergradInstitution) {
+    sentences.push(
+      `Studied at ${person.undergradInstitution}${person.undergradYear ? ` (${person.undergradYear})` : ''}.`,
+    );
+  }
+  if (person.honors?.length) {
+    const honorLabels = person.honors
+      .slice(0, 2)
+      .map((honor) => (honor.year ? `${honor.name} (${honor.year})` : honor.name));
+    sentences.push(`Recognized with ${joinNaturalList(honorLabels)}.`);
+  }
+
+  const summary = sentences.join(' ');
+  let metaDescription = roleSentence;
+  for (const extra of sentences.slice(1)) {
+    const candidate = `${metaDescription} ${extra}`;
+    if (candidate.length <= 210) metaDescription = candidate;
+    else break;
+  }
+  return { summary, metaDescription };
+}
+
 function profilePage(
   person: RosterEntry,
   availableCountryHubs: ReadonlySet<string>,
@@ -251,7 +316,14 @@ function profilePage(
   const nativeName = vietnameseName(person);
   const basePath = personPath(person.id);
   const canonicalUrl = absoluteUrl(basePath);
-  const title = `${name} — VietProfs`;
+  const needsDeptInTitle =
+    Boolean(person.university && person.department) &&
+    related.duplicateNameUniversity.has(`${name}|${person.university}`);
+  const title = person.university
+    ? needsDeptInTitle
+      ? `${name} (${person.department}) — ${person.university} | VietProfs`
+      : `${name} — ${person.university} | VietProfs`
+    : `${name} — VietProfs`;
   const ogImage = person.portrait ? absoluteUrl(person.portrait) : absoluteUrl('vietprofs-og.png');
   const ogImageAlt = person.portrait
     ? `Portrait of ${name}`
@@ -263,13 +335,19 @@ function profilePage(
   const role = [canonicalRank(person), person.department, person.university]
     .filter(Boolean)
     .join(', ');
-  const description = `${name} is listed by VietProfs as ${role}.`;
+  const locationText = formatLocation(person);
+  const { summary: summaryParagraph, metaDescription: description } = buildProfileSummary(
+    person,
+    name,
+    nativeName,
+    locationText,
+  );
   const portrait = person.portrait
     ? `<img class="portrait" src="${site}${escapeHtml(person.portrait)}" alt="Portrait of ${escapeHtml(name)}" width="240" height="300">`
     : `<img class="portrait portrait-placeholder" src="${site}default-portrait.svg" alt="No portrait on file yet for ${escapeHtml(name)}" width="240" height="300">`;
   const personField = fieldOf(person.department, person.university, person.researchAreas);
   const research = person.researchAreas?.length
-    ? `<section class="man-section"><h2>RESEARCH</h2><ul>${person.researchAreas.map((area) => `<li><a href="${escapeHtml(`${site}index.html?${sectorParam}q=${encodeURIComponent(area)}`)}" class="research-area-link">${escapeHtml(area)}</a></li>`).join('')}</ul></section>`
+    ? `<section class="man-section"><h2>RESEARCH</h2><ul>${person.researchAreas.map((area) => `<li><a href="${escapeHtml(`${site}?${sectorParam}q=${encodeURIComponent(area)}`)}" rel="nofollow" class="research-area-link">${escapeHtml(area)}</a></li>`).join('')}</ul></section>`
     : '';
   const education = formatEducationDetails(person, { fullLabels: true });
   const alumniLinks = [
@@ -359,12 +437,11 @@ function profilePage(
         )
         .join('')}</ul></section>`
     : '';
-  const rawRecord = escapeHtml(JSON.stringify(person, null, 2));
   const editUrl = `${site}submit.html?edit=${encodeURIComponent(person.id)}`;
   const selfUrl = `${editUrl}&self=1`;
   const missing = missingFields(person);
   const missingSection = missing.length
-    ? `<section class="man-section missing-section"><h2>MISSING</h2><p>Not on record yet: ${missing.map((field) => escapeHtml(REQUESTABLE_FIELDS[field])).join(', ')}. <a href="${escapeHtml(`${editUrl}&missing=${missing.join(',')}`)}">Know ${missing.length === 1 ? 'it' : 'any of them'}? Add ${missing.length === 1 ? 'it' : 'them'}</a></p></section>`
+    ? `<section class="man-section missing-section"><h2>MISSING</h2><p>Not on record yet: ${missing.map((field) => escapeHtml(REQUESTABLE_FIELDS[field])).join(', ')}. <a href="${escapeHtml(`${editUrl}&missing=${missing.join(',')}`)}" rel="nofollow">Know ${missing.length === 1 ? 'it' : 'any of them'}? Add ${missing.length === 1 ? 'it' : 'them'}</a></p></section>`
     : '';
   const favoriteToggle = `<button type="button" class="favorite-toggle profile-favorite-toggle" data-id="${escapeHtml(person.id)}" data-name="${escapeHtml(name)}" aria-pressed="false" aria-label="Add to favorites" title="Add to favorites"><svg viewBox="0 0 24 24" aria-hidden="true">${STAR_ICON}</svg></button>`;
   const profileScript = `<script type="module">
@@ -401,6 +478,34 @@ if (button) {
     } catch {
       status.hidden = false;
       status.textContent = 'Favorites could not be saved. Allow browser storage and try again.';
+    }
+  });
+}
+const rawDetails = document.querySelector('.raw-record');
+if (rawDetails) {
+  let rawLoaded = false;
+  rawDetails.addEventListener('toggle', async () => {
+    if (!rawDetails.open || rawLoaded) return;
+    rawLoaded = true;
+    const code = rawDetails.querySelector('code');
+    if (!code) return;
+    try {
+      const [rosterRes, updatesRes] = await Promise.all([
+        fetch('../data.json'),
+        fetch('../updates.json').catch(() => null),
+      ]);
+      const list = await rosterRes.json();
+      const updates = updatesRes && updatesRes.ok ? await updatesRes.json() : {};
+      const entry = list.find((item) => item.id === id);
+      if (entry) {
+        if (updates[id]) entry.lastUpdatedAt = updates[id];
+        code.textContent = JSON.stringify(entry, null, 2);
+      } else {
+        code.textContent = 'Record not found.';
+      }
+    } catch {
+      rawLoaded = false;
+      code.textContent = 'Could not load raw record.';
     }
   });
 }
@@ -485,11 +590,12 @@ if (button) {
     person.country && !['United States', 'US', 'USA'].includes(person.country)
       ? person.country
       : 'United States';
-  const countryTargetUrl =
-    !isIndustry && availableCountryHubs.has(countryTarget)
-      ? `../${regionPath(countryTarget)}`
-      : `${site}index.html?${sectorParam}loc=${encodeURIComponent(countryTarget === 'United States' ? 'US' : countryTarget)}`;
-  const locationText = formatLocation(person);
+  const countryUsesHub = !isIndustry && availableCountryHubs.has(countryTarget);
+  const countryTargetUrl = countryUsesHub
+    ? `../${regionPath(countryTarget)}`
+    : `${site}?${sectorParam}loc=${encodeURIComponent(countryTarget === 'United States' ? 'US' : countryTarget)}`;
+  const runningHomeHref = `${site}${sectorParam ? `?${sectorParam.slice(0, -1)}` : ''}`;
+  const runningHomeRel = sectorParam ? ' rel="nofollow"' : '';
 
   return `${renderPageHead({
     title,
@@ -507,11 +613,11 @@ if (button) {
   <div id="app">
     <main>
       <article class="man-page">
-        <p class="man-running-head"><span>${sectionLabel}</span><span class="man-running-title"><a class="man-running-brand" href="${site}index.html${sectorParam ? `?${sectorParam.slice(0, -1)}` : ''}" aria-label="VietProfs directory"><img class="brand-logo" src="${site}vietprofs-bamboo-v.svg" alt="" width="20" height="20"><span class="man-running-label">Profile Manual</span></a></span><span>${sectionLabel}</span></p>
-        <section class="man-section name-section"><h2>NAME</h2><div class="identity profile-identity">${portrait}<div class="identity-details"><div class="name-heading"><div class="name-title"><h1>${escapeHtml(name)}</h1>${favoriteToggle}</div><div class="profile-actions" aria-label="Roster actions"><a class="self-claim-link" href="${escapeHtml(selfUrl)}">Is this you?</a></div></div><p id="profile-save-status" role="status" hidden></p><p class="native">${escapeHtml(nativeName)} <a class="loc-badge-link" href="${escapeHtml(countryTargetUrl)}" title="Filter people in ${escapeHtml(countryTarget)}"><span class="loc-badge" title="${escapeHtml(countryTarget)}"><span class="country-flag" aria-hidden="true">${countryFlag(person.country)}</span></span></a></p><p class="record-id">${escapeHtml(person.id)}</p></div></div></section>
-        <section class="man-section"><h2>SYNOPSIS</h2><p class="synopsis">${escapeHtml(role)}${locationText ? ` · ${escapeHtml(locationText)}` : ''}</p><div class="tags">${related.fieldHubs.has(personField) ? `<a href="../${fieldPath(personField)}" class="tag" title="Explore ${escapeHtml(personField)} on VietProfs">${escapeHtml(personField)}</a>` : `<a href="${escapeHtml(`${site}index.html?${sectorParam}field=${encodeURIComponent(personField)}`)}" class="tag" title="Filter by ${escapeHtml(personField)}">${escapeHtml(personField)}</a>`}${person.track ? `<a href="${escapeHtml(`${site}index.html?${sectorParam}track=${encodeURIComponent(person.track)}`)}" class="tag${person.track === 'Emeritus' ? ' tag-emeritus' : person.track === 'Deceased' ? ' tag-deceased' : ''}" title="Filter by ${escapeHtml(person.track)}">${person.track === 'Emeritus' ? '🎓 Emeritus' : person.track === 'Deceased' ? '🏛️ Deceased' : escapeHtml(person.track)}</a>` : ''}${person.institutionType && person.institutionType !== 'University' ? `<a href="${escapeHtml(`${site}index.html?${sectorParam}institutionType=${encodeURIComponent(person.institutionType)}`)}" class="tag" title="Filter by ${escapeHtml(person.institutionType)}">${escapeHtml(person.institutionType)}</a>` : ''}${person.confirmed === false ? '<span class="tag tag-unconfirmed">Unconfirmed</span>' : ''}</div></section>
+        <p class="man-running-head"><span>${sectionLabel}</span><span class="man-running-title"><a class="man-running-brand" href="${runningHomeHref}"${runningHomeRel} aria-label="VietProfs directory"><img class="brand-logo" src="${site}vietprofs-bamboo-v.svg" alt="" width="20" height="20"><span class="man-running-label">Profile Manual</span></a></span><span>${sectionLabel}</span></p>
+        <section class="man-section name-section"><h2>NAME</h2><div class="identity profile-identity">${portrait}<div class="identity-details"><div class="name-heading"><div class="name-title"><h1>${escapeHtml(name)}</h1>${favoriteToggle}</div><div class="profile-actions" aria-label="Roster actions"><a class="self-claim-link" href="${escapeHtml(selfUrl)}" rel="nofollow">Is this you?</a></div></div><p id="profile-save-status" role="status" hidden></p><p class="native">${escapeHtml(nativeName)} <a class="loc-badge-link" href="${escapeHtml(countryTargetUrl)}"${countryUsesHub ? '' : ' rel="nofollow"'} title="Filter people in ${escapeHtml(countryTarget)}"><span class="loc-badge" title="${escapeHtml(countryTarget)}"><span class="country-flag" aria-hidden="true">${countryFlag(person.country)}</span></span></a></p><p class="record-id">${escapeHtml(person.id)}</p></div></div></section>
+        <section class="man-section"><h2>SYNOPSIS</h2><p class="synopsis">${escapeHtml(role)}${locationText ? ` · ${escapeHtml(locationText)}` : ''}</p><p class="synopsis-summary">${escapeHtml(summaryParagraph)}</p><div class="tags">${related.fieldHubs.has(personField) ? `<a href="../${fieldPath(personField)}" class="tag" title="Explore ${escapeHtml(personField)} on VietProfs">${escapeHtml(personField)}</a>` : `<a href="${escapeHtml(`${site}?${sectorParam}field=${encodeURIComponent(personField)}`)}" rel="nofollow" class="tag" title="Filter by ${escapeHtml(personField)}">${escapeHtml(personField)}</a>`}${person.track ? `<a href="${escapeHtml(`${site}?${sectorParam}track=${encodeURIComponent(person.track)}`)}" rel="nofollow" class="tag${person.track === 'Emeritus' ? ' tag-emeritus' : person.track === 'Deceased' ? ' tag-deceased' : ''}" title="Filter by ${escapeHtml(person.track)}">${person.track === 'Emeritus' ? '🎓 Emeritus' : person.track === 'Deceased' ? '🏛️ Deceased' : escapeHtml(person.track)}</a>` : ''}${person.institutionType && person.institutionType !== 'University' ? `<a href="${escapeHtml(`${site}?${sectorParam}institutionType=${encodeURIComponent(person.institutionType)}`)}" rel="nofollow" class="tag" title="Filter by ${escapeHtml(person.institutionType)}">${escapeHtml(person.institutionType)}</a>` : ''}${person.confirmed === false ? '<span class="tag tag-unconfirmed">Unconfirmed</span>' : ''}</div></section>
         ${research}${educationSection}${honors}${connectionSection}${relatedSections(person, personField, related)}${linkSection}${missingSection}
-        <section class="man-section"><h2>ROSTER METADATA</h2><dl class="roster-metadata"><div><dt>record</dt><dd>${escapeHtml(person.id)}</dd></div><div><dt>confirmation</dt><dd>${person.confirmed === false ? 'Unconfirmed — reliable non-official evidence' : 'Confirmed'}</dd></div><div><dt>last verified</dt><dd>${escapeHtml(formatRosterDate(person.lastUpdatedAt || ''))}</dd></div><div><dt>build</dt><dd>${escapeHtml(commit)}</dd></div></dl><details class="raw-record"><summary>view raw record</summary><pre><code>${rawRecord}</code></pre></details></section>
+        <section class="man-section"><h2>ROSTER METADATA</h2><dl class="roster-metadata"><div><dt>record</dt><dd>${escapeHtml(person.id)}</dd></div><div><dt>confirmation</dt><dd>${person.confirmed === false ? 'Unconfirmed — reliable non-official evidence' : 'Confirmed'}</dd></div><div><dt>last verified</dt><dd>${escapeHtml(formatRosterDate(person.lastUpdatedAt || ''))}</dd></div><div><dt>build</dt><dd>${escapeHtml(commit)}</dd></div></dl><details class="raw-record"><summary>view raw record</summary><pre><code>Loading record…</code></pre></details></section>
         ${renderSeeAlso(site)}
       </article>
     </main>
@@ -548,6 +654,12 @@ const COUNTRIES_WITH_ARTICLE = new Set([
 
 const withArticle = (region: string) =>
   COUNTRIES_WITH_ARTICLE.has(region) ? `the ${region}` : region;
+
+function isIndexableHub(hub: HubConfig): boolean {
+  if (hub.categoryType === 'Discipline × Region') return false;
+  if (hub.categoryType === 'Discipline') return true;
+  return hasEnoughPeopleForIndexedHub(hub.people.length);
+}
 
 function categoryHubPage(config: HubConfig) {
   const canonicalUrl = absoluteUrl(config.canonicalPath);
@@ -649,17 +761,18 @@ function categoryHubPage(config: HubConfig) {
     twitterCard: 'summary_large_image',
     rootPrefix,
     jsonLd,
+    robots: isIndexableHub(config) ? 'index, follow' : 'noindex, follow',
   })}
 <body class="subpage hub-page">
   <div id="app">
     <main>
       <article class="man-page">
-        <p class="man-running-head"><span>${sectionLabel}</span><span class="man-running-title"><a class="man-running-brand" href="${rootPrefix}index.html" aria-label="VietProfs directory"><img class="brand-logo" src="${rootPrefix}vietprofs-bamboo-v.svg" alt="" width="20" height="20"><span class="man-running-label">Directory Hub</span></a></span><span>${sectionLabel}</span></p>
+        <p class="man-running-head"><span>${sectionLabel}</span><span class="man-running-title"><a class="man-running-brand" href="${rootPrefix}" aria-label="VietProfs directory"><img class="brand-logo" src="${rootPrefix}vietprofs-bamboo-v.svg" alt="" width="20" height="20"><span class="man-running-label">Directory Hub</span></a></span><span>${sectionLabel}</span></p>
         <section class="man-section name-section">
           <h2>CATEGORY</h2>
           <div class="name-heading">
             <div class="name-title"><h1>${escapeHtml(config.categoryTitle)}${headingFlag}</h1></div>
-            <div class="profile-actions">${renderShareMenu({ title: `${config.categoryTitle} — VietProfs`, url: canonicalUrl })}<a class="submission-link" href="${escapeHtml(`${rootPrefix}${config.interactiveUrl}`)}">Open in Interactive Directory</a></div>
+            <div class="profile-actions">${renderShareMenu({ title: `${config.categoryTitle} — VietProfs`, url: canonicalUrl })}<a class="submission-link" href="${escapeHtml(`${rootPrefix}${config.interactiveUrl}`)}" rel="nofollow">Open in Interactive Directory</a></div>
           </div>
           <p class="native">${escapeHtml(config.categorySubtitle)}</p>
         </section>
@@ -711,6 +824,7 @@ function renderIndexFallback(
 ): string {
   const hubItems = (hubs: HubConfig[], limit?: number) =>
     [...hubs]
+      .filter(isIndexableHub)
       .sort((a, b) => b.people.length - a.people.length)
       .slice(0, limit ?? hubs.length)
       .map(
@@ -723,9 +837,9 @@ function renderIndexFallback(
       <p>Searchable directory of ${roster.length.toLocaleString('en-US')} Vietnamese and Vietnamese-diaspora professors, researchers, and scientists across ${countryCount} countries and ${organizationCount.toLocaleString('en-US')} universities, government and nonprofit laboratories, and corporate research labs worldwide.</p>
       <nav aria-label="Primary sections">
         <ul>
-          <li><a href="./?sector=academia">Academia</a></li>
-          <li><a href="./?sector=labs">Government, Defense &amp; Nonprofit Labs</a></li>
-          <li><a href="./?sector=industry">Industry Research</a></li>
+          <li><a href="./?sector=academia" rel="nofollow">Academia</a></li>
+          <li><a href="./?sector=labs" rel="nofollow">Government, Defense &amp; Nonprofit Labs</a></li>
+          <li><a href="./?sector=industry" rel="nofollow">Industry Research</a></li>
           <li><a href="./connections.html">Research Connections</a></li>
           <li><a href="./submit.html">Submit or Update an Entry</a></li>
           <li><a href="./vietprofs.pdf">Read the Paper (PDF)</a></li>
@@ -831,6 +945,15 @@ async function main() {
       .filter(([, people]) => hasEnoughPeopleForRosterHub(people.length))
       .map(([school]) => [school, almaMaterPath(school)] as const),
   );
+  const nameUniversityCounts = new Map<string, number>();
+  for (const person of roster) {
+    if (!person.university) continue;
+    const key = `${displayName(person.name)}|${person.university}`;
+    nameUniversityCounts.set(key, (nameUniversityCounts.get(key) ?? 0) + 1);
+  }
+  const duplicateNameUniversity = new Set(
+    [...nameUniversityCounts.entries()].filter(([, count]) => count > 1).map(([key]) => key),
+  );
   const related: RelatedContext = {
     alumniHubs: alumniHubPaths,
     byUniversity,
@@ -839,6 +962,7 @@ async function main() {
     fieldHubs: new Set(
       FIELDS.filter((field) => hasEnoughPeopleForRosterHub(byField.get(field)?.length ?? 0)),
     ),
+    duplicateNameUniversity,
   };
 
   await mkdir(peopleDir, { recursive: true });
@@ -869,7 +993,7 @@ async function main() {
       description: `Directory of ${people.length} Vietnamese and Vietnamese-diaspora professors, researchers, and scientists in ${field} across universities, labs, and industry worldwide.`,
       people,
       canonicalPath: fieldPath(field),
-      interactiveUrl: `index.html?field=${encodeURIComponent(field)}`,
+      interactiveUrl: `?field=${encodeURIComponent(field)}`,
       otherCategories: [],
     };
   }).filter((h) => hasEnoughPeopleForRosterHub(h.people.length));
@@ -891,7 +1015,7 @@ async function main() {
       description: `Directory of ${people.length} Vietnamese and Vietnamese-diaspora professors, researchers, and scientists across ${continent}.`,
       people,
       canonicalPath: regionPath(continent),
-      interactiveUrl: `index.html?loc=${encodeURIComponent(continent)}`,
+      interactiveUrl: `?loc=${encodeURIComponent(continent)}`,
       otherCategories: [],
     };
   }).filter((h) => hasEnoughPeopleForRosterHub(h.people.length));
@@ -908,7 +1032,7 @@ async function main() {
         description: `Directory of ${people.length} Vietnamese and Vietnamese-diaspora professors, researchers, and scientists in ${withArticle(country)}.`,
         people,
         canonicalPath: regionPath(country),
-        interactiveUrl: `index.html?loc=${encodeURIComponent(country === 'United States' ? 'US' : country)}`,
+        interactiveUrl: `?loc=${encodeURIComponent(country === 'United States' ? 'US' : country)}`,
         otherCategories: [],
       };
     });
@@ -937,7 +1061,7 @@ async function main() {
           description: `Directory of ${people.length} Vietnamese and Vietnamese-diaspora professors, researchers, and scientists in ${field} at universities, labs, and companies in ${withArticle(region)}.`,
           people,
           canonicalPath: fieldRegionPath(field, region),
-          interactiveUrl: `index.html?field=${encodeURIComponent(field)}&loc=${encodeURIComponent(region === 'United States' ? 'US' : region)}`,
+          interactiveUrl: `?field=${encodeURIComponent(field)}&loc=${encodeURIComponent(region === 'United States' ? 'US' : region)}`,
           otherCategories: [
             { label: `Everyone in ${field}`, path: fieldPath(field) },
             { label: `Everyone in ${region}`, path: regionPath(region) },
@@ -989,7 +1113,7 @@ async function main() {
       description: `Directory of ${people.length} Vietnamese-diaspora people at ${university}.`,
       people,
       canonicalPath: universityPath(university),
-      interactiveUrl: `index.html?q=${encodeURIComponent(university)}`,
+      interactiveUrl: `?q=${encodeURIComponent(university)}`,
       otherCategories: [...fieldLinks, ...countryLinks],
     };
   });
@@ -1008,7 +1132,7 @@ async function main() {
         description: `Directory of ${people.length} Vietnamese-diaspora faculty, researchers and scientists who studied at ${label}, with their degree paths and where they work today.`,
         people,
         canonicalPath: almaMaterPath(school),
-        interactiveUrl: `index.html?q=${encodeURIComponent(`Trained: ${info?.short ?? school}`)}`,
+        interactiveUrl: `?q=${encodeURIComponent(`Trained: ${info?.short ?? school}`)}`,
         otherCategories: [],
         noteFor: (person: RosterEntry) =>
           `· ${DEGREE_STAGES.filter(([field]) => canonicalAlmaMater(person[field]) === school)
@@ -1081,20 +1205,61 @@ async function main() {
     );
     await writeFile(indexPath, enrichedIndex);
 
-    const hubUrls = allHubs.map(
-      (hub) =>
-        `  <url>\n    <loc>${escapeHtml(absoluteUrl(hub.canonicalPath))}</loc>\n    <changefreq>weekly</changefreq>\n    <priority>${hub.categoryType === 'Discipline × Region' || hub.categoryType === 'Institution' || hub.categoryType === 'Alma Mater' ? '0.7' : '0.8'}</priority>\n  </url>`,
+    const latestDateOf = (dates: Array<string | undefined>, fallback: string) =>
+      dates
+        .map((value) => value?.slice(0, 10))
+        .filter((value): value is string => Boolean(value && /^\d{4}-\d{2}-\d{2}$/.test(value)))
+        .sort()
+        .at(-1) ?? fallback;
+    const todayDate = new Date().toISOString().slice(0, 10);
+    const latestRosterDate = latestDateOf(
+      roster.map((person) => person.lastUpdatedAt),
+      todayDate,
     );
-    const profileUrls = roster.map(
-      (person) =>
-        `  <url>\n    <loc>${escapeHtml(absoluteUrl(personPath(person.id)))}</loc>${person.lastUpdatedAt ? `\n    <lastmod>${person.lastUpdatedAt.slice(0, 10)}</lastmod>` : ''}\n    <changefreq>monthly</changefreq>\n    <priority>0.7</priority>\n  </url>`,
+    const connectionsDate = latestDateOf([relationships.updatedAt], latestRosterDate);
+    const indexableHubs = allHubs.filter(isIndexableHub);
+
+    const urlEntry = (loc: string, lastmod?: string) =>
+      `  <url>\n    <loc>${escapeHtml(loc)}</loc>${lastmod ? `\n    <lastmod>${lastmod}</lastmod>` : ''}\n  </url>`;
+    const wrapUrlset = (entries: string[]) =>
+      `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${entries.join('\n')}\n</urlset>\n`;
+
+    const coreSitemap = wrapUrlset([
+      `  <url>\n    <loc>${siteUrl}/</loc>\n    <lastmod>${latestRosterDate}</lastmod>\n  </url>`,
+      `  <url>\n    <loc>${siteUrl}/connections.html</loc>\n    <lastmod>${connectionsDate}</lastmod>\n  </url>`,
+    ]);
+    const hubSitemap = wrapUrlset(
+      indexableHubs.map((hub) =>
+        urlEntry(
+          absoluteUrl(hub.canonicalPath),
+          latestDateOf(
+            hub.people.map((person) => person.lastUpdatedAt),
+            latestRosterDate,
+          ),
+        ),
+      ),
     );
-    const sitemap = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n  <url>\n    <loc>${siteUrl}/</loc>\n    <changefreq>daily</changefreq>\n    <priority>1.0</priority>\n  </url>\n  <url>\n    <loc>${siteUrl}/connections.html</loc>\n    <changefreq>weekly</changefreq>\n    <priority>0.8</priority>\n  </url>\n  <url>\n    <loc>${siteUrl}/submit.html</loc>\n    <changefreq>monthly</changefreq>\n    <priority>0.5</priority>\n  </url>\n${hubUrls.join('\n')}\n${profileUrls.join('\n')}\n</urlset>\n`;
-    await writeFile(resolve(output, 'sitemap.xml'), sitemap);
+    const peopleSitemap = wrapUrlset(
+      roster.map((person) =>
+        urlEntry(absoluteUrl(personPath(person.id)), person.lastUpdatedAt?.slice(0, 10)),
+      ),
+    );
+
+    const sitemapsDir = resolve(output, 'sitemaps');
+    await rm(sitemapsDir, { recursive: true, force: true });
+    await mkdir(sitemapsDir, { recursive: true });
+    await Promise.all([
+      writeFile(resolve(sitemapsDir, 'core.xml'), coreSitemap),
+      writeFile(resolve(sitemapsDir, 'hubs.xml'), hubSitemap),
+      writeFile(resolve(sitemapsDir, 'people.xml'), peopleSitemap),
+    ]);
+
+    const sitemapIndex = `<?xml version="1.0" encoding="UTF-8"?>\n<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n  <sitemap>\n    <loc>${siteUrl}/sitemaps/core.xml</loc>\n    <lastmod>${latestRosterDate}</lastmod>\n  </sitemap>\n  <sitemap>\n    <loc>${siteUrl}/sitemaps/hubs.xml</loc>\n    <lastmod>${latestRosterDate}</lastmod>\n  </sitemap>\n  <sitemap>\n    <loc>${siteUrl}/sitemaps/people.xml</loc>\n    <lastmod>${latestRosterDate}</lastmod>\n  </sitemap>\n</sitemapindex>\n`;
+    await writeFile(resolve(output, 'sitemap.xml'), sitemapIndex);
   }
 
   console.log(
-    `Generated ${roster.length} profile pages, ${fieldHubs.length} field hubs, ${allRegionHubs.length} region hubs, ${intersectionHubs.length} field-region hubs, ${universityHubs.length} university hubs, and ${alumniHubs.length} alumni hubs${development ? ', for development.' : ', and sitemap entries.'}`,
+    `Generated ${roster.length} profile pages, ${fieldHubs.length} field hubs, ${allRegionHubs.length} region hubs, ${intersectionHubs.length} field-region hubs, ${universityHubs.length} university hubs, and ${alumniHubs.length} alumni hubs${development ? ', for development.' : ', and sitemap index.'}`,
   );
 }
 

@@ -425,6 +425,10 @@ institution and no `phdAdvisors`, CS and STEM first, skipping ids checked recent
    `dc.contributor.advisor`) and the Mathematics Genealogy Project. Record
    `{id, name, found, advisors, source, quote, note}`: `quote` is the exact sentence that names
    the advisor as the PhD advisor, copied from `source`, and `source` is the page it came from.
+   Use each ID once, and copy its current roster name including any disambiguation suffix.
+   Set `found` to true with the advisor names or false for a researched miss with no names.
+   A duplicate ID, a mismatched roster name, or an inconsistent `found` value stops the
+   import before any file is written. Keep incomplete searches out of the miss log.
 2. Accept only an explicit doctoral role: "PhD advisor", "dissertation supervised by", "studied
    under", a thesis's director/supervisor/promotor field, a Math Genealogy record. Reject
    Wikipedia or Neurotree as the only source, "worked with" or "joined the group of", unlabelled
@@ -432,9 +436,15 @@ institution and no `phdAdvisors`, CS and STEM first, skipping ids checked recent
    master's advisors are not recorded.
 3. Write the results to a scratchpad file and run
    `node scripts/advisor-fill.ts --apply=<file>`. It re-fetches each source and applies an
-   advisor only when the quote and every advisor's surname are on the live page; the rest are
-   logged as held or not found. PDF sources need `pdftotext` (install `poppler-utils` if it is
-   missing). Don't edit `phdAdvisors` by hand to get around a hold.
+   advisor only when the quote appears together on the live page and contains every proposed
+   advisor's name. The check ignores case, punctuation, spacing and accents. Verify the person
+   and the doctoral role yourself. Other results are logged as held or not found. PDF sources
+   need `pdftotext` (install `poppler-utils` if it is missing). Don't edit `phdAdvisors` by hand
+   to get around a hold.
+   For an existing partial list, give the full set in source order and use `--complete --dry`.
+   Check each match before running with `--complete`. Every existing advisor must match one
+   name unambiguously and retain their spelling. An incomplete or failed extension leaves
+   the existing list and log intact.
 4. For each applied advisor, run `npm run find-roster-matches -- "<advisor>"`. When the advisor
    is on the roster, add the `doctoral-advisor` edge (`direct: false`, the same source as
    evidence) to `public/relationships.json` in the same PR, following the relationships playbook.

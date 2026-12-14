@@ -461,6 +461,13 @@ h1 {
   line-height: 1.5;
 }
 
+.subpage .synopsis-summary {
+  margin-top: 0.45rem;
+  color: var(--text-secondary);
+  font-size: var(--text-sm);
+  line-height: 1.55;
+}
+
 .subpage .man-section ul {
   margin-left: 1.25rem;
   padding-left: 1.1rem;

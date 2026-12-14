@@ -84,6 +84,16 @@ export function feederAudit(rows: Roster) {
   };
 }
 
+// Advance one batch every Monday UTC. Wrap within a batch without repeating an item.
+export function weeklySlice<T>(items: readonly T[], limit: number, now = Date.now()): T[] {
+  if (!Number.isSafeInteger(limit) || limit < 1)
+    throw new Error('Expected a positive integer limit');
+  if (!items.length) return [];
+  const count = Math.min(limit, items.length);
+  const week = Math.floor((now / 86400000 + 3) / 7);
+  return Array.from({ length: count }, (_, i) => items[(week * count + i) % items.length]);
+}
+
 // The last seed ID is usable across reorders and even after its own retirement.
 // Without an explicit cursor, advance one batch each UTC week (Monday start).
 export function selectSeeds(rows: Roster, limit: number, after?: string, now = Date.now()): Roster {
@@ -94,14 +104,11 @@ export function selectSeeds(rows: Roster, limit: number, after?: string, now = D
   const ordered = [...rows].sort((a, b) => Number(a.id.slice(3)) - Number(b.id.slice(3)));
   if (!ordered.length) return [];
   const count = Math.min(limit, 30, ordered.length);
-  const week = Math.floor((now / 86400000 + 3) / 7);
-  const start =
-    after === undefined
-      ? (week * count) % ordered.length
-      : Math.max(
-          0,
-          ordered.findIndex((p) => Number(p.id.slice(3)) > Number(after.slice(3))),
-        );
+  if (after === undefined) return weeklySlice(ordered, count, now);
+  const start = Math.max(
+    0,
+    ordered.findIndex((p) => Number(p.id.slice(3)) > Number(after.slice(3))),
+  );
   return Array.from({ length: count }, (_, i) => ordered[(start + i) % ordered.length]);
 }
 

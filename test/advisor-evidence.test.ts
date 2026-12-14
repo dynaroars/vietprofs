@@ -1,0 +1,219 @@
+import assert from 'node:assert/strict';
+import test from 'node:test';
+import { checkAdvisorPassage, completeAdvisorList } from '../scripts/lib/advisor-evidence.ts';
+
+test('advisor evidence must be a passage on the page, with names in that passage', () => {
+  for (const label of [
+    "Master's advisor",
+    'Postdoctoral mentor',
+    'Post-doctoral advisor',
+    'Undergraduate supervisor',
+  ]) {
+    const wrong = [label, 'Ann Smith'].join(' ');
+    assert.equal(
+      checkAdvisorPassage(wrong, wrong, ['Ann Smith']),
+      'quote identifies other training',
+    );
+  }
+  const page = 'Example College. My PhD advisor was Ann Smith. I mentor Linh Tran.';
+  assert.equal(
+    checkAdvisorPassage(page, 'My PhD advisor was Linh Le', ['Linh Le']),
+    'quote not on page',
+  );
+  assert.equal(
+    checkAdvisorPassage(page, 'My PhD advisor was Ann Smith', ['Linh Tran']),
+    'advisor not in quote: Linh Tran',
+  );
+  assert.equal(
+    checkAdvisorPassage(page, 'My PhD advisor was Ann Smith', ['Jo Smith']),
+    'advisor not in quote: Jo Smith',
+  );
+  const list = 'Advisors: Smith, Ann and Joe Tran';
+  assert.equal(checkAdvisorPassage(list, list, ['Ann Smith', 'Joe Tran']), null);
+  assert.equal(checkAdvisorPassage(list, list, ['Ann Tran']), 'advisor not in quote: Ann Tran');
+  assert.equal(checkAdvisorPassage(page, 'Ann Smith', ['Ann Smith']), 'quote has no advisor cue');
+  assert.equal(
+    checkAdvisorPassage('Advisor: Helen Lee', 'Advisor: Helen Le', ['Helen Le']),
+    'quote not on page',
+  );
+  assert.equal(checkAdvisorPassage(page, 'My PhD advisor was Ann Smith', ['Ann Smith']), null);
+});
+
+test('passage matching respects line breaks, accents, initials, non-Latin names and co-advisors', () => {
+  const page = 'Bio. Ph.D. Supervisors:\nDr. Thiện-Hà Nguyễn, Prof. J. A. Silva and 李明. More.';
+  const quote = 'Ph.D. Supervisors: Dr Thien Ha Nguyen, Prof J A Silva and 李明';
+  assert.equal(checkAdvisorPassage(page, quote, ['Thiện-Hà Nguyễn', 'J. A. Silva', '李明']), null);
+  assert.equal(checkAdvisorPassage(page, quote, ['李伟']), 'advisor not in quote: 李伟');
+  assert.equal(
+    checkAdvisorPassage(
+      'Directrice de thèse : Hélène Duval',
+      'Directrice de thèse : Hélène Duval',
+      ['Hélène Duval'],
+    ),
+    null,
+  );
+});
+
+test('French supervision requires a valid cue and distinct advisor names', () => {
+  const page = 'Doctorat sous la direction du professeur François Martin et de Jo Le.';
+  assert.equal(checkAdvisorPassage(page, page, ['François Martin', 'Jo Le']), null);
+  assert.equal(
+    checkAdvisorPassage(page, page, ['François Martin', 'Francois Martin']),
+    'missing or duplicate advisor',
+  );
+  const masters = 'Master sous la direction du professeur Martin';
+  assert.equal(
+    checkAdvisorPassage(masters, masters, ['Martin']),
+    'quote identifies other training',
+  );
+  for (const label of ['Department Chair', 'Committee chair', 'Direction du programme']) {
+    const record = `${label} Ann Smith`;
+    assert.equal(checkAdvisorPassage(record, record, ['Ann Smith']), 'quote has no advisor cue');
+  }
+});
+
+test('German supervision accepts explicit wording and rejects other training', () => {
+  const quote = 'Die Dissertation wurde unter der Betreuung von Prof. Dr. F. Noé verfasst.';
+  assert.equal(checkAdvisorPassage(quote, quote, ['F. Noé']), null);
+  assert.equal(checkAdvisorPassage(quote, quote, ['Frank Noé']), 'advisor not in quote: Frank Noé');
+  const page = 'Promotion betreut von Ann Müller';
+  assert.equal(checkAdvisorPassage(page, page, ['Ann Müller']), null);
+  const office = 'Betreuung der Studierenden durch Ann Müller';
+  assert.equal(checkAdvisorPassage(office, office, ['Ann Müller']), 'quote has no advisor cue');
+  for (const degree of ['Masterarbeit', 'Bachelorarbeit', 'Diplomarbeit']) {
+    const line = `${degree} betreut durch Ann Müller`;
+    assert.equal(
+      checkAdvisorPassage(line, line, ['Ann Müller']),
+      'quote identifies other training',
+    );
+  }
+});
+
+test('explicit completion adds co-advisors in source order without losing prior names', () => {
+  const current = ['Ann Louise Smith'];
+  assert.deepEqual(completeAdvisorList(current, ['Bao Pham', 'Ann Smith']), [
+    'Bao Pham',
+    'Ann Louise Smith',
+  ]);
+  for (const names of [
+    ['Ann Smith'],
+    ['Bao Pham', 'Ann Louise'],
+    ['Ann Smith', 'Ann L. Smith'],
+    ['Ann Smith', 'Bao Pham', 'Bao Pham'],
+  ]) {
+    assert.equal(completeAdvisorList(current, names), null);
+  }
+  assert.deepEqual(current, ['Ann Louise Smith']);
+});
+
+test('an unsuccessful completion preserves both the advisor list and its source', async (t) => {
+  const { mkdtemp, mkdir, readFile, rm, writeFile } = await import('node:fs/promises');
+  const { tmpdir } = await import('node:os');
+  const { join } = await import('node:path');
+  const { spawnSync } = await import('node:child_process');
+  const dir = await mkdtemp(join(tmpdir(), 'advisor-'));
+  t.after(() => rm(dir, { recursive: true, force: true }));
+  await mkdir(join(dir, 'public'));
+  await mkdir(join(dir, 'maintenance'));
+  const id = 'vp-0001';
+  const roster = [{ id, name: 'Hieu Le', phdAdvisors: ['Ann Louise Smith'] }];
+  const log = { people: { [id]: { outcome: 'applied', source: 'https://example.org/earlier' } } };
+  const dataPath = join(dir, 'public/data.json');
+  const logPath = join(dir, 'maintenance/advisor-fill.json');
+  await writeFile(dataPath, JSON.stringify(roster));
+  await writeFile(logPath, JSON.stringify(log));
+  const quote = 'PhD supervisors: Ann Smith and Hòa Trần';
+  const source = 'https://example.org/cv';
+  await writeFile(
+    join(dir, 'input.json'),
+    JSON.stringify([{ id, found: true, advisors: ['Ann Smith', 'Hòa Trần'], quote, source }]),
+  );
+  const script = new URL('../scripts/advisor-fill.ts', import.meta.url);
+  const run = async (html: string, ...flags: string[]) => {
+    const child = spawnSync(process.execPath, ['--input-type=module'], {
+      cwd: dir,
+      encoding: 'utf8',
+      timeout: 10000,
+      input: `
+        globalThis.fetch = async () => new Response(${JSON.stringify(html)});
+        process.argv = ['node','advisor-fill','--apply=input.json',...${JSON.stringify(flags)}];
+        await import(${JSON.stringify(script.href)});
+      `,
+    });
+    assert.equal(child.status, 0, child.stderr);
+    return {
+      rows: JSON.parse(await readFile(dataPath, 'utf8')),
+      log: JSON.parse(await readFile(logPath, 'utf8')),
+    };
+  };
+  const valid = '<p>PhD supervisors: <em>Ann Smith</em> and H&#242;a Tr&#x1ea7;n</p>';
+  assert.deepEqual(await run(valid), { rows: roster, log });
+  assert.deepEqual(await run(valid, '--complete', '--dry'), { rows: roster, log });
+  assert.deepEqual(await run(`<!--${quote}--><p>PhD supervisors: Ann Smith</p>`, '--complete'), {
+    rows: roster,
+    log,
+  });
+  const applied = await run(valid, '--complete');
+  assert.deepEqual(applied.rows[0].phdAdvisors, ['Ann Louise Smith', 'Hòa Trần']);
+  assert.equal(applied.log.people[id].source, source);
+});
+
+test('advisor import rejects stale identity, duplicate results and inconsistent hits before writing', async (t) => {
+  const { mkdtemp, mkdir, readFile, rm, writeFile } = await import('node:fs/promises');
+  const { tmpdir } = await import('node:os');
+  const { join } = await import('node:path');
+  const { spawnSync } = await import('node:child_process');
+  const dir = await mkdtemp(join(tmpdir(), 'advisor-input-'));
+  t.after(() => rm(dir, { recursive: true, force: true }));
+  await mkdir(join(dir, 'public'));
+  await mkdir(join(dir, 'maintenance'));
+  const id = 'vp-0001';
+  const name = 'An Le - Example University';
+  const dataPath = join(dir, 'public/data.json');
+  const logPath = join(dir, 'maintenance/advisor-fill.json');
+  const input = join(dir, 'input.json');
+  const data = JSON.stringify([{ id, name }]);
+  await writeFile(dataPath, data);
+  await writeFile(logPath, '{"people":{}}');
+  const miss = { id, name, found: false };
+  const { fileURLToPath } = await import('node:url');
+  const script = new URL('../scripts/advisor-fill.ts', import.meta.url);
+  for (const results of [
+    [miss, miss],
+    [{ ...miss, name: 'An Le - Another University' }],
+    [{ ...miss, found: true, advisors: [] }],
+    [{ ...miss, advisors: ['Ann Smith'] }],
+    [{ id, name }],
+  ]) {
+    await writeFile(input, JSON.stringify(results));
+    const child = spawnSync(process.execPath, [fileURLToPath(script), '--apply=input.json'], {
+      cwd: dir,
+      encoding: 'utf8',
+      timeout: 10000,
+    });
+    assert.equal(child.status, 1, child.stderr);
+    assert.match(child.stderr, /Duplicate advisor result|Roster name mismatch|Inconsistent found/);
+    assert.equal(await readFile(dataPath, 'utf8'), data);
+    assert.equal(await readFile(logPath, 'utf8'), '{"people":{}}');
+  }
+});
+
+test('English promoter labels require a doctoral repository record and names after the label', () => {
+  const quote = 'Author Thi Lan Le Promoter Robert Smith (UGent) and Zoë De Vos (UGent)';
+  const record = `${quote} Organization Biology Publication type PhD Thesis Publication status published`;
+  assert.equal(checkAdvisorPassage(record, quote, ['Robert Smith', 'Zoe De Vos']), null);
+  assert.equal(
+    checkAdvisorPassage(record, quote, ['Thi Lan Le']),
+    'advisor not in quote: Thi Lan Le',
+  );
+  assert.equal(checkAdvisorPassage(quote, quote, ['Robert Smith']), 'quote has no advisor cue');
+  const masters = record.replace('PhD', 'Master');
+  assert.equal(checkAdvisorPassage(masters, quote, ['Robert Smith']), 'quote has no advisor cue');
+  const title = 'Robert Smith studied gene promoter sequences';
+  assert.equal(
+    checkAdvisorPassage(`${title} ${record}`, title, ['Robert Smith']),
+    'quote has no advisor cue',
+  );
+  const mismatch = quote.replace('Robert Smith', 'Bob Jones');
+  assert.equal(checkAdvisorPassage(record, mismatch, ['Bob Jones']), 'quote not on page');
+});

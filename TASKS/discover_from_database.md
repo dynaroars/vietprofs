@@ -52,7 +52,8 @@ For `coauthors` and `labs`, inspect `nameMatches` separately from `newCandidateL
 1. **Grant PI Leads (`nih-reporter` and `nsf-awards`):**
    - `scripts/discover-leads.ts` already filters out predoctoral/postdoctoral training mechanisms (`F30`, `F31`, `F32`, `F99`, `K99`, `R36`, `T32`, `TL1`), SBIR/STTR corporate entities (`LLC`, `Inc.`, `Therapeutics`), and trainee titles (`Postdoc`, `Fellow`, `Student`, `Research Associate`).
    - Check `promotionsOrMoves` in `maintenance/discovery-leads.json` first: when NIH RePORTER lists a rostered `Associate Professor` with title `PROFESSOR` at the same university, verify their live institutional profile and file a `Side finding:` Issue (e.g., `vp-1357` Thuy Doan at UCSF).
-2. **OpenAlex & Crossref Leads (`crossref-coauthor`):**
+2. **Crossref and OpenAlex leads (`crossref-coauthor`, `openalex-author`):**
+   - `--mode=coauthors` reports these channels separately. Only the Crossref results identify a possible shared paper. The optional OpenAlex surname searches rotate weekly and appear in `authorSearches`. Do not infer coauthorship or current employment from an OpenAlex author hit.
    - Prioritize OpenAlex authors with `works_count > 30`, `last_known_institutions.type` in `education` or `facility`, and `country_code != 'VN'`.
    - Watch out for **surname-first / middle-name order** or **hyphenated/married surnames** in European entries (e.g., `Uyen Huynh-Do` at Bern, `Olivier Martineau-Huynh` at CNRS/Sorbonne, `Minh Ha-Duong` at CNRS, `Thérèse Truong` at Inserm).
    - For ambiguous surnames (`Le`, `Do`, `Dang`, `Mai`, `Ho`, `Lam`, `Ly`, `Cao`, `Ha`, `Ta`, `To`), require a Vietnamese given/middle-name token or explicit heritage/education signal before spending research time.
@@ -73,7 +74,7 @@ For `coauthors` and `labs`, inspect `nameMatches` separately from `newCandidateL
      ```
 4. **Lab Alumni Sweeps (`lab-alumni-network`):**
    - When scanning a rostered professor's lab site (`websiteUrl`), check the `Alumni` / `Former Members` / `Collaborators` sections for faculty placements outside Vietnam.
-   - Always log completed lab sweeps in `maintenance/network-discovery.json` (recording `included`, `already-listed`, `excluded`, or `unresolved` statuses so future runs do not re-crawl the same seed lab).
+   - Use `labPages` to identify which pages the script read successfully. Always log completed lab sweeps in `maintenance/network-discovery.json` (recording `included`, `already-listed`, `excluded`, or `unresolved` statuses so future runs do not re-crawl the same seed lab).
 
 ### Step 3: Mandatory Deduplication Gate ("One Person, One ID")
 
