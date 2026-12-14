@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-14T18:32:14.658Z",
+  "updatedAt": "2026-12-14T18:40:17.871Z",
   "relationships": [
     {
       "id": "rel-coauthor-vp-0015-vp-0018",
@@ -16981,9 +16981,10 @@
         "https://www.mi.uni-koeln.de/~vuviet/CV_PubList_Vu.pdf",
         "https://blog.nus.edu.sg/dinh/",
         "https://blog.nus.edu.sg/dinh/files/2026/11/Dinh-CV_2026-11.pdf",
-        "https://www.mi.uni-koeln.de/~vuviet/research.html"
+        "https://www.mi.uni-koeln.de/~vuviet/research.html",
+        "https://arxiv.org/abs/2607.07054"
       ],
-      "evidence": "Dinh’s CV identifies the Cologne professor as D.-V. Vu. The NUS list and Vu’s research page cover the same pair in complex geometry and spectral theory. The covariance paper uses Estimate in the CV and Estimation in the published record.",
+      "evidence": "Dinh’s CV identifies the Cologne professor as D.-V. Vu. The NUS list and Vu’s research page cover the same pair in complex geometry and spectral theory. The covariance paper uses Estimate in the CV and Estimation in the published record. The 2026 NUS CV and arXiv match the same two authors on the quantitative hyperbolicity preprint with Duc-Bao Nguyen.",
       "works": [
         {
           "identifier": "doi:10.1007/s00220-013-1842-7",
@@ -17014,9 +17015,15 @@
           "title": "Moser-Trudinger inequalities and complex Monge-Ampère equation",
           "date": "2023-06-26",
           "url": "https://doi.org/10.2422/2036-2145.202010_043"
+        },
+        {
+          "identifier": "arXiv:2607.07054",
+          "title": "Quantitative hyperbolicity for complex manifolds via numerical invariants",
+          "date": "2026-07-08",
+          "url": "https://arxiv.org/abs/2607.07054"
         }
       ],
-      "verifiedAt": "2026-12-14T18:20:22.280Z",
+      "verifiedAt": "2026-12-14T18:40:17.871Z",
       "direct": false,
       "notes": ""
     },
@@ -18164,6 +18171,145 @@
         }
       ],
       "verifiedAt": "2026-12-14T18:32:14.658Z",
+      "direct": false,
+      "notes": ""
+    },
+    {
+      "id": "rel-coauthor-vp-0743-vp-1890",
+      "type": "coauthor",
+      "sourceId": "vp-0743",
+      "targetId": "vp-1890",
+      "sources": [
+        "https://blog.nus.edu.sg/dinh/files/2026/11/Dinh-CV_2026-11.pdf",
+        "https://pro.univ-lille.fr/viet-anh-nguyen/publications",
+        "https://pro.univ-lille.fr/viet-anh-nguyen/",
+        "https://arxiv.org/abs/1004.3931",
+        "https://arxiv.org/abs/2606.29680"
+      ],
+      "evidence": "The NUS CV and Lille publication list match Dinh and Nguyen on 19 published works in complex analysis and dynamics. The authors, journals and pages identify the two titles that differ in wording. The arXiv byline spells out the initials on the heat equation paper. Dinh’s CV and the arXiv record also identify both authors on the 2026 preprint on Siu’s theorem.",
+      "works": [
+        {
+          "identifier": "doi:10.1007/s00039-006-0572-9",
+          "title": "The mixed Hodge–Riemann bilinear relations for compact Kähler manifolds",
+          "date": "2006-08",
+          "url": "https://doi.org/10.1007/s00039-006-0572-9"
+        },
+        {
+          "identifier": "doi:10.1017/s0143385706001003",
+          "title": "On thermodynamics of rational maps on the Riemann sphere",
+          "date": "2007-05-03",
+          "url": "https://doi.org/10.1017/s0143385706001003"
+        },
+        {
+          "identifier": "doi:10.1016/j.aim.2008.07.006",
+          "title": "Dynamics of horizontal-like maps in higher dimension",
+          "date": "2008-12",
+          "url": "https://doi.org/10.1016/j.aim.2008.07.006"
+        },
+        {
+          "identifier": "doi:10.4310/jdg/1279114298",
+          "title": "Exponential estimates for plurisubharmonic functions",
+          "date": "2010-03-01",
+          "url": "https://doi.org/10.4310/jdg/1279114298"
+        },
+        {
+          "identifier": "doi:10.4171/cmh/241",
+          "title": "Comparison of dynamical degrees for semi-conjugate meromorphic maps",
+          "date": "2011-09-22",
+          "url": "https://doi.org/10.4171/cmh/241"
+        },
+        {
+          "identifier": "doi:10.1007/s00208-011-0730-8",
+          "title": "Heat equation and ergodic theorems for Riemann surface laminations",
+          "date": "2011-10-20",
+          "url": "https://doi.org/10.1007/s00208-011-0730-8"
+        },
+        {
+          "identifier": "doi:10.1142/s0219199712500423",
+          "title": "ON THE DYNAMICAL DEGREES OF MEROMORPHIC MAPS PRESERVING A FIBRATION",
+          "date": "2012-10-08",
+          "url": "https://doi.org/10.1142/s0219199712500423"
+        },
+        {
+          "identifier": "doi:10.1215/ijm/1403534489",
+          "title": "On the Lefschetz and Hodge–Riemann theorems",
+          "date": "2013-01-01",
+          "url": "https://doi.org/10.1215/ijm/1403534489"
+        },
+        {
+          "identifier": "doi:10.1016/j.jfa.2013.08.026",
+          "title": "Characterization of Monge–Ampère measures with Hölder continuous potentials",
+          "date": "2014-01",
+          "url": "https://doi.org/10.1016/j.jfa.2013.08.026"
+        },
+        {
+          "identifier": "doi:10.23943/princeton/9780691159294.003.0020",
+          "title": "Entropy for hyperbolic Riemann surface laminations I",
+          "date": "2014-03-16",
+          "url": "https://doi.org/10.23943/princeton/9780691159294.003.0020"
+        },
+        {
+          "identifier": "doi:10.23943/princeton/9780691159294.003.0021",
+          "title": "Entropy for hyperbolic Riemann surface laminations II",
+          "date": "2014-03-16",
+          "url": "https://doi.org/10.23943/princeton/9780691159294.003.0021"
+        },
+        {
+          "identifier": "doi:10.1512/iumj.2015.64.5674",
+          "title": "Equidistribution for meromorphic maps with dominant topological degree",
+          "date": "2015",
+          "url": "https://doi.org/10.1512/iumj.2015.64.5674"
+        },
+        {
+          "identifier": "doi:10.24033/asens.2327",
+          "title": "Equidistribution speed for Fekete points associated with an ample line bundle",
+          "date": "2017",
+          "url": "https://doi.org/10.24033/asens.2327"
+        },
+        {
+          "identifier": "doi:10.2140/pjm.2017.289.71",
+          "title": "On the asymptotic behavior of Bergman kernels for positive line bundles",
+          "date": "2017-05-12",
+          "url": "https://doi.org/10.2140/pjm.2017.289.71"
+        },
+        {
+          "identifier": "doi:10.1112/blms.12082",
+          "title": "Growth of the number of periodic points for meromorphic maps",
+          "date": "2017-08-31",
+          "url": "https://doi.org/10.1112/blms.12082"
+        },
+        {
+          "identifier": "doi:10.1090/tran/7171",
+          "title": "Large deviation principle for some beta ensembles",
+          "date": "2018-02-26",
+          "url": "https://doi.org/10.1090/tran/7171"
+        },
+        {
+          "identifier": "doi:10.1016/j.aim.2018.04.005",
+          "title": "Super-potentials, densities of currents and number of periodic points for holomorphic maps",
+          "date": "2018-06",
+          "url": "https://doi.org/10.1016/j.aim.2018.04.005"
+        },
+        {
+          "identifier": "doi:10.1016/j.jfa.2019.108446",
+          "title": "Distribution of scattering resonances for generic Schrödinger operators",
+          "date": "2020-06",
+          "url": "https://doi.org/10.1016/j.jfa.2019.108446"
+        },
+        {
+          "identifier": "doi:10.1215/00127094-2022-0044",
+          "title": "Unique ergodicity for foliations on compact Kähler surfaces",
+          "date": "2022-09-15",
+          "url": "https://doi.org/10.1215/00127094-2022-0044"
+        },
+        {
+          "identifier": "arXiv:2606.29680",
+          "title": "Siu's analyticity theorem for positive pluriharmonic currents",
+          "date": "2026-06-29",
+          "url": "https://arxiv.org/abs/2606.29680"
+        }
+      ],
+      "verifiedAt": "2026-12-14T18:40:17.871Z",
       "direct": false,
       "notes": ""
     }
