@@ -52848,7 +52848,12 @@
     "undergradInstitution": "National Economics University",
     "msInstitution": "National Economics University",
     "linkedinUrl": "https://www.linkedin.com/in/dr-benjamin-vu-6a63a655",
-    "scholarUrl": "https://scholar.google.com/citations?user=7xIaqyAAAAAJ"
+    "scholarUrl": "https://scholar.google.com/citations?user=7xIaqyAAAAAJ",
+    "phdAdvisors": [
+      "Tom Nguyen",
+      "Christine Smith",
+      "Son Nghiem"
+    ]
   },
   {
     "id": "vp-2068",
@@ -54351,7 +54356,10 @@
       "Corporate Governance"
     ],
     "portrait": "portraits/vp-2134-nam-h-nguyen.webp",
-    "portraitSource": "https://www.utrgv.edu/rcvcobe/_files/images/faculty/nam-nguyen1.jpg"
+    "portraitSource": "https://www.utrgv.edu/rcvcobe/_files/images/faculty/nam-nguyen1.jpg",
+    "phdAdvisors": [
+      "Hieu V. Phan"
+    ]
   },
   {
     "id": "vp-2135",
@@ -128058,7 +128066,10 @@
     "undergradInstitution": "University of California, Los Angeles",
     "undergradYear": 1998,
     "portrait": "portraits/vp-5665-baochi-nguyen.webp",
-    "portraitSource": "https://www.mtsac.edu/math/images/NguyenBaochi.jpg"
+    "portraitSource": "https://www.mtsac.edu/math/images/NguyenBaochi.jpg",
+    "phdAdvisors": [
+      "Michael P. Brenner"
+    ]
   },
   {
     "id": "vp-5666",
@@ -128250,6 +128261,9 @@
       "Privacy-Preserving Algorithms",
       "Network Science",
       "Machine Learning"
+    ],
+    "phdAdvisors": [
+      "Anil Vullikanti"
     ]
   }
 ]

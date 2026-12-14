@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-14T13:59:42.597Z",
+  "updatedAt": "2026-12-14T15:44:13.532Z",
   "relationships": [
     {
       "id": "rel-coauthor-vp-0015-vp-0018",
@@ -3089,9 +3089,20 @@
         "https://about.uq.edu.au/experts/1237",
         "https://about.uq.edu.au/experts-publication/1237/all",
         "https://www.qut.edu.au/about/our-people/academic-profiles/vincent.hoang",
-        "https://researchprofiles.canberra.edu.au/en/publications/provincial-divergence-and-sub-group-convergence-in-vietnams-gdp-p/"
+        "https://researchprofiles.canberra.edu.au/en/publications/provincial-divergence-and-sub-group-convergence-in-vietnams-gdp-p/",
+        "https://pub.orcid.org/v3.0/0000-0002-9742-2378/works",
+        "https://pub.orcid.org/v3.0/0000-0002-2451-5290/works",
+        "https://about.uq.edu.au/experts/1237?page=2",
+        "https://about.uq.edu.au/experts/1237?page=5",
+        "https://research-repository.griffith.edu.au/bitstreams/c35a2ac3-6434-4f9b-af79-678de3ca4a23/download",
+        "https://ideas.repec.org/a/spr/empeco/v65y2023i1d10.1007_s00181-022-02336-z.html",
+        "https://ideas.repec.org/a/eee/ecanpo/v77y2023icp388-402.html",
+        "https://api.crossref.org/works/10.1007/s00181-022-02336-z",
+        "https://api.crossref.org/works/10.1016/j.eap.2022.11.016",
+        "https://api.crossref.org/works/10.1017/s0021932017000608",
+        "https://api.crossref.org/works/10.1080/00036846.2018.1537476"
       ],
-      "evidence": "The University of Queensland expert and publication records identify Son Hong Nghiem and the Queensland University of Technology profile identifies Viet-Ngu Hoang; the University of Canberra research portal identifies Hoang and Nghiem as coauthors on a peer-reviewed 2018 journal article, and UQ records identify both on a peer-reviewed 2024 Health Economics article. Their full names, affiliations, fields, and publication histories resolve to vp-1006 and vp-1007.",
+      "evidence": "The University of Queensland expert and publication records identify Son Hong Nghiem and the Queensland University of Technology profile identifies Viet-Ngu Hoang; the University of Canberra research portal identifies Hoang and Nghiem as coauthors on a peer-reviewed 2018 journal article, and UQ records identify both on a peer-reviewed 2024 Health Economics article. Their full names, affiliations, fields, and publication histories resolve to vp-1006 and vp-1007. Four more journal articles match both ORCID records, Crossref and the Queensland bibliography. The two rural credit articles separately examine shocks and repayment.",
       "works": [
         {
           "identifier": "https://researchprofiles.canberra.edu.au/en/publications/provincial-divergence-and-sub-group-convergence-in-vietnams-gdp-p/",
@@ -3104,9 +3115,33 @@
           "title": "The dynamic and heterogeneous effects of COVID-19 vaccination mandates in the USA",
           "date": "2024",
           "url": "https://doi.org/10.1002/hec.4923"
+        },
+        {
+          "identifier": "doi:10.1016/j.eap.2022.11.016",
+          "title": "Social networks with organisational resource, generalised trust and informal loans: Evidence from rural Vietnam",
+          "date": "2023-03",
+          "url": "https://doi.org/10.1016/j.eap.2022.11.016"
+        },
+        {
+          "identifier": "doi:10.1007/s00181-022-02336-z",
+          "title": "Social capital and informal credit access: empirical evidence from a Vietnamese household panel survey",
+          "date": "2022-12-02",
+          "url": "https://doi.org/10.1007/s00181-022-02336-z"
+        },
+        {
+          "identifier": "doi:10.1080/00036846.2018.1537476",
+          "title": "Stunting and academic achievement among Vietnamese children: new evidence from the young lives survey",
+          "date": "2018-10-25",
+          "url": "https://doi.org/10.1080/00036846.2018.1537476"
+        },
+        {
+          "identifier": "doi:10.1017/s0021932017000608",
+          "title": "THE DYNAMIC INTER-RELATIONSHIP BETWEEN OBESITY AND SCHOOL PERFORMANCE: NEW EMPIRICAL EVIDENCE FROM AUSTRALIA",
+          "date": "2017-12-04",
+          "url": "https://doi.org/10.1017/s0021932017000608"
         }
       ],
-      "verifiedAt": "2026-09-23T11:35:50.000Z",
+      "verifiedAt": "2026-12-14T14:13:43.233Z",
       "direct": false,
       "notes": ""
     },
@@ -14920,6 +14955,493 @@
         }
       ],
       "verifiedAt": "2026-12-14T13:59:42.597Z",
+      "direct": false,
+      "notes": ""
+    },
+    {
+      "id": "rel-doctoral-advisor-vp-1006-vp-2067",
+      "type": "doctoral-advisor",
+      "sourceId": "vp-1006",
+      "targetId": "vp-2067",
+      "sources": [
+        "https://research-repository.griffith.edu.au/server/api/core/items/2f8e3033-2a27-53b2-8997-482a2ad6c2ab",
+        "https://research-repository.griffith.edu.au/server/api/core/bitstreams/e1eec628-e3c1-53e9-9479-fd8a4e7040b6/content",
+        "https://about.uq.edu.au/experts/1237",
+        "https://pub.orcid.org/v3.0/0000-0003-0238-002X/record",
+        "https://researchsystem.canberra.edu.au/ws/portalfiles/portal/90839706/sustainability-14-04540.pdf",
+        "https://research-repository.griffith.edu.au/bitstreams/c35a2ac3-6434-4f9b-af79-678de3ca4a23/download",
+        "https://api.crossref.org/works/10.3390/su14084540"
+      ],
+      "evidence": "Griffith records Xuan-Binh Vu and Benjamin Vu on the same economics PhD and names Hong Son Nghiem among the supervisors. Vu identifies Dr Son Nghiem as external supervisor. Canberra’s paper links the two forms of Vu’s name, and its Crossref record carries the ORCID on Son Hong Nghiem’s Queensland profile.",
+      "works": [],
+      "verifiedAt": "2026-12-14T14:13:43.233Z",
+      "direct": false,
+      "notes": ""
+    },
+    {
+      "id": "rel-coauthor-vp-1006-vp-2067",
+      "type": "coauthor",
+      "sourceId": "vp-1006",
+      "targetId": "vp-2067",
+      "sources": [
+        "https://about.uq.edu.au/experts/1237",
+        "https://pub.orcid.org/v3.0/0000-0003-0238-002X/record",
+        "https://researchsystem.canberra.edu.au/ws/portalfiles/portal/90839706/sustainability-14-04540.pdf",
+        "https://research-repository.griffith.edu.au/bitstreams/c35a2ac3-6434-4f9b-af79-678de3ca4a23/download",
+        "https://researchsystem.canberra.edu.au/ws/portalfiles/portal/90839603/10-1108_JED-07-2022-0119.pdf",
+        "https://pub.orcid.org/v3.0/0000-0003-0238-002X/works",
+        "https://pub.orcid.org/v3.0/0000-0002-2451-5290/works",
+        "https://archive.aessweb.com/index.php/5004/article/view/3927",
+        "https://research-repository.griffith.edu.au/server/api/core/bitstreams/d158078d-5bf5-546b-b7ac-c3552badf993/content",
+        "https://about.uq.edu.au/experts/1237?page=1",
+        "https://about.uq.edu.au/experts/1237?page=3",
+        "https://about.uq.edu.au/experts/1237?page=4",
+        "https://about.uq.edu.au/experts/1237?page=5",
+        "https://api.crossref.org/works/10.1007/s40258-019-00526-y",
+        "https://api.crossref.org/works/10.1016/j.eap.2018.03.001",
+        "https://api.crossref.org/works/10.1016/j.puhe.2018.03.004",
+        "https://api.crossref.org/works/10.1017/s0021932017000608",
+        "https://api.crossref.org/works/10.1080/00036846.2018.1537476",
+        "https://api.crossref.org/works/10.1108/jed-07-2022-0119",
+        "https://api.crossref.org/works/10.1186/s13561-020-00264-1",
+        "https://api.crossref.org/works/10.18488/journal.1007/2016.6.7/1007.7.167.186",
+        "https://api.crossref.org/works/10.3390/su14084540"
+      ],
+      "evidence": "The authors’ ORCID records and Queensland bibliography match eight DOIs, including abbreviated bylines. The 2016 provincial inequality article credits Xuan-Binh Vu and Son Nghiem with university affiliations. The separate 2018 article names Xuan-Binh (Benjamin) Vu and Son Nghiem at Griffith and is also listed by Canberra.",
+      "works": [
+        {
+          "identifier": "doi:10.1108/jed-07-2022-0119",
+          "title": "Basic income in Australia: an exploration",
+          "date": "2022-12-15",
+          "url": "https://doi.org/10.1108/jed-07-2022-0119"
+        },
+        {
+          "identifier": "doi:10.3390/su14084540",
+          "title": "Economic Growth in Six ASEAN Countries: Are Energy, Human Capital and Financial Development Playing Major Roles?",
+          "date": "2022-04-11",
+          "url": "https://doi.org/10.3390/su14084540"
+        },
+        {
+          "identifier": "doi:10.1186/s13561-020-00264-1",
+          "title": "The costs of disability in Australia: a hybrid panel-data examination",
+          "date": "2020-03-14",
+          "url": "https://doi.org/10.1186/s13561-020-00264-1"
+        },
+        {
+          "identifier": "doi:10.1007/s40258-019-00526-y",
+          "title": "Implicitly Estimating the Cost of Mental Illness in Australia: A Standard-of-Living Approach",
+          "date": "2019-10-17",
+          "url": "https://doi.org/10.1007/s40258-019-00526-y"
+        },
+        {
+          "identifier": "doi:10.1080/00036846.2018.1537476",
+          "title": "Stunting and academic achievement among Vietnamese children: new evidence from the young lives survey",
+          "date": "2018-10-25",
+          "url": "https://doi.org/10.1080/00036846.2018.1537476"
+        },
+        {
+          "identifier": "doi:10.1016/j.eap.2018.03.001",
+          "title": "Technical efficiency of small and medium manufacturing firms in Vietnam: A stochastic meta-frontier analysis",
+          "date": "2018-09",
+          "url": "https://doi.org/10.1016/j.eap.2018.03.001"
+        },
+        {
+          "identifier": "doi:10.1016/j.puhe.2018.03.004",
+          "title": "Trends and determinants of weight gains among OECD countries: an ecological study",
+          "date": "2018-06",
+          "url": "https://doi.org/10.1016/j.puhe.2018.03.004"
+        },
+        {
+          "identifier": "doi:10.1017/s0021932017000608",
+          "title": "THE DYNAMIC INTER-RELATIONSHIP BETWEEN OBESITY AND SCHOOL PERFORMANCE: NEW EMPIRICAL EVIDENCE FROM AUSTRALIA",
+          "date": "2017-12-04",
+          "url": "https://doi.org/10.1017/s0021932017000608"
+        },
+        {
+          "identifier": "doi:10.18488/journal.1007/2016.6.7/1007.7.167.186",
+          "title": "Analysis of GDP Trends and Inequalities in Vietnam’s Provinces and Groups of Provinces",
+          "date": "2016-10-20",
+          "url": "https://doi.org/10.18488/journal.1007/2016.6.7/1007.7.167.186"
+        },
+        {
+          "identifier": "https://researchprofiles.canberra.edu.au/en/publications/provincial-divergence-and-sub-group-convergence-in-vietnams-gdp-p/",
+          "title": "Provincial divergence and sub-group convergence in Vietnam’s GDP per capita",
+          "date": "2018",
+          "url": "https://researchprofiles.canberra.edu.au/en/publications/provincial-divergence-and-sub-group-convergence-in-vietnams-gdp-p/"
+        }
+      ],
+      "verifiedAt": "2026-12-14T14:13:43.233Z",
+      "direct": false,
+      "notes": ""
+    },
+    {
+      "id": "rel-coauthor-vp-1007-vp-2067",
+      "type": "coauthor",
+      "sourceId": "vp-1007",
+      "targetId": "vp-2067",
+      "sources": [
+        "https://www.qut.edu.au/about/our-people/academic-profiles/vincent.hoang",
+        "https://pub.orcid.org/v3.0/0000-0003-0238-002X/record",
+        "https://researchsystem.canberra.edu.au/ws/portalfiles/portal/90839706/sustainability-14-04540.pdf",
+        "https://research-repository.griffith.edu.au/bitstreams/c35a2ac3-6434-4f9b-af79-678de3ca4a23/download",
+        "https://pub.orcid.org/v3.0/0000-0002-9742-2378/works",
+        "https://pub.orcid.org/v3.0/0000-0003-0238-002X/works",
+        "https://api.crossref.org/works/10.1007/s11135-026-02820-z",
+        "https://api.crossref.org/works/10.1017/s0021932017000608",
+        "https://api.crossref.org/works/10.1080/00036846.2018.1537476"
+      ],
+      "evidence": "The 2018 Journal of Economic Research paper explicitly names Xuan-Binh (Benjamin) Vu and Viet-Ngu (Vincent) Hoang and their Griffith and Queensland University of Technology affiliations. The three other articles appear in both ORCID records and the Crossref bylines match.",
+      "works": [
+        {
+          "identifier": "doi:10.1007/s11135-026-02820-z",
+          "title": "Evidence and drivers of output divergence and convergence clubs in Vietnam: analysis of newly merged provinces",
+          "date": "2026-05-06",
+          "url": "https://doi.org/10.1007/s11135-026-02820-z"
+        },
+        {
+          "identifier": "doi:10.1080/00036846.2018.1537476",
+          "title": "Stunting and academic achievement among Vietnamese children: new evidence from the young lives survey",
+          "date": "2018-10-25",
+          "url": "https://doi.org/10.1080/00036846.2018.1537476"
+        },
+        {
+          "identifier": "doi:10.1017/s0021932017000608",
+          "title": "THE DYNAMIC INTER-RELATIONSHIP BETWEEN OBESITY AND SCHOOL PERFORMANCE: NEW EMPIRICAL EVIDENCE FROM AUSTRALIA",
+          "date": "2017-12-04",
+          "url": "https://doi.org/10.1017/s0021932017000608"
+        },
+        {
+          "identifier": "https://researchprofiles.canberra.edu.au/en/publications/provincial-divergence-and-sub-group-convergence-in-vietnams-gdp-p/",
+          "title": "Provincial divergence and sub-group convergence in Vietnam’s GDP per capita",
+          "date": "2018",
+          "url": "https://researchprofiles.canberra.edu.au/en/publications/provincial-divergence-and-sub-group-convergence-in-vietnams-gdp-p/"
+        }
+      ],
+      "verifiedAt": "2026-12-14T14:13:43.233Z",
+      "direct": false,
+      "notes": ""
+    },
+    {
+      "id": "rel-doctoral-advisor-vp-0135-vp-2134",
+      "type": "doctoral-advisor",
+      "sourceId": "vp-0135",
+      "targetId": "vp-2134",
+      "sources": [
+        "https://www.uml.edu/msb/faculty/phan-hieu.aspx",
+        "https://sites.google.com/site/hieuphanfinance/",
+        "https://sites.google.com/site/hieuphanfinance/cv",
+        "https://www.uml.edu/msb/programs/doctoral-program/recent-doctoral-students/nguyen-nam.aspx",
+        "https://webapps.utrgv.edu/aa/dm/#/user/namhoang.nguyen",
+        "https://scholarworks.utrgv.edu/fin_fac/1/"
+      ],
+      "evidence": "Hieu V. Phan lists Nam H. Nguyen under Dissertation Chair with his University of Texas Rio Grande Valley placement. Lowell confirms the 2017 finance PhD. Nguyen’s UTRGV CV names Lowell and the same degree year.",
+      "works": [],
+      "verifiedAt": "2026-12-14T15:44:13.532Z",
+      "direct": false,
+      "notes": ""
+    },
+    {
+      "id": "rel-coauthor-vp-0135-vp-2134",
+      "type": "coauthor",
+      "sourceId": "vp-0135",
+      "targetId": "vp-2134",
+      "sources": [
+        "https://www.uml.edu/msb/faculty/phan-hieu.aspx",
+        "https://sites.google.com/site/hieuphanfinance/",
+        "https://sites.google.com/site/hieuphanfinance/cv",
+        "https://www.uml.edu/msb/programs/doctoral-program/recent-doctoral-students/nguyen-nam.aspx",
+        "https://webapps.utrgv.edu/aa/dm/#/user/namhoang.nguyen",
+        "https://scholarworks.utrgv.edu/fin_fac/1/",
+        "https://sites.google.com/site/hieuphanfinance/research",
+        "https://api.crossref.org/works/10.1017/s002210902200031x",
+        "https://api.crossref.org/works/10.1016/j.jcorpfin.2022.102320",
+        "https://api.crossref.org/works/10.1016/j.irfa.2022.102450",
+        "https://api.crossref.org/works/10.1007/s10551-022-05136-8",
+        "https://api.crossref.org/works/10.1016/j.jcorpfin.2020.101765",
+        "https://api.crossref.org/works/10.1016/j.irfa.2020.101548",
+        "https://api.crossref.org/works/10.1016/j.jcorpfin.2020.101601",
+        "https://api.crossref.org/works/10.1016/j.jbusres.2018.10.001",
+        "https://api.crossref.org/works/10.1017/s0022109017000175"
+      ],
+      "evidence": "All nine titles appear in Phan’s research list and Nguyen’s UTRGV CV. Crossref credits Hieu V. Phan and Nam H. Nguyen on each. UTRGV’s repository links the debt contracting paper to Nguyen. The mergers paper with two Phans lists Hieu V. and Hung V. separately.",
+      "works": [
+        {
+          "identifier": "doi:10.1016/j.jcorpfin.2022.102320",
+          "title": "CEO tournament incentives and corporate debt contracting",
+          "date": "2023-02",
+          "url": "https://doi.org/10.1016/j.jcorpfin.2022.102320"
+        },
+        {
+          "identifier": "doi:10.1016/j.irfa.2022.102450",
+          "title": "CEO personality traits and debt contracting: Evidence from pilot CEOs",
+          "date": "2023-01",
+          "url": "https://doi.org/10.1016/j.irfa.2022.102450"
+        },
+        {
+          "identifier": "doi:10.1007/s10551-022-05136-8",
+          "title": "Political Corruption and Corporate Risk-Taking",
+          "date": "2022-05-14",
+          "url": "https://doi.org/10.1007/s10551-022-05136-8"
+        },
+        {
+          "identifier": "doi:10.1017/s002210902200031x",
+          "title": "Shareholder Litigation and Corporate Social Responsibility",
+          "date": "2022-04-08",
+          "url": "https://doi.org/10.1017/s002210902200031x"
+        },
+        {
+          "identifier": "doi:10.1016/j.jcorpfin.2020.101765",
+          "title": "Political corruption and mergers and acquisitions",
+          "date": "2020-12",
+          "url": "https://doi.org/10.1016/j.jcorpfin.2020.101765"
+        },
+        {
+          "identifier": "doi:10.1016/j.irfa.2020.101548",
+          "title": "Tournament-based incentives and mergers and acquisitions",
+          "date": "2020-10",
+          "url": "https://doi.org/10.1016/j.irfa.2020.101548"
+        },
+        {
+          "identifier": "doi:10.1016/j.jcorpfin.2020.101601",
+          "title": "Shareholder litigation rights and capital structure decisions",
+          "date": "2020-06",
+          "url": "https://doi.org/10.1016/j.jcorpfin.2020.101601"
+        },
+        {
+          "identifier": "doi:10.1016/j.jbusres.2018.10.001",
+          "title": "Policy uncertainty and firm cash holdings",
+          "date": "2019-02",
+          "url": "https://doi.org/10.1016/j.jbusres.2018.10.001"
+        },
+        {
+          "identifier": "doi:10.1017/s0022109017000175",
+          "title": "Policy Uncertainty and Mergers and Acquisitions",
+          "date": "2017-04",
+          "url": "https://doi.org/10.1017/s0022109017000175"
+        }
+      ],
+      "verifiedAt": "2026-12-14T15:44:13.532Z",
+      "direct": false,
+      "notes": ""
+    },
+    {
+      "id": "rel-coauthor-vp-0135-vp-4059",
+      "type": "coauthor",
+      "sourceId": "vp-0135",
+      "targetId": "vp-4059",
+      "sources": [
+        "https://www.uml.edu/msb/faculty/phan-hieu.aspx",
+        "https://sites.google.com/site/hieuphanfinance/research",
+        "https://www.pvamu.edu/business/about-us/faculty-and-staff/",
+        "https://www.pvamu.edu/research/post/new-research-on-economic-policy-sheds-light-on-how-companies-can-adapt-during-uncertain-times/",
+        "https://ideas.repec.org/a/kap/jbuset/v184y2023i1d10.1007_s10551-022-05136-8.html",
+        "https://api.crossref.org/works/10.1016/j.jcorpfin.2020.101671",
+        "https://api.crossref.org/works/10.1007/s10551-022-05136-8"
+      ],
+      "evidence": "Prairie View identifies Hinh D. Khieu and Hieu V. Phan of UMass Lowell on the trade credit article. The Journal of Business Ethics record places Hinh Khieu at Prairie View and Phan at Lowell on the separate risk-taking paper. Both appear on Phan’s publication list.",
+      "works": [
+        {
+          "identifier": "doi:10.1007/s10551-022-05136-8",
+          "title": "Political Corruption and Corporate Risk-Taking",
+          "date": "2022-05-14",
+          "url": "https://doi.org/10.1007/s10551-022-05136-8"
+        },
+        {
+          "identifier": "doi:10.1016/j.jcorpfin.2020.101671",
+          "title": "The influence of economic policy uncertainty on corporate trade credit and firm value",
+          "date": "2020-10",
+          "url": "https://doi.org/10.1016/j.jcorpfin.2020.101671"
+        }
+      ],
+      "verifiedAt": "2026-12-14T15:44:13.532Z",
+      "direct": false,
+      "notes": ""
+    },
+    {
+      "id": "rel-coauthor-vp-0138-vp-0140",
+      "type": "coauthor",
+      "sourceId": "vp-0138",
+      "targetId": "vp-0140",
+      "sources": [
+        "https://cob.mnsu.edu/about/faculty-and-staff/accounting-and-finance-staff/nguyen-nguyen/",
+        "https://www.unco.edu/employee-directory/thanh-dat-le/",
+        "https://cba.lmu.edu/faculty/newfaculty/",
+        "https://scholar.google.com/citations?user=G94Pd-UAAAAJ",
+        "https://scholar.google.com/citations?user=8e-nC_QAAAAJ",
+        "https://api.crossref.org/works/10.1111/acfi.70262",
+        "https://api.crossref.org/works/10.24135/afl.v15i1.1146"
+      ],
+      "evidence": "The political corruption article lists Nguyen Nguyen at Minnesota State Mankato and Julie Ngo at Loyola Marymount. Their ORCIDs match the published bank loan article. Ngo lists both on her institutional-email Scholar profile.",
+      "works": [
+        {
+          "identifier": "doi:10.24135/afl.v15i1.1146",
+          "title": "High Times, Lower Spreads: Marijuana Legalization and the Cost of Bank Loans",
+          "date": "2026-12-01",
+          "url": "https://doi.org/10.24135/afl.v15i1.1146"
+        },
+        {
+          "identifier": "doi:10.1111/acfi.70262",
+          "title": "Political Corruption and Financial Statement Disaggregation Decisions: The Role of Corporate Culture",
+          "date": "2026-07-11",
+          "url": "https://doi.org/10.1111/acfi.70262"
+        }
+      ],
+      "verifiedAt": "2026-12-14T15:44:13.532Z",
+      "direct": false,
+      "notes": ""
+    },
+    {
+      "id": "rel-coauthor-vp-0138-vp-0141",
+      "type": "coauthor",
+      "sourceId": "vp-0138",
+      "targetId": "vp-0141",
+      "sources": [
+        "https://cob.mnsu.edu/about/faculty-and-staff/accounting-and-finance-staff/nguyen-nguyen/",
+        "https://www.unco.edu/employee-directory/thanh-dat-le/",
+        "https://scholar.google.com/citations?user=8e-nC_QAAAAJ",
+        "https://api.crossref.org/works/10.1111/acfi.70262",
+        "https://api.crossref.org/works/10.1108/rbf-04-2024-0106",
+        "https://api.crossref.org/works/10.1108/ijmf-03-2023-0154",
+        "https://api.crossref.org/works/10.24135/afl.v15i1.1146"
+      ],
+      "evidence": "Mankato and Northern Colorado both list the corruption, budgeting and product quality articles. The published bank loan article shares the same Nguyen Nguyen and Thanh Dat Le ORCIDs as the corruption article and appears on Le’s publication list.",
+      "works": [
+        {
+          "identifier": "doi:10.24135/afl.v15i1.1146",
+          "title": "High Times, Lower Spreads: Marijuana Legalization and the Cost of Bank Loans",
+          "date": "2026-12-01",
+          "url": "https://doi.org/10.24135/afl.v15i1.1146"
+        },
+        {
+          "identifier": "doi:10.1111/acfi.70262",
+          "title": "Political Corruption and Financial Statement Disaggregation Decisions: The Role of Corporate Culture",
+          "date": "2026-07-11",
+          "url": "https://doi.org/10.1111/acfi.70262"
+        },
+        {
+          "identifier": "doi:10.1108/rbf-04-2024-0106",
+          "title": "Technology and happiness: the association between online budget planner and financial satisfaction",
+          "date": "2024-11-19",
+          "url": "https://doi.org/10.1108/rbf-04-2024-0106"
+        },
+        {
+          "identifier": "doi:10.1108/ijmf-03-2023-0154",
+          "title": "Institutional ownership stability and product quality failures",
+          "date": "2023-12-21",
+          "url": "https://doi.org/10.1108/ijmf-03-2023-0154"
+        }
+      ],
+      "verifiedAt": "2026-12-14T15:44:13.532Z",
+      "direct": false,
+      "notes": ""
+    },
+    {
+      "id": "rel-coauthor-vp-0140-vp-0141",
+      "type": "coauthor",
+      "sourceId": "vp-0140",
+      "targetId": "vp-0141",
+      "sources": [
+        "https://www.unco.edu/employee-directory/thanh-dat-le/",
+        "https://cba.lmu.edu/faculty/newfaculty/",
+        "https://scholar.google.com/citations?user=G94Pd-UAAAAJ",
+        "https://scholar.google.com/citations?user=8e-nC_QAAAAJ",
+        "https://api.crossref.org/works/10.1111/acfi.70262",
+        "https://api.crossref.org/works/10.1016/j.frl.2025.106938",
+        "https://api.crossref.org/works/10.1108/ijmf-10-2023-0546",
+        "https://api.crossref.org/works/10.24135/afl.v15i1.1146"
+      ],
+      "evidence": "Le and Ngo list all four papers on their university-email Scholar profiles. Northern Colorado lists three. The two three-author records share the same ORCIDs. The ESG article credits Julie T.D. Ngo with the same ORCID as Julie Ngo. Both profiles list that title despite a different identifier for Le.",
+      "works": [
+        {
+          "identifier": "doi:10.24135/afl.v15i1.1146",
+          "title": "High Times, Lower Spreads: Marijuana Legalization and the Cost of Bank Loans",
+          "date": "2026-12-01",
+          "url": "https://doi.org/10.24135/afl.v15i1.1146"
+        },
+        {
+          "identifier": "doi:10.1111/acfi.70262",
+          "title": "Political Corruption and Financial Statement Disaggregation Decisions: The Role of Corporate Culture",
+          "date": "2026-07-11",
+          "url": "https://doi.org/10.1111/acfi.70262"
+        },
+        {
+          "identifier": "doi:10.1016/j.frl.2025.106938",
+          "title": "Diversity and inclusion in the workplace and corporate innovation",
+          "date": "2025-04",
+          "url": "https://doi.org/10.1016/j.frl.2025.106938"
+        },
+        {
+          "identifier": "doi:10.1108/ijmf-10-2023-0546",
+          "title": "Linking executive pay to ESG goals: the role of board gender diversity",
+          "date": "2024-05-16",
+          "url": "https://doi.org/10.1108/ijmf-10-2023-0546"
+        }
+      ],
+      "verifiedAt": "2026-12-14T15:44:13.532Z",
+      "direct": false,
+      "notes": ""
+    },
+    {
+      "id": "rel-coauthor-vp-0141-vp-5321",
+      "type": "coauthor",
+      "sourceId": "vp-0141",
+      "targetId": "vp-5321",
+      "sources": [
+        "https://www.unco.edu/employee-directory/thanh-dat-le/",
+        "https://neoma-bs.fr/professeurs/trinh-tri",
+        "https://neoma-bs.com/professors/trinh-tri",
+        "https://api.crossref.org/works/10.1080/1351847x.2025.2513500",
+        "https://api.crossref.org/works/10.1016/j.frl.2022.103038"
+      ],
+      "evidence": "Northern Colorado and NEOMA list both the newspaper closures and distracted analysts papers. Crossref names Thanh Dat Le and Tri Trinh on each.",
+      "works": [
+        {
+          "identifier": "doi:10.1080/1351847x.2025.2513500",
+          "title": "Local newspaper closures and suppliers' investment efficiency",
+          "date": "2025-06-15",
+          "url": "https://doi.org/10.1080/1351847x.2025.2513500"
+        },
+        {
+          "identifier": "doi:10.1016/j.frl.2022.103038",
+          "title": "Distracted analysts and earnings management",
+          "date": "2022-10",
+          "url": "https://doi.org/10.1016/j.frl.2022.103038"
+        }
+      ],
+      "verifiedAt": "2026-12-14T15:44:13.532Z",
+      "direct": false,
+      "notes": ""
+    },
+    {
+      "id": "rel-coauthor-vp-1702-vp-4059",
+      "type": "coauthor",
+      "sourceId": "vp-1702",
+      "targetId": "vp-4059",
+      "sources": [
+        "https://business.ecu.edu/?p=13518",
+        "https://business.ecu.edu/wp-content/pv-uploads/sites/152/Thanh-Ngo-CV-July-2026.pdf",
+        "https://business.ecu.edu/finance-insurance-research/",
+        "https://www.pvamu.edu/business/about-us/faculty-and-staff/",
+        "https://www.pvamu.edu/research/post/new-research-on-economic-policy-sheds-light-on-how-companies-can-adapt-during-uncertain-times/",
+        "https://api.crossref.org/works/10.1016/j.jcorpfin.2020.101671",
+        "https://api.crossref.org/works/10.1080/00036846.2024.2393445"
+      ],
+      "evidence": "The Prairie View report identifies Hinh D. Khieu and Thanh N. Ngo at East Carolina on the first paper. The second article’s publisher metadata gives both affiliations. Ngo’s East Carolina CV includes both DOIs.",
+      "works": [
+        {
+          "identifier": "doi:10.1080/00036846.2024.2393445",
+          "title": "The impact of economic uncertainty on corporate trade credit policy: insights from the COVID-19 pandemic",
+          "date": "2024-08-26",
+          "url": "https://doi.org/10.1080/00036846.2024.2393445"
+        },
+        {
+          "identifier": "doi:10.1016/j.jcorpfin.2020.101671",
+          "title": "The influence of economic policy uncertainty on corporate trade credit and firm value",
+          "date": "2020-10",
+          "url": "https://doi.org/10.1016/j.jcorpfin.2020.101671"
+        }
+      ],
+      "verifiedAt": "2026-12-14T15:44:13.532Z",
       "direct": false,
       "notes": ""
     }

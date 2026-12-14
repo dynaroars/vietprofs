@@ -8,6 +8,7 @@ const cambridge = 'api.repository.cam.ac.uk';
 const western = 'uwo.scholaris.ca';
 const cornell = 'ecommons.cornell.edu';
 const griffith = 'research-repository.griffith.edu.au';
+const epfl = 'infoscience.epfl.ch';
 const otherAdvisor = 'dc.contributor.otheradvisor';
 const chair = 'dc.contributor.chair';
 const institutions = new Map([
@@ -117,6 +118,7 @@ function doctoralItem(host: string, metadata: Record<string, unknown>) {
   )
     return false;
   if (host === cornell) return true;
+  if (host === epfl) return kind[0] === 'thesis::doctoral thesis';
   // Both master's and doctoral records have type "Griffith thesis".
   if (host === griffith) {
     return (
@@ -277,8 +279,120 @@ export function checkDSpaceRecord({
     !object(json.metadata)
   )
     return 'missing, withdrawn or mismatched DSpace item';
-  const metadata = json.metadata;
-  if (!doctoralItem(match[1], metadata)) return 'missing or inconsistent doctoral degree';
+  return checkFields(match[1], json.metadata, graduate, quote, advisors, cover);
+}
+
+// Infoscience's citation summary can omit co-supervisors. The publication page
+// includes the full DSpace item and unrelated records in its transfer state.
+// Read only JSON, without running scripts or following links in the cache.
+function epflItems(html: string) {
+  const scripts = [
+    ...html.matchAll(
+      /<script id="dspace-angular-state" type="application\/json">([^<]*)<\/script>/g,
+    ),
+  ];
+  if (scripts.length !== 1) return [];
+  const escapes: Record<string, string> = { q: '"', s: "'", a: '&', l: '<', g: '>' };
+  let state: unknown;
+  try {
+    state = JSON.parse(scripts[0][1].replace(/&([qslag]);/g, (_, key: string) => escapes[key]));
+  } catch {
+    return [];
+  }
+  for (const key of ['NGRX_STATE', 'core', 'cache/object']) {
+    if (!object(state)) return [];
+    state = state[key];
+  }
+  if (!object(state)) return [];
+  return Object.values(state)
+    .filter(object)
+    .map((slot) => slot.data)
+    .filter(object);
+}
+
+export function checkEPFLRecord({
+  url,
+  responseUrl,
+  html,
+  graduate,
+  institution,
+  year,
+  quote,
+  advisors,
+}: Omit<RecordInput, 'json' | 'cover'> & { html: string; year?: number }): string | null {
+  const uuid =
+    /^https:\/\/infoscience\.epfl\.ch\/entities\/publication\/([a-f\d]{8}-(?:[a-f\d]{4}-){3}[a-f\d]{12})$/.exec(
+      responseUrl,
+    )?.[1];
+  const handle = /^https:\/\/infoscience\.epfl\.ch\/handle\/(20\.500\.14299\/\d+)$/.exec(url)?.[1];
+  if (
+    !uuid ||
+    (!handle && url !== responseUrl) ||
+    !/^(?:epfl|(?:ecole polytechnique federale de lausanne|swiss federal institute of technology lausanne)(?: epfl)?)$/.test(
+      fold(institution ?? ''),
+    )
+  )
+    return 'expected an EPFL Infoscience publication';
+  const matches = epflItems(html).filter(
+    (item) => item.uuid === uuid || item.id === uuid || (handle && item.handle === handle),
+  );
+  const item = matches[0];
+  if (
+    matches.length !== 1 ||
+    item.id !== uuid ||
+    item.uuid !== uuid ||
+    item.type !== 'item' ||
+    item.entityType !== 'Publication' ||
+    item.isArchived !== true ||
+    item.isWithdrawn !== false ||
+    item.isDiscoverable !== true ||
+    typeof item.handle !== 'string' ||
+    !/^20\.500\.14299\/\d+$/.test(item.handle) ||
+    (handle && item.handle !== handle) ||
+    !object(item.metadata)
+  )
+    return 'missing, ambiguous or mismatched EPFL item';
+  const metadata = item.metadata;
+  const single = (key: string) => {
+    const list = values(metadata, key);
+    return list?.length === 1 ? list[0] : undefined;
+  };
+  const number = single('epfl.thesis.number');
+  const issued = single('dc.date.issued');
+  if (
+    single('dspace.entity.type') !== 'Publication' ||
+    single('dc.publisher') !== 'EPFL' ||
+    single('dc.identifier.uri') !== `https://${epfl}/handle/${item.handle}` ||
+    !number ||
+    !/^\d+$/.test(number) ||
+    single('dc.identifier.doi') !== `10.5075/epfl-thesis-${number}` ||
+    !single('dc.title') ||
+    !single('dc.contributor.author') ||
+    !issued ||
+    !/^\d{4}$/.test(issued) ||
+    // The catalog date can precede or follow conferral. Never infer a degree year here.
+    (year !== undefined && Math.abs(Number(issued) - year) > 1)
+  )
+    return 'inconsistent EPFL thesis identifiers, author or date';
+  if (
+    !('dc.contributor.advisor' in metadata) ||
+    Object.keys(metadata).some(
+      (key) => key !== 'dc.contributor.advisor' && /advis[eo]r|supervis|chair|director/i.test(key),
+    )
+  )
+    return 'expected the complete EPFL advisor field';
+  return checkFields(epfl, metadata, graduate, quote, advisors);
+}
+
+function checkFields(
+  host: string,
+  metadata: Record<string, unknown>,
+  graduate: string,
+  quote: string,
+  advisors: string[],
+  cover?: string,
+): string | null {
+  if (!doctoralItem(host, metadata)) return 'missing or inconsistent doctoral degree';
   const authors = values(metadata, 'dc.contributor.author');
   const creators = values(metadata, 'dc.creator');
   if (!authors || !creators || authors.length + creators.length !== 1)
@@ -290,7 +404,7 @@ export function checkDSpaceRecord({
   // The Cornell Graduate School designates the special committee chair as
   // dissertation supervisor. Other committee members have no such designation.
   // https://gradschool.cornell.edu/academic-progress/degrees-fields/research-degree-requirements/nominating-your-special-committee/
-  if (match[1] === cornell) {
+  if (host === cornell) {
     if (
       keys.length ||
       values(metadata, chair)?.length !== 1 ||
@@ -299,11 +413,11 @@ export function checkDSpaceRecord({
       return 'expected one Cornell dissertation chair and no competing supervision fields';
     keys.push(chair);
   }
-  if ((match[1] === cambridge) !== keys.includes('cam.supervisor'))
+  if ((host === cambridge) !== keys.includes('cam.supervisor'))
     return 'wrong campus supervisor field';
-  const minnesota = match[1] === 'conservancy.umn.edu';
+  const minnesota = host === 'conservancy.umn.edu';
   if (keys.length !== (minnesota ? 0 : 1)) return 'missing or ambiguous thesis advisor field';
-  const griffithItem = match[1] === griffith;
+  const griffithItem = host === griffith;
   if (griffithItem && keys[0] !== 'dc.contributor.advisor')
     return 'missing Griffith primary advisor';
   // A numbered or secondary supervisor field must not silently disappear.
@@ -312,7 +426,7 @@ export function checkDSpaceRecord({
     Object.keys(metadata).some(
       (key) =>
         /(?:\.contributor\.|^cam\.|^gro\.thesis\.).*(?:supervisor|advis[eo]r)/i.test(key) &&
-        !(match[1] === cambridge && key === 'cam.supervisor.orcid') &&
+        !(host === cambridge && key === 'cam.supervisor.orcid') &&
         !(griffithItem && key === otherAdvisor) &&
         key !== keys[0] &&
         key !== 'dc.contributor.supervisoremail',
@@ -333,7 +447,7 @@ export function checkDSpaceRecord({
   if (fields.length !== advisors.length) return 'missing or incomplete thesis advisor list';
   // A separate Cambridge identifier field sometimes repeats a subset of
   // the supervisors. It must never introduce a name omitted from the list.
-  if (match[1] === cambridge) {
+  if (host === cambridge) {
     const identifiers = values(metadata, 'cam.supervisor.orcid');
     if (
       !identifiers ||
@@ -346,7 +460,7 @@ export function checkDSpaceRecord({
   }
   // Some Iowa State records put the whole program of study committee under
   // dc.contributor.advisor. The title page identifies the major professors.
-  if (match[1] === 'dr.lib.iastate.edu' && fields.length > 1)
+  if (host === 'dr.lib.iastate.edu' && fields.length > 1)
     return 'check the Iowa State title page for major professors';
   // Compare every original metadata label and value. No free-text fallback
   // to an abstract, committee member, related item or acknowledgement.

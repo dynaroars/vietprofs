@@ -24,7 +24,7 @@ function fixture(t: TestContext) {
       cwd,
       stdio: 'pipe',
     });
-  return { run, file, ledger, roster };
+  return { run, file, ledger, roster, cwd };
 }
 
 test('portrait sync repairs absent batch numbers and preserves attempts across repeated runs', (t) => {
@@ -92,4 +92,32 @@ test('portrait sync does not overwrite unreadable queue or provenance JSON', (t)
   assert.throws(() => run('--sync'), /SyntaxError/);
   assert.equal(readFileSync(ledger, 'utf8'), '{');
   assert.equal(readFileSync(file, 'utf8'), '[]');
+});
+
+test('review excludes old tracking links without changing the evidence ledger', (t) => {
+  const { file, ledger, roster, cwd } = fixture(t);
+  const records = [
+    { id: 'vp-1001', imageUrl: 'https://dx.mountain.com/spx?plh=/people/linh-tran' },
+    { id: 'vp-1002', imageUrl: 'https://example.edu/images/linh-tran.jpg' },
+  ];
+  const entries = Object.fromEntries(
+    records.map(({ id, imageUrl }) => [
+      id,
+      { outcome: 'needs_review', imageUrl, retrievedAt: '2026-01-01' },
+    ]),
+  );
+  const source = JSON.stringify({ version: 1, entries });
+  writeFileSync(ledger, source);
+  writeFileSync(roster, JSON.stringify(records.map(({ id }) => ({ id }))));
+  writeFileSync(file, '[]');
+  const reviewed = execFileSync(
+    process.execPath,
+    [resolve('scripts/fetch-portraits.ts'), '--review'],
+    {
+      cwd,
+      encoding: 'utf8',
+    },
+  );
+  assert.deepEqual(JSON.parse(reviewed), [records[1]]);
+  assert.equal(readFileSync(ledger, 'utf8'), source);
 });
