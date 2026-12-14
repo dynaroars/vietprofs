@@ -401,10 +401,20 @@
     },
     "vp-1230": {
       "name": "Toi Van Vo",
-      "outcome": "not_found",
-      "identitySignals": [],
-      "retrievedAt": "2026-10-14T12:04:11.861Z",
-      "note": "no identity-verified candidate exposed by inspected pages"
+      "outcome": "found",
+      "pageUrl": "https://healthinfo.uit.edu.vn/speakers",
+      "imageUrl": "https://healthinfo.uit.edu.vn/public/img/giao-su-vo-van-toi.jpg",
+      "sourceType": "authoritative_academic",
+      "confidence": "HIGH",
+      "identitySignals": [
+        "name",
+        "institution",
+        "department",
+        "doctoral institution",
+        "career"
+      ],
+      "retrievedAt": "2026-12-14T15:08:21.631Z",
+      "note": "Visually reviewed. The university’s conference site labels the photograph Prof. Vo Van Toi, PhD. His speaker biography confirms the EPFL doctorate, Harvard–MIT training and Tufts biomedical engineering career."
     },
     "vp-1357": {
       "name": "Thuy Doan",

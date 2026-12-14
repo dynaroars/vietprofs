@@ -16506,7 +16506,34 @@
     "phdInstitution": "École Polytechnique Fédérale de Lausanne",
     "portrait": "portraits/545-minh-quang-tran-ecole-polytechnique-federale-de-lausanne.webp",
     "portraitSource": "https://people.epfl.ch/minhquang.tran/photo",
-    "websiteUrl": "https://spc.epfl.ch/"
+    "websiteUrl": "https://spc.epfl.ch/",
+    "phdAdvisors": [
+      "Erich S. Weibel"
+    ],
+    "rank": "Professor",
+    "honors": [
+      {
+        "name": "Member of Academia Europaea",
+        "year": 2011,
+        "category": "academy",
+        "organization": "Academia Europaea",
+        "source": "https://www.ae-info.org/ae/Member/Tran_Minh_Quang"
+      },
+      {
+        "name": "Member of the Swiss Academy of Engineering Sciences",
+        "year": 2005,
+        "category": "academy",
+        "organization": "Swiss Academy of Engineering Sciences",
+        "source": "https://www.ae-info.org/ae/Member/Tran_Minh_Quang"
+      },
+      {
+        "name": "Fellow of the Institute of Physics",
+        "year": 2004,
+        "category": "fellow",
+        "organization": "Institute of Physics",
+        "source": "https://www.ae-info.org/ae/Member/Tran_Minh_Quang"
+      }
+    ]
   },
   {
     "id": "vp-0529",
@@ -34201,7 +34228,7 @@
     "id": "vp-1230",
     "name": "Toi Van Vo",
     "vietnameseName": "Võ Văn Tới",
-    "profileUrl": "https://engineering.tufts.edu/bme",
+    "profileUrl": "https://dl.tufts.edu/downloads/r207v3411?filename=6q1830809.pdf#page=9",
     "university": "Tufts University",
     "city": "Medford",
     "state": "Massachusetts",
@@ -34218,7 +34245,13 @@
     "phdInstitution": "Swiss Federal Institute of Technology Lausanne",
     "phdYear": 1983,
     "undergradInstitution": "Swiss Federal Institute of Technology Lausanne",
-    "undergradYear": 1978
+    "undergradYear": 1978,
+    "phdAdvisors": [
+      "Christof Walter Burckhardt"
+    ],
+    "postdocInstitution": "Harvard University; Massachusetts Institute of Technology",
+    "portrait": "portraits/vp-1230-toi-van-vo.webp",
+    "portraitSource": "https://healthinfo.uit.edu.vn/public/img/giao-su-vo-van-toi.jpg"
   },
   {
     "id": "vp-1231",
@@ -50026,7 +50059,11 @@
     "phdYear": 2024,
     "undergradInstitution": "École polytechnique fédérale de Lausanne",
     "undergradYear": 2017,
-    "msInstitution": "École polytechnique fédérale de Lausanne"
+    "msInstitution": "École polytechnique fédérale de Lausanne",
+    "phdAdvisors": [
+      "Andreas Züttel"
+    ],
+    "linkedinUrl": "https://www.linkedin.com/in/thi-ha-my-pham-638271bb/"
   },
   {
     "id": "vp-1941",
@@ -64904,9 +64941,30 @@
     ],
     "phdInstitution": "École Polytechnique Fédérale de Lausanne",
     "phdYear": 2017,
-    "postdocInstitution": "University of California, San Diego",
+    "postdocInstitution": "University of California, San Diego; University of Rochester",
     "portrait": "portraits/vp-2618-thang-pham-xidian-university.webp",
-    "portraitSource": "https://imis.xidian.edu.cn/__local/D/3E/FB/8FEF73C0B810822E2E6647DFE14_0F33C098_AF80.jpg"
+    "portraitSource": "https://imis.xidian.edu.cn/__local/D/3E/FB/8FEF73C0B810822E2E6647DFE14_0F33C098_AF80.jpg",
+    "phdAdvisors": [
+      "János Pach"
+    ],
+    "undergradInstitution": "VNU University of Science, Hanoi",
+    "websiteUrl": "https://sites.google.com/view/phamthang",
+    "honors": [
+      {
+        "name": "Distinguished Professor",
+        "year": 2026,
+        "category": "distinguished_professorship",
+        "organization": "Xidian University",
+        "source": "https://imis.xidian.edu.cn/info/1017/1932.htm"
+      },
+      {
+        "name": "Scientific Prize of the Institute of Mathematics",
+        "year": 2023,
+        "category": "career_award",
+        "organization": "Vietnam Academy of Science and Technology",
+        "source": "https://sites.google.com/view/phamthang/awards-grants-and-students"
+      }
+    ]
   },
   {
     "id": "vp-2619",
@@ -81500,7 +81558,11 @@
     "city": "Adelaide",
     "state": "South Australia",
     "portrait": "portraits/vp-3358-hung-nguyen.webp",
-    "portraitSource": "https://researchers.adelaide.edu.au/sites/default/files/styles/profile_large/public/profile-images/2933.jpeg?itok=Li67VaEl"
+    "portraitSource": "https://researchers.adelaide.edu.au/sites/default/files/styles/profile_large/public/profile-images/2933.jpeg?itok=Li67VaEl",
+    "phdAdvisors": [
+      "Patrick Thiran"
+    ],
+    "linkedinUrl": "https://www.linkedin.com/in/hung-nguyen-4a5ba752/"
   },
   {
     "id": "vp-3359",
@@ -92731,7 +92793,11 @@
     "msInstitution": "École Polytechnique Fédérale de Lausanne",
     "postdocInstitution": "École Polytechnique Fédérale de Lausanne",
     "portrait": "portraits/vp-3868-thanh-phong-le.webp",
-    "portraitSource": "https://cibm.ch/wp-content/uploads/thanh.jpg"
+    "portraitSource": "https://cibm.ch/wp-content/uploads/thanh.jpg",
+    "phdAdvisors": [
+      "Rolf Gruetter",
+      "Jean-Noël Hyacinthe"
+    ]
   },
   {
     "id": "vp-3869",
@@ -116302,12 +116368,16 @@
       "Time-resolved Spectroscopy",
       "Synchrotron Radiation"
     ],
-    "profileUrl": "https://portal.research.lu.se/en/persons/thai-pham/",
+    "profileUrl": "https://www.lunduniversity.lu.se/lucat/user/c9209dc783a97bbb387b59d5fdbed677",
     "phdInstitution": "Swiss Federal Institute of Technology Lausanne",
     "phdYear": 2010,
     "undergradInstitution": "VNU University of Science, Hanoi",
     "undergradYear": 2001,
-    "msInstitution": "Chungbuk National University"
+    "msInstitution": "Chungbuk National University",
+    "phdAdvisors": [
+      "Majed Chergui",
+      "Christian Bressler"
+    ]
   },
   {
     "id": "vp-5069",
