@@ -4,6 +4,12 @@ import { nameTokens, namesMatch } from '../../src/identity.ts';
 import { stripDiacritics } from '../../src/utils.ts';
 import { stripHtml } from './utils.ts';
 
+export function isMinnesotaTwinCities(institution?: string) {
+  return (
+    institution !== undefined && /^University of Minnesota(?:,? Twin Cities)?$/.test(institution)
+  );
+}
+
 interface RegisterInput {
   url: string;
   responseUrl: string;
@@ -41,7 +47,7 @@ export function checkMinnesotaRegister({
   if (
     !/^https:\/\/apps\.grad\.umn\.edu\/programs\/doctoral_register\.aspx\?p=\d{7}$/.test(url) ||
     url !== responseUrl ||
-    institution !== 'University of Minnesota'
+    !isMinnesotaTwinCities(institution)
   )
     return 'expected the doctoral institution’s program register';
   const document = html.replace(

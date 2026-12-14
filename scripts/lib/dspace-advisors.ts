@@ -2,6 +2,7 @@
 // Verify a single archived item on the awarding institution's repository.
 import { nameTokens, namesMatch } from '../../src/identity.ts';
 import { stripDiacritics } from '../../src/utils.ts';
+import { isMinnesotaTwinCities } from './minnesota-register.ts';
 
 const institutions = new Map([
   ['conservancy.umn.edu', 'University of Minnesota'],
@@ -190,7 +191,13 @@ export function checkDSpaceRecord({
     /^https:\/\/([a-z0-9.-]+)\/server\/api\/core\/items\/([a-f\d]{8}-(?:[a-f\d]{4}-){3}[a-f\d]{12})$/.exec(
       url,
     );
-  if (!match || url !== responseUrl || !institution || institutions.get(match[1]) !== institution)
+  if (
+    !match ||
+    url !== responseUrl ||
+    !institution ||
+    (institutions.get(match[1]) !== institution &&
+      !(match[1] === 'conservancy.umn.edu' && isMinnesotaTwinCities(institution)))
+  )
     return 'expected a single DSpace item at the doctoral institution';
   if (
     !object(json) ||

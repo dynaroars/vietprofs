@@ -180,7 +180,7 @@ async function checkSource(
       input: buf,
       maxBuffer: 64 << 20,
     }).toString();
-    return checkAdvisorPassage(page, quote, advisors);
+    return checkAdvisorPassage(page, quote, advisors, entry.phdInstitution);
   }
   const html = buf
     .toString('utf8')
@@ -191,7 +191,7 @@ async function checkSource(
       : Number(digits);
     return code <= 0x10ffff ? String.fromCodePoint(code) : ' ';
   });
-  return checkAdvisorPassage(page, quote, advisors);
+  return checkAdvisorPassage(page, quote, advisors, entry.phdInstitution);
 }
 
 async function check(r: Result, entry: RosterEntry): Promise<string | null> {

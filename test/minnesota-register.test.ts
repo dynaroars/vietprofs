@@ -48,6 +48,10 @@ const verify = (changes: Partial<typeof record>) =>
   checkMinnesotaRegister({ ...record, ...changes });
 test('Minnesota register binds one complete row to the institution, degree, graduate and date', () => {
   assert.equal(verify({}), null);
+  assert.equal(verify({ institution: 'University of Minnesota Twin Cities' }), null);
+  assert.equal(verify({ institution: 'University of Minnesota, Twin Cities' }), null);
+  assert.ok(verify({ institution: 'University of Minnesota Duluth' }));
+  assert.ok(verify({ institution: 'Minnesota State University' }));
   for (const changes of [
     { institution: 'Another university' },
     { responseUrl: `${url}&page=2` },

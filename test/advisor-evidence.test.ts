@@ -392,3 +392,24 @@ test('separate CV blocks each need their own complete doctoral role in source or
   assert.equal(checkAdvisorPassage(labels.join('\n'), labels, names), null);
   assert.ok(checkAdvisorPassage(page, labels, names));
 });
+
+test('Georgia Tech dissertation chairs require a bounded doctoral CV field', () => {
+  const school = 'Georgia Institute of Technology';
+  const quote = `Ph.D. Student, Operations | ${school}, Atlanta GA Dissertation Chairs: Ana Jones, An Le; Committee:`;
+  const page = `${quote} Bao Vu, J. Lin`;
+  const pair = ['Ana Jones', 'An Le'];
+  assert.equal(checkAdvisorPassage(page, quote, pair, school), null);
+  assert.ok(checkAdvisorPassage(page, quote, pair, 'Another University'));
+  assert.ok(checkAdvisorPassage(page, quote, ['Ana Jones'], school));
+  assert.ok(checkAdvisorPassage(page, quote, ['An Le', 'Ana Jones'], school));
+  assert.ok(checkAdvisorPassage(page, quote, ['Ana Jones', 'Bao Vu'], school));
+  assert.ok(checkAdvisorPassage(page, quote.split(';')[0], pair, school));
+  assert.ok(checkAdvisorPassage(page, quote.replace(', An Le', ''), ['Ana Jones'], school));
+  for (const invalid of [
+    quote.replace('Ph.D.', 'M.S.'),
+    quote.replace('Dissertation Chairs', 'Committee Chairs'),
+    quote.replace(school, 'Example University'),
+    quote.replace('Chairs:', 'Chair:'),
+  ])
+    assert.ok(checkAdvisorPassage(invalid, invalid, pair, school));
+});

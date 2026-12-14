@@ -80,11 +80,37 @@ export function checkAdvisorPassage(
   page: string,
   quote: string | string[],
   advisors: string[],
+  institution?: string,
 ): string | null {
   if (!advisors.length || new Set(advisors.map(normalized)).size !== advisors.length)
     return 'missing or duplicate advisor';
   if (Array.isArray(quote)) return checkAdvisorBlocks(page, quote, advisors);
   const passage = normalized(quote);
+  // Georgia Tech specifies that the thesis advisor chairs the advisory
+  // committee. Require the CV to distinguish doctoral chairs from members.
+  // A department chair or generic committee chair cannot establish this role.
+  if (/\bdissertation chairs?\b/.test(passage) && !cue.test(passage)) {
+    const text = quote.trim().replace(/\s+/g, ' ');
+    const role =
+      /^Ph\.?\s?D\.? [^;:]{0,160}Georgia Institute of Technology(?:, Atlanta GA)? Dissertation (Chairs?): ([^;:]+); Committee:$/i.exec(
+        text,
+      );
+    if (
+      !role ||
+      institution !== 'Georgia Institute of Technology' ||
+      !page.replace(/\s+/g, ' ').includes(text)
+    )
+      return 'unverified doctoral chair';
+    const names = role[2].split(/, | and /).map(normalized);
+    const plural = role[1].toLowerCase() === 'chairs';
+    if (
+      names.length !== advisors.length ||
+      plural !== names.length > 1 ||
+      names.some((n, i) => !n.includes(' ') || n !== normalized(advisors[i]))
+    )
+      return 'different dissertation chairs';
+    return null;
+  }
   // In some university catalogs the English field is "Promoter". Require
   // the author/role fields and a doctoral record. The word also occurs in titles.
   const promoter = /^author (?:[\p{L}\p{N}]+ ){1,12}promoters? (.+)$/u.exec(passage);
