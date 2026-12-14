@@ -51,10 +51,19 @@
     },
     "vp-0120": {
       "name": "Hoang-Vu Phan",
-      "outcome": "not_found",
-      "identitySignals": [],
-      "retrievedAt": "2026-09-15T04:05:23.078Z",
-      "note": "no identity-verified candidate exposed by inspected pages"
+      "outcome": "found",
+      "pageUrl": "https://www.unr.edu/me/people/hoang-vu-phan",
+      "imageUrl": "https://www.unr.edu/main/images/colleges-schools/engineering/me/profile/hoang-vu.jpg",
+      "sourceType": "official_faculty",
+      "confidence": "HIGH",
+      "identitySignals": [
+        "name",
+        "institution",
+        "named image",
+        "archive byte match"
+      ],
+      "retrievedAt": "2026-12-14T16:16:00.000Z",
+      "note": "The University of Nevada, Reno card labels the headshot Hoang-Vu Phan. The earlier wrong image was replaced in 0b02f4a5. WebP quality 75 reproduces the archive byte for byte."
     },
     "vp-0235": {
       "name": "H. Lan Thao Lam",
@@ -870,18 +879,16 @@
       "name": "Huong Vu",
       "outcome": "found",
       "pageUrl": "https://www.umu.se/en/staff/huong-vu/",
-      "imageUrl": "https://www.umu.se/contentassets/3a122b5d65914165a5359f59b3c56a8b/Profilbild.PNG?v=484215327&width=185&quality=90",
+      "imageUrl": "https://www.umu.se/contentassets/a7db55ce21de45eba6a5988d13f6e93a/Profilbild.PNG",
       "sourceType": "official_faculty",
-      "confidence": "MEDIUM",
+      "confidence": "HIGH",
       "identitySignals": [
         "name",
         "institution",
-        "department",
-        "rank",
-        "stored_roster_url"
+        "named image"
       ],
-      "retrievedAt": "2026-10-14T13:13:13.333Z",
-      "note": "MEDIUM candidate stored after visual review"
+      "retrievedAt": "2026-12-14T16:16:03.000Z",
+      "note": "The Umeå card labels the asset Staff photo Huong Vu. The archived WebP is the smaller version. The previous content URL returned 404."
     },
     "vp-1051": {
       "name": "Khoa Hoang",
@@ -2900,15 +2907,19 @@
     },
     "vp-1497": {
       "name": "Tess Do",
-      "outcome": "not_found",
+      "outcome": "found",
+      "pageUrl": "https://arts.unimelb.edu.au/school-of-languages-and-linguistics/our-people/french-studies",
+      "imageUrl": "https://pictures.staff.unimelb.edu.au/squiz/index_eis.php?cid=0YjVBCBS4Hba9ajl3Q1Zn5H3KIS6fXGougN44znmRyE%3D&h=RNrL2NuxCUcr4dfds4%2BHiux8uPDyEze%2BWKkBaIwxNLYsGaQ9sIFzKDML1Ztfu%2FjW",
+      "sourceType": "official_faculty",
+      "confidence": "MEDIUM",
       "identitySignals": [
         "name",
         "institution",
-        "department",
-        "stored_roster_url"
+        "original commit",
+        "archive byte match"
       ],
-      "retrievedAt": "2026-09-15T05:00:00.000Z",
-      "note": "Melbourne expert page exposed no verified individual portrait."
+      "retrievedAt": "2026-12-14T16:16:04.000Z",
+      "note": "The original faculty entry and source were recorded together in cdb727b5. The indexed French Studies directory lists Tess Do. The live profile challenge prevented a fresh card check. WebP quality 86 reproduces the archive byte for byte."
     },
     "vp-1528": {
       "name": "Binh P. Nguyen",
@@ -2929,18 +2940,16 @@
       "name": "Bon Trinh",
       "outcome": "found",
       "pageUrl": "https://med.virginia.edu/pathology/contact/bon-trinh-ph-d/",
-      "imageUrl": "https://med.virginia.edu/pathology/wp-content/uploads/sites/290/2022/10/Trinh.jpg",
+      "imageUrl": "https://media.ffycdn.net/us/uva-health/psCi99dYBanGuPE7jj7T.jpg",
       "sourceType": "official_faculty",
-      "confidence": "MEDIUM",
+      "confidence": "HIGH",
       "identitySignals": [
         "name",
         "institution",
-        "department",
-        "rank",
-        "stored_roster_url"
+        "named image"
       ],
-      "retrievedAt": "2026-09-22T14:21:09.839Z",
-      "note": "manually reviewed and confirmed correct single-person portrait from official/identity-resolved page"
+      "retrievedAt": "2026-12-14T16:16:09.000Z",
+      "note": "The Virginia pathology page labels this image Bon Trinh, Ph.D. The previous WordPress source returned 404."
     },
     "vp-1530": {
       "name": "Hieu Trung Nguyen",
@@ -3045,27 +3054,34 @@
     },
     "vp-1568": {
       "name": "Hung Cao",
-      "outcome": "not_found",
+      "outcome": "found",
+      "pageUrl": "https://www.nwmissouri.edu/business/directory/cao.htm",
+      "imageUrl": "https://www.nwmissouri.edu/business/images/people/Hung-Cao.jpg",
+      "sourceType": "official_faculty",
+      "confidence": "HIGH",
       "identitySignals": [
         "name",
         "institution",
-        "department",
-        "stored_roster_url"
+        "named image"
       ],
-      "retrievedAt": "2026-09-15T05:00:00.000Z",
-      "note": "Charlotte finance URL returned 404; no alternative portrait verified."
+      "retrievedAt": "2026-12-14T16:16:11.000Z",
+      "note": "The Northwest Missouri State business directory labels the photo Dr. Hung Cao. It supersedes an unsuccessful search at Charlotte."
     },
     "vp-0840": {
       "name": "Van-Dinh Nguyen",
-      "outcome": "not_found",
+      "outcome": "found",
+      "pageUrl": "https://www.tcd.ie/scss/people/academic-staff/nguyenva/",
+      "imageUrl": "https://pxl-tcdie.terminalfour.net/fit-in/320x320/filters:no_upscale()/filters:format(webp)/filters:quality(100)/prod01/channel_3/media/tcd/scss/headshots/van---Edited.png",
+      "sourceType": "official_faculty",
+      "confidence": "HIGH",
       "identitySignals": [
         "name",
         "institution",
-        "department",
-        "stored_roster_url"
+        "named image",
+        "archive byte match"
       ],
-      "retrievedAt": "2026-09-16T23:56:10.000Z",
-      "note": "Stored asset was a default silhouette, not a human portrait; removed during non-human image audit."
+      "retrievedAt": "2026-12-14T16:16:00.000Z",
+      "note": "The Trinity computing page labels the image Dr. Van-Dinh Nguyen. The two CDN hostnames share the same filename and path. The current file was restored in 308be215. WebP quality 82 reproduces the archive byte for byte."
     },
     "vp-1293": {
       "name": "Quan M. Bui",
@@ -3174,24 +3190,33 @@
       "name": "Hang HB Nguyen",
       "outcome": "found",
       "pageUrl": "https://www.uef.fi/en/unit/uef-law-school",
-      "imageUrl": "https://www.uef.fi/sites/default/files/styles/contact_card_thumbnail/public/uef_connect_person_photos/77859403865d685084dc358ba394a4d5_profile_file.jpg?h=2a479378&amp;itok=YA9H2cq_",
+      "imageUrl": "https://www.uef.fi/sites/default/files/styles/contact_card_thumbnail/public/uef_connect_person_photos/77859403865d685084dc358ba394a4d5_profile_file.jpg?h=2a479378&itok=YA9H2cq_",
       "sourceType": "official_faculty",
-      "confidence": "MEDIUM",
+      "confidence": "HIGH",
       "identitySignals": [
         "name",
         "institution",
-        "department",
-        "stored_roster_url"
+        "named image",
+        "archive byte match"
       ],
-      "retrievedAt": "2026-09-22T14:17:03.437Z",
-      "note": "manually reviewed and confirmed correct single-person portrait from official/identity-resolved page"
+      "retrievedAt": "2026-12-14T16:16:12.000Z",
+      "note": "The UEF Law School staff card labels the photo Hang Nguyen. The source query now has the HTML ampersand decoded. WebP quality 86 reproduces the archive byte for byte."
     },
     "vp-1635": {
       "name": "Dong Nghi Pham",
-      "outcome": "not_found",
-      "identitySignals": [],
-      "retrievedAt": "2026-09-22T14:17:24.347Z",
-      "note": "no identity-verified candidate exposed by inspected pages"
+      "outcome": "found",
+      "pageUrl": "https://dobetter.esade.edu/en/author/dong-nghi-pham",
+      "imageUrl": "https://dobetter.esade.edu/sites/default/files/author/2025-02/dong-nghi-pham.jpg",
+      "sourceType": "official_faculty",
+      "confidence": "HIGH",
+      "identitySignals": [
+        "name",
+        "institution",
+        "image on named page",
+        "archive byte match"
+      ],
+      "retrievedAt": "2026-12-14T16:16:13.000Z",
+      "note": "The Esade Do Better author page names Dong Nghi Pham and embeds the file dong-nghi-pham.jpg. The separate research portal returned 403. WebP quality 86 reproduces the archive byte for byte."
     },
     "vp-1637": {
       "name": "Katie Nguyen",
@@ -3396,11 +3421,20 @@
       "retrievedAt": "2026-09-22T14:15:38.589Z"
     },
     "vp-1469": {
-      "name": "Kim Oanh Nguyen",
-      "outcome": "not_found",
-      "identitySignals": [],
-      "retrievedAt": "2026-09-26T04:26:18.591Z",
-      "note": "no identity-verified candidate exposed by inspected pages"
+      "name": "Kim-Oanh Thi Nguyen",
+      "outcome": "found",
+      "pageUrl": "https://ait.ac.th/people/prof-nguyen-thi-kim-oanh/",
+      "imageUrl": "https://ait.ac.th/wp-content/uploads/2022/05/DSC_0032-e1551323597684-683x1024-1-Edited-e1759290737534.jpg",
+      "sourceType": "official_faculty",
+      "confidence": "MEDIUM",
+      "identitySignals": [
+        "name",
+        "institution",
+        "original commit",
+        "archive byte match"
+      ],
+      "retrievedAt": "2026-12-14T16:16:04.000Z",
+      "note": "The original AIT profile and source were recorded together in aa6b814b. The indexed faculty biography names Nguyen Thi Kim Oanh in environmental engineering. The live profile challenge prevented a fresh card check. WebP quality 86 reproduces the archive byte for byte."
     },
     "vp-1589": {
       "name": "Quang D. Nguyen",
@@ -3478,10 +3512,19 @@
     },
     "vp-1619": {
       "name": "Hoang Nguyen",
-      "outcome": "not_found",
-      "identitySignals": [],
-      "retrievedAt": "2026-09-22T14:16:11.662Z",
-      "note": "no identity-verified candidate exposed by inspected pages"
+      "outcome": "found",
+      "pageUrl": "https://liu.se/en/employee/hoang65",
+      "imageUrl": "https://liu.se/-/media/employeeimages/65/employee_image_hoang65.png?as=1&w=300&h=300&cr=1&crw=300&crh=300&bc=%23ffffff",
+      "sourceType": "official_faculty",
+      "confidence": "HIGH",
+      "identitySignals": [
+        "name",
+        "institution",
+        "named image",
+        "archive byte match"
+      ],
+      "retrievedAt": "2026-12-14T16:16:12.000Z",
+      "note": "The Linköping employee page labels this file Photo of Hoang Nguyen. The profile and image refer to the same employee identifier. WebP quality 86 reproduces the archive byte for byte."
     },
     "vp-1620": {
       "name": "Sanh Van Nguyen",
@@ -3574,11 +3617,19 @@
       "note": "no identity-verified candidate exposed by inspected pages"
     },
     "vp-0638": {
-      "name": "Phuong Nguyen",
-      "outcome": "not_found",
-      "identitySignals": [],
-      "retrievedAt": "2026-09-26T04:27:06.113Z",
-      "note": "no identity-verified candidate exposed by inspected pages"
+      "name": "Phuong H. Nguyen",
+      "outcome": "found",
+      "pageUrl": "https://research.tue.nl/p/en/persons/phuong-h-nguyen",
+      "imageUrl": "https://research.tue.nl/p/file/images/scze5rqmr9f2-alv68brwwfygagnywx7zs.2e16d0ba.fill-228x228.jpg",
+      "sourceType": "official_faculty",
+      "confidence": "MEDIUM",
+      "identitySignals": [
+        "name",
+        "institution",
+        "named image"
+      ],
+      "retrievedAt": "2026-12-14T16:16:00.000Z",
+      "note": "The TU/e electrical engineering profile labels the current square crop Phuong H. Nguyen. c2b6c44a records the move to this URL. The archived portrait has the taller framing."
     },
     "vp-1629": {
       "name": "Émilie Tran",
@@ -5388,16 +5439,16 @@
       "name": "Thi Ngoc Nhu Phan",
       "outcome": "found",
       "pageUrl": "https://www.gu.se/om-universitetet/hitta-person/thingocnhuphan",
-      "imageUrl": "https://www.gu.se/sites/default/files/styles/33_10_13_small_1x/public/pop_assets/159acd0b-0b7d-4e3c-aa54-78b45577973e-photo.jpg?h=b1af0b0c&itok=babCBdB5",
+      "imageUrl": "https://www.gu.se/sites/default/files/pop_assets/159acd0b-0b7d-4e3c-aa54-78b45577973e-photo.jpg",
       "sourceType": "official_faculty",
       "confidence": "HIGH",
       "identitySignals": [
-        "exact_name",
-        "same_institution",
-        "stored_roster_url"
+        "name",
+        "institution",
+        "named image"
       ],
-      "retrievedAt": "2026-10-13T02:17:17.112Z",
-      "note": "manually verified during owner-session audit"
+      "retrievedAt": "2026-12-14T16:16:17.000Z",
+      "note": "Gothenburg labels the image Thi Ngoc Nhu Phan. The full-size source and staff card share the same media identifier. The link repair is recorded in 2c72a720."
     },
     "vp-1968": {
       "name": "Khoa Nguyen - University of Wollongong",
@@ -8968,17 +9019,17 @@
       "name": "Phi Nguyen",
       "outcome": "found",
       "pageUrl": "https://mscs.uic.edu/profiles/pknguyen/",
-      "imageUrl": "https://mscs.uic.edu/wp-content/uploads/sites/247/2026/09/pknguyen_redsized_20260112_205404-157x180.",
+      "imageUrl": "https://mscs.uic.edu/wp-content/uploads/sites/247/2026/09/pknguyen_redsized_20260112_205404",
       "sourceType": "official_faculty",
-      "confidence": "MEDIUM",
+      "confidence": "HIGH",
       "identitySignals": [
         "name",
         "institution",
-        "rank",
-        "stored_roster_url"
+        "named image",
+        "archive byte match"
       ],
-      "retrievedAt": "2026-10-26T11:10:10.976Z",
-      "note": "MEDIUM candidate stored after visual review"
+      "retrievedAt": "2026-12-14T16:16:16.000Z",
+      "note": "UIC labels its smaller rendition Photo of Assistant Professor Phi Nguyen. This source is the full-size original from the same upload. WebP quality 75 reproduces the archive byte for byte."
     },
     "vp-1786": {
       "name": "Le Anh Nguyen Long",
@@ -14028,16 +14079,16 @@
       "name": "Trang Thanh Tran",
       "outcome": "found",
       "pageUrl": "https://www.icla.ygu.ac.jp/en/trang-thanh-tran/",
-      "imageUrl": "https://cdn-iladmmn.nitrocdn.com/aciWdZcdHdInbvtActghvFpQnufgBrwN/assets/images/optimized/rev-61a09c3/www.icla.ygu.ac.jp/wp-content/uploads/2025/09/ThrangThanhTran.png",
+      "imageUrl": "https://www.icla.ygu.ac.jp/wp-content/uploads/2025/09/ThrangThanhTran.png",
       "sourceType": "official_faculty",
-      "confidence": "HIGH",
+      "confidence": "MEDIUM",
       "identitySignals": [
         "name",
         "institution",
-        "department",
-        "stored_roster_url"
+        "image on named page"
       ],
-      "retrievedAt": "2026-11-04T23:00:44.705Z"
+      "retrievedAt": "2026-12-14T16:16:19.000Z",
+      "note": "The iCLA faculty page names Trang Thanh Tran and its lazy-loaded image URL contains the exact source path. 2c72a720 records the move from the CDN to this original."
     },
     "vp-2530": {
       "name": "Charles Truong",
@@ -18171,29 +18222,33 @@
       "name": "Du Tran",
       "outcome": "found",
       "pageUrl": "https://dutran.github.io/",
-      "imageUrl": "https://dutran.github.io/",
+      "imageUrl": "https://dutran.github.io/images/dutran.jpeg",
       "sourceType": "personal_homepage",
       "confidence": "HIGH",
       "identitySignals": [
         "name",
         "institution",
-        "stored_roster_url"
+        "image on named page",
+        "archive byte match"
       ],
-      "retrievedAt": "2026-11-11T18:00:00.000Z"
+      "retrievedAt": "2026-12-14T16:16:24.000Z",
+      "note": "Du Tran’s academic homepage identifies him by name and embeds images/dutran.jpeg. The ledger previously repeated the page URL. WebP quality 86 reproduces the archive byte for byte."
     },
     "vp-2919": {
       "name": "Long T. Le",
       "outcome": "found",
       "pageUrl": "https://research.google/people/107150/",
-      "imageUrl": "https://research.google/people/107150/",
-      "sourceType": "personal_homepage",
+      "imageUrl": "https://storage.googleapis.com/gweb-research2023-media/pubtools/5744.png",
+      "sourceType": "official_faculty",
       "confidence": "HIGH",
       "identitySignals": [
         "name",
         "institution",
-        "stored_roster_url"
+        "named image",
+        "archive byte match"
       ],
-      "retrievedAt": "2026-11-11T18:00:00.000Z"
+      "retrievedAt": "2026-12-14T16:16:26.000Z",
+      "note": "Google Research labels this file Long T. Le. The ledger previously repeated the profile URL. WebP quality 86 reproduces the archive byte for byte."
     },
     "vp-2920": {
       "name": "Dustin Tran",
@@ -23571,16 +23626,16 @@
       "name": "Thi Thanh Phuong Nguyen-Pochan",
       "outcome": "found",
       "pageUrl": "https://recherche.uco.fr/fr/chercheur/thi-thanh-phuong-nguyen-pochan",
-      "imageUrl": "https://recherche.uco.fr/sites/default/files/styles/150x150/public/pictures/picture-4438-690.png?itok=LYzdqfvC",
+      "imageUrl": "https://www.uco.fr/sites/default/files/styles/avatar_cv/public/picture-4438-690_0.png.webp?itok=yGL4O7_X",
       "sourceType": "official_faculty",
-      "confidence": "MEDIUM",
+      "confidence": "HIGH",
       "identitySignals": [
+        "name",
         "institution",
-        "stored_roster_url",
-        "profile_markup"
+        "named image"
       ],
-      "retrievedAt": "2026-11-18T02:42:28.620Z",
-      "note": "MEDIUM candidate stored after visual review"
+      "retrievedAt": "2026-12-14T16:16:26.000Z",
+      "note": "The UCO page labels this image Thi Thanh Phuong Nguyen-Pochan. The archived WebP is the smaller rendition. The prior research subdomain URL returned 404."
     },
     "vp-3726": {
       "name": "Hao A. Duong",
@@ -42691,18 +42746,18 @@
     "vp-4151": {
       "name": "Vu Quang Nguyen",
       "outcome": "found",
-      "pageUrl": "https://www.uhhospitals.org/for-clinicians/specialties/gastroenterology-and-gi-surgery/leadership",
-      "imageUrl": "https://www.uhhospitals.org/-/media/images/physician-headshots/n/nguyen-vu-gastro-orig-021-500x600.jpg",
+      "pageUrl": "https://scholars.duke.edu/person/vu.nguyen",
+      "imageUrl": "https://scholars.duke.edu/profile-images/thumbnail500/1605380.jpg",
       "sourceType": "official_faculty",
       "confidence": "HIGH",
       "identitySignals": [
         "name",
         "institution",
-        "department",
-        "rank",
-        "stored_roster_url"
+        "named image",
+        "archive byte match"
       ],
-      "retrievedAt": "2026-12-02T14:21:38.146Z"
+      "retrievedAt": "2026-12-14T16:16:30.000Z",
+      "note": "Scholars@Duke labels this image Vu Quang Nguyen. The stored URL has the same path without the cache timestamp. The previous log described an earlier hospital photo. WebP quality 75 reproduces the archive byte for byte."
     },
     "vp-4152": {
       "name": "Khanh To Nguyen",
@@ -53392,10 +53447,20 @@
     },
     "vp-5632": {
       "name": "Nga Pham",
-      "outcome": "not_found",
-      "identitySignals": [],
-      "retrievedAt": "2026-12-12T05:00:00.000Z",
-      "note": "2026-12-12 audit #1482: portrait stored by hand from the Emory directory profile https://med.emory.edu/directory/profile/?u=NBPHAM (alt \"Head shot of Nga Pham\", 180x180), which serves it only as an inline data: URI, so there is no image URL to record; viewed by eye"
+      "outcome": "found",
+      "pageUrl": "https://med.emory.edu/directory/profile/?u=NBPHAM",
+      "imageUrl": "https://med.emory.edu/directory/profile/?u=NBPHAM",
+      "sourceType": "official_faculty",
+      "confidence": "HIGH",
+      "identitySignals": [
+        "name",
+        "institution",
+        "named image",
+        "inline image",
+        "archive byte match"
+      ],
+      "retrievedAt": "2026-12-14T16:16:09.000Z",
+      "note": "Emory’s rendered directory labels the 180×180 PNG “Head shot of Nga Pham”. The image is embedded as a data URI. The stable source is the profile page. The earlier audit in #1482 stored it manually. WebP quality 75 reproduces the archive byte for byte."
     },
     "vp-5633": {
       "name": "Stephanie Tran",
@@ -53406,10 +53471,20 @@
     },
     "vp-5634": {
       "name": "Suong Nguyen",
-      "outcome": "not_found",
-      "identitySignals": [],
-      "retrievedAt": "2026-12-12T05:00:00.000Z",
-      "note": "2026-12-12 audit #1482: portrait stored by hand from the Emory directory profile https://med.emory.edu/directory/profile/?u=SNGUYE3 (alt \"Head shot of Suong Nguyen\", 180x180), which serves it only as an inline data: URI, so there is no image URL to record; viewed by eye"
+      "outcome": "found",
+      "pageUrl": "https://med.emory.edu/directory/profile/?u=SNGUYE3",
+      "imageUrl": "https://med.emory.edu/directory/profile/?u=SNGUYE3",
+      "sourceType": "official_faculty",
+      "confidence": "HIGH",
+      "identitySignals": [
+        "name",
+        "institution",
+        "named image",
+        "inline image",
+        "archive byte match"
+      ],
+      "retrievedAt": "2026-12-14T16:16:12.000Z",
+      "note": "Emory’s rendered directory labels the 180×180 PNG “Head shot of Suong Nguyen”. The image is embedded as a data URI. The stable source is the profile page. The earlier audit in #1482 stored it manually. WebP quality 75 reproduces the archive byte for byte."
     },
     "vp-5635": {
       "name": "Tina Phan",
@@ -53420,10 +53495,20 @@
     },
     "vp-5636": {
       "name": "Thai Trinh",
-      "outcome": "not_found",
-      "identitySignals": [],
-      "retrievedAt": "2026-12-12T05:00:00.000Z",
-      "note": "2026-12-12 audit #1482: portrait stored by hand from the Emory directory profile https://med.emory.edu/directory/profile/?u=TDTRINH (alt \"Head shot of Thai Trinh\", 180x180), which serves it only as an inline data: URI, so there is no image URL to record; viewed by eye"
+      "outcome": "found",
+      "pageUrl": "https://med.emory.edu/directory/profile/?u=TDTRINH",
+      "imageUrl": "https://med.emory.edu/directory/profile/?u=TDTRINH",
+      "sourceType": "official_faculty",
+      "confidence": "HIGH",
+      "identitySignals": [
+        "name",
+        "institution",
+        "named image",
+        "inline image",
+        "archive byte match"
+      ],
+      "retrievedAt": "2026-12-14T16:16:15.000Z",
+      "note": "Emory’s rendered directory labels the 180×180 PNG “Head shot of Thai Trinh”. The image is embedded as a data URI. The stable source is the profile page. The earlier audit in #1482 stored it manually. WebP quality 75 reproduces the archive byte for byte."
     },
     "vp-5637": {
       "name": "Thi Tran",
