@@ -510,7 +510,14 @@ export function checkHarvardDissertation({
       u,
     )?.[1];
   const id = bitstream(url);
-  if (!id || bitstream(responseUrl) !== id || institution !== 'Harvard University' || !year)
+  // DASH redirects to the Harvard store. A link from another repository
+  // on the same CDN or to a different bitstream is insufficient.
+  const destination =
+    bitstream(responseUrl) ??
+    /^https:\/\/cf\d+\.cdn\.4science\.cloud\/4s-assetstore-prod--harvard--dash\/cited-documents\/([\da-f-]+)\/[\da-f]{64}\.pdf(?:\?[^#]*)?$/.exec(
+      responseUrl,
+    )?.[1];
+  if (!id || destination !== id || institution !== 'Harvard University' || !year)
     return 'expected a dated Harvard DASH dissertation PDF';
 
   const compact = (s: string) => s.normalize('NFC').replace(/\s+/g, ' ').trim();

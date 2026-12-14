@@ -681,6 +681,22 @@ test('Harvard uses the printed advisor block and keeps committee names out', () 
     assert.ok(checkHarvardDissertation({ ...harvard, ...patch }));
 });
 
+test('Harvard accepts its PDF redirect only for the original DASH bitstream', () => {
+  const api = `https://dash.harvard.edu/server/api/core/bitstreams/${id}/content`;
+  const pdf = `https://cf003.cdn.4science.cloud/4s-assetstore-prod--harvard--dash/cited-documents/${id}/${'d'.repeat(64)}.pdf`;
+  for (const responseUrl of [api, pdf, `${pdf}?download=1`])
+    assert.equal(checkHarvardDissertation({ ...harvard, url: api, responseUrl }), null);
+  for (const responseUrl of [
+    pdf.replace('109334de', '209334de'),
+    pdf.replace('harvard--dash', 'other--repo'),
+    pdf.replace('4science.cloud', '4science.cloud.example'),
+    pdf.replace('.pdf', '.html'),
+    pdf.replace('cited-documents', 'other'),
+  ])
+    assert.ok(checkHarvardDissertation({ ...harvard, responseUrl }));
+  assert.ok(checkHarvardDissertation({ ...harvard, url: pdf, responseUrl: pdf }));
+});
+
 test('Harvard checks the complete printed list and requires reviewed spellings for a damaged PDF font', () => {
   const quote = 'Dissertation Advisors: Lee Gray, René Mačar';
   const advisors = ['Lee Gray', 'René Mačar'];
