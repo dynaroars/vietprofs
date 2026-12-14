@@ -20,12 +20,15 @@ import { readFile, writeFile } from 'node:fs/promises';
 import { parseArgs } from 'node:util';
 import { type RosterEntry, fieldOf } from '../src/data.ts';
 import {
+  advisorPageText,
   checkAdvisorPassage,
   checkThesesFrRecord,
   completeAdvisorList,
 } from './lib/advisor-evidence.ts';
 import { checkDSpaceRecord } from './lib/dspace-advisors.ts';
-import { stripHtml } from './lib/utils.ts';
+import { checkUCRecord, isUCItem, loadUCItems } from './lib/escholarship-advisors.ts';
+import { checkFigshareRecord } from './lib/figshare-advisors.ts';
+import { checkMinnesotaRegister } from './lib/minnesota-register.ts';
 
 const LOG = 'maintenance/advisor-fill.json';
 const RETRY_DAYS = { held: 60, 'not-found': 365, applied: Number.POSITIVE_INFINITY };
@@ -54,6 +57,8 @@ interface LogRecord {
   outcome: Outcome;
   advisors?: string[];
   source?: string;
+  titlePage?: string;
+  degreeSource?: string;
   note?: string;
 }
 interface Result {
@@ -62,6 +67,9 @@ interface Result {
   found?: boolean;
   advisors?: string[];
   source?: string;
+  titlePage?: string;
+  degreeSource?: string;
+  degreeQuote?: string;
   quote?: string | string[];
   note?: string;
 }
@@ -89,12 +97,7 @@ function due(id: string): boolean {
   return age >= RETRY_DAYS[rec.outcome];
 }
 
-async function checkSource(
-  url: string,
-  quote: string | string[],
-  advisors: string[],
-  entry: RosterEntry,
-) {
+async function download(url: string) {
   const res = await fetch(url, {
     // Identify the checker to university repositories, including Figshare PDF downloads.
     headers: { 'user-agent': 'VietProfs/1.0 (https://github.com/dynaroars/vietprofs)' },
@@ -106,6 +109,46 @@ async function checkSource(
     throw new Error(`HTTP ${res.status}`);
   }
   const buf = Buffer.from(await res.arrayBuffer());
+  return { buf, res };
+}
+
+function documentText(buf: Buffer) {
+  if (buf.subarray(0, 4).toString() === '%PDF') {
+    return execFileSync('pdftotext', ['-', '-'], {
+      input: buf,
+      maxBuffer: 64 << 20,
+    }).toString();
+  }
+  return advisorPageText(buf.toString('utf8'));
+}
+
+async function checkSource(
+  url: string,
+  quote: string | string[],
+  advisors: string[],
+  entry: RosterEntry,
+  titlePage?: string,
+) {
+  const { buf, res } = await download(url);
+  // A search page or redirected item can display an unrelated advisor.
+  if (
+    [url, res.url].some((u) => u && new URL(u).hostname === 'escholarship.org') &&
+    buf.subarray(0, 4).toString() !== '%PDF'
+  )
+    return 'use a canonical eScholarship item permalink';
+  if ([url, res.url].some((u) => u && new URL(u).hostname === 'apps.grad.umn.edu')) {
+    if (Array.isArray(quote)) return 'a doctoral register requires a complete row';
+    return checkMinnesotaRegister({
+      url,
+      responseUrl: res.url,
+      html: buf.toString('utf8'),
+      graduate: entry.name,
+      institution: entry.phdInstitution,
+      year: entry.phdYear,
+      quote,
+      advisors,
+    });
+  }
   if (/^https:\/\/(?:www\.)?theses\.fr\/.*\.rdf/i.test(url)) {
     if (Array.isArray(quote)) return 'a thesis record requires the complete catalog passage';
     return checkThesesFrRecord({
@@ -118,6 +161,19 @@ async function checkSource(
     });
   }
   // Never treat search results or an unrelated part of a metadata export as prose.
+  if ([url, res.url].some((u) => u && new URL(u).hostname === 'api.figshare.com')) {
+    if (Array.isArray(quote)) return 'a thesis record requires the complete catalog passage';
+    return checkFigshareRecord({
+      url,
+      responseUrl: res.url,
+      json: JSON.parse(buf.toString('utf8')),
+      graduate: entry.name,
+      institution: entry.phdInstitution,
+      year: entry.phdYear,
+      quote,
+      advisors,
+    });
+  }
   const isCatalog = (u: string) =>
     /^\/server\/api\/(?:core\/items|discover)\//.test(new URL(u).pathname);
   if (
@@ -126,40 +182,77 @@ async function checkSource(
     /json/i.test(res.headers.get('content-type') ?? '')
   ) {
     if (Array.isArray(quote)) return 'a thesis record requires the complete catalog passage';
+    let cover: string | undefined;
+    if (titlePage !== undefined) {
+      if (
+        !url.startsWith('https://conservancy.umn.edu/server/api/core/items/') ||
+        !/^https:\/\/conservancy\.umn\.edu\/server\/api\/core\/bitstreams\/[\da-f]{8}-(?:[\da-f]{4}-){3}[\da-f]{12}\/content$/.test(
+          titlePage,
+        )
+      )
+        return 'expected a Minnesota repository PDF';
+      const pdf = await fetch(titlePage, {
+        redirect: 'error',
+        signal: AbortSignal.timeout(40_000),
+      });
+      if (!pdf.ok) {
+        await pdf.body?.cancel();
+        return 'Minnesota title page unavailable';
+      }
+      const input = Buffer.from(await pdf.arrayBuffer());
+      if (input.subarray(0, 4).toString() !== '%PDF') return 'expected a PDF title page';
+      cover = execFileSync('pdftotext', ['-f', '1', '-l', '1', '-', '-'], { input }).toString();
+    }
     return checkDSpaceRecord({
       url,
       responseUrl: res.url,
       json: JSON.parse(buf.toString('utf8')),
       graduate: entry.name,
       institution: entry.phdInstitution,
+      cover,
       quote,
       advisors,
     });
   }
-  if (buf.subarray(0, 4).toString() === '%PDF') {
-    const page = execFileSync('pdftotext', ['-', '-'], {
-      input: buf,
-      maxBuffer: 64 << 20,
-    }).toString();
-    return checkAdvisorPassage(page, quote, advisors);
-  }
-  const html = buf
-    .toString('utf8')
-    .replace(/<!--[\s\S]*?-->|<(head|template|noscript)\b[^>]*>[\s\S]*?<\/\1\s*>/gi, ' ');
-  const page = stripHtml(html).replace(/&#(x[\da-f]+|\d+);/gi, (_, digits: string) => {
-    const code = digits.toLowerCase().startsWith('x')
-      ? Number.parseInt(digits.slice(1), 16)
-      : Number(digits);
-    return code <= 0x10ffff ? String.fromCodePoint(code) : ' ';
-  });
-  return checkAdvisorPassage(page, quote, advisors);
+  return checkAdvisorPassage(documentText(buf), quote, advisors, entry.phdInstitution);
 }
 
-async function check(r: Result, entry: RosterEntry): Promise<string | null> {
+async function check(
+  r: Result,
+  entry: RosterEntry,
+  uc: Map<string, unknown>,
+): Promise<string | null> {
   if (!r.quote || (typeof r.quote === 'string' && !r.quote.trim())) return 'no quote';
   if (!r.source) return 'no source';
+  if (
+    r.titlePage !== undefined &&
+    !r.source.startsWith('https://conservancy.umn.edu/server/api/core/items/')
+  )
+    return 'title page requires a Minnesota catalog item';
   try {
-    return await checkSource(r.source, r.quote, r.advisors ?? [], entry);
+    if (isUCItem(r.source)) {
+      if (Array.isArray(r.quote)) return 'a UC record requires the complete catalog passage';
+      let degreeText: string | undefined;
+      if (r.degreeSource !== undefined) {
+        if (!r.degreeSource.startsWith('https://') || isUCItem(r.degreeSource))
+          return 'expected an independent doctoral source';
+        degreeText = documentText((await download(r.degreeSource)).buf);
+      }
+      return checkUCRecord({
+        url: r.source,
+        item: uc.get(r.source),
+        graduate: entry.name,
+        institution: entry.phdInstitution,
+        year: entry.phdYear,
+        quote: r.quote,
+        advisors: r.advisors ?? [],
+        degreeText,
+        degreeQuote: r.degreeQuote,
+      });
+    }
+    if (r.degreeSource !== undefined || r.degreeQuote !== undefined)
+      return 'degreeSource requires a UC thesis record';
+    return await checkSource(r.source, r.quote, r.advisors ?? [], entry, r.titlePage);
   } catch (e) {
     return `source not readable (${(e as Error).message})`;
   }
@@ -222,6 +315,7 @@ if (next) {
     }
   }
   const counts = { applied: 0, held: 0, 'not-found': 0 };
+  const uc = await loadUCItems(results.flatMap((r) => (r.found && r.source ? [r.source] : [])));
   for (const r of results) {
     const entry = byId.get(r.id);
     if (!entry) {
@@ -243,10 +337,17 @@ if (next) {
     if (!r.found || !advisors.length) {
       rec = { checkedAt: today, outcome: 'not-found', note: r.note };
     } else {
-      const why = await check({ ...r, advisors: proposed }, entry);
+      const why = await check({ ...r, advisors: proposed }, entry, uc);
       rec = why
         ? { checkedAt: today, outcome: 'held', advisors, source: r.source, note: why }
-        : { checkedAt: today, outcome: 'applied', advisors, source: r.source };
+        : {
+            checkedAt: today,
+            outcome: 'applied',
+            advisors,
+            source: r.source,
+            titlePage: r.titlePage,
+            degreeSource: r.degreeSource,
+          };
       if (!why && !refresh) entry.phdAdvisors = advisors;
     }
     counts[rec.outcome]++;

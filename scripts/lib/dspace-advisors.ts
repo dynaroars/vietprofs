@@ -2,8 +2,12 @@
 // Verify a single archived item on the awarding institution's repository.
 import { nameTokens, namesMatch } from '../../src/identity.ts';
 import { stripDiacritics } from '../../src/utils.ts';
+import { isMinnesotaTwinCities } from './minnesota-register.ts';
 
+const cambridge = 'api.repository.cam.ac.uk';
 const institutions = new Map([
+  [cambridge, 'University of Cambridge'],
+  ['conservancy.umn.edu', 'University of Minnesota'],
   ['dr.lib.iastate.edu', 'Iowa State University'],
   ['openresearch-repository.anu.edu.au', 'Australian National University'],
   ['dr.ntu.edu.sg', 'Nanyang Technological University'],
@@ -44,7 +48,16 @@ function values(metadata: Record<string, unknown>, field: string) {
 
 function doctoralItem(host: string, metadata: Record<string, unknown>) {
   const kind = values(metadata, 'dc.type');
-  if (!kind || kind.length !== 1) return false;
+  if (!kind?.length) return false;
+  // Toronto can catalog the thesis and its supplementary video on one item.
+  // A video on its own, or any other mix of item types, is ambiguous.
+  const thesisWithVideo =
+    host === 'utoronto.scholaris.ca' &&
+    kind.length === 2 &&
+    kind[0] === 'Thesis' &&
+    kind[1] === 'Video' &&
+    values(metadata, 'dc.description.degree')?.length === 1;
+  if (kind.length !== 1 && !thesisWithVideo) return false;
   // Reject an explicit conflicting degree even when a different field says PhD.
   const degrees: string[] = [];
   for (const key of [
@@ -76,6 +89,8 @@ function doctoralItem(host: string, metadata: Record<string, unknown>) {
   )
     return false;
   if (host === 'dr.lib.iastate.edu') return kind[0] === 'dissertation' && degrees.length > 0;
+  // Minnesota records the degree and major in a single catalog description.
+  if (host === 'conservancy.umn.edu') return kind[0] === 'Thesis or Dissertation';
   if (host === 'openresearch-repository.anu.edu.au') return kind[0] === 'Thesis (PhD)';
   if (host === 'dukespace.lib.duke.edu') return kind[0] === 'Dissertation';
   if (host === 'repository.gatech.edu') {
@@ -85,6 +100,18 @@ function doctoralItem(host: string, metadata: Record<string, unknown>) {
     );
   }
   if (kind[0] !== 'Thesis') return false;
+  if (host === cambridge) {
+    const field = (key: string) => {
+      const vs = values(metadata, key);
+      return vs?.length === 1 ? vs[0] : undefined;
+    };
+    return (
+      field('dc.publisher.institution') === institutions.get(host) &&
+      field('dc.type.qualificationlevel') === 'Doctoral' &&
+      field('dc.type.qualificationname') === 'Doctor of Philosophy (PhD)' &&
+      /^(?:PhD|Doctor) in .+/.test(field('dc.type.qualificationtitle') ?? '')
+    );
+  }
   if (host === 'digital.lib.washington.edu') {
     const desc = values(metadata, 'dc.description');
     return (
@@ -101,6 +128,67 @@ function fold(name: string) {
     .trim();
 }
 
+// A description can include a committee member or omit a co-advisor.
+// Compare the list to the same dissertation's cover, stopping before the
+// date so an acknowledgement cannot supply a missing name.
+function matchesMinnesotaCover(
+  metadata: Record<string, unknown>,
+  cover: string,
+  advisors: string[],
+  author: string[],
+  year: string,
+) {
+  const title = values(metadata, 'dc.title');
+  if (title?.length !== 1) return false;
+  const page = fold(cover.normalize('NFKC'));
+  const heading = fold(title[0].normalize('NFKC'));
+  if (!heading || !page.startsWith(heading) || page[heading.length] !== ' ') return false;
+  const parts =
+    / university of minnesota by (.+?) in partial .+? degree of doctor of philosophy (.+?) [a-z]+ (\d{4})\b/.exec(
+      page.slice(heading.length),
+    );
+  if (!parts || !namesMatch(nameTokens(parts[1]), author) || parts[3] !== year) return false;
+  const words = (s: string) => s.split(/\s+/).filter((word) => word.length > 1);
+  const names = words(parts[2].replace(/\b(?:(?:co )?advis[oe]rs?|dr|and)\b/g, ' '));
+  const expected = advisors.flatMap((name) => words(fold(name)));
+  return names.length > 0 && names.join(' ') === expected.join(' ');
+}
+
+function minnesotaAdvisors(
+  metadata: Record<string, unknown>,
+  quote: string,
+  author: string[],
+  cover?: string,
+) {
+  const description = values(metadata, 'dc.description');
+  if (description?.length !== 1) return null;
+  const line = description[0].replace(/\s+/g, ' ');
+  const role =
+    /^University of Minnesota Ph\.D\. dissertation\. ?(?:[A-Za-z]+ )?(\d{4})\. Major: [^:.]+\. (Advisors?: ([^:]+?))\. 1 computer file \(PDF\)(?:;.*)?$/.exec(
+      line,
+    );
+  if (
+    !role ||
+    role[2] !== quote.trim().replace(/\s+/g, ' ') ||
+    line.match(/\b(?:advis[oe]rs?|supervisors?)\b/gi)?.length !== 1
+  )
+    return null;
+  // Require a single unambiguous separator and the corresponding role label.
+  const fields = role[3].split(/, | and /).map((name) => name.replace(/^Dr\. /, ''));
+  if (
+    fields.length > 2 ||
+    role[2].startsWith('Advisors:') !== fields.length > 1 ||
+    fields.some((name) => !/^[\p{L}\p{M}.'’ -]+$/u.test(name))
+  )
+    return null;
+  if (
+    (fields.length > 1 || cover !== undefined) &&
+    (!cover || !matchesMinnesotaCover(metadata, cover, fields, author, role[1]))
+  )
+    return null;
+  return fields;
+}
+
 interface RecordInput {
   url: string;
   responseUrl: string;
@@ -109,6 +197,7 @@ interface RecordInput {
   institution?: string;
   quote: string;
   advisors: string[];
+  cover?: string;
 }
 
 export function checkDSpaceRecord({
@@ -119,12 +208,19 @@ export function checkDSpaceRecord({
   institution,
   quote,
   advisors,
+  cover,
 }: RecordInput): string | null {
   const match =
     /^https:\/\/([a-z0-9.-]+)\/server\/api\/core\/items\/([a-f\d]{8}-(?:[a-f\d]{4}-){3}[a-f\d]{12})$/.exec(
       url,
     );
-  if (!match || url !== responseUrl || !institution || institutions.get(match[1]) !== institution)
+  if (
+    !match ||
+    url !== responseUrl ||
+    !institution ||
+    (institutions.get(match[1]) !== institution &&
+      !(match[1] === 'conservancy.umn.edu' && isMinnesotaTwinCities(institution)))
+  )
     return 'expected a single DSpace item at the doctoral institution';
   if (
     !object(json) ||
@@ -145,23 +241,44 @@ export function checkDSpaceRecord({
   const author = nameTokens(authors[0] ?? creators[0]);
   if (author.length < 2 || !namesMatch(nameTokens(graduate), author))
     return 'thesis author does not match roster name';
-  const keys = advisorKeys.filter((key) => key in metadata);
-  if (keys.length !== 1) return 'missing or ambiguous thesis advisor field';
+  const keys = [...advisorKeys, 'cam.supervisor'].filter((key) => key in metadata);
+  if ((match[1] === cambridge) !== keys.includes('cam.supervisor'))
+    return 'wrong campus supervisor field';
+  const minnesota = match[1] === 'conservancy.umn.edu';
+  if (keys.length !== (minnesota ? 0 : 1)) return 'missing or ambiguous thesis advisor field';
   // A numbered or secondary supervisor field must not silently disappear.
   // Use the dissertation itself for unrecognized combinations of labels.
   if (
     Object.keys(metadata).some(
       (key) =>
-        /\.contributor\..*(?:supervisor|advis[eo]r)/i.test(key) &&
+        /(?:\.contributor\.|^cam\.).*(?:supervisor|advis[eo]r)/i.test(key) &&
+        !(match[1] === cambridge && key === 'cam.supervisor.orcid') &&
         key !== keys[0] &&
         key !== 'dc.contributor.supervisoremail',
     )
   )
     return 'additional supervisor field, verify the dissertation';
   const advisorKey = keys[0];
-  const fields = values(metadata, advisorKey);
+  const fields = minnesota
+    ? minnesotaAdvisors(metadata, quote, author, cover)
+    : values(metadata, advisorKey);
+  if (minnesota && !fields)
+    return 'verify the Minnesota doctoral clause and corresponding title page';
   if (!fields?.length || fields.length !== advisors.length)
     return 'missing or incomplete thesis advisor list';
+  // A separate Cambridge identifier field sometimes repeats a subset of
+  // the supervisors. It must never introduce a name omitted from the list.
+  if (match[1] === cambridge) {
+    const identifiers = values(metadata, 'cam.supervisor.orcid');
+    if (
+      !identifiers ||
+      identifiers.some((value) => {
+        const name = /^(.+) \[(?:\d{4}-){3}\d{3}[\dX]\]$/.exec(value)?.[1];
+        return !name || !fields.includes(name);
+      })
+    )
+      return 'unmatched Cambridge supervisor identifier';
+  }
   // Some Iowa State records put the whole program of study committee under
   // dc.contributor.advisor. The title page identifies the major professors.
   if (match[1] === 'dr.lib.iastate.edu' && fields.length > 1)
@@ -169,11 +286,12 @@ export function checkDSpaceRecord({
   // Compare every original metadata label and value. No free-text fallback
   // to an abstract, committee member, related item or acknowledgement.
   if (
+    !minnesota &&
     quote.trim().replace(/\s+/g, ' ') !==
-    fields
-      .map((name) => `${advisorKey} ${name}`)
-      .join(' ')
-      .replace(/\s+/g, ' ')
+      fields
+        .map((name) => `${advisorKey} ${name}`)
+        .join(' ')
+        .replace(/\s+/g, ' ')
   )
     return 'quote does not match the ordered advisor fields';
   const seen = new Set<string>();

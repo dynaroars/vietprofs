@@ -63,6 +63,31 @@ test('DSpace rejects other graduates, conflicting degrees and incomplete metadat
   ])
     assert.ok(checkMetadata(changes));
 });
+test('Toronto accepts a doctoral thesis with a supplementary video only on the same item', () => {
+  const media = { 'dc.type': fields('Thesis', 'Video'), 'dc.description.degree': fields('PhD') };
+  assert.equal(checkMetadata(media), null);
+  for (const changes of [
+    { 'dc.type': fields('Video') },
+    { 'dc.type': fields('Video', 'Thesis') },
+    { 'dc.type': fields('Thesis', 'Article') },
+    { 'dc.type': fields('Thesis', 'Video', 'Thesis') },
+    { 'dc.description.degree': fields('M.Sc.') },
+    { 'thesis.degree.level': fields('Masters') },
+    { 'dc.contributor.author': fields('Tran, Linh', 'Le, Trang') },
+    { 'dc.contributor.advisor': fields('Jones, Ann') },
+  ])
+    assert.ok(checkMetadata({ ...media, ...changes }));
+  const other = url.replace('utoronto.scholaris.ca', 'dspace.mit.edu');
+  assert.ok(
+    checkDSpaceRecord({
+      ...entry,
+      url: other,
+      responseUrl: other,
+      institution: 'Massachusetts Institute of Technology',
+      json: { ...json, metadata: { ...metadata, ...media } },
+    }),
+  );
+});
 test('DSpace requires each labeled value and its complete matching name in source order', () => {
   for (const advisors of [
     ['Ann Jones'],
@@ -156,4 +181,115 @@ test('Iowa State multi-name advisor metadata can include committee members', () 
     }),
     null,
   );
+});
+
+test('Minnesota requires a complete doctoral catalog description and the entire advisor clause', () => {
+  const source = url.replace('utoronto.scholaris.ca', 'conservancy.umn.edu');
+  const sentence = 'Advisors: Ann Jones, An Lê';
+  const description = (role: string) =>
+    `University of Minnesota Ph.D. dissertation.August  2018. Major: Design, Housing and Apparel. ${role}. 1 computer file (PDF); xi, 132 pages.`;
+  const title = 'A Study of Design';
+  const page = `${title} A thesis submitted to the University of Minnesota by Linh Thi Tran in partial fulfillment of the requirements for the degree of Doctor of Philosophy Ann M. Jones and An Lê August 2018`;
+  const verify = (
+    role = sentence,
+    advisors = entry.advisors,
+    changes = {},
+    quote = role,
+    cover: string | undefined = advisors.length > 1 ? page : undefined,
+  ) =>
+    checkDSpaceRecord({
+      ...entry,
+      url: source,
+      responseUrl: source,
+      institution: 'University of Minnesota',
+      quote,
+      advisors,
+      cover,
+      json: {
+        ...json,
+        metadata: {
+          'dc.type': fields('Thesis or Dissertation'),
+          'dc.title': fields(title),
+          'dc.contributor.author': metadata['dc.contributor.author'],
+          'dc.description': fields(description(role)),
+          ...changes,
+        },
+      },
+    });
+  assert.equal(verify(), null);
+  assert.equal(verify('Advisor: Dr. Anja-Katrin Jones', ['Anja-Katrin Jones']), null);
+  assert.equal(verify('Advisors: Ann M. Jones and An Lê', ['Ann M. Jones', 'An Lê']), null);
+  for (const cover of [
+    '',
+    page.replace(title, 'A Different Title'),
+    page.replace('Linh Thi Tran', 'Vinh Vo'),
+    page.replace('2018', '2017'),
+    page.replace('Ann M. Jones and An Lê', 'An Lê and Ann M. Jones'),
+    page.replace(' and An Lê', '').concat(' Acknowledgments. Thank you, An Lê.'),
+    page.replace('Ann M. Jones', 'Ann M. Jones and Jo Smith'),
+  ])
+    assert.ok(verify(sentence, entry.advisors, {}, sentence, cover));
+  assert.ok(verify('Advisor: Ann Jones', ['Ann Jones'], {}, 'Advisor: Ann Jones', page));
+  for (const changes of [
+    { 'dc.type': fields('Thesis') },
+    { 'dc.description.degree': fields('M.A.') },
+    { 'dc.description': fields(description(sentence).replace('Ph.D.', 'M.S.')) },
+    { 'dc.description': fields(description(sentence), 'Advisor: Another Person') },
+    {
+      'dc.description': fields('Dissertation'),
+      'dc.description.abstract': fields(description(sentence)),
+    },
+    { 'dc.description': fields(`${description(sentence)} Co-advisor: Jane Smith.`) },
+    { 'dc.contributor.advisor': fields('Jones, Ann') },
+    { 'dc.contributor.supervisor2': fields('Another Person') },
+  ])
+    assert.ok(verify(sentence, entry.advisors, changes));
+  assert.ok(verify(sentence, ['Ann Jones']));
+  assert.ok(verify(sentence, ['An Lê', 'Ann Jones']));
+  assert.ok(verify(sentence, entry.advisors, {}, 'Advisor: Ann Jones'));
+  assert.ok(verify('Advisor: Ann Jones,', ['Ann Jones']));
+  assert.ok(verify('Advisors: Ann Jones', ['Ann Jones']));
+  assert.ok(verify('Advisor: Ann Jones and An Lê'));
+  assert.ok(verify('Advisors: Ann Jones, Ann Jones', ['Ann Jones', 'Ann Jones']));
+  assert.ok(verify('Advisor: Linh Tran', ['Linh Tran']));
+  assert.ok(verify('Committee: Ann Jones, An Lê'));
+});
+
+test('Cambridge requires the awarding institution, doctoral qualification and complete supervisor list', () => {
+  const source = url.replace('utoronto.scholaris.ca', 'api.repository.cam.ac.uk');
+  const record = {
+    'dc.type': fields('Thesis'),
+    'dc.publisher.institution': fields('University of Cambridge'),
+    'dc.type.qualificationlevel': fields('Doctoral'),
+    'dc.type.qualificationname': fields('Doctor of Philosophy (PhD)'),
+    'dc.type.qualificationtitle': fields('PhD in Engineering'),
+    'dc.contributor.author': metadata['dc.contributor.author'],
+    'cam.supervisor': metadata['dc.contributor.advisor'],
+    'cam.supervisor.orcid': fields('Jones, Ann [0000-0000-0000-0001]'),
+  };
+  const check = (updates: Record<string, unknown> = {}) =>
+    checkDSpaceRecord({
+      ...entry,
+      url: source,
+      responseUrl: source,
+      institution: 'University of Cambridge',
+      quote: 'cam.supervisor Jones, Ann cam.supervisor Lê, An',
+      json: { ...json, metadata: { ...record, ...updates } },
+    });
+  assert.equal(check(), null);
+  assert.equal(check({ 'dc.type.qualificationtitle': fields('Doctor in Law') }), null);
+  for (const changes of [
+    { 'dc.type': fields('Article') },
+    { 'dc.publisher.institution': fields('Cambridge College') },
+    { 'dc.type.qualificationname': fields('Master of Philosophy (MPhil)') },
+    { 'dc.type.qualificationlevel': fields('Masters') },
+    { 'dc.type.qualificationtitle': fields('MPhil in Engineering') },
+    { 'cam.supervisor': fields('Jones, Ann') },
+    { 'cam.supervisor.orcid': fields('Tran, Phu [0000-0000-0000-0001]') },
+    { 'cam.supervisor.orcid': fields('Jones, Ann') },
+    { 'cam.supervisor2': fields('Other person') },
+    { 'dc.contributor.advisor': fields('Other person') },
+  ])
+    assert.ok(check(changes));
+  assert.ok(checkMetadata({ 'cam.supervisor': fields('Extra, Jane') }));
 });

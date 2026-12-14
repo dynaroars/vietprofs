@@ -1,10 +1,37 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import {
+  advisorPageText,
   checkAdvisorPassage,
   checkThesesFrRecord,
   completeAdvisorList,
 } from '../scripts/lib/advisor-evidence.ts';
+
+test('a French dissertation can name a director and co-director with HTML accents', () => {
+  const page = advisorPageText(
+    '<li>Didier Maquin (Co-directeur de th&egrave;se)</li>' +
+      '<li>Jos&eacute; Ragot (Directeur de th&egrave;se)</li>',
+  );
+  const quote = 'Didier Maquin (Co-directeur de thèse) José Ragot (Directeur de thèse)';
+  assert.equal(page, quote);
+  assert.equal(checkAdvisorPassage(page, quote, ['Didier Maquin', 'José Ragot']), null);
+  assert.equal(
+    checkAdvisorPassage(page, quote, ['Marie Luong']),
+    'advisor not in quote: Marie Luong',
+  );
+});
+
+test('decode visible advisor HTML once, preserving unknown references and skipping hidden text', () => {
+  const hidden = ['head', 'script', 'style', 'template', 'noscript']
+    .map((tag) => `<${tag}>Advisor: Ann Smith</${tag}>`)
+    .join('');
+  assert.equal(
+    advisorPageText(
+      `${hidden}<!--Advisor: Ann Smith-->&Eacute;cole&nbsp;d&rsquo;&OElig;uvres &#x110;&#7913;c &amp;eacute; &unknown; &#99999999;`,
+    ),
+    'École d’Œuvres Đức &eacute; &unknown;',
+  );
+});
 
 test('advisor evidence must be a passage on the page, with names in that passage', () => {
   for (const label of [
@@ -391,4 +418,25 @@ test('separate CV blocks each need their own complete doctoral role in source or
   const labels = ['PhD supervisor Ann Smith', 'Doctoral co-adviser Joe Tran'];
   assert.equal(checkAdvisorPassage(labels.join('\n'), labels, names), null);
   assert.ok(checkAdvisorPassage(page, labels, names));
+});
+
+test('Georgia Tech dissertation chairs require a bounded doctoral CV field', () => {
+  const school = 'Georgia Institute of Technology';
+  const quote = `Ph.D. Student, Operations | ${school}, Atlanta GA Dissertation Chairs: Ana Jones, An Le; Committee:`;
+  const page = `${quote} Bao Vu, J. Lin`;
+  const pair = ['Ana Jones', 'An Le'];
+  assert.equal(checkAdvisorPassage(page, quote, pair, school), null);
+  assert.ok(checkAdvisorPassage(page, quote, pair, 'Another University'));
+  assert.ok(checkAdvisorPassage(page, quote, ['Ana Jones'], school));
+  assert.ok(checkAdvisorPassage(page, quote, ['An Le', 'Ana Jones'], school));
+  assert.ok(checkAdvisorPassage(page, quote, ['Ana Jones', 'Bao Vu'], school));
+  assert.ok(checkAdvisorPassage(page, quote.split(';')[0], pair, school));
+  assert.ok(checkAdvisorPassage(page, quote.replace(', An Le', ''), ['Ana Jones'], school));
+  for (const invalid of [
+    quote.replace('Ph.D.', 'M.S.'),
+    quote.replace('Dissertation Chairs', 'Committee Chairs'),
+    quote.replace(school, 'Example University'),
+    quote.replace('Chairs:', 'Chair:'),
+  ])
+    assert.ok(checkAdvisorPassage(invalid, invalid, pair, school));
 });

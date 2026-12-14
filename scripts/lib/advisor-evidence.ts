@@ -2,6 +2,56 @@
 // bibliography or a different student's record, cannot corroborate an advisor.
 import { nameTokens, namesMatch } from '../../src/identity.ts';
 import { stripDiacritics } from '../../src/utils.ts';
+import { stripTags } from './utils.ts';
+
+// Some older university pages encode even the letters in the supervisor's
+// name and role. Decode once, after stripping markup, so &amp;eacute; stays literal.
+const letters = new Map<string, string>(
+  [
+    'Agrave Aacute Acirc Atilde Auml Aring AElig Ccedil Egrave Eacute Ecirc Euml Igrave Iacute Icirc Iuml',
+    'ETH Ntilde Ograve Oacute Ocirc Otilde Ouml times Oslash Ugrave Uacute Ucirc Uuml Yacute THORN szlig',
+    'agrave aacute acirc atilde auml aring aelig ccedil egrave eacute ecirc euml igrave iacute icirc iuml',
+    'eth ntilde ograve oacute ocirc otilde ouml divide oslash ugrave uacute ucirc uuml yacute thorn yuml',
+  ]
+    .join(' ')
+    .split(' ')
+    .map((name, n) => [name, String.fromCodePoint(0xc0 + n)]),
+);
+const otherEntities = new Map(
+  Object.entries({
+    OElig: 'Œ',
+    oelig: 'œ',
+    Yuml: 'Ÿ',
+    Scaron: 'Š',
+    scaron: 'š',
+    nbsp: ' ',
+    amp: '&',
+    quot: '"',
+    apos: "'",
+    rsquo: '’',
+    lsquo: '‘',
+    ndash: '–',
+    mdash: '—',
+    shy: '\u00ad',
+  }),
+);
+
+export function advisorPageText(html: string): string {
+  const visible = html.replace(
+    /<!--[\s\S]*?-->|<(head|template|noscript)\b[^>]*>[\s\S]*?<\/\1\s*>/gi,
+    ' ',
+  );
+  return stripTags(visible)
+    .replace(/&(#x[\da-f]+|#\d+|[a-z]+);/gi, (entity, key: string) => {
+      if (!key.startsWith('#')) return letters.get(key) ?? otherEntities.get(key) ?? entity;
+      const code = /^#x/i.test(key) ? Number.parseInt(key.slice(2), 16) : Number(key.slice(1));
+      return code > 0 && code <= 0x10ffff && (code < 0xd800 || code > 0xdfff)
+        ? String.fromCodePoint(code)
+        : ' ';
+    })
+    .replace(/\s+/g, ' ')
+    .trim();
+}
 
 const cue =
   /\b(?:advis(?:or|er)s?|advised by|studied under|ph ?d under|d ?phil under|under (?:professor|prof|dr)|under the (?:guidance|direction|supervision|mentorship)|supervis(?:ors?|ed by|ion)|mentors?|mentored by|directed by|directors?|promotor(?:s|es)?|promoteur|betreuer(?:in)?|unter der betreuung von|betreut (?:von|durch)|doktorvater|doktormutter|direct(?:eurs?|rices?)|direction de|sous la (?:co ?)?direction (?:du|des|d)|encadre[es]? par|major professor)\b/;
@@ -80,11 +130,37 @@ export function checkAdvisorPassage(
   page: string,
   quote: string | string[],
   advisors: string[],
+  institution?: string,
 ): string | null {
   if (!advisors.length || new Set(advisors.map(normalized)).size !== advisors.length)
     return 'missing or duplicate advisor';
   if (Array.isArray(quote)) return checkAdvisorBlocks(page, quote, advisors);
   const passage = normalized(quote);
+  // Georgia Tech specifies that the thesis advisor chairs the advisory
+  // committee. Require the CV to distinguish doctoral chairs from members.
+  // A department chair or generic committee chair cannot establish this role.
+  if (/\bdissertation chairs?\b/.test(passage) && !cue.test(passage)) {
+    const text = quote.trim().replace(/\s+/g, ' ');
+    const role =
+      /^Ph\.?\s?D\.? [^;:]{0,160}Georgia Institute of Technology(?:, Atlanta GA)? Dissertation (Chairs?): ([^;:]+); Committee:$/i.exec(
+        text,
+      );
+    if (
+      !role ||
+      institution !== 'Georgia Institute of Technology' ||
+      !page.replace(/\s+/g, ' ').includes(text)
+    )
+      return 'unverified doctoral chair';
+    const names = role[2].split(/, | and /).map(normalized);
+    const plural = role[1].toLowerCase() === 'chairs';
+    if (
+      names.length !== advisors.length ||
+      plural !== names.length > 1 ||
+      names.some((n, i) => !n.includes(' ') || n !== normalized(advisors[i]))
+    )
+      return 'different dissertation chairs';
+    return null;
+  }
   // In some university catalogs the English field is "Promoter". Require
   // the author/role fields and a doctoral record. The word also occurs in titles.
   const promoter = /^author (?:[\p{L}\p{N}]+ ){1,12}promoters? (.+)$/u.exec(passage);
