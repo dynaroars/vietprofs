@@ -28914,10 +28914,19 @@
     },
     "vp-4881": {
       "name": "Bao Joseph Vu",
-      "outcome": "not_found",
-      "identitySignals": [],
-      "retrievedAt": "2026-12-02T12:36:11.079Z",
-      "note": "no identity-verified candidate exposed by inspected pages"
+      "outcome": "found",
+      "pageUrl": "https://medschool.uci.edu/research/clinical-departments/medicine/divisions/general-internal-medicine/residency-program/faculty-leaders",
+      "imageUrl": "https://medschool.uci.edu/sites/default/files/styles/wysiwyg_quarter_width/public/media-images/bao_joseph_vu_md-2146x2667.jpg",
+      "sourceType": "official_faculty",
+      "confidence": "HIGH",
+      "identitySignals": [
+        "name",
+        "institution",
+        "title",
+        "VA Long Beach"
+      ],
+      "retrievedAt": "2026-12-14T17:40:18.826Z",
+      "note": "Candidate stored after visual review"
     },
     "vp-4882": {
       "name": "Christine Luu Cadiz",
