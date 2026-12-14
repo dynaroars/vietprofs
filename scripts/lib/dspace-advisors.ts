@@ -492,6 +492,20 @@ function checkFields(
   return null;
 }
 
+// Older DASH PDFs use a signed numeric asset key in place of the UUID.
+// The directory shards repeat the first six digits of the key. Never
+// record these temporary URLs as evidence.
+function harvardAsset(url: string): boolean {
+  if (
+    !/^https:\/\/cf\d+\.cdn\.4science\.cloud\/4s-assetstore-prod--harvard--dash\/(\d{2})\/(\d{2})\/(\d{2})\/\1\2\3\d{25,34}\?[^#]+$/.test(
+      url,
+    )
+  )
+    return false;
+  const params = new URL(url).searchParams;
+  return ['Signature', 'Expires', 'Key-Pair-Id'].every((key) => params.get(key));
+}
+
 // Some DASH items list the whole committee as dc.contributor.advisor.
 // Use only the signed-off dissertation's own abstract heading, following
 // the title and copyright pages. A DASH cover sheet can precede the title.
@@ -517,7 +531,12 @@ export function checkHarvardDissertation({
     /^https:\/\/cf\d+\.cdn\.4science\.cloud\/4s-assetstore-prod--harvard--dash\/cited-documents\/([\da-f-]+)\/[\da-f]{64}\.pdf(?:\?[^#]*)?$/.exec(
       responseUrl,
     )?.[1];
-  if (!id || destination !== id || institution !== 'Harvard University' || !year)
+  if (
+    !id ||
+    (destination !== id && !harvardAsset(responseUrl)) ||
+    institution !== 'Harvard University' ||
+    !year
+  )
     return 'expected a dated Harvard DASH dissertation PDF';
 
   const compact = (s: string) => s.normalize('NFC').replace(/\s+/g, ' ').trim();

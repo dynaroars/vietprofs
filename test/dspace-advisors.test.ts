@@ -697,6 +697,23 @@ test('Harvard accepts its PDF redirect only for the original DASH bitstream', ()
   assert.ok(checkHarvardDissertation({ ...harvard, url: pdf, responseUrl: pdf }));
 });
 
+test('Older DASH downloads must come from the Harvard store and keep the doctoral title checks', () => {
+  const asset =
+    'https://cf003.cdn.4science.cloud/4s-assetstore-prod--harvard--dash/12/34/56/123456789012345678901234567890123456789?Expires=1&Signature=example&Key-Pair-Id=example';
+  const redirected = { ...harvard, responseUrl: asset };
+  assert.equal(checkHarvardDissertation(redirected), null);
+  for (const patch of [
+    { url: asset },
+    { year: 2018 },
+    { graduate: 'Lan M. Tran' },
+    { responseUrl: asset.replace('harvard--dash', 'cornell--ecommons') },
+    { responseUrl: asset.replace('/34/', '/35/') },
+    { responseUrl: asset.replace('&Signature=example', '') },
+    { responseUrl: asset.split('?')[0] },
+  ])
+    assert.ok(checkHarvardDissertation({ ...redirected, ...patch }));
+});
+
 test('Harvard checks the complete printed list and requires reviewed spellings for a damaged PDF font', () => {
   const quote = 'Dissertation Advisors: Lee Gray, René Mačar';
   const advisors = ['Lee Gray', 'René Mačar'];
