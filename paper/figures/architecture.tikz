@@ -14,14 +14,16 @@
 \node[box, left=of gate] (canonical) {Canonical data\\(roster + provenance)};
 \node[box, left=of canonical] (site) {Static site\\profiles, search, filters, observations};
 
-\node[opt, below=of gate] (human) {Human / independent\\review (optional)};
+\node[box, below=of gate] (audit) {Independent nightly\\audit (live re-check)};
+\node[opt, left=of audit] (owner) {Maintainer review\\(conflicts \& edge cases)};
 
 \draw[arr] (web) -- (task);
 \draw[arr] (task) -- (proposal);
 \draw[arr] (proposal) -- (gate);
-\draw[arr] (gate) -- (canonical);
+\draw[arr] (gate) -- (audit);
+\draw[arr] (audit) -- (canonical);
+\draw[arr] (audit) -- (owner);
+\draw[arr] (owner) -- (canonical);
 \draw[arr] (canonical) -- (site);
-\draw[arr] (gate) -- (human);
-\draw[arr] (human) -- (canonical);
 \draw[loop] (canonical.north) -- node[midway, right=1mm, font=\scriptsize, black, align=left] {revalidation\\loop} (task.south);
 \end{tikzpicture}
