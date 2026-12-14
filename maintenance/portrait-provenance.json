@@ -51610,10 +51610,19 @@
     },
     "vp-5553": {
       "name": "Thien Phu Nguyen",
-      "outcome": "not_found",
-      "identitySignals": [],
-      "retrievedAt": "2026-12-09T11:08:15.453Z",
-      "note": "no identity-verified candidate exposed by inspected pages"
+      "outcome": "found",
+      "pageUrl": "https://www.uclahealth.org/providers/thien-nguyen",
+      "imageUrl": "https://www.uclahealth.org/sites/default/files/styles/portrait_3x4_010000_300x400/public/images/nguyen-thien-1245855949.jpg?h=c50c1dfd&f=9689fb32&itok=9tvjFUP0",
+      "sourceType": "official_faculty",
+      "confidence": "HIGH",
+      "identitySignals": [
+        "name",
+        "institution",
+        "department or specialty",
+        "provider identifier"
+      ],
+      "retrievedAt": "2026-12-14T17:32:45.190Z",
+      "note": "Candidate stored after visual review"
     },
     "vp-5554": {
       "name": "Kaylin Nguyen",
@@ -51634,10 +51643,19 @@
     },
     "vp-5555": {
       "name": "Liz Lynn Nguyen",
-      "outcome": "not_found",
-      "identitySignals": [],
-      "retrievedAt": "2026-12-09T11:08:44.076Z",
-      "note": "no identity-verified candidate exposed by inspected pages"
+      "outcome": "found",
+      "pageUrl": "https://www.uclahealth.org/providers/elizabeth-nguyen",
+      "imageUrl": "https://www.uclahealth.org/sites/default/files/styles/portrait_3x4_010000_300x400/public/images/nguyen-elizabeth-1992179584.jpg?h=aa1cc3e7&f=a2f2bfac&itok=0UxCFHTF",
+      "sourceType": "official_faculty",
+      "confidence": "HIGH",
+      "identitySignals": [
+        "name",
+        "institution",
+        "department or specialty",
+        "provider identifier"
+      ],
+      "retrievedAt": "2026-12-14T17:32:45.528Z",
+      "note": "Candidate stored after visual review"
     },
     "vp-5559": {
       "name": "Khoa Pham - Pennsylvania State University",
@@ -51662,20 +51680,19 @@
     },
     "vp-5563": {
       "name": "Tan Nguyen - University of California, Irvine",
-      "outcome": "needs_review",
-      "pageUrl": "https://profiles.icts.uci.edu/tan.nguyen",
-      "imageUrl": "https://profiles.icts.uci.edu/Profile/Modules/PropertyList/images/minusSign.gif",
+      "outcome": "found",
+      "pageUrl": "https://www.ucihealth.org/clinicians/tan-nguyen-1942468525",
+      "imageUrl": "https://cdn-images.kyruus.com/providermatch/ucihealth/photos/orig/nguyen-tan-1942468525.png",
       "sourceType": "official_faculty",
-      "confidence": "MEDIUM",
+      "confidence": "HIGH",
       "identitySignals": [
+        "name",
         "institution",
-        "department",
-        "rank",
-        "stored_roster_url",
-        "profile_markup"
+        "department or specialty",
+        "provider identifier"
       ],
-      "retrievedAt": "2026-12-09T11:10:06.213Z",
-      "note": "candidate requires visual review before acceptance"
+      "retrievedAt": "2026-12-14T17:32:45.934Z",
+      "note": "Candidate stored after visual review"
     },
     "vp-5564": {
       "name": "Hanh-Uyen Nguyen-Tang",
@@ -51723,20 +51740,19 @@
     },
     "vp-5569": {
       "name": "Kevin Minh Pham",
-      "outcome": "needs_review",
-      "pageUrl": "https://profiles.icts.uci.edu/kevin.pham",
-      "imageUrl": "https://profiles.icts.uci.edu/Profile/Modules/PropertyList/images/minusSign.gif",
+      "outcome": "found",
+      "pageUrl": "https://www.ucihealth.org/clinicians/kevin-pham-1811524911",
+      "imageUrl": "https://cdn-images.kyruus.com/providermatch/ucihealth/photos/orig/pham-kevin-1811524911.png",
       "sourceType": "official_faculty",
-      "confidence": "MEDIUM",
+      "confidence": "HIGH",
       "identitySignals": [
+        "name",
         "institution",
-        "department",
-        "rank",
-        "stored_roster_url",
-        "profile_markup"
+        "department or specialty",
+        "provider identifier"
       ],
-      "retrievedAt": "2026-12-09T11:11:48.280Z",
-      "note": "candidate requires visual review before acceptance"
+      "retrievedAt": "2026-12-14T17:32:46.312Z",
+      "note": "Candidate stored after visual review"
     },
     "vp-5570": {
       "name": "Victoria Hienvan Nguyen",
