@@ -1,6 +1,10 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { checkDSpaceRecord } from '../scripts/lib/dspace-advisors.ts';
+import {
+  checkCornellApproval,
+  checkDSpaceRecord,
+  checkEPFLRecord,
+} from '../scripts/lib/dspace-advisors.ts';
 
 const id = '109334de-31cf-4cc8-a447-feb9d2c12414';
 const url = `https://utoronto.scholaris.ca/server/api/core/items/${id}`;
@@ -63,6 +67,39 @@ test('DSpace rejects other graduates, conflicting degrees and incomplete metadat
   ])
     assert.ok(checkMetadata(changes));
 });
+test('Western requires the original ETD, publisher, discipline and explicit doctoral degree', () => {
+  const item = url.replace('utoronto.', 'uwo.');
+  const western = {
+    'dc.contributor.author': metadata['dc.contributor.author'],
+    'dc.contributor.advisor': metadata['dc.contributor.advisor'],
+    'dc.type': fields('thesis'),
+    'dc.publisher': fields('The University of Western Ontario'),
+    'uwo.identifier': fields('https://ir.lib.uwo.ca/etd/1234'),
+    'thesis.degree.discipline': fields('Business'),
+    'thesis.degree.name': fields('Ph D'),
+  };
+  const check = (changes: Record<string, unknown>, institution = 'Western University') =>
+    checkDSpaceRecord({
+      ...entry,
+      url: item,
+      responseUrl: item,
+      institution,
+      json: { ...json, metadata: { ...western, ...changes } },
+    });
+  assert.equal(check({}), null);
+  assert.ok(check({}, 'University of Toronto'));
+  for (const changes of [
+    { 'dc.type': fields('Thesis') },
+    { 'dc.publisher': fields('Another University') },
+    { 'uwo.identifier': fields('https://ir.lib.uwo.ca/faculty/1234') },
+    { 'thesis.degree.name': fields('M Sc') },
+    { 'thesis.degree.level': fields('Masters') },
+    { 'thesis.degree.discipline': [] },
+    { 'dc.contributor.advisor': fields('Jones, Ann') },
+  ])
+    assert.ok(check(changes));
+});
+
 test('Toronto accepts a doctoral thesis with a supplementary video only on the same item', () => {
   const media = { 'dc.type': fields('Thesis', 'Video'), 'dc.description.degree': fields('PhD') };
   assert.equal(checkMetadata(media), null);
@@ -292,4 +329,307 @@ test('Cambridge requires the awarding institution, doctoral qualification and co
   ])
     assert.ok(check(changes));
   assert.ok(checkMetadata({ 'cam.supervisor': fields('Extra, Jane') }));
+});
+
+test('only Cornell PhD records can use the official special committee chair', () => {
+  const source = url.replace('utoronto.scholaris.ca', 'ecommons.cornell.edu');
+  const record = {
+    'dc.identifier.uri': fields('https://hdl.handle.net/1813/12345'),
+    'dc.type': fields('dissertation or thesis'),
+    'thesis.degree.level': fields('Doctor of Philosophy'),
+    'thesis.degree.discipline': fields('Government'),
+    'thesis.degree.name': fields('Ph. D., Government'),
+    'dc.contributor.author': metadata['dc.contributor.author'],
+    'dc.contributor.chair': fields('Frank, Jason'),
+    'dc.contributor.committeeMember': fields('Jones, Ann', 'Green, Max'),
+  };
+  const check = (
+    changes: Record<string, unknown> = {},
+    advisor = 'Jason Frank',
+    quote = 'dc.contributor.chair Frank, Jason',
+  ) =>
+    checkDSpaceRecord({
+      ...entry,
+      url: source,
+      responseUrl: source,
+      institution: 'Cornell University',
+      quote,
+      advisors: [advisor],
+      json: { ...json, metadata: { ...record, ...changes } },
+    });
+  assert.equal(check(), null);
+  assert.equal(check({ 'thesis.degree.grantor': fields('Cornell University') }), null);
+  assert.ok(check({}, 'Ann Jones', 'dc.contributor.committeeMember Jones, Ann'));
+  assert.ok(check({}, 'Ann Jones'));
+  for (const changes of [
+    { 'dc.type': fields('Thesis') },
+    { 'dc.identifier.uri': fields('https://hdl.handle.net/0000/12345') },
+    { 'thesis.degree.grantor': fields('Other University') },
+    { 'thesis.degree.level': fields('Masters') },
+    { 'dc.description.degree': fields('MA') },
+    { 'thesis.degree.discipline': fields('History') },
+    { 'thesis.degree.name': fields('MA, Government') },
+    { 'thesis.degree.name': fields('Ph. D., Government', 'MA, Government') },
+    { 'dc.contributor.chair': [] },
+    { 'dc.contributor.chair': fields('Frank, Jason', 'Jones, Ann') },
+    { 'dc.contributor.coChair': fields('Jones, Ann') },
+    { 'dc.contributor.advisor': fields('Jones, Ann') },
+    { 'local.supervisor2': fields('Jones, Ann') },
+  ])
+    assert.ok(check(changes));
+  const { 'dc.contributor.advisor': _, ...otherSchool } = metadata;
+  assert.ok(
+    checkDSpaceRecord({
+      ...entry,
+      json: {
+        ...json,
+        metadata: { ...otherSchool, 'dc.contributor.chair': fields('Frank, Jason') },
+      },
+      advisors: ['Jason Frank'],
+      quote: 'dc.contributor.chair Frank, Jason',
+    }),
+  );
+});
+
+test('a legacy Cornell approval page must match the signed doctoral title page', () => {
+  const url = `https://ecommons.cornell.edu/server/api/core/bitstreams/${id}/content`;
+  const quote = 'Jones,Ann (Chairperson)';
+  const page =
+    'WORK ON CITIES by Linh Thi Tran This thesis/dissertation document has been electronically approved by the following individuals:\n' +
+    quote +
+    '\nRoss,Lee (Minor Member)\nGreen,Max (Minor Member)\n\f' +
+    'WORK ON CITIES\nA Dissertation Presented to the Faculty of the Graduate School of Cornell University In Partial Fulfillment of the Requirements for the Degree of Doctor of Philosophy by Linh Thi Tran August 2010\f';
+  const input = {
+    url,
+    responseUrl: url,
+    graduate: 'Linh Tran',
+    institution: 'Cornell University',
+    quote,
+    advisors: ['Ann Jones'],
+    page,
+  };
+  assert.equal(checkCornellApproval(input), null);
+  assert.equal(
+    checkCornellApproval({
+      ...input,
+      page: page.replace('WORK ON CITIES', 'Work on Cities').replace('In Partial', 'in Partial'),
+    }),
+    null,
+  );
+  const asset =
+    'https://cf003.cdn.4science.cloud/4s-assetstore-prod--cornell--ecommons/12/18/89/12345?Expires=0';
+  assert.equal(checkCornellApproval({ ...input, responseUrl: asset }), null);
+  for (const change of [
+    { responseUrl: asset.replace('cornell--ecommons', 'university--archive') },
+    { responseUrl: asset.replace('cloud/', 'cloud.example.org/') },
+    { url: asset, responseUrl: asset },
+    { institution: 'University of Toronto' },
+    { url: `${url}?other` },
+    { responseUrl: `${url}?other` },
+    { url: 'https://example.org/', responseUrl: 'https://example.org/' },
+    { graduate: 'Linh Pham' },
+    { advisors: ['Ann Jones', 'Lee Ross'] },
+    { quote: 'Ross,Lee (Minor Member)', advisors: ['Lee Ross'] },
+    { page: page.replace('Doctor of Philosophy', 'Master of Arts') },
+    { page: page.replace('WORK ON CITIES', 'WORK ON TOWNS') },
+    { page: page.replace('Linh Thi Tran', 'Thanh Pham') },
+    { page: page.replace('(Minor Member)', '(Chairperson)') },
+    { page: page.replace('(Chairperson)', '(Minor Member)') + quote },
+    {
+      page: page.replace('Jones,Ann', 'Tran,Linh Thi'),
+      quote: 'Tran,Linh Thi (Chairperson)',
+      advisors: ['Linh Thi Tran'],
+    },
+    { page: page.replace('\f', ' ') },
+  ])
+    assert.ok(checkCornellApproval({ ...input, ...change }));
+});
+
+test('Griffith keeps primary and other advisors in separate ordered fields', () => {
+  const item = url.replace('utoronto.scholaris.ca', 'research-repository.griffith.edu.au');
+  const catalog = {
+    'dc.type': fields('Griffith thesis'),
+    'dc.identifier.uri': fields('https://hdl.handle.net/10072/123456'),
+    'gro.thesis.degreelevel': fields('Thesis (PhD Doctorate)'),
+    'gro.thesis.degreeprogram': fields('Doctor of Philosophy (PhD)'),
+    'dc.contributor.author': metadata['dc.contributor.author'],
+    'dc.contributor.advisor': metadata['dc.contributor.advisor'],
+  };
+  const secondary = 'dc.contributor.otheradvisor';
+  const label = `${entry.quote} ${secondary} Smith, Kim ${secondary} Chu, Kai`;
+  const check = (
+    changes: Record<string, unknown>,
+    advisors = entry.advisors,
+    quote = entry.quote,
+  ) =>
+    checkDSpaceRecord({
+      ...entry,
+      url: item,
+      responseUrl: item,
+      institution: 'Griffith University',
+      json: { ...json, metadata: { ...catalog, ...changes } },
+      advisors,
+      quote,
+    });
+  assert.equal(check({}), null);
+  const both = { [secondary]: fields('Smith, Kim', 'Chu, Kai') };
+  const names = [...entry.advisors, 'Kim Smith', 'Kai Chu'];
+  assert.equal(check(both, names, label), null);
+  assert.equal(
+    check(
+      {
+        ...both,
+        'gro.thesis.degreeprogram': fields('Doctor of Philosophy'),
+        'dc.identifier.uri': fields('http://hdl.handle.net/10072/235'),
+      },
+      names,
+      label,
+    ),
+    null,
+  );
+  assert.ok(check(both));
+  assert.ok(check(both, names.slice(0, 3), label));
+  assert.ok(check(both, names, label.replace(secondary, 'dc.contributor.advisor')));
+  assert.ok(check(both, [...entry.advisors, 'Kai Chu', 'Kim Smith'], label));
+  assert.ok(check({ ...both, [secondary]: [...both[secondary]].reverse() }, names, label));
+  assert.ok(check({ ...both, 'dc.contributor.otheradvisor2': fields('Lee, Mai') }, names, label));
+  assert.ok(
+    check(
+      { [secondary]: fields('Jones, Ann') },
+      [...entry.advisors, 'Ann Jones'],
+      `${entry.quote} ${secondary} Jones, Ann`,
+    ),
+  );
+  assert.ok(
+    check(
+      { [secondary]: catalog['dc.contributor.advisor'], 'dc.contributor.advisor': [] },
+      entry.advisors,
+      entry.quote.replaceAll('dc.contributor.advisor', secondary),
+    ),
+  );
+  assert.ok(check({ ...both, 'gro.thesis.supervisor': fields('Lee, Mai') }, names, label));
+  assert.ok(checkMetadata(both));
+  for (const changes of [
+    { 'dc.type': fields('Thesis') },
+    { 'dc.identifier.uri': fields('https://hdl.handle.net/123/123456') },
+    { 'gro.thesis.degreelevel': fields('Thesis (Masters)') },
+    { 'gro.thesis.degreeprogram': fields('Master of Philosophy') },
+    { 'gro.thesis.degreeprogram': fields('Doctor of Philosophy', 'Master of Philosophy') },
+    { 'gro.thesis.degreeprogram': [] },
+    { 'thesis.degree.name': fields('M.Sc.') },
+    { [secondary]: [] },
+  ])
+    assert.ok(check(changes));
+});
+
+const handle = '20.500.14299/12345';
+const epflUrl = `https://infoscience.epfl.ch/handle/${handle}`;
+const publication = `https://infoscience.epfl.ch/entities/publication/${id}`;
+const epflMetadata = {
+  ...metadata,
+  'dc.type': fields('thesis::doctoral thesis'),
+  'dc.title': fields("A & B's comparison"),
+  'dspace.entity.type': fields('Publication'),
+  'dc.publisher': fields('EPFL'),
+  'epfl.thesis.number': fields('1234'),
+  'dc.identifier.uri': fields(epflUrl),
+  'dc.identifier.doi': fields('10.5075/epfl-thesis-1234'),
+  'dc.date.issued': fields('2014'),
+  'epfl.thesis.jury': fields('Green, Max'),
+};
+const epflItem = {
+  id,
+  uuid: id,
+  type: 'item',
+  entityType: 'Publication',
+  handle,
+  isArchived: true,
+  isWithdrawn: false,
+  isDiscoverable: true,
+  metadata: epflMetadata,
+};
+
+function infoscience(...items: unknown[]) {
+  const slots = items.map((data, i) => [i, { data }]);
+  const state = { NGRX_STATE: { core: { 'cache/object': Object.fromEntries(slots) } } };
+  const json = JSON.stringify(state)
+    .replaceAll('&', '&a;')
+    .replaceAll('"', '&q;')
+    .replaceAll("'", '&s;');
+  return `<script id="dspace-angular-state" type="application/json">${json}</script>`;
+}
+const epflEntry = {
+  ...entry,
+  institution: 'École Polytechnique Fédérale de Lausanne',
+  year: 2014,
+  url: epflUrl,
+  responseUrl: publication,
+  html: infoscience(epflItem),
+};
+
+test('Infoscience binds one archived EPFL publication to its handle and final URL', () => {
+  assert.equal(checkEPFLRecord(epflEntry), null);
+  assert.equal(
+    checkEPFLRecord({
+      ...epflEntry,
+      year: 2015,
+      institution: 'Swiss Federal Institute of Technology Lausanne (EPFL)',
+      url: publication,
+    }),
+    null,
+  );
+  const other = { ...epflItem, id: 'other', uuid: 'other', handle: `${handle}9` };
+  assert.equal(checkEPFLRecord({ ...epflEntry, html: infoscience(other, epflItem) }), null);
+  for (const changes of [
+    { institution: 'University of Lausanne' },
+    { url: `${epflUrl}8` },
+    { url },
+    { responseUrl: `${publication}?foo` },
+    { responseUrl: publication.replace('epfl.ch', 'example.org') },
+    { html: infoscience(other) },
+    { html: infoscience(epflItem, epflItem) },
+    { html: epflEntry.html + epflEntry.html },
+    { html: epflEntry.html.replace('&q;', 'bad') },
+    { html: entry.quote },
+    { year: 2017 },
+    { graduate: 'Linh Pham' },
+  ])
+    assert.ok(checkEPFLRecord({ ...epflEntry, ...changes }));
+  for (const changes of [
+    { id: 'wrong' },
+    { uuid: 'wrong' },
+    { handle: 'wrong' },
+    { entityType: 'Person' },
+    { isArchived: false },
+    { isWithdrawn: true },
+    { isDiscoverable: false },
+    { metadata: null },
+  ])
+    assert.ok(checkEPFLRecord({ ...epflEntry, html: infoscience({ ...epflItem, ...changes }) }));
+});
+
+test('Infoscience rejects partial citations, jury members and conflicting thesis fields', () => {
+  for (const changes of [
+    { advisors: ['Ann Jones'], quote: 'dc.contributor.advisor Jones, Ann' },
+    { advisors: ['An Lê', 'Ann Jones'] },
+    { advisors: ['Ann Jones', 'Max Green'] },
+    { quote: 'dc.contributor.advisor Jones, Ann' },
+  ])
+    assert.ok(checkEPFLRecord({ ...epflEntry, ...changes }));
+  for (const changes of [
+    { 'dc.type': fields('thesis::master thesis') },
+    { 'dc.publisher': fields('UNIL') },
+    { 'dc.description.degree': fields('MSc') },
+    { 'dc.date.issued': fields('unknown') },
+    { 'epfl.thesis.number': fields('2345') },
+    { 'dc.identifier.uri': fields(`${epflUrl}5`) },
+    { 'dc.identifier.doi': fields('10.5075/epfl-thesis-12345') },
+    { 'dc.creator': fields('Tran, Linh') },
+    { 'dc.contributor.author': fields('Tran, Linh', 'Le, An') },
+    { 'dc.contributor.advisor': [{ value: 'Jones, Ann', place: 1 }] },
+    { 'epfl.thesis.coSupervisor': fields('Pham, Linh') },
+  ]) {
+    const html = infoscience({ ...epflItem, metadata: { ...epflMetadata, ...changes } });
+    assert.ok(checkEPFLRecord({ ...epflEntry, html }));
+  }
 });

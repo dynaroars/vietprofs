@@ -297,6 +297,7 @@ interface ThesisRecord {
   responseUrl: string;
   xml: string;
   graduate: string;
+  year?: number;
   quote: string;
   advisors: string[];
 }
@@ -306,6 +307,7 @@ export function checkThesesFrRecord({
   responseUrl,
   xml,
   graduate,
+  year,
   quote,
   advisors,
 }: ThesisRecord) {
@@ -324,15 +326,37 @@ export function checkThesesFrRecord({
     return 'unrecognized thesis record';
   const parts = records[1].split('</bibo:Thesis>');
   if (parts.length !== 2) return 'unrecognized thesis record';
-  const body = parts[0].replace(/\s+/g, ' ');
+  const body = parts[0]
+    .replace(/<!--([\s\S]*?)-->/g, (comment, label) =>
+      label === 'Directeur de thèse / Thesis advisor' ? comment : ' ',
+    )
+    .replace(/\s+/g, ' ');
   const author =
-    /<marcrel:aut> <foaf:Person rdf:about="([^"]+)"> <foaf:name>([^<]+)<\/foaf:name> <\/foaf:Person> <\/marcrel:aut>/.exec(
+    /<marcrel:aut> <foaf:Person(?: rdf:about="([^"]+)")?> <foaf:name>([^<]+)<\/foaf:name> <\/foaf:Person> <\/marcrel:aut>/.exec(
       body,
     );
   if (!author || body.match(/<marcrel:aut\b/g)?.length !== 1)
     return 'missing or ambiguous thesis author';
   if (!namesMatch(nameTokens(graduate), nameTokens(author[2])))
     return 'thesis author does not match roster name';
+  // An older record may have no author IdRef. In that case a subset
+  // match is too weak. Require the full byline in display order, three
+  // distinct name tokens and the defense year (not the NNT prefix).
+  if (!author[1]) {
+    const byline = /^([\p{L}\p{M} -]+), ([\p{L}\p{M} -]+)$/u.exec(author[2]);
+    const accepted = /<dcterms:dateAccepted>(\d{4})-\d{2}-\d{2}<\/dcterms:dateAccepted>/.exec(body);
+    if (
+      !byline ||
+      nameTokens(graduate).length < 3 ||
+      normalized(`${byline[2]} ${byline[1]}`) !== normalized(graduate.split(' - ')[0]) ||
+      !year ||
+      body.match(/<dc:date\b/g)?.length !== 1 ||
+      !body.includes(`<dc:date>${year}</dc:date>`) ||
+      body.match(/<dcterms:dateAccepted\b/g)?.length !== 1 ||
+      accepted?.[1] !== String(year)
+    )
+      return 'verify full author and defense year for thesis without an author IdRef';
+  }
   const entries = [
     ...body.matchAll(
       /<!--(Directeur de thèse \/ Thesis advisor)--><marcrel:ths> <foaf:Person rdf:about="([^"]+)"> <foaf:name>([^<,]+), ([^<,]+)<\/foaf:name> <\/foaf:Person> <\/marcrel:ths>/g,
