@@ -4,7 +4,7 @@ import { stripHtml } from './utils.ts';
 type ContentCheck = { warning?: string; unverifiable?: string };
 
 const challenge =
-  /<title[^>]*>\s*(?:just a moment|access denied|attention required|security verification|robot check|checking your browser)|request unsuccessful\.\s*incapsula incident|performing security verification|verify (?:that )?you are human|anti-ddos flood protection/i;
+  /<title[^>]*>\s*(?:just a moment|access denied|attention required|security verification|robot check|radware captcha page|checking your browser)|request unsuccessful\.\s*incapsula incident|performing security verification|verify (?:that )?you are human|anti-ddos flood protection/i;
 const missing =
   /<(title|h1)\b[^>]*>[^<]*(?:\b404\b|not found|does not exist|page non trouvée|fehlerseite)[^<]*<\/(?:title|h1)>/i;
 
@@ -107,14 +107,21 @@ export function redirectWarning(from: string, to: string, field: string): string
     // A search term can reappear in the results without opening a profile.
     const search = /\/(?:search|search-results)(?:\.(?:html?|php|aspx?))?$/i.test(destination);
     const identifyingQuery = (u: URL) =>
-      [...u.searchParams].some(
-        ([key, value]) =>
+      [...u.searchParams].some(([key, value]) => {
+        // Miami names an individual directory path in up. Uppsala uses a
+        // staff number in query. Neither a generic search nor a blank key
+        // establishes that the redirect retained an individual profile.
+        if (key === 'up')
+          return /\/directory$/i.test(path(u)) && /^\/directory\/[\w-][\w.-]*\/?$/.test(value);
+        if (key === 'query') return /\/staff$/i.test(path(u)) && /^N\d{2}-\d{4}$/.test(value);
+        return (
           (!search || key.toLowerCase() !== 'q') &&
           /^(?:(?:user|person|profile|staff|faculty|member|author|expert|res|researcher)(?:[_-]?(?:id|name))?|id|uid|pid|slug|name|q)$/i.test(
             key,
           ) &&
-          value.trim(),
-      );
+          value.trim()
+        );
+      });
     if (identifyingQuery(end)) return;
     const lostQuery = identifyingQuery(start);
     if (original.toLowerCase() === destination.toLowerCase() && !lostQuery) return;
