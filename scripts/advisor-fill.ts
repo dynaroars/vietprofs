@@ -25,6 +25,7 @@ import {
   completeAdvisorList,
 } from './lib/advisor-evidence.ts';
 import { checkDSpaceRecord } from './lib/dspace-advisors.ts';
+import { checkFigshareRecord } from './lib/figshare-advisors.ts';
 import { checkMinnesotaRegister } from './lib/minnesota-register.ts';
 import { stripHtml } from './lib/utils.ts';
 
@@ -135,6 +136,19 @@ async function checkSource(
     });
   }
   // Never treat search results or an unrelated part of a metadata export as prose.
+  if ([url, res.url].some((u) => u && new URL(u).hostname === 'api.figshare.com')) {
+    if (Array.isArray(quote)) return 'a thesis record requires the complete catalog passage';
+    return checkFigshareRecord({
+      url,
+      responseUrl: res.url,
+      json: JSON.parse(buf.toString('utf8')),
+      graduate: entry.name,
+      institution: entry.phdInstitution,
+      year: entry.phdYear,
+      quote,
+      advisors,
+    });
+  }
   const isCatalog = (u: string) =>
     /^\/server\/api\/(?:core\/items|discover)\//.test(new URL(u).pathname);
   if (

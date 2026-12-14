@@ -441,6 +441,20 @@ institution and no `phdAdvisors`, CS and STEM first, skipping ids checked recent
    and the doctoral role yourself. Other results are logged as held or not found. PDF sources
    need `pdftotext` (install `poppler-utils` if it is missing). Don't edit `phdAdvisors` by hand
    to get around a hold.
+   For Carnegie Mellon's KiltHub and Monash University's Bridges, use the single public
+   [Figshare item](https://docs.figshare.com/old_docs/api/articles/) at
+   `https://api.figshare.com/v2/articles/<number>`. Check the institutional landing page,
+   author, thesis subject, degree, and year against the person's own CV or university bio.
+   Search by author and repeat with alternate name orders. A search result alone cannot
+   establish identity. For KiltHub copy the entire `Advisor(s)` field including its label
+   and line breaks between names. For Monash copy the principal supervisor and every
+   populated numbered field in order, including the labels, e.g.
+   `Principal supervisor Ann Jones Additional supervisor 1 Minh Le`.
+   Check `Course` and `Year of Award` separately from publication dates. Resolve year
+   discrepancies before applying. A [file-only embargo](https://info.figshare.com/user-guide/how-figshare-aligns-with-the-fair-principles/)
+   can leave the catalog public. Use only the published metadata in that case. A combined
+   advisor or committee chair label is ambiguous. Look for an explicit doctoral role in
+   another source.
    For a DSpace record, open the single archived item at
    `https://<university-repository>/server/api/core/items/<uuid>`. Check the author, topic,
    doctoral program, degree and year. A search response may mix several authors and degrees.
