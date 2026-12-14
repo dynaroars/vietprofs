@@ -1552,9 +1552,12 @@
       "source": "https://luuquangtrung.github.io/assets/pdf/luu_cv_fr.pdf"
     },
     "vp-0622": {
-      "checkedAt": "2026-11-28",
-      "outcome": "not-found",
-      "note": "Checked personal site and official profile (and CV/bio pages where linked); no explicit PhD advisor statement."
+      "checkedAt": "2026-12-14",
+      "outcome": "applied",
+      "advisors": [
+        "Patrick Loumeau"
+      ],
+      "source": "https://theses.fr/2004ENST0009.rdf"
     },
     "vp-0625": {
       "checkedAt": "2026-11-28",
@@ -2691,6 +2694,14 @@
       ],
       "source": "https://api.archives-ouvertes.fr/search/?q=halId_s:tel-00340109&fl=authFullName_s,title_s,director_s"
     },
+    "vp-1467": {
+      "checkedAt": "2026-12-14",
+      "outcome": "applied",
+      "advisors": [
+        "Isabelle Leray"
+      ],
+      "source": "https://theses.fr/2007DENS0021.rdf"
+    },
     "vp-1476": {
       "checkedAt": "2026-12-14",
       "outcome": "applied",
@@ -2869,6 +2880,14 @@
         "Bo Zhou"
       ],
       "source": "https://researchonline.ljmu.ac.uk/id/eprint/9241/"
+    },
+    "vp-1605": {
+      "checkedAt": "2026-12-14",
+      "outcome": "applied",
+      "advisors": [
+        "Martin Ruckes"
+      ],
+      "source": "https://cf.uni-hohenheim.de/daniel-hoang"
     },
     "vp-1616": {
       "checkedAt": "2026-12-14",
@@ -3051,6 +3070,14 @@
       "checkedAt": "2026-11-28",
       "outcome": "not-found",
       "note": "Checked TH Köln profile/site; no advisor named."
+    },
+    "vp-1898": {
+      "checkedAt": "2026-12-14",
+      "outcome": "applied",
+      "advisors": [
+        "Thomas Pino"
+      ],
+      "source": "https://theses.fr/2017SACLS068.rdf"
     },
     "vp-1996": {
       "checkedAt": "2026-12-14",
@@ -3299,6 +3326,15 @@
         "Alain Bourdin"
       ],
       "source": "https://theses.fr/2011PEST1137.rdf"
+    },
+    "vp-2560": {
+      "checkedAt": "2026-12-14",
+      "outcome": "applied",
+      "advisors": [
+        "Didier Maquin",
+        "José Ragot"
+      ],
+      "source": "https://w3.cran.univ-lorraine.fr/perso/didier.maquin/fr/theses.html"
     },
     "vp-2563": {
       "checkedAt": "2026-11-28",
@@ -4093,6 +4129,15 @@
       "outcome": "not-found",
       "note": "researchmap returned 403; AIST profile not checked for advisor; no dissertation record found"
     },
+    "vp-3344": {
+      "checkedAt": "2026-12-14",
+      "outcome": "applied",
+      "advisors": [
+        "Olivier Walker",
+        "Maggy Hologne"
+      ],
+      "source": "https://theses.fr/2019LYSE1321.rdf"
+    },
     "vp-3348": {
       "checkedAt": "2026-12-14",
       "outcome": "applied",
@@ -4369,6 +4414,15 @@
         "Raoul de Charette"
       ],
       "source": "https://anhquancao.github.io/"
+    },
+    "vp-3661": {
+      "checkedAt": "2026-12-14",
+      "outcome": "applied",
+      "advisors": [
+        "Bruno Merz",
+        "András Bárdossy"
+      ],
+      "source": "https://www.gfz.de/staff/viet.dung.nguyen"
     },
     "vp-3663": {
       "checkedAt": "2026-11-28",
