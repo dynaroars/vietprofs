@@ -2348,10 +2348,19 @@
     },
     "vp-1410": {
       "name": "Lap-Cuong Hua",
-      "outcome": "not_found",
-      "identitySignals": [],
-      "retrievedAt": "2026-10-14T12:23:09.845Z",
-      "note": "no identity-verified candidate exposed by inspected pages"
+      "outcome": "found",
+      "identitySignals": [
+        "name",
+        "institution",
+        "rank",
+        "doctoral institution"
+      ],
+      "retrievedAt": "2026-12-14T12:39:54.415Z",
+      "note": "Candidate stored after visual review",
+      "pageUrl": "https://www.un-ihe.org/people/staff/lap-cuong-hua",
+      "imageUrl": "https://ihe-delft-ihe-website-production.s3.eu-central-1.amazonaws.com/s3fs-public/styles/530x530/public/2024-03/Lap-Cuong%20Hua.jpeg?itok=o3hfsQf3",
+      "sourceType": "official_faculty",
+      "confidence": "HIGH"
     },
     "vp-1413": {
       "name": "Hung Ton-That",

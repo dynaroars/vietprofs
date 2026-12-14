@@ -5497,7 +5497,10 @@
     "undergradYear": 2009,
     "msInstitution": "Clark University",
     "portrait": "portraits/146-diep-nguyen-seattle-pacific-university.webp",
-    "portraitSource": "https://spu.edu/-/media/academics/college-business-technology/cbt-images/diep-nguyen-300x400-006.ashx"
+    "portraitSource": "https://spu.edu/-/media/academics/college-business-technology/cbt-images/diep-nguyen-300x400-006.ashx",
+    "phdAdvisors": [
+      "Stephen G. Sapp"
+    ]
   },
   {
     "id": "vp-0146",
@@ -5839,7 +5842,7 @@
     "id": "vp-0158",
     "name": "Peter Nguyen",
     "vietnameseName": "Nguyễn Peter",
-    "profileUrl": "https://www.fsb.miamioh.edu/directory/nguyen49",
+    "profileUrl": "https://miamioh.edu/fsb/directory/?up=%2Fdirectory%2Fnguyen49",
     "scholarUrl": "https://scholar.google.com/citations?user=luuIZ7EAAAAJ",
     "university": "Miami University",
     "city": "Oxford",
@@ -5858,7 +5861,11 @@
     "portraitSource": "http://www.fsb.miamioh.edu/fsb/directory/pic/nguyen49.jpg",
     "msInstitution": "Western University",
     "undergradInstitution": "Western University",
-    "undergradYear": 2011
+    "undergradYear": 2011,
+    "phdAdvisors": [
+      "Xin (Shane) Wang",
+      "June Cotte"
+    ]
   },
   {
     "id": "vp-0159",
@@ -12158,7 +12165,7 @@
     "id": "vp-0377",
     "name": "Loan Dao",
     "vietnameseName": "Đào Loan",
-    "profileUrl": "https://www.calstatela.edu/academic/aaas/affiliated.php",
+    "profileUrl": "https://www.calstatela.edu/academic/aaas/faculty#:~:text=Loan%20Dao",
     "university": "California State University, Los Angeles",
     "city": "Los Angeles",
     "state": "California",
@@ -12179,7 +12186,7 @@
     "id": "vp-0378",
     "name": "Juily Iyn Vo Phun",
     "vietnameseName": "Juily Iyn Vo Phun",
-    "profileUrl": "https://www.calstatela.edu/academic/aaas/affiliated.php#juily",
+    "profileUrl": "https://www.calstatela.edu/academic/aaas/faculty#:~:text=Juily%20Phun",
     "linkedinUrl": "https://www.linkedin.com/in/juily-phun-8078b190/",
     "university": "California State University, Los Angeles",
     "city": "Los Angeles",
@@ -12196,7 +12203,11 @@
     "country": "United States",
     "portrait": "portraits/385-juily-iyn-vo-phun-california-state-university-los-angeles.webp",
     "portraitSource": "https://www.calstatela.edu/sites/default/files/styles/cards__329x231_/public/Juily-5.png?itok=ki_YpxyY",
-    "websiteUrl": "https://www.calstatela.edu/caohp"
+    "websiteUrl": "https://www.calstatela.edu/caohp",
+    "phdYear": 2016,
+    "phdAdvisors": [
+      "Vicki L Ruíz"
+    ]
   },
   {
     "id": "vp-0379",
@@ -34786,7 +34797,7 @@
     "department": "Light-Matter Interactions for Quantum Technologies Unit",
     "rank": "Researcher",
     "track": "Research",
-    "profileUrl": "https://groups.oist.jp/light/viet-giang-truong",
+    "profileUrl": "https://www.oist.jp/research/research-units/light/unit-members",
     "scholarUrl": "https://scholar.google.com/citations?user=rvjL-ZgAAAAJ",
     "researchAreas": [
       "Nanophotonics",
@@ -34796,7 +34807,8 @@
       "Quantum Technologies"
     ],
     "phdInstitution": "Gwangju Institute of Science and Technology",
-    "phdYear": 2008
+    "phdYear": 2008,
+    "postdocInstitution": "University College Cork"
   },
   {
     "id": "vp-1253",
@@ -38629,12 +38641,12 @@
     "id": "vp-1410",
     "name": "Lap-Cuong Hua",
     "vietnameseName": "Hứa Lập Cường",
-    "profileUrl": "https://www.un-ihe.org/people/lap-cuong-hua",
+    "profileUrl": "https://www.un-ihe.org/people/staff/lap-cuong-hua",
     "university": "IHE Delft Institute for Water Education",
     "city": "Delft",
     "country": "Netherlands",
     "department": "Department of Water Supply, Sanitation, and Environmental Engineering",
-    "rank": "Assistant Professor",
+    "rank": "Lecturer",
     "track": "Tenure-line",
     "researchAreas": [
       "Water Treatment",
@@ -38644,7 +38656,14 @@
       "Water Quality Engineering"
     ],
     "phdInstitution": "National Chiao Tung University",
-    "phdYear": 2018
+    "phdYear": 2018,
+    "linkedinUrl": "https://www.linkedin.com/in/lap-cuong-hua-9846a66a/",
+    "undergradInstitution": "Ho Chi Minh City University of Technology",
+    "undergradYear": 2012,
+    "msInstitution": "National Chiao Tung University",
+    "postdocInstitution": "National Chiao Tung University",
+    "portrait": "portraits/vp-1410-lap-cuong-hua.webp",
+    "portraitSource": "https://ihe-delft-ihe-website-production.s3.eu-central-1.amazonaws.com/s3fs-public/styles/530x530/public/2024-03/Lap-Cuong%20Hua.jpeg?itok=o3hfsQf3"
   },
   {
     "id": "vp-1411",
@@ -56509,7 +56528,7 @@
   {
     "id": "vp-2236",
     "name": "Adrien Nguyen-Huu",
-    "profileUrl": "https://www.cee-m.fr/member/nguyen-huu-adrien/",
+    "profileUrl": "https://esploro.umontpellier.fr/esploro/profile/adrien_nguyen_huu",
     "university": "Université de Montpellier",
     "city": "Montpellier",
     "country": "France",
@@ -56525,7 +56544,14 @@
     "portraitSource": "https://www.cee-m.fr/wp-content/uploads/2018/01/nguyen-huu.jpg",
     "phdInstitution": "Paris Dauphine University–PSL",
     "phdYear": 2012,
-    "postdocInstitution": "McMaster University"
+    "postdocInstitution": "McMaster University",
+    "websiteUrl": "https://sites.google.com/site/anhhomepage/home",
+    "linkedinUrl": "https://www.linkedin.com/in/adrien-nguyen-huu-89b89788/",
+    "msInstitution": "Université Paris Diderot",
+    "phdAdvisors": [
+      "Bruno Bouchard",
+      "Nadia Oudjane"
+    ]
   },
   {
     "id": "vp-2237",
@@ -57394,7 +57420,13 @@
       "Measurement and Evaluation"
     ],
     "portrait": "portraits/vp-2278-ngan-nguyen-oakland-university.webp",
-    "portraitSource": "https://www.oakland.edu/media/Oakland/Assets/OUWB/images/faculty-staff/Nguyen-Ngan.jpg"
+    "portraitSource": "https://www.oakland.edu/media/Oakland/Assets/OUWB/images/faculty-staff/Nguyen-Ngan.jpg",
+    "undergradYear": 2006,
+    "phdYear": 2012,
+    "phdAdvisors": [
+      "Timothy D. Wilson",
+      "Andrew J. Nelson"
+    ]
   },
   {
     "id": "vp-2279",
@@ -63189,7 +63221,7 @@
     "id": "vp-2543",
     "name": "Minh Phong Bui",
     "vietnameseName": "Bùi Minh Phong",
-    "profileUrl": "https://compalg.inf.elte.hu/en/content/staff.t.44378",
+    "profileUrl": "https://compalg.inf.elte.hu/en/staff",
     "university": "Eötvös Loránd University",
     "city": "Budapest",
     "country": "Hungary",
@@ -86479,7 +86511,10 @@
     "city": "Hayward",
     "websiteUrl": "https://www.csueastbay.edu/krg/",
     "portrait": "portraits/vp-3575-my-phung-jenny-o.webp",
-    "portraitSource": "https://csapps.csueastbay.edu/directory/profiles/files/images/kpe/mpjo-nov-2023.jpeg"
+    "portraitSource": "https://csapps.csueastbay.edu/directory/profiles/files/images/kpe/mpjo-nov-2023.jpeg",
+    "phdAdvisors": [
+      "Craig Hall"
+    ]
   },
   {
     "id": "vp-3576",
@@ -86938,9 +86973,12 @@
       "Li-Fraumeni Syndrome"
     ],
     "mdInstitution": "University of Texas Medical Branch at Galveston",
-    "profileUrl": "https://www.obgyn.pitt.edu/people/phuong-mai-md-ms",
+    "profileUrl": "https://hillmanresearch.upmc.edu/researchers/phuong-mai-1ff2e405-4167-924e-0fc5-595639b9",
     "portrait": "portraits/vp-3595-phuong-mai.webp",
-    "portraitSource": "https://www.obgyn.pitt.edu/sites/default/files/person-images/MAI_PHUONG_MD_OBG_20160825_.jpg"
+    "portraitSource": "https://www.obgyn.pitt.edu/sites/default/files/person-images/MAI_PHUONG_MD_OBG_20160825_.jpg",
+    "undergradInstitution": "University of Houston",
+    "undergradYear": 1993,
+    "postdocInstitution": "City of Hope"
   },
   {
     "id": "vp-3596",
@@ -114674,7 +114712,7 @@
       "Fraud Examination",
       "Auditing"
     ],
-    "profileUrl": "https://dan.uwo.ca/people/full_time_faculty/index.html"
+    "profileUrl": "https://dan.uwo.ca/people/full-time-faculty/index.html"
   },
   {
     "id": "vp-4991",
@@ -125393,7 +125431,7 @@
     "rank": "Researcher",
     "track": "Research",
     "institutionType": "Public research institute",
-    "profileUrl": "https://people.csiro.au/q/j/james-quach",
+    "profileUrl": "https://research.csiro.au/quantumbattery/group-members/",
     "websiteUrl": "https://research.csiro.au/quantumbattery/",
     "scholarUrl": "https://scholar.google.com/citations?user=A2n-KbsAAAAJ",
     "researchAreas": [
