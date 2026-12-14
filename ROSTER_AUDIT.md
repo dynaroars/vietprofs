@@ -18,6 +18,7 @@ Run the following commands from the repository root with Node 24, Git history, a
 npm run audit-roster --silent -- --commit 83177ef0 > /tmp/vietprofs-audit.json
 jq '.sectors, (.queues | map_values(length)), .cohort.undergradYear.sample' /tmp/vietprofs-audit.json
 jq '.feeders.targets[:10], .feeders.possibleVariants' /tmp/vietprofs-audit.json
+jq '.relationships.advisorLeads' /tmp/vietprofs-audit.json
 npm run find-roster-matches -- --roster
 node scripts/fetch-portraits.ts --status
 ```
@@ -30,6 +31,13 @@ With a hash, it compares an import against its first parent and follows existing
 The sample takes up to six IDs per group in ascending SHA-256 order of the literal ID.
 Lists overlap.
 A flag calls for checking evidence, never automatic deletion.
+
+`relationships.advisorLeads` compares each recorded doctoral advisor with roster names in either order.
+It ignores accents, initials, inferred Vietnamese spellings and the student’s own ID.
+It lists every candidate together and skips the name if a matching advisor already has a doctoral relationship to the student.
+For example, two people named Tin Nguyen have different fields.
+Check the dissertation, past appointments and publication lists before choosing an ID.
+Follow the [relationship evidence rules](TASKS/discover_academic_relationships.md).
 
 | Sector from sectorOf | People | Unconfirmed | Portrait | Website | Scholar | No education institution |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |

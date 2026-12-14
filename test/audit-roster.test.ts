@@ -3,6 +3,7 @@ import test from 'node:test';
 import type { RosterEntry } from '../src/data.ts';
 import { feederAudit } from '../scripts/lib/discovery.ts';
 import {
+  advisorLeads,
   auditRoster,
   historicalRoster,
   schoolCohort,
@@ -222,4 +223,35 @@ test('school reviews flag a retained employer match at import even if the facult
     retained: ['move', 'same'],
     matchedEmployerAtImport: ['move'],
   });
+});
+
+test('advisor leads retain namesakes, ignore inferred spellings and omit self matches', () => {
+  const rows = [
+    row('s', { name: 'Anh Do', phdAdvisors: ['Tin Nguyen', 'Lê Hà', 'Anh Do', 'Lam', 'Mai Bui'] }),
+    row('b', { name: 'Tin Nguyen - University B' }),
+    row('a', { name: 'Nguyễn Tín', vietnameseName: 'Nguyễn Tín' }),
+    row('c', { name: 'Emily Smith', vietnameseName: 'Hà Lê' }),
+    row('d', { name: 'Lam' }),
+    row('e', { name: 'Amy Smith', vietnameseNameInferred: 'Bùi Mai' }),
+  ];
+  assert.deepEqual(advisorLeads(rows, []), [
+    { student: 's', advisor: 'Tin Nguyen', candidates: ['a', 'b'] },
+    { student: 's', advisor: 'Lê Hà', candidates: ['c'] },
+  ]);
+});
+
+test('only a doctoral edge from an advisor candidate to this student resolves a lead', () => {
+  const rows = [
+    row('s', { phdAdvisors: ['Tin Nguyen'] }),
+    row('a', { name: 'Tin Nguyen - School A' }),
+    row('b', { name: 'Tin Nguyen - School B' }),
+  ];
+  const edge = { type: 'doctoral-advisor', sourceId: 'a', targetId: 's' } as const;
+  assert.deepEqual(advisorLeads(rows, [edge]), []);
+  const others = [
+    { ...edge, type: 'coauthor' },
+    { ...edge, sourceId: 's', targetId: 'a' },
+    { ...edge, targetId: 'b' },
+  ] as const;
+  assert.deepEqual(advisorLeads(rows, [...others]), advisorLeads(rows, []));
 });
