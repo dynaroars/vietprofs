@@ -606,26 +606,47 @@ const selectedIds = audit
 const selected = people.filter(
   (person) => selectedIds.has(person.id) && (!person.portrait || replaceExisting || audit),
 );
-await mkdir(portraitsDir, { recursive: true });
+if (applying) await mkdir(portraitsDir, { recursive: true });
 if (applying && !(await faceCheckAvailable()))
   throw new Error(
     `face check unavailable: run 'python3 -m pip install opencv-python-headless numpy && python3 -m pip install --force-reinstall --ignore-installed pillow' (or set PORTRAIT_PYTHON to a Python that has them); refusing to store portraits unchecked`,
   );
 const report: Array<Record<string, unknown>> = [];
+const changed = new Set<string>();
+let storedPortrait = false;
 try {
   for (const person of selected) {
     const protectedPortrait =
       person.directFields?.includes('portrait') || person.directFields?.includes('portraitSource');
     const now = new Date().toISOString();
+    // A search result describes this attempt. Only a successful replacement
+    // can supersede the provenance of an image currently in the roster.
+    const recordAttempt = (entry: ProvenanceEntry, faceCheck?: string) => {
+      report.push({
+        id: person.id,
+        name: person.name,
+        result: entry.outcome,
+        source: entry.sourceType,
+        confidence: entry.confidence,
+        pageUrl: entry.pageUrl,
+        imageUrl: entry.imageUrl,
+        note: entry.note,
+        faceCheck,
+      });
+      if (!applying || person.portrait) return;
+      ledger.entries[person.id] = entry;
+      const item = queue.find((queued) => queued.id === person.id);
+      if (item) item.status = 'unresolved';
+      changed.add(person.id);
+    };
     if (protectedPortrait) {
-      ledger.entries[person.id] = {
+      recordAttempt({
         name: person.name,
         outcome: 'protected',
         identitySignals: [],
         retrievedAt: now,
         note: 'portrait or portraitSource is protected by directFields',
-      };
-      report.push({ id: person.id, name: person.name, result: 'protected' });
+      });
       continue;
     }
     const candidates: Candidate[] = [];
@@ -665,16 +686,13 @@ try {
         }
     const candidate = rankedCandidates(candidates)[0];
     if (!candidate) {
-      ledger.entries[person.id] = {
+      recordAttempt({
         name: person.name,
         outcome: 'not_found',
         identitySignals: [],
         retrievedAt: now,
         note: 'no identity-verified candidate exposed by inspected pages',
-      };
-      const item = queue.find((queued) => queued.id === person.id);
-      if (item) item.status = 'unresolved';
-      report.push({ id: person.id, name: person.name, result: 'not_found' });
+      });
       continue;
     }
     const level = confidence(candidate);
@@ -689,49 +707,25 @@ try {
       retrievedAt: now,
     };
     if (!applying || level !== 'HIGH' || (person.portrait && !replaceExisting)) {
-      ledger.entries[person.id] = {
+      recordAttempt({
         ...entry,
-        outcome: level === 'HIGH' ? 'needs_review' : entry.outcome,
+        outcome: 'needs_review',
         note:
           (applying
             ? 'candidate requires visual review before acceptance'
-            : 'dry run; rerun with --apply after review') +
+            : 'Preview only. Review the candidate and rerun with --apply to record the attempt.') +
           (candidate.page.archivedAt
             ? `; found on the ${candidate.page.archivedAt} Wayback copy of the page, so check the live page or a newer source for a current photo`
             : ''),
-      };
-      if (applying) {
-        const item = queue.find((queued) => queued.id === person.id);
-        if (item) item.status = 'unresolved';
-      }
-      report.push({
-        id: person.id,
-        name: person.name,
-        result: ledger.entries[person.id].outcome,
-        source: candidate.page.sourceType,
-        confidence: level,
       });
       continue;
     }
     const bytes = await fetchImage(candidate.imageUrl);
-    // Every not_found outcome marks the queue item attempted, so --next moves on to other entries.
-    const markUnresolved = () => {
-      const queued = queue.find((item) => item.id === person.id);
-      if (queued) queued.status = 'unresolved';
-    };
     if (!bytes) {
-      ledger.entries[person.id] = {
+      recordAttempt({
         ...entry,
         outcome: 'not_found',
         note: 'candidate image could not be downloaded',
-      };
-      markUnresolved();
-      report.push({
-        id: person.id,
-        name: person.name,
-        result: 'not_found',
-        source: candidate.page.sourceType,
-        confidence: level,
       });
       continue;
     }
@@ -741,61 +735,41 @@ try {
     try {
       await archiveImage(bytes, temporary);
     } catch {
-      ledger.entries[person.id] = {
+      recordAttempt({
         ...entry,
         outcome: 'not_found',
         note: 'candidate could not be converted to a local image',
-      };
-      markUnresolved();
-      report.push({
-        id: person.id,
-        name: person.name,
-        result: 'not_found',
-        source: candidate.page.sourceType,
-        confidence: level,
       });
       continue;
     }
     if (!(await isPortraitLike(temporary))) {
       await unlink(temporary).catch(() => undefined);
-      ledger.entries[person.id] = {
+      recordAttempt({
         ...entry,
         outcome: 'not_found',
         note: 'candidate failed 120x120 or portrait-aspect validation',
-      };
-      markUnresolved();
-      report.push({
-        id: person.id,
-        name: person.name,
-        result: 'not_found',
-        source: candidate.page.sourceType,
-        confidence: level,
       });
       continue;
     }
     const face = await faceVerdict(temporary);
     if (face.verdict !== 'ok') {
       await unlink(temporary).catch(() => undefined);
-      ledger.entries[person.id] = {
-        ...entry,
-        outcome: 'not_found',
-        note: `candidate failed face check: ${face.verdict} (${face.faces} faces)${face.error ? ` ${face.error}` : ''}`,
-      };
-      markUnresolved();
-      report.push({
-        id: person.id,
-        name: person.name,
-        result: 'not_found',
-        source: candidate.page.sourceType,
-        confidence: level,
-        faceCheck: face.verdict,
-      });
+      recordAttempt(
+        {
+          ...entry,
+          outcome: 'not_found',
+          note: `candidate failed face check: ${face.verdict} (${face.faces} faces)${face.error ? ` ${face.error}` : ''}`,
+        },
+        face.verdict,
+      );
       continue;
     }
     await rename(temporary, output);
     person.portrait = portrait;
     person.portraitSource = candidate.imageUrl;
     ledger.entries[person.id] = entry;
+    changed.add(person.id);
+    storedPortrait = true;
     const item = queue.find((queued) => queued.id === person.id);
     if (item) item.status = 'fetched';
     report.push({
@@ -810,10 +784,10 @@ try {
   await renderBrowser?.close().catch(() => undefined);
 }
 if (renderedPages) console.error(`rendered ${renderedPages} page(s) in headless Chromium`);
-await writeFile(provenancePath, `${JSON.stringify(ledger, null, 2)}\n`);
-if (applying) {
-  await writeRosters();
-  await writeQueue(explicitIds || refusedIds ? new Set(selected.map(({ id }) => id)) : undefined);
+if (changed.size) {
+  await writeFile(provenancePath, `${JSON.stringify(ledger, null, 2)}\n`);
+  if (storedPortrait) await writeRosters();
+  await writeQueue(explicitIds || refusedIds || audit ? changed : undefined);
 }
 console.log(
   JSON.stringify(

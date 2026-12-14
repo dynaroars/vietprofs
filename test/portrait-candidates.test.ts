@@ -115,3 +115,124 @@ test('social previews need review unless the photo also appears with the person'
   const photo = '<img src="/linh-tran.jpg" alt="Linh Tran">';
   assert.deepEqual(candidates(preview + photo), candidates(photo));
 });
+
+test('appointment evidence can span the page and one image, but never two images beyond the page excerpt', () => {
+  const marks = imageCandidates(
+    'Example Informatics ' +
+      ' '.repeat(200_000) +
+      '<img src="/university/linh-tran.jpg" class="systems">' +
+      '<img src="/faculty/linh-tran.jpg">',
+    page,
+    { ...person, department: 'Informatics Systems' },
+  );
+  assert.equal(marks.length, 2);
+  assert.deepEqual(marks[0].identitySignals, [
+    'name',
+    'institution',
+    'department',
+    'stored_roster_url',
+  ]);
+  assert.deepEqual(marks[1].identitySignals, ['name', 'stored_roster_url']);
+  assert.deepEqual(marks.map(confidence), ['HIGH', 'MEDIUM']);
+});
+
+test('a shared site path does not turn a lab gallery into portraits of its owner', () => {
+  const gallery = [
+    '<img src="/linh_tran/files/2024/guest.jpg" alt="Chris Lewis">',
+    '<img src="/linh_tran/files/2025/guest-headshot.jpg" alt="Rachel Park">',
+    '<img src="/linh_tran/files/2026/other-headshot.jpg" alt="Quinn Lane">',
+    '<img src="https://cdn.example.org/linhtran.net/posts/drawing.png">',
+  ].join('');
+  const direct = '<img src="/linh_tran/files/staff.jpg" alt="Linh Tran">';
+  assert.deepEqual(candidates(gallery), []);
+  assert.deepEqual(candidates(gallery + direct), candidates(direct));
+  assert.equal(candidates(gallery + direct)[0].urlHasNameEvidence, false);
+});
+
+test('named photo endpoints and renditions still identify the scholar', () => {
+  for (const src of [
+    '/linh-tran/thumbnail',
+    '/linh.tran/photo',
+    '/researchers/linh-tran/avatar.jpg',
+    '/staff/linh_tran.jpg/_jcr_content/renditions/small.jpg',
+    '/files/Tran-Linh.png/32790',
+  ]) {
+    const [candidate] = candidates(`<img src="${src}">`);
+    assert.equal(candidate.urlHasNameEvidence, true, src);
+    assert.equal(confidence(candidate), 'HIGH', src);
+  }
+});
+
+test('responsive sources keep embedded commas, drop data and reject template paths', () => {
+  const [cropped, large] = candidates(
+    '<source srcset="data:image/gif;base64,AA== 1x, /linh-tran.jpg?crop=1,2,5,6&#038;w=200 2x,/linh-tran-large.jpg 3x">',
+  );
+  assert.equal(cropped.imageUrl, 'https://example.edu/linh-tran.jpg?crop=1,2,5,6&w=200');
+  assert.equal(large.imageUrl, 'https://example.edu/linh-tran-large.jpg');
+  for (const url of ['{{ photo }}', '%7B%7BimageUrl%7D%7D', '%3Csvg%20height=64']) {
+    assert.deepEqual(candidates(`<img alt="Linh Tran" src="${url}">`), []);
+  }
+});
+
+test('responsive staff cards retain the image label even when there is no src', () => {
+  for (const attr of ['srcset', 'data-srcset']) {
+    const [candidate] = candidates(
+      `<img width="160" height="180" alt="Photo of Linh Tran" ${attr}="/user/8842.jpg 1x">`,
+    );
+    assert.ok(candidate.altHasNameEvidence);
+    assert.equal(confidence(candidate), 'HIGH');
+  }
+});
+
+test('a plausible portrait in a personal folder stays available only for review', () => {
+  const lead = '<img width="268" height="360" src="/linh.tran/images/lt.jpg">';
+  const [candidate] = candidates(lead);
+  assert.equal(confidence(candidate), 'MEDIUM');
+  assert.ok(candidate.identitySignals.includes('profile_markup'));
+  assert.deepEqual(candidates(lead + lead.replace('lt.jpg', 'another.jpg')), []);
+  assert.deepEqual(candidates(lead.replace('268', '950')), []);
+});
+
+test('explicit label conflicts survive generic copies of the same URL', () => {
+  const generic = '<img src="/linh-tran.jpg">';
+  const conflict = '<img src="/linh-tran.jpg" alt="Picture of Drew Wilson">';
+  for (const tags of [conflict, conflict + generic, generic + conflict]) {
+    const [lead] = candidates(tags);
+    assert.equal(confidence(lead), 'MEDIUM');
+    assert.ok(lead.identitySignals.includes('conflicting_label'));
+  }
+  for (const label of [
+    'Photo of Professor Tran',
+    'Headshot of Dr. Linh Tran',
+    'Photo of a person seated',
+  ]) {
+    const [lead] = candidates(conflict.replace('Picture of Drew Wilson', label));
+    assert.equal(confidence(lead), 'HIGH');
+  }
+});
+
+test('default avatars, covers and group descriptions do not identify a portrait', () => {
+  for (const tag of [
+    '<img alt="Linh Tran" src="/img/default.png">',
+    '<img alt="Linh Tran" src="/files/cropped-Cover-3.png">',
+    '<img alt="Linh Tran meets with students" src="/visit.jpg">',
+    '<img alt="Group photo with Linh Tran" src="/students.jpg">',
+    '<img alt="Exterior profile of the library" src="/campus.jpg">',
+  ])
+    assert.deepEqual(candidates(tag), [], tag);
+});
+
+test('responsive sizes cannot bypass a group label or hide a single review lead', () => {
+  const image = '<img src="/photo-160.jpg" srcset="/photo-320.jpg 2x">';
+  const [lead] = candidates(image);
+  assert.equal(lead.imageUrl, 'https://example.edu/photo-160.jpg');
+  assert.equal(confidence(lead), 'MEDIUM');
+  const responsive =
+    '<img alt="Group photo of Linh Tran" src="/linh-tran.jpg" srcset="/linh-tran-2.jpg 2x">';
+  assert.deepEqual(candidates(responsive), []);
+  const conflict = candidates(
+    responsive.replace('Group photo of Linh Tran', 'Portrait of Jo Daniels'),
+  );
+  assert.equal(conflict.length, 2);
+  assert.ok(conflict.every((item) => confidence(item) === 'MEDIUM'));
+});
