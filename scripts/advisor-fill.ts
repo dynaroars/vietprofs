@@ -15,6 +15,9 @@
 // ["Ann Smith (PhD supervisor)", "Joe Tran (PhD co-supervisor)"]. Confirm the identity and
 // doctoral role manually before submitting a finding. --complete allows a sourced superset of an
 // existing list, retaining every existing advisor and their spelling.
+// For a formal ANU supervisory panel, quote the complete list starting at
+// "supervisory panel" and use the ANU thesis PDF or its repository text file.
+// Verify each role and compare any other sources for omissions before applying.
 import { execFileSync } from 'node:child_process';
 import { readFile, writeFile } from 'node:fs/promises';
 import { parseArgs } from 'node:util';
@@ -22,6 +25,7 @@ import { type RosterEntry, fieldOf } from '../src/data.ts';
 import {
   advisorPageText,
   checkAdvisorPassage,
+  checkANUPanel,
   checkThesesFrRecord,
   completeAdvisorList,
 } from './lib/advisor-evidence.ts';
@@ -212,6 +216,17 @@ async function checkSource(
       cover,
       quote,
       advisors,
+    });
+  }
+  if (typeof quote === 'string' && /\bsupervisory\s+panel\b/i.test(quote)) {
+    return checkANUPanel({
+      url,
+      responseUrl: res.url,
+      page: documentText(buf),
+      quote,
+      advisors,
+      graduate: entry.name,
+      institution: entry.phdInstitution,
     });
   }
   return checkAdvisorPassage(documentText(buf), quote, advisors, entry.phdInstitution);
