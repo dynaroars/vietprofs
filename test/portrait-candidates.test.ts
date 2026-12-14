@@ -211,6 +211,41 @@ test('explicit label conflicts survive generic copies of the same URL', () => {
   }
 });
 
+test('profile controls and stock images stay out of discovery, review and storage', () => {
+  for (const file of [
+    'Profile/Modules/PropertyList/images/minusSign.gif',
+    'plusSIGN.gif',
+    'missing.jpg',
+    'default-doctor.png',
+    'DirectoryGenericPhoto.png',
+    'member-no-picture.jpg',
+    'provider-avatar-male-rectangle.png',
+    'Profile-nopic-157x180.jpg',
+    'Profile-nopic-e1751028192403-157x180.jpg',
+    'flag-red.png',
+    'elsevier.svg',
+    'default.svg',
+    'photo_default.svg',
+    'fallback-profile-picture.svg',
+  ]) {
+    const url = `https://example.edu/${file}?person=linh-tran`;
+    assert.ok(nonPortraitUrl(url), file);
+    assert.ok(nonPortraitUrl(`https://example.edu/image?url=${encodeURIComponent(url)}`), file);
+    assert.deepEqual(candidates(`<img alt="Linh Tran" src="${url}">`), [], file);
+  }
+  for (const file of [
+    'avatar.jpg',
+    'linh-tran.gif',
+    'headshot.svg',
+    'missing-tran.jpg',
+    'people/photo.png',
+  ]) {
+    const url = `https://example.edu/sites/default/files/${file}`;
+    assert.equal(nonPortraitUrl(url), false, file);
+    assert.equal(candidates(`<img alt="Linh Tran" src="${url}">`)[0].imageUrl, url);
+  }
+});
+
 test('default avatars, covers and group descriptions do not identify a portrait', () => {
   for (const tag of [
     '<img alt="Linh Tran" src="/img/default.png">',

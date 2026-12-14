@@ -98,6 +98,22 @@ function identitySignals(
   if (page.stored) signals.push('stored_roster_url');
   return signals;
 }
+
+// Keep the same exclusions for freshly extracted images, older review
+// entries and --store. Profiles RNS uses a 9x9 GIF to expand a section.
+// Restrict the match to specific filenames. Some SVGs embed real photos.
+function nonPhotoAsset(path: string): boolean {
+  return (
+    /\/(?:person|default|photo[-_]default|fallback-profile-picture|elsevier|[\w-]+-shield)\.svg$/i.test(
+      path,
+    ) ||
+    /\/(?:(?:plus|minus)sign\.gif|flag-red\.png)$/i.test(path) ||
+    /\/(?:missing|default(?:[-_]doctor)?|directorygenericphoto|member-no-picture|provider-avatar-(?:male|female)(?:-rectangle)?|profile-nopic(?:-e\d+)?(?:-\d+x\d+)?|cropped-cover(?:-\d+)?)\.(?:png|jpe?g|webp)$/i.test(
+      path,
+    )
+  );
+}
+
 // A tracking beacon can carry the complete faculty URL as its referrer.
 // Never download a known beacon, even from a previously saved review entry.
 export function nonPortraitUrl(raw: string): boolean {
@@ -110,6 +126,7 @@ export function nonPortraitUrl(raw: string): boolean {
   const host = url.hostname.toLowerCase().replace(/\.$/, '');
   return (
     !/^https?:$/.test(url.protocol) ||
+    nonPhotoAsset(imagePath(url)) ||
     /(?:^|\.)(?:doubleclick\.net|googleadservices\.com|google-analytics\.com|googletagmanager\.com|googlesyndication\.com|adsrvr\.org|bat\.bing\.(?:net|com)|px\.ads\.linkedin\.com|[pd]x\.mountain\.com|dtscout\.com|tvspix\.com|avads\.net|ads-engagement\.presage\.io|ad\.ipredictive\.com|adroll\.com|prism\.app-us1\.com|social-plugins\.line\.me|t\.co)$/.test(
       host,
     ) ||
@@ -127,7 +144,7 @@ function imagePath(url: URL) {
     const target = url.searchParams.get('url') ?? url.searchParams.get('src');
     if (target && URL.canParse(target, url)) {
       const file = new URL(target, url);
-      if (/^https?:$/.test(file.protocol) && /\.(?:jpe?g|png|webp)$/i.test(file.pathname))
+      if (/^https?:$/.test(file.protocol) && /\.(?:jpe?g|png|webp|gif|svg)$/i.test(file.pathname))
         path = file.pathname;
     }
   }
@@ -194,7 +211,7 @@ export function imageCandidates(html: string, page: Page, person: Person): Candi
     if (!raw.trim() || nonPortraitUrl(imageUrl)) return;
     const parsedUrl = new URL(imageUrl);
     const path = imagePath(parsedUrl);
-    if (/\{\{|<svg\b|\/(?:default|cropped-cover(?:-\d+)?)\.(?:png|jpe?g|webp)$/i.test(path)) return;
+    if (/\{\{|<svg\b/i.test(path)) return;
     const labels = (
       context.match(/\s(?:class|id|alt|title|aria-label)\s*=\s*(["'])[^"']*\1/gi) ?? []
     ).join(' ');
