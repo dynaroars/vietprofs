@@ -60,7 +60,12 @@ export function withUpdates(roster: Roster, updates: RosterUpdates): Roster {
   );
 }
 
-import { almaMaterInfo, almaMaterSearchTerms, canonicalAlmaMater } from './alma-mater.ts';
+import {
+  almaMaterSearchTerms,
+  institutionNames,
+  TRAINING_FIELDS,
+  vietnameseAlmaMaters,
+} from './alma-mater.ts';
 import { COUNTRY_FLAGS, COUNTRY_TO_CONTINENT, TRACKS } from './roster-constants.ts';
 import {
   type AcademicRelationship,
@@ -167,26 +172,22 @@ function searchableFields(person: RosterEntry) {
     person.rank,
     canonicalRank(person),
     healthSubfieldOf(person),
-    person.postdocInstitution,
-    person.phdInstitution,
-    person.mdInstitution,
-    person.undergradInstitution,
-    person.msInstitution,
     ...degreeSearchTerms(person),
     ...(person.researchAreas ?? []),
     ...(person.honors ?? []).flatMap((honor) => [honor.name, honor.organization]),
   ];
 }
 
-// Acronyms and Vietnamese names of known Vietnamese alma maters (HCMUS, Bách khoa Hà Nội).
+// Index each school as a separate field. A phrase must not span the end of one
+// school's name and the beginning of another.
+function schoolSearchTerms(value: string | undefined): string[] {
+  if (!value) return [];
+  const names = value.includes(';') ? institutionNames(value) : [value];
+  return [...names, ...almaMaterSearchTerms(value)];
+}
+
 function degreeSearchTerms(person: RosterEntry): string[] {
-  return [
-    person.undergradInstitution,
-    person.msInstitution,
-    person.phdInstitution,
-    person.mdInstitution,
-    person.postdocInstitution,
-  ].flatMap(almaMaterSearchTerms);
+  return TRAINING_FIELDS.flatMap((key) => schoolSearchTerms(person[key]));
 }
 
 function normalizeSearchText(value: unknown): string {
@@ -898,19 +899,11 @@ export function buildRosterHtmlInventory(roster: Roster): RosterHtmlInventory {
       universityCounts.set(person.university, (universityCounts.get(person.university) ?? 0) + 1);
     }
 
-    for (const raw of [
-      person.undergradInstitution,
-      person.msInstitution,
-      person.phdInstitution,
-      person.mdInstitution,
-      person.postdocInstitution,
-    ]) {
-      const info = almaMaterInfo(raw);
-      if (!info) continue;
-      let ids = alumniMembers.get(info.name);
+    for (const school of vietnameseAlmaMaters(person)) {
+      let ids = alumniMembers.get(school);
       if (!ids) {
         ids = new Set();
-        alumniMembers.set(info.name, ids);
+        alumniMembers.set(school, ids);
       }
       ids.add(person.id);
     }
@@ -970,11 +963,11 @@ export function healthSubfieldOf(person: RosterEntry): string | null {
 }
 
 export function uniquePhdInstitutions(roster: Roster): string[] {
-  return sortedUnique(roster.map((p) => p.phdInstitution));
+  return sortedUnique(roster.flatMap((p) => institutionNames(p.phdInstitution)));
 }
 
 export function uniqueUndergradInstitutions(roster: Roster): string[] {
-  return sortedUnique(roster.map((p) => p.undergradInstitution));
+  return sortedUnique(roster.flatMap((p) => institutionNames(p.undergradInstitution)));
 }
 
 export interface CityHub {
@@ -1044,21 +1037,28 @@ export function buildDecadeCounts(roster: Roster): [string, number][] {
 // bare count sort makes the rendered top-N reshuffle between page loads whenever the cutoff
 // falls inside a tie (it currently does: ranks 8-12 of the university leaderboard are all tied).
 export function buildTopPhdInstitutions(roster: Roster, limit = 8): [string, number][] {
-  return countBy(roster, (p) => p.phdInstitution).slice(0, limit);
+  return countBy(
+    roster.flatMap((p) => institutionNames(p.phdInstitution)),
+    (s) => s,
+  ).slice(0, limit);
 }
 
 export function buildTopUndergradInstitutions(roster: Roster, limit = 8): [string, number][] {
-  return countBy(roster, (p) => canonicalAlmaMater(p.undergradInstitution)).slice(0, limit);
+  return countBy(
+    roster.flatMap((p) => institutionNames(p.undergradInstitution)),
+    (s) => s,
+  ).slice(0, limit);
 }
 
 const PAIRING_SEPARATOR = '\u0000';
 
 export function buildPhdToFacultyPairings(roster: Roster, limit = 6): [string, string, number][] {
-  return countBy(roster, (p) =>
-    p.phdInstitution
-      ? `${p.phdInstitution}${PAIRING_SEPARATOR}${p.country || 'United States'}`
-      : undefined,
-  )
+  const pairings = roster.flatMap((p) =>
+    institutionNames(p.phdInstitution).map(
+      (school) => `${school}${PAIRING_SEPARATOR}${p.country || 'United States'}`,
+    ),
+  );
+  return countBy(pairings, (pair) => pair)
     .slice(0, limit)
     .map(([key, count]): [string, string, number] => {
       const [phdInstitution, country] = key.split(PAIRING_SEPARATOR);
@@ -1193,22 +1193,11 @@ function scopedValuesFor(person: RosterEntry, scope: string): (string | undefine
     case 'honors':
       return (person.honors ?? []).flatMap((honor) => [honor.name, honor.organization]);
     case 'phd':
-      return [
-        person.phdInstitution,
-        person.phdYear?.toString(),
-        ...almaMaterSearchTerms(person.phdInstitution),
-      ];
+      return [...schoolSearchTerms(person.phdInstitution), person.phdYear?.toString()];
     case 'undergrad':
-      return [person.undergradInstitution, ...almaMaterSearchTerms(person.undergradInstitution)];
+      return schoolSearchTerms(person.undergradInstitution);
     case 'trained':
-      return [
-        person.undergradInstitution,
-        person.msInstitution,
-        person.phdInstitution,
-        person.postdocInstitution,
-        person.mdInstitution,
-        ...degreeSearchTerms(person),
-      ];
+      return degreeSearchTerms(person);
     case 'city':
       return [person.city];
     case 'country':
@@ -1416,8 +1405,10 @@ export function filterRoster(
   }
   if (phdInstitution) {
     const norm = stripDiacritics(phdInstitution.trim().toLowerCase());
-    result = result.filter(
-      (p) => p.phdInstitution && stripDiacritics(p.phdInstitution.toLowerCase()).includes(norm),
+    result = result.filter((p) =>
+      institutionNames(p.phdInstitution).some((school) =>
+        stripDiacritics(school.toLowerCase()).includes(norm),
+      ),
     );
   }
   if (state) {

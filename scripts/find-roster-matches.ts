@@ -14,7 +14,7 @@ import { readFile } from 'node:fs/promises';
 import { parseArgs } from 'node:util';
 import type { RosterEntry } from '../src/data.ts';
 import { identityKey, namesMatch, nameTokens } from '../src/identity.ts';
-import { areDistinctPeople } from './lib/distinct-people.ts';
+import { rosterMatches } from './lib/roster-matches.ts';
 
 type Retired = Record<
   string,
@@ -49,33 +49,11 @@ const roster: RosterEntry[] = JSON.parse(await readFile('public/data.json', 'utf
 const retired: Retired = JSON.parse(await readFile('maintenance/retired-ids.json', 'utf8'));
 
 if (cli.roster) {
-  const pairs: string[] = [];
-  const byUrl = new Map<string, string>();
-  const tokens = roster.map((person) => nameTokens(person.name));
-  for (const [index, person] of roster.entries()) {
-    for (const [key, field] of urlsOf(person)) {
-      // Department pages, group labs, and placeholder images are legitimately shared.
-      if (field === 'profileUrl' || field === 'portraitSource') continue;
-      const other = byUrl.get(key);
-      if (other && other !== person.id && !areDistinctPeople(other, person.id))
-        pairs.push(`${other} & ${person.id} (${person.name}) share ${field} ${key}`);
-      else byUrl.set(key, person.id);
-    }
-    for (let j = 0; j < index; j += 1) {
-      const other = roster[j];
-      if (areDistinctPeople(other.id, person.id)) continue;
-      if (!namesMatch(tokens[index], tokens[j])) continue;
-      const sameInstitution = other.university === person.university;
-      const samePhd =
-        person.phdInstitution &&
-        other.phdInstitution === person.phdInstitution &&
-        (!person.phdYear || !other.phdYear || person.phdYear === other.phdYear);
-      if (sameInstitution || samePhd)
-        pairs.push(
-          `${other.id} (${other.name} @ ${other.university}) & ${person.id} (${person.name} @ ${person.university}): same name and ${sameInstitution ? 'institution' : 'PhD'}`,
-        );
-    }
-  }
+  const pairs = rosterMatches(roster).map(({ first, second, reason, detail }) =>
+    reason === 'URL'
+      ? `${first.id} & ${second.id} (${second.name}) ${detail}`
+      : `${first.id} (${first.name} @ ${first.university}) & ${second.id} (${second.name} @ ${second.university}): ${detail}`,
+  );
   console.log(pairs.length ? pairs.join('\n') : 'no likely duplicate pairs');
   process.exit(0);
 }
