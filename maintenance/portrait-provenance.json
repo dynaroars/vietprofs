@@ -2651,10 +2651,20 @@
     },
     "vp-1456": {
       "name": "Huong Le",
-      "outcome": "not_found",
-      "identitySignals": [],
-      "retrievedAt": "2026-10-14T12:27:06.048Z",
-      "note": "no identity-verified candidate exposed by inspected pages"
+      "outcome": "found",
+      "pageUrl": "https://staff-profiles.cqu.edu.au/home/view/26034",
+      "imageUrl": "https://staff-profiles.cqu.edu.au/files/downloadPhoto/16584/profile.png",
+      "sourceType": "official_faculty",
+      "confidence": "HIGH",
+      "identitySignals": [
+        "name",
+        "institution",
+        "rank",
+        "department",
+        "research area"
+      ],
+      "retrievedAt": "2026-12-14T13:19:45.270Z",
+      "note": "Candidate stored after visual review"
     },
     "vp-1460": {
       "name": "Vinh-Thong Ta",
@@ -18406,10 +18416,20 @@
     },
     "vp-2939": {
       "name": "Duong Trung Le",
-      "outcome": "not_found",
-      "identitySignals": [],
-      "retrievedAt": "2026-11-11T17:16:23.764Z",
-      "note": "no identity-verified candidate exposed by inspected pages"
+      "outcome": "found",
+      "pageUrl": "https://www.worldbank.org/en/about/people/d/duong-le",
+      "imageUrl": "https://worldbank.scene7.com/is/image/worldbankprod/Duong-Le-Photo-9-29-20?qlt=90&resMode=sharp2",
+      "sourceType": "official_faculty",
+      "confidence": "HIGH",
+      "identitySignals": [
+        "name",
+        "institution",
+        "role",
+        "field",
+        "education"
+      ],
+      "retrievedAt": "2026-12-14T13:19:45.777Z",
+      "note": "Candidate stored after visual review"
     },
     "vp-2940": {
       "name": "Trang Van Nguyen",
@@ -26558,10 +26578,20 @@
     },
     "vp-5309": {
       "name": "Khuyen Tran",
-      "outcome": "not_found",
-      "identitySignals": [],
-      "retrievedAt": "2026-12-02T03:29:48.281Z",
-      "note": "no identity-verified candidate exposed by inspected pages"
+      "outcome": "found",
+      "pageUrl": "https://researchers.adelaide.edu.au/profile/quin.tran",
+      "imageUrl": "https://researchers.adelaide.edu.au/sites/default/files/styles/profile_large/public/profile-images/36756.jpeg?itok=zd2btAaE",
+      "sourceType": "official_faculty",
+      "confidence": "HIGH",
+      "identitySignals": [
+        "name",
+        "institution",
+        "rank",
+        "department",
+        "research record"
+      ],
+      "retrievedAt": "2026-12-14T13:19:47.600Z",
+      "note": "Candidate stored after visual review"
     },
     "vp-5310": {
       "name": "Khue-Dung Dang",
