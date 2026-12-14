@@ -1038,9 +1038,12 @@
       "note": "Checked personal website, official profile page, and web searches for dissertation/repository metadata; no page explicitly naming the PhD advisor found (unfetchable repositories or none). Unverified search leads not recorded."
     },
     "vp-0524": {
-      "checkedAt": "2026-11-28",
-      "outcome": "not-found",
-      "note": "Checked personal site and official profile (and CV/bio pages where linked); no explicit PhD advisor statement."
+      "checkedAt": "2026-12-14",
+      "outcome": "applied",
+      "advisors": [
+        "Jean-François Maurras"
+      ],
+      "source": "https://theses.fr/2000AIX22090.rdf"
     },
     "vp-0525": {
       "checkedAt": "2026-11-28",
@@ -1807,6 +1810,14 @@
       "outcome": "not-found",
       "note": "Checked personal website, official profile, and available dissertation/genealogy sources; no page explicitly naming the PhD advisor was fetched"
     },
+    "vp-1211": {
+      "checkedAt": "2026-12-14",
+      "outcome": "applied",
+      "advisors": [
+        "Axel Périanin"
+      ],
+      "source": "https://theses.fr/1996PA112477.rdf"
+    },
     "vp-1220": {
       "checkedAt": "2026-11-28",
       "outcome": "not-found",
@@ -1951,6 +1962,14 @@
       "outcome": "not-found",
       "note": "Checked site and ISMLL page (thesis listed, no advisor named)."
     },
+    "vp-1337": {
+      "checkedAt": "2026-12-14",
+      "outcome": "applied",
+      "advisors": [
+        "Jean-Yves Ollitrault"
+      ],
+      "source": "https://theses.fr/2002EPXX0007.rdf"
+    },
     "vp-1384": {
       "checkedAt": "2026-11-28",
       "outcome": "not-found",
@@ -1994,6 +2013,15 @@
         "Michel Habib"
       ],
       "source": "https://api.archives-ouvertes.fr/search/?q=halId_s:tel-00340109&fl=authFullName_s,title_s,director_s"
+    },
+    "vp-1471": {
+      "checkedAt": "2026-12-14",
+      "outcome": "applied",
+      "advisors": [
+        "Son Doan-Kim",
+        "Dominique Couton"
+      ],
+      "source": "https://theses.fr/2009ESMA0011.rdf"
     },
     "vp-1479": {
       "checkedAt": "2026-11-28",
