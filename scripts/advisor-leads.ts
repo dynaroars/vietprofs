@@ -13,6 +13,7 @@ import { readFile, writeFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
 import { parseArgs } from 'node:util';
 import { displayName, type RosterEntry } from '../src/data.ts';
+import { institutionNames } from '../src/alma-mater.ts';
 import { namesMatch, nameTokens } from '../src/identity.ts';
 import { stripDiacritics } from '../src/utils.ts';
 import { openAlexFetch, resolveOpenAlexApiKey } from './lib/utils.ts';
@@ -82,6 +83,9 @@ for (const person of candidates) {
   checked += 1;
   const phdYear = person.phdYear ? Number(person.phdYear) : undefined;
   const phdInst = person.phdInstitution;
+  const doctoralSchools = institutionNames(phdInst);
+  const trainedAt = (name: string) =>
+    doctoralSchools.some((school) => sameInstitution(name, school));
   const search = encodeURIComponent(displayName(person.name).replace(/\(.*?\)/g, ' '));
   const authors = (await get(`https://api.openalex.org/authors?search=${search}&per_page=10`))
     .results;
@@ -89,9 +93,7 @@ for (const person of candidates) {
   const self = authors.find(
     (a: any) =>
       namesMatch(nameTokens(a.display_name), nameTokens(person.name)) &&
-      (a.affiliations ?? []).some((af: any) =>
-        sameInstitution(af.institution.display_name, phdInst),
-      ),
+      (a.affiliations ?? []).some((af: any) => trainedAt(af.institution?.display_name ?? '')),
   );
   if (!self) continue;
   const works = (
@@ -105,8 +107,7 @@ for (const person of candidates) {
   for (const work of works)
     for (const a of work.authorships) {
       if (!a.author?.id || a.author.id === self.id) continue;
-      if (!a.institutions?.some((i: any) => sameInstitution(i.display_name ?? '', phdInst)))
-        continue;
+      if (!a.institutions?.some((i: any) => trainedAt(i.display_name ?? ''))) continue;
       const entry = tally.get(a.author.id) ?? {
         name: a.author.display_name,
         works: new Set(),
