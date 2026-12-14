@@ -56,6 +56,7 @@ test('audit separates coverage from evidence queues and uses the site sectors', 
     nonAcademicEvidenceCheck: ['b'],
     missingAdvisorsWithWebsiteAndPhd: [],
     sameProfileAndWebsite: ['a'],
+    paginatedProfile: [],
     bothNameForms: ['a'],
     unconfirmed: ['b'],
   });

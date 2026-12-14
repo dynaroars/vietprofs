@@ -3,7 +3,12 @@
 import { execFileSync } from 'node:child_process';
 import { readFileSync } from 'node:fs';
 import { parseArgs } from 'node:util';
-import { compareCoverage, inSampleOrder } from './lib/audit-comparison.ts';
+import {
+  compareCoverage,
+  inSampleOrder,
+  missingAdvisorsWithWebsiteAndPhd,
+  paginatedProfile,
+} from './lib/audit-comparison.ts';
 import { active, schools, feederAudit } from './lib/discovery.ts';
 import { fieldOf, SECTORS, sectorOf, type Roster, type RosterEntry } from '../src/data.ts';
 import { identityKey, namesMatch, nameTokens } from '../src/identity.ts';
@@ -177,9 +182,8 @@ export function auditRoster(rows: Roster) {
           (p) => active(p) && sectorOf(p) !== 'academia' && !p.phdInstitution && !p.mdInstitution,
         ),
       ),
-      missingAdvisorsWithWebsiteAndPhd: ids(
-        rows.filter((p) => p.websiteUrl && p.phdInstitution && p.phdYear && !p.phdAdvisors?.length),
-      ),
+      missingAdvisorsWithWebsiteAndPhd: ids(rows.filter(missingAdvisorsWithWebsiteAndPhd)),
+      paginatedProfile: ids(rows.filter(paginatedProfile)),
       sameProfileAndWebsite: ids(
         rows.filter(
           (p) =>
