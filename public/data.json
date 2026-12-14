@@ -3755,12 +3755,16 @@
     "phdInstitution": "University of Vienna",
     "postdocInstitution": "University of Southern California and Cedars-Sinai Medical Center",
     "country": "United States",
-    "undergradInstitution": "Computer Science, Vietnam National University, Hanoi",
+    "undergradInstitution": "Vietnam National University, Hanoi",
     "undergradYear": 2004,
     "portrait": "portraits/095-huy-q-dinh-university-of-wisconsin-madison.webp",
     "portraitSource": "https://mcardle.wisc.edu/wp-content/uploads/sites/781/2024/04/Dinh-2024.png",
     "msInstitution": "Vietnam National University, Hanoi",
-    "websiteUrl": "https://dinhlab.oncology.wisc.edu/"
+    "websiteUrl": "https://dinhlab.oncology.wisc.edu/",
+    "phdAdvisors": [
+      "Arndt von Haeseler",
+      "Ortrun Mittelsten Scheid"
+    ]
   },
   {
     "id": "vp-0096",
@@ -16835,7 +16839,11 @@
     "websiteUrl": "https://www.vietanhnguyen.net/",
     "msInstitution": "National University of Singapore",
     "undergradInstitution": "National University of Singapore",
-    "undergradYear": 2011
+    "undergradYear": 2011,
+    "postdocInstitution": "Stanford University",
+    "phdAdvisors": [
+      "Daniel Kuhn"
+    ]
   },
   {
     "id": "vp-0535",
@@ -17187,14 +17195,18 @@
     "track": "Tenure-line",
     "department": "School of Civil, Environmental and Sociotechnical Engineering",
     "rank": "Professor",
-    "phdYear": 2004,
+    "phdYear": 2005,
     "phdInstitution": "University of Wollongong",
     "portrait": "portraits/194-long-nghiem-university-of-technology-sydney.webp",
     "portraitSource": "https://vasea.org.au/wp-content/uploads/2023/08/IMG_6262-scaled.jpg",
     "undergradInstitution": "University of New South Wales",
     "undergradYear": 2002,
     "msInstitution": "University of Wollongong",
-    "postdocInstitution": "University of Melbourne"
+    "postdocInstitution": "University of Melbourne",
+    "phdAdvisors": [
+      "Andrea Iris Schäfer",
+      "Menachem Elimelech"
+    ]
   },
   {
     "id": "vp-0547",
@@ -17480,10 +17492,13 @@
     "portrait": "portraits/205-quang-minh-bui-australian-national-university.webp",
     "portraitSource": "https://researchportalplus.anu.edu.au/files-asset/172364694/Minh-Bui.png",
     "websiteUrl": "https://anu-phylogenomics.github.io/",
-    "undergradInstitution": "Vietnam National University",
+    "undergradInstitution": "Vietnam National University, Hanoi",
     "undergradYear": 2001,
     "msInstitution": "University of Freiburg",
-    "postdocInstitution": "Max Perutz Labs"
+    "postdocInstitution": "Max Perutz Labs",
+    "phdAdvisors": [
+      "Arndt von Haeseler"
+    ]
   },
   {
     "id": "vp-0558",
@@ -17833,7 +17848,11 @@
     "portraitSource": "https://www.southampton.ac.uk/sites/default/files/styles/max_1300x1300/public/staff/tsh2n14-11830.jpg.webp?h=56f02011&itok=JTNYLPKT",
     "undergradInstitution": "University of New South Wales",
     "undergradYear": 2001,
-    "linkedinUrl": "https://www.linkedin.com/in/th%C3%A1i-s%C6%A1n-ho%C3%A0ng-3b330294"
+    "linkedinUrl": "https://www.linkedin.com/in/th%C3%A1i-s%C6%A1n-ho%C3%A0ng-3b330294",
+    "phdAdvisors": [
+      "Ken Robinson",
+      "Carroll Morgan"
+    ]
   },
   {
     "id": "vp-0570",
@@ -19593,7 +19612,10 @@
     "undergradInstitution": "Hanoi University of Science and Technology",
     "undergradYear": 2001,
     "msInstitution": "Asian Institute of Technology",
-    "postdocInstitution": "TU Dresden"
+    "postdocInstitution": "TU Dresden",
+    "phdAdvisors": [
+      "Thorsten Strufe"
+    ]
   },
   {
     "id": "vp-0635",
@@ -31996,8 +32018,11 @@
     "phdYear": 1990,
     "vietnameseNameInferred": "Nguyễn Cầm",
     "msInstitution": "California State University, Northridge",
-    "undergradInstitution": "California State Polytechnic University",
-    "undergradYear": 1980
+    "undergradInstitution": "California State Polytechnic University, Pomona",
+    "undergradYear": 1980,
+    "phdAdvisors": [
+      "Christos Christodoulou"
+    ]
   },
   {
     "id": "vp-1128",
@@ -32304,7 +32329,9 @@
     "scholarUrl": "https://scholar.google.com/citations?user=K5eVC8MAAAAJ",
     "vietnameseNameInferred": "Nguyễn Anthony",
     "phdYear": 2005,
-    "postdocInstitution": "Queensland University of Technology"
+    "postdocInstitution": "Queensland University of Technology",
+    "undergradInstitution": "Queensland University of Technology",
+    "undergradYear": 1999
   },
   {
     "id": "vp-1143",
