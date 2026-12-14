@@ -46,7 +46,16 @@ function values(metadata: Record<string, unknown>, field: string) {
 
 function doctoralItem(host: string, metadata: Record<string, unknown>) {
   const kind = values(metadata, 'dc.type');
-  if (!kind || kind.length !== 1) return false;
+  if (!kind?.length) return false;
+  // Toronto can catalog the thesis and its supplementary video on one item.
+  // A video on its own, or any other mix of item types, is ambiguous.
+  const thesisWithVideo =
+    host === 'utoronto.scholaris.ca' &&
+    kind.length === 2 &&
+    kind[0] === 'Thesis' &&
+    kind[1] === 'Video' &&
+    values(metadata, 'dc.description.degree')?.length === 1;
+  if (kind.length !== 1 && !thesisWithVideo) return false;
   // Reject an explicit conflicting degree even when a different field says PhD.
   const degrees: string[] = [];
   for (const key of [

@@ -448,7 +448,13 @@ institution and no `phdAdvisors`, CS and STEM first, skipping ids checked recent
    advisor in order, for example `dc.contributor.advisor Lee, Jane dc.contributor.advisor Park, Ann`.
    Use the actual supervisor key if different. Enter advisors in display order (`Jane Lee`,
    `Ann Park`). The checker verifies the repository against the doctoral institution and
-   requires a complete list. Minnesota puts the degree and advisor list in `dc.description`.
+   requires a complete list. Toronto sometimes lists a supplementary video after the thesis
+   in `dc.type`. Check the written dissertation and the explicit doctoral degree on the
+   same item. For graduation dates, distinguish the university's convocation record from
+   the upload date. If the catalog and signed dissertation differ on who supervised the
+   doctorate, check the graduate program's register and faculty CVs. Leave unresolved
+   conflicts for review even when a source passes the automated check.
+   Minnesota puts the degree and advisor list in `dc.description`.
    For those records copy the full `Advisor:` or `Advisors:` clause up to its final period.
    Preserve any `Dr.` in the quote and omit it from the display name.
    Include the Minnesota repository PDF URL in `titlePage` when available. Two advisors
