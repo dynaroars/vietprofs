@@ -564,3 +564,38 @@ test('ANU rejects a borrowed panel, another campus, omitted members or a committ
   ])
     assert.ok(checkANUPanel({ ...anuInput, ...patch }), JSON.stringify(patch));
 });
+
+test('Florida State accepts a dissertation director separately from committee members', () => {
+  const role =
+    'The members of the supervisory committee were: Giray O\u0308kten Professor Directing Dissertation';
+  const page = `Doctor of Philosophy. ${role} Ann Smith University Representative. Tito Lee Committee Member.`;
+  const check = (source = page, quote = role, names = ['Giray Ökten']) =>
+    checkAdvisorPassage(source, quote, names, 'Florida State University');
+  assert.equal(check(), null);
+  assert.ok(check(page, role, ['Ann Smith']));
+  assert.ok(check(page, `${role} Ann Smith`, ['Giray Ökten', 'Ann Smith']));
+  assert.ok(check(page.replace('Doctor of Philosophy', 'Master of Arts')));
+  assert.ok(check(page.replace('Directing Dissertation', 'Committee Member')));
+  assert.ok(check(`${page} Jane Doe Professor Co-Directing Dissertation`));
+  assert.ok(checkAdvisorPassage(page, role, ['Giray Ökten'], 'Other College'));
+});
+
+test('Vietnamese advisor evidence needs doctoral wording and an explicit role', () => {
+  const quote =
+    'Sơn bảo vệ thành công luận án tiến sĩ năm 25 tuổi. Người hướng dẫn Sơn là GS. Valery Rubakov';
+  const label = 'Người hướng dẫn luận án tiến sĩ: PGS. TS. Nguyễn An';
+  assert.equal(checkAdvisorPassage(quote, quote, ['Valery Rubakov']), null);
+  assert.equal(checkAdvisorPassage(label, label, ['Nguyễn An']), null);
+  assert.ok(checkAdvisorPassage(label, quote, ['Valery Rubakov']));
+  for (const suffix of [' và TS. Mai Bùi', ', PGS. Mai Bùi', ' Minh'])
+    assert.ok(checkAdvisorPassage(label + suffix, label, ['Nguyễn An']));
+  assert.ok(checkAdvisorPassage(quote, quote, ['Sơn']));
+  for (const wrong of [
+    'Người hướng dẫn Sơn là GS. Valery Rubakov',
+    quote.replace('hướng dẫn Sơn', 'hướng dẫn Minh'),
+    quote.replace('luận án tiến sĩ', 'luận văn thạc sĩ'),
+    quote.replace('là GS.', 'không phải là GS.'),
+    'Người hướng dẫn luận án tiến sĩ: GS. Mai Bùi và GS. Valery Rubakov',
+  ])
+    assert.ok(checkAdvisorPassage(wrong, wrong, ['Valery Rubakov']));
+});

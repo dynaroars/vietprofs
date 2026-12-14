@@ -227,6 +227,49 @@ export function checkAdvisorPassage(
     return 'missing or duplicate advisor';
   if (Array.isArray(quote)) return checkAdvisorBlocks(page, quote, advisors);
   const passage = normalized(quote);
+  // Florida State lists the director first, followed by representatives and
+  // committee members. Verify that whole field on the doctoral approval page.
+  if (/\bprofessor directing dissertation\b/.test(passage)) {
+    const director = normalized(advisors[0]);
+    const front = normalized(page.slice(0, 6000));
+    if (
+      institution !== 'Florida State University' ||
+      advisors.length !== 1 ||
+      !director.includes(' ') ||
+      passage !==
+        `the members of the supervisory committee were ${director} professor directing dissertation` ||
+      !` ${front} `.includes('doctor of philosophy') ||
+      !` ${front} `.includes(` ${passage} `) ||
+      front.match(/\bdirecting dissertation\b/g)?.length !== 1
+    )
+      return 'unverified dissertation director';
+    return null;
+  }
+  // In Vietnamese, hướng dẫn alone can mean instructions. Require a doctoral
+  // dissertation and its explicit supervisor, with the same student in both
+  // sentences when a biography names the graduate by given name.
+  if (/\bnguoi huong dan\b/.test(passage)) {
+    const role =
+      /^(?:nguoi huong dan luan an tien si|(\p{L}+) bao ve (?:thanh cong )?luan an tien si(?: nam \d{1,4}(?: tuoi)?)? nguoi huong dan \1 la) (?:(?:gs|pgs|ts) ){0,2}(.+)$/u.exec(
+        passage,
+      );
+    const name = normalized(advisors[0]);
+    const visible = (s: string) => s.normalize('NFC').trim().replace(/\s+/g, ' ');
+    const text = visible(page);
+    const field = visible(quote);
+    const index = text.indexOf(field);
+    const tail = text.slice(index + field.length);
+    if (
+      !role ||
+      advisors.length !== 1 ||
+      !name.includes(' ') ||
+      role[2] !== name ||
+      index < 0 ||
+      !/^(?:$|[.;]|,(?!\s*(?:và|PGS|GS|TS)\b))/iu.test(tail)
+    )
+      return 'unverified Vietnamese doctoral supervisor';
+    return null;
+  }
   // Georgia Tech specifies that the thesis advisor chairs the advisory
   // committee. Require the CV to distinguish doctoral chairs from members.
   // A department chair or generic committee chair cannot establish this role.
