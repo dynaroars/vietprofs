@@ -441,6 +441,48 @@ institution and no `phdAdvisors`, CS and STEM first, skipping ids checked recent
    and the doctoral role yourself. Other results are logged as held or not found. PDF sources
    need `pdftotext` (install `poppler-utils` if it is missing). Don't edit `phdAdvisors` by hand
    to get around a hold.
+   For a DSpace record, open the single archived item at
+   `https://<university-repository>/server/api/core/items/<uuid>`. Check the author, topic,
+   doctoral program, degree and year. A search response may mix several authors and degrees.
+   Use the item URL as `source`. For `quote`, copy the metadata key and its value for each
+   advisor in order, for example `dc.contributor.advisor Lee, Jane dc.contributor.advisor Park, Ann`.
+   Use the actual supervisor key if different. Enter advisors in display order (`Jane Lee`,
+   `Ann Park`). The checker verifies the repository against the doctoral institution and
+   requires a complete list. Minnesota puts the degree and advisor list in `dc.description`.
+   For those records copy the full `Advisor:` or `Advisors:` clause up to its final period.
+   Preserve any `Dr.` in the quote and omit it from the display name.
+   Include the Minnesota repository PDF URL in `titlePage` when available. Two advisors
+   require a matching cover. The checker compares the dissertation title, author,
+   degree year and ordered names on page one. If a cover explicitly credits additional
+   co-advisors, use the PDF as the primary source and quote the entire role line.
+   Compare the title page or CV for additional supervisors or
+   mislabeled committee members. For Iowa State records with multiple names the title page
+   distinguishes the major professors. When the repository or degree format is unsupported, use a
+   dissertation or another source with explicit doctoral roles. For separate CV references,
+   `quote` can be an array of adjacent passages in order, each giving the full name and
+   doctoral role. Omit intervening contact details.
+   A committee chair alone does not establish an advisor relationship. Georgia Tech
+   [identifies its thesis advisor as chair](https://grad.gatech.edu/sites/default/files/documents/GT_ThesisSessionSpring2026.pdf).
+   For an explicit Georgia Tech doctoral CV entry, quote from the PhD designation through the
+   full university name, the complete `Dissertation Chairs:` field and the following
+   `Committee:` label. Keep committee members out of the advisor list.
+   The [University of Minnesota register](https://apps.grad.umn.edu/programs/doctoral_register.aspx)
+   gives conferral dates by program. For a program page ending in `doctoral_register.aspx?p=...`,
+   quote the entire row from the graduate's name to the thesis title, in order, with a space
+   between nonempty cells and between advisors. Use the program page as the source and list
+   every advisor in display order. Check the title against the graduate's research and compare
+   the dissertation cover for additional supervisors. A mismatched name or award year needs a
+   second source. Use the dissertation itself if the register is incomplete.
+   For a French thesis, check the author, topic and school in the [national catalog](https://theses.fr/).
+   Its [open dataset](https://www.data.gouv.fr/fr/datasets/theses-soutenues-en-france-depuis-1985/)
+   can help locate a thesis number (NNT). Use `https://theses.fr/<NNT>.rdf` as a single-record
+   source. Copy the adjacent `Directeur de thèse / Thesis advisor` labels and `Family, Given`
+   values in order from the `marcrel:ths` fields for the quote. Enter each advisor as
+   `Given Family`. The checker compares the record identifier, author and complete supervisor
+   list. Also check the dissertation or CV for co-supervisors missing from the catalog.
+   To replace a search URL or a broken reference for an already verified list, pass
+   `--refresh-source --dry` with the current name and exact advisor list, then repeat without
+   `--dry`. Only a successful live check can update the log. This mode leaves the roster alone.
    For an existing partial list, give the full set in source order and use `--complete --dry`.
    Check each match before running with `--complete`. Every existing advisor must match one
    name unambiguously and retain their spelling. An incomplete or failed extension leaves
