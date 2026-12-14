@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-14T06:34:33.381Z",
+  "updatedAt": "2026-12-14T07:17:32.792Z",
   "relationships": [
     {
       "id": "rel-coauthor-vp-0015-vp-0018",
@@ -11215,6 +11215,143 @@
         }
       ],
       "verifiedAt": "2026-12-14T06:34:33.381Z",
+      "direct": false,
+      "notes": ""
+    },
+    {
+      "id": "rel-doctoral-advisor-vp-0507-vp-0707",
+      "type": "doctoral-advisor",
+      "sourceId": "vp-0507",
+      "targetId": "vp-0707",
+      "sources": [
+        "https://mcgill.scholaris.ca/handle/20.500.14905/120214",
+        "https://nguyen.sdsu.edu/downloads/DNguyen_PhD_Defense_slides.pdf",
+        "https://nguyen.sdsu.edu/",
+        "https://nguyen.sdsu.edu/bio.html",
+        "https://www.mcgill.ca/ece/tho-le-ngoc"
+      ],
+      "evidence": "McGill names Tho Le-Ngoc as the supervisor for Huu Ngoc Duy Nguyen’s doctoral dissertation on multicell precoding. The SDSU professor publishes both forms of his name and the matching July 2013 McGill defense slides.",
+      "works": [],
+      "verifiedAt": "2026-12-14T07:17:32.792Z",
+      "direct": false,
+      "notes": ""
+    },
+    {
+      "id": "rel-doctoral-advisor-vp-0507-vp-1691",
+      "type": "doctoral-advisor",
+      "sourceId": "vp-0507",
+      "targetId": "vp-1691",
+      "sources": [
+        "https://mcgill.scholaris.ca/handle/20.500.14905/120718",
+        "https://mcgill.scholaris.ca/bitstreams/df8708ed-5a34-46e6-b319-159583cdf2dc/download",
+        "https://pureadmin.qub.ac.uk/ws/portalfiles/portal/246689716/Tung_TWC18.pdf",
+        "https://www.mcgill.ca/ece/tho-le-ngoc"
+      ],
+      "evidence": "McGill names Tho Le-Ngoc as supervisor on Duy Ngo’s PhD record. The dissertation title page gives Duy Trong Ngo in full. His author biography connects the 2013 electrical engineering doctorate to the University of Newcastle appointment.",
+      "works": [],
+      "verifiedAt": "2026-12-14T07:17:32.792Z",
+      "direct": false,
+      "notes": ""
+    },
+    {
+      "id": "rel-doctoral-advisor-vp-0507-vp-2654",
+      "type": "doctoral-advisor",
+      "sourceId": "vp-0507",
+      "targetId": "vp-2654",
+      "sources": [
+        "https://mcgill.scholaris.ca/handle/20.500.14905/108505",
+        "https://mcgill.scholaris.ca/bitstreams/f5cd845f-0cd2-4234-926d-7c729bbb5b8c/download",
+        "https://scholars.latrobe.edu.au/t5phan",
+        "https://www.mcgill.ca/ece/tho-le-ngoc"
+      ],
+      "evidence": "The McGill doctoral record names Tho Le-Ngoc as supervisor for Tran Khoa Phan. The thesis on fading channels gives the order Khoa Tran Phan. His La Trobe biography distinguishes the 2017 McGill doctorate from his earlier degrees in Alberta and California.",
+      "works": [],
+      "verifiedAt": "2026-12-14T07:17:32.792Z",
+      "direct": false,
+      "notes": ""
+    },
+    {
+      "id": "rel-doctoral-advisor-vp-1179-vp-1530",
+      "type": "doctoral-advisor",
+      "sourceId": "vp-1179",
+      "targetId": "vp-1530",
+      "sources": [
+        "https://espace.inrs.ca/id/eprint/6534/1/Nguyen%2C%20Hieu%20Trung.pdf",
+        "https://sites.google.com/view/htn-ncat/about-me",
+        "https://longbaole.github.io/pub/LongLe_CV.pdf",
+        "https://longbaole.github.io/"
+      ],
+      "evidence": "The INRS dissertation on decision making for smart grids identifies Hieu Trung Nguyen and lists Long Bao Le as supervisor. Le’s supervision history links the April 2017 doctorate to the North Carolina A&T appointment.",
+      "works": [],
+      "verifiedAt": "2026-12-14T07:17:32.792Z",
+      "direct": false,
+      "notes": ""
+    },
+    {
+      "id": "rel-doctoral-advisor-vp-1179-vp-1616",
+      "type": "doctoral-advisor",
+      "sourceId": "vp-1179",
+      "targetId": "vp-1616",
+      "sources": [
+        "https://espace.inrs.ca/id/eprint/7869/1/Ha%2C%20Vu%20N.pdf",
+        "https://espace.inrs.ca/id/eprint/7869/",
+        "https://longbaole.github.io/pub/LongLe_CV.pdf",
+        "https://longbaole.github.io/"
+      ],
+      "evidence": "The INRS doctoral thesis on high-speed cellular networks identifies Vu N. Ha and names Long Bao Le as directeur de recherche. Le’s supervision list links Vu Ha at INRS to the University of Luxembourg. The lab page also uses the order Ha, Nguyen Vu.",
+      "works": [],
+      "verifiedAt": "2026-12-14T07:17:32.792Z",
+      "direct": false,
+      "notes": ""
+    },
+    {
+      "id": "rel-masters-advisor-vp-1179-vp-0358",
+      "type": "masters-advisor",
+      "sourceId": "vp-1179",
+      "targetId": "vp-0358",
+      "sources": [
+        "https://espace.inrs.ca/id/eprint/2427/1/Nguyen%2C%20Duong%20Tung.pdf",
+        "https://search.asu.edu/profile/3714024",
+        "https://sites.google.com/asu.edu/duonglabasu/about",
+        "https://longbaole.github.io/pub/LongLe_CV.pdf"
+      ],
+      "evidence": "Duong Tung Nguyen’s INRS telecommunications master’s thesis identifies Long Bao Le as supervisor. The ASU faculty profile and Le’s CV both place the master’s degree at INRS in 2014 and the subsequent doctoral study at UBC.",
+      "works": [],
+      "verifiedAt": "2026-12-14T07:17:32.792Z",
+      "direct": false,
+      "notes": ""
+    },
+    {
+      "id": "rel-doctoral-advisor-vp-1179-vp-0358",
+      "type": "doctoral-advisor",
+      "sourceId": "vp-1179",
+      "targetId": "vp-0358",
+      "sources": [
+        "https://longbaole.github.io/pub/LongLe_CV.pdf",
+        "https://longbaole.github.io/",
+        "https://search.asu.edu/profile/3714024",
+        "https://sites.google.com/asu.edu/duonglabasu/about"
+      ],
+      "evidence": "Long Bao Le lists Duong Nguyen as a co-supervised UBC doctoral student from 2015 to 2020 and identifies his Arizona State University appointment. ASU confirms the UBC doctorate and names Vijay Bhargava, who remains on the advisor list.",
+      "works": [],
+      "verifiedAt": "2026-12-14T07:17:32.792Z",
+      "direct": false,
+      "notes": ""
+    },
+    {
+      "id": "rel-postdoctoral-mentor-vp-1179-vp-0707",
+      "type": "postdoctoral-mentor",
+      "sourceId": "vp-1179",
+      "targetId": "vp-0707",
+      "sources": [
+        "https://longbaole.github.io/pub/LongLe_CV.pdf",
+        "https://longbaole.github.io/",
+        "https://nguyen.sdsu.edu/bio.html",
+        "https://electrical.sdsu.edu/people/duy-nguyen"
+      ],
+      "evidence": "Under past supervision Long Bao Le identifies Duy Nguyen as his 2013–15 FRQNT postdoctoral fellow and gives the McGill PhD and SDSU appointment. Duy H. N. Nguyen’s biography confirms the same fellowship at INRS and distinguishes a concurrent McGill research appointment.",
+      "works": [],
+      "verifiedAt": "2026-12-14T07:17:32.792Z",
       "direct": false,
       "notes": ""
     }

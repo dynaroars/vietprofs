@@ -26,6 +26,18 @@ function hasInvertedFamilyName(page: string, quote: string, tokens: string[]) {
     const family = tokens.slice(at).join(' ');
     const given = tokens.slice(0, at).join(' ');
     const entry = `${family} , ${given}`;
+    // McGill's heading varies with the interface language. Its role stays
+    // in parentheses immediately after the inverted name in either locale.
+    if (
+      quoted === `${entry} supervisor` &&
+      /\(\s*supervisor\s*\)\s*$/i.test(quote) &&
+      /\b(?:degree|diplome) doctor of philosophy\b/.test(normalized(page)) &&
+      page
+        .split(/\(\s*supervisor\s*\)/i)
+        .slice(0, -1)
+        .some((part) => ` ${withCommas(part)}`.endsWith(` ${entry}`))
+    )
+      return true;
     if (!quoted.endsWith(entry)) continue;
     const label = quoted.slice(0, -entry.length);
     if (/\b(?:advis[oe]r(?: mentor)?|supervisor|promotor) $/.test(label)) return true;
