@@ -43,6 +43,44 @@ test('advisor evidence must be a passage on the page, with names in that passage
   assert.equal(checkAdvisorPassage(page, 'My PhD advisor was Ann Smith', ['Ann Smith']), null);
 });
 
+test('a repository may put a compound family name before a comma in its advisor field', () => {
+  const quote = 'Mathematical Sciences Advisor/Mentor Van Horn-Morris, Jeremy';
+  const page = `PhD. ${quote}. Committee Member Ryan, John`;
+  const name = 'Jeremy Van Horn-Morris';
+  assert.equal(checkAdvisorPassage(page, quote, [name]), null);
+  const wrong = `advisor not in quote: ${name}`;
+  assert.equal(checkAdvisorPassage(page.replace(',', ''), quote, [name]), wrong);
+  assert.equal(checkAdvisorPassage(page, quote.replace(',', ''), [name]), wrong);
+  const list = 'Supervisor: Jill Gray. Committee Member Van Horn-Morris, Jeremy';
+  assert.equal(checkAdvisorPassage(list, list, [name]), wrong);
+  const reversed = 'Advisor: de la Cruz, José A.';
+  assert.equal(checkAdvisorPassage(reversed, reversed, ['José A. de la Cruz']), null);
+  const longer = `${quote}son`;
+  assert.equal(checkAdvisorPassage(longer, longer, [name]), wrong);
+});
+
+test('a trailing parenthesized supervisor role works in both McGill interface languages', () => {
+  const quote = 'Le-Ngoc, Tho (Supervisor)';
+  const name = ['Tho Le-Ngoc'];
+  for (const [role, degree] of [
+    ['Advisor', 'Degree'],
+    ['Direction de recherche', 'Diplôme'],
+  ]) {
+    const page = `${role} ${quote} ${degree} Doctor of Philosophy`;
+    assert.equal(checkAdvisorPassage(page, quote, name), null);
+    for (const invalid of [
+      page.replace(',', ''),
+      page.replace('(Supervisor)', 'Supervisor'),
+      page.replace('Doctor of Philosophy', 'Master of Science'),
+      page.replace('Tho (Supervisor)', 'Thomas (Supervisor)'),
+      page.replace('(Supervisor)', '(Member) Smith, Jane (Supervisor)'),
+      page.replace('(Supervisor)', 'Supervisor Smith, Jane (Supervisor)'),
+    ])
+      assert.ok(checkAdvisorPassage(invalid, quote, name));
+    assert.ok(checkAdvisorPassage(page, 'Le-Ngoc, Tho Supervisor', name));
+  }
+});
+
 test('passage matching respects line breaks, accents, initials, non-Latin names and co-advisors', () => {
   const page = 'Bio. Ph.D. Supervisors:\nDr. Thiện-Hà Nguyễn, Prof. J. A. Silva and 李明. More.';
   const quote = 'Ph.D. Supervisors: Dr Thien Ha Nguyen, Prof J A Silva and 李明';
