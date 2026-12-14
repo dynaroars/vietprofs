@@ -7,7 +7,9 @@ const cue =
   /\b(?:advis(?:or|er)s?|advised by|studied under|ph ?d under|d ?phil under|under (?:professor|prof|dr)|under the (?:guidance|direction|supervision|mentorship)|supervis(?:ors?|ed by|ion)|mentors?|mentored by|directed by|directors?|promotor(?:s|es)?|promoteur|betreuer(?:in)?|unter der betreuung von|betreut (?:von|durch)|doktorvater|doktormutter|direct(?:eurs?|rices?)|direction de|sous la (?:co ?)?direction (?:du|des|d)|encadre[es]? par|major professor)\b/;
 
 function normalized(value: string) {
-  return stripDiacritics(value.normalize('NFKC'))
+  // TeX can encode an accented i as dotless i plus a combining accent.
+  // Preserve a genuine unaccented dotless i in other names.
+  return stripDiacritics(value.normalize('NFKC').replace(/ı(?=\p{M})/gu, 'i'))
     .toLowerCase()
     .replace(/\u00ad/g, '')
     .replace(/[^\p{L}\p{N}]+/gu, ' ')
@@ -45,13 +47,43 @@ function hasInvertedFamilyName(page: string, quote: string, tokens: string[]) {
   return false;
 }
 
+// Some CVs put each supervisor in a separate reference block with contact
+// details in between. Verify a complete name and role per block, in source
+// order. Never concatenate snippets to create a role or a name.
+function checkAdvisorBlocks(page: string, quotes: string[], advisors: string[]) {
+  if (quotes.length < 2 || quotes.length !== advisors.length)
+    return 'expected one doctoral role per advisor';
+  const source = ` ${normalized(page)} `;
+  const role = /^(?:ph ?d|doctoral) (?:co ?)?(?:advis[oe]r|supervisor)$/;
+  let cursor = 0;
+  for (const [i, quote] of quotes.entries()) {
+    if (typeof quote !== 'string') return 'invalid advisor quote';
+    const block = normalized(quote);
+    const name = normalized(advisors[i]);
+    if (!name) return 'missing or duplicate advisor';
+    // For joint master's and PhD supervision, require the explicit conjunction.
+    const suffix = block.startsWith(`${name} `)
+      ? block.slice(name.length + 1).replace(/^m sc(?: eng)? and /, '')
+      : '';
+    const prefix = block.endsWith(` ${name}`) ? block.slice(0, -name.length - 1) : '';
+    if (!role.test(prefix) && !role.test(suffix))
+      return 'expected an explicit doctoral role next to the name';
+    const at = source.indexOf(` ${block} `, cursor);
+    if (at < 0) return 'advisor blocks missing or out of order';
+    if (cursor && at - cursor > 500) return 'advisor blocks too far apart';
+    cursor = at + block.length + 1;
+  }
+  return null;
+}
+
 export function checkAdvisorPassage(
   page: string,
-  quote: string,
+  quote: string | string[],
   advisors: string[],
 ): string | null {
   if (!advisors.length || new Set(advisors.map(normalized)).size !== advisors.length)
     return 'missing or duplicate advisor';
+  if (Array.isArray(quote)) return checkAdvisorBlocks(page, quote, advisors);
   const passage = normalized(quote);
   // In some university catalogs the English field is "Promoter". Require
   // the author/role fields and a doctoral record. The word also occurs in titles.

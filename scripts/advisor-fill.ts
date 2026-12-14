@@ -9,7 +9,9 @@
 //
 // --apply takes the researcher's findings, [{id, name, found, advisors, source, quote, note}],
 // re-fetches each source, and writes an advisor only when the quote has an advisor cue word,
-// the passage occurs on the live page and names every proposed advisor. Confirm the identity and
+// the passage occurs on the live page and names every proposed advisor. For nearby CV blocks,
+// quote can instead be an array, one complete doctoral role per name in document order, e.g.
+// ["Ann Smith (PhD supervisor)", "Joe Tran (PhD co-supervisor)"]. Confirm the identity and
 // doctoral role manually before submitting a finding. --complete allows a sourced superset of an
 // existing list, retaining every existing advisor and their spelling.
 import { execFileSync } from 'node:child_process';
@@ -58,7 +60,7 @@ interface Result {
   found?: boolean;
   advisors?: string[];
   source?: string;
-  quote?: string;
+  quote?: string | string[];
   note?: string;
 }
 
@@ -84,7 +86,12 @@ function due(id: string): boolean {
   return age >= RETRY_DAYS[rec.outcome];
 }
 
-async function checkSource(url: string, quote: string, advisors: string[], graduate: string) {
+async function checkSource(
+  url: string,
+  quote: string | string[],
+  advisors: string[],
+  graduate: string,
+) {
   const res = await fetch(url, {
     // Identify the checker to university repositories, including Figshare PDF downloads.
     headers: { 'user-agent': 'VietProfs/1.0 (https://github.com/dynaroars/vietprofs)' },
@@ -97,6 +104,7 @@ async function checkSource(url: string, quote: string, advisors: string[], gradu
   }
   const buf = Buffer.from(await res.arrayBuffer());
   if (/^https:\/\/(?:www\.)?theses\.fr\/.*\.rdf/i.test(url)) {
+    if (Array.isArray(quote)) return 'a thesis record requires the complete catalog passage';
     return checkThesesFrRecord({
       url,
       responseUrl: res.url,
@@ -126,7 +134,7 @@ async function checkSource(url: string, quote: string, advisors: string[], gradu
 }
 
 async function check(r: Result, graduate: string): Promise<string | null> {
-  if (!r.quote?.trim()) return 'no quote';
+  if (!r.quote || (typeof r.quote === 'string' && !r.quote.trim())) return 'no quote';
   if (!r.source) return 'no source';
   try {
     return await checkSource(r.source, r.quote, r.advisors ?? [], graduate);
