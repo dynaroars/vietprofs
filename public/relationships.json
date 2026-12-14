@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-14T10:19:36.301Z",
+  "updatedAt": "2026-12-14T11:21:42.690Z",
   "relationships": [
     {
       "id": "rel-coauthor-vp-0015-vp-0018",
@@ -14602,6 +14602,56 @@
         }
       ],
       "verifiedAt": "2026-12-14T10:19:36.301Z",
+      "direct": false,
+      "notes": ""
+    },
+    {
+      "id": "rel-doctoral-advisor-vp-1110-vp-0694",
+      "type": "doctoral-advisor",
+      "sourceId": "vp-1110",
+      "targetId": "vp-0694",
+      "sources": [
+        "https://repository.nottingham.ac.uk/server/api/core/bitstreams/97248694-a149-46a3-80da-ce2958e6ddfe/content",
+        "https://repository.nottingham.ac.uk/items/26ea6ebe-29da-457b-8462-3d1fec072614",
+        "https://www.nottingham.ac.uk/business/people/lizhml.phtml",
+        "https://sheffield.ac.uk/economics/staff/academic/kim-nguyen",
+        "https://fof.hub.edu.vn/our-faculty/academic-department/department-of-corporate-finance",
+        "https://eprints.whiterose.ac.uk/id/eprint/216773/1/1-s2.0-S016726812200316X-main.pdf"
+      ],
+      "evidence": "The Nottingham PhD dissertation on herd behaviour identifies Thien Kim Nguyen and lists Thorsten Chmura and Hang Le as supervisors. The catalog confirms both. The business school and Sheffield profiles, the Ho Chi Minh City banking faculty biography and the joint paper identify the Nottingham finance professor and her doctoral student.",
+      "works": [],
+      "verifiedAt": "2026-12-14T11:21:42.690Z",
+      "direct": false,
+      "notes": ""
+    },
+    {
+      "id": "rel-coauthor-vp-0694-vp-1701",
+      "type": "coauthor",
+      "sourceId": "vp-0694",
+      "targetId": "vp-1701",
+      "sources": [
+        "https://sheffield.ac.uk/economics/staff/academic/kim-nguyen",
+        "https://pub.orcid.org/v3.0/0000-0001-6785-1262/record",
+        "https://pub.orcid.org/v3.0/0000-0002-5892-5917/record",
+        "https://api.crossref.org/works/10.2139/ssrn.5800065",
+        "https://api.crossref.org/works/10.1016/j.jimonfin.2026.103723"
+      ],
+      "evidence": "Sheffield lists both the financing constraints preprint and the leverage procyclicality paper. Crossref names Chau Le, Kim Nguyen and Marian Rizov on both. The journal record links each author to the same ORCID that confirms the former Lincoln roles and the current East Anglia and Sheffield appointments. Count the bank leverage study once using its online publication date.",
+      "works": [
+        {
+          "identifier": "doi:10.2139/ssrn.5800065",
+          "title": "Fintech and the Financing Gap: International Evidence on Alleviating Constraints for Small Businesses",
+          "date": "2025-11-24",
+          "url": "https://doi.org/10.2139/ssrn.5800065"
+        },
+        {
+          "identifier": "doi:10.1016/j.jimonfin.2026.103723",
+          "title": "Backstop or Frontstop? Leverage procyclicality in dollarised banking systems and implications for Macroprudential regulation",
+          "date": "2026-12-01",
+          "url": "https://doi.org/10.1016/j.jimonfin.2026.103723"
+        }
+      ],
+      "verifiedAt": "2026-12-14T11:21:42.690Z",
       "direct": false,
       "notes": ""
     }
