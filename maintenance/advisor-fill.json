@@ -1063,6 +1063,14 @@
       "outcome": "not-found",
       "note": "Checked personal website, official profile page, and web searches for dissertation/repository metadata; no page explicitly naming the PhD advisor found (unfetchable repositories or none). Unverified search leads not recorded."
     },
+    "vp-0523": {
+      "checkedAt": "2026-12-14",
+      "outcome": "applied",
+      "advisors": [
+        "Rodolphe dos Santos Ferreira"
+      ],
+      "source": "https://theses.fr/2003STR1EC03.rdf"
+    },
     "vp-0524": {
       "checkedAt": "2026-11-28",
       "outcome": "not-found",
@@ -1103,9 +1111,12 @@
       "note": "Own site/profile read; no explicit doctoral advisor statement (or page blocked/404); one search run"
     },
     "vp-0533": {
-      "checkedAt": "2026-11-28",
-      "outcome": "not-found",
-      "note": "Checked personal site and official profile (and CV/bio pages where linked); no explicit PhD advisor statement."
+      "checkedAt": "2026-12-14",
+      "outcome": "applied",
+      "advisors": [
+        "Jean-Claude Simon"
+      ],
+      "source": "https://theses.fr/1987PA066128.rdf"
     },
     "vp-0539": {
       "checkedAt": "2026-11-28",
@@ -1436,6 +1447,15 @@
       "outcome": "not-found",
       "note": "Checked personal website, official profile page, and web searches for dissertation/repository metadata; no page explicitly naming the PhD advisor found (unfetchable repositories or none). Unverified search leads not recorded."
     },
+    "vp-0736": {
+      "checkedAt": "2026-12-14",
+      "outcome": "applied",
+      "advisors": [
+        "Guy Pujolle",
+        "Nadia Boukhatem"
+      ],
+      "source": "https://www-l2ti.univ-paris13.fr/~thimaitrang.nguyen/"
+    },
     "vp-0739": {
       "checkedAt": "2026-11-28",
       "outcome": "not-found",
@@ -1690,6 +1710,14 @@
       "outcome": "not-found",
       "note": "CV page lists several advisers/supervisors (O'Hearn, Sun Jun; NUS supervisor commented out) without clearly tying them to the NUS PhD."
     },
+    "vp-0956": {
+      "checkedAt": "2026-12-14",
+      "outcome": "applied",
+      "advisors": [
+        "Patrice Fontaine"
+      ],
+      "source": "https://theses.fr/2005GRE21014.rdf"
+    },
     "vp-0961": {
       "checkedAt": "2026-11-28",
       "outcome": "not-found",
@@ -1869,9 +1897,12 @@
       "note": ""
     },
     "vp-1128": {
-      "checkedAt": "2026-11-28",
-      "outcome": "not-found",
-      "note": "Checked website (empty), LIFO profile, HAL (only HDR found, not PhD); not found."
+      "checkedAt": "2026-12-14",
+      "outcome": "applied",
+      "advisors": [
+        "Serge Abiteboul"
+      ],
+      "source": "https://www.benjamin-nguyen.fr/papers/hdr.pdf"
     },
     "vp-1131": {
       "checkedAt": "2026-11-28",
@@ -2149,6 +2180,14 @@
       ],
       "source": "https://api.archives-ouvertes.fr/search/?q=halId_s:tel-00340109&fl=authFullName_s,title_s,director_s"
     },
+    "vp-1476": {
+      "checkedAt": "2026-12-14",
+      "outcome": "applied",
+      "advisors": [
+        "Michel Habib"
+      ],
+      "source": "https://radar.inria.fr/rapportsactivite/RA2011/gang/gang.pdf"
+    },
     "vp-1477": {
       "checkedAt": "2026-12-14",
       "outcome": "applied",
@@ -2203,6 +2242,14 @@
       ],
       "source": "https://www.idref.fr/280508786"
     },
+    "vp-1535": {
+      "checkedAt": "2026-12-14",
+      "outcome": "applied",
+      "advisors": [
+        "Serguei Pergamenshchikov"
+      ],
+      "source": "https://sites.google.com/view/htnguyen/home"
+    },
     "vp-1558": {
       "checkedAt": "2026-12-14",
       "outcome": "applied",
@@ -2249,6 +2296,14 @@
         "Tho Le-Ngoc"
       ],
       "source": "https://mcgill.scholaris.ca/handle/20.500.14905/120718"
+    },
+    "vp-1721": {
+      "checkedAt": "2026-12-14",
+      "outcome": "applied",
+      "advisors": [
+        "Maryse Murgier"
+      ],
+      "source": "https://theses.fr/1994AIX22031.rdf"
     },
     "vp-1752": {
       "checkedAt": "2026-11-28",
@@ -2409,6 +2464,14 @@
       ],
       "source": "https://www.di.ens.fr/~qhvu/"
     },
+    "vp-2517": {
+      "checkedAt": "2026-12-14",
+      "outcome": "applied",
+      "advisors": [
+        "Jean-Léo Léonard"
+      ],
+      "source": "https://theses.fr/2018SORUL044.rdf"
+    },
     "vp-2524": {
       "checkedAt": "2026-11-28",
       "outcome": "not-found",
@@ -2423,6 +2486,14 @@
       ],
       "source": "https://api.archives-ouvertes.fr/search/?q=halId_s:tel-01984997&fl=authFullName_s,title_s,director_s"
     },
+    "vp-2531": {
+      "checkedAt": "2026-12-14",
+      "outcome": "applied",
+      "advisors": [
+        "Stéphane Beaud"
+      ],
+      "source": "https://theses.fr/2015EHES0145.rdf"
+    },
     "vp-2546": {
       "checkedAt": "2026-11-28",
       "outcome": "applied",
@@ -2436,6 +2507,23 @@
       "outcome": "not-found",
       "note": "Polytechnique Montréal thesis found via search snippet (directors reportedly François Soumis and Georges Zaccour) but repository page and PDF blocked to my fetch; not verified. Website/profile no advisor."
     },
+    "vp-2549": {
+      "checkedAt": "2026-12-14",
+      "outcome": "applied",
+      "advisors": [
+        "Laurence Danlos",
+        "Pierre Le Goffic"
+      ],
+      "source": "https://theses.fr/2004PA070008.rdf"
+    },
+    "vp-2553": {
+      "checkedAt": "2026-12-14",
+      "outcome": "applied",
+      "advisors": [
+        "Alain Bourdin"
+      ],
+      "source": "https://theses.fr/2011PEST1137.rdf"
+    },
     "vp-2563": {
       "checkedAt": "2026-11-28",
       "outcome": "applied",
@@ -2444,10 +2532,21 @@
       ],
       "source": "https://wquach.github.io/"
     },
+    "vp-2569": {
+      "checkedAt": "2026-12-14",
+      "outcome": "applied",
+      "advisors": [
+        "Laurence Boy"
+      ],
+      "source": "https://theses.fr/2003NICE0037.rdf"
+    },
     "vp-2576": {
-      "checkedAt": "2026-11-28",
-      "outcome": "not-found",
-      "note": "Checked website, about page, Toulon profile; no advisor named."
+      "checkedAt": "2026-12-14",
+      "outcome": "applied",
+      "advisors": [
+        "Jean-Claude Lafon"
+      ],
+      "source": "https://theses.fr/1993NICE4681.rdf"
     },
     "vp-2577": {
       "checkedAt": "2026-12-14",
@@ -2457,6 +2556,14 @@
         "Barbara Schapira"
       ],
       "source": "https://api.archives-ouvertes.fr/search/?q=halId_s%3Atel-02301728&fl=docType_s%2CauthFullName_s%2CproducedDate_s%2CauthorityInstitution_s%2Cdirector_s%2Curi_s%2CfileMain_s%2Ctitle_s%2CnntId_s&wt=json&rows=25&sort=producedDate_s+asc"
+    },
+    "vp-2594": {
+      "checkedAt": "2026-12-14",
+      "outcome": "applied",
+      "advisors": [
+        "Georges Gallais-Hamonno"
+      ],
+      "source": "https://theses.fr/2007ORLE0508.rdf"
     },
     "vp-2609": {
       "checkedAt": "2026-12-14",
@@ -2508,6 +2615,16 @@
       "checkedAt": "2026-12-04",
       "outcome": "not-found",
       "note": "Own site/profile read; no explicit doctoral advisor statement (or page blocked/404); one search run"
+    },
+    "vp-2847": {
+      "checkedAt": "2026-12-14",
+      "outcome": "applied",
+      "advisors": [
+        "Gérard Berthiau",
+        "Didier Trichet",
+        "Guillaume Wasselynck"
+      ],
+      "source": "https://www.idref.fr/192852477.rdf"
     },
     "vp-2889": {
       "checkedAt": "2026-11-28",
@@ -3176,9 +3293,13 @@
       "source": "https://www.idref.fr/227464621"
     },
     "vp-3735": {
-      "checkedAt": "2026-12-04",
-      "outcome": "not-found",
-      "note": "Own site/profile read; no explicit doctoral advisor statement (or page blocked/404); one search run"
+      "checkedAt": "2026-12-14",
+      "outcome": "applied",
+      "advisors": [
+        "Séverine Dubuisson",
+        "Christophe Gonzales"
+      ],
+      "source": "https://pageperso.lis-lab.fr/christophe.gonzales/students/theses.php"
     },
     "vp-3749": {
       "checkedAt": "2026-11-28",
