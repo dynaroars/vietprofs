@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-14T03:00:57.396Z",
+  "updatedAt": "2026-12-14T03:37:39.087Z",
   "relationships": [
     {
       "id": "rel-coauthor-vp-0015-vp-0018",
@@ -6946,6 +6946,632 @@
         }
       ],
       "verifiedAt": "2026-12-14T03:00:57.396Z",
+      "direct": false,
+      "notes": ""
+    },
+    {
+      "id": "rel-doctoral-advisor-vp-0021-vp-3048",
+      "type": "doctoral-advisor",
+      "sourceId": "vp-0021",
+      "targetId": "vp-3048",
+      "sources": [
+        "https://giangnguyen2412.github.io/assets/resume/Giang_resume.pdf",
+        "https://giangnguyen2412.github.io/",
+        "https://anhnguyen.me/lab/"
+      ],
+      "evidence": "Giang Nguyen’s CV names Anh Nguyen as the Auburn computer science PhD advisor. The lab link on the personal homepage resolves the name to Anh Totti Nguyen. The lab lists Giang in the 2021–2025 doctoral cohort with HUST, KAIST and Guide Labs.",
+      "works": [],
+      "verifiedAt": "2026-12-14T03:37:39.087Z",
+      "direct": false,
+      "notes": ""
+    },
+    {
+      "id": "rel-doctoral-advisor-vp-0033-vp-3042",
+      "type": "doctoral-advisor",
+      "sourceId": "vp-0033",
+      "targetId": "vp-3042",
+      "sources": [
+        "https://laiviet.github.io/CV_Viet_Lai.pdf",
+        "https://laiviet.github.io/",
+        "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/5cd4c3ca-1b0f-4bbf-8f0e-5d4369e021ac/content",
+        "https://thienhuunguyen.github.io/"
+      ],
+      "evidence": "Viet Dac Lai’s CV explicitly names Thien Huu Nguyen for the Oregon computer science PhD. The dissertation gives the 2023 degree, and the faculty page lists Viet Lai as a PhD graduate now at Adobe Research.",
+      "works": [],
+      "verifiedAt": "2026-12-14T03:37:39.087Z",
+      "direct": false,
+      "notes": ""
+    },
+    {
+      "id": "rel-doctoral-advisor-vp-0033-vp-3050",
+      "type": "doctoral-advisor",
+      "sourceId": "vp-0033",
+      "targetId": "vp-3050",
+      "sources": [
+        "https://minhhdvn.github.io/",
+        "https://thienhuunguyen.github.io/"
+      ],
+      "evidence": "Minh Van Nguyen identifies Thien Huu Nguyen as his University of Oregon computer science PhD advisor. Nguyen’s group lists the 2019–2024 graduate now at AWS. The employer and event extraction work distinguish other researchers named Minh Nguyen.",
+      "works": [],
+      "verifiedAt": "2026-12-14T03:37:39.087Z",
+      "direct": false,
+      "notes": ""
+    },
+    {
+      "id": "rel-masters-advisor-vp-0532-vp-3042",
+      "type": "masters-advisor",
+      "sourceId": "vp-0532",
+      "targetId": "vp-3042",
+      "sources": [
+        "https://laiviet.github.io/CV_Viet_Lai.pdf",
+        "https://laiviet.github.io/",
+        "https://scholarsbank.uoregon.edu/server/api/core/bitstreams/5cd4c3ca-1b0f-4bbf-8f0e-5d4369e021ac/content",
+        "https://fp.jaist.ac.jp/public/Default2.aspx?id=525&l=1&t=18",
+        "https://aclanthology.org/W16-5405.pdf"
+      ],
+      "evidence": "Lai’s CV names Minh Le Nguyen as his JAIST master’s advisor. The Oregon dissertation records the 2018 JAIST MS. JAIST researcher 525 links the lab stored for Le Minh Nguyen and lists their joint summarization work under the name Nguyen Le Minh.",
+      "works": [],
+      "verifiedAt": "2026-12-14T03:37:39.087Z",
+      "direct": false,
+      "notes": ""
+    },
+    {
+      "id": "rel-coauthor-vp-0021-vp-3048",
+      "type": "coauthor",
+      "sourceId": "vp-0021",
+      "targetId": "vp-3048",
+      "sources": [
+        "https://giangnguyen2412.github.io/assets/resume/Giang_resume.pdf",
+        "https://anhnguyen.me/lab/",
+        "https://proceedings.neurips.cc/paper_files/paper/2021/file/de043a5e421240eb846da8effe472ff1-Paper.pdf",
+        "https://proceedings.neurips.cc/paper_files/paper/2022/file/ddb8486bf9ee0fdeca1866a13a96e98e-Paper-Conference.pdf",
+        "https://proceedings.neurips.cc/paper_files/paper/2023/file/706390d6f9208b03bc54f97ac3cfe99e-Paper-Datasets_and_Benchmarks.pdf",
+        "https://api.crossref.org/works/10.1145/3742413.3789134"
+      ],
+      "evidence": "The NeurIPS papers share Auburn affiliations and the author identifiers from Giang’s CV and Anh’s lab. The 2026 ACM record lists the same researchers at Guide Labs and Auburn. A paper with the same names but no matching affiliation evidence was excluded.",
+      "works": [
+        {
+          "identifier": "https://proceedings.neurips.cc/paper_files/paper/2021/hash/de043a5e421240eb846da8effe472ff1-Abstract.html",
+          "title": "The effectiveness of feature attribution methods and its correlation with automatic evaluation scores",
+          "date": "2021",
+          "url": "https://proceedings.neurips.cc/paper_files/paper/2021/hash/de043a5e421240eb846da8effe472ff1-Abstract.html"
+        },
+        {
+          "identifier": "doi:10.52202/068431-2485",
+          "title": "Visual Correspondence-Based Explanations Improve AI Robustness and human-AI Team Accuracy",
+          "date": "2022",
+          "url": "https://doi.org/10.52202/068431-2485"
+        },
+        {
+          "identifier": "https://proceedings.neurips.cc/paper_files/paper/2023/hash/706390d6f9208b03bc54f97ac3cfe99e-Abstract.html",
+          "title": "ImageNet-Hard: The Hardest Images Remaining from a Study of the Power of Zoom and Spatial Biases in Image Classification",
+          "date": "2023",
+          "url": "https://proceedings.neurips.cc/paper_files/paper/2023/hash/706390d6f9208b03bc54f97ac3cfe99e-Abstract.html"
+        },
+        {
+          "identifier": "doi:10.1145/3742413.3789134",
+          "title": "Improving Human Verification of LLM Reasoning through Interactive Explanation Interfaces",
+          "date": "2026-03-22",
+          "url": "https://doi.org/10.1145/3742413.3789134"
+        }
+      ],
+      "verifiedAt": "2026-12-14T03:37:39.087Z",
+      "direct": false,
+      "notes": ""
+    },
+    {
+      "id": "rel-coauthor-vp-0033-vp-2924",
+      "type": "coauthor",
+      "sourceId": "vp-0033",
+      "targetId": "vp-2924",
+      "sources": [
+        "https://thienhuunguyen.github.io/publication.html",
+        "https://research.adobe.com/person/trung-bui/",
+        "https://aclanthology.org/2023.findings-emnlp.878.pdf",
+        "https://aclanthology.org/2026.acl-long.1613.pdf",
+        "https://aclanthology.org/2022.coling-1.624.pdf"
+      ],
+      "evidence": "The Oregon and Adobe publication lists match work on language processing and video transcripts. The papers give Thien Huu Nguyen’s Oregon and Trung Bui’s Adobe affiliations and identifiers.",
+      "works": [
+        {
+          "identifier": "https://aclanthology.org/2022.coling-1.624/",
+          "title": "Keyphrase Prediction from Video Transcripts: New Dataset and Directions",
+          "date": "2022-10",
+          "url": "https://aclanthology.org/2022.coling-1.624/"
+        },
+        {
+          "identifier": "doi:10.21437/interspeech.2023-1468",
+          "title": "Boosting Punctuation Restoration with Data Generation and Reinforcement Learning",
+          "date": "2023-08-20",
+          "url": "https://doi.org/10.21437/interspeech.2023-1468"
+        },
+        {
+          "identifier": "doi:10.18653/v1/2023.findings-emnlp.878",
+          "title": "ChatGPT Beyond English: Towards a Comprehensive Evaluation of Large Language Models in Multilingual Learning",
+          "date": "2023-12",
+          "url": "https://aclanthology.org/2023.findings-emnlp.878/"
+        },
+        {
+          "identifier": "doi:10.18653/v1/2026.acl-long.1613",
+          "title": "Lizard: An Efficient Linearization Framework for Large Language Models",
+          "date": "2026-07",
+          "url": "https://aclanthology.org/2026.acl-long.1613/"
+        }
+      ],
+      "verifiedAt": "2026-12-14T03:37:39.087Z",
+      "direct": false,
+      "notes": ""
+    },
+    {
+      "id": "rel-coauthor-vp-0033-vp-3042",
+      "type": "coauthor",
+      "sourceId": "vp-0033",
+      "targetId": "vp-3042",
+      "sources": [
+        "https://thienhuunguyen.github.io/",
+        "https://thienhuunguyen.github.io/publication.html",
+        "https://aclanthology.org/people/viet-dac-lai/",
+        "https://aclanthology.org/2021.findings-acl.211.pdf",
+        "https://aclanthology.org/2021.eacl-demos.10.pdf",
+        "https://aclanthology.org/2023.findings-emnlp.878.pdf",
+        "https://aclanthology.org/2026.acl-long.1613.pdf"
+      ],
+      "evidence": "Nguyen lists Lai as an Oregon doctoral graduate. The lab and ACL publication lists match their joint work and name variants. Papers give their Oregon affiliations and identifiers, followed by Lai at Adobe. Repository and conference versions are counted once.",
+      "works": [
+        {
+          "identifier": "doi:10.18653/v1/d19-5532",
+          "title": "Extending Event Detection to New Types with Learning from Keywords",
+          "date": "2019-11",
+          "url": "https://aclanthology.org/D19-5532/"
+        },
+        {
+          "identifier": "doi:10.1007/978-3-030-47436-2_18",
+          "title": "Exploiting the Matching Information in the Support Set for Few Shot Event Classification",
+          "date": "2020",
+          "url": "https://doi.org/10.1007/978-3-030-47436-2_18"
+        },
+        {
+          "identifier": "doi:10.18653/v1/2020.nuse-1.5",
+          "title": "Extensively Matching for Few-shot Learning Event Detection",
+          "date": "2020-07",
+          "url": "https://aclanthology.org/2020.nuse-1.5/"
+        },
+        {
+          "identifier": "doi:10.18653/v1/2020.emnlp-main.435",
+          "title": "Event Detection: Gate Diversity and Syntactic Importance Scores for Graph Convolution Neural Networks",
+          "date": "2020-11",
+          "url": "https://aclanthology.org/2020.emnlp-main.435/"
+        },
+        {
+          "identifier": "doi:10.18653/v1/2021.acl-long.490",
+          "title": "Unleash GPT-2 Power for Event Detection",
+          "date": "2021",
+          "url": "https://doi.org/10.18653/v1/2021.acl-long.490"
+        },
+        {
+          "identifier": "doi:10.18653/v1/2021.emnlp-main.427",
+          "title": "Learning Prototype Representations Across Few-Shot Tasks for Event Detection",
+          "date": "2021",
+          "url": "https://doi.org/10.18653/v1/2021.emnlp-main.427"
+        },
+        {
+          "identifier": "doi:10.18653/v1/2021.eacl-demos.10",
+          "title": "Trankit: A Light-Weight Transformer-based Toolkit for Multilingual Natural Language Processing",
+          "date": "2021-04",
+          "url": "https://aclanthology.org/2021.eacl-demos.10/"
+        },
+        {
+          "identifier": "doi:10.18653/v1/2021.naacl-main.3",
+          "title": "Cross-Task Instance Representation Interactions and Label Dependencies for Joint Information Extraction with Graph Convolutional Networks",
+          "date": "2021-06",
+          "url": "https://aclanthology.org/2021.naacl-main.3/"
+        },
+        {
+          "identifier": "doi:10.1145/3404835.3463054",
+          "title": "Graph Learning Regularization and Transfer Learning for Few-Shot Event Detection",
+          "date": "2021-07-11",
+          "url": "https://doi.org/10.1145/3404835.3463054"
+        },
+        {
+          "identifier": "doi:10.18653/v1/2021.findings-acl.211",
+          "title": "Event Extraction from Historical Texts: A New Dataset for Black Rebellions",
+          "date": "2021-08",
+          "url": "https://aclanthology.org/2021.findings-acl.211/"
+        },
+        {
+          "identifier": "doi:10.18653/v1/2022.findings-emnlp.407",
+          "title": "Multilingual SubEvent Relation Extraction: A Novel Dataset and Structure Induction Method",
+          "date": "2022",
+          "url": "https://doi.org/10.18653/v1/2022.findings-emnlp.407"
+        },
+        {
+          "identifier": "doi:10.18653/v1/2022.findings-naacl.149",
+          "title": "BehancePR: A Punctuation Restoration Dataset for Livestreaming Video Transcript",
+          "date": "2022",
+          "url": "https://doi.org/10.18653/v1/2022.findings-naacl.149"
+        },
+        {
+          "identifier": "doi:10.18653/v1/2022.mrl-1.2",
+          "title": "Few-Shot Cross-Lingual Learning for Event Detection",
+          "date": "2022",
+          "url": "https://doi.org/10.18653/v1/2022.mrl-1.2"
+        },
+        {
+          "identifier": "doi:10.18653/v1/2022.semeval-1.230",
+          "title": "SemEval 2022 Task 12: Symlink - Linking Mathematical Symbols to their Descriptions",
+          "date": "2022",
+          "url": "https://doi.org/10.18653/v1/2022.semeval-1.230"
+        },
+        {
+          "identifier": "doi:10.63317/43hu2w6t9wyt",
+          "title": "BehanceCC: A ChitChat Detection Dataset For Livestreaming Video Transcripts",
+          "date": "2022-06",
+          "url": "https://doi.org/10.63317/43hu2w6t9wyt"
+        },
+        {
+          "identifier": "doi:10.63317/4ie94axidzwj",
+          "title": "BehanceQA: A New Dataset for Identifying Question-Answer Pairs in Video Transcripts",
+          "date": "2022-06",
+          "url": "https://doi.org/10.63317/4ie94axidzwj"
+        },
+        {
+          "identifier": "https://aclanthology.org/2022.coling-1.206/",
+          "title": "MECI: A Multilingual Dataset for Event Causality Identification",
+          "date": "2022-10",
+          "url": "https://aclanthology.org/2022.coling-1.206/"
+        },
+        {
+          "identifier": "https://aclanthology.org/2022.coling-1.625/",
+          "title": "Event Extraction in Video Transcripts",
+          "date": "2022-10",
+          "url": "https://aclanthology.org/2022.coling-1.625/"
+        },
+        {
+          "identifier": "doi:10.18653/v1/2023.emnlp-demo.28",
+          "title": "Okapi: Instruction-tuned Large Language Models in Multiple Languages with Reinforcement Learning from Human Feedback",
+          "date": "2023",
+          "url": "https://doi.org/10.18653/v1/2023.emnlp-demo.28"
+        },
+        {
+          "identifier": "doi:10.21437/interspeech.2023-1468",
+          "title": "Boosting Punctuation Restoration with Data Generation and Reinforcement Learning",
+          "date": "2023-08-20",
+          "url": "https://doi.org/10.21437/interspeech.2023-1468"
+        },
+        {
+          "identifier": "doi:10.18653/v1/2023.findings-emnlp.878",
+          "title": "ChatGPT Beyond English: Towards a Comprehensive Evaluation of Large Language Models in Multilingual Learning",
+          "date": "2023-12",
+          "url": "https://aclanthology.org/2023.findings-emnlp.878/"
+        },
+        {
+          "identifier": "doi:10.63317/5iz6z5g7eit3",
+          "title": "CulturaX: A Cleaned, Enormous, and Multilingual Dataset for Large Language Models in 167 Languages",
+          "date": "2024-05",
+          "url": "https://doi.org/10.63317/5iz6z5g7eit3"
+        },
+        {
+          "identifier": "doi:10.63317/5mfz94mdfdk3",
+          "title": "CAMAL: A Novel Dataset for Multi-label Conversational Argument Move Analysis",
+          "date": "2024-05",
+          "url": "https://doi.org/10.63317/5mfz94mdfdk3"
+        },
+        {
+          "identifier": "doi:10.18653/v1/2024.findings-naacl.245",
+          "title": "MCECR: A Novel Dataset for Multilingual Cross-Document Event Coreference Resolution",
+          "date": "2024-06",
+          "url": "https://aclanthology.org/2024.findings-naacl.245/"
+        },
+        {
+          "identifier": "doi:10.1145/3726302.3730029",
+          "title": "LUSIFER: Language Universal Space Integration for Enhanced Representation in Multilingual Text Embedding Models",
+          "date": "2025-07-13",
+          "url": "https://doi.org/10.1145/3726302.3730029"
+        },
+        {
+          "identifier": "doi:10.18653/v1/2026.acl-long.1613",
+          "title": "Lizard: An Efficient Linearization Framework for Large Language Models",
+          "date": "2026-07",
+          "url": "https://aclanthology.org/2026.acl-long.1613/"
+        }
+      ],
+      "verifiedAt": "2026-12-14T03:37:39.087Z",
+      "direct": false,
+      "notes": ""
+    },
+    {
+      "id": "rel-coauthor-vp-0033-vp-3050",
+      "type": "coauthor",
+      "sourceId": "vp-0033",
+      "targetId": "vp-3050",
+      "sources": [
+        "https://minhhdvn.github.io/",
+        "https://thienhuunguyen.github.io/",
+        "https://thienhuunguyen.github.io/publication.html",
+        "https://aclanthology.org/people/minh-van-nguyen/",
+        "https://aclanthology.org/2022.coling-1.206.pdf",
+        "https://aclanthology.org/2021.eacl-demos.10.pdf",
+        "https://aclanthology.org/2021.wanlp-1.27.pdf"
+      ],
+      "evidence": "The Oregon group and Minh Van Nguyen’s page agree on the doctorate and AWS position. The papers and publication lists identify both Oregon researchers by their institutional addresses, event extraction work and shared collaborators.",
+      "works": [
+        {
+          "identifier": "doi:10.1007/978-3-030-86523-8_39",
+          "title": "Augmenting Open-Domain Event Detection with Synthetic Data from GPT-2",
+          "date": "2021",
+          "url": "https://doi.org/10.1007/978-3-030-86523-8_39"
+        },
+        {
+          "identifier": "doi:10.18653/v1/2021.eacl-demos.10",
+          "title": "Trankit: A Light-Weight Transformer-based Toolkit for Multilingual Natural Language Processing",
+          "date": "2021-04",
+          "url": "https://aclanthology.org/2021.eacl-demos.10/"
+        },
+        {
+          "identifier": "https://aclanthology.org/2021.wanlp-1.27/",
+          "title": "Improving Cross-Lingual Transfer for Event Argument Extraction with Language-Universal Sentence Structures",
+          "date": "2021-04",
+          "url": "https://aclanthology.org/2021.wanlp-1.27/"
+        },
+        {
+          "identifier": "doi:10.18653/v1/2021.naacl-main.3",
+          "title": "Cross-Task Instance Representation Interactions and Label Dependencies for Joint Information Extraction with Graph Convolutional Networks",
+          "date": "2021-06",
+          "url": "https://aclanthology.org/2021.naacl-main.3/"
+        },
+        {
+          "identifier": "doi:10.1145/3404835.3463054",
+          "title": "Graph Learning Regularization and Transfer Learning for Few-Shot Event Detection",
+          "date": "2021-07-11",
+          "url": "https://doi.org/10.1145/3404835.3463054"
+        },
+        {
+          "identifier": "doi:10.18653/v1/2021.findings-acl.211",
+          "title": "Event Extraction from Historical Texts: A New Dataset for Black Rebellions",
+          "date": "2021-08",
+          "url": "https://aclanthology.org/2021.findings-acl.211/"
+        },
+        {
+          "identifier": "doi:10.18653/v1/2021.emnlp-main.439",
+          "title": "Modeling Document-Level Context for Event Detection via Important Context Selection",
+          "date": "2021-11",
+          "url": "https://aclanthology.org/2021.emnlp-main.439/"
+        },
+        {
+          "identifier": "doi:10.18653/v1/2021.emnlp-main.440",
+          "title": "Crosslingual Transfer Learning for Relation and Event Extraction via Word Category and Class Alignments",
+          "date": "2021-11",
+          "url": "https://aclanthology.org/2021.emnlp-main.440/"
+        },
+        {
+          "identifier": "doi:10.18653/v1/2021.mrl-1.6",
+          "title": "Learning Cross-lingual Representations for Event Coreference Resolution with Multi-view Alignment and Optimal Transport",
+          "date": "2021-11",
+          "url": "https://aclanthology.org/2021.mrl-1.6/"
+        },
+        {
+          "identifier": "doi:10.18653/v1/2021.wnut-1.5",
+          "title": "Fine-grained Temporal Relation Extraction with Ordered-Neuron LSTM and Graph Convolutional Networks",
+          "date": "2021-11",
+          "url": "https://aclanthology.org/2021.wnut-1.5/"
+        },
+        {
+          "identifier": "doi:10.18653/v1/2022.findings-acl.130",
+          "title": "Document-Level Event Argument Extraction via Optimal Transport",
+          "date": "2022-05",
+          "url": "https://aclanthology.org/2022.findings-acl.130/"
+        },
+        {
+          "identifier": "doi:10.18653/v1/2022.naacl-demo.14",
+          "title": "FAMIE: A Fast Active Learning Framework for Multilingual Information Extraction",
+          "date": "2022-07",
+          "url": "https://aclanthology.org/2022.naacl-demo.14/"
+        },
+        {
+          "identifier": "doi:10.18653/v1/2022.naacl-main.166",
+          "title": "MINION: a Large-Scale and Diverse Dataset for Multilingual Event Detection",
+          "date": "2022-07",
+          "url": "https://aclanthology.org/2022.naacl-main.166/"
+        },
+        {
+          "identifier": "doi:10.18653/v1/2022.naacl-main.324",
+          "title": "Joint Extraction of Entities, Relations, and Events via Modeling Inter-Instance and Inter-Label Dependencies",
+          "date": "2022-07",
+          "url": "https://aclanthology.org/2022.naacl-main.324/"
+        },
+        {
+          "identifier": "doi:10.18653/v1/2022.naacl-main.409",
+          "title": "Cross-Lingual Event Detection via Optimized Adversarial Training",
+          "date": "2022-07",
+          "url": "https://aclanthology.org/2022.naacl-main.409/"
+        },
+        {
+          "identifier": "https://aclanthology.org/2022.coling-1.206/",
+          "title": "MECI: A Multilingual Dataset for Event Causality Identification",
+          "date": "2022-10",
+          "url": "https://aclanthology.org/2022.coling-1.206/"
+        },
+        {
+          "identifier": "https://aclanthology.org/2022.tu-1.4/",
+          "title": "BehanceMT: A Machine Translation Corpus for Livestreaming Video Transcripts",
+          "date": "2022-10",
+          "url": "https://aclanthology.org/2022.tu-1.4/"
+        },
+        {
+          "identifier": "doi:10.18653/v1/2022.emnlp-main.634",
+          "title": "Learning Cross-Task Dependencies for Joint Extraction of Entities, Events, Event Arguments, and Relations",
+          "date": "2022-12",
+          "url": "https://aclanthology.org/2022.emnlp-main.634/"
+        },
+        {
+          "identifier": "doi:10.21437/interspeech.2023-2240",
+          "title": "Question-Context Alignment and Answer-Context Dependencies for Effective Answer Sentence Selection",
+          "date": "2023-08-20",
+          "url": "https://doi.org/10.21437/interspeech.2023-2240"
+        }
+      ],
+      "verifiedAt": "2026-12-14T03:37:39.087Z",
+      "direct": false,
+      "notes": ""
+    },
+    {
+      "id": "rel-coauthor-vp-0532-vp-3042",
+      "type": "coauthor",
+      "sourceId": "vp-0532",
+      "targetId": "vp-3042",
+      "sources": [
+        "https://fp.jaist.ac.jp/public/Default2.aspx?id=525&l=1&t=18",
+        "https://aclanthology.org/W16-5405.pdf",
+        "https://aclanthology.org/2026.aacl-long.7.pdf",
+        "https://laiviet.github.io/CV_Viet_Lai.pdf",
+        "https://research.adobe.com/person/viet-lai/"
+      ],
+      "evidence": "JAIST lists the early summarization papers under Dac-Viet Lai or Lai Dac Viet and Nguyen Le Minh. The papers give the JAIST lab and coauthors. The later captioning study lists Lai at Adobe and Nguyen at JAIST, matching their current pages.",
+      "works": [
+        {
+          "identifier": "https://aclanthology.org/W16-5405/",
+          "title": "VSoLSCSum: Building a Vietnamese Sentence-Comment Dataset for Social Context Summarization",
+          "date": "2016-12",
+          "url": "https://aclanthology.org/W16-5405/"
+        },
+        {
+          "identifier": "doi:10.1007/978-981-10-8438-6_20",
+          "title": "Deletion-Based Sentence Compression Using Bi-enc-dec LSTM",
+          "date": "2018",
+          "url": "https://doi.org/10.1007/978-981-10-8438-6_20"
+        },
+        {
+          "identifier": "doi:10.63317/39q4zq3o8xmu",
+          "title": "TSix: A Human-involved-creation Dataset for Tweet Summarization",
+          "date": "2018-05",
+          "url": "https://doi.org/10.63317/39q4zq3o8xmu"
+        },
+        {
+          "identifier": "doi:10.18653/2026.aacl-long.7",
+          "title": "SPECI: Fine-grained Evaluation of Specificity for Image Captioning",
+          "date": "2026-11",
+          "url": "https://aclanthology.org/2026.aacl-long.7/"
+        }
+      ],
+      "verifiedAt": "2026-12-14T03:37:39.087Z",
+      "direct": false,
+      "notes": ""
+    },
+    {
+      "id": "rel-coauthor-vp-2924-vp-3042",
+      "type": "coauthor",
+      "sourceId": "vp-2924",
+      "targetId": "vp-3042",
+      "sources": [
+        "https://research.adobe.com/person/trung-bui/",
+        "https://research.adobe.com/person/viet-lai/",
+        "https://aclanthology.org/2026.aacl-long.7.pdf",
+        "https://aclanthology.org/2023.findings-emnlp.878.pdf",
+        "https://aclanthology.org/2025.acl-demo.42.pdf",
+        "https://aclanthology.org/2026.findings-acl.555.pdf"
+      ],
+      "evidence": "Adobe Research lists both authors and shared work on language, images and video. The papers identify Bui at Adobe and Lai first at Oregon, then at Adobe with the same email as the researcher’s own website.",
+      "works": [
+        {
+          "identifier": "doi:10.21437/interspeech.2023-1468",
+          "title": "Boosting Punctuation Restoration with Data Generation and Reinforcement Learning",
+          "date": "2023-08-20",
+          "url": "https://doi.org/10.21437/interspeech.2023-1468"
+        },
+        {
+          "identifier": "doi:10.18653/v1/2023.findings-emnlp.878",
+          "title": "ChatGPT Beyond English: Towards a Comprehensive Evaluation of Large Language Models in Multilingual Learning",
+          "date": "2023-12",
+          "url": "https://aclanthology.org/2023.findings-emnlp.878/"
+        },
+        {
+          "identifier": "doi:10.18653/v1/2025.acl-demo.42",
+          "title": "SlimLM: An Efficient Small Language Model for On-Device Document Assistance",
+          "date": "2025-07",
+          "url": "https://aclanthology.org/2025.acl-demo.42/"
+        },
+        {
+          "identifier": "doi:10.1109/wacvw68408.2026.00123",
+          "title": "Vision Language Models Learn to Assess Images with Specialists",
+          "date": "2026-03",
+          "url": "https://doi.org/10.1109/wacvw68408.2026.00123"
+        },
+        {
+          "identifier": "doi:10.1109/wacv61042.2026.00221",
+          "title": "Understanding Generative AI Capabilities in Everyday Image Editing Tasks",
+          "date": "2026-03-06",
+          "url": "https://doi.org/10.1109/wacv61042.2026.00221"
+        },
+        {
+          "identifier": "doi:10.18653/v1/2026.acl-long.1613",
+          "title": "Lizard: An Efficient Linearization Framework for Large Language Models",
+          "date": "2026-07",
+          "url": "https://aclanthology.org/2026.acl-long.1613/"
+        },
+        {
+          "identifier": "doi:10.18653/v1/2026.findings-acl.555",
+          "title": "FIFA: Unified Faithfulness Evaluation Framework for Text-to-Video and Video-to-Text Generation",
+          "date": "2026-07",
+          "url": "https://aclanthology.org/2026.findings-acl.555/"
+        },
+        {
+          "identifier": "doi:10.18653/2026.aacl-long.7",
+          "title": "SPECI: Fine-grained Evaluation of Specificity for Image Captioning",
+          "date": "2026-11",
+          "url": "https://aclanthology.org/2026.aacl-long.7/"
+        }
+      ],
+      "verifiedAt": "2026-12-14T03:37:39.087Z",
+      "direct": false,
+      "notes": ""
+    },
+    {
+      "id": "rel-coauthor-vp-3042-vp-3050",
+      "type": "coauthor",
+      "sourceId": "vp-3042",
+      "targetId": "vp-3050",
+      "sources": [
+        "https://laiviet.github.io/",
+        "https://minhhdvn.github.io/",
+        "https://thienhuunguyen.github.io/",
+        "https://aclanthology.org/2021.findings-acl.211.pdf",
+        "https://aclanthology.org/2021.eacl-demos.10.pdf",
+        "https://aclanthology.org/2022.coling-1.206.pdf"
+      ],
+      "evidence": "The authors’ profiles and Oregon alumni list identify the two doctoral graduates. Their Trankit, historical text and event causality papers confirm the Oregon affiliations, collaborators and author names, including Viet Lai for Viet Dac Lai.",
+      "works": [
+        {
+          "identifier": "doi:10.18653/v1/2021.eacl-demos.10",
+          "title": "Trankit: A Light-Weight Transformer-based Toolkit for Multilingual Natural Language Processing",
+          "date": "2021-04",
+          "url": "https://aclanthology.org/2021.eacl-demos.10/"
+        },
+        {
+          "identifier": "doi:10.18653/v1/2021.naacl-main.3",
+          "title": "Cross-Task Instance Representation Interactions and Label Dependencies for Joint Information Extraction with Graph Convolutional Networks",
+          "date": "2021-06",
+          "url": "https://aclanthology.org/2021.naacl-main.3/"
+        },
+        {
+          "identifier": "doi:10.1145/3404835.3463054",
+          "title": "Graph Learning Regularization and Transfer Learning for Few-Shot Event Detection",
+          "date": "2021-07-11",
+          "url": "https://doi.org/10.1145/3404835.3463054"
+        },
+        {
+          "identifier": "doi:10.18653/v1/2021.findings-acl.211",
+          "title": "Event Extraction from Historical Texts: A New Dataset for Black Rebellions",
+          "date": "2021-08",
+          "url": "https://aclanthology.org/2021.findings-acl.211/"
+        },
+        {
+          "identifier": "https://aclanthology.org/2022.coling-1.206/",
+          "title": "MECI: A Multilingual Dataset for Event Causality Identification",
+          "date": "2022-10",
+          "url": "https://aclanthology.org/2022.coling-1.206/"
+        }
+      ],
+      "verifiedAt": "2026-12-14T03:37:39.087Z",
       "direct": false,
       "notes": ""
     }
