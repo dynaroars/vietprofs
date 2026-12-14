@@ -30966,10 +30966,18 @@
     },
     "vp-5042": {
       "name": "Tri Vu",
-      "outcome": "not_found",
-      "identitySignals": [],
-      "retrievedAt": "2026-12-02T12:48:20.531Z",
-      "note": "no identity-verified candidate exposed by inspected pages"
+      "outcome": "found",
+      "identitySignals": [
+        "name",
+        "institution",
+        "rank"
+      ],
+      "retrievedAt": "2026-12-14T08:50:03.423Z",
+      "note": "MEDIUM candidate stored after visual review",
+      "pageUrl": "https://tang-lab-org.github.io/lab-members/",
+      "imageUrl": "https://tang-lab-org.github.io/uploads/lab-members/2024/09/long_resume_TV.jpg",
+      "sourceType": "lab_site",
+      "confidence": "MEDIUM"
     },
     "vp-5043": {
       "name": "Doan Vu Ngoc Le",
