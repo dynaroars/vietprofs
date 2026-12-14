@@ -8,6 +8,28 @@ const challenge =
 const missing =
   /<(title|h1)\b[^>]*>[^<]*(?:\b404\b|not found|does not exist|page non trouvée|fehlerseite)[^<]*<\/(?:title|h1)>/i;
 
+// Restrict placeholders to headings. Research on outages or a site-wide
+// maintenance notice in a footer should not disqualify a faculty bio.
+function placeholder(html: string): ContentCheck | undefined {
+  for (const match of html.matchAll(/<(title|h1)\b[^>]*>([\s\S]*?)<\/\1\s*>/gi)) {
+    const heading = stripHtml(match[2]);
+    if (
+      /^(?:service outage|(?:web)?site (?:is )?(?:temporarily unavailable|under maintenance)|scheduled maintenance)(?:$|\s+[|–—-]\s)/i.test(
+        heading,
+      ) ||
+      /^site\b.{0,80}\ben maintenance$/i.test(heading)
+    )
+      return { unverifiable: 'Temporary outage or maintenance' };
+    if (
+      /(?:^|\s+[|–—-]\s+)(?:website expired|this domain is (?:for sale|parked)|domain expired)(?:[.!]|$)/i.test(
+        heading,
+      )
+    )
+      return { warning: 'Possible expired or parked domain' };
+  }
+  return undefined;
+}
+
 function words(value: string) {
   return (
     stripDiacritics(value)
@@ -44,6 +66,8 @@ export function inspectHtml(html: string, profileName?: string): ContentCheck {
     ' ',
   );
   if (challenge.test(visible)) return { unverifiable: 'Access challenge' };
+  const status = placeholder(visible);
+  if (status) return status;
   if (missing.test(visible)) return { warning: 'Possible soft 404 in page title or heading' };
   // A populated page title can mask an empty app root. Require some body text.
   const text = stripHtml(

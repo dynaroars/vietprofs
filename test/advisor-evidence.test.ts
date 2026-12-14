@@ -67,7 +67,7 @@ test('French supervision requires a valid cue and distinct advisor names', () =>
     'quote identifies other training',
   );
   for (const label of ['Department Chair', 'Committee chair', 'Direction du programme']) {
-    const record = label + ' Ann Smith';
+    const record = `${label} Ann Smith`;
     assert.equal(checkAdvisorPassage(record, record, ['Ann Smith']), 'quote has no advisor cue');
   }
 });
