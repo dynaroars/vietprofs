@@ -431,15 +431,9 @@ Every edge stores HTTPS provenance URLs, an evidence summary, and structured wor
 
 As of December 2026, the graph holds 401 verified links connecting 332 scholars: 265 coauthor pairs, 106 doctoral-advisor links, eight postdoctoral-mentor links, seven grant-collaborator links, seven patent-coinventor links, six master's-advisor links, and two undergraduate-advisor links.
 Of these 401 links, 312 connect scholars across different institutions and 118 span different countries, illustrating cross-border diaspora collaboration.
-Concrete examples from the live graph include:
-\begin{itemize}
-\item \textbf{Multi-generational academic lineages:}
-The connections view automatically extracts multi-generation mentorship chains, such as \vplink{XuanLong+Nguyen}{XuanLong Nguyen} (University of Michigan) $\to$ \vplink{Nhat+Ho}{Nhat Ho} (UT Austin) $\to$ \vplink{Khai+Nguyen}{Khai Nguyen} (Texas A\&M University); \vplink{Dinh+Phung}{Dinh Phung} (Monash University) $\to$ \vplink{Truyen+Tran}{Truyen Tran} (Deakin University) $\to$ \vplink{Hung+Le}{Hung Le} (Deakin), \vplink{Thanh+Nguyen}{Thanh Nguyen} (NJIT), and \vplink{Thao+Minh+Le}{Thao Minh Le} (Penn State); and an academia-to-industry chain from \vplink{Tien+D.+Bui}{Tien D. Bui} (Concordia University) $\to$ \vplink{Khoa+Luu}{Khoa Luu} (University of Arkansas) $\to$ \vplink{Pha+Nguyen}{Pha Nguyen} (Amazon Web Services).
-\item \textbf{Mentorship and collaboration hubs:}
-High-degree mentors and collaborators surface in live summary tables, e.g., \vplink{Dinh+Phung}{Dinh Phung} (Monash University, 29 links), \vplink{Long+Bao+Le}{Long Bao Le} (INRS, 14), \vplink{Truyen+Tran}{Truyen Tran} (Deakin University, 13), and \vplink{Tho+Le-Ngoc}{Tho Le-Ngoc} (McGill University, 11).
-\item \textbf{Evidence-backed coauthorship:}
-Symmetric edges link directly to shared publications, e.g., \vplink{Ngan+Le}{Ngan Le} $\leftrightarrow$ \vplink{Khoa+Luu}{Khoa Luu} (University of Arkansas, backed by PubMed and DOI records).
-\end{itemize}
+From these edges, the connections view extracts multi-generation academic lineages automatically, such as \vplink{XuanLong+Nguyen}{XuanLong Nguyen} (University of Michigan) $\to$ \vplink{Nhat+Ho}{Nhat Ho} (UT Austin) $\to$ \vplink{Khai+Nguyen}{Khai Nguyen} (Texas A\&M University), \vplink{Dinh+Phung}{Dinh Phung} (Monash University) $\to$ \vplink{Truyen+Tran}{Truyen Tran} (Deakin University) $\to$ \vplink{Hung+Le}{Hung Le} (Deakin), \vplink{Thanh+Nguyen}{Thanh Nguyen} (NJIT), and \vplink{Thao+Minh+Le}{Thao Minh Le} (Penn State), as well as an academia-to-industry chain from \vplink{Tien+D.+Bui}{Tien D. Bui} (Concordia University) $\to$ \vplink{Khoa+Luu}{Khoa Luu} (University of Arkansas) $\to$ \vplink{Pha+Nguyen}{Pha Nguyen} (Amazon Web Services).
+
+Summary tables on the page highlight high-degree mentorship and collaboration hubs (e.g., \vplink{Dinh+Phung}{Dinh Phung} at Monash University with 29 links, \vplink{Long+Bao+Le}{Long Bao Le} at INRS with 14, \vplink{Truyen+Tran}{Truyen Tran} at Deakin University with 13, and \vplink{Tho+Le-Ngoc}{Tho Le-Ngoc} at McGill University with 11), while symmetric edges link directly to shared publications (e.g., \vplink{Ngan+Le}{Ngan Le} $\leftrightarrow$ \vplink{Khoa+Luu}{Khoa Luu} at the University of Arkansas, backed by PubMed and DOI records).
 Visitors can filter edges by person, institution, or relationship type, click through to source URLs, and compute the shortest verified path between any two connected scholars directly in the browser.
 
 \begin{figure}[t]
@@ -476,16 +470,12 @@ Internationally, the 2,288 records are most concentrated in Australia (507), Fra
 Across broad fields, Health Sciences (1,829), Business \& Economics (754), Computer \& Information Sciences (625), Engineering (624), and Mathematics (276) are the five largest groups.
 Within the roster, Health Sciences makes up 48\% of U.S. entries versus 13\% internationally, whereas Business \& Economics (23\% vs.\ 7\%), Engineering (18\% vs.\ 7\%), and Computing (16\% vs.\ 8%) hold higher shares outside the United States.
 
-Institutional concentrations span all three sectors.
-In Academia, the largest recorded hubs are Baylor College of Medicine (85), UC Irvine (83), UCLA (80), UT Southwestern Medical Center (61), Stanford University (59), UCSF (59), UC San Diego (54), and Monash University (52).
-In Gov, Defense \& Labs, the largest hubs are CNRS (34), CSIRO (17), A*STAR (14), Pacific Northwest National Laboratory (11), SINTEF (11), and the World Bank (8).
-In Industry, the largest hubs are Amazon Science (28), IBM Research (15), Google Research (14), Microsoft Research (10), Google DeepMind (8), and Meta (8).
+Institutional hubs span all three sectors.
+Baylor College of Medicine (85), UC Irvine (83), UCLA (80), UT Southwestern Medical Center (61), Stanford University (59), UCSF (59), UC San Diego (54), and Monash University (52) lead Academia; CNRS (34), CSIRO (17), A*STAR (14), Pacific Northwest National Laboratory (11), SINTEF (11), and the World Bank (8) lead Gov, Defense \& Labs; and Amazon Science (28), IBM Research (15), Google Research (14), Microsoft Research (10), Google DeepMind (8), and Meta (8) lead Industry.
 
-Recorded education metadata also surfaces recurring training pipelines.
-Among Vietnamese undergraduate and training alma maters (also indexed via 37 dedicated alumni hub pages), the largest recorded counts come from Ho Chi Minh City University of Technology (105), Hanoi University of Science and Technology (93), VNU-HCM University of Science (55), Foreign Trade University (38), VNU-Hanoi (36), and National Economics University (31).
-Among doctoral alma maters, UCLA (62), UC Berkeley (61), Monash University (48), the University of Toronto (35), UC Irvine (31), and UIUC (30) lead the roster.
-For curated distinctions, 311 scholars hold 582 verified honors: 185 career awards, 149 major awards, 113 society fellowships, 97 distinguished professorships, and 38 national academy elections.
-Diacritic Vietnamese names appear on 2,767 entries (1,584 sourced, 1,183 inferred), and 158 entries carry protected \code{directFields}.
+Education records also show where many listed scholars trained.
+Among Vietnamese undergraduate and training alma maters (indexed via 37 dedicated alumni hub pages), Ho Chi Minh City University of Technology (105), Hanoi University of Science and Technology (93), VNU-HCM University of Science (55), Foreign Trade University (38), VNU-Hanoi (36), and National Economics University (31) have the highest counts, while UCLA (62), UC Berkeley (61), Monash University (48), the University of Toronto (35), UC Irvine (31), and UIUC (30) lead doctoral alma maters.
+Across the roster, 311 scholars hold 582 verified honors (185 career awards, 149 major awards, 113 society fellowships, 97 distinguished professorships, and 38 national academy elections), 2,767 entries include diacritic Vietnamese names (1,584 sourced and 1,183 inferred), and 158 entries carry protected \code{directFields}.
 
 \begin{table}[t]
 \centering
@@ -556,7 +546,8 @@ At the same time, universities regularly migrate CMS platforms and break profile
 \section{System Architecture}
 \label{sec:architecture}
 \autoref{fig:arch} shows the \tool{} maintenance architecture.
-Bounded discovery and periodic revalidation tasks feed evidence to LLM agents under one rule---\emph{AI proposes, evidence decides}~\cite{amershi2014power}: an official institutional page is our primary evidence standard (corroborated by personal or lab pages, Google Scholar profiles, and award announcements), and every proposal must pass deterministic CI validation and an independent nightly audit before updating \code{public/data.json}.
+Bounded discovery and periodic revalidation tasks feed evidence to LLM agents under a single rule: \emph{AI proposes, evidence decides}~\cite{amershi2014power}.
+An official institutional page is our primary evidence standard (corroborated by personal or lab pages, Google Scholar profiles, and award announcements), and every proposal must pass deterministic CI validation and an independent nightly audit before updating \code{public/data.json}.
 \autoref{tab:pipeline} summarizes the main subsystems and their automation boundaries.
 
 \begin{figure}[t]
@@ -840,7 +831,7 @@ Real-world browsing also exposed UX issues that automated unit tests missed: cus
 \section{Related Work}
 \label{sec:related}
 \tool{} complements scholarly knowledge graphs such as OpenAlex~\cite{priem2022openalex}, DBLP, and ORCID, which index publications and citations rather than active appointment tracks, curated honors, or diaspora community visibility across sectors.
-For discipline browsing, we ground our taxonomy in established U.S. federal classifications---NCES CIP~\cite{nces_cip2020}, NSF SED~\cite{nsf_sed}, and the NIH institute structure~\cite{nih_ics}---instead of an ad hoc schema.
+For discipline browsing, we ground our taxonomy in established U.S. federal classifications (NCES CIP~\cite{nces_cip2020}, NSF SED~\cite{nsf_sed}, and the NIH institute structure~\cite{nih_ics}) instead of an ad hoc schema.
 
 \section{Conclusion and Future Work}
 \label{sec:conclusion}
