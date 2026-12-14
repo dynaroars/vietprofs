@@ -9393,7 +9393,10 @@
     "country": "United States",
     "portrait": "portraits/275-lan-nguyen-chaplin-northwestern-university.webp",
     "portraitSource": "https://www.medill.northwestern.edu/_imgs/directory/faculty/lan_chaplin_750x1125.jpg",
-    "undergradInstitution": "University of Pennsylvania"
+    "undergradInstitution": "University of Pennsylvania",
+    "phdYear": 2003,
+    "undergradYear": 1997,
+    "websiteUrl": "https://lanchaplin.com/"
   },
   {
     "id": "vp-0273",
@@ -10335,7 +10338,11 @@
     "undergradYear": 2006,
     "portrait": "portraits/310-tran-huynh-university-of-minnesota.webp",
     "portraitSource": "https://directory.sph.umn.edu/sites/directory.sph.umn.edu/files/2023-08/huynh-tran.jpg",
-    "msInstitution": "University of Minnesota"
+    "msInstitution": "University of Minnesota",
+    "phdAdvisors": [
+      "Gurumurthy Ramachandran",
+      "Sudipto Banerjee"
+    ]
   },
   {
     "id": "vp-0307",
@@ -10379,7 +10386,10 @@
     "portraitSource": "https://med.umn.edu/sites/med.umn.edu/files/styles/bio_photo/public/web_profiles/2023-02/HaiDang%20Nguyen_Standard%20web.jpg?itok=YDm8Wi--",
     "undergradInstitution": "The College of Wooster",
     "websiteUrl": "https://www.dangnguyenlab.com/",
-    "postdocInstitution": "Harvard Medical School"
+    "postdocInstitution": "Harvard Medical School",
+    "phdAdvisors": [
+      "Anja-Katrin Bielinsky"
+    ]
   },
   {
     "id": "vp-0308",
@@ -11946,7 +11956,11 @@
     "portrait": "portraits/369-kinh-t-vu-boston-university.webp",
     "portraitSource": "https://www.bu.edu/bands/files/2018/08/Vu_Schott-600x600.jpg",
     "undergradInstitution": "Westminster College",
-    "msInstitution": "Pennsylvania State University"
+    "msInstitution": "Pennsylvania State University",
+    "phdYear": 2013,
+    "phdAdvisors": [
+      "Akosua O. Addo"
+    ]
   },
   {
     "id": "vp-0365",
@@ -12813,7 +12827,10 @@
     "portraitSource": "https://eskenazi.indiana.edu/images/faculty/headshots/vo-hoa-apd-web.jpg",
     "websiteUrl": "https://www.hoavo.net/",
     "msInstitution": "Ho Chi Minh City University of Fine Arts",
-    "phdYear": 2021
+    "phdYear": 2021,
+    "phdAdvisors": [
+      "Abimbola Asojo"
+    ]
   },
   {
     "id": "vp-0399",
@@ -12839,7 +12856,11 @@
     "undergradInstitution": "University of Arizona",
     "portrait": "portraits/406-truong-duong-iowa-state-university.webp",
     "portraitSource": "https://www.ivybusiness.iastate.edu/files/directory/tduong.jpg",
-    "undergradYear": 2002
+    "undergradYear": 2002,
+    "phdAdvisors": [
+      "Gordon J. Alexander",
+      "Jan Felix Meschke"
+    ]
   },
   {
     "id": "vp-0400",
@@ -21925,7 +21946,10 @@
     ],
     "portrait": "portraits/738-trung-le-north-dakota-state-university.webp",
     "portraitSource": "https://www.ndsu.edu/sites/default/files/fileadmin/ecs/Photos/People/Faculty_Staff/Le__Trung.jpg",
-    "websiteUrl": "https://sites.google.com/view/complexfluidlab/"
+    "websiteUrl": "https://sites.google.com/view/complexfluidlab/",
+    "phdAdvisors": [
+      "Fotis Sotiropoulos"
+    ]
   },
   {
     "id": "vp-0717",
@@ -27969,7 +27993,11 @@
     ],
     "phdInstitution": "University of Minnesota",
     "portrait": "portraits/vp-0964-quynh-n-pham.webp",
-    "portraitSource": "https://www.colby.edu/cdn-cgi/image/width=320,format=auto,quality=50/https://www.colby.edu/wp-content/uploads/2024/07/ac864fb7240b57ca1c206af3bccaf666_20260929-800x800.jpg"
+    "portraitSource": "https://www.colby.edu/cdn-cgi/image/width=320,format=auto,quality=50/https://www.colby.edu/wp-content/uploads/2024/07/ac864fb7240b57ca1c206af3bccaf666_20260929-800x800.jpg",
+    "phdYear": 2018,
+    "phdAdvisors": [
+      "Raymond D. Duvall"
+    ]
   },
   {
     "id": "vp-0965",
@@ -42653,8 +42681,8 @@
     "department": "Development Policy",
     "rank": "Assistant Professor",
     "track": "Tenure-line",
-    "phdInstitution": "University of Minnesota",
-    "phdYear": 2021,
+    "phdInstitution": "Cornell University",
+    "phdYear": 2024,
     "researchAreas": [
       "Development Economics",
       "Agricultural Economics",
@@ -42662,7 +42690,13 @@
       "Applied Microeconomics"
     ],
     "portrait": "portraits/vp-1582-thi-tuyet-trinh-pham.webp",
-    "portraitSource": "https://trinhttpham.github.io/cv/profile3.jpg?raw=1"
+    "portraitSource": "https://trinhttpham.github.io/cv/profile3.jpg?raw=1",
+    "undergradInstitution": "Vietnam National University, Ho Chi Minh City",
+    "undergradYear": 2015,
+    "scholarUrl": "https://scholar.google.com/citations?user=Xq5YW5oAAAAJ",
+    "phdAdvisors": [
+      "Chris Barrett"
+    ]
   },
   {
     "id": "vp-1583",
@@ -42699,8 +42733,8 @@
     "department": "Department of Communication Arts",
     "rank": "Associate Professor",
     "track": "Tenure-line",
-    "phdInstitution": "University of Minnesota",
-    "phdYear": 2010,
+    "phdInstitution": "University of Iowa",
+    "phdYear": 2008,
     "researchAreas": [
       "Cultural Studies",
       "Critical Race Theory",
@@ -42708,7 +42742,9 @@
       "Feminist Theory"
     ],
     "portrait": "portraits/vp-1584-kim-hong-nguyen.webp",
-    "portraitSource": "https://uwaterloo.ca/communication-arts/sites/default/files/uploads/images/nguyen-kim-7.jpg"
+    "portraitSource": "https://uwaterloo.ca/communication-arts/sites/default/files/uploads/images/nguyen-kim-7.jpg",
+    "undergradInstitution": "Old Dominion University",
+    "undergradYear": 2002
   },
   {
     "id": "vp-1585",
@@ -46571,7 +46607,12 @@
     "phdInstitution": "University of Minnesota",
     "portrait": "portraits/vp-1759-jason-nguyen-western-university.webp",
     "portraitSource": "https://apps.ivey.ca/fileupload/photo/jason-nguyen.jpg",
-    "vietnameseNameInferred": "Nguyễn Jason"
+    "vietnameseNameInferred": "Nguyễn Jason",
+    "phdYear": 2018,
+    "phdAdvisors": [
+      "Karen Donohue",
+      "Mili Mehrotra"
+    ]
   },
   {
     "id": "vp-1760",
@@ -46725,7 +46766,15 @@
     "portrait": "portraits/vp-1766-giang-pham.webp",
     "portraitSource": "https://chhs.sdsu.edu/_resources/images/directory-photos/giang-pham.jpeg",
     "vietnameseNameInferred": "Phạm Giang",
-    "phdInstitution": "University of Minnesota"
+    "phdInstitution": "University of Minnesota",
+    "phdYear": 2011,
+    "undergradYear": 2001,
+    "undergradInstitution": "University of Illinois Urbana-Champaign",
+    "msInstitution": "San Diego State University",
+    "websiteUrl": "https://bdc.sdsu.edu/",
+    "phdAdvisors": [
+      "Kathryn J. Kohnert"
+    ]
   },
   {
     "id": "vp-1767",
@@ -66507,7 +66556,11 @@
     "state": "Quebec",
     "rank": "Professor",
     "phdInstitution": "University of Minnesota",
-    "postdocInstitution": "National Institutes of Health"
+    "postdocInstitution": "National Institutes of Health",
+    "phdYear": 1999,
+    "phdAdvisors": [
+      "Joel D. Rudney"
+    ]
   },
   {
     "id": "vp-2661",
@@ -67096,7 +67149,10 @@
     "phdYear": 2008,
     "postdocInstitution": "University of California, Berkeley",
     "portrait": "portraits/vp-2686-cong-t-trinh.webp",
-    "portraitSource": "https://cbe.utk.edu/wp-content/uploads/sites/11/2020/06/Cong-Trinh-1.jpg"
+    "portraitSource": "https://cbe.utk.edu/wp-content/uploads/sites/11/2020/06/Cong-Trinh-1.jpg",
+    "phdAdvisors": [
+      "Friedrich Srienc Sr."
+    ]
   },
   {
     "id": "vp-2687",
@@ -70645,7 +70701,10 @@
       "Cultural socialization"
     ],
     "portrait": "portraits/vp-2865-alisia-giac-thao-tran.webp",
-    "portraitSource": "https://webapp4.asu.edu/photo-ws/directory_photo/gttran?blankImage2=1&size=medium"
+    "portraitSource": "https://webapp4.asu.edu/photo-ws/directory_photo/gttran?blankImage2=1&size=medium",
+    "phdAdvisors": [
+      "Richard M. Lee"
+    ]
   },
   {
     "id": "vp-2866",
@@ -72587,7 +72646,12 @@
     "websiteUrl": "https://www.monicatranxuan.com/",
     "scholarUrl": "https://scholar.google.com/citations?user=SMdllBIAAAAJ",
     "portrait": "portraits/vp-2946-monica-tran-xuan.webp",
-    "portraitSource": "https://scholar.googleusercontent.com/citations?view_op=medium_photo&user=SMdllBIAAAAJ"
+    "portraitSource": "https://scholar.googleusercontent.com/citations?view_op=medium_photo&user=SMdllBIAAAAJ",
+    "msInstitution": "University of Minnesota",
+    "phdAdvisors": [
+      "Varadarajan Chari",
+      "Larry Jones"
+    ]
   },
   {
     "id": "vp-2947",
@@ -73261,8 +73325,7 @@
     "phdInstitution": "University of Minnesota",
     "phdYear": 2014,
     "undergradInstitution": "VNU University of Engineering and Technology",
-    "profileUrl": "https://www.amazon.science/author/tuan-hung-pham",
-    "scholarUrl": "https://scholar.google.com/citations?user=TngVdDsAAAAJ"
+    "profileUrl": "https://www.amazon.science/author/tuan-hung-pham"
   },
   {
     "id": "vp-2982",
@@ -73901,7 +73964,10 @@
     "undergradInstitution": "VNU University of Science, Hanoi",
     "profileUrl": "https://www.anl.gov/profile/anh-d-vu",
     "portrait": "portraits/vp-3013-anh-d-vu.webp",
-    "portraitSource": "https://www.anl.gov/sites/www/files/styles/profile_teaser_square_350px/public/AnhVu%20profile%20pic_0.png?h=a7e6d17b&itok=HFe2VmKW"
+    "portraitSource": "https://www.anl.gov/sites/www/files/styles/profile_teaser_square_350px/public/AnhVu%20profile%20pic_0.png?h=a7e6d17b&itok=HFe2VmKW",
+    "phdAdvisors": [
+      "Andreas Stein"
+    ]
   },
   {
     "id": "vp-3014",
@@ -77705,6 +77771,10 @@
       "Cardiac pacing",
       "Biomedical imaging",
       "Medical devices"
+    ],
+    "phdYear": 2026,
+    "phdAdvisors": [
+      "Paul Anthony Iaizzo"
     ]
   },
   {
@@ -81170,7 +81240,14 @@
     "profileUrl": "https://www.worldbank.org/en/about/people/h/hai-anh-h-dang",
     "websiteUrl": "https://sites.google.com/site/haianhhdang/",
     "portrait": "portraits/vp-3305-hai-anh-h-dang.webp",
-    "portraitSource": "https://worldbank.scene7.com/is/image/worldbankprod/photo_January-2021_Hai-Anh-H.-Dang?qlt=90&resMode=sharp2"
+    "portraitSource": "https://worldbank.scene7.com/is/image/worldbankprod/photo_January-2021_Hai-Anh-H.-Dang?qlt=90&resMode=sharp2",
+    "phdYear": 2007,
+    "undergradYear": 2000,
+    "undergradInstitution": "Foreign Trade University",
+    "msInstitution": "University of Minnesota",
+    "phdAdvisors": [
+      "Paul W. Glewwe"
+    ]
   },
   {
     "id": "vp-3306",
@@ -91738,7 +91815,12 @@
     ],
     "profileUrl": "https://sociology.uwo.ca/people/faculty-profiles/jasmine-trang-ha.html",
     "phdInstitution": "University of Minnesota",
-    "vietnameseNameInferred": "Hà Trang Jasmine"
+    "vietnameseNameInferred": "Hà Trang Jasmine",
+    "phdYear": 2019,
+    "phdAdvisors": [
+      "Elizabeth Heger Boyle",
+      "Jack DeWaard"
+    ]
   },
   {
     "id": "vp-3769",
@@ -124296,7 +124378,12 @@
     ],
     "profileUrl": "https://www.csudh.edu/Assets/csudh-sites/university-catalog/docs/Updated%20Spring%202025%20Addendum.pdf",
     "phdInstitution": "University of Minnesota",
-    "phdYear": 2003
+    "phdYear": 2003,
+    "undergradYear": 1989,
+    "undergradInstitution": "University of Minnesota",
+    "phdAdvisors": [
+      "Clifton D. Hollister Jr."
+    ]
   },
   {
     "id": "vp-5404",
