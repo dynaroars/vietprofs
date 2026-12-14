@@ -9311,10 +9311,21 @@
     },
     "vp-2216": {
       "name": "Phong Ngo",
-      "outcome": "not_found",
-      "identitySignals": [],
-      "retrievedAt": "2026-11-01T17:03:01.059Z",
-      "note": "no identity-verified candidate exposed by inspected pages"
+      "outcome": "found",
+      "pageUrl": "https://www.shsu.edu/academics/colleges/science-engineering-technology/chemistry/faculty-and-staff",
+      "imageUrl": "https://www.shsu.edu/directory/employee-profiles/ngo-hs.gif",
+      "sourceType": "official_faculty",
+      "confidence": "HIGH",
+      "identitySignals": [
+        "name",
+        "institution",
+        "role",
+        "named image",
+        "department",
+        "individual profile link"
+      ],
+      "retrievedAt": "2026-12-14T15:55:32.603Z",
+      "note": "Visually checked. Sam Houston State’s chemistry page labels this image Phong Ngo and links his individual assistant professor profile. The institutional email, biochemistry and forensic chemistry roles agree."
     },
     "vp-2217": {
       "name": "Robert Phuong Ngo",
