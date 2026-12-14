@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-14T18:40:17.871Z",
+  "updatedAt": "2026-12-14T19:06:24.595Z",
   "relationships": [
     {
       "id": "rel-coauthor-vp-0015-vp-0018",
@@ -18310,6 +18310,106 @@
         }
       ],
       "verifiedAt": "2026-12-14T18:40:17.871Z",
+      "direct": false,
+      "notes": ""
+    },
+    {
+      "id": "rel-doctoral-advisor-vp-0107-vp-3436",
+      "type": "doctoral-advisor",
+      "sourceId": "vp-0107",
+      "targetId": "vp-3436",
+      "sources": [
+        "https://www.math.ksu.edu/about/news-calendar/news/newsletter/2024/new-graduates/index.html",
+        "https://sites.google.com/site/dinhliemnguyen/teaching-advising",
+        "https://mupages.marshall.edu/truongt/"
+      ],
+      "evidence": "Kansas State names Liem Nguyen as Trung Truong’s PhD advisor for summer 2023 and reports his Marshall appointment. Dinh-Liem Nguyen lists Truong among his doctoral students and links the Marshall mathematician, who reports an August 2023 Kansas State PhD.",
+      "works": [],
+      "verifiedAt": "2026-12-14T19:06:24.595Z",
+      "direct": false,
+      "notes": ""
+    },
+    {
+      "id": "rel-coauthor-vp-0107-vp-3436",
+      "type": "coauthor",
+      "sourceId": "vp-0107",
+      "targetId": "vp-3436",
+      "sources": [
+        "https://mupages.marshall.edu/truongt/research/",
+        "https://sites.google.com/site/dinhliemnguyen/research",
+        "https://par.nsf.gov/servlets/purl/10285012",
+        "https://www.math.ksu.edu/research/reu/results2023_files/LiemREU.pdf"
+      ],
+      "evidence": "Both mathematicians list the inverse scattering papers and two distinct chapters in volume 784 of Contemporary Mathematics. The NSF repository confirms the byline and title of the 2021 backscatter article. The Kansas State project report connects the undergraduate authors of the reconstruction paper to both mentors.",
+      "works": [
+        {
+          "identifier": "doi:10.1080/00036811.2020.1836349",
+          "title": "On the inverse scattering from anisotropic periodic layers and transmission eigenvalues",
+          "date": "2020-10-20",
+          "url": "https://doi.org/10.1080/00036811.2020.1836349"
+        },
+        {
+          "identifier": "doi:10.1515/jiip-2020-0114",
+          "title": "Imaging of bi-anisotropic periodic structures from electromagnetic near-field data",
+          "date": "2020-11-24",
+          "url": "https://doi.org/10.1515/jiip-2020-0114"
+        },
+        {
+          "identifier": "doi:10.1080/17415977.2021.1943384",
+          "title": "Convexification numerical algorithm for a 2D inverse scattering problem with backscatter data",
+          "date": "2021-06-24",
+          "url": "https://doi.org/10.1080/17415977.2021.1943384"
+        },
+        {
+          "identifier": "doi:10.1088/1361-6420/ac3d85",
+          "title": "Imaging of 3D objects with experimental data using orthogonality sampling methods",
+          "date": "2021-12-30",
+          "url": "https://doi.org/10.1088/1361-6420/ac3d85"
+        },
+        {
+          "identifier": "doi:10.1016/j.camwa.2022.10.021",
+          "title": "The Carleman-based contraction principle to reconstruct the potential of nonlinear hyperbolic equations",
+          "date": "2022-12",
+          "url": "https://doi.org/10.1016/j.camwa.2022.10.021"
+        },
+        {
+          "title": "Fast numerical solutions to direct and inverse scattering for bi-anisotropic periodic Maxwell’s equations",
+          "date": "2023",
+          "identifier": "doi:10.1090/conm/784/15754",
+          "url": "https://doi.org/10.1090/conm/784/15754"
+        },
+        {
+          "title": "Sampling type method combined with deep learning for inverse scattering with one incident wave",
+          "date": "2023",
+          "identifier": "doi:10.1090/conm/784/15753",
+          "url": "https://doi.org/10.1090/conm/784/15753"
+        },
+        {
+          "identifier": "doi:10.1088/1361-6420/acce5f",
+          "title": "A new sampling indicator function for stable imaging of periodic scattering media",
+          "date": "2023-05-09",
+          "url": "https://doi.org/10.1088/1361-6420/acce5f"
+        },
+        {
+          "identifier": "doi:10.1007/s40306-023-00513-5",
+          "title": "On the Numerical Solution to an Inverse Medium Scattering Problem",
+          "date": "2023-11-06",
+          "url": "https://doi.org/10.1007/s40306-023-00513-5"
+        },
+        {
+          "identifier": "doi:10.3934/era.2024303",
+          "title": "On fast reconstruction of periodic structures with partial scattering data",
+          "date": "2024",
+          "url": "https://doi.org/10.3934/era.2024303"
+        },
+        {
+          "identifier": "doi:10.1137/23m1577080",
+          "title": "A Stable Imaging Functional for Anisotropic Periodic Media in Electromagnetic Inverse Scattering",
+          "date": "2024-07-29",
+          "url": "https://doi.org/10.1137/23m1577080"
+        }
+      ],
+      "verifiedAt": "2026-12-14T19:06:24.595Z",
       "direct": false,
       "notes": ""
     }
