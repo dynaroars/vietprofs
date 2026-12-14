@@ -2,12 +2,17 @@ import { existsSync, readFileSync } from 'node:fs';
 import { homedir } from 'node:os';
 import { join } from 'node:path';
 
-/** Strip HTML tags, scripts, styles, and common entities down to plain text. */
-export function stripHtml(html: string): string {
+/** Remove markup before decoding any character references in the remaining text. */
+export function stripTags(html: string): string {
   return html
     .replace(/<script[\s\S]*?<\/script>/gi, ' ')
     .replace(/<style[\s\S]*?<\/style>/gi, ' ')
-    .replace(/<[^>]+>/g, ' ')
+    .replace(/<[^>]+>/g, ' ');
+}
+
+/** Strip HTML tags, scripts, styles, and common entities down to plain text. */
+export function stripHtml(html: string): string {
+  return stripTags(html)
     .replace(/&nbsp;|&#160;/g, ' ')
     .replace(/&amp;/g, '&')
     .replace(/\s+/g, ' ')

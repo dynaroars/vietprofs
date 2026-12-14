@@ -39,7 +39,7 @@ export function validateEducationChronology(person: {
  * Validates that an institution name does not have degree title pollution.
  */
 export function validateInstitutionFormat(institution: string, fieldName: string): string | null {
-  if (POLLUTED_INSTITUTION_PREFIX.test(institution.trim())) {
+  if (institution.split(';').some((name) => POLLUTED_INSTITUTION_PREFIX.test(name.trim()))) {
     return `${fieldName} "${institution}" appears to include a degree prefix`;
   }
   return null;
