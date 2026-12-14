@@ -182,9 +182,13 @@
       "source": "https://ix.cs.uoregon.edu/~thanhhng/"
     },
     "vp-0032": {
-      "checkedAt": "2026-11-28",
-      "outcome": "not-found",
-      "note": "Checked personal site/profile page (little or no advisor text, JS-only or empty pages), search for dissertation/MGP; no explicit advisor statement found"
+      "checkedAt": "2026-12-14",
+      "outcome": "applied",
+      "advisors": [
+        "Stephanie Forrest",
+        "Deepak Kapur"
+      ],
+      "source": "https://cs.unm.edu/~forrest/dissertations/Vu-Dissertation.pdf"
     },
     "vp-0033": {
       "checkedAt": "2026-11-28",
@@ -222,6 +226,15 @@
       ],
       "source": "https://digitalcommons.wayne.edu/oa_dissertations/1728"
     },
+    "vp-0040": {
+      "checkedAt": "2026-12-14",
+      "outcome": "applied",
+      "advisors": [
+        "Michael Jordan",
+        "Martin Wainwright"
+      ],
+      "source": "https://www2.eecs.berkeley.edu/Pubs/TechRpts/2007/Archive/EECS-2007-111.pdf"
+    },
     "vp-0041": {
       "checkedAt": "2026-11-28",
       "outcome": "applied",
@@ -240,9 +253,12 @@
       "source": "https://vtphan.github.io/"
     },
     "vp-0043": {
-      "checkedAt": "2026-11-28",
-      "outcome": "not-found",
-      "note": "Checked personal site/profile page (little or no advisor text, JS-only or empty pages), search for dissertation/MGP; no explicit advisor statement found"
+      "checkedAt": "2026-12-14",
+      "outcome": "applied",
+      "advisors": [
+        "Dave Sands"
+      ],
+      "source": "https://publications.lib.chalmers.se/records/fulltext/146093.pdf"
     },
     "vp-0044": {
       "checkedAt": "2026-11-28",
@@ -266,14 +282,12 @@
       "source": "https://mathgenealogy.org/id.php?id=293240"
     },
     "vp-0047": {
-      "checkedAt": "2026-11-28",
-      "outcome": "held",
+      "checkedAt": "2026-12-14",
+      "outcome": "applied",
       "advisors": [
-        "Chitta Baral",
-        "Michael Gelfond"
+        "Chitta Baral"
       ],
-      "source": "https://www.cs.nmsu.edu/~tson/",
-      "note": "Page also lists Phan Minh Dung (likely master's advisor at AIT); PhD was at UTEP [held by auditor]"
+      "source": "https://cdn.aaai.org/AAAI/1999/AAAI99-163.pdf"
     },
     "vp-0049": {
       "checkedAt": "2026-11-28",
@@ -685,6 +699,23 @@
       "checkedAt": "2026-11-28",
       "outcome": "not-found",
       "note": "Personal site, MTU profile, searches checked; no explicit advisor."
+    },
+    "vp-0136": {
+      "checkedAt": "2026-12-14",
+      "outcome": "applied",
+      "advisors": [
+        "Michael O’Doherty"
+      ],
+      "source": "https://du-dnguyen.github.io/papers/JMP2024_Nguyen.pdf"
+    },
+    "vp-0147": {
+      "checkedAt": "2026-12-14",
+      "outcome": "applied",
+      "advisors": [
+        "Ken Singleton",
+        "Raghu Sundaram"
+      ],
+      "source": "https://archive.nyu.edu/bitstream/2451/26368/2/FIN-06-008.pdf"
     },
     "vp-0208": {
       "checkedAt": "2026-11-28",
@@ -1378,6 +1409,14 @@
       "checkedAt": "2026-11-28",
       "outcome": "not-found",
       "note": "Checked personal website, official profile page, and web searches for dissertation/repository metadata; no page explicitly naming the PhD advisor found (unfetchable repositories or none). Unverified search leads not recorded."
+    },
+    "vp-0737": {
+      "checkedAt": "2026-12-14",
+      "outcome": "applied",
+      "advisors": [
+        "Stefanie Tellex"
+      ],
+      "source": "https://thao-nguyen-ai.github.io/"
     },
     "vp-0739": {
       "checkedAt": "2026-11-28",
