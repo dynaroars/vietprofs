@@ -953,9 +953,12 @@
       "note": "Checked personal site/profile page (little or no advisor text, JS-only or empty pages), search for dissertation/MGP; no explicit advisor statement found"
     },
     "vp-0481": {
-      "checkedAt": "2026-11-28",
-      "outcome": "not-found",
-      "note": "Lab pages checked (only students co-advised by her); Toronto advisor not found."
+      "checkedAt": "2026-12-14",
+      "outcome": "applied",
+      "advisors": [
+        "Yuhong He"
+      ],
+      "source": "https://utoronto.scholaris.ca/server/api/core/items/6a25611c-0c20-4189-b50d-56553b343537"
     },
     "vp-0482": {
       "checkedAt": "2026-11-28",
@@ -1196,9 +1199,12 @@
       "note": "Checked personal site and official profile (and CV/bio pages where linked); no explicit PhD advisor statement."
     },
     "vp-0581": {
-      "checkedAt": "2026-11-28",
-      "outcome": "not-found",
-      "note": "Checked personal website, official profile page, and web searches for dissertation/repository metadata; no page explicitly naming the PhD advisor found (unfetchable repositories or none). Unverified search leads not recorded."
+      "checkedAt": "2026-12-14",
+      "outcome": "applied",
+      "advisors": [
+        "Alan Moses"
+      ],
+      "source": "https://utoronto.scholaris.ca/server/api/core/bitstreams/867fd263-c69a-4147-9a77-e0d4e947bb89/content"
     },
     "vp-0592": {
       "checkedAt": "2026-11-28",
@@ -2051,6 +2057,14 @@
       ],
       "source": "https://api.archives-ouvertes.fr/search/?q=halId_s:tel-00009533&fl=authFullName_s,title_s,director_s"
     },
+    "vp-1762": {
+      "checkedAt": "2026-12-14",
+      "outcome": "applied",
+      "advisors": [
+        "Robert Gerlai"
+      ],
+      "source": "https://utoronto.scholaris.ca/server/api/core/items/05ba467a-cb50-46fa-ae4d-34ba61859c65"
+    },
     "vp-1794": {
       "checkedAt": "2026-11-28",
       "outcome": "applied",
@@ -2201,10 +2215,27 @@
       ],
       "source": "https://mcgill.scholaris.ca/handle/20.500.14905/108505"
     },
+    "vp-2677": {
+      "checkedAt": "2026-12-14",
+      "outcome": "applied",
+      "advisors": [
+        "Dimitrios Hatzinakos"
+      ],
+      "source": "https://utoronto.scholaris.ca/server/api/core/items/d58bbf44-3460-457e-b8cc-ea690ccac8e3"
+    },
     "vp-2761": {
       "checkedAt": "2026-11-28",
       "outcome": "not-found",
       "note": "Checked website and SHSU profile; only mentions \"my advisor\" unnamed in an I-Corps context."
+    },
+    "vp-2787": {
+      "checkedAt": "2026-12-14",
+      "outcome": "applied",
+      "advisors": [
+        "Alexander F. Yakunin",
+        "Radhakrishnan Mahadevan"
+      ],
+      "source": "https://utoronto.scholaris.ca/server/api/core/items/2c101be6-276f-497a-bad2-166e10fc6a0a"
     },
     "vp-2832": {
       "checkedAt": "2026-12-04",
@@ -2315,6 +2346,15 @@
       ],
       "source": "https://utoronto.scholaris.ca/server/api/core/items/2e55085f-4b81-438a-8973-081367875593"
     },
+    "vp-3092": {
+      "checkedAt": "2026-12-14",
+      "outcome": "applied",
+      "advisors": [
+        "Radhakrishnan Mahadevan",
+        "Alexei Savchenko"
+      ],
+      "source": "https://utoronto.scholaris.ca/server/api/core/items/a9cfb56d-ebd1-4711-b7ab-39feac83734c"
+    },
     "vp-3129": {
       "checkedAt": "2026-11-28",
       "outcome": "applied",
@@ -2366,6 +2406,14 @@
         "Yuko Hara"
       ],
       "source": "https://sites.google.com/view/anhhoangngocnguyen/home"
+    },
+    "vp-3252": {
+      "checkedAt": "2026-12-14",
+      "outcome": "applied",
+      "advisors": [
+        "Ana C. Andreazza"
+      ],
+      "source": "https://utoronto.scholaris.ca/server/api/core/items/6254adb9-5b63-4ec1-8026-b86953e67f3d"
     },
     "vp-3262": {
       "checkedAt": "2026-11-28",
@@ -2431,6 +2479,14 @@
       "outcome": "not-found",
       "note": "Read website and UT Dallas profile; no advisor named"
     },
+    "vp-3458": {
+      "checkedAt": "2026-12-14",
+      "outcome": "applied",
+      "advisors": [
+        "Gill Goulding"
+      ],
+      "source": "https://utoronto.scholaris.ca/server/api/core/items/d5c092cb-32d4-4b32-9c97-1149f78c800f"
+    },
     "vp-3519": {
       "checkedAt": "2026-12-14",
       "outcome": "applied",
@@ -2451,6 +2507,14 @@
       "checkedAt": "2026-11-28",
       "outcome": "not-found",
       "note": "React site and GitHub profile give no PhD/advisor text; UMKC dissertation not found"
+    },
+    "vp-3631": {
+      "checkedAt": "2026-12-14",
+      "outcome": "applied",
+      "advisors": [
+        "Joseph A. Cafazzo"
+      ],
+      "source": "https://utoronto.scholaris.ca/server/api/core/items/7d5c6413-9a08-407d-b2d0-f78cfab4e953"
     },
     "vp-3663": {
       "checkedAt": "2026-11-28",
@@ -2565,6 +2629,14 @@
         "George Labahn"
       ],
       "source": "https://theses.fr/api/v1/theses/recherche/?q=Vu%20Thi%20Xuan&debut=0&nombre=10"
+    },
+    "vp-4887": {
+      "checkedAt": "2026-12-14",
+      "outcome": "applied",
+      "advisors": [
+        "Rocco Capozzi"
+      ],
+      "source": "https://elts.ucla.edu/wp-content/uploads/2016/10/HOANG-TRUONG-CV.pdf"
     },
     "vp-4917": {
       "checkedAt": "2026-11-28",
