@@ -15740,15 +15740,50 @@
     "portraitSource": "https://storage.ghost.io/c/50/0c/500c32dd-8661-43a5-bab9-407a958ba474/content/images/2025/12/San-Thang-AC.jpg",
     "honors": [
       {
+        "name": "Companion of the Order of Australia",
+        "year": 2018,
+        "category": "major_award",
+        "organization": "Order of Australia",
+        "source": "https://science.org.au/news-events/news-views/queens-birthday-honours-seven-academy-fellows"
+      },
+      {
         "name": "Fellow, Australian Academy of Science",
-        "year": null,
+        "year": 2015,
         "category": "academy",
         "organization": "Australian Academy of Science",
-        "source": "https://www.science.org.au/profile/san-thang"
+        "source": "https://science.org.au/about-us/academy-fellows/discover-our-fellows/san-thang"
+      },
+      {
+        "name": "Clunies Ross Award",
+        "year": 2014,
+        "category": "major_award",
+        "organization": "Australian Academy of Technological Sciences and Engineering",
+        "source": "https://atse.org.au/what-we-do/atse-awards/clunies-ross-technology-innovation-awards/winners-of-the-clunies-ross-technology-innovation-awards/historical-clunies-ross-award-winners/"
+      },
+      {
+        "name": "Fellow of the Australian Academy of Technological Sciences and Engineering",
+        "year": 2010,
+        "category": "academy",
+        "organization": "Australian Academy of Technological Sciences and Engineering",
+        "source": "https://www.atse.org.au/who-we-are/our-fellows/all-fellows/san-thang/"
+      },
+      {
+        "name": "Fellow of the Royal Australian Chemical Institute",
+        "year": 2006,
+        "category": "fellow",
+        "organization": "Royal Australian Chemical Institute",
+        "source": "https://raci.org.au/about/about-us/our-fellows"
       }
     ],
     "websiteUrl": "https://www.monash.edu/science/schools/chemistry/our-research/research-groups/thang-group",
-    "scholarUrl": "https://scholar.google.com/citations?user=XdO-m3AAAAAJ"
+    "scholarUrl": "https://scholar.google.com/citations?user=XdO-m3AAAAAJ",
+    "phdAdvisors": [
+      "W. Ken Busfield",
+      "Ian D Jenkins",
+      "Ezio Rizzardo",
+      "David H Solomon"
+    ],
+    "undergradInstitution": "University of Saigon; Griffith University"
   },
   {
     "id": "vp-0500",
@@ -31064,7 +31099,14 @@
     "portrait": "portraits/vp-1077-thach-thao-duong.webp",
     "portraitSource": "https://scholar.googleusercontent.com/citations?view_op=medium_photo&user=kvnQSo8AAAAJ",
     "vietnameseNameInferred": "Dương Thạch-Thảo",
-    "linkedinUrl": "https://www.linkedin.com/in/thach-thao-duong-48b05a7b/"
+    "linkedinUrl": "https://www.linkedin.com/in/thach-thao-duong-48b05a7b/",
+    "phdAdvisors": [
+      "Abdul Sattar",
+      "Duc Nghia Pham"
+    ],
+    "undergradInstitution": "University of Science, Vietnam",
+    "msInstitution": "University of Science, Vietnam",
+    "undergradYear": 2006
   },
   {
     "id": "vp-1078",
@@ -33989,12 +34031,16 @@
     ],
     "phdInstitution": "Griffith University",
     "phdYear": 2012,
-    "msInstitution": "Waseda University",
+    "msInstitution": "Griffith University",
     "undergradInstitution": "Vietnam National University",
     "undergradYear": 1995,
     "scholarUrl": "https://scholar.google.com/citations?user=CMgjLrwAAAAJ",
     "portrait": "portraits/vp-1201-huong-thanh-bui.webp",
-    "portraitSource": "https://researcher.apu.ac.jp/apuhp/KgApp?fname=pymdegeyiggyogoiyoyoyesyso.png"
+    "portraitSource": "https://researcher.apu.ac.jp/apuhp/KgApp?fname=pymdegeyiggyogoiyoyoyesyso.png",
+    "phdAdvisors": [
+      "Hugh Wilkins",
+      "Young-Sook Lee"
+    ]
   },
   {
     "id": "vp-1202",
@@ -52028,7 +52074,11 @@
     "undergradInstitution": "Ho Chi Minh City University of Technology",
     "postdocInstitution": "National Cancer Institute",
     "portrait": "portraits/vp-1991-trong-tran.webp",
-    "portraitSource": "https://www.unisc.edu.au/media/f3tihdhn/trong-tran.jpeg?rxy=0.4900233147247483,0.37540384018509637&width=150&height=200&v=1dab11519bb8440"
+    "portraitSource": "https://www.unisc.edu.au/media/f3tihdhn/trong-tran.jpeg?rxy=0.4900233147247483,0.37540384018509637&width=150&height=200&v=1dab11519bb8440",
+    "phdAdvisors": [
+      "Ronald J. Quinn",
+      "Ngoc B. Pham"
+    ]
   },
   {
     "id": "vp-1992",
@@ -52093,7 +52143,12 @@
     "phdInstitution": "Griffith University",
     "undergradInstitution": "Vietnam Maritime University",
     "undergradYear": 1991,
-    "msInstitution": "Griffith University"
+    "msInstitution": "Griffith University",
+    "phdAdvisors": [
+      "Tom Nguyen",
+      "Abdulnasser Hatemi-J",
+      "Christine Smith"
+    ]
   },
   {
     "id": "vp-1995",
