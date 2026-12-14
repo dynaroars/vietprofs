@@ -198,6 +198,22 @@ test('an unsuccessful completion preserves both the advisor list and its source'
   const applied = await run(valid, '--complete');
   assert.deepEqual(applied.rows[0].phdAdvisors, ['Ann Louise Smith', 'Hòa Trần']);
   assert.equal(applied.log.people[id].source, source);
+
+  const replacement = 'https://example.edu/thesis';
+  const refresh = {
+    id,
+    name: roster[0].name,
+    found: true,
+    source: replacement,
+    advisors: applied.rows[0].phdAdvisors,
+    quote: 'PhD supervisors: Ann Louise Smith and Hòa Trần',
+  };
+  await writeFile(join(dir, 'input.json'), JSON.stringify([refresh]));
+  assert.deepEqual(await run(valid, '--refresh-source'), applied);
+  assert.deepEqual(await run(refresh.quote, '--refresh-source', '--dry'), applied);
+  const refreshed = await run(refresh.quote, '--refresh-source');
+  assert.deepEqual(refreshed.rows, applied.rows);
+  assert.equal(refreshed.log.people[id].source, replacement);
 });
 
 test('advisor import rejects stale identity, duplicate results and inconsistent hits before writing', async (t) => {
