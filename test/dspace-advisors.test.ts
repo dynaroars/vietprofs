@@ -157,3 +157,54 @@ test('Iowa State multi-name advisor metadata can include committee members', () 
     null,
   );
 });
+
+test('Minnesota requires a complete doctoral catalog description and the entire advisor clause', () => {
+  const source = url.replace('utoronto.scholaris.ca', 'conservancy.umn.edu');
+  const sentence = 'Advisors: Ann Jones, An Lê';
+  const description = (role: string) =>
+    `University of Minnesota Ph.D. dissertation.August  2018. Major: Design, Housing and Apparel. ${role}. 1 computer file (PDF); xi, 132 pages.`;
+  const verify = (role = sentence, advisors = entry.advisors, changes = {}, quote = role) =>
+    checkDSpaceRecord({
+      ...entry,
+      url: source,
+      responseUrl: source,
+      institution: 'University of Minnesota',
+      quote,
+      advisors,
+      json: {
+        ...json,
+        metadata: {
+          'dc.type': fields('Thesis or Dissertation'),
+          'dc.contributor.author': metadata['dc.contributor.author'],
+          'dc.description': fields(description(role)),
+          ...changes,
+        },
+      },
+    });
+  assert.equal(verify(), null);
+  assert.equal(verify('Advisor: Dr. Anja-Katrin Jones', ['Anja-Katrin Jones']), null);
+  assert.equal(verify('Advisors: Ann M. Jones and An Lê', ['Ann M. Jones', 'An Lê']), null);
+  for (const changes of [
+    { 'dc.type': fields('Thesis') },
+    { 'dc.description.degree': fields('M.A.') },
+    { 'dc.description': fields(description(sentence).replace('Ph.D.', 'M.S.')) },
+    { 'dc.description': fields(description(sentence), 'Advisor: Another Person') },
+    {
+      'dc.description': fields('Dissertation'),
+      'dc.description.abstract': fields(description(sentence)),
+    },
+    { 'dc.description': fields(description(sentence) + ' Co-advisor: Jane Smith.') },
+    { 'dc.contributor.advisor': fields('Jones, Ann') },
+    { 'dc.contributor.supervisor2': fields('Another Person') },
+  ])
+    assert.ok(verify(sentence, entry.advisors, changes));
+  assert.ok(verify(sentence, ['Ann Jones']));
+  assert.ok(verify(sentence, ['An Lê', 'Ann Jones']));
+  assert.ok(verify(sentence, entry.advisors, {}, 'Advisor: Ann Jones'));
+  assert.ok(verify('Advisor: Ann Jones,', ['Ann Jones']));
+  assert.ok(verify('Advisors: Ann Jones', ['Ann Jones']));
+  assert.ok(verify('Advisor: Ann Jones and An Lê'));
+  assert.ok(verify('Advisors: Ann Jones, Ann Jones', ['Ann Jones', 'Ann Jones']));
+  assert.ok(verify('Advisor: Linh Tran', ['Linh Tran']));
+  assert.ok(verify('Committee: Ann Jones, An Lê'));
+});

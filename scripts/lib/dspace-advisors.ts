@@ -4,6 +4,7 @@ import { nameTokens, namesMatch } from '../../src/identity.ts';
 import { stripDiacritics } from '../../src/utils.ts';
 
 const institutions = new Map([
+  ['conservancy.umn.edu', 'University of Minnesota'],
   ['dr.lib.iastate.edu', 'Iowa State University'],
   ['openresearch-repository.anu.edu.au', 'Australian National University'],
   ['dr.ntu.edu.sg', 'Nanyang Technological University'],
@@ -76,6 +77,8 @@ function doctoralItem(host: string, metadata: Record<string, unknown>) {
   )
     return false;
   if (host === 'dr.lib.iastate.edu') return kind[0] === 'dissertation' && degrees.length > 0;
+  // Minnesota records the degree and major in a single catalog description.
+  if (host === 'conservancy.umn.edu') return kind[0] === 'Thesis or Dissertation';
   if (host === 'openresearch-repository.anu.edu.au') return kind[0] === 'Thesis (PhD)';
   if (host === 'dukespace.lib.duke.edu') return kind[0] === 'Dissertation';
   if (host === 'repository.gatech.edu') {
@@ -99,6 +102,31 @@ function fold(name: string) {
     .toLowerCase()
     .replace(/[^\p{L}\p{N}]+/gu, ' ')
     .trim();
+}
+
+function minnesotaAdvisors(metadata: Record<string, unknown>, quote: string) {
+  const description = values(metadata, 'dc.description');
+  if (description?.length !== 1) return null;
+  const line = description[0].replace(/\s+/g, ' ');
+  const role =
+    /^University of Minnesota Ph\.D\. dissertation\. ?(?:[A-Za-z]+ )?\d{4}\. Major: [^:.]+\. (Advisors?: ([^:]+?))\. 1 computer file \(PDF\)(?:;.*)?$/.exec(
+      line,
+    );
+  if (
+    !role ||
+    role[1] !== quote.trim().replace(/\s+/g, ' ') ||
+    line.match(/\b(?:advis[oe]rs?|supervisors?)\b/gi)?.length !== 1
+  )
+    return null;
+  // Require a single unambiguous separator and the corresponding role label.
+  const fields = role[2].split(/, | and /).map((name) => name.replace(/^Dr\. /, ''));
+  if (
+    fields.length > 2 ||
+    role[1].startsWith('Advisors:') !== fields.length > 1 ||
+    fields.some((name) => !/^[\p{L}\p{M}.'’ -]+$/u.test(name))
+  )
+    return null;
+  return fields;
 }
 
 interface RecordInput {
@@ -146,7 +174,8 @@ export function checkDSpaceRecord({
   if (author.length < 2 || !namesMatch(nameTokens(graduate), author))
     return 'thesis author does not match roster name';
   const keys = advisorKeys.filter((key) => key in metadata);
-  if (keys.length !== 1) return 'missing or ambiguous thesis advisor field';
+  const minnesota = match[1] === 'conservancy.umn.edu';
+  if (keys.length !== (minnesota ? 0 : 1)) return 'missing or ambiguous thesis advisor field';
   // A numbered or secondary supervisor field must not silently disappear.
   // Use the dissertation itself for unrecognized combinations of labels.
   if (
@@ -159,7 +188,7 @@ export function checkDSpaceRecord({
   )
     return 'additional supervisor field, verify the dissertation';
   const advisorKey = keys[0];
-  const fields = values(metadata, advisorKey);
+  const fields = minnesota ? minnesotaAdvisors(metadata, quote) : values(metadata, advisorKey);
   if (!fields?.length || fields.length !== advisors.length)
     return 'missing or incomplete thesis advisor list';
   // Some Iowa State records put the whole program of study committee under
@@ -169,11 +198,12 @@ export function checkDSpaceRecord({
   // Compare every original metadata label and value. No free-text fallback
   // to an abstract, committee member, related item or acknowledgement.
   if (
+    !minnesota &&
     quote.trim().replace(/\s+/g, ' ') !==
-    fields
-      .map((name) => `${advisorKey} ${name}`)
-      .join(' ')
-      .replace(/\s+/g, ' ')
+      fields
+        .map((name) => `${advisorKey} ${name}`)
+        .join(' ')
+        .replace(/\s+/g, ' ')
   )
     return 'quote does not match the ordered advisor fields';
   const seen = new Set<string>();

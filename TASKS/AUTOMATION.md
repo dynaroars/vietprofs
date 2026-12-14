@@ -448,7 +448,10 @@ institution and no `phdAdvisors`, CS and STEM first, skipping ids checked recent
    advisor in order, for example `dc.contributor.advisor Lee, Jane dc.contributor.advisor Park, Ann`.
    Use the actual supervisor key if different. Enter advisors in display order (`Jane Lee`,
    `Ann Park`). The checker verifies the repository against the doctoral institution and
-   requires a complete list. Compare the title page or CV for additional supervisors or
+   requires a complete list. Minnesota puts the degree and advisor list in `dc.description`.
+   For those records copy the full `Advisor:` or `Advisors:` clause up to its final period.
+   Preserve any `Dr.` in the quote and omit it from the display name.
+   Compare the title page or CV for additional supervisors or
    mislabeled committee members. For Iowa State records with multiple names the title page
    distinguishes the major professors. When the repository or degree format is unsupported, use a
    dissertation or another source with explicit doctoral roles. For separate CV references,
