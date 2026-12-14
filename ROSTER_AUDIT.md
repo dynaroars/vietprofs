@@ -108,10 +108,12 @@ Download the compressed JSON Lines file from [ABES on data.gouv.fr](https://www.
 ```sh
 npm run --silent thesis-leads -- --file /tmp/theses-soutenues.jsonl.gz --since 2015 > /tmp/thesis-leads.json
 jq '.authorLeads[] | select(.rosterIds | length == 1)' /tmp/thesis-leads.json
+jq '.yearReview[] | select(.nearbyIds == [])' /tmp/thesis-leads.json
 jq '.supervisorLeads[] | select(.rosterIds == [])' /tmp/thesis-leads.json
 ```
 
 - **Authors.** Search all years for missing doctoral fields. Compare normalized name tokens, including sourced Vietnamese forms, with at least two tokens and a defense within two years of a known degree year. Review every possible ID. A single hit can still be a namesake. Check the subject and institution against a CV or university page. Verify the actual award year separately.
+- **Check years separately.** A wrong year can hide the correct dissertation. The [Cornell review](https://github.com/dynaroars/vietprofs/pull/1576) found a 2010 doctorate recorded as 2014. For the French export, `yearReview` keeps exact name matches beyond two years in a separate list. Each row gives the institution and discipline of the defense, the more distant IDs and their recorded degree details, and any closer namesakes. Start with matching subjects and schools. Compare the CV, author name, thesis title and awarding institution before accepting a match. A year discrepancy alone establishes neither an error nor an advisor.
 - **Supervisors.** `--since` applies only to supervisor discovery. The bulk screen looks for a surname and a given name from the project's lexicon. This can miss people. It cannot establish heritage or a current appointment. IdRef distinguishes homonyms where available. Run `npm run find-roster-matches` with all identity URLs, including for results with no ID matches here, and check current eligibility before filing a candidate Issue.
 - **Verification.** Open the linked thesis and check each explicit role. `advisor-fill` can verify the corresponding `.rdf` record. Keep names, ordering and institutional roles separate. The command writes only a review report to standard output and counts skipped records. The two discovery examples [#1544](https://github.com/dynaroars/vietprofs/issues/1544) and [#1545](https://github.com/dynaroars/vietprofs/issues/1545) include the extra evidence needed for review.
 

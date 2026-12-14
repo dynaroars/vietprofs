@@ -47286,7 +47286,12 @@
     "portraitSource": "https://portfolio.jcu.edu.au/api/photos/JCU44004",
     "phdInstitution": "Griffith University",
     "phdYear": 2016,
-    "vietnameseNameInferred": "Nguyễn Thanh"
+    "vietnameseNameInferred": "Nguyễn Thanh",
+    "phdAdvisors": [
+      "Eduardo Roca",
+      "Parmendra Sharma",
+      "Son Hong Nghiem"
+    ]
   },
   {
     "id": "vp-1808",
@@ -52827,7 +52832,12 @@
     "undergradInstitution": "National Economics University",
     "msInstitution": "National Economics University",
     "linkedinUrl": "https://www.linkedin.com/in/dr-benjamin-vu-6a63a655",
-    "scholarUrl": "https://scholar.google.com/citations?user=7xIaqyAAAAAJ"
+    "scholarUrl": "https://scholar.google.com/citations?user=7xIaqyAAAAAJ",
+    "phdAdvisors": [
+      "Tom Nguyen",
+      "Christine Smith",
+      "Son Nghiem"
+    ]
   },
   {
     "id": "vp-2068",
@@ -54314,7 +54324,10 @@
       "Corporate Governance"
     ],
     "portrait": "portraits/vp-2134-nam-h-nguyen.webp",
-    "portraitSource": "https://www.utrgv.edu/rcvcobe/_files/images/faculty/nam-nguyen1.jpg"
+    "portraitSource": "https://www.utrgv.edu/rcvcobe/_files/images/faculty/nam-nguyen1.jpg",
+    "phdAdvisors": [
+      "Hieu V. Phan"
+    ]
   },
   {
     "id": "vp-2135",
@@ -61955,6 +61968,11 @@
       "Energy Economics",
       "Time-Series Econometrics",
       "Commodity Markets"
+    ],
+    "phdAdvisors": [
+      "Warwick McKibbin",
+      "Renee Fry-McKibbin",
+      "Nam Hoang"
     ]
   },
   {
@@ -103576,7 +103594,11 @@
     "phdInstitution": "Griffith University",
     "msInstitution": "Texas A&M University-Corpus Christi",
     "portrait": "portraits/vp-4423-huy-d-dang.webp",
-    "portraitSource": "https://ww4.gannon.edu/GetEmployeeSecurityPhoto.ashx?NetworkID=DANG009"
+    "portraitSource": "https://ww4.gannon.edu/GetEmployeeSecurityPhoto.ashx?NetworkID=DANG009",
+    "phdAdvisors": [
+      "Sara Quach Thaichon",
+      "Robin E. Roberts"
+    ]
   },
   {
     "id": "vp-4424",
@@ -113369,7 +113391,13 @@
     "portraitSource": "https://research-repository.uwa.edu.au/files-asset/446233069/IMG_1450_edited_pts.jpg?w=160&f=jpg",
     "msInstitution": "University of Economics Ho Chi Minh City",
     "undergradInstitution": "University of Economics Ho Chi Minh City",
-    "undergradYear": 2010
+    "undergradYear": 2010,
+    "phdAdvisors": [
+      "Xianming Zhou",
+      "Takeshi Yamada",
+      "Phong Ngo",
+      "Jozef Drienko"
+    ]
   },
   {
     "id": "vp-4927",
@@ -128018,7 +128046,10 @@
     "undergradInstitution": "University of California, Los Angeles",
     "undergradYear": 1998,
     "portrait": "portraits/vp-5665-baochi-nguyen.webp",
-    "portraitSource": "https://www.mtsac.edu/math/images/NguyenBaochi.jpg"
+    "portraitSource": "https://www.mtsac.edu/math/images/NguyenBaochi.jpg",
+    "phdAdvisors": [
+      "Michael P. Brenner"
+    ]
   },
   {
     "id": "vp-5666",
@@ -128210,6 +128241,9 @@
       "Privacy-Preserving Algorithms",
       "Network Science",
       "Machine Learning"
+    ],
+    "phdAdvisors": [
+      "Anil Vullikanti"
     ]
   }
 ]

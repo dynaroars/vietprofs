@@ -1,17 +1,15 @@
 import { test, before, after } from 'node:test';
 // Browser tests intentionally exercise the built application through Playwright.
 import assert from 'node:assert/strict';
-import { spawn, type ChildProcess } from 'node:child_process';
 import { createRequire } from 'node:module';
-import { get } from 'node:http';
 import type { Browser, BrowserContext } from 'playwright';
+import { preview, type PreviewServer } from 'vite';
 import { sectorOf, type RosterEntry } from '../src/data.ts';
 
 const require = createRequire(import.meta.url);
 const { chromium } = require('playwright');
 const AxeBuilder = require('@axe-core/playwright').default || require('@axe-core/playwright');
-const port = 4179;
-let server: ChildProcess;
+let server: PreviewServer;
 let browser: Browser;
 let context: BrowserContext;
 let baseUrl: string;
@@ -33,39 +31,23 @@ async function attrOf(locator: TextSource, name: string): Promise<string> {
   return value ?? '';
 }
 
-async function waitForServer(url: string) {
-  for (let attempt = 0; attempt < 40; attempt += 1) {
-    try {
-      const status = await new Promise<number>((resolve, reject) => {
-        const request = get(url, (response) => {
-          response.resume();
-          resolve(response.statusCode ?? 0);
-        });
-        request.once('error', reject);
-      });
-      if (status >= 200 && status < 500) return;
-    } catch {
-      // Vite is still starting.
-    }
-    await new Promise((resolve) => setTimeout(resolve, 100));
-  }
-  throw new Error(`Timed out waiting for ${url}`);
-}
-
 before(async () => {
-  server = spawn('npm', ['run', 'preview', '--', '--host', '127.0.0.1', '--port', String(port)], {
-    stdio: 'ignore',
-  });
-  baseUrl = `http://127.0.0.1:${port}`;
-  await waitForServer(`${baseUrl}/`);
+  // Each suite must exercise its own build, even when other worktrees run concurrently.
+  const host = '127.0.0.1';
+  server = await preview({ preview: { host, port: 0 }, logLevel: 'error' });
+  const address = server.httpServer.address();
+  assert.ok(address && typeof address !== 'string', 'expected a listening preview server');
+  baseUrl = `http://${host}:${address.port}`;
   browser = await chromium.launch({ headless: true });
   context = await browser.newContext();
 });
 
 after(async () => {
-  await context?.close();
-  await browser?.close();
-  server?.kill();
+  try {
+    await context?.close();
+  } finally {
+    await Promise.all([browser?.close(), server?.close()]);
+  }
 });
 
 test('directory loads and searching changes the roster', async () => {
