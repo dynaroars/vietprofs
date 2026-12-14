@@ -793,7 +793,7 @@
   {
     "id": "vp-0024",
     "name": "Huy Le Nguyen",
-    "vietnameseName": "Nguyễn Le Huy",
+    "vietnameseName": "Nguyễn Lê Huy",
     "profileUrl": "https://www.khoury.northeastern.edu/people/huy-le-nguyen/",
     "scholarUrl": "https://scholar.google.com/citations?user=MDCu0WEAAAAJ",
     "websiteUrl": "https://www.ccs.neu.edu/home/hlnguyen/",
@@ -71159,7 +71159,8 @@
     "scholarUrl": "https://scholar.google.com/citations?user=PEjJU54AAAAJ",
     "linkedinUrl": "https://www.linkedin.com/in/thtrieu/",
     "portrait": "portraits/vp-2915-trieu-h-trinh.webp",
-    "portraitSource": "https://thtrieu.github.io/"
+    "portraitSource": "https://thtrieu.github.io/",
+    "confirmed": false
   },
   {
     "id": "vp-2916",
@@ -71189,11 +71190,12 @@
     "vietnameseNameInferred": "Nguyễn Thiên Hằng",
     "phdAdvisors": [
       "Huy Le Nguyen"
-    ]
+    ],
+    "confirmed": false
   },
   {
     "id": "vp-2917",
-    "name": "Timothy P. Nguyen",
+    "name": "Timothy Nguyen - Google DeepMind",
     "university": "Google DeepMind",
     "institutionType": "Corporate research lab",
     "city": "London",
@@ -71210,10 +71212,16 @@
     "phdInstitution": "Massachusetts Institute of Technology",
     "phdYear": 2011,
     "undergradInstitution": "California Institute of Technology",
-    "profileUrl": "http://www.timothynguyen.org/",
+    "profileUrl": "https://timothynguyen.org/about/",
     "scholarUrl": "https://scholar.google.com/citations?user=r4FbY1IAAAAJ",
     "portrait": "portraits/vp-2917-timothy-p-nguyen.webp",
-    "portraitSource": "http://www.timothynguyen.org/"
+    "portraitSource": "http://www.timothynguyen.org/",
+    "confirmed": false,
+    "undergradYear": 2006,
+    "phdAdvisors": [
+      "Tomasz Mrowka",
+      "Katrin Wehrheim"
+    ]
   },
   {
     "id": "vp-2918",
@@ -71240,7 +71248,8 @@
     "linkedinUrl": "https://www.linkedin.com/in/trandminh/",
     "portrait": "portraits/vp-2918-du-tran.webp",
     "portraitSource": "https://dutran.github.io/images/dutran.jpeg",
-    "msInstitution": "University of Illinois at Urbana-Champaign"
+    "msInstitution": "University of Illinois at Urbana-Champaign",
+    "confirmed": false
   },
   {
     "id": "vp-2919",
@@ -71288,10 +71297,15 @@
     "phdInstitution": "Columbia University",
     "phdYear": 2020,
     "undergradInstitution": "University of California, Berkeley",
-    "profileUrl": "http://www.dustintran.com/",
+    "profileUrl": "https://elorian.ai/team",
     "scholarUrl": "https://scholar.google.com/citations?user=wVazIm8AAAAJ",
     "portrait": "portraits/vp-2920-dustin-tran.webp",
-    "portraitSource": "http://www.dustintran.com/img/photo.jpg"
+    "portraitSource": "http://www.dustintran.com/img/photo.jpg",
+    "websiteUrl": "https://dustintran.com/",
+    "phdAdvisors": [
+      "David Blei",
+      "Andrew Gelman"
+    ]
   },
   {
     "id": "vp-2921",
@@ -71370,7 +71384,12 @@
     "profileUrl": "https://viet-an.github.io/",
     "scholarUrl": "https://scholar.google.com/citations?user=1_62VYIAAAAJ",
     "portrait": "portraits/vp-2923-viet-an-nguyen.webp",
-    "portraitSource": "https://viet-an.github.io/images/photo.png"
+    "portraitSource": "https://viet-an.github.io/images/photo.png",
+    "confirmed": false,
+    "phdAdvisors": [
+      "Philip Resnik",
+      "Jordan Boyd-Graber"
+    ]
   },
   {
     "id": "vp-2924",
@@ -71426,7 +71445,8 @@
     "portraitSource": "https://research.adobe.com/wp-content/uploads/2017/11/cunguyen.00.png",
     "phdAdvisors": [
       "Feng Liu"
-    ]
+    ],
+    "confirmed": false
   },
   {
     "id": "vp-2926",
@@ -71470,22 +71490,23 @@
       "Deep Learning"
     ],
     "phdInstitution": "Portland State University",
-    "phdYear": 2022,
+    "phdYear": 2017,
     "profileUrl": "https://mai-t-long.com/",
     "scholarUrl": "https://scholar.google.com/citations?user=QHCY1cgAAAAJ",
     "linkedinUrl": "https://www.linkedin.com/in/long-mai-80b21619/",
     "portrait": "portraits/vp-2927-long-mai.webp",
-    "portraitSource": "https://research.adobe.com/wp-content/uploads/2018/02/Long_Mai_Profile_Picture-e1544650055141.jpg"
+    "portraitSource": "https://research.adobe.com/wp-content/uploads/2018/02/Long_Mai_Profile_Picture-e1544650055141.jpg",
+    "confirmed": false
   },
   {
     "id": "vp-2928",
     "name": "Trung T. Pham",
-    "university": "NVIDIA Research",
+    "university": "Hyundai",
     "institutionType": "Corporate research lab",
-    "city": "Santa Clara",
+    "city": "Sunnyvale",
     "state": "California",
     "country": "United States",
-    "department": "Cosmos Lab",
+    "department": "General Physical Intelligence Research",
     "rank": "Researcher",
     "track": "Industry Research",
     "researchAreas": [
@@ -71501,7 +71522,10 @@
     "scholarUrl": "https://scholar.google.com/citations?user=Rfj56F4AAAAJ",
     "linkedinUrl": "https://www.linkedin.com/in/trung-pham-39a3aa28/",
     "portrait": "portraits/vp-2928-trung-t-pham.webp",
-    "portraitSource": "https://trungtpham.github.io/assets/img/profile_01.jpg"
+    "portraitSource": "https://trungtpham.github.io/assets/img/profile_01.jpg",
+    "confirmed": false,
+    "postdocInstitution": "University of Adelaide",
+    "msInstitution": "Chonnam National University"
   },
   {
     "id": "vp-2929",
@@ -71528,7 +71552,12 @@
     "portrait": "portraits/vp-2929-khoi-nguyen.webp",
     "portraitSource": "https://khoinguyen.org/author/khoi-nguyen/avatar_hu_a4146b2c8e9809f4.jpg",
     "msInstitution": "Oregon State University",
-    "undergradYear": 2014
+    "undergradYear": 2014,
+    "confirmed": false,
+    "linkedinUrl": "https://www.linkedin.com/in/nguyenducminhkhoi/",
+    "phdAdvisors": [
+      "Sinisa Todorovic"
+    ]
   },
   {
     "id": "vp-2930",
@@ -71550,13 +71579,18 @@
     "phdInstitution": "Lehigh University",
     "phdYear": 2018,
     "undergradInstitution": "Lomonosov Moscow State University",
-    "profileUrl": "https://www.lamnguyen.org/",
+    "profileUrl": "https://research.ibm.com/people/lam-nguyen",
     "scholarUrl": "https://scholar.google.com/citations?user=DeFL5Q8AAAAJ",
     "linkedinUrl": "https://www.linkedin.com/in/lam-m-nguyen-71b54750/",
     "portrait": "portraits/vp-2930-lam-m-nguyen.webp",
     "portraitSource": "https://www.lamnguyen.org/",
-    "msInstitution": "McNeese State University",
-    "undergradYear": 2008
+    "undergradYear": 2008,
+    "websiteUrl": "https://www.lamnguyen.org/",
+    "phdAdvisors": [
+      "Katya Scheinberg",
+      "Martin Takac",
+      "Alexander L. Stolyar"
+    ]
   },
   {
     "id": "vp-2931",
@@ -71668,7 +71702,8 @@
     "portrait": "portraits/vp-2934-nguyen-bach.webp",
     "portraitSource": "https://nguyenbh.github.io/authors/admin/avatar_huaf86694975fe5beecb493d38fc677dd1_22672_270x270_fill_q90_lanczos_center.jpg",
     "msInstitution": "Johns Hopkins University",
-    "undergradYear": 2001
+    "undergradYear": 2001,
+    "confirmed": false
   },
   {
     "id": "vp-2935",
@@ -71694,7 +71729,8 @@
     "scholarUrl": "https://scholar.google.com/citations?user=DvJG-_8AAAAJ",
     "linkedinUrl": "https://www.linkedin.com/in/thao-nguyen-78b173111/",
     "portrait": "portraits/vp-2935-thao-nguyen.webp",
-    "portraitSource": "https://thaonguyen19.github.io/me2.jpg"
+    "portraitSource": "https://thaonguyen19.github.io/me2.jpg",
+    "confirmed": false
   },
   {
     "id": "vp-2936",
@@ -72712,18 +72748,19 @@
   {
     "id": "vp-2985",
     "name": "Hoang M. Nguyen",
-    "university": "Meta FAIR",
+    "university": "Meta",
     "institutionType": "Corporate research lab",
     "city": "Menlo Park",
     "state": "California",
     "country": "United States",
-    "department": "Fundamental AI Research",
+    "department": "Research",
     "rank": "Researcher",
     "track": "Industry Research",
     "researchAreas": [
-      "Reinforcement Learning",
-      "Deep Learning Systems",
-      "Distributed Training"
+      "Generative AI",
+      "Multimodal Machine Learning",
+      "Diffusion Models",
+      "Computer Vision"
     ],
     "phdInstitution": "Florida State University",
     "phdYear": 2024,
@@ -72732,7 +72769,8 @@
     "portrait": "portraits/vp-2985-hoang-m-nguyen.webp",
     "portraitSource": "https://hoangnguyenm.github.io/assets/img/avatar.JPG",
     "linkedinUrl": "https://www.linkedin.com/in/hoang-nguyen-m",
-    "undergradYear": 2019
+    "undergradYear": 2019,
+    "confirmed": false
   },
   {
     "id": "vp-2987",
@@ -72839,7 +72877,11 @@
     "linkedinUrl": "https://www.linkedin.com/in/ducbh",
     "msInstitution": "KAIST",
     "scholarUrl": "https://scholar.google.com/citations?user=FnEKqsUAAAAJ",
-    "undergradYear": 2010
+    "undergradYear": 2010,
+    "confirmed": false,
+    "phdAdvisors": [
+      "Kang G. Shin"
+    ]
   },
   {
     "id": "vp-2992",
@@ -72860,9 +72902,12 @@
     "phdInstitution": "Singapore Management University",
     "phdYear": 2020,
     "undergradInstitution": "University of Science, Vietnam National University Ho Chi Minh City",
-    "profileUrl": "https://bdqnghi.github.io/",
+    "profileUrl": "https://research.google/people/nghibui/",
     "portrait": "portraits/vp-2992-nghi-d-q-bui.webp",
-    "portraitSource": "https://bdqnghi.github.io/lovable-uploads/066bf4cf-e62c-4883-9d4e-8cded092d002.png"
+    "portraitSource": "https://bdqnghi.github.io/lovable-uploads/066bf4cf-e62c-4883-9d4e-8cded092d002.png",
+    "websiteUrl": "https://bdqnghi.github.io/",
+    "linkedinUrl": "https://www.linkedin.com/in/quocnghi/",
+    "scholarUrl": "https://scholar.google.com/citations?user=QwybxYsAAAAJ"
   },
   {
     "id": "vp-2993",
@@ -72887,7 +72932,12 @@
     "portrait": "portraits/vp-2993-lyndon-duong.webp",
     "portraitSource": "https://lyndonduong.com/assets/images/bio-photo.png",
     "msInstitution": "University of Western Ontario",
-    "scholarUrl": "https://scholar.google.com/citations?user=3AQW-SsAAAAJ"
+    "scholarUrl": "https://scholar.google.com/citations?user=3AQW-SsAAAAJ",
+    "confirmed": false,
+    "phdAdvisors": [
+      "Eero Simoncelli",
+      "David Heeger"
+    ]
   },
   {
     "id": "vp-2994",
@@ -72913,7 +72963,8 @@
     "scholarUrl": "https://scholar.google.com/citations?user=SmqouhIAAAAJ",
     "websiteUrl": "https://machineslearner.com/",
     "portrait": "portraits/vp-2994-khanh-nguyen-microsoft-research.webp",
-    "portraitSource": "https://scholar.googleusercontent.com/citations?view_op=medium_photo&user=SmqouhIAAAAJ&citpid=2"
+    "portraitSource": "https://scholar.googleusercontent.com/citations?view_op=medium_photo&user=SmqouhIAAAAJ&citpid=2",
+    "confirmed": false
   },
   {
     "id": "vp-2995",
@@ -73032,17 +73083,20 @@
     "portrait": "portraits/vp-3002-laurent-dinh.webp",
     "portraitSource": "https://laurent-dinh.github.io/assets/img/profile.jpg",
     "linkedinUrl": "https://www.linkedin.com/in/laurent-dinh-b9287237",
-    "scholarUrl": "https://scholar.google.com/citations?user=h7OHSkoAAAAJ"
+    "scholarUrl": "https://scholar.google.com/citations?user=h7OHSkoAAAAJ",
+    "phdAdvisors": [
+      "Yoshua Bengio"
+    ]
   },
   {
     "id": "vp-3003",
     "name": "Du Phan",
-    "university": "Google Research",
+    "university": "Google DeepMind",
     "institutionType": "Corporate research lab",
-    "city": "Mountain View",
-    "state": "California",
+    "city": "Cambridge",
+    "state": "Massachusetts",
     "country": "United States",
-    "department": "Probabilistic Machine Learning",
+    "department": "Google DeepMind",
     "rank": "Researcher",
     "track": "Industry Research",
     "researchAreas": [
@@ -73053,11 +73107,13 @@
     "phdInstitution": "Pohang University of Science and Technology",
     "phdYear": 2018,
     "undergradInstitution": "University of Science, Vietnam National University Ho Chi Minh City",
-    "profileUrl": "https://fehiepsi.github.io/",
+    "profileUrl": "https://fehiepsi.github.io/about.html",
     "linkedinUrl": "https://www.linkedin.com/in/phandu",
     "scholarUrl": "https://scholar.google.com/citations?user=CeC9PtYAAAAJ",
     "portrait": "portraits/vp-3003-du-phan.webp",
-    "portraitSource": "https://scholar.googleusercontent.com/citations?view_op=medium_photo&user=CeC9PtYAAAAJ&citpid=1"
+    "portraitSource": "https://scholar.googleusercontent.com/citations?view_op=medium_photo&user=CeC9PtYAAAAJ&citpid=1",
+    "confirmed": false,
+    "msInstitution": "University of Orléans"
   },
   {
     "id": "vp-3004",
@@ -73083,7 +73139,13 @@
     "portraitSource": "https://hai-h-nguyen.github.io/images/profile.jpg",
     "linkedinUrl": "https://www.linkedin.com/in/hai-nguyen-565340152",
     "msInstitution": "University of Southampton",
-    "scholarUrl": "https://scholar.google.com/citations?user=5b9ncWoAAAAJ"
+    "scholarUrl": "https://scholar.google.com/citations?user=5b9ncWoAAAAJ",
+    "confirmed": false,
+    "undergradYear": 2012,
+    "phdAdvisors": [
+      "Christopher Amato",
+      "Robert Platt"
+    ]
   },
   {
     "id": "vp-3005",
@@ -73643,9 +73705,13 @@
     "phdYear": 2024,
     "undergradInstitution": "École Polytechnique",
     "undergradYear": 2019,
-    "vietnameseNameInferred": "Nguyễn Tú Anh",
     "linkedinUrl": "https://www.linkedin.com/in/nguyentuanh208",
-    "msInstitution": "ENS Paris-Saclay"
+    "msInstitution": "ENS Paris-Saclay",
+    "vietnameseName": "Nguyễn Tú Anh",
+    "phdAdvisors": [
+      "Benoît Sagot",
+      "Emmanuel Dupoux"
+    ]
   },
   {
     "id": "vp-3032",
@@ -73671,7 +73737,12 @@
     "portrait": "portraits/vp-3032-bac-nguyen.webp",
     "portraitSource": "https://bacnguyencong.github.io/assets/img/my_pic.jpeg?v=5eaa13f4ed2f76a7f2aa6dfa602a45f8",
     "linkedinUrl": "https://www.linkedin.com/in/bacnguyencong",
-    "scholarUrl": "https://scholar.google.com/citations?user=B6wophkAAAAJ"
+    "scholarUrl": "https://scholar.google.com/citations?user=B6wophkAAAAJ",
+    "confirmed": false,
+    "phdAdvisors": [
+      "Bernard De Baets",
+      "Carlos Morell Pérez"
+    ]
   },
   {
     "id": "vp-3033",
@@ -75534,8 +75605,7 @@
       "Rare diseases",
       "Translational medicine",
       "Gene and cell therapies"
-    ],
-    "msInstitution": "University of Chicago"
+    ]
   },
   {
     "id": "vp-3117",
@@ -78190,7 +78260,8 @@
       "Biologic therapeutics",
       "Preclinical drug development",
       "Immuno-oncology"
-    ]
+    ],
+    "postdocInstitution": "Harvard Medical School"
   },
   {
     "id": "vp-3224",
@@ -78338,7 +78409,8 @@
       "Cancer biology",
       "Small-molecule screening",
       "Protein conformation assays"
-    ]
+    ],
+    "postdocInstitution": "University of California, San Francisco"
   },
   {
     "id": "vp-3230",
@@ -78436,7 +78508,8 @@
       "Mammalian cell bioprocessing",
       "Bioprocess analytics"
     ],
-    "vietnameseNameInferred": "Phạm Quang Long"
+    "vietnameseNameInferred": "Phạm Quang Long",
+    "postdocInstitution": "Tufts University"
   },
   {
     "id": "vp-3234",
@@ -78583,7 +78656,8 @@
       "CRISPR gene editing",
       "Cancer immunotherapy",
       "Cell-based assays"
-    ]
+    ],
+    "postdocInstitution": "National Cancer Institute"
   },
   {
     "id": "vp-3240",
@@ -78607,7 +78681,8 @@
       "Oncology drug discovery",
       "Mutant p53 reactivation",
       "Small-molecule therapeutics"
-    ]
+    ],
+    "postdocInstitution": "University of Texas at Austin"
   },
   {
     "id": "vp-3241",
@@ -79019,7 +79094,8 @@
       "DNA damage response inhibitors",
       "Translational oncology",
       "Biomarker-driven drug development"
-    ]
+    ],
+    "confirmed": false
   },
   {
     "id": "vp-3258",
@@ -79042,6 +79118,9 @@
       "Small-molecule drug discovery",
       "Synthetic organic chemistry",
       "AI-assisted molecular design"
+    ],
+    "phdAdvisors": [
+      "Gary Keck"
     ]
   },
   {
@@ -79970,7 +80049,8 @@
       "Reaction engineering",
       "Glycobiotechnology",
       "Human milk oligosaccharides"
-    ]
+    ],
+    "postdocInstitution": "Fraunhofer IGB"
   },
   {
     "id": "vp-3293",
@@ -81431,7 +81511,14 @@
     "linkedinUrl": "https://www.linkedin.com/in/hoangtrong",
     "scholarUrl": "https://scholar.google.com/citations?user=CRN2-YYAAAAJ",
     "portrait": "portraits/vp-3354-tuan-m-hoang-trong.webp",
-    "portraitSource": "https://research.ibm.com/_next/image?url=https%3A%2F%2Fresearch-website-prod-ibmers-images.s3.us-east.cloud-object-storage.appdomain.cloud%2F2292&w=3840&q=75"
+    "portraitSource": "https://research.ibm.com/_next/image?url=https%3A%2F%2Fresearch-website-prod-ibmers-images.s3.us-east.cloud-object-storage.appdomain.cloud%2F2292&w=3840&q=75",
+    "postdocInstitution": "IBM Research",
+    "msInstitution": "Chonnam National University",
+    "undergradInstitution": "Ho Chi Minh City University of Technology",
+    "undergradYear": 2005,
+    "phdAdvisors": [
+      "M. Saleet Jafri"
+    ]
   },
   {
     "id": "vp-3355",
@@ -87286,7 +87373,7 @@
       "Natural Language Processing",
       "Machine Learning"
     ],
-    "profileUrl": "https://www.amazon.science/author/thu-le",
+    "profileUrl": "https://www.amazon.science/author/dieu-thu-le",
     "phdInstitution": "University of Trento",
     "phdYear": 2014,
     "portrait": "portraits/vp-3608-dieu-thu-le.webp",
