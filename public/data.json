@@ -5974,7 +5974,7 @@
     "id": "vp-0163",
     "name": "Minh Nguyen - Florida Atlantic University",
     "vietnameseName": "Nguyễn Minh",
-    "profileUrl": "https://business.fau.edu/faculty-research/faculty-profiles/profile/minhnguyen.php",
+    "profileUrl": "https://sicss.io/2026/fau/people",
     "websiteUrl": "https://sites.google.com/view/minhn/",
     "scholarUrl": "https://scholar.google.com/citations?user=m2cHp8AAAAAJ",
     "linkedinUrl": "https://www.linkedin.com/in/minh-nguyen-b08346203/",
@@ -5996,7 +5996,11 @@
     "portraitSource": "https://business.fau.edu/images/faculty-profiles/Nguyen.Minh.jpg",
     "msInstitution": "University of Hawaii",
     "undergradInstitution": "Vietnam National University, Ho Chi Minh City",
-    "undergradYear": 2017
+    "undergradYear": 2017,
+    "confirmed": false,
+    "phdAdvisors": [
+      "Ruben Juarez"
+    ]
   },
   {
     "id": "vp-0164",
@@ -15255,7 +15259,7 @@
     "id": "vp-0488",
     "name": "Hai Minh Duong",
     "vietnameseName": "Dương Minh Hải",
-    "profileUrl": "https://cde.nus.edu.sg/me/staff/duong-hai-minh/",
+    "profileUrl": "https://cde.nus.edu.sg/me/staff/duong-minh-hai/",
     "scholarUrl": "https://scholar.google.com/citations?user=fjHXMnMAAAAJ",
     "university": "National University of Singapore",
     "city": "Singapore",
@@ -15273,7 +15277,9 @@
     "phdInstitution": "University of Melbourne",
     "portrait": "portraits/0488-hai-minh-duong-national-university-of-singapore.webp",
     "portraitSource": "https://cde.nus.edu.sg/me/wp-content/uploads/sites/11/2019/02/Duong-Hai-Minh_cropped-Small.jpg",
-    "websiteUrl": "https://www.haimduong.com/"
+    "websiteUrl": "https://www.haimduong.com/",
+    "linkedinUrl": "https://www.linkedin.com/in/hai-minh-duong-b69850276/",
+    "postdocInstitution": "University of Cambridge"
   },
   {
     "id": "vp-0489",
@@ -17705,7 +17711,7 @@
     "id": "vp-0571",
     "name": "Van Bang Le",
     "vietnameseName": "Lê Văn Bằng",
-    "profileUrl": "https://users.informatik.uni-rostock.de/~le/",
+    "profileUrl": "https://www.informatik.uni-rostock.de/ueber-uns/bereich/emeriti/",
     "scholarUrl": "https://scholar.google.com/citations?user=wg7YPO4AAAAJ",
     "linkedinUrl": "https://www.linkedin.com/in/van-bang-le-4551742a/",
     "university": "University of Rostock",
@@ -17717,7 +17723,7 @@
       "Combinatorial Optimization",
       "Discrete Mathematics"
     ],
-    "track": "Tenure-line",
+    "track": "Emeritus",
     "department": "Institute of Computer Science",
     "rank": "Professor",
     "phdYear": 1994,
@@ -27527,7 +27533,7 @@
     "id": "vp-0955",
     "name": "Hung Do",
     "vietnameseName": "Đỗ Hung",
-    "profileUrl": "https://www.massey.ac.nz/massey/expertise/profile.cfm?stref=972450",
+    "profileUrl": "https://masseysfc.org/about-us/#:~:text=Professor%20Hung%20Do",
     "scholarUrl": "https://scholar.google.com/citations?user=qv2EpzsAAAAJ",
     "university": "Massey University",
     "city": "Palmerston North",
@@ -33354,7 +33360,7 @@
     "id": "vp-1197",
     "name": "Thanh Ngo",
     "vietnameseName": "Ngô Thanh",
-    "profileUrl": "https://www.massey.ac.nz/massey/expertise/profile.cfm?stref=501412",
+    "profileUrl": "https://www.massey.ac.nz/about/colleges-schools-and-institutes/massey-business-school/school-of-aviation/centre-for-sustainable-aviation/",
     "university": "Massey University",
     "city": "Palmerston North",
     "state": "Manawatū-Whanganui",
@@ -37225,7 +37231,7 @@
     "id": "vp-1348",
     "name": "Luong-Viet Phung",
     "vietnameseName": "Phùng Lương Việt",
-    "profileUrl": "https://www.ampere-lab.fr/spip.php?article93=&lang=en",
+    "profileUrl": "https://ge.insa-lyon.fr/fr/content/contacts",
     "university": "Institut National des Sciences Appliquées de Lyon",
     "country": "France",
     "city": "Villeurbanne",
@@ -37241,7 +37247,8 @@
     ],
     "msInstitution": "University of Tours",
     "phdInstitution": "University of Tours",
-    "phdYear": 2010
+    "phdYear": 2010,
+    "linkedinUrl": "https://www.linkedin.com/in/luong-vi%C3%AAt-phung-34086538/"
   },
   {
     "id": "vp-1349",
@@ -44494,7 +44501,7 @@
   {
     "id": "vp-1687",
     "name": "Harvey Nguyen",
-    "profileUrl": "https://www.massey.ac.nz/massey/expertise/profile.cfm?stref=697450",
+    "profileUrl": "https://masseysfc.org/about-us/#:~:text=Harvey%20Nguyen",
     "university": "Massey University",
     "city": "Auckland",
     "country": "New Zealand",
@@ -47196,7 +47203,7 @@
     "id": "vp-1800",
     "name": "An Le",
     "vietnameseName": "Lê Thị Hoài An",
-    "profileUrl": "https://www.massey.ac.nz/massey/expertise/profile.cfm?stref=403912",
+    "profileUrl": "https://cibworld.org/cib-regional-directors/",
     "university": "Massey University",
     "city": "Auckland",
     "country": "New Zealand",
@@ -47211,12 +47218,14 @@
     "portrait": "portraits/vp-1800-an-le.webp",
     "portraitSource": "https://www.massey.ac.nz/massey/fms/expertise/user_images/profile_219304_709DC0F8-BEF1-413A-B2D3F6557ADFD24B.jpg",
     "phdInstitution": "Massey University",
-    "phdYear": 2021
+    "phdYear": 2021,
+    "confirmed": false,
+    "linkedinUrl": "https://www.linkedin.com/in/an-le-4b792a106/"
   },
   {
     "id": "vp-1801",
     "name": "Minh Hieu Nguyen - Massey University",
-    "profileUrl": "https://www.massey.ac.nz/massey/expertise/profile.cfm?stref=359222",
+    "profileUrl": "https://www.psychology.org.nz/application/files/4817/7932/7148/Psychology_Aotearoa_Volume_18_Number_1_Haratua_May_2026.pdf#page=27",
     "university": "Massey University",
     "city": "Auckland",
     "country": "New Zealand",
@@ -47234,7 +47243,8 @@
     "phdInstitution": "Massey University",
     "phdYear": 2022,
     "undergradInstitution": "Ritsumeikan Asia Pacific University",
-    "msInstitution": "La Trobe University"
+    "msInstitution": "La Trobe University",
+    "confirmed": false
   },
   {
     "id": "vp-1802",
@@ -55668,7 +55678,7 @@
   {
     "id": "vp-2189",
     "name": "Xuan-Thang Vu",
-    "profileUrl": "https://www.iwe1.rwth-aachen.de/go/id/sxumf/",
+    "profileUrl": "https://www.iwe1.rwth-aachen.de/go/id/ijxu/lidx/1/gguid/PER-XYNSN69",
     "university": "RWTH Aachen University",
     "city": "Aachen",
     "country": "Germany",
@@ -55685,7 +55695,8 @@
     "phdInstitution": "RWTH Aachen University",
     "phdYear": 2011,
     "msInstitution": "Hanoi University of Science and Technology",
-    "postdocInstitution": "RWTH Aachen University"
+    "postdocInstitution": "RWTH Aachen University",
+    "linkedinUrl": "https://www.linkedin.com/in/xuan-thang-vu-b069946a/"
   },
   {
     "id": "vp-2190",
@@ -64914,7 +64925,7 @@
     "track": "Tenure-line",
     "rank": "Associate Professor",
     "name": "Thanh-Nhat Pham",
-    "profileUrl": "https://www.ucly.fr/en/cpt_academ_teacher/pham-thanh-nhat-11456-2/",
+    "profileUrl": "https://www.ucly.fr/recherche/les-enseignants-chercheurs/enseignants-chercheurs/pham-thanh-nhat-11456/",
     "university": "Lyon Catholic University",
     "city": "Lyon",
     "department": "Biotechnology Engineering School (ESTBB)",
@@ -64924,9 +64935,14 @@
       "Bioactive Compounds"
     ],
     "phdInstitution": "University of Bourgogne Franche-Comté",
-    "msInstitution": "University of Lyon",
+    "msInstitution": "Université Claude Bernard Lyon 1",
     "portrait": "portraits/vp-2609-thanh-nhat-pham.webp",
-    "portraitSource": "https://www.ucly.fr/wp-content/uploads/2026/11/pham-thanh-nhat_11456.jpg"
+    "portraitSource": "https://www.ucly.fr/wp-content/uploads/2026/11/pham-thanh-nhat_11456.jpg",
+    "phdYear": 2016,
+    "linkedinUrl": "https://www.linkedin.com/in/thanh-nhat-pham-6a615591/",
+    "phdAdvisors": [
+      "Corine Girard"
+    ]
   },
   {
     "id": "vp-2610",
@@ -65624,7 +65640,7 @@
     "country": "France",
     "department": "Centre for Research in Epidemiology and Population Health (CESP)",
     "track": "Research",
-    "profileUrl": "https://cesp.inserm.fr/sites/default/files/Truong%20The%CC%81re%CC%80se%20CV.pdf",
+    "profileUrl": "https://www.e3n-generations.fr/lequipe-exposome-et-heredite",
     "researchAreas": [
       "Cancer Epidemiology",
       "Genetic Epidemiology",
@@ -65634,7 +65650,8 @@
     "institutionType": "Public research institute",
     "rank": "Researcher",
     "phdInstitution": "Université Paris-Sud",
-    "phdYear": 2006
+    "phdYear": 2006,
+    "linkedinUrl": "https://www.linkedin.com/in/th%C3%A9r%C3%A8se-truong-24121930/"
   },
   {
     "id": "vp-2639",
@@ -73318,12 +73335,13 @@
     "phdInstitution": "University of Arkansas",
     "phdYear": 2025,
     "undergradInstitution": "University of Science, Vietnam National University Ho Chi Minh City",
-    "profileUrl": "https://pha-nguyen.github.io/",
+    "profileUrl": "https://www.amazon.science/author/anh-pha-nguyen",
     "portrait": "portraits/vp-3005-pha-nguyen.webp",
     "portraitSource": "https://pha-nguyen.github.io/assets/img/PhaNGUYEN.jpg",
     "phdAdvisors": [
       "Khoa Luu"
-    ]
+    ],
+    "undergradYear": 2020
   },
   {
     "id": "vp-3006",
@@ -74121,8 +74139,9 @@
     ],
     "phdInstitution": "ETH Zurich",
     "phdYear": 2024,
-    "profileUrl": "https://prunetruong.com/",
+    "profileUrl": "https://github.com/PruneTruong",
     "linkedinUrl": "https://www.linkedin.com/in/prune-truong-00922a12b",
+    "scholarUrl": "https://scholar.google.com/citations?user=v8VCED0AAAAJ",
     "portrait": "portraits/vp-3043-prune-truong.webp",
     "portraitSource": "https://prunetruong.com/media/profile.jpg"
   },
@@ -100271,11 +100290,12 @@
       "Pediatric Cardiovascular Anesthesiology",
       "Transesophageal Echocardiography"
     ],
-    "profileUrl": "https://med.uth.edu/anesthesiology/2022/11/08/vy-tran-md/",
+    "profileUrl": "https://med.uth.edu/anesthesiology/divisions/pediatric-cardiothoracic-anesthesiology/",
     "undergradInstitution": "University of Calgary",
     "msInstitution": "University of Calgary",
     "portrait": "portraits/vp-4231-vy-tran.webp",
-    "portraitSource": "https://med.uth.edu/anesthesiology/wp-content/uploads/sites/42/2022/09/Tran-Vy-web.jpg"
+    "portraitSource": "https://med.uth.edu/anesthesiology/wp-content/uploads/sites/42/2022/09/Tran-Vy-web.jpg",
+    "confirmed": false
   },
   {
     "id": "vp-4232",
@@ -109602,14 +109622,14 @@
     "city": "League City",
     "state": "Texas",
     "country": "United States",
-    "department": "Internal Medicine, Division of Allergy and Immunology",
+    "department": "Pediatrics, Division of Allergy and Immunology",
     "rank": "Assistant Professor",
     "track": "Clinical",
     "researchAreas": [
       "Allergy and Immunology",
       "Pediatric Allergy"
     ],
-    "profileUrl": "https://www.utmb.edu/internalmedicine/divisions/allergy-immunology/our-team/faculty"
+    "profileUrl": "https://www.utmb.edu/pedi/academic-divisions/allergy-immunology"
   },
   {
     "id": "vp-4720",
@@ -110685,9 +110705,16 @@
       "Super-Resolution",
       "Radiation Oncology Dosimetry"
     ],
-    "profileUrl": "https://nouveau.univ-brest.fr/latim/fr/page/equipe-action",
+    "profileUrl": "https://www.univ-brest.fr/latim/fr/page/equipe-action",
     "phdInstitution": "IMT Atlantique",
-    "phdYear": 2018
+    "phdYear": 2018,
+    "websiteUrl": "https://sites.google.com/view/chihieupham/home",
+    "postdocInstitution": "Télécom Paris",
+    "scholarUrl": "https://scholar.google.com/citations?user=CoZW0O0AAAAJ",
+    "linkedinUrl": "https://www.linkedin.com/in/chi-hieu-pham-54833aaa/",
+    "phdAdvisors": [
+      "François Rousseau"
+    ]
   },
   {
     "id": "vp-4775",
@@ -118681,7 +118708,7 @@
     "researchAreas": [
       "Anesthesia"
     ],
-    "profileUrl": "https://www.shrinerschildrens.org/en/our-care-providers/m/christine-l-mai-md-62177",
+    "profileUrl": "https://connects.catalyst.harvard.edu/profiles/display/Person/94983",
     "portrait": "portraits/vp-5165-christine-l-mai.webp",
     "portraitSource": "https://www.shrinerschildrens.org/_next/image?url=https%3A%2F%2Fedge.sitecorecloud.io%2Fshrinershosf393-shriners4ad9-prodb963-58d8%2Fmedia%2Fimages%2Fshc%2Fproviders%2Fc%2Fchristine_mai_265x298_73072.jpg%3Fh%3D298%26iar%3D0%26w%3D265&w=640&q=75",
     "mdInstitution": "Boston University School of Medicine",
@@ -122654,7 +122681,7 @@
       "Pharmaceutical Law",
       "Health Economics"
     ],
-    "profileUrl": "https://www.labo-grades.fr/l-equipe"
+    "profileUrl": "https://www.pharmacie.universite-paris-saclay.fr/formation/formation-continue-et-validation-des-acquis/diplomes-duniversite-du-et-diplomes-inter-universitaires-diu/du-intelligence-artificielle-en-sante-du-medicament-au-patient"
   },
   {
     "id": "vp-5365",
