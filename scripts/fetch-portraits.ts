@@ -5,6 +5,20 @@ import { extname, join, resolve } from 'node:path';
 import { promisify } from 'node:util';
 import { stripDiacritics } from '../src/utils.ts';
 import {
+  type Candidate,
+  type Confidence,
+  type Page,
+  type Person,
+  type SourceType,
+  cleanUrl,
+  confidence,
+  hasNameEvidence,
+  hasWordEvidence,
+  imageCandidates,
+  nonPortraitUrl,
+  rankedCandidates,
+} from './lib/portrait-candidates.ts';
+import {
   formatPortraitQueue,
   mergePortraitQueue,
   PORTRAIT_QUEUE_FILE,
@@ -12,28 +26,6 @@ import {
 } from './maintenance-logs.ts';
 import { findSnapshot } from './wayback.ts';
 
-type Person = {
-  id: string;
-  name: string;
-  university: string;
-  department?: string;
-  rank?: string;
-  profileUrl: string;
-  websiteUrl?: string;
-  scholarUrl?: string;
-  portrait?: string;
-  portraitSource?: string;
-  directFields?: string[];
-};
-type SourceType =
-  | 'official_faculty'
-  | 'personal_homepage'
-  | 'lab_site'
-  | 'authoritative_academic'
-  | 'scholar_profile'
-  // Supplied by a maintainer who viewed the scholar's LinkedIn profile; never fetched by this script.
-  | 'linkedin_profile';
-type Confidence = 'HIGH' | 'MEDIUM' | 'LOW';
 type Outcome = 'found' | 'not_found' | 'protected' | 'needs_review';
 type ProvenanceEntry = {
   name: string;
@@ -55,18 +47,6 @@ type AuditFixture = {
   blocked: string[];
   commonNames: string[];
 };
-// `archivedAt` marks a stored page read from its Wayback Machine copy (the live page was down or
-// refused us): its candidates are review-only, since the snapshot may predate a newer photo.
-type Page = { url: string; sourceType: SourceType; stored: boolean; archivedAt?: string };
-type Candidate = {
-  imageUrl: string;
-  page: Page;
-  identitySignals: string[];
-  urlHasNameEvidence: boolean;
-  altHasNameEvidence?: boolean;
-  score: number;
-};
-
 const execFileAsync = promisify(execFile);
 const root = resolve('.');
 const dataPath = join(root, 'public/data.json');
@@ -117,46 +97,6 @@ async function curl(url: string, maxTime: number): Promise<Buffer> {
   );
   return stdout as Buffer;
 }
-function absoluteUrl(value: string, base: string): string {
-  try {
-    return new URL(value, base).href;
-  } catch {
-    return '';
-  }
-}
-function cleanUrl(value: string): string {
-  return value
-    .replace(/&amp;/g, '&')
-    .replace(/&#x27;|&#39;/g, "'")
-    .replace(/&quot;/g, '"');
-}
-// Split camelCase and letter/digit runs so filenames like "12136_LocBui_400x425" yield "loc" and "bui".
-function normalizedWords(value: string): string[] {
-  return stripDiacritics(value)
-    .replace(/[a-z](?=[A-Z])|[A-Za-z](?=\d)|\d(?=[A-Za-z])/g, '$& ')
-    .toLowerCase()
-    .split(/[^a-z0-9]+/)
-    .filter(Boolean);
-}
-function hasWordEvidence(value: string, context: string, minimum = 2): boolean {
-  const words = normalizedWords(value).filter((word) => word.length > 1);
-  const found = new Set(normalizedWords(context));
-  return new Set(words.filter((word) => found.has(word))).size >= Math.min(minimum, words.length);
-}
-// Also accept the whole name run together, as in researchmap.jp/nguyenchinghia/avatar.jpg.
-function compact(value: string): string {
-  return normalizedWords(value).join('');
-}
-function hasNameEvidence(name: string, context: string): boolean {
-  const words = normalizedWords(name);
-  const runTogether = [words.join(''), [...words.slice(-1), ...words.slice(0, -1)].join('')]; // given-first or surname-first
-  const text = compact(context);
-  return (
-    hasWordEvidence(name, context, 2) ||
-    runTogether.some((whole) => whole.length >= 10 && text.includes(whole))
-  );
-}
-
 function sourcePages(person: Person): Page[] {
   const sources: Array<[string | undefined, SourceType]> = [
     [person.profileUrl, 'official_faculty'],
@@ -169,127 +109,10 @@ function sourcePages(person: Person): Page[] {
     return [{ url, sourceType, stored: true }];
   });
 }
-function identitySignals(
-  person: Person,
-  imageUrl: string,
-  context: string,
-  page: Page,
-  pageHtml: string,
-): string[] {
-  const evidence = `${imageUrl} ${context} ${pageHtml.slice(0, 200_000)}`;
-  const signals: string[] = [];
-  if (hasNameEvidence(person.name, `${imageUrl} ${context}`)) signals.push('name');
-  if (hasWordEvidence(person.university, evidence, 2)) signals.push('institution');
-  if (person.department && hasWordEvidence(person.department, evidence, 2))
-    signals.push('department');
-  if (person.rank && hasWordEvidence(person.rank, evidence, 1)) signals.push('rank');
-  if (page.stored) signals.push('stored_roster_url');
-  return signals;
-}
-function imageCandidates(html: string, page: Page, person: Person): Candidate[] {
-  const candidates: Candidate[] = [];
-  const add = (raw: string, context: string) => {
-    const imageUrl = absoluteUrl(cleanUrl(raw), page.url);
-    if (!/^https?:\/\//i.test(imageUrl)) return;
-    const low = `${imageUrl} ${context}`.toLowerCase();
-    const parsedUrl = new URL(imageUrl);
-    // Frames and scripts (cookie banners, chat widgets) also match the generic src= pattern.
-    // Keep image-serving dynamic endpoints such as photo.php or PhotoHandler.aspx.
-    if (
-      /\.(?:html?|js|css)$/i.test(parsedUrl.pathname) ||
-      (/\.(?:php|aspx?)$/i.test(parsedUrl.pathname) &&
-        !/photo|image|img|avatar|portrait|pic|media|file/i.test(parsedUrl.pathname))
-    )
-      return;
-    // Ad and analytics pixels often carry the page URL (and so the name) in their query string.
-    if (
-      /doubleclick\.net|googleadservices|google-analytics|googletagmanager|googlesyndication|facebook\.com\/tr|bat\.bing\.com|px\.ads\.linkedin|adsrvr\.org|analytics|[/.]pixel/i.test(
-        parsedUrl.hostname + parsedUrl.pathname,
-      )
-    )
-      return;
-    const urlHasName = hasNameEvidence(person.name, imageUrl);
-    const altMatch = context.match(/\balt=(["'])([^"']*)\1/i);
-    const altHasName = Boolean(altMatch && hasNameEvidence(person.name, altMatch[2]));
-    // Test the path and markup, not the hostname, and match short words whole: "search" used to
-    // reject every image on researchmap.jp, research.monash.edu, researchers.mq.edu.au, and so on.
-    // Drop event handlers first: Pure portals put a "no-portrait" fallback in every photo's onerror.
-    const screened =
-      `${parsedUrl.pathname} ${context.replace(/\son[a-z]+=(["'])[\s\S]*?\1/gi, '')}`.toLowerCase();
-    if (
-      /no[-_ ]?(portrait|photo|image)|place[-_ ]?holder|logo|favicon|sprite|gravatar|wordmark|monogram|banner|silhouette|blank|default[-_ ]?(profile|avatar|image|photo)/i.test(
-        screened,
-      )
-    )
-      return;
-    if (
-      /(?<![a-z])(?:icons?|qr|nav|menu|search|arrow)(?![a-z])/i.test(screened) ||
-      (!urlHasName &&
-        !altHasName &&
-        /(?<![a-z])(?:header|hero|background)(?![a-z])/i.test(screened))
-    )
-      return;
-    const identity = identitySignals(person, imageUrl, context, page, html);
-    // Personal homepages rarely put the name in the photo's filename or tag (hbdat.github.io uses
-    // <img class="profile-picture" src="profile_pic.jpg">). On a page the roster itself links, an
-    // image whose filename or class/id/alt marks it as the profile photo is a lead, never more:
-    // without name evidence, confidence() keeps it MEDIUM, so it waits for visual review (--store).
-    const profileMarkup =
-      page.stored &&
-      !identity.includes('name') &&
-      /profile|portrait|headshot|avatar|mugshot|(?<![a-z])(?:me|photo|pic|bio|self)(?![a-z])/i.test(
-        `${parsedUrl.pathname.split('/').pop()} ${(context.match(/\b(?:class|id|alt)=["'][^"']*["']/gi) ?? []).join(' ')}`,
-      );
-    if (profileMarkup) identity.push('profile_markup');
-    else if (!identity.includes('name') || identity.length < 2) return;
-    let score = (profileMarkup ? 0 : 10) + identity.length * 5 + (altHasName ? 4 : 0);
-    if (/portrait|headshot|profile|photo|avatar|faculty|people|person|staff/.test(low)) score += 4;
-    if (/\.(?:jpe?g|png|webp)(?:[/?#]|$)/i.test(imageUrl)) score += 5;
-    candidates.push({
-      imageUrl,
-      page,
-      identitySignals: identity,
-      urlHasNameEvidence: urlHasName,
-      altHasNameEvidence: altHasName,
-      score,
-    });
-  };
-  for (const match of html.matchAll(
-    /<meta\b[^>]+(?:property|name)=["'](?:og:image|twitter:image)["'][^>]+content=["']([^"']+)["'][^>]*>/gi,
-  ))
-    add(match[1], match[0]);
-  for (const match of html.matchAll(/<img\b[^>]*\bsrc=["']([^"']+)["'][^>]*>/gi))
-    add(match[1], match[0]);
-  for (const match of html.matchAll(
-    /<img\b[^>]*\b(?:data-src|data-lazy-src|data-original|data-image)=["']([^"']+)["'][^>]*>/gi,
-  ))
-    add(match[1], match[0]);
-  for (const match of html.matchAll(
-    /\b(?:src|data-src|data-lazy-src|data-original|data-image|imageUrl)=["']([^"']+)["']/gi,
-  ))
-    add(match[1], match[0]);
-  for (const match of html.matchAll(/\bsrcset=["']([^"']+)["']/gi))
-    for (const value of match[1].split(/,\s*/)) add(value.trim().split(/\s+/)[0], match[0]);
-  // JSON values are only usable as absolute or root-relative URLs: a bare filename such as Pure's
-  // "image" : "u1147545.jpg" isn't relative to the page and resolves to a path that doesn't exist.
-  for (const match of html.matchAll(/"image"\s*:\s*"([^"]+)"/gi))
-    if (/^(?:https?:)?\//i.test(match[1])) add(match[1], match[0]);
-  for (const match of html.matchAll(
-    /background-image\s*:\s*url\((?:["']?)([^)'"\s]+)(?:["']?)\)/gi,
-  ))
-    add(match[1], match[0]);
-  return [
-    ...new Map(
-      candidates
-        .sort((a, b) => b.score - a.score)
-        .map((candidate) => [candidate.imageUrl, candidate]),
-    ).values(),
-  ];
-}
 // The photo a scholar uploaded to the Google Scholar profile the roster stores. Fetched once,
 // anonymously, with a pause between requests; never rendered, retried, or read from Wayback. The
-// profile is the scholar's own, but its photo has no name in the URL, so confidence() keeps it
-// MEDIUM: it is a review-only lead, stored only after a person looks at it (--store).
+// profile can supply a name independently of its opaque photo URL. Without a name match,
+// confidence() keeps the candidate at MEDIUM for manual review.
 let lastScholarFetch = 0;
 async function scholarCandidate(person: Person): Promise<Candidate | null> {
   const user = person.scholarUrl?.match(/[?&]user=([\w-]{12})/)?.[1];
@@ -349,28 +172,6 @@ async function discoveryPages(person: Person): Promise<Page[]> {
     )
     .slice(0, 5)
     .map((url) => ({ url, sourceType: 'authoritative_academic' as const, stored: false }));
-}
-function confidence(candidate: Candidate): Confidence {
-  if (
-    candidate.page.sourceType === 'scholar_profile' &&
-    candidate.page.stored &&
-    candidate.identitySignals.includes('name')
-  ) {
-    return 'HIGH';
-  }
-  const directSource = candidate.page.sourceType !== 'authoritative_academic';
-  const corroborated = candidate.identitySignals.some((signal) =>
-    ['institution', 'department', 'rank'].includes(signal),
-  );
-  // Accept direct stored-page candidates when either the image URL or the <img> alt text names
-  // the scholar (still gated by YuNet one-face, size, aspect, and visual review).
-  return directSource &&
-    !candidate.page.archivedAt &&
-    corroborated &&
-    candidate.identitySignals.includes('stored_roster_url') &&
-    (candidate.urlHasNameEvidence || Boolean(candidate.altHasNameEvidence))
-    ? 'HIGH'
-    : 'MEDIUM';
 }
 // Many official profile pages build the photo with JavaScript, so curl sees no <img>. When a stored
 // page exposes no candidate, render it in headless Chromium (Playwright, already a dev dependency)
@@ -458,6 +259,7 @@ function slug(value: string): string {
     .slice(0, 100);
 }
 async function fetchImage(url: string): Promise<Buffer | null> {
+  if (nonPortraitUrl(url)) return null;
   const usable = (bytes: Buffer | null) =>
     bytes && bytes.length >= 1000 && bytes.length <= 15_000_000 ? bytes : null;
   try {
@@ -684,6 +486,10 @@ if (storeArgument) {
       results.push({ id, result: 'skipped: has or protects a portrait' });
       continue;
     }
+    if (nonPortraitUrl(entry.imageUrl)) {
+      results.push({ id, result: 'skipped: not a portrait URL' });
+      continue;
+    }
     const bytes = await fetchImage(entry.imageUrl);
     if (!bytes) {
       results.push({ id, result: 'failed: image could not be downloaded' });
@@ -736,7 +542,13 @@ if (storeArgument) {
 if (args.has('--review')) {
   const missing = new Set(people.filter((person) => !person.portrait).map((person) => person.id));
   const pending = Object.entries(ledger.entries)
-    .filter(([id, entry]) => missing.has(id) && entry.outcome === 'needs_review' && entry.imageUrl)
+    .filter(
+      ([id, entry]) =>
+        missing.has(id) &&
+        entry.outcome === 'needs_review' &&
+        entry.imageUrl &&
+        !nonPortraitUrl(entry.imageUrl),
+    )
     .sort(([, a], [, b]) => a.retrievedAt.localeCompare(b.retrievedAt));
   console.log(
     JSON.stringify(
@@ -794,26 +606,47 @@ const selectedIds = audit
 const selected = people.filter(
   (person) => selectedIds.has(person.id) && (!person.portrait || replaceExisting || audit),
 );
-await mkdir(portraitsDir, { recursive: true });
+if (applying) await mkdir(portraitsDir, { recursive: true });
 if (applying && !(await faceCheckAvailable()))
   throw new Error(
     `face check unavailable: run 'python3 -m pip install opencv-python-headless numpy && python3 -m pip install --force-reinstall --ignore-installed pillow' (or set PORTRAIT_PYTHON to a Python that has them); refusing to store portraits unchecked`,
   );
 const report: Array<Record<string, unknown>> = [];
+const changed = new Set<string>();
+let storedPortrait = false;
 try {
   for (const person of selected) {
     const protectedPortrait =
       person.directFields?.includes('portrait') || person.directFields?.includes('portraitSource');
     const now = new Date().toISOString();
+    // A search result describes this attempt. Only a successful replacement
+    // can supersede the provenance of an image currently in the roster.
+    const recordAttempt = (entry: ProvenanceEntry, faceCheck?: string) => {
+      report.push({
+        id: person.id,
+        name: person.name,
+        result: entry.outcome,
+        source: entry.sourceType,
+        confidence: entry.confidence,
+        pageUrl: entry.pageUrl,
+        imageUrl: entry.imageUrl,
+        note: entry.note,
+        faceCheck,
+      });
+      if (!applying || person.portrait) return;
+      ledger.entries[person.id] = entry;
+      const item = queue.find((queued) => queued.id === person.id);
+      if (item) item.status = 'unresolved';
+      changed.add(person.id);
+    };
     if (protectedPortrait) {
-      ledger.entries[person.id] = {
+      recordAttempt({
         name: person.name,
         outcome: 'protected',
         identitySignals: [],
         retrievedAt: now,
         note: 'portrait or portraitSource is protected by directFields',
-      };
-      report.push({ id: person.id, name: person.name, result: 'protected' });
+      });
       continue;
     }
     const candidates: Candidate[] = [];
@@ -851,22 +684,15 @@ try {
         } catch {
           /* use another discovery route */
         }
-    const candidate = [
-      ...new Map(
-        candidates.sort((a, b) => b.score - a.score).map((item) => [item.imageUrl, item]),
-      ).values(),
-    ][0];
+    const candidate = rankedCandidates(candidates)[0];
     if (!candidate) {
-      ledger.entries[person.id] = {
+      recordAttempt({
         name: person.name,
         outcome: 'not_found',
         identitySignals: [],
         retrievedAt: now,
         note: 'no identity-verified candidate exposed by inspected pages',
-      };
-      const item = queue.find((queued) => queued.id === person.id);
-      if (item) item.status = 'unresolved';
-      report.push({ id: person.id, name: person.name, result: 'not_found' });
+      });
       continue;
     }
     const level = confidence(candidate);
@@ -881,49 +707,25 @@ try {
       retrievedAt: now,
     };
     if (!applying || level !== 'HIGH' || (person.portrait && !replaceExisting)) {
-      ledger.entries[person.id] = {
+      recordAttempt({
         ...entry,
-        outcome: level === 'HIGH' ? 'needs_review' : entry.outcome,
+        outcome: 'needs_review',
         note:
           (applying
             ? 'candidate requires visual review before acceptance'
-            : 'dry run; rerun with --apply after review') +
+            : 'Preview only. Review the candidate and rerun with --apply to record the attempt.') +
           (candidate.page.archivedAt
             ? `; found on the ${candidate.page.archivedAt} Wayback copy of the page, so check the live page or a newer source for a current photo`
             : ''),
-      };
-      if (applying) {
-        const item = queue.find((queued) => queued.id === person.id);
-        if (item) item.status = 'unresolved';
-      }
-      report.push({
-        id: person.id,
-        name: person.name,
-        result: ledger.entries[person.id].outcome,
-        source: candidate.page.sourceType,
-        confidence: level,
       });
       continue;
     }
     const bytes = await fetchImage(candidate.imageUrl);
-    // Every not_found outcome marks the queue item attempted, so --next moves on to other entries.
-    const markUnresolved = () => {
-      const queued = queue.find((item) => item.id === person.id);
-      if (queued) queued.status = 'unresolved';
-    };
     if (!bytes) {
-      ledger.entries[person.id] = {
+      recordAttempt({
         ...entry,
         outcome: 'not_found',
         note: 'candidate image could not be downloaded',
-      };
-      markUnresolved();
-      report.push({
-        id: person.id,
-        name: person.name,
-        result: 'not_found',
-        source: candidate.page.sourceType,
-        confidence: level,
       });
       continue;
     }
@@ -933,61 +735,41 @@ try {
     try {
       await archiveImage(bytes, temporary);
     } catch {
-      ledger.entries[person.id] = {
+      recordAttempt({
         ...entry,
         outcome: 'not_found',
         note: 'candidate could not be converted to a local image',
-      };
-      markUnresolved();
-      report.push({
-        id: person.id,
-        name: person.name,
-        result: 'not_found',
-        source: candidate.page.sourceType,
-        confidence: level,
       });
       continue;
     }
     if (!(await isPortraitLike(temporary))) {
       await unlink(temporary).catch(() => undefined);
-      ledger.entries[person.id] = {
+      recordAttempt({
         ...entry,
         outcome: 'not_found',
         note: 'candidate failed 120x120 or portrait-aspect validation',
-      };
-      markUnresolved();
-      report.push({
-        id: person.id,
-        name: person.name,
-        result: 'not_found',
-        source: candidate.page.sourceType,
-        confidence: level,
       });
       continue;
     }
     const face = await faceVerdict(temporary);
     if (face.verdict !== 'ok') {
       await unlink(temporary).catch(() => undefined);
-      ledger.entries[person.id] = {
-        ...entry,
-        outcome: 'not_found',
-        note: `candidate failed face check: ${face.verdict} (${face.faces} faces)${face.error ? ` ${face.error}` : ''}`,
-      };
-      markUnresolved();
-      report.push({
-        id: person.id,
-        name: person.name,
-        result: 'not_found',
-        source: candidate.page.sourceType,
-        confidence: level,
-        faceCheck: face.verdict,
-      });
+      recordAttempt(
+        {
+          ...entry,
+          outcome: 'not_found',
+          note: `candidate failed face check: ${face.verdict} (${face.faces} faces)${face.error ? ` ${face.error}` : ''}`,
+        },
+        face.verdict,
+      );
       continue;
     }
     await rename(temporary, output);
     person.portrait = portrait;
     person.portraitSource = candidate.imageUrl;
     ledger.entries[person.id] = entry;
+    changed.add(person.id);
+    storedPortrait = true;
     const item = queue.find((queued) => queued.id === person.id);
     if (item) item.status = 'fetched';
     report.push({
@@ -1002,10 +784,10 @@ try {
   await renderBrowser?.close().catch(() => undefined);
 }
 if (renderedPages) console.error(`rendered ${renderedPages} page(s) in headless Chromium`);
-await writeFile(provenancePath, `${JSON.stringify(ledger, null, 2)}\n`);
-if (applying) {
-  await writeRosters();
-  await writeQueue(explicitIds || refusedIds ? new Set(selected.map(({ id }) => id)) : undefined);
+if (changed.size) {
+  await writeFile(provenancePath, `${JSON.stringify(ledger, null, 2)}\n`);
+  if (storedPortrait) await writeRosters();
+  await writeQueue(explicitIds || refusedIds || audit ? changed : undefined);
 }
 console.log(
   JSON.stringify(

@@ -3,24 +3,17 @@
 // it normalizes instead of failing, so producers never get blocked on a spelling.
 import { readFile, writeFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
-import { canonicalAlmaMater } from '../src/alma-mater.ts';
+import { institutionNames, TRAINING_FIELDS } from '../src/alma-mater.ts';
 import type { RosterEntry } from '../src/data.ts';
 
-const FIELDS = [
-  'undergradInstitution',
-  'msInstitution',
-  'mdInstitution',
-  'phdInstitution',
-  'postdocInstitution',
-] as const;
 const rosterFile = resolve('public/data.json');
 const roster: RosterEntry[] = JSON.parse(await readFile(rosterFile, 'utf8'));
 let changed = 0;
 for (const person of roster) {
-  for (const field of FIELDS) {
+  for (const field of TRAINING_FIELDS) {
     const value = person[field];
     if (typeof value !== 'string') continue;
-    const canonical = canonicalAlmaMater(value);
+    const canonical = institutionNames(value).join('; ');
     if (canonical !== value) {
       person[field] = canonical;
       changed += 1;
