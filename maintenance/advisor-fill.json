@@ -1092,9 +1092,12 @@
       "note": "Own site/profile read; no explicit doctoral advisor statement (or page blocked/404); one search run"
     },
     "vp-0544": {
-      "checkedAt": "2026-11-28",
-      "outcome": "not-found",
-      "note": "Checked personal website, official profile page, and web searches for dissertation/repository metadata; no page explicitly naming the PhD advisor found (unfetchable repositories or none). Unverified search leads not recorded."
+      "checkedAt": "2026-12-14",
+      "outcome": "applied",
+      "advisors": [
+        "Nedunchezhian Swaminathan"
+      ],
+      "source": "https://api.repository.cam.ac.uk/server/api/core/items/300843e8-2764-46a5-b38b-c69ef716ab55"
     },
     "vp-0553": {
       "checkedAt": "2026-11-28",
@@ -1287,6 +1290,14 @@
       ],
       "source": "https://mathgenealogy.com/id.php?id=160901"
     },
+    "vp-0635": {
+      "checkedAt": "2026-12-14",
+      "outcome": "applied",
+      "advisors": [
+        "Christine Gray"
+      ],
+      "source": "https://api.repository.cam.ac.uk/server/api/core/items/4e150439-a462-41ea-bd93-3eff6e6c6f03"
+    },
     "vp-0638": {
       "checkedAt": "2026-11-28",
       "outcome": "not-found",
@@ -1314,6 +1325,15 @@
         "Arto Nurmikko"
       ],
       "source": "https://personal.ntu.edu.sg/hcdang/members.html"
+    },
+    "vp-0669": {
+      "checkedAt": "2026-12-14",
+      "outcome": "applied",
+      "advisors": [
+        "Mary Theresa Biberauer",
+        "Henriette Hendriks"
+      ],
+      "source": "https://api.repository.cam.ac.uk/server/api/core/items/756ed380-c38f-41e9-897f-2c3979953dfd"
     },
     "vp-0673": {
       "checkedAt": "2026-11-28",
