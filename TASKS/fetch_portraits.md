@@ -137,8 +137,11 @@ node scripts/fetch-portraits.ts --review        # needs_review candidates still 
 ```
 
 A URL in a query string can be a tracking referrer. The scanner ignores
-known beacons and sharing widgets, including old entries in `--review` and
-`--store`. It recognizes names in image filenames, labels and
+known beacons, sharing widgets, Profiles RNS expand and collapse controls,
+and common stock avatars. The same exclusions apply to saved candidates in
+`--review` and `--store`. When a review entry points at a control, return to
+the person’s profile or affiliated hospital page to look for a labeled image.
+The scanner recognizes names in image filenames, labels and
 individual photo endpoints. A shared lab directory alone cannot identify a
 person. If the filename and an explicit portrait label disagree, check the
 person's card and a second named source before accepting a `conflicting_label`
