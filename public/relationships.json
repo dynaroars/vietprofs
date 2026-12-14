@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-14T19:06:24.595Z",
+  "updatedAt": "2026-12-14T20:47:44.630Z",
   "relationships": [
     {
       "id": "rel-coauthor-vp-0015-vp-0018",
@@ -18410,6 +18410,77 @@
         }
       ],
       "verifiedAt": "2026-12-14T19:06:24.595Z",
+      "direct": false,
+      "notes": ""
+    },
+    {
+      "id": "rel-doctoral-advisor-vp-0024-vp-2916",
+      "type": "doctoral-advisor",
+      "sourceId": "vp-0024",
+      "targetId": "vp-2916",
+      "sources": [
+        "https://thienhangnguyen.github.io/",
+        "https://thienhangnguyen.github.io/thesis.pdf",
+        "https://www.ccs.neu.edu/home/hlnguyen/",
+        "https://www.ccs.neu.edu/home/thienhnguyen/",
+        "https://www.khoury.northeastern.edu/people/huy-le-nguyen/"
+      ],
+      "evidence": "Thien Hang Nguyen names Huy Le Nguyen as her advisor for the March 2025 Northeastern computer science PhD. Her dissertation names the same supervisor. His former student link redirects to her page.",
+      "works": [],
+      "verifiedAt": "2026-12-14T20:47:44.630Z",
+      "direct": false,
+      "notes": ""
+    },
+    {
+      "id": "rel-coauthor-vp-0024-vp-2916",
+      "type": "coauthor",
+      "sourceId": "vp-0024",
+      "targetId": "vp-2916",
+      "sources": [
+        "https://thienhangnguyen.github.io/",
+        "https://www.ccs.neu.edu/home/hlnguyen/publications.html",
+        "https://www.khoury.northeastern.edu/people/huy-le-nguyen/",
+        "https://cs-people.bu.edu/aene/research.html",
+        "https://proceedings.neurips.cc/paper_files/paper/2023/file/4c454d34f3a4c8d6b4ca85a918e5d7ba-Paper-Conference.pdf",
+        "https://openreview.net/notes/edits/attachment?id=SP2IPPR5Az&name=pdf",
+        "https://arxiv.org/pdf/2209.14853.pdf",
+        "https://arxiv.org/abs/2411.07120",
+        "https://arxiv.org/abs/2302.14843"
+      ],
+      "evidence": "The authors list the same four published papers. The conference and journal bylines match Northeastern affiliations and university addresses. The META-STORM preprint also appears on coauthor Alina Ene’s publication list with the same five authors.",
+      "works": [
+        {
+          "identifier": "https://proceedings.mlr.press/v267/nguyen25f.html",
+          "title": "Lean and Mean Adaptive Optimization via Subset-Norm and Subspace-Momentum with Convergence Guarantees",
+          "date": "2025",
+          "url": "https://proceedings.mlr.press/v267/nguyen25f.html"
+        },
+        {
+          "identifier": "https://proceedings.neurips.cc/paper_files/paper/2023/hash/4c454d34f3a4c8d6b4ca85a918e5d7ba-Abstract-Conference.html",
+          "title": "Improved Convergence in High Probability of Clipped Gradient Methods with Heavy Tailed Noise",
+          "date": "2023",
+          "url": "https://proceedings.neurips.cc/paper_files/paper/2023/hash/4c454d34f3a4c8d6b4ca85a918e5d7ba-Abstract-Conference.html"
+        },
+        {
+          "identifier": "https://proceedings.mlr.press/v202/liu23aa.html",
+          "title": "High Probability Convergence of Stochastic Gradient Methods",
+          "date": "2023",
+          "url": "https://proceedings.mlr.press/v202/liu23aa.html"
+        },
+        {
+          "identifier": "arxiv:2204.09583",
+          "title": "Improved Group Robustness via Classifier Retraining on Independent Splits",
+          "date": "2023-07",
+          "url": "https://arxiv.org/abs/2204.09583"
+        },
+        {
+          "identifier": "arxiv:2209.14853",
+          "title": "META-STORM: Generalized Fully-Adaptive Variance Reduced SGD for Unbounded Functions",
+          "date": "2022-09-29",
+          "url": "https://arxiv.org/abs/2209.14853"
+        }
+      ],
+      "verifiedAt": "2026-12-14T20:47:44.630Z",
       "direct": false,
       "notes": ""
     }
