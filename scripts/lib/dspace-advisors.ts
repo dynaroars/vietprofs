@@ -8,11 +8,13 @@ const cambridge = 'api.repository.cam.ac.uk';
 const western = 'uwo.scholaris.ca';
 const cornell = 'ecommons.cornell.edu';
 const griffith = 'research-repository.griffith.edu.au';
+const temple = 'scholarshare.temple.edu';
 const epfl = 'infoscience.epfl.ch';
 const otherAdvisor = 'dc.contributor.otheradvisor';
 const chair = 'dc.contributor.chair';
 const institutions = new Map([
   [cornell, 'Cornell University'],
+  [temple, 'Temple University'],
   [griffith, 'Griffith University'],
   [western, 'Western University'],
   [cambridge, 'University of Cambridge'],
@@ -128,6 +130,24 @@ function doctoralItem(host: string, metadata: Record<string, unknown>) {
       /^Doctor of Philosophy(?: \(PhD\))?$/.test(single('gro.thesis.degreeprogram') ?? '')
     );
   }
+  // Temple groups master's and doctoral work together as Text, and can list
+  // the same person under advisor on one item and committee member on another.
+  if (host === temple)
+    return (
+      kind[0] === 'Text' &&
+      single('dc.type.genre') === 'Thesis/Dissertation' &&
+      single('dc.relation.ispartof') === 'Theses and Dissertations' &&
+      single('dc.publisher') === 'Temple University. Libraries' &&
+      single('dc.description.degree') === 'Ph.D.' &&
+      !!single('dc.description.department') &&
+      !!single('dc.title') &&
+      !!single('dc.creator') &&
+      'dc.contributor.advisor' in metadata &&
+      !Object.keys(metadata).some(
+        (key) =>
+          key !== 'dc.contributor.advisor' && /advis[eo]r|supervis|chair|director/i.test(key),
+      )
+    );
   if (host === 'dr.lib.iastate.edu') return kind[0] === 'dissertation' && degrees.length > 0;
   // Minnesota records the degree and major in a single catalog description.
   if (host === 'conservancy.umn.edu') return kind[0] === 'Thesis or Dissertation';
@@ -279,6 +299,16 @@ export function checkDSpaceRecord({
     !object(json.metadata)
   )
     return 'missing, withdrawn or mismatched DSpace item';
+  if (match[1] === temple) {
+    const uri = values(json.metadata, 'dc.identifier.uri');
+    if (
+      typeof json.handle !== 'string' ||
+      !/^20\.500\.12613\/\d+$/.test(json.handle) ||
+      uri?.length !== 1 ||
+      uri[0].replace(/^http:/, 'https:') !== `https://hdl.handle.net/${json.handle}`
+    )
+      return 'inconsistent Temple repository handle';
+  }
   return checkFields(match[1], json.metadata, graduate, quote, advisors, cover);
 }
 

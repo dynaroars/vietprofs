@@ -734,3 +734,56 @@ test('Harvard checks the complete printed list and requires reviewed spellings f
   ])
     assert.ok(checkHarvardDissertation({ ...pair, ...patch }));
 });
+
+test('Temple distinguishes advisors from committee members on the individual doctoral record', () => {
+  const url = `https://scholarshare.temple.edu/server/api/core/items/${id}`;
+  const temple = { ...entry, url, responseUrl: url, institution: 'Temple University' };
+  const record = {
+    'dc.creator': fields('Tran, Linh Thi'),
+    'dc.title': fields('Spatial memory in childhood'),
+    'dc.identifier.uri': fields('http://hdl.handle.net/20.500.12613/10242'),
+    'dc.description.department': fields('Psychology'),
+    'dc.description.degree': fields('Ph.D.'),
+    'dc.publisher': fields('Temple University. Libraries'),
+    'dc.type': fields('Text'),
+    'dc.type.genre': fields('Thesis/Dissertation'),
+    'dc.relation.ispartof': fields('Theses and Dissertations'),
+    'dc.contributor.advisor': fields('Jones, Ann', 'Lê, An'),
+    'dc.contributor.committeemember': fields('Green, Max', 'Jones, Ann'),
+  };
+  const item = { ...json, handle: '20.500.12613/10242', metadata: record };
+  assert.ok(checkDSpaceRecord({ ...temple, json: { ...item, handle: '20.500.12613/1' } }));
+  assert.equal(checkDSpaceRecord({ ...temple, json: item }), null);
+  for (const changes of [
+    { 'dc.description.degree': fields('M.A.') },
+    { 'dc.description.degree': [] },
+    { 'dc.type.genre': fields('Article') },
+    { 'dc.identifier.uri': fields('https://hdl.handle.net/123/4') },
+    { 'dc.relation.ispartof': fields('Research articles') },
+    { 'dc.publisher': fields('Another University') },
+    { 'dc.creator': fields('Le, Linh') },
+    { 'dc.contributor.author': fields('Tran, Linh Thi') },
+    { 'dc.contributor.advisor': [] },
+    { 'dc.contributor.chair': fields('Green, Max') },
+    { 'dc.contributor.otheradvisor': fields('Green, Max') },
+  ])
+    assert.ok(
+      checkDSpaceRecord({ ...temple, json: { ...item, metadata: { ...record, ...changes } } }),
+    );
+  assert.ok(checkDSpaceRecord({ ...temple, json: item, advisors: ['Ann Jones'] }));
+  assert.ok(checkDSpaceRecord({ ...temple, json: item, advisors: ['Ann Jones', 'Max Green'] }));
+  const { 'dc.contributor.advisor': advisors, ...noAdvisor } = record;
+  assert.ok(
+    checkDSpaceRecord({
+      ...temple,
+      json: {
+        ...item,
+        metadata: {
+          ...noAdvisor,
+          'dc.contributor.supervisor': advisors,
+        },
+      },
+      quote: 'dc.contributor.supervisor Jones, Ann dc.contributor.supervisor Lê, An',
+    }),
+  );
+});
