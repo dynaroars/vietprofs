@@ -82,7 +82,8 @@ function due(id: string): boolean {
 
 async function pageText(url: string): Promise<string> {
   const res = await fetch(url, {
-    headers: { 'user-agent': 'Mozilla/5.0' },
+    // Identify the checker to university repositories, including Figshare PDF downloads.
+    headers: { 'user-agent': 'VietProfs/1.0 (https://github.com/dynaroars/vietprofs)' },
     redirect: 'follow',
     signal: AbortSignal.timeout(40_000),
   });

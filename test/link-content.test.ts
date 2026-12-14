@@ -38,6 +38,32 @@ test('unreadable responses are separated from suspected bad links', () => {
   assert.ok(inspectHtml('<h1>404</h1>').warning);
 });
 
+test('maintenance pages and expired domains are separate from missing profiles', () => {
+  for (const html of [
+    '<title>Service Outage | The University</title><h1>Outage</h1>',
+    '<title>CESP Maintenance</title><h1>Site du centre U1018 en maintenance</h1>',
+    '<h1><strong>Site temporarily unavailable</strong></h1>',
+    '<h1>Website under maintenance</h1>',
+  ]) {
+    assert.deepEqual(inspectHtml(html), { unverifiable: 'Temporary outage or maintenance' });
+    assert.deepEqual(inspectHtml(html, 'An Nguyen'), {
+      unverifiable: 'Temporary outage or maintenance',
+    });
+  }
+  for (const html of [
+    '<title>Squarespace - Website Expired</title>',
+    '<h1>This domain is for sale</h1>',
+  ])
+    assert.match(inspectHtml(html).warning ?? '', /expired or parked/);
+  for (const html of [
+    '<title>Service outage prediction</title><p>An Nguyen</p>',
+    '<h1>Infrastructure maintenance</h1><p>An Nguyen</p>',
+    '<p>An Nguyen</p><footer>Service outage | This domain is for sale</footer>',
+    '<template><h1>Service outage</h1></template><p>An Nguyen</p>',
+  ])
+    assert.deepEqual(inspectHtml(html, 'An Nguyen'), {});
+});
+
 test('profile-only mode separates failures and warnings, preserving unknowns in JSON', async (t) => {
   const { mkdtemp, mkdir, readFile, rm, writeFile } = await import('node:fs/promises');
   const { tmpdir } = await import('node:os');
@@ -47,16 +73,20 @@ test('profile-only mode separates failures and warnings, preserving unknowns in 
   t.after(() => rm(dir, { recursive: true, force: true }));
   const script = new URL('../scripts/check-links.ts', import.meta.url);
   await mkdir(join(dir, 'public'));
-  const rows = ['good', 'wrong', 'gone', 'challenge', 'error', 'pdf', 'directory'].map((key) => ({
-    id: key,
-    name: 'Minh Le',
-    profileUrl: `https://example.org/profile/${key}`,
-    websiteUrl: 'https://example.org/portfolio',
-  }));
+  const rows = ['good', 'wrong', 'gone', 'challenge', 'error', 'pdf', 'directory', 'headGone'].map(
+    (key) => ({
+      id: key,
+      name: 'Minh Le',
+      profileUrl: `https://example.org/profile/${key}`,
+      websiteUrl:
+        key === 'headGone' ? 'https://example.org/retry' : 'https://example.org/portfolio',
+    }),
+  );
   await writeFile(join(dir, 'public/data.json'), JSON.stringify(rows));
   const runner = `
     globalThis.fetch = async (url, options) => {
       if (url.endsWith('/portfolio')) return new Response(null, { status: options.method === 'HEAD' ? 200 : 410 });
+      if (url.endsWith('/retry')) return new Response(null, { status: options.method === 'HEAD' ? 410 : 200 });
       if (options.method !== 'GET') throw new Error('GET expected');
       const key = url.split('/').pop();
       const res = new Response(key === 'wrong' ? '<p>Engineering</p>' : key === 'challenge' ? '<title>Just a moment</title>' : '<p>Minh Le</p>', {
@@ -80,10 +110,10 @@ test('profile-only mode separates failures and warnings, preserving unknowns in 
   const json = await readFile(join(dir, 'findings.json'), 'utf8');
   const report = JSON.parse(json);
   const ids = (records: { id: string }[]) => records.map((r) => r.id);
-  assert.equal(report.checked, 14);
+  assert.equal(report.checked, 16);
   assert.deepEqual(ids(report.broken), ['gone']);
   assert.deepEqual(ids(report.warnings), ['wrong', 'directory']);
   assert.deepEqual(ids(report.unverifiable), ['challenge', 'error', 'pdf']);
   assert.doesNotMatch(json, /private/);
-  assert.match(run.stdout, /Reachable without warnings:\s+8/);
+  assert.match(run.stdout, /Reachable without warnings:\s+10/);
 });

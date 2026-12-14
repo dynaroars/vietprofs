@@ -67,8 +67,25 @@ test('French supervision requires a valid cue and distinct advisor names', () =>
     'quote identifies other training',
   );
   for (const label of ['Department Chair', 'Committee chair', 'Direction du programme']) {
-    const record = label + ' Ann Smith';
+    const record = `${label} Ann Smith`;
     assert.equal(checkAdvisorPassage(record, record, ['Ann Smith']), 'quote has no advisor cue');
+  }
+});
+
+test('German supervision accepts explicit wording and rejects other training', () => {
+  const quote = 'Die Dissertation wurde unter der Betreuung von Prof. Dr. F. Noé verfasst.';
+  assert.equal(checkAdvisorPassage(quote, quote, ['F. Noé']), null);
+  assert.equal(checkAdvisorPassage(quote, quote, ['Frank Noé']), 'advisor not in quote: Frank Noé');
+  const page = 'Promotion betreut von Ann Müller';
+  assert.equal(checkAdvisorPassage(page, page, ['Ann Müller']), null);
+  const office = 'Betreuung der Studierenden durch Ann Müller';
+  assert.equal(checkAdvisorPassage(office, office, ['Ann Müller']), 'quote has no advisor cue');
+  for (const degree of ['Masterarbeit', 'Bachelorarbeit', 'Diplomarbeit']) {
+    const line = `${degree} betreut durch Ann Müller`;
+    assert.equal(
+      checkAdvisorPassage(line, line, ['Ann Müller']),
+      'quote identifies other training',
+    );
   }
 });
 
@@ -179,4 +196,24 @@ test('advisor import rejects stale identity, duplicate results and inconsistent 
     assert.equal(await readFile(dataPath, 'utf8'), data);
     assert.equal(await readFile(logPath, 'utf8'), '{"people":{}}');
   }
+});
+
+test('English promoter labels require a doctoral repository record and names after the label', () => {
+  const quote = 'Author Thi Lan Le Promoter Robert Smith (UGent) and Zoë De Vos (UGent)';
+  const record = `${quote} Organization Biology Publication type PhD Thesis Publication status published`;
+  assert.equal(checkAdvisorPassage(record, quote, ['Robert Smith', 'Zoe De Vos']), null);
+  assert.equal(
+    checkAdvisorPassage(record, quote, ['Thi Lan Le']),
+    'advisor not in quote: Thi Lan Le',
+  );
+  assert.equal(checkAdvisorPassage(quote, quote, ['Robert Smith']), 'quote has no advisor cue');
+  const masters = record.replace('PhD', 'Master');
+  assert.equal(checkAdvisorPassage(masters, quote, ['Robert Smith']), 'quote has no advisor cue');
+  const title = 'Robert Smith studied gene promoter sequences';
+  assert.equal(
+    checkAdvisorPassage(`${title} ${record}`, title, ['Robert Smith']),
+    'quote has no advisor cue',
+  );
+  const mismatch = quote.replace('Robert Smith', 'Bob Jones');
+  assert.equal(checkAdvisorPassage(record, mismatch, ['Bob Jones']), 'quote not on page');
 });
