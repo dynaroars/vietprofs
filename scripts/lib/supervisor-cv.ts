@@ -62,6 +62,29 @@ function dated(body: string, institution: string): Row[] {
   return rows;
 }
 
+// Graduation dates and jobs also appear in the adjacent committee list.
+// Read co-advised rows only inside the main advisor's section.
+function placements(body: string): Row[] {
+  const parts = body.split(/^Committee Member for:$/m);
+  if (parts.length !== 2 || /:|^[A-Z ]{5,}$/m.test(parts[0]) || /\bcommittee\b/i.test(parts[0]))
+    return [];
+  const rows: Row[] = [];
+  const seen = new Set<string>();
+  for (const line of parts[0].split('\n')) {
+    const entry = /^(.+?) \(graduated /.exec(line);
+    if (!entry) continue;
+    const student = entry[1];
+    if (!fullName.test(student) || seen.has(fold(student))) return [];
+    seen.add(fold(student));
+    const joint = /^.+? \(graduated (\d{4}) [–-] co-advised with ([^()]+)\)(?=, .)/.exec(line);
+    if (!joint) continue;
+    const [text, year, second] = joint;
+    if (!fullName.test(second) || /\band\b/i.test(second)) return [];
+    rows.push({ text, student, year: Number(year), second });
+  }
+  return rows;
+}
+
 export function checkSupervisorCV({
   page,
   graduate,
@@ -85,7 +108,12 @@ export function checkSupervisorCV({
   const front = cv.slice(0, 400);
   const header =
     /^(?:(?:Vita [–-] |Curriculum Vitae\n+)([^\n]+)|([^\n]+)\nCurriculum Vitae)\n/i.exec(front);
-  const author = header?.[1] ?? header?.[2];
+  const placementHeader = /^([^\n]+)\nDepartment of [^\n]+\n[^\n]+\n([^\n]+)\n/.exec(front);
+  const placementCV =
+    placementHeader &&
+    fold(placementHeader[2]) === fold(institution) &&
+    /^ACADEMIC POSITIONS$/m.test(front);
+  const author = header?.[1] ?? header?.[2] ?? (placementCV && placementHeader[1]);
   if (
     !author ||
     !fullName.test(author) ||
@@ -103,15 +131,19 @@ export function checkSupervisorCV({
 
   const headings = [
     ...cv.matchAll(
-      /^(Supervision\nPh\.D\. Students|Ph\.D\. Dissertations Supervised|PhD Thesis Advis[eo]r)\n/gm,
+      /^(Supervision\nPh\.D\. Students|Ph\.D\. Dissertations Supervised|PhD Thesis Advis[eo]r|DOCTORAL DISSERTATION ADVISING\nMain Advisor for:)\n/gm,
     ),
   ];
   if (headings.length !== 1) return 'expected one explicit doctoral supervision section';
   const head = headings[0];
   const body = cv.slice(head.index + head[0].length);
-  const rows = head[1].startsWith('PhD Thesis')
-    ? dated(body, institution)
-    : numbered(body, head[1].endsWith('Supervised'));
+  const placement = head[1].startsWith('DOCTORAL');
+  if (!header && !placement) return 'expected a CV byline';
+  const rows = placement
+    ? placements(body)
+    : head[1].startsWith('PhD Thesis')
+      ? dated(body, institution)
+      : numbered(body, head[1].endsWith('Supervised'));
 
   // Allow omission of a roster middle initial, never a different full name.
   const name = fold(graduate.split(' - ')[0]);

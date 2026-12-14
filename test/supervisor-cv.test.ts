@@ -127,3 +127,39 @@ Tam Tran, Graduate School of Sciences, Example University, Japan, Oct. 2017–Se
     checkSupervisorCV({ ...line, page: page.replace('PhD Thesis Adviser', 'Postdocs Adviser') }),
   );
 });
+
+test('a joint doctoral placement ends before the employment and committee sections', () => {
+  const quote = 'Mai Le (graduated 2020 - co-advised with Jane Doe)';
+  const page = `Ann Smith
+Department of Economics
+School of Social Sciences
+Example University
+ACADEMIC POSITIONS
+DOCTORAL DISSERTATION ADVISING
+Main Advisor for:
+Hoa Tran (co-advising with Ann Cole)
+${quote}, Assistant Professor, Another
+University
+Committee Member for:
+Huy Pham (graduated 2020 - co-advised with Jane Doe), Professor, Other College`;
+  const row = { ...base, page, quote, advisors: ['Ann Smith', 'Jane Doe'] };
+  assert.equal(checkSupervisorCV(row), null);
+  for (const change of [
+    { graduate: 'Huy Pham', quote: quote.replace('Mai Le', 'Huy Pham') },
+    { year: 2019 },
+    { advisors: ['Ann Smith'] },
+    { advisors: ['Ann Smith', 'Ann Cole'] },
+    { advisors: ['Jane Doe', 'Ann Smith'] },
+    { quote: 'Mai Le (graduated 2020)' },
+    { page: page.replace('ACADEMIC POSITIONS', 'REFERENCES') },
+    { page: page.replace('Main Advisor for:', 'Committee Member for:') },
+    { page: page.replace('Example University', 'Elsewhere') },
+    { page: page.replace('Committee Member for:', '') },
+    { page: page.replace(quote, `Other students:\n${quote}`) },
+    { page: page.replace(quote, `${quote}, A\n${quote}`) },
+    { page: page.replace('Jane Doe)', 'Jane Doe and John Smith)') },
+    { page: page.replace(quote, `Mai Le (graduated 2019)\n${quote}`) },
+    { page: page.replace(quote, `Committee members\n${quote}`) },
+  ])
+    assert.ok(checkSupervisorCV({ ...row, ...change }));
+});

@@ -447,6 +447,9 @@ institution and no `phdAdvisors`, CS and STEM first, skipping ids checked recent
    Stop before the dissertation title and employment details.
    List the CV author first, then the co-advisor as printed.
    The checker recognizes numbered PhD lists and graduate school date ranges under a doctoral advising heading.
+   For joint placements under `DOCTORAL DISSERTATION ADVISING` and `Main Advisor for:`, quote the student name through the closing parenthesis of `(graduated YEAR - co-advised with NAME)`.
+   The student’s placement follows that field.
+   The checker stops at `Committee Member for:` and rejects a missing section boundary.
    The final year must match an independently recorded `phdYear`.
    Confirm the graduate using other biographical evidence, especially if the CV omits a middle initial.
    Committee service, lab membership and examiner lists do not establish supervision.
