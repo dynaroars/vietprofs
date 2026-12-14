@@ -25,6 +25,7 @@ import {
   completeAdvisorList,
 } from './lib/advisor-evidence.ts';
 import { checkDSpaceRecord } from './lib/dspace-advisors.ts';
+import { checkMinnesotaRegister } from './lib/minnesota-register.ts';
 import { stripHtml } from './lib/utils.ts';
 
 const LOG = 'maintenance/advisor-fill.json';
@@ -109,6 +110,19 @@ async function checkSource(
     throw new Error(`HTTP ${res.status}`);
   }
   const buf = Buffer.from(await res.arrayBuffer());
+  if ([url, res.url].some((u) => u && new URL(u).hostname === 'apps.grad.umn.edu')) {
+    if (Array.isArray(quote)) return 'a doctoral register requires a complete row';
+    return checkMinnesotaRegister({
+      url,
+      responseUrl: res.url,
+      html: buf.toString('utf8'),
+      graduate: entry.name,
+      institution: entry.phdInstitution,
+      year: entry.phdYear,
+      quote,
+      advisors,
+    });
+  }
   if (/^https:\/\/(?:www\.)?theses\.fr\/.*\.rdf/i.test(url)) {
     if (Array.isArray(quote)) return 'a thesis record requires the complete catalog passage';
     return checkThesesFrRecord({

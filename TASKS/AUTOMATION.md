@@ -461,6 +461,13 @@ institution and no `phdAdvisors`, CS and STEM first, skipping ids checked recent
    dissertation or another source with explicit doctoral roles. For separate CV references,
    `quote` can be an array of adjacent passages in order, each giving the full name and
    doctoral role. Omit intervening contact details.
+   The [University of Minnesota register](https://apps.grad.umn.edu/programs/doctoral_register.aspx)
+   gives conferral dates by program. For a program page ending in `doctoral_register.aspx?p=...`,
+   quote the entire row from the graduate's name to the thesis title, in order, with a space
+   between nonempty cells and between advisors. Use the program page as the source and list
+   every advisor in display order. Check the title against the graduate's research and compare
+   the dissertation cover for additional supervisors. A mismatched name or award year needs a
+   second source. Use the dissertation itself if the register is incomplete.
    For a French thesis, check the author, topic and school in the [national catalog](https://theses.fr/).
    Its [open dataset](https://www.data.gouv.fr/fr/datasets/theses-soutenues-en-france-depuis-1985/)
    can help locate a thesis number (NNT). Use `https://theses.fr/<NNT>.rdf` as a single-record
