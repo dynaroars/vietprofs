@@ -29,7 +29,12 @@ import {
   checkThesesFrRecord,
   completeAdvisorList,
 } from './lib/advisor-evidence.ts';
-import { checkCornellApproval, checkDSpaceRecord, checkEPFLRecord } from './lib/dspace-advisors.ts';
+import {
+  checkCornellApproval,
+  checkDSpaceRecord,
+  checkEPFLRecord,
+  checkHarvardDissertation,
+} from './lib/dspace-advisors.ts';
 import {
   checkIrvineAlumniRecord,
   checkUCRecord,
@@ -140,6 +145,25 @@ async function checkSource(
   titlePage?: string,
 ) {
   const { buf, res } = await download(url);
+  if ([url, res.url].some((u) => u && new URL(u).hostname === 'dash.harvard.edu')) {
+    if (Array.isArray(quote) || buf.subarray(0, 4).toString() !== '%PDF')
+      return 'verify the original Harvard dissertation PDF';
+    const page = execFileSync('pdftotext', ['-l', '5', '-', '-'], {
+      input: buf,
+      timeout: 30_000,
+      maxBuffer: 2 << 20,
+    }).toString();
+    return checkHarvardDissertation({
+      url,
+      responseUrl: res.url,
+      graduate: entry.name,
+      institution: entry.phdInstitution,
+      year: entry.phdYear,
+      page,
+      quote,
+      advisors,
+    });
+  }
   if ([url, res.url].some((u) => u && new URL(u).hostname === 'grads.soceco.uci.edu')) {
     return checkIrvineAlumniRecord({
       url,

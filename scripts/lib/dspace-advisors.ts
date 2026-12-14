@@ -492,6 +492,87 @@ function checkFields(
   return null;
 }
 
+// Some DASH items list the whole committee as dc.contributor.advisor.
+// Use only the signed-off dissertation's own abstract heading, following
+// the title and copyright pages. A DASH cover sheet can precede the title.
+export function checkHarvardDissertation({
+  url,
+  responseUrl,
+  graduate,
+  institution,
+  year,
+  page,
+  quote,
+  advisors,
+}: Omit<RecordInput, 'json' | 'cover'> & { year?: number; page: string }): string | null {
+  const bitstream = (u: string) =>
+    /^https:\/\/dash\.harvard\.edu\/(?:server\/api\/core\/)?bitstreams\/([\da-f]{8}-(?:[\da-f]{4}-){3}[\da-f]{12})\/(?:content|download)$/.exec(
+      u,
+    )?.[1];
+  const id = bitstream(url);
+  if (!id || bitstream(responseUrl) !== id || institution !== 'Harvard University' || !year)
+    return 'expected a dated Harvard DASH dissertation PDF';
+
+  const compact = (s: string) => s.normalize('NFC').replace(/\s+/g, ' ').trim();
+  const pages = page.split('\f', 5);
+  const titles = pages
+    .slice(0, 2)
+    .map(compact)
+    .map((text) =>
+      /^(.+?) A dissertation presented by (.{3,100}?) to The .+? for the degree of Doctor of Philosophy .+? Harvard University Cambridge, Massachusetts [A-Za-z]+ (?:\d{1,2}, )?(\d{4})$/i.exec(
+        text,
+      ),
+    );
+  const index = titles.findIndex(Boolean);
+  const title = titles[index];
+  if (!title || titles.filter(Boolean).length !== 1 || Number(title[3]) !== year)
+    return 'missing or ambiguous Harvard doctoral title page';
+  const author = fold(title[2]).split(' ');
+  const expected = fold(graduate.split(' - ')[0]).split(' ');
+  const middle = author.slice(1, -1);
+  if (
+    expected.length < 2 ||
+    expected[0] !== author[0] ||
+    expected.at(-1) !== author.at(-1) ||
+    expected
+      .slice(1, -1)
+      .some((part, i) => (part.length === 1 ? middle[i]?.[0] !== part : middle[i] !== part))
+  )
+    return 'different Harvard dissertation author';
+
+  const [role, student, heading] = (pages[index + 2] ?? '')
+    .trim()
+    .split(/\r?\n\s*\r?\n/)
+    .map(compact);
+  const names =
+    /^Dissertation Advisors?: (.+)$/.exec(role)?.[1] ?? /^(.+) Research Advisor$/.exec(role)?.[1];
+  const titleKey = (text: string) => fold(text).replaceAll(' ', '');
+  if (
+    !names ||
+    !titleKey(title[1]) ||
+    student?.replace(/^Author: /, '') !== title[2] ||
+    !heading ||
+    titleKey(heading.split(/ Abstract\b/)[0]) !== titleKey(title[1])
+  )
+    return 'expected the author and dissertation title beside the Harvard advisor heading';
+  // An embedded Type 3 font can extract č as £ inside a name. Require
+  // the reviewed spelling (including the caron) in both quote and list.
+  const printed = (s: string) => s.replace(/(?<=\p{L})£(?=\p{L})/gu, 'č');
+  const list = printed(names)
+    .split(/, (?:and )?| and /)
+    .map((s) => s.replace(/^(?:Professor|Dr\.) /, ''));
+  const plural = /^Dissertation Advisors:/.test(role);
+  if (
+    printed(role) !== compact(quote) ||
+    list.length !== advisors.length ||
+    new Set(list.map(fold)).size !== list.length ||
+    plural !== list.length > 1 ||
+    list.some((s, i) => !s.includes(' ') || s !== compact(advisors[i]))
+  )
+    return 'expected the complete Harvard advisor heading in printed order';
+  return null;
+}
+
 // Some older eCommons items omit the degree and chair from the catalog.
 // Match both the signed approval page and the immediately following PhD
 // title page. A mention in the body cannot supply the role or the degree.
