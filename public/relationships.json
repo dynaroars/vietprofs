@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-14T16:42:02.660Z",
+  "updatedAt": "2026-12-14T16:47:36.883Z",
   "relationships": [
     {
       "id": "rel-coauthor-vp-0015-vp-0018",
@@ -15970,6 +15970,548 @@
         }
       ],
       "verifiedAt": "2026-12-14T16:42:02.660Z",
+      "direct": false,
+      "notes": ""
+    },
+    {
+      "id": "rel-doctoral-advisor-vp-0927-vp-0929",
+      "type": "doctoral-advisor",
+      "sourceId": "vp-0927",
+      "targetId": "vp-0929",
+      "sources": [
+        "https://dspace.jaist.ac.jp/dspace/bitstream/10119/17790/2/paper.pdf",
+        "https://dspace.jaist.ac.jp/dspace/handle/10119/17790",
+        "https://fp.jaist.ac.jp/public/Default2.aspx?id=669&l=1",
+        "https://fp.jaist.ac.jp/public/Default2.aspx?id=766&l=1",
+        "https://dspace.jaist.ac.jp/dspace/bitstream/10119/17790/3/summary.pdf",
+        "https://www.jaist.ac.jp/ms/labs/vanho/index-e.html",
+        "https://fp.jaist.ac.jp/public/Default2.aspx?id=766&l=1&t=18"
+      ],
+      "evidence": "The JAIST thesis on soft whiskers names Ho Anh Van as supervisor of Nguyen Huu Nhan. The university degree record confirms the March 2022 doctorate. Ho’s lab and Nguyen’s JAIST publications identify the shared soft whisker research.",
+      "works": [],
+      "verifiedAt": "2026-12-14T16:47:36.883Z",
+      "direct": false,
+      "notes": ""
+    },
+    {
+      "id": "rel-doctoral-advisor-vp-0927-vp-3518",
+      "type": "doctoral-advisor",
+      "sourceId": "vp-0927",
+      "targetId": "vp-3518",
+      "sources": [
+        "https://dspace.jaist.ac.jp/dspace/bitstream/10119/19401/6/paper.pdf",
+        "https://dspace.jaist.ac.jp/dspace/handle/10119/19401",
+        "https://fp.jaist.ac.jp/public/Default2.aspx?id=669&l=1",
+        "https://engineering.unl.edu/ece/person/quan-luu/",
+        "https://dspace.jaist.ac.jp/dspace/bitstream/10119/19401/1/summary.pdf",
+        "https://www.jaist.ac.jp/ms/labs/vanho/index-e.html",
+        "https://fp.jaist.ac.jp/public/Default2.aspx?id=669&l=1&t=18",
+        "https://quan-luu.github.io/"
+      ],
+      "evidence": "Quan Khanh Luu’s JAIST dissertation names Van Anh Ho as supervisor. Nebraska confirms the 2024 doctorate. Ho directs the Soft Haptics Lab and lists the pair’s work on robot sensing.",
+      "works": [],
+      "verifiedAt": "2026-12-14T16:47:36.883Z",
+      "direct": false,
+      "notes": ""
+    },
+    {
+      "id": "rel-coauthor-vp-0927-vp-3518",
+      "type": "coauthor",
+      "sourceId": "vp-0927",
+      "targetId": "vp-3518",
+      "sources": [
+        "https://www.jaist.ac.jp/ms/labs/vanho/index-e.html",
+        "https://fp.jaist.ac.jp/public/Default2.aspx?id=669&l=1&t=18",
+        "https://www.jaist.ac.jp/ms/labs/vanho/publications-e.html",
+        "https://engineering.unl.edu/ece/person/quan-luu/",
+        "https://quan-luu.github.io/",
+        "https://dspace.jaist.ac.jp/dspace/bitstream/10119/19401/6/paper.pdf",
+        "https://api.crossref.org/works/10.1109/tro.2023.3245983",
+        "https://api.crossref.org/works/10.1109/ieeeconf49454.2021.9382645",
+        "https://api.crossref.org/works/10.1109/humanoids58906.2024.10769816",
+        "https://api.crossref.org/works/10.1109/iros58592.2024.10802077",
+        "https://api.crossref.org/works/10.1109/iros45743.2020.9341095",
+        "https://api.crossref.org/works/10.1109/sii58957.2024.10417383",
+        "https://api.crossref.org/works/10.1109/robosoft55895.2023.10122059",
+        "https://api.crossref.org/works/10.1007/978-3-032-33871-6_26",
+        "https://api.crossref.org/works/10.1109/tro.2026.3706568",
+        "https://api.crossref.org/works/10.1109/access.2025.3572243",
+        "https://api.crossref.org/works/10.1109/tro.2025.3593087",
+        "https://api.crossref.org/works/10.1007/978-3-031-07481-3_11",
+        "https://api.crossref.org/works/10.1109/lra.2025.3566583",
+        "https://api.crossref.org/works/10.1109/lra.2025.3592072",
+        "https://api.crossref.org/works/10.1007/978-3-032-33874-7_11",
+        "https://api.crossref.org/works/10.1109/tro.2022.3198494",
+        "https://api.crossref.org/works/10.1109/sii58957.2024.10417344"
+      ],
+      "evidence": "The shared titles appear in Ho’s Soft Haptics Lab, JAIST and Nebraska bibliographies or Luu’s dissertation. Publisher identifiers on the rotating slip detection paper match both ORCIDs on the robot arm simulation article. The two 2024 integration reports have distinct titles, bylines and DOIs.",
+      "works": [
+        {
+          "identifier": "doi:10.1007/978-3-032-33871-6_26",
+          "title": "Detecting Incipient Slip in Rotating Objects via Interframe Marker Distance Averaging in a Soft Vision-Based Tactile Sensor",
+          "date": "2026-09-02",
+          "url": "https://doi.org/10.1007/978-3-032-33871-6_26"
+        },
+        {
+          "identifier": "doi:10.1007/978-3-032-33874-7_11",
+          "title": "A Comparative Study of Human Activity Recognition: Motion, Tactile, and Multi-modal Approaches",
+          "date": "2026-09-02",
+          "url": "https://doi.org/10.1007/978-3-032-33874-7_11"
+        },
+        {
+          "identifier": "doi:10.1109/tro.2026.3706568",
+          "title": "EleTac: Elephant Trunk Tip-Inspired Soft Gripper With Vision-Based Tactile Sensing and Proprioception",
+          "date": "2026",
+          "url": "https://doi.org/10.1109/tro.2026.3706568"
+        },
+        {
+          "identifier": "doi:10.1109/lra.2025.3592072",
+          "title": "A Distributed Multi-Modal Sensing Approach for Human Activity Recognition in Real-Time Human-Robot Collaboration",
+          "date": "2025-10",
+          "url": "https://doi.org/10.1109/lra.2025.3592072"
+        },
+        {
+          "identifier": "doi:10.1109/lra.2025.3566583",
+          "title": "Vi2TaP: A Cross-Polarization Based Mechanism for Perception Transition in Tactile-Proximity Sensing With Applications to Soft Grippers",
+          "date": "2025-06",
+          "url": "https://doi.org/10.1109/lra.2025.3566583"
+        },
+        {
+          "identifier": "doi:10.1109/access.2025.3572243",
+          "title": "Collision Detection and Reaction for Quadrotors Using Encoder-Integrated Tombo Propellers",
+          "date": "2025",
+          "url": "https://doi.org/10.1109/access.2025.3572243"
+        },
+        {
+          "identifier": "doi:10.1109/tro.2025.3593087",
+          "title": "Vision-Based Proximity and Tactile Sensing for Robot Arms: Design, Perception, and Control",
+          "date": "2025",
+          "url": "https://doi.org/10.1109/tro.2025.3593087"
+        },
+        {
+          "identifier": "doi:10.1109/humanoids58906.2024.10769816",
+          "title": "Shape-Changing Soft Robotic Skin with Vision-based Tactile Sensing for Human-Robot Interaction",
+          "date": "2024-11-22",
+          "url": "https://doi.org/10.1109/humanoids58906.2024.10769816"
+        },
+        {
+          "identifier": "doi:10.1109/iros58592.2024.10802077",
+          "title": "TacLink-Integrated Robot Arm toward Safe Human-Robot Interaction",
+          "date": "2024-10-14",
+          "url": "https://doi.org/10.1109/iros58592.2024.10802077"
+        },
+        {
+          "identifier": "doi:10.1109/sii58957.2024.10417383",
+          "title": "Integration of Soft Tactile Sensing Skin with Controllable Thermal Display toward Pleasant Human-Robot Interaction",
+          "date": "2024-01-08",
+          "url": "https://doi.org/10.1109/sii58957.2024.10417383"
+        },
+        {
+          "identifier": "doi:10.1109/sii58957.2024.10417344",
+          "title": "Integration of Web of Tactile Things for Soft Vision-Based Tactile Sensor Toward Immersive Human-Robot Interaction",
+          "date": "2024-01-08",
+          "url": "https://doi.org/10.1109/sii58957.2024.10417344"
+        },
+        {
+          "identifier": "doi:10.1109/tro.2023.3245983",
+          "title": "Simulation, Learning, and Application of Vision-Based Tactile Sensing at Large Scale",
+          "date": "2023-06",
+          "url": "https://doi.org/10.1109/tro.2023.3245983"
+        },
+        {
+          "identifier": "doi:10.1109/robosoft55895.2023.10122059",
+          "title": "Soft Robotic Link with Controllable Transparency for Vision-based Tactile and Proximity Sensing",
+          "date": "2023-04-03",
+          "url": "https://doi.org/10.1109/robosoft55895.2023.10122059"
+        },
+        {
+          "identifier": "doi:10.1109/tro.2022.3198494",
+          "title": "TomboPropeller: Bioinspired Deformable Structure Toward Collision-Accommodated Control for Drones",
+          "date": "2023-02",
+          "url": "https://doi.org/10.1109/tro.2022.3198494"
+        },
+        {
+          "identifier": "doi:10.1007/978-3-031-07481-3_11",
+          "title": "Web of Tactile Things: Towards an Open and Standardized Platform for Tactile Things via the W3C Web of Things",
+          "date": "2022",
+          "url": "https://doi.org/10.1007/978-3-031-07481-3_11"
+        },
+        {
+          "identifier": "doi:10.1109/ieeeconf49454.2021.9382645",
+          "title": "A 3-Dimensional Printing System Using an Industrial Robotic Arm",
+          "date": "2021-01-11",
+          "url": "https://doi.org/10.1109/ieeeconf49454.2021.9382645"
+        },
+        {
+          "identifier": "doi:10.1109/iros45743.2020.9341095",
+          "title": "Wet Adhesion of Micro-patterned Interfaces for Stable Grasping of Deformable Objects",
+          "date": "2020-10-24",
+          "url": "https://doi.org/10.1109/iros45743.2020.9341095"
+        }
+      ],
+      "verifiedAt": "2026-12-14T16:47:36.883Z",
+      "direct": false,
+      "notes": ""
+    },
+    {
+      "id": "rel-coauthor-vp-0927-vp-0929",
+      "type": "coauthor",
+      "sourceId": "vp-0927",
+      "targetId": "vp-0929",
+      "sources": [
+        "https://www.jaist.ac.jp/ms/labs/vanho/index-e.html",
+        "https://fp.jaist.ac.jp/public/Default2.aspx?id=669&l=1&t=18",
+        "https://www.jaist.ac.jp/ms/labs/vanho/publications-e.html",
+        "https://fp.jaist.ac.jp/public/Default2.aspx?id=766&l=1",
+        "https://fp.jaist.ac.jp/public/Default2.aspx?id=766&l=1&t=18",
+        "https://dspace.jaist.ac.jp/dspace/bitstream/10119/17790/2/paper.pdf",
+        "https://dspace.jaist.ac.jp/dspace/bitstream/10119/19401/6/paper.pdf",
+        "https://api.crossref.org/works/10.1109/tro.2023.3245983",
+        "https://api.crossref.org/works/10.1109/robosoft55895.2023.10122059",
+        "https://api.crossref.org/works/10.1007/978-3-032-33871-6_26",
+        "https://api.crossref.org/works/10.1109/tro.2025.3593087",
+        "https://api.crossref.org/works/10.1007/978-3-031-07481-3_11",
+        "https://api.crossref.org/works/10.1109/lra.2025.3566583",
+        "https://api.crossref.org/works/10.1109/sii58957.2024.10417344",
+        "https://api.crossref.org/works/10.1089/soro.2020.0056",
+        "https://api.crossref.org/works/10.1109/lra.2021.3064460",
+        "https://api.crossref.org/works/10.1109/lra.2023.3264731",
+        "https://api.crossref.org/works/10.1109/ur61395.2024.10597502",
+        "https://api.crossref.org/works/10.1177/02783649241272120",
+        "https://api.crossref.org/works/10.1109/sii58957.2024.10417442",
+        "https://api.crossref.org/works/10.1109/access.2022.3208883",
+        "https://api.crossref.org/works/10.1109/robosoft63089.2025.11020894",
+        "https://api.crossref.org/works/10.1109/icra57385.2026.11697027",
+        "https://api.crossref.org/works/10.1109/biorob49111.2020.9224314",
+        "https://api.crossref.org/works/10.1109/robosoft63089.2025.11020891",
+        "https://api.crossref.org/works/10.1109/tmech.2023.3301022",
+        "https://api.crossref.org/works/10.1109/robosoft63089.2025.11020931",
+        "https://api.crossref.org/works/10.1109/robosoft67810.2026.11522877",
+        "https://api.crossref.org/works/10.1109/sii52469.2022.9708786",
+        "https://api.crossref.org/works/10.1109/sii58957.2024.10417390"
+      ],
+      "evidence": "The JAIST faculty and Soft Haptics Lab lists link both authors to soft whiskers and vision-based sensing. The gripper and co-design papers list JAIST for both. The slip detection chapter repeats the two ORCIDs on the robot arm simulation article. Luu lists the controllable stiffness paper with both names.",
+      "works": [
+        {
+          "identifier": "doi:10.1007/978-3-032-33871-6_26",
+          "title": "Detecting Incipient Slip in Rotating Objects via Interframe Marker Distance Averaging in a Soft Vision-Based Tactile Sensor",
+          "date": "2026-09-02",
+          "url": "https://doi.org/10.1007/978-3-032-33871-6_26"
+        },
+        {
+          "identifier": "doi:10.1109/icra57385.2026.11697027",
+          "title": "Co-Design and Morphology-Guided Feedback Control: An Approach for Soft Robots",
+          "date": "2026-06",
+          "url": "https://doi.org/10.1109/icra57385.2026.11697027"
+        },
+        {
+          "identifier": "doi:10.1109/robosoft67810.2026.11522877",
+          "title": "Artichoke-Inspired Gripper with Changeable Morphology for Adaptive and Delicate Handling",
+          "date": "2026-04-07",
+          "url": "https://doi.org/10.1109/robosoft67810.2026.11522877"
+        },
+        {
+          "identifier": "doi:10.1109/lra.2025.3566583",
+          "title": "Vi2TaP: A Cross-Polarization Based Mechanism for Perception Transition in Tactile-Proximity Sensing With Applications to Soft Grippers",
+          "date": "2025-06",
+          "url": "https://doi.org/10.1109/lra.2025.3566583"
+        },
+        {
+          "identifier": "doi:10.1109/robosoft63089.2025.11020894",
+          "title": "Development of a Suction-type Soft Robotic Gripper with Variable Diameter for Increasing the Versatility",
+          "date": "2025-04-22",
+          "url": "https://doi.org/10.1109/robosoft63089.2025.11020894"
+        },
+        {
+          "identifier": "doi:10.1109/robosoft63089.2025.11020891",
+          "title": "VBAMS: Vision-Based Sensing for Estimating and Controlling Shrinkage Ratios in McKibben Artificial Muscles",
+          "date": "2025-04-22",
+          "url": "https://doi.org/10.1109/robosoft63089.2025.11020891"
+        },
+        {
+          "identifier": "doi:10.1109/robosoft63089.2025.11020931",
+          "title": "A Sustainable Development Framework for Soft Pneumatic Actuators that are: Biodegradable, Self-healable and Re-programmable",
+          "date": "2025-04-22",
+          "url": "https://doi.org/10.1109/robosoft63089.2025.11020931"
+        },
+        {
+          "identifier": "doi:10.1109/tro.2025.3593087",
+          "title": "Vision-Based Proximity and Tactile Sensing for Robot Arms: Design, Perception, and Control",
+          "date": "2025",
+          "url": "https://doi.org/10.1109/tro.2025.3593087"
+        },
+        {
+          "identifier": "doi:10.1177/02783649241272120",
+          "title": "Soft yet secure : Exploring membrane buckling for achieving a versatile grasp with a rotation-driven squeezing gripper",
+          "date": "2024-09-23",
+          "url": "https://doi.org/10.1177/02783649241272120"
+        },
+        {
+          "identifier": "doi:10.1109/ur61395.2024.10597502",
+          "title": "Konjac Glucomannan-based Soft Sensorized Phantom Simulator for Detection of Cutting Action",
+          "date": "2024-06-24",
+          "url": "https://doi.org/10.1109/ur61395.2024.10597502"
+        },
+        {
+          "identifier": "doi:10.1109/tmech.2023.3301022",
+          "title": "ViART: Vision-Based Soft Tactile Sensing for Autonomous Robotic Vehicles",
+          "date": "2024-04",
+          "url": "https://doi.org/10.1109/tmech.2023.3301022"
+        },
+        {
+          "identifier": "doi:10.1109/sii58957.2024.10417344",
+          "title": "Integration of Web of Tactile Things for Soft Vision-Based Tactile Sensor Toward Immersive Human-Robot Interaction",
+          "date": "2024-01-08",
+          "url": "https://doi.org/10.1109/sii58957.2024.10417344"
+        },
+        {
+          "identifier": "doi:10.1109/sii58957.2024.10417442",
+          "title": "A Preliminary Study of a Soft Artificial Pump Based on ROBIN - Rotation-Based Buckling Instability Analysis",
+          "date": "2024-01-08",
+          "url": "https://doi.org/10.1109/sii58957.2024.10417442"
+        },
+        {
+          "identifier": "doi:10.1109/sii58957.2024.10417390",
+          "title": "Distributed Cascade Force Control of Soft-Tactile-Based Multi-robot System for Object Transportation",
+          "date": "2024-01-08",
+          "url": "https://doi.org/10.1109/sii58957.2024.10417390"
+        },
+        {
+          "identifier": "doi:10.1109/tro.2023.3245983",
+          "title": "Simulation, Learning, and Application of Vision-Based Tactile Sensing at Large Scale",
+          "date": "2023-06",
+          "url": "https://doi.org/10.1109/tro.2023.3245983"
+        },
+        {
+          "identifier": "doi:10.1109/lra.2023.3264731",
+          "title": "Morphology-Changeable Soft Pads Facilitate Locomotion in Wet Conditions",
+          "date": "2023-05",
+          "url": "https://doi.org/10.1109/lra.2023.3264731"
+        },
+        {
+          "identifier": "doi:10.1109/robosoft55895.2023.10122059",
+          "title": "Soft Robotic Link with Controllable Transparency for Vision-based Tactile and Proximity Sensing",
+          "date": "2023-04-03",
+          "url": "https://doi.org/10.1109/robosoft55895.2023.10122059"
+        },
+        {
+          "identifier": "doi:10.1089/soro.2020.0056",
+          "title": "Mechanics and Morphological Compensation Strategy for Trimmed Soft Whisker Sensor",
+          "date": "2022-02-01",
+          "url": "https://doi.org/10.1089/soro.2020.0056"
+        },
+        {
+          "identifier": "doi:10.1109/sii52469.2022.9708786",
+          "title": "Vision-based Sensory System for UAVs: Fabrication, Calibration, and Measurement",
+          "date": "2022-01-09",
+          "url": "https://doi.org/10.1109/sii52469.2022.9708786"
+        },
+        {
+          "identifier": "doi:10.1007/978-3-031-07481-3_11",
+          "title": "Web of Tactile Things: Towards an Open and Standardized Platform for Tactile Things via the W3C Web of Things",
+          "date": "2022",
+          "url": "https://doi.org/10.1007/978-3-031-07481-3_11"
+        },
+        {
+          "identifier": "doi:10.1109/access.2022.3208883",
+          "title": "Tactile Resilience of Sensory Whisker by Adaptive Morphology",
+          "date": "2022",
+          "url": "https://doi.org/10.1109/access.2022.3208883"
+        },
+        {
+          "identifier": "doi:10.1109/lra.2021.3064460",
+          "title": "Tactile Compensation for Artificial Whiskered Sensor System Under Critical Change in Morphology",
+          "date": "2021-04",
+          "url": "https://doi.org/10.1109/lra.2021.3064460"
+        },
+        {
+          "identifier": "doi:10.1109/biorob49111.2020.9224314",
+          "title": "Contact Distance Estimation by a Soft Active Whisker Sensor Based on Morphological Computation",
+          "date": "2020-11",
+          "url": "https://doi.org/10.1109/biorob49111.2020.9224314"
+        }
+      ],
+      "verifiedAt": "2026-12-14T16:47:36.883Z",
+      "direct": false,
+      "notes": ""
+    },
+    {
+      "id": "rel-coauthor-vp-0929-vp-3518",
+      "type": "coauthor",
+      "sourceId": "vp-0929",
+      "targetId": "vp-3518",
+      "sources": [
+        "https://engineering.unl.edu/ece/person/quan-luu/",
+        "https://quan-luu.github.io/",
+        "https://dspace.jaist.ac.jp/dspace/bitstream/10119/19401/6/paper.pdf",
+        "https://fp.jaist.ac.jp/public/Default2.aspx?id=766&l=1",
+        "https://fp.jaist.ac.jp/public/Default2.aspx?id=766&l=1&t=18",
+        "https://dspace.jaist.ac.jp/dspace/bitstream/10119/17790/2/paper.pdf",
+        "https://api.crossref.org/works/10.1109/tro.2023.3245983",
+        "https://api.crossref.org/works/10.1109/robosoft55895.2023.10122059",
+        "https://api.crossref.org/works/10.1007/978-3-032-33871-6_26",
+        "https://api.crossref.org/works/10.1109/tro.2025.3593087",
+        "https://api.crossref.org/works/10.1007/978-3-031-07481-3_11",
+        "https://api.crossref.org/works/10.1109/lra.2025.3566583",
+        "https://api.crossref.org/works/10.1109/sii58957.2024.10417344"
+      ],
+      "evidence": "The faculty publications and Luu’s dissertation corroborate joint work on robot arms and sensing. The slip detection, Vi2TaP, proximity, web and simulation records share both ORCIDs. The other two conference papers list both full names alongside their JAIST supervisor.",
+      "works": [
+        {
+          "identifier": "doi:10.1007/978-3-032-33871-6_26",
+          "title": "Detecting Incipient Slip in Rotating Objects via Interframe Marker Distance Averaging in a Soft Vision-Based Tactile Sensor",
+          "date": "2026-09-02",
+          "url": "https://doi.org/10.1007/978-3-032-33871-6_26"
+        },
+        {
+          "identifier": "doi:10.1109/lra.2025.3566583",
+          "title": "Vi2TaP: A Cross-Polarization Based Mechanism for Perception Transition in Tactile-Proximity Sensing With Applications to Soft Grippers",
+          "date": "2025-06",
+          "url": "https://doi.org/10.1109/lra.2025.3566583"
+        },
+        {
+          "identifier": "doi:10.1109/tro.2025.3593087",
+          "title": "Vision-Based Proximity and Tactile Sensing for Robot Arms: Design, Perception, and Control",
+          "date": "2025",
+          "url": "https://doi.org/10.1109/tro.2025.3593087"
+        },
+        {
+          "identifier": "doi:10.1109/sii58957.2024.10417344",
+          "title": "Integration of Web of Tactile Things for Soft Vision-Based Tactile Sensor Toward Immersive Human-Robot Interaction",
+          "date": "2024-01-08",
+          "url": "https://doi.org/10.1109/sii58957.2024.10417344"
+        },
+        {
+          "identifier": "doi:10.1109/tro.2023.3245983",
+          "title": "Simulation, Learning, and Application of Vision-Based Tactile Sensing at Large Scale",
+          "date": "2023-06",
+          "url": "https://doi.org/10.1109/tro.2023.3245983"
+        },
+        {
+          "identifier": "doi:10.1109/robosoft55895.2023.10122059",
+          "title": "Soft Robotic Link with Controllable Transparency for Vision-based Tactile and Proximity Sensing",
+          "date": "2023-04-03",
+          "url": "https://doi.org/10.1109/robosoft55895.2023.10122059"
+        },
+        {
+          "identifier": "doi:10.1007/978-3-031-07481-3_11",
+          "title": "Web of Tactile Things: Towards an Open and Standardized Platform for Tactile Things via the W3C Web of Things",
+          "date": "2022",
+          "url": "https://doi.org/10.1007/978-3-031-07481-3_11"
+        }
+      ],
+      "verifiedAt": "2026-12-14T16:47:36.883Z",
+      "direct": false,
+      "notes": ""
+    },
+    {
+      "id": "rel-coauthor-vp-0930-vp-1794",
+      "type": "coauthor",
+      "sourceId": "vp-0930",
+      "targetId": "vp-1794",
+      "sources": [
+        "https://canhminhdo.github.io/publications/",
+        "https://duongtd23.github.io/publications/",
+        "https://fp.jaist.ac.jp/public/Default2.aspx?id=794&l=1&t=18",
+        "https://www.jaist.ac.jp/english/laboratory/cs/canhdo.html",
+        "https://api.crossref.org/works/10.7717/peerj-cs.1556",
+        "https://api.crossref.org/works/10.7717/peerj-cs.3995",
+        "https://api.crossref.org/works/10.1145/3756907.3756911"
+      ],
+      "evidence": "Tran and Do list these three works in their publication lists. Publisher records place both at JAIST on the TLS and folding papers. The ORCIDs on the folding paper match the OpenPGP article. The earlier conference treatment of OpenPGP is excluded.",
+      "works": [
+        {
+          "identifier": "doi:10.7717/peerj-cs.3995",
+          "title": "Formal specification and security verification of post-quantum OpenPGP in CafeOBJ",
+          "date": "2026-07-22",
+          "url": "https://doi.org/10.7717/peerj-cs.3995"
+        },
+        {
+          "identifier": "doi:10.1145/3756907.3756911",
+          "title": "Folding Narrowing for the Analysis of Mutual Exclusion Protocols",
+          "date": "2025-09-10",
+          "url": "https://doi.org/10.1145/3756907.3756911"
+        },
+        {
+          "identifier": "doi:10.7717/peerj-cs.1556",
+          "title": "Hybrid post-quantum Transport Layer Security formal analysis in Maude-NPA and its parallel version",
+          "date": "2023-09-22",
+          "url": "https://doi.org/10.7717/peerj-cs.1556"
+        }
+      ],
+      "verifiedAt": "2026-12-14T16:47:36.883Z",
+      "direct": false,
+      "notes": ""
+    },
+    {
+      "id": "rel-coauthor-vp-0533-vp-1943",
+      "type": "coauthor",
+      "sourceId": "vp-0533",
+      "targetId": "vp-1943",
+      "sources": [
+        "https://www.bic.kyoto-u.ac.jp/pathway/canhhao/CHNGUYEN_CV.pdf",
+        "https://www.bic.kyoto-u.ac.jp/pathway/canhhao/index.html",
+        "https://www.jaist.ac.jp/~bao/",
+        "https://api.crossref.org/works/10.1007/11564126_65",
+        "https://api.crossref.org/works/10.1016/j.patcog.2008.04.005",
+        "https://api.crossref.org/works/10.1109/rivf.2008.4586335",
+        "https://api.crossref.org/works/10.1007/s00354-007-0016-6",
+        "https://dspace.jaist.ac.jp/dspace/bitstream/10119/7848/1/A10115.pdf",
+        "https://www.jaist.ac.jp/~bao/papers/PR2008.pdf",
+        "https://api.crossref.org/works/10.1093/ietisy/e90-d.10.1574"
+      ],
+      "evidence": "Nguyen’s Kyoto CV lists four titles with T. B. Ho. The 2008 kernel work includes biographies for both authors, and the computational biology paper lists both in JAIST’s School of Knowledge Science. The JAIST repository identifies the two abbreviated authors on the medical data mining article by full name.",
+      "works": [
+        {
+          "identifier": "doi:10.1016/j.patcog.2008.04.005",
+          "title": "An efficient kernel matrix evaluation measure",
+          "date": "2008-11",
+          "url": "https://doi.org/10.1016/j.patcog.2008.04.005"
+        },
+        {
+          "identifier": "doi:10.1109/rivf.2008.4586335",
+          "title": "Simple but effective methods for combining kernels in computational biology",
+          "date": "2008-07",
+          "url": "https://doi.org/10.1109/rivf.2008.4586335"
+        },
+        {
+          "identifier": "doi:10.1093/ietisy/e90-d.10.1574",
+          "title": "Integration of Learning Methods, Medical Literature and Expert Inspection in Medical Data Mining",
+          "date": "2007-10-01",
+          "url": "https://doi.org/10.1093/ietisy/e90-d.10.1574"
+        },
+        {
+          "identifier": "doi:10.1007/s00354-007-0016-6",
+          "title": "Exploiting Temporal Relations in Mining Hepatitis Data",
+          "date": "2007-05",
+          "url": "https://doi.org/10.1007/s00354-007-0016-6"
+        },
+        {
+          "identifier": "doi:10.1007/11564126_65",
+          "title": "An Imbalanced Data Rule Learner",
+          "date": "2005",
+          "url": "https://doi.org/10.1007/11564126_65"
+        }
+      ],
+      "verifiedAt": "2026-12-14T16:47:36.883Z",
+      "direct": false,
+      "notes": ""
+    },
+    {
+      "id": "rel-masters-advisor-vp-0533-vp-1943",
+      "type": "masters-advisor",
+      "sourceId": "vp-0533",
+      "targetId": "vp-1943",
+      "sources": [
+        "https://dspace.jaist.ac.jp/dspace/bitstream/10119/577/2/2816paper.pdf",
+        "https://dspace.jaist.ac.jp/dspace/handle/10119/577",
+        "https://www.bic.kyoto-u.ac.jp/pathway/canhhao/CHNGUYEN_CV.pdf",
+        "https://www.jaist.ac.jp/~bao/papers/PR2008.pdf",
+        "https://www.jaist.ac.jp/~bao/"
+      ],
+      "evidence": "The March 2006 JAIST master’s thesis names Professor Tu Bao Ho as supervisor. It uses Hao Canh Nguyen and lists the same imbalanced data paper as Canh Hao Nguyen’s Kyoto CV. His CV dates the JAIST master’s to March 2006 and distinguishes it from his 2009 doctorate.",
+      "works": [],
+      "verifiedAt": "2026-12-14T16:47:36.883Z",
       "direct": false,
       "notes": ""
     }
