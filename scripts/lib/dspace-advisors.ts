@@ -4,7 +4,9 @@ import { nameTokens, namesMatch } from '../../src/identity.ts';
 import { stripDiacritics } from '../../src/utils.ts';
 import { isMinnesotaTwinCities } from './minnesota-register.ts';
 
+const cambridge = 'api.repository.cam.ac.uk';
 const institutions = new Map([
+  [cambridge, 'University of Cambridge'],
   ['conservancy.umn.edu', 'University of Minnesota'],
   ['dr.lib.iastate.edu', 'Iowa State University'],
   ['openresearch-repository.anu.edu.au', 'Australian National University'],
@@ -98,6 +100,18 @@ function doctoralItem(host: string, metadata: Record<string, unknown>) {
     );
   }
   if (kind[0] !== 'Thesis') return false;
+  if (host === cambridge) {
+    const field = (key: string) => {
+      const vs = values(metadata, key);
+      return vs?.length === 1 ? vs[0] : undefined;
+    };
+    return (
+      field('dc.publisher.institution') === institutions.get(host) &&
+      field('dc.type.qualificationlevel') === 'Doctoral' &&
+      field('dc.type.qualificationname') === 'Doctor of Philosophy (PhD)' &&
+      /^(?:PhD|Doctor) in .+/.test(field('dc.type.qualificationtitle') ?? '')
+    );
+  }
   if (host === 'digital.lib.washington.edu') {
     const desc = values(metadata, 'dc.description');
     return (
@@ -227,7 +241,9 @@ export function checkDSpaceRecord({
   const author = nameTokens(authors[0] ?? creators[0]);
   if (author.length < 2 || !namesMatch(nameTokens(graduate), author))
     return 'thesis author does not match roster name';
-  const keys = advisorKeys.filter((key) => key in metadata);
+  const keys = [...advisorKeys, 'cam.supervisor'].filter((key) => key in metadata);
+  if ((match[1] === cambridge) !== keys.includes('cam.supervisor'))
+    return 'wrong campus supervisor field';
   const minnesota = match[1] === 'conservancy.umn.edu';
   if (keys.length !== (minnesota ? 0 : 1)) return 'missing or ambiguous thesis advisor field';
   // A numbered or secondary supervisor field must not silently disappear.
@@ -235,7 +251,8 @@ export function checkDSpaceRecord({
   if (
     Object.keys(metadata).some(
       (key) =>
-        /\.contributor\..*(?:supervisor|advis[eo]r)/i.test(key) &&
+        /(?:\.contributor\.|^cam\.).*(?:supervisor|advis[eo]r)/i.test(key) &&
+        !(match[1] === cambridge && key === 'cam.supervisor.orcid') &&
         key !== keys[0] &&
         key !== 'dc.contributor.supervisoremail',
     )
@@ -249,6 +266,19 @@ export function checkDSpaceRecord({
     return 'verify the Minnesota doctoral clause and corresponding title page';
   if (!fields?.length || fields.length !== advisors.length)
     return 'missing or incomplete thesis advisor list';
+  // A separate Cambridge identifier field sometimes repeats a subset of
+  // the supervisors. It must never introduce a name omitted from the list.
+  if (match[1] === cambridge) {
+    const identifiers = values(metadata, 'cam.supervisor.orcid');
+    if (
+      !identifiers ||
+      identifiers.some((value) => {
+        const name = /^(.+) \[(?:\d{4}-){3}\d{3}[\dX]\]$/.exec(value)?.[1];
+        return !name || !fields.includes(name);
+      })
+    )
+      return 'unmatched Cambridge supervisor identifier';
+  }
   // Some Iowa State records put the whole program of study committee under
   // dc.contributor.advisor. The title page identifies the major professors.
   if (match[1] === 'dr.lib.iastate.edu' && fields.length > 1)
