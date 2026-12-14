@@ -85,3 +85,52 @@ test('sampling is independent of ordering, uses each person once and ignores edi
   assert.throws(() => compareCoverage([row('')], []), /unique roster IDs/);
   assert.throws(() => compareCoverage([], [row('a'), row('a')]), /unique roster IDs/);
 });
+
+test('full queues keep their baseline membership even when a link or degree disappears', () => {
+  const websiteUrl = 'https://lab.example.org';
+  const before = [
+    row('a', { websiteUrl }),
+    row('b', { websiteUrl }),
+    row('c', {
+      websiteUrl,
+      track: 'Deceased',
+      institutionType: 'Corporate research lab',
+      confirmed: false,
+    }),
+    row('d'),
+    row('e', { websiteUrl, phdYear: undefined }),
+  ];
+  const after = [
+    row('a', { phdYear: undefined }),
+    row('b', { phdAdvisors: ['Advisor'] }),
+    row('d', { websiteUrl }),
+  ];
+  const { queues, industryLinkedIn } = compareCoverage(before, after);
+  const group = queues.missingAdvisorsWithWebsiteAndPhd;
+  assert.equal(group.count, 3);
+  assert.deepEqual(group.absent, ['c']);
+  assert.deepEqual(group.advisorListAdded, ['b']);
+  assert.equal(queues.unconfirmedIndustry.count, 1);
+  assert.deepEqual(queues.unconfirmedIndustry.confirmationFlagCleared, []);
+  assert.equal(industryLinkedIn.available, 0);
+});
+
+test('only numeric paging parameters count, including zero and repeated query keys', () => {
+  const urls = [
+    '?page=0',
+    '?dept=3&offset=11',
+    '?page=x&Page=4',
+    '?id=17',
+    '?homepage=1',
+    '?page=alex',
+    '?url=https%3A%2F%2Fexample.org%3Fpage%3D4',
+    '#?page=2',
+  ];
+  const before = urls.map((url, id) =>
+    row(String(id), { profileUrl: `https://example.edu/${url}` }),
+  );
+  const after = [row('0'), ...before.slice(1)];
+  const { paginatedProfile } = compareCoverage(before, after).queues;
+  assert.equal(paginatedProfile.count, 3);
+  assert.deepEqual(paginatedProfile.profileChanged, ['0']);
+});

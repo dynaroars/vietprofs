@@ -989,6 +989,11 @@ need inspection. When two or more distinct profile pages on one host fail, `brok
 shows how many failed out of the pages checked. Fragments on a shared staff page count once.
 Check the institution's directory for an outage or a move before reviewing the people individually.
 
+A Profiles RNS page can keep a person's name in its heading after the profile panel empties.
+The checker flags this pattern for review even when the name matches and the site returns 200.
+Look for a current appointment on a department or affiliated hospital page. An empty panel
+alone cannot establish a departure.
+
 For profiles that need JavaScript, install Playwright Chromium with
 `npx playwright install chromium` and run
 `npm run check-links -- --field profileUrl --render-profiles --no-wayback --report /tmp/rendered.json`.

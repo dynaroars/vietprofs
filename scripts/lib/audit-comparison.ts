@@ -18,10 +18,28 @@ function hasLinkedIn(p: RosterEntry) {
 
 type Pair = [RosterEntry, RosterEntry];
 
+export function missingAdvisorsWithWebsiteAndPhd(p: RosterEntry) {
+  return Boolean(p.websiteUrl && p.phdInstitution && p.phdYear && !p.phdAdvisors?.length);
+}
+
+// A numeric page is a lead for manual review. A person-specific URL can
+// carry the same parameter for a list of publications or a return link.
+export function paginatedProfile(p: RosterEntry) {
+  if (!p.profileUrl || !URL.canParse(p.profileUrl)) return false;
+  for (const [key, value] of new URL(p.profileUrl).searchParams) {
+    if (/^(?:page|paged|offset|start|pageno|_page)$/i.test(key) && /^\d+$/.test(value)) return true;
+  }
+  return false;
+}
+
+function unconfirmedIndustry(p: RosterEntry) {
+  return sectorOf(p) === 'industry' && p.confirmed === false;
+}
+
 function matchIndustry(rows: Roster) {
   const employers = new Map<string, { linked: Roster; other: Roster }>();
   for (const p of rows) {
-    if (sectorOf(p) !== 'industry' || p.confirmed !== false) continue;
+    if (!unconfirmedIndustry(p)) continue;
     const group = employers.get(p.university) ?? { linked: [], other: [] };
     (hasLinkedIn(p) ? group.linked : group.other).push(p);
     employers.set(p.university, group);
@@ -124,7 +142,8 @@ export function compareCoverage(baseline: Roster, current: Roster) {
       throw new Error('Comparison requires unique roster IDs in both snapshots');
   }
   const byId = new Map(current.map((p) => [p.id, p]));
-  const pool = inSampleOrder(baseline.filter(active));
+  const ordered = inSampleOrder(baseline);
+  const pool = ordered.filter(active);
   const compare = (all: Pair[], limit: number) => {
     const pairs = all.slice(0, limit);
     return {
@@ -141,6 +160,16 @@ export function compareCoverage(baseline: Roster, current: Roster) {
     };
   };
   return {
+    // Preserve the original denominators even if a site, PhD year, or
+    // employer is later removed. Leaving a queue need not fill a gap.
+    queues: {
+      unconfirmedIndustry: outcomes(ordered.filter(unconfirmedIndustry), byId),
+      missingAdvisorsWithWebsiteAndPhd: outcomes(
+        ordered.filter(missingAdvisorsWithWebsiteAndPhd),
+        byId,
+      ),
+      paginatedProfile: outcomes(ordered.filter(paginatedProfile), byId),
+    },
     industryLinkedIn: compare(matchIndustry(pool), 15),
     advisorWebsite: compare(matchAdvisors(pool), 20),
   };
