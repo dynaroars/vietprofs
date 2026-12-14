@@ -1,10 +1,37 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import {
+  advisorPageText,
   checkAdvisorPassage,
   checkThesesFrRecord,
   completeAdvisorList,
 } from '../scripts/lib/advisor-evidence.ts';
+
+test('a French dissertation can name a director and co-director with HTML accents', () => {
+  const page = advisorPageText(
+    '<li>Didier Maquin (Co-directeur de th&egrave;se)</li>' +
+      '<li>Jos&eacute; Ragot (Directeur de th&egrave;se)</li>',
+  );
+  const quote = 'Didier Maquin (Co-directeur de thèse) José Ragot (Directeur de thèse)';
+  assert.equal(page, quote);
+  assert.equal(checkAdvisorPassage(page, quote, ['Didier Maquin', 'José Ragot']), null);
+  assert.equal(
+    checkAdvisorPassage(page, quote, ['Marie Luong']),
+    'advisor not in quote: Marie Luong',
+  );
+});
+
+test('decode visible advisor HTML once, preserving unknown references and skipping hidden text', () => {
+  const hidden = ['head', 'script', 'style', 'template', 'noscript']
+    .map((tag) => `<${tag}>Advisor: Ann Smith</${tag}>`)
+    .join('');
+  assert.equal(
+    advisorPageText(
+      `${hidden}<!--Advisor: Ann Smith-->&Eacute;cole&nbsp;d&rsquo;&OElig;uvres &#x110;&#7913;c &amp;eacute; &unknown; &#99999999;`,
+    ),
+    'École d’Œuvres Đức &eacute; &unknown;',
+  );
+});
 
 test('advisor evidence must be a passage on the page, with names in that passage', () => {
   for (const label of [
