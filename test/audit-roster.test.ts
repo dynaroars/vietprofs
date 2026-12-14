@@ -283,3 +283,17 @@ test('only a doctoral edge from an advisor candidate to this student resolves a 
   ] as const;
   assert.deepEqual(advisorLeads(rows, [...others]), advisorLeads(rows, []));
 });
+
+test('a verified advisor with a middle name explains only an unambiguous short form', () => {
+  const student = row('s', { phdAdvisors: ['Son Tran', 'Mai Bui'] });
+  const advisor = row('a', { name: 'Son Cao Tran' });
+  const namesake = row('b', { name: 'Son Tran' });
+  const rows = [student, advisor, namesake];
+  const edge = { type: 'doctoral-advisor', sourceId: 'a', targetId: 's' } as const;
+  const lead = [{ student: 's', advisor: 'Son Tran', candidates: ['b'] }];
+  assert.deepEqual(advisorLeads(rows, []), lead);
+  assert.deepEqual(advisorLeads(rows, [edge]), []);
+  assert.deepEqual(advisorLeads(rows, [{ ...edge, type: 'coauthor' }]), lead);
+  student.phdAdvisors = ['Son Tran', 'Son Cao Tran'];
+  assert.deepEqual(advisorLeads(rows, [edge]), lead);
+});

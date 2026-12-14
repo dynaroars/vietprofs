@@ -1,14 +1,17 @@
 # VietProfs data audit · 14 December 2026 UTC
 
 We checked all 137 undergraduate years retained from the September import, all 228 unconfirmed industry records, and all 25 primary URLs in the [broken link report](https://github.com/dynaroars/vietprofs/issues/1514).
-The proposed corrections would change or remove 88 of the 137 years.
-An official employer profile established a current role for 14 of the 228 people.
+The proposed corrections would replace 18 years and remove 73.
+Official employer profiles established current roles for 14 of the 228 people.
 For the 25 flagged links, we located 20 replacements, verified three existing pages, and left two appointments open.
 
+We verified 205 additional relationships and published them on `main`.
+Across 608 records with a PhD institution, year and website but no advisors, we found 382 advisor names for 270 people.
+The other 338 still need evidence.
 The baseline is [f6fe2873](https://github.com/dynaroars/vietprofs/tree/f6fe2873).
 The [follow-up results](#follow-up-results) distinguish changes on `main` from pending proposals.
 We measured changes to existing IDs independently of new candidate submissions.
-It cannot estimate how many people qualify worldwide or how often the roster is correct.
+These counts cannot tell us how many people qualify worldwide or how often the roster is correct.
 
 ## Reproduce the counts and review lists
 
@@ -35,7 +38,9 @@ A flag calls for checking evidence, never automatic deletion.
 `relationships.advisorLeads` compares each recorded doctoral advisor with roster names in either order.
 It ignores accents, initials, inferred Vietnamese spellings and the student’s own ID.
 It lists every candidate together and skips the name if a matching advisor already has a doctoral relationship to the student.
-For example, two people named Tin Nguyen have different fields.
+If the verified advisor has a middle name, the audit also checks for a unique match on the first and last names in that order.
+For example, [Son Cao Tran](https://github.com/dynaroars/vietprofs/pull/1616) already has a verified doctoral relationship to `vp-3204`, who lists “Son Tran”.
+It still lists candidates for the shorter form when the full name is already on the same student’s list.
 Check the dissertation, past appointments and publication lists before choosing an ID.
 Follow the [relationship evidence rules](TASKS/discover_academic_relationships.md).
 
@@ -186,13 +191,18 @@ Check namesakes, rank and unit manually before any edit.
 
 **First use sources already linked.**
 Of 3,664 PhD institutions, 1,169 lack a year.
-The audit lists 608 people with a PhD school, year and website but no advisors.
+At the baseline, 608 people had a PhD school, year and website but no advisors.
 Try the CV, then the awarding university repository.
 Searching theses.fr with name variants and cross-checking subject, year and supervisors led to two HAL deposits explicitly naming the awarding institution for [vp-3344](https://github.com/dynaroars/vietprofs/issues/1315#issuecomment-7683935960) and [vp-3658](https://github.com/dynaroars/vietprofs/issues/1520).
 [vp-2838](https://github.com/dynaroars/vietprofs/issues/1063#issuecomment-7683936183) needs more identity evidence.
 Keep the awarding institution separate from the registration operator.
 Do not infer an advisor from joint papers.
 Among 636 people with no recorded training institution, we checked the three largest groups and [documented which records still need evidence](https://github.com/dynaroars/vietprofs/pull/1605#issuecomment-7708195209).
+
+For UC dissertations, group up to eight known item IDs per request.
+The [eScholarship check](scripts/lib/escholarship-advisors.ts) spaces requests 32 seconds apart to respect the [two requests per minute limit](https://help.escholarship.org/support/solutions/articles/9000223035-about-escholarship-apis).
+Early exploratory requests were closer together before we checked that limit.
+A blocked request leaves the claim open.
 
 **Measure what discovery actually adds.**
 The six December 7–12 batches proposed 144 people.
@@ -327,31 +337,57 @@ The groups can differ in other ways, including previous review effort and the av
 
 ## Follow-up results
 
-We compared [main at 4555352b](https://github.com/dynaroars/vietprofs/tree/4555352b) and the same roster with the 50 audit PRs through [#1607](https://github.com/dynaroars/vietprofs/pull/1607) applied locally.
-We kept the same 5,512 IDs throughout.
-The 50 PRs propose 1,655 field changes on 740 people.
-Thirteen people occurred in multiple PRs.
-We compared each proposed value with its base and counted each person once per measure.
-Two other review branches, [#1513](https://github.com/dynaroars/vietprofs/pull/1513) and [#1531](https://github.com/dynaroars/vietprofs/pull/1531), are outside this comparison.
+We compared [main at 55e98cf9](https://github.com/dynaroars/vietprofs/tree/55e98cf9) and a local copy with the [63 audit PRs](maintenance/audit-proposals.tsv) through [#1636](https://github.com/dynaroars/vietprofs/pull/1636).
+The PRs propose 2,012 field changes on 873 people.
+Twenty-six people appear in two PRs.
+All 5,512 IDs, their order and all protected values stayed the same.
+Two other branches, [#1513](https://github.com/dynaroars/vietprofs/pull/1513) and [#1531](https://github.com/dynaroars/vietprofs/pull/1531), are outside this comparison.
 The last column depends on independent review.
 
 | Measure | Baseline | Main | Main with proposals |
 | --- | ---: | ---: | ---: |
-| Undergraduate years without a school | 81 | 81 | 27 |
-| Of the original 73 unpaired import years, still unpaired | 73 | 73 | 19 |
+| Undergraduate years without a school | 81 | 81 | 26 |
+| Of the original 73 unpaired import years, still unpaired | 73 | 73 | 18 |
 | Of 228 unconfirmed industry entries, still unconfirmed | 228 | 228 | 214 |
-| Of 608 with a PhD school, year and website but no advisors, now with advisors | 0 | 10 | 216 |
-| People with a PhD advisor list across the whole roster | 320 | 364 | 795 |
-| Recorded advisor names, counting each student separately | 419 | 488 | 1,127 |
+| Unconfirmed across all 361 industry entries | 228 | 228 | 234 |
+| Unconfirmed across the whole roster | 321 | 321 | 328 |
+| Of 608 with a PhD school, year and website but no advisors, now with advisors | 0 | 12 | 270 |
+| People with a PhD advisor list across the whole roster | 320 | 367 | 880 |
+| Recorded advisor names, counting each student separately | 419 | 496 | 1,263 |
 | People without any of the five training institutions | 636 | 636 | 618 |
-| People with a stored portrait | 3,737 | 3,737 | 3,776 |
-| Public relationships | 200 | 370 | 370 |
+| People with a stored portrait | 3,737 | 3,737 | 3,777 |
+| Public relationships | 200 | 405 | 405 |
+
+**How to check the comparison.**
+The [table of PRs](maintenance/audit-proposals.tsv) gives the head commit and counts of changed profiles and fields in `public/data.json`.
+The `sharedIds` column identifies people whose other fields appear in another PR.
+Two PRs update maintenance records only.
+For each head, compare the roster with its merge base against `55e98cf9` and group changes by ID and field.
+Apply a change in a scratch copy only if the old value still matches.
+None of the 2,012 changes overlapped on the same field of the same person.
+For maintenance records, compare by ID and include the 43 portrait files separately.
+Let `npm test` stamp update times, then run the comparison above.
+Count each person once for each outcome.
+The combined roster passed 285 unit tests, 40 browser tests including the mobile checks, the build and lint.
+We checked the degree institutions in the structured data on all 5,512 generated pages.
+Each branch also built independently on GitHub.
+An auditor still needs to check evidence and rerun tests on the current branch before merging.
 
 **Degree years.**
-Of the original 137, the proposals leave 49 years unchanged, replace 16, and remove 72.
-The unchanged group includes 17 explicitly supported years and 32 still open (29 with insufficient evidence and three blocked in the first pass).
+Of the original 137, the proposals leave 46 years unchanged, replace 18, and remove 73.
+Sources supported 17 of the 46 unchanged years.
+Of the other 29, we found insufficient evidence for 24, learned more about the training of two without verifying the year, and encountered blocked sources for three.
 A blank field can be the right correction when a CV contradicts the imported year.
-See the [137 individual checks](https://github.com/dynaroars/vietprofs/pull/1527) and [follow-up evidence](https://github.com/dynaroars/vietprofs/pull/1592).
+See the [137 individual checks](https://github.com/dynaroars/vietprofs/pull/1527), [follow-up evidence](https://github.com/dynaroars/vietprofs/pull/1592) and [example with two possible years](https://github.com/dynaroars/vietprofs/issues/1638).
+
+**Degree types.**
+Before [86f20d62](https://github.com/dynaroars/vietprofs/commit/86f20d62), 11 entries listed Medicine as the PhD major and one listed Dentistry.
+[One correction](https://github.com/dynaroars/vietprofs/pull/1580) and [seven more](https://github.com/dynaroars/vietprofs/pull/1626) remove medical schools from the PhD field.
+[Tri Giang Phan](https://github.com/dynaroars/vietprofs/pull/1636) and [Joe T. Nguyen](https://github.com/dynaroars/vietprofs/pull/1627) earned separate research doctorates.
+The [UNSW biography](https://www.unsw.edu.au/staff/tri-phan) lists a 1994 MBBS and a 2004 PhD from the University of Sydney.
+The [LSU medical degree](https://github.com/dynaroars/vietprofs/issues/1624) and [Charité Dr. med.](https://github.com/dynaroars/vietprofs/issues/1634) still need review.
+The [granting school for Chau T. Dang](https://github.com/dynaroars/vietprofs/issues/1625) is a separate question.
+
 At Baylor College of Medicine, UCLA, and UC Irvine, hospital and faculty pages supplied a first training institution for three of 26, five of 25, and three of 22 people, respectively.
 For the [remaining 62](https://github.com/dynaroars/vietprofs/pull/1605#issuecomment-7708195209), check new clinical bios or CVs before repeating a directory search.
 
@@ -368,9 +404,24 @@ The [nine Irvine replacements](https://github.com/dynaroars/vietprofs/pull/1607)
 **Current appointments and supervision.**
 The [industry review](https://github.com/dynaroars/vietprofs/pull/1537) includes 226 active records and two memorials.
 We left the two proposed employer changes unconfirmed because the public evidence did not establish a current employer listing.
-The advisor search added 296 names for 216 of the original 608.
-Look first for the degree grantor’s thesis record and a labeled role on the title page (e.g., [Auburn](https://github.com/dynaroars/vietprofs/pull/1597)).
-For the remaining 392, a publication or a committee list alone cannot identify the supervisor.
+Across the original 228, 122 records have proposed or published changes, including 33 profile replacements and 66 new advisor lists.
+A [second screen](https://github.com/dynaroars/vietprofs/pull/1628) covered the other 133 industry entries.
+It found 19 current roles without sufficient employer evidence, in addition to [one earlier case](https://github.com/dynaroars/vietprofs/pull/1575).
+This explains why the unconfirmed total for industry rises by six even after confirming 14 roles.
+An unconfirmed appointment does not imply a job loss.
+
+Of the 37 original primary links flagged by `profileSourceReview`, 19 would change and 18 would gain an unconfirmed flag.
+Three records would receive both changes.
+The [Clarkson](https://github.com/dynaroars/vietprofs/issues/1629), [Apple](https://github.com/dynaroars/vietprofs/issues/1630) and [Meta](https://github.com/dynaroars/vietprofs/issues/1631) cases still need decisions.
+The proposed roster has five flags, including the [Valeo team](https://github.com/dynaroars/vietprofs/pull/1537) and [RePEc with separate IMF evidence](https://github.com/dynaroars/vietprofs/pull/1584).
+
+The advisor search found 382 names for 270 of the original 608.
+For the remaining 338, look first for the degree grantor’s thesis record and a labeled role on the title page (e.g., [Auburn](https://github.com/dynaroars/vietprofs/pull/1597)).
+If a scan is missing, try the [supervisor’s CV](https://github.com/dynaroars/vietprofs/pull/1620) or [dated placement list](https://github.com/dynaroars/vietprofs/pull/1636).
+A publication or a committee list alone cannot identify the supervisor.
+The 405 public relationships involve 335 roster members.
+A name on a thesis can be useful even when the advisor has no roster ID.
+For example, the seven similar names for `vp-0442` require checking the [Saskatchewan advisor](https://github.com/dynaroars/vietprofs/issues/1609) before adding any relationship.
 
 ### Matched comparisons
 
@@ -382,7 +433,7 @@ For advisors, we could form 55 pairs and used the first 20 under the rule above.
 | --- | ---: | ---: | ---: | ---: | ---: |
 | Industry with LinkedIn | 15 | 2 | 4 | 7 | 3 |
 | Same employers without LinkedIn | 15 | 3 | 9 | 7 | 5 |
-| PhD with separate website | 20 | 0 | 0 | 11 | 3 |
+| PhD with separate website | 20 | 0 | 1 | 11 | 3 |
 | Same doctoral institution and field without additional links | 20 | 0 | 1 | 9 | 4 |
 
 An employer page resolved cases in both industry groups.

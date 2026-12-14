@@ -179,13 +179,31 @@ export function advisorLeads(
       people.set(k, matches);
     }
   }
-  const linked = new Set(
-    edges.filter((e) => e.type === 'doctoral-advisor').map((e) => `${e.sourceId}/${e.targetId}`),
-  );
+  const byId = new Map(rows.map((p) => [p.id, p]));
+  const resolved = new Set<string>();
+  for (const { type, sourceId, targetId } of edges) {
+    if (type !== 'doctoral-advisor') continue;
+    const source = byId.get(sourceId);
+    if (!source) continue;
+    const full = nameTokens(source.name);
+    const aliases = [key(source.name), key(source.vietnameseName ?? '')];
+    const listed = byId.get(targetId)?.phdAdvisors ?? [];
+    const exact = listed.filter((name) => aliases.includes(key(name)));
+    for (const name of exact) resolved.add(`${targetId}/${name}`);
+    // A verified advisor may have gained a middle name since the thesis.
+    // Ignore namesakes only if this edge explains a single short form.
+    if (exact.length || full.length < 3) continue;
+    const short = listed.filter((name) => {
+      const tokens = nameTokens(name);
+      return tokens.length === 2 && tokens[0] === full[0] && tokens[1] === full.at(-1);
+    });
+    if (short.length === 1) resolved.add(`${targetId}/${short[0]}`);
+  }
   return rows.flatMap(({ id, phdAdvisors }) =>
     (phdAdvisors ?? []).flatMap((advisor) => {
+      if (resolved.has(`${id}/${advisor}`)) return [];
       const candidates = [...(people.get(key(advisor)) ?? [])].filter((other) => other !== id);
-      if (!candidates.length || candidates.some((other) => linked.has(`${other}/${id}`))) return [];
+      if (!candidates.length) return [];
       return [{ student: id, advisor, candidates: candidates.sort() }];
     }),
   );
