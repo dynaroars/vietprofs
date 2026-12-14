@@ -67,7 +67,9 @@ const nameForms = roster.map((person) => {
   };
 });
 
-async function fetchText(url: string): Promise<{ html: string; text: string } | undefined> {
+async function fetchText(
+  url: string,
+): Promise<{ url: string; html: string; text: string } | undefined> {
   try {
     const res = await fetch(url, {
       redirect: 'follow',
@@ -79,7 +81,7 @@ async function fetchText(url: string): Promise<{ html: string; text: string } | 
       return undefined;
     }
     const html = (await res.text()).slice(0, 2_000_000);
-    return { html, text: stripHtml(html) };
+    return { url: res.url, html, text: stripHtml(html) };
   } catch {
     return undefined;
   }
@@ -88,10 +90,10 @@ async function fetchText(url: string): Promise<{ html: string; text: string } | 
 async function scan(advisor: RosterEntry) {
   const home = await fetchText(advisor.websiteUrl!);
   if (!home) return;
-  const pages = [{ url: advisor.websiteUrl!, text: home.text, home: true }];
-  for (const url of peopleLinks(home.html, advisor.websiteUrl!)) {
+  const pages = [{ url: home.url, text: home.text, home: true }];
+  for (const url of peopleLinks(home.html, home.url)) {
     const page = await fetchText(url);
-    if (page) pages.push({ url, text: page.text, home: false });
+    if (page) pages.push({ url: page.url, text: page.text, home: false });
   }
   const found = new Map<string, object>();
   for (const { url, text, home: isHome } of pages) {

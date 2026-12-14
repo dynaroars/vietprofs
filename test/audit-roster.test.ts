@@ -102,3 +102,21 @@ test('year audit follows IDs and excludes new entries, deleted years and unchang
     absent: 1,
   });
 });
+
+test('feeder gaps flag similar employer names without combining campuses', () => {
+  const rows = Array.from({ length: 5 }, (_, i) =>
+    row(String(i), {
+      university: 'The University of Texas Medical Branch at Galveston',
+      mdInstitution: 'University of Texas Medical Branch',
+    }),
+  );
+  const report = feederAudit(rows);
+  assert.equal(report.targets[0].active, 0);
+  assert.deepEqual(report.possibleVariants, [
+    {
+      institution: 'University of Texas Medical Branch',
+      employer: 'The University of Texas Medical Branch at Galveston',
+      active: 5,
+    },
+  ]);
+});

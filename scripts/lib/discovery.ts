@@ -1,3 +1,4 @@
+import { stripDiacritics } from '../../src/utils.ts';
 import { isVietnameseInstitution } from '../../src/alma-mater.ts';
 import type { Roster, RosterEntry } from '../../src/data.ts';
 
@@ -34,6 +35,7 @@ export function feederAudit(rows: Roster) {
   }
   for (const p of rows) {
     const employer = group(p.university);
+    if (!employer.employed) employer.institution = p.university;
     employer.employed++;
     if (active(p)) employer.active++;
     const seen = new Set<ReturnType<typeof group>>();
@@ -51,7 +53,30 @@ export function feederAudit(rows: Roster) {
   const targets = all
     .filter((g) => g.people >= 5 && g.active <= 2)
     .sort((a, b) => b.people - a.people || a.institution.localeCompare(b.institution));
+  // A campus or department suffix can hide an employer. Surface possible variants for review
+  // without merging distinct campuses or altering historical gap counts.
+  const fold = (s: string) =>
+    stripDiacritics(key(s))
+      .replace(/[^a-z0-9]+/g, ' ')
+      .trim();
+  const employers = all.filter((g) => g.active > 0).map((g) => ({ g, label: fold(g.institution) }));
+  const possibleVariants = targets.flatMap((target) => {
+    const name = fold(target.institution);
+    return employers
+      .filter(({ g, label }) => {
+        if (target === g || !label || !name) return false;
+        if (label === name) return true;
+        const [short, long] = label.length < name.length ? [label, name] : [name, label];
+        return short.split(' ').length >= 3 && long.startsWith(`${short} `);
+      })
+      .map(({ g }) => ({
+        institution: target.institution,
+        employer: g.institution,
+        active: g.active,
+      }));
+  });
   return {
+    possibleVariants,
     originalCount: original.length,
     belowFivePeople: original.filter((g) => g.people < 5).length,
     addedByActiveFilter: targets.filter((g) => g.employed > 2).length,
@@ -87,7 +112,13 @@ export function peopleLinks(html: string, base: string): string[] {
   const home = new URL(base);
   home.hash = '';
   const links = new Map<string, number>();
-  for (const m of html.matchAll(/<a\b[^>]*?\shref\s*=\s*["']([^"']+)["'][^>]*>([\s\S]*?)<\/a>/gi)) {
+  const visible = html.replace(
+    /<!--[\s\S]*?-->|<(script|style|template)\b[^>]*>[\s\S]*?<\/\1\s*>/gi,
+    ' ',
+  );
+  for (const m of visible.matchAll(
+    /<a\b[^>]*?\shref\s*=\s*["']([^"']+)["'][^>]*>([\s\S]*?)<\/a>/gi,
+  )) {
     const url = URL.parse(m[1].replace(/&amp;/g, '&'), home);
     if (
       !url ||
@@ -99,7 +130,7 @@ export function peopleLinks(html: string, base: string): string[] {
       continue;
     url.hash = '';
     if (url.href === home.href) continue;
-    const label = m[2].replace(/<[^>]+>/g, ' ');
+    const label = stripDiacritics(m[2].replace(/<[^>]+>/g, ' '));
     const words = `${label} ${url.pathname.split('/').filter(Boolean).at(-1) ?? ''}`;
     if (!LINK_WORDS.test(words)) continue;
     const priority = /\b(alumni|former|graduates?|placements?)\b/i.test(words) ? 0 : 1;

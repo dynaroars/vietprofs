@@ -43,7 +43,9 @@ npm run discover-leads -- --mode=labs --limit=30
 npm run discover-leads -- --mode=gaps
 ```
 
-For `labs` and the Crossref part of `coauthors`, include the last ID in the report's `seedIds.labs` or `seedIds.crossref` in the Issue coverage section. Pass it to the next run of that channel (for example, `--after=vp-0123`). This works even if that ID was retired. Without a cursor the selection changes weekly. Both slices are capped at 30 seeds. Review `failedSeeds` before treating a run as exhausted. Lab discovery follows up to three linked directory pages per seed, favoring alumni. Check campus aliases before treating a feeder gap as meaningful.
+For `labs` and the Crossref part of `coauthors`, include the last ID in the report's `seedIds.labs` or `seedIds.crossref` in the Issue coverage section. Pass it to the next run of that channel (for example, `--after=vp-0123`). This works even if that ID was retired. Without a cursor the selection changes weekly. Both slices are capped at 30 seeds. Review `failedSeeds` before treating a run as exhausted. Lab discovery follows up to three linked directory pages per seed, favoring alumni. Check `possibleVariants` for spelling or campus differences before treating a gap as meaningful. It lists similar employer names without combining their counts.
+
+For `coauthors` and `labs`, inspect `nameMatches` separately from `newCandidateLeads`. It retains the original source, possible roster IDs and retired matches. Compare namesakes by identity URL, field, unit, degree history and employer before deciding whether a lead is a move, an existing entry or a different person. Check every identity URL with `npm run find-roster-matches`. Titles extracted from directory rows are leads only.
 
 ### Step 2: Filter & Triage Leads Before Web Research
 

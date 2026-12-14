@@ -19,6 +19,8 @@ import { readFile, writeFile } from 'node:fs/promises';
 import { parseArgs, promisify } from 'node:util';
 import { displayName, type RosterEntry } from '../src/data.ts';
 import { namesMatch, nameTokens } from '../src/identity.ts';
+import { inspectHtml } from './lib/link-content.ts';
+import { labPlacements } from './lib/lab-placements.ts';
 import { feederAudit, selectSeeds, peopleLinks } from './lib/discovery.ts';
 import { stripDiacritics } from '../src/utils.ts';
 import { openAlexFetch, resolveOpenAlexApiKey } from './lib/utils.ts';
@@ -37,7 +39,7 @@ const { values: cli } = parseArgs({
 const mode = cli.mode;
 const limit = Number(cli.limit);
 const seedIds: Record<string, string[]> = {};
-const failedSeeds: { id: string; source: string }[] = [];
+const failedSeeds: { id: string; source: string; reason: string }[] = [];
 if (cli.after !== undefined && mode !== 'labs' && mode !== 'coauthors')
   throw new Error('--after requires --mode=labs or --mode=coauthors');
 const openAlexApiKey = resolveOpenAlexApiKey(cli['api-key']);
@@ -403,6 +405,22 @@ async function discoverFromLogs(
   return leads;
 }
 
+// A name match is a prompt to compare affiliations and URLs. Keep these out of the
+// new-candidate count, but keep the evidence for namesakes and moves.
+const nameMatches: (Lead & { rosterIds: string[]; retiredMatches: string[] })[] = [];
+function recordLead(
+  leads: Lead[],
+  matchRoster: Awaited<ReturnType<typeof loadRosterContext>>['matchRoster'],
+  lead: Lead,
+) {
+  const { matchedEntries, retiredMatches } = matchRoster(lead.name);
+  if (matchedEntries.length || retiredMatches.length) {
+    nameMatches.push({ ...lead, rosterIds: matchedEntries.map((p) => p.id), retiredMatches });
+  } else {
+    leads.push(lead);
+  }
+}
+
 async function discoverFromCoauthors(
   roster: RosterEntry[],
   matchRoster: Awaited<ReturnType<typeof loadRosterContext>>['matchRoster'],
@@ -453,24 +471,25 @@ async function discoverFromCoauthors(
           )
             continue;
 
-          const key = nameTokens(fullName).join('-');
+          const key = `${nameTokens(fullName).join('-')}@${affil}`;
           if (seen.has(key)) continue;
           seen.add(key);
 
-          const { matchedEntries, retiredMatches } = matchRoster(fullName);
-          if (matchedEntries.length === 0 && retiredMatches.length === 0) {
-            leads.push({
-              name: fullName,
-              institution: affil,
-              channel: 'crossref-coauthor',
-              sourceUrl: item.DOI ? `https://doi.org/${item.DOI}` : undefined,
-              evidence: `Coauthor of ${member.id} (${cleanName}) on DOI ${item.DOI ?? 'unknown'} with affiliation: ${affil}`,
-            });
-          }
+          recordLead(leads, matchRoster, {
+            name: fullName,
+            institution: affil,
+            channel: 'crossref-coauthor',
+            sourceUrl: item.DOI ? `https://doi.org/${item.DOI}` : undefined,
+            evidence: `Coauthor of ${member.id} (${cleanName}) on DOI ${item.DOI ?? 'unknown'} with affiliation: ${affil}`,
+          });
         }
       }
     } catch {
-      failedSeeds.push({ id: member.id, source: 'Crossref' });
+      failedSeeds.push({
+        id: member.id,
+        source: 'Crossref',
+        reason: 'Request or response parsing failed',
+      });
     }
   }
 
@@ -514,19 +533,16 @@ async function discoverFromCoauthors(
           const inst = author.last_known_institutions?.[0]?.display_name ?? '';
           const countryCode = author.last_known_institutions?.[0]?.country_code ?? '';
           if (!inst || countryCode === 'VN') continue;
-          const key = nameTokens(fullName).join('-');
+          const key = author.id ?? `${nameTokens(fullName).join('-')}@${inst}`;
           if (seen.has(key)) continue;
           seen.add(key);
-          const { matchedEntries, retiredMatches } = matchRoster(fullName);
-          if (matchedEntries.length === 0 && retiredMatches.length === 0) {
-            leads.push({
-              name: fullName,
-              institution: `${inst} (${countryCode})`,
-              channel: 'crossref-coauthor',
-              sourceUrl: author.id,
-              evidence: `OpenAlex author (${author.works_count} works, cited by ${author.cited_by_count}) at ${inst}`,
-            });
-          }
+          recordLead(leads, matchRoster, {
+            name: fullName,
+            institution: `${inst} (${countryCode})`,
+            channel: 'crossref-coauthor',
+            sourceUrl: author.id,
+            evidence: `OpenAlex author (${author.works_count} works, cited by ${author.cited_by_count}) at ${inst}`,
+          });
         }
       } catch {
         // continue
@@ -559,57 +575,6 @@ async function discoverFromLabs(
   );
   seedIds.labs = candidates.map((p) => p.id);
 
-  const nameRegex =
-    /\b([A-Z][a-z]+(?:-[A-Z][a-z]+)?(?:\s+[A-Z]\.?)?(?:\s+[A-Z][a-z]+(?:-[A-Z][a-z]+)?){1,2})\b/g;
-  const labStopWords = new Set([
-    'University',
-    'Professor',
-    'Assistant',
-    'Associate',
-    'Department',
-    'Institute',
-    'College',
-    'School',
-    'Center',
-    'Centre',
-    'Research',
-    'National',
-    'Science',
-    'Sciences',
-    'Engineering',
-    'Technology',
-    'Team',
-    'Faculty',
-    'Postdoctoral',
-    'Researcher',
-    'Student',
-    'Students',
-    'Trainee',
-    'Trainees',
-    'Graduate',
-    'Graduates',
-    'Undergraduate',
-    'Senior',
-    'Scientist',
-    'Director',
-    'Member',
-    'Members',
-    'Former',
-    'Current',
-    'Alumni',
-    'Master',
-    'Bioinformatics',
-    'Software',
-    'Engineer',
-    'Lecturer',
-    'Lab',
-    'Group',
-    'Home',
-    'News',
-    'People',
-    'Contact',
-  ]);
-
   for (const seed of candidates) {
     const baseUrl = seed.websiteUrl as string;
     const urlsToTry = [baseUrl];
@@ -624,47 +589,28 @@ async function discoverFromLabs(
         const boundary = response.lastIndexOf('\n');
         const stdout = response.slice(0, boundary);
         const finalUrl = response.slice(boundary + 1);
-        if (!stdout || /404 Not Found|<title>Just a moment/i.test(stdout.slice(0, 400))) {
-          failedSeeds.push({ id: seed.id, source: u });
+        const check = inspectHtml(stdout);
+        const reason = check.warning ?? check.unverifiable;
+        if (reason) {
+          failedSeeds.push({ id: seed.id, source: u, reason });
           continue;
         }
         if (u === baseUrl) urlsToTry.push(...peopleLinks(stdout, finalUrl).slice(0, 3));
-        const text = stdout
-          .replace(/<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>/gi, ' ')
-          .replace(/<[^>]+>/g, ' | ')
-          .replace(/\s+/g, ' ');
-        // Look for occurrences of "Assistant Professor", "Associate Professor", "Professor", "Lecturer", "Staff Scientist"
-        for (const match of text.matchAll(
-          /.{0,100}\b(Assistant Professor|Associate Professor|Staff Scientist|Senior Lecturer|Lecturer|Professor)\b.{0,100}/gi,
-        )) {
-          const snippet = match[0];
-          // Keep adjacent titles out of the capitalized name candidate.
-          const names = snippet.replace(
-            /\b(?:Assistant Professor|Associate Professor|Staff Scientist|Senior Lecturer|Lecturer|Professor)\b/gi,
-            '|',
-          );
-          for (const nm of names.matchAll(nameRegex)) {
-            const rawName = nm[1].trim();
-            if (rawName.split(/\s+/).some((w) => labStopWords.has(w.replace(/\./g, '')))) continue;
-            if (!isLikelyVietnameseName(rawName)) continue;
-            if (namesMatch(nameTokens(rawName), nameTokens(seed.name))) continue;
-            const key = nameTokens(rawName).join('-');
-            if (seen.has(key)) continue;
-            seen.add(key);
-            const { matchedEntries, retiredMatches } = matchRoster(rawName);
-            if (matchedEntries.length === 0 && retiredMatches.length === 0) {
-              leads.push({
-                name: rawName,
-                title: match[1],
-                channel: 'lab-alumni-network',
-                sourceUrl: finalUrl,
-                evidence: `Found on ${seed.id} (${seed.name}) site ${u}: "${snippet.trim()}"`,
-              });
-            }
-          }
+        for (const { name, title, snippet } of labPlacements(stdout)) {
+          if (namesMatch(nameTokens(name), nameTokens(seed.name))) continue;
+          const key = `${nameTokens(name).join('-')}@${finalUrl}`;
+          if (seen.has(key)) continue;
+          seen.add(key);
+          recordLead(leads, matchRoster, {
+            name,
+            title,
+            channel: 'lab-alumni-network',
+            sourceUrl: finalUrl,
+            evidence: `Found on ${seed.id} (${seed.name}) site ${u}: "${snippet}"`,
+          });
         }
       } catch {
-        failedSeeds.push({ id: seed.id, source: u });
+        failedSeeds.push({ id: seed.id, source: u, reason: 'Request or response parsing failed' });
       }
     }
   }
@@ -979,19 +925,18 @@ if (mode === 'all' || mode === 'pairs') {
   }
 }
 
-const feederGaps =
-  mode === 'all' || mode === 'gaps'
-    ? feederAudit(roster).targets.map(({ institution, people, active }) => ({
-        institution,
-        trainedCount: people,
-        currentFacultyCount: active,
-      }))
-    : [];
+const gaps = mode === 'all' || mode === 'gaps' ? feederAudit(roster) : undefined;
+const feederGaps = (gaps?.targets ?? []).map(({ institution, people, active }) => ({
+  institution,
+  trainedCount: people,
+  currentFacultyCount: active,
+}));
 
 const report = {
   generatedAt: new Date().toISOString(),
   summary: {
     totalLeads: allLeads.length,
+    nameMatches: nameMatches.length,
     byChannel: allLeads.reduce<Record<string, number>>((acc, l) => {
       acc[l.channel] = (acc[l.channel] ?? 0) + 1;
       return acc;
@@ -1002,8 +947,10 @@ const report = {
   promotionsOrMoves: allLeads.filter((l) => l.promotionOrMoveHint),
   newCandidateLeads: allLeads.filter((l) => !l.promotionOrMoveHint),
   feederGaps,
+  possibleVariants: gaps?.possibleVariants,
   seedIds,
   failedSeeds,
+  nameMatches,
 };
 
 await writeFile('maintenance/discovery-leads.json', `${JSON.stringify(report, null, 2)}\n`);
