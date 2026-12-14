@@ -198,6 +198,22 @@ test('an unsuccessful completion preserves both the advisor list and its source'
   const applied = await run(valid, '--complete');
   assert.deepEqual(applied.rows[0].phdAdvisors, ['Ann Louise Smith', 'Hòa Trần']);
   assert.equal(applied.log.people[id].source, source);
+
+  const replacement = 'https://example.edu/thesis';
+  const refresh = {
+    id,
+    name: roster[0].name,
+    found: true,
+    source: replacement,
+    advisors: applied.rows[0].phdAdvisors,
+    quote: 'PhD supervisors: Ann Louise Smith and Hòa Trần',
+  };
+  await writeFile(join(dir, 'input.json'), JSON.stringify([refresh]));
+  assert.deepEqual(await run(valid, '--refresh-source'), applied);
+  assert.deepEqual(await run(refresh.quote, '--refresh-source', '--dry'), applied);
+  const refreshed = await run(refresh.quote, '--refresh-source');
+  assert.deepEqual(refreshed.rows, applied.rows);
+  assert.equal(refreshed.log.people[id].source, replacement);
 });
 
 test('advisor import rejects stale identity, duplicate results and inconsistent hits before writing', async (t) => {
@@ -343,4 +359,36 @@ test('theses.fr accepts its own export only for the same thesis identifier', () 
   assert.equal(check('https://theses.fr/api/v1/export/rdf/2024EXAM1234'), null);
   assert.ok(check('https://theses.fr/api/v1/export/rdf/2024EXAM1235'));
   assert.ok(check('https://example.org/api/v1/export/rdf/2024EXAM1234'));
+});
+
+test('TeX accent extraction preserves the displayed vowel without folding plain dotless i', () => {
+  const printed = 'Advisor: Vladimír Šverák';
+  const extracted = 'Advisor: Vladimı\u0301r S\u030Cvera\u0301k';
+  assert.equal(checkAdvisorPassage(extracted, printed, ['Vladimír Šverák']), null);
+  assert.ok(checkAdvisorPassage('Advisor: Işık', 'Advisor: Işık', ['Işik']));
+});
+
+test('separate CV blocks each need their own complete doctoral role in source order', () => {
+  const quotes = ['Ann Smith (M.Sc.Eng. and Ph.D. Supervisor)', 'Joe Tran (Ph.D. Co-Supervisor)'];
+  const names = ['Ann Smith', 'Joe Tran'];
+  const page = quotes.join(' Department of Mathematics. Office hours on Monday. ');
+  assert.equal(checkAdvisorPassage(page, quotes, names), null);
+  assert.ok(checkAdvisorPassage(page, quotes.slice(0, 1), names));
+  assert.ok(checkAdvisorPassage(page, [...quotes].reverse(), [...names].reverse()));
+  assert.ok(checkAdvisorPassage(page, quotes, [...names].reverse()));
+  assert.ok(checkAdvisorPassage(page, quotes, ['Ann Smith', 'Ann Smith']));
+  assert.ok(checkAdvisorPassage(quotes.join(' words '.repeat(120)), quotes, names));
+  for (const text of [
+    'Joe Tran',
+    'Joe Tran (M.Sc. Supervisor)',
+    'Joe Tran, committee member. PhD supervisor',
+    'Joe Tran, PhD student',
+    'Joe Tran (postdoctoral supervisor)',
+  ]) {
+    const wrong = [quotes[0], text];
+    assert.ok(checkAdvisorPassage(wrong.join(' '), wrong, names));
+  }
+  const labels = ['PhD supervisor Ann Smith', 'Doctoral co-adviser Joe Tran'];
+  assert.equal(checkAdvisorPassage(labels.join('\n'), labels, names), null);
+  assert.ok(checkAdvisorPassage(page, labels, names));
 });
