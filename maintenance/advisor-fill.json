@@ -879,9 +879,12 @@
       "note": "Identity by name + UGA PhD + probability/stochastic optimization at Marist (Marist profile lists PhD University of Georgia). UGA math page lists \"Duc Duy Nguyen\" under Zhang (2009) and Tie (2013) - possibly MS vs PhD; MGP lists both as advisors of the PhD. [held by auditor]"
     },
     "vp-0215": {
-      "checkedAt": "2026-11-28",
-      "outcome": "not-found",
-      "note": "Lab team page says \"Ph.D., Leschziner Lab - Harvard\" (lab, not explicit advisor statement); not accepted."
+      "checkedAt": "2026-12-14",
+      "outcome": "applied",
+      "advisors": [
+        "Andres E. Leschziner"
+      ],
+      "source": "https://dash.harvard.edu/server/api/core/bitstreams/8a9b4380-628a-4cb4-85ec-529b15ce24c8/content"
     },
     "vp-0216": {
       "checkedAt": "2026-11-28",
@@ -6174,6 +6177,91 @@
         "John D. Dombrink"
       ],
       "source": "https://grads.soceco.uci.edu/alumni/nhan-johnny-hao"
+    },
+    "vp-0309": {
+      "checkedAt": "2026-12-14",
+      "outcome": "applied",
+      "advisors": [
+        "Sam Kortum",
+        "Mark Rosenzweig",
+        "Lorenzo Caliendo"
+      ],
+      "source": "https://economics.yale.edu/news/240517/phd-students-nghiem-huynh-and-j-stallman-named-prize-teaching-fellows"
+    },
+    "vp-0327": {
+      "checkedAt": "2026-12-14",
+      "outcome": "applied",
+      "advisors": [
+        "Naoko O. Witzel"
+      ],
+      "source": "https://mavmatrix.uta.edu/linguistics_tesol_dissertations/101/"
+    },
+    "vp-0340": {
+      "checkedAt": "2026-12-14",
+      "outcome": "applied",
+      "advisors": [
+        "Colin Milburn"
+      ],
+      "source": "https://enlibrary.ucdavis.edu/2016%20Dissertations.html"
+    },
+    "vp-0342": {
+      "checkedAt": "2026-12-14",
+      "outcome": "applied",
+      "advisors": [
+        "S. Limber"
+      ],
+      "source": "https://media.clemson.edu/graduate/website/files/pdfs/program_online_5-2017.pdf"
+    },
+    "vp-0355": {
+      "checkedAt": "2026-12-14",
+      "outcome": "applied",
+      "advisors": [
+        "Timothy Bays",
+        "Curtis Franks",
+        "Michael Detlefsen"
+      ],
+      "source": "https://paultranhoang.github.io/CV.pdf"
+    },
+    "vp-0644": {
+      "checkedAt": "2026-12-14",
+      "outcome": "applied",
+      "advisors": [
+        "Erika Naginski"
+      ],
+      "source": "https://dash.harvard.edu/server/api/core/bitstreams/2873c62b-da8c-429c-b6fe-60c029f1e5bf/content"
+    },
+    "vp-1725": {
+      "checkedAt": "2026-12-14",
+      "outcome": "applied",
+      "advisors": [
+        "Lawrence F. Katz"
+      ],
+      "source": "https://dash.harvard.edu/server/api/core/bitstreams/be481a21-da5e-4b9c-9044-d13ecde9691a/content"
+    },
+    "vp-2962": {
+      "checkedAt": "2026-12-14",
+      "outcome": "applied",
+      "advisors": [
+        "Ronald Walsworth",
+        "Marko Lončar"
+      ],
+      "source": "https://dash.harvard.edu/server/api/core/bitstreams/881b2181-563d-4e51-a960-ec2bc5a91f1f/content"
+    },
+    "vp-4371": {
+      "checkedAt": "2026-12-14",
+      "outcome": "applied",
+      "advisors": [
+        "Thomas G. Bernhardt"
+      ],
+      "source": "https://dash.harvard.edu/server/api/core/bitstreams/505b9b1b-5af0-45dc-ad0a-93f48a2e12a6/content"
+    },
+    "vp-4603": {
+      "checkedAt": "2026-12-14",
+      "outcome": "applied",
+      "advisors": [
+        "David M. Cutler"
+      ],
+      "source": "https://dash.harvard.edu/server/api/core/bitstreams/fb822a77-396c-470d-b535-92b4fd5a34f2/content"
     }
   }
 }
