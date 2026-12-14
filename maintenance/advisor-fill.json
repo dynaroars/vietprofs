@@ -6,13 +6,12 @@
       "note": "Checked personal site/profile page (little or no advisor text, JS-only or empty pages), search for dissertation/MGP; no explicit advisor statement found"
     },
     "vp-0002": {
-      "checkedAt": "2026-11-28",
-      "outcome": "held",
+      "checkedAt": "2026-12-14",
+      "outcome": "applied",
       "advisors": [
         "Leland Wilkinson"
       ],
-      "source": "https://www.myweb.ttu.edu/tnhondan/",
-      "note": "From search-result excerpt of personal page (site has expired TLS cert, could not fetch directly) [held by auditor]"
+      "source": "https://www.myweb.ttu.edu/tnhondan/"
     },
     "vp-0005": {
       "checkedAt": "2026-11-28",
@@ -275,6 +274,14 @@
       "source": "https://www.cs.nmsu.edu/~tson/",
       "note": "Page also lists Phan Minh Dung (likely master's advisor at AIT); PhD was at UTEP [held by auditor]"
     },
+    "vp-0048": {
+      "checkedAt": "2026-12-14",
+      "outcome": "applied",
+      "advisors": [
+        "Moritz Diehl"
+      ],
+      "source": "https://quoctd.web.unc.edu/"
+    },
     "vp-0049": {
       "checkedAt": "2026-11-28",
       "outcome": "applied",
@@ -472,13 +479,12 @@
       "note": "UC Davis pages name no advisor; Academic Tree (reported Laskar) blocked by Turnstile and not read; no GT thesis record found."
     },
     "vp-0084": {
-      "checkedAt": "2026-11-28",
-      "outcome": "held",
+      "checkedAt": "2026-12-14",
+      "outcome": "applied",
       "advisors": [
-        "David MacMillan"
+        "David W. C. MacMillan"
       ],
-      "source": "https://webapps.ps.uci.edu/news/2774",
-      "note": "Caption-style statement; she did PhD at Caltech (page); degree-level not stated explicitly [held by auditor]"
+      "source": "https://resolver.caltech.edu/CaltechETD:etd-02252004-175803"
     },
     "vp-0085": {
       "checkedAt": "2026-11-28",
@@ -517,9 +523,12 @@
       "note": "Duke CV and profile list PhD ETH Zurich 1975 (Biophysical Chemistry) without advisor; ETH Research Collection record not located."
     },
     "vp-0091": {
-      "checkedAt": "2026-11-28",
-      "outcome": "not-found",
-      "note": "UT Dallas profile/lab pages name no advisor; a search snippet attributes Anne E. Anderson from the UTD CV, but the CV PDF returned 404 and could not be read."
+      "checkedAt": "2026-12-14",
+      "outcome": "applied",
+      "advisors": [
+        "Anne E. Anderson"
+      ],
+      "source": "https://sites.utdallas.edu/bbs/files/2026/04/nguyen-lena-cv.pdf"
     },
     "vp-0092": {
       "checkedAt": "2026-11-28",
@@ -555,13 +564,12 @@
       "note": "JHU profile and lab site name no advisor; no Columbia dissertation record located."
     },
     "vp-0101": {
-      "checkedAt": "2026-11-28",
-      "outcome": "held",
+      "checkedAt": "2026-12-14",
+      "outcome": "applied",
       "advisors": [
         "David A. Muller"
       ],
-      "source": "https://en.wikipedia.org/w/index.php?title=Kayla_Nguyen&action=raw",
-      "note": "Wikipedia infobox (wikitext); a search snippet of her CV says 'Ph.D. Chemical Physics, supervised by David A. Muller' but the CV could not be fetched [held by auditor]"
+      "source": "https://bpb-us-e1.wpmucdn.com/blogs.uoregon.edu/dist/1/20294/files/2023/10/CV_NguyenKayla_2023October.pdf"
     },
     "vp-0106": {
       "checkedAt": "2026-11-28",
@@ -743,6 +751,14 @@
         "Soo-yong Byun"
       ],
       "source": "https://education.arizona.edu/sites/default/files/2026-02/CHI-NGUYEN_CV_Jan-2026.pdf"
+    },
+    "vp-0228": {
+      "checkedAt": "2026-12-14",
+      "outcome": "applied",
+      "advisors": [
+        "John Yinger"
+      ],
+      "source": "https://sppa.uiowa.edu/sites/sppa.uiowa.edu/files/2025-09/Nguyen-Hoang-CV-Sept-2025.pdf"
     },
     "vp-0239": {
       "checkedAt": "2026-11-28",
@@ -1049,9 +1065,12 @@
       "note": "Checked personal site and official profile (and CV/bio pages where linked); no explicit PhD advisor statement."
     },
     "vp-0508": {
-      "checkedAt": "2026-11-28",
-      "outcome": "not-found",
-      "note": "UofT profile only says \"National Defense Science and Engineering Graduate fellow with Prof. Campos at Columbia\" without naming PhD advisor; personal site, members page checked"
+      "checkedAt": "2026-12-14",
+      "outcome": "applied",
+      "advisors": [
+        "Luis M. Campos"
+      ],
+      "source": "https://baogroup.stanford.edu/people/helen-tran"
     },
     "vp-0515": {
       "checkedAt": "2026-11-28",
@@ -1386,6 +1405,17 @@
       ],
       "source": "https://tvnguyen.group/about/"
     },
+    "vp-0693": {
+      "checkedAt": "2026-12-14",
+      "outcome": "applied",
+      "advisors": [
+        "William Snyder",
+        "Lisa Pearl",
+        "Diane Lillo-Martin",
+        "Letitia Naigles"
+      ],
+      "source": "https://emmanguyenling.github.io/"
+    },
     "vp-0694": {
       "checkedAt": "2026-12-14",
       "outcome": "applied",
@@ -1461,6 +1491,15 @@
       "outcome": "not-found",
       "note": "Checked personal site and official profile (and CV/bio pages where linked); no explicit PhD advisor statement."
     },
+    "vp-0746": {
+      "checkedAt": "2026-12-14",
+      "outcome": "applied",
+      "advisors": [
+        "Stefan Steiner",
+        "Nathaniel Stevens"
+      ],
+      "source": "https://tqtbui.github.io/"
+    },
     "vp-0748": {
       "checkedAt": "2026-11-28",
       "outcome": "applied",
@@ -1534,6 +1573,15 @@
         "Danielle Florens-Zmirou"
       ],
       "source": "https://www.mathgenealogy.com/id.php?id=250922"
+    },
+    "vp-0800": {
+      "checkedAt": "2026-12-14",
+      "outcome": "applied",
+      "advisors": [
+        "Henry Mintzberg",
+        "Frances Westley"
+      ],
+      "source": "https://www.hbs.edu/faculty/Shared%20Documents/events/384/CV-quy-huy-14-november-2012.pdf"
     },
     "vp-0801": {
       "checkedAt": "2026-11-28",
@@ -1723,6 +1771,14 @@
       "outcome": "not-found",
       "note": "Checked personal website, official profile, and available dissertation/genealogy sources; no page explicitly naming the PhD advisor was fetched"
     },
+    "vp-0965": {
+      "checkedAt": "2026-12-14",
+      "outcome": "applied",
+      "advisors": [
+        "Roger Nicoll"
+      ],
+      "source": "https://cdn.vanderbilt.edu/t2-main/medschool-prd/wp-content/uploads/sites/15/2024/01/NguyenQA-CV-feb2024.pdf"
+    },
     "vp-0967": {
       "checkedAt": "2026-11-28",
       "outcome": "applied",
@@ -1773,9 +1829,13 @@
       "source": "https://dspace.mit.edu/handle/1721.1/40305"
     },
     "vp-0998": {
-      "checkedAt": "2026-11-28",
-      "outcome": "not-found",
-      "note": "Checked personal site and official profile (and CV/bio pages where linked); no explicit PhD advisor statement."
+      "checkedAt": "2026-12-14",
+      "outcome": "applied",
+      "advisors": [
+        "Zhenkai Liang",
+        "Min Suk Kang"
+      ],
+      "source": "https://nsg.ethz.ch/people/muoi-tran/"
     },
     "vp-1019": {
       "checkedAt": "2026-12-14",
@@ -1795,6 +1855,15 @@
         "Mark Melitz"
       ],
       "source": "https://www.tuanluong.com/cv.html"
+    },
+    "vp-1029": {
+      "checkedAt": "2026-12-14",
+      "outcome": "applied",
+      "advisors": [
+        "Dirk Baur",
+        "Joey Yang"
+      ],
+      "source": "https://sites.google.com/view/lai-hoang/education"
     },
     "vp-1030": {
       "checkedAt": "2026-11-28",
@@ -1915,14 +1984,13 @@
       "note": "Read personal site (biography names Monash PhD 2010, no advisor); no dissertation record found"
     },
     "vp-1145": {
-      "checkedAt": "2026-11-28",
-      "outcome": "held",
+      "checkedAt": "2026-12-14",
+      "outcome": "applied",
       "advisors": [
         "Catalin Trenchea",
         "William Layton"
       ],
-      "source": "https://www.ornl.gov/staff-profile/hoang-tran",
-      "note": "Ph.D. in Applied Mathematics, University of Pittsburgh, 2013 (via WebFetch of ORNL profile) [held: ORNL page not readable to auditor]"
+      "source": "https://www.ornl.gov/staff-profile/hoang-tran"
     },
     "vp-1152": {
       "checkedAt": "2026-11-28",
@@ -2234,6 +2302,15 @@
       ],
       "source": "https://espace.inrs.ca/id/eprint/6534/1/Nguyen%2C%20Hieu%20Trung.pdf"
     },
+    "vp-1532": {
+      "checkedAt": "2026-12-14",
+      "outcome": "applied",
+      "advisors": [
+        "Boris Mordukhovich",
+        "Pham Duy Khanh"
+      ],
+      "source": "https://dattran24.github.io/"
+    },
     "vp-1533": {
       "checkedAt": "2026-12-14",
       "outcome": "applied",
@@ -2250,6 +2327,15 @@
       ],
       "source": "https://sites.google.com/view/htnguyen/home"
     },
+    "vp-1539": {
+      "checkedAt": "2026-12-14",
+      "outcome": "applied",
+      "advisors": [
+        "Adrian Muntean",
+        "Matteo Colangeli"
+      ],
+      "source": "https://sites.google.com/view/thoa-thieu/home"
+    },
     "vp-1558": {
       "checkedAt": "2026-12-14",
       "outcome": "applied",
@@ -2257,6 +2343,14 @@
         "Jean-Paul Brasselet"
       ],
       "source": "https://theses.hal.science/tel-00875930/document"
+    },
+    "vp-1559": {
+      "checkedAt": "2026-12-14",
+      "outcome": "applied",
+      "advisors": [
+        "Nigel Duffield"
+      ],
+      "source": "https://sites.google.com/site/trangphanlinguist/"
     },
     "vp-1561": {
       "checkedAt": "2026-11-28",
@@ -2354,9 +2448,13 @@
       "note": "Own site/profile read; no explicit doctoral advisor statement (or page blocked/404); one search run"
     },
     "vp-1864": {
-      "checkedAt": "2026-11-28",
-      "outcome": "not-found",
-      "note": "Checked website and AAU VBN profile (PhD award 10 May 2021, no advisor named)."
+      "checkedAt": "2026-12-14",
+      "outcome": "applied",
+      "advisors": [
+        "Christian S. Jensen",
+        "Bin Yang"
+      ],
+      "source": "https://tungk.github.io/pages/profile/"
     },
     "vp-1866": {
       "checkedAt": "2026-12-14",
@@ -2405,6 +2503,14 @@
       ],
       "source": "https://thaihungle.github.io/"
     },
+    "vp-2098": {
+      "checkedAt": "2026-12-14",
+      "outcome": "applied",
+      "advisors": [
+        "Stanley Osher"
+      ],
+      "source": "https://uwaterloo.ca/applied-mathematics/profiles/giang-tran"
+    },
     "vp-2115": {
       "checkedAt": "2026-11-28",
       "outcome": "applied",
@@ -2428,6 +2534,33 @@
         "Willem Zuidema"
       ],
       "source": "https://lephong.github.io/"
+    },
+    "vp-2214": {
+      "checkedAt": "2026-12-14",
+      "outcome": "applied",
+      "advisors": [
+        "Vidhi Chaudhri",
+        "Yijing Wang",
+        "Susanne Janssen"
+      ],
+      "source": "https://www.eur.nl/en/people/phuong-hoan-le"
+    },
+    "vp-2288": {
+      "checkedAt": "2026-12-14",
+      "outcome": "applied",
+      "advisors": [
+        "Bin Ramke"
+      ],
+      "source": "https://daniels.du.edu/assets/diana-khoi-nguyen-CV.pdf"
+    },
+    "vp-2435": {
+      "checkedAt": "2026-12-14",
+      "outcome": "applied",
+      "advisors": [
+        "Lydia Krabbendam",
+        "Catrin Finkenauer"
+      ],
+      "source": "https://tuongvanvu.com/about/"
     },
     "vp-2450": {
       "checkedAt": "2026-12-14",
@@ -2494,6 +2627,14 @@
       ],
       "source": "https://theses.fr/2015EHES0145.rdf"
     },
+    "vp-2544": {
+      "checkedAt": "2026-12-14",
+      "outcome": "applied",
+      "advisors": [
+        "Wilfried Philips"
+      ],
+      "source": "https://telin.ugent.be/~hluong/"
+    },
     "vp-2546": {
       "checkedAt": "2026-11-28",
       "outcome": "applied",
@@ -2557,6 +2698,14 @@
       ],
       "source": "https://api.archives-ouvertes.fr/search/?q=halId_s%3Atel-02301728&fl=docType_s%2CauthFullName_s%2CproducedDate_s%2CauthorityInstitution_s%2Cdirector_s%2Curi_s%2CfileMain_s%2Ctitle_s%2CnntId_s&wt=json&rows=25&sort=producedDate_s+asc"
     },
+    "vp-2593": {
+      "checkedAt": "2026-12-14",
+      "outcome": "applied",
+      "advisors": [
+        "Douglas H. Graham"
+      ],
+      "source": "https://www.ensat.fr/fr/formations/les-enseignants/genevieve-thi-dieu-phuong-nguyen.html"
+    },
     "vp-2594": {
       "checkedAt": "2026-12-14",
       "outcome": "applied",
@@ -2611,6 +2760,14 @@
       "outcome": "not-found",
       "note": "Checked website and SHSU profile; only mentions \"my advisor\" unnamed in an I-Corps context."
     },
+    "vp-2831": {
+      "checkedAt": "2026-12-14",
+      "outcome": "applied",
+      "advisors": [
+        "Mushtaq H. Khan"
+      ],
+      "source": "https://economicsdept.blogs.bucknell.edu/files/2022/09/Ngo-CV-2021.pdf"
+    },
     "vp-2832": {
       "checkedAt": "2026-12-04",
       "outcome": "not-found",
@@ -2656,9 +2813,13 @@
       "note": "Own site/profile read; no explicit doctoral advisor statement (or page blocked/404); one search run"
     },
     "vp-2924": {
-      "checkedAt": "2026-12-04",
-      "outcome": "not-found",
-      "note": "Own site/profile read; no explicit doctoral advisor statement (or page blocked/404); one search run"
+      "checkedAt": "2026-12-14",
+      "outcome": "applied",
+      "advisors": [
+        "A. Nijholt",
+        "J. Zwiers"
+      ],
+      "source": "https://ris.utwente.nl/ws/portalfiles/portal/6039785/thesis_T_Bui.pdf"
     },
     "vp-2932": {
       "checkedAt": "2026-11-28",
@@ -3104,6 +3265,14 @@
       "outcome": "not-found",
       "note": "researchmap returned 403; AIST profile not checked for advisor; no dissertation record found"
     },
+    "vp-3372": {
+      "checkedAt": "2026-12-14",
+      "outcome": "applied",
+      "advisors": [
+        "Nicolas Cowan"
+      ],
+      "source": "https://lisadang27.github.io/cv.pdf"
+    },
     "vp-3387": {
       "checkedAt": "2026-11-28",
       "outcome": "not-found",
@@ -3145,6 +3314,22 @@
       "outcome": "not-found",
       "note": "Read website and UT Dallas profile; no advisor named"
     },
+    "vp-3425": {
+      "checkedAt": "2026-12-14",
+      "outcome": "applied",
+      "advisors": [
+        "Joseph A. Wolf"
+      ],
+      "source": "https://users.rowan.edu/~nguyen/"
+    },
+    "vp-3430": {
+      "checkedAt": "2026-12-14",
+      "outcome": "applied",
+      "advisors": [
+        "Daniel K. Nakano"
+      ],
+      "source": "https://faculty.ung.edu/nvngo/cv.pdf"
+    },
     "vp-3435": {
       "checkedAt": "2026-12-14",
       "outcome": "applied",
@@ -3163,6 +3348,14 @@
       ],
       "source": "https://www.math.ksu.edu/about/news-calendar/news/newsletter/2024/new-graduates/index.html"
     },
+    "vp-3441": {
+      "checkedAt": "2026-12-14",
+      "outcome": "applied",
+      "advisors": [
+        "David Fisher"
+      ],
+      "source": "https://drive.google.com/uc?export=download&id=1fp-uc3pU9jZw3zJbP7ofj3J8W-g8tEhY"
+    },
     "vp-3518": {
       "checkedAt": "2026-12-14",
       "outcome": "applied",
@@ -3180,6 +3373,22 @@
       ],
       "source": "https://floridapoly.edu/faculty/bios/hoan-ngo/"
     },
+    "vp-3536": {
+      "checkedAt": "2026-12-14",
+      "outcome": "applied",
+      "advisors": [
+        "Mark A. Johnson"
+      ],
+      "source": "https://www.reed.edu/faculty-profiles/profiles/khuu-thien.html"
+    },
+    "vp-3538": {
+      "checkedAt": "2026-12-14",
+      "outcome": "applied",
+      "advisors": [
+        "Rodica Curtu"
+      ],
+      "source": "https://quynh-anh-nguyen.weebly.com/"
+    },
     "vp-3576": {
       "checkedAt": "2026-11-28",
       "outcome": "applied",
@@ -3192,6 +3401,14 @@
       "checkedAt": "2026-11-28",
       "outcome": "not-found",
       "note": "React site and GitHub profile give no PhD/advisor text; UMKC dissertation not found"
+    },
+    "vp-3593": {
+      "checkedAt": "2026-12-14",
+      "outcome": "applied",
+      "advisors": [
+        "Boris Mordukhovich"
+      ],
+      "source": "https://www.math.lsu.edu/~malisoff/LCMCT/MCT07/nn.pdf"
     },
     "vp-3603": {
       "checkedAt": "2026-12-14",
@@ -3377,6 +3594,14 @@
       ],
       "source": "https://api.archives-ouvertes.fr/search/?q=halId_s%3Atel-03745631&fl=docType_s%2CauthFullName_s%2CproducedDate_s%2CauthorityInstitution_s%2Cdirector_s%2Curi_s%2CfileMain_s%2Ctitle_s%2CnntId_s&wt=json&rows=25&sort=producedDate_s+asc"
     },
+    "vp-4117": {
+      "checkedAt": "2026-12-14",
+      "outcome": "applied",
+      "advisors": [
+        "Troy Van Voorhis"
+      ],
+      "source": "https://trangroup.chemistry.msstate.edu/"
+    },
     "vp-4122": {
       "checkedAt": "2026-11-28",
       "outcome": "not-found",
@@ -3487,6 +3712,15 @@
       ],
       "source": "https://jackluu.io/"
     },
+    "vp-4978": {
+      "checkedAt": "2026-12-14",
+      "outcome": "applied",
+      "advisors": [
+        "Yuliya Gorb",
+        "Silvia Jiménez Bolaños"
+      ],
+      "source": "https://thuyend.github.io/"
+    },
     "vp-5008": {
       "checkedAt": "2026-11-28",
       "outcome": "not-found",
@@ -3509,9 +3743,12 @@
       "source": "https://tunguyenthaison.github.io/"
     },
     "vp-5087": {
-      "checkedAt": "2026-11-28",
-      "outcome": "not-found",
-      "note": "Personal site/resume have no advisor text; University of Iowa dissertation record not found"
+      "checkedAt": "2026-12-14",
+      "outcome": "applied",
+      "advisors": [
+        "Zubair Shafiq"
+      ],
+      "source": "https://web.cs.ucdavis.edu/~zubair/files/Dr-Huyen-Le.pdf"
     },
     "vp-5310": {
       "checkedAt": "2026-11-28",
