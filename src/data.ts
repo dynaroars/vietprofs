@@ -370,6 +370,7 @@ export function fieldRegionPath(field: string, region: string): string {
 }
 
 export const MIN_ROSTER_HUB_SIZE = 3;
+export const MIN_INDEXABLE_HUB_SIZE = 10;
 export const ROSTER_CONTINENTS = [
   'North America',
   'Europe',
@@ -381,6 +382,10 @@ export const ROSTER_CONTINENTS = [
 
 export function hasEnoughPeopleForRosterHub(memberCount: number): boolean {
   return memberCount >= MIN_ROSTER_HUB_SIZE;
+}
+
+export function hasEnoughPeopleForIndexedHub(memberCount: number): boolean {
+  return memberCount >= MIN_INDEXABLE_HUB_SIZE;
 }
 
 // The displayed title combines the stored career level (`rank`, one of RANKS) with the track, so

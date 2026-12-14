@@ -221,8 +221,9 @@ export function renderRosterEntry(
       : 'United States';
   const countryTargetUrl = countryHubAvailable
     ? `${baseUrl}${regionPath(countryTarget)}`
-    : `${baseUrl}index.html?loc=${encodeURIComponent(countryTarget === 'United States' ? 'US' : countryTarget)}`;
-  const locBadge = `<a class="loc-badge-link" href="${escapeHtml(countryTargetUrl)}" title="${countryHubAvailable ? 'Explore' : 'Filter'} ${escapeHtml(person.country || 'United States')} directory"><span class="loc-badge"><span class="country-flag" aria-hidden="true">${countryFlag(person.country)}</span></span></a>`;
+    : `${baseUrl}?loc=${encodeURIComponent(countryTarget === 'United States' ? 'US' : countryTarget)}`;
+  const locRel = countryHubAvailable ? '' : ' rel="nofollow"';
+  const locBadge = `<a class="loc-badge-link" href="${escapeHtml(countryTargetUrl)}"${locRel} title="${countryHubAvailable ? 'Explore' : 'Filter'} ${escapeHtml(person.country || 'United States')} directory"><span class="loc-badge"><span class="country-flag" aria-hidden="true">${countryFlag(person.country)}</span></span></a>`;
 
   return `
     <div class="entry entry-with-portrait">

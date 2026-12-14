@@ -9,14 +9,20 @@
 //
 // --apply takes the researcher's findings, [{id, name, found, advisors, source, quote, note}],
 // re-fetches each source, and writes an advisor only when the quote has an advisor cue word,
-// the passage occurs on the live page and names every proposed advisor. Confirm the identity and
+// the passage occurs on the live page and names every proposed advisor. For nearby CV blocks,
+// quote can instead be an array, one complete doctoral role per name in document order, e.g.
+// ["Ann Smith (PhD supervisor)", "Joe Tran (PhD co-supervisor)"]. Confirm the identity and
 // doctoral role manually before submitting a finding. --complete allows a sourced superset of an
 // existing list, retaining every existing advisor and their spelling.
 import { execFileSync } from 'node:child_process';
 import { readFile, writeFile } from 'node:fs/promises';
 import { parseArgs } from 'node:util';
 import { type RosterEntry, fieldOf } from '../src/data.ts';
-import { checkAdvisorPassage, completeAdvisorList } from './lib/advisor-evidence.ts';
+import {
+  checkAdvisorPassage,
+  checkThesesFrRecord,
+  completeAdvisorList,
+} from './lib/advisor-evidence.ts';
 import { stripHtml } from './lib/utils.ts';
 
 const LOG = 'maintenance/advisor-fill.json';
@@ -54,7 +60,7 @@ interface Result {
   found?: boolean;
   advisors?: string[];
   source?: string;
-  quote?: string;
+  quote?: string | string[];
   note?: string;
 }
 
@@ -80,9 +86,15 @@ function due(id: string): boolean {
   return age >= RETRY_DAYS[rec.outcome];
 }
 
-async function pageText(url: string): Promise<string> {
+async function checkSource(
+  url: string,
+  quote: string | string[],
+  advisors: string[],
+  graduate: string,
+) {
   const res = await fetch(url, {
-    headers: { 'user-agent': 'Mozilla/5.0' },
+    // Identify the checker to university repositories, including Figshare PDF downloads.
+    headers: { 'user-agent': 'VietProfs/1.0 (https://github.com/dynaroars/vietprofs)' },
     redirect: 'follow',
     signal: AbortSignal.timeout(40_000),
   });
@@ -91,30 +103,44 @@ async function pageText(url: string): Promise<string> {
     throw new Error(`HTTP ${res.status}`);
   }
   const buf = Buffer.from(await res.arrayBuffer());
+  if (/^https:\/\/(?:www\.)?theses\.fr\/.*\.rdf/i.test(url)) {
+    if (Array.isArray(quote)) return 'a thesis record requires the complete catalog passage';
+    return checkThesesFrRecord({
+      url,
+      responseUrl: res.url,
+      xml: buf.toString('utf8'),
+      graduate,
+      quote,
+      advisors,
+    });
+  }
   if (buf.subarray(0, 4).toString() === '%PDF') {
-    return execFileSync('pdftotext', ['-', '-'], { input: buf, maxBuffer: 64 << 20 }).toString();
+    const page = execFileSync('pdftotext', ['-', '-'], {
+      input: buf,
+      maxBuffer: 64 << 20,
+    }).toString();
+    return checkAdvisorPassage(page, quote, advisors);
   }
   const html = buf
     .toString('utf8')
     .replace(/<!--[\s\S]*?-->|<(head|template|noscript)\b[^>]*>[\s\S]*?<\/\1\s*>/gi, ' ');
-  return stripHtml(html).replace(/&#(x[\da-f]+|\d+);/gi, (_, digits: string) => {
+  const page = stripHtml(html).replace(/&#(x[\da-f]+|\d+);/gi, (_, digits: string) => {
     const code = digits.toLowerCase().startsWith('x')
       ? Number.parseInt(digits.slice(1), 16)
       : Number(digits);
     return code <= 0x10ffff ? String.fromCodePoint(code) : ' ';
   });
+  return checkAdvisorPassage(page, quote, advisors);
 }
 
-async function check(r: Result): Promise<string | null> {
-  if (!r.quote?.trim()) return 'no quote';
+async function check(r: Result, graduate: string): Promise<string | null> {
+  if (!r.quote || (typeof r.quote === 'string' && !r.quote.trim())) return 'no quote';
   if (!r.source) return 'no source';
-  let page: string;
   try {
-    page = await pageText(r.source);
+    return await checkSource(r.source, r.quote, r.advisors ?? [], graduate);
   } catch (e) {
     return `source not readable (${(e as Error).message})`;
   }
-  return checkAdvisorPassage(page, r.quote, r.advisors ?? []);
 }
 
 const next = arg('next');
@@ -144,6 +170,22 @@ if (next) {
   const dry = cli.dry;
   const results: Result[] = JSON.parse(await readFile(applyPath, 'utf8'));
   const byId = new Map(roster.map((e) => [e.id, e]));
+  // Check the whole file before a fetch or a write. A stale ID/name pair can
+  // attach a real quote to the wrong graduate. A malformed hit must never
+  // schedule that graduate as a one-year miss.
+  const seen = new Set<string>();
+  for (const r of results) {
+    if (seen.has(r.id)) throw new Error(`Duplicate advisor result for ${r.id}`);
+    seen.add(r.id);
+    const entry = byId.get(r.id);
+    if (entry && r.name !== undefined && r.name !== entry.name) {
+      throw new Error(`Roster name mismatch for ${r.id}: expected ${entry.name}`);
+    }
+    const hasNames = r.advisors?.some((name) => name.trim()) ?? false;
+    if (typeof r.found !== 'boolean' || r.found !== hasNames) {
+      throw new Error(`Inconsistent found/advisors for ${r.id}`);
+    }
+  }
   const counts = { applied: 0, held: 0, 'not-found': 0 };
   for (const r of results) {
     const entry = byId.get(r.id);
@@ -166,7 +208,7 @@ if (next) {
     if (!r.found || !advisors.length) {
       rec = { checkedAt: today, outcome: 'not-found', note: r.note };
     } else {
-      const why = await check({ ...r, advisors: proposed });
+      const why = await check({ ...r, advisors: proposed }, entry.name);
       rec = why
         ? { checkedAt: today, outcome: 'held', advisors, source: r.source, note: why }
         : { checkedAt: today, outcome: 'applied', advisors, source: r.source };

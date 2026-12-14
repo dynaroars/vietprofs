@@ -425,6 +425,10 @@ institution and no `phdAdvisors`, CS and STEM first, skipping ids checked recent
    `dc.contributor.advisor`) and the Mathematics Genealogy Project. Record
    `{id, name, found, advisors, source, quote, note}`: `quote` is the exact sentence that names
    the advisor as the PhD advisor, copied from `source`, and `source` is the page it came from.
+   Use each ID once, and copy its current roster name including any disambiguation suffix.
+   Set `found` to true with the advisor names or false for a researched miss with no names.
+   A duplicate ID, a mismatched roster name, or an inconsistent `found` value stops the
+   import before any file is written. Keep incomplete searches out of the miss log.
 2. Accept only an explicit doctoral role: "PhD advisor", "dissertation supervised by", "studied
    under", a thesis's director/supervisor/promotor field, a Math Genealogy record. Reject
    Wikipedia or Neurotree as the only source, "worked with" or "joined the group of", unlabelled
@@ -437,6 +441,13 @@ institution and no `phdAdvisors`, CS and STEM first, skipping ids checked recent
    and the doctoral role yourself. Other results are logged as held or not found. PDF sources
    need `pdftotext` (install `poppler-utils` if it is missing). Don't edit `phdAdvisors` by hand
    to get around a hold.
+   For a French thesis, check the author, topic and school in the [national catalog](https://theses.fr/).
+   Its [open dataset](https://www.data.gouv.fr/fr/datasets/theses-soutenues-en-france-depuis-1985/)
+   can help locate a thesis number (NNT). Use `https://theses.fr/<NNT>.rdf` as a single-record
+   source. Copy the adjacent `Directeur de thèse / Thesis advisor` labels and `Family, Given`
+   values in order from the `marcrel:ths` fields for the quote. Enter each advisor as
+   `Given Family`. The checker compares the record identifier, author and complete supervisor
+   list. Also check the dissertation or CV for co-supervisors missing from the catalog.
    For an existing partial list, give the full set in source order and use `--complete --dry`.
    Check each match before running with `--complete`. Every existing advisor must match one
    name unambiguously and retain their spelling. An incomplete or failed extension leaves

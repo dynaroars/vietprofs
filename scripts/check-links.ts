@@ -214,7 +214,12 @@ async function checkOne(entry: UrlEntry): Promise<CheckResult> {
     } else {
       try {
         res = await fetchWith('HEAD');
-        if (res.status === 405 || res.status === 403 || res.status === 400 || res.status === 404) {
+        if (
+          res.status === 405 ||
+          res.status === 403 ||
+          res.status === 400 ||
+          DEAD_STATUSES.has(res.status)
+        ) {
           await res.body?.cancel().catch(() => {});
           res = await fetchWith('GET');
         }

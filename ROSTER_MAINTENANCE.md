@@ -977,7 +977,10 @@ These network requests are separate from `npm test`.
 The workflow saves the full JSON as the **link-findings** artifact. The tracking Issue has a
 limited preview. Start with `broken` (HTTP 404 or 410 and DNS failures), then inspect `warnings`
 (e.g. directory redirects, missing names, soft 404s). `unverifiable` includes challenges, empty
-pages, PDFs, timeouts and failed body reads. Try another official page or a browser. A full name
+pages, temporary outages, PDFs, timeouts and failed body reads. Try another official page or a browser.
+Use `--field websiteUrl --verify-content` to check personal and lab pages for outage notices
+and expired domains. A server can return HTTP 200 for either. Retry a temporary outage before
+replacing a URL. A full name
 match alone cannot verify identity, rank or institution. Never retire an ID from a link check alone.
 
 By default the checker tries the Wayback Machine for up to 500 eligible broken or unverifiable
