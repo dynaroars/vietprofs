@@ -213,7 +213,7 @@ test('social preview cards and SEO metadata cover primary entry points', async (
   assert.match(generator, /<sitemapindex xmlns=/);
   assert.match(generator, /sitemaps\/core\.xml/);
   assert.match(generator, /sitemaps\/hubs\.xml/);
-  assert.match(generator, /sitemaps\/people\.xml/);
+  assert.doesNotMatch(generator, /sitemaps\/people\.xml/);
   assert.match(generator, /noindex, follow/);
   assert.match(generator, /function buildProfileSummary/);
   assert.doesNotMatch(generator, /index\.html\?/);

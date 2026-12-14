@@ -1258,11 +1258,6 @@ async function main() {
         ),
       ),
     );
-    const peopleSitemap = wrapUrlset(
-      roster.map((person) =>
-        urlEntry(absoluteUrl(personPath(person.id)), person.lastUpdatedAt?.slice(0, 10)),
-      ),
-    );
 
     const sitemapsDir = resolve(output, 'sitemaps');
     await rm(sitemapsDir, { recursive: true, force: true });
@@ -1270,10 +1265,9 @@ async function main() {
     await Promise.all([
       writeFile(resolve(sitemapsDir, 'core.xml'), coreSitemap),
       writeFile(resolve(sitemapsDir, 'hubs.xml'), hubSitemap),
-      writeFile(resolve(sitemapsDir, 'people.xml'), peopleSitemap),
     ]);
 
-    const sitemapIndex = `<?xml version="1.0" encoding="UTF-8"?>\n<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n  <sitemap>\n    <loc>${siteUrl}/sitemaps/core.xml</loc>\n    <lastmod>${latestRosterDate}</lastmod>\n  </sitemap>\n  <sitemap>\n    <loc>${siteUrl}/sitemaps/hubs.xml</loc>\n    <lastmod>${latestRosterDate}</lastmod>\n  </sitemap>\n  <sitemap>\n    <loc>${siteUrl}/sitemaps/people.xml</loc>\n    <lastmod>${latestRosterDate}</lastmod>\n  </sitemap>\n</sitemapindex>\n`;
+    const sitemapIndex = `<?xml version="1.0" encoding="UTF-8"?>\n<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n  <sitemap>\n    <loc>${siteUrl}/sitemaps/core.xml</loc>\n    <lastmod>${latestRosterDate}</lastmod>\n  </sitemap>\n  <sitemap>\n    <loc>${siteUrl}/sitemaps/hubs.xml</loc>\n    <lastmod>${latestRosterDate}</lastmod>\n  </sitemap>\n</sitemapindex>\n`;
     await writeFile(resolve(output, 'sitemap.xml'), sitemapIndex);
   }
 
