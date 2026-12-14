@@ -2,7 +2,13 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import type { RosterEntry } from '../src/data.ts';
 import { feederAudit } from '../scripts/lib/discovery.ts';
-import { auditRoster, yearCohort } from '../scripts/audit-roster.ts';
+import {
+  advisorLeads,
+  auditRoster,
+  historicalRoster,
+  schoolCohort,
+  yearCohort,
+} from '../scripts/audit-roster.ts';
 
 function row(id: string, fields: Partial<RosterEntry> = {}): RosterEntry {
   return {
@@ -51,6 +57,7 @@ test('audit separates coverage from evidence queues and uses the site sectors', 
     nonAcademicEvidenceCheck: ['b'],
     missingAdvisorsWithWebsiteAndPhd: [],
     sameProfileAndWebsite: ['a'],
+    paginatedProfile: [],
     bothNameForms: ['a'],
     unconfirmed: ['b'],
   });
@@ -153,4 +160,98 @@ test('translation checks retain campus qualifiers and do not reorder English nam
   );
   rows.push(row('other', { university: 'Université Sorbonne Paris Nord' }));
   assert.deepEqual(feederAudit(rows).possibleVariants, []);
+});
+
+test('pre-ID comparisons use name and institution or a corroborated profile URL, never row order', () => {
+  const first = [
+    row('a', { name: 'Minh Q. Le', profileUrl: 'https://example.edu/minh/' }),
+    row('b', { name: 'Anh Dao', profileUrl: 'https://example.edu/anh' }),
+    row('c', { name: 'Vu Pham', profileUrl: 'https://example.edu/vu' }),
+  ];
+  const legacy = [
+    { ...first[1], id: undefined, profileUrl: 'https://old.example.edu/dao' },
+    { ...first[0], id: undefined, name: 'Minh Le', profileUrl: 'http://www.example.edu/minh' },
+    { ...first[2], id: undefined, university: 'Former University' },
+    { ...first[0], id: undefined, name: 'Unrelated Name' },
+  ];
+  const result = historicalRoster(legacy, first);
+  assert.deepEqual(
+    result.rows.map((p) => p.id),
+    ['b', 'a', 'c'],
+  );
+  assert.deepEqual(result.unmatched, [{ name: 'Unrelated Name', university: 'Other University' }]);
+  assert.ok(legacy.every((p) => p.id === undefined));
+  assert.deepEqual(historicalRoster([row('preserved')], []).rows, [row('preserved')]);
+});
+
+test('the legacy crosswalk refuses ties and many-to-one matches on either side', () => {
+  const legacy = { ...row('a'), id: undefined };
+  const a = row('a');
+  assert.equal(historicalRoster([legacy], [a, row('b')]).unmatched.length, 1);
+  assert.equal(historicalRoster([legacy, legacy], [a]).unmatched.length, 2);
+  assert.equal(historicalRoster([{ ...legacy, university: 'Different' }], [a]).unmatched.length, 1);
+  const alternate = { ...row('b'), university: 'Different', profileUrl: 'https://example.org/b' };
+  assert.equal(
+    historicalRoster([{ ...legacy, profileUrl: alternate.profileUrl }], [a, alternate]).rows.length,
+    0,
+  );
+});
+
+test('school reviews flag a retained employer match at import even if the faculty member moved', () => {
+  const before = ['move', 'same', 'gone', 'clear', 'edit', 'old'].map((id) =>
+    row(id, {
+      msInstitution: id === 'old' ? 'Other University' : undefined,
+    }),
+  );
+  const after = [...before, row('fresh')].map((p) => ({
+    ...p,
+    msInstitution: p.id === 'same' ? 'New University' : 'Other University',
+  }));
+  const current = after
+    .filter((p) => p.id !== 'gone')
+    .map((p) => ({
+      ...p,
+      university: 'New University',
+      msInstitution:
+        p.id === 'clear' ? undefined : p.id === 'edit' ? 'Corrected University' : p.msInstitution,
+    }));
+  assert.deepEqual(schoolCohort(before, after, current, 'msInstitution'), {
+    changed: 5,
+    absent: 1,
+    removed: 1,
+    different: 1,
+    retained: ['move', 'same'],
+    matchedEmployerAtImport: ['move'],
+  });
+});
+
+test('advisor leads retain namesakes, ignore inferred spellings and omit self matches', () => {
+  const rows = [
+    row('s', { name: 'Anh Do', phdAdvisors: ['Tin Nguyen', 'Lê Hà', 'Anh Do', 'Lam', 'Mai Bui'] }),
+    row('b', { name: 'Tin Nguyen - University B' }),
+    row('a', { name: 'Nguyễn Tín', vietnameseName: 'Nguyễn Tín' }),
+    row('c', { name: 'Emily Smith', vietnameseName: 'Hà Lê' }),
+    row('d', { name: 'Lam' }),
+    row('e', { name: 'Amy Smith', vietnameseNameInferred: 'Bùi Mai' }),
+  ];
+  assert.deepEqual(advisorLeads(rows, []), [
+    { student: 's', advisor: 'Tin Nguyen', candidates: ['a', 'b'] },
+    { student: 's', advisor: 'Lê Hà', candidates: ['c'] },
+  ]);
+});
+
+test('only a doctoral edge from an advisor candidate to this student resolves a lead', () => {
+  const rows = [
+    row('s', { phdAdvisors: ['Tin Nguyen'] }),
+    row('a', { name: 'Tin Nguyen - School A' }),
+    row('b', { name: 'Tin Nguyen - School B' }),
+  ];
+  const edge = { type: 'doctoral-advisor', sourceId: 'a', targetId: 's' } as const;
+  assert.deepEqual(advisorLeads(rows, [edge]), []);
+  const others = [
+    { ...edge, type: 'coauthor' },
+    { ...edge, sourceId: 's', targetId: 'a' },
+    { ...edge, targetId: 'b' },
+  ] as const;
+  assert.deepEqual(advisorLeads(rows, [...others]), advisorLeads(rows, []));
 });

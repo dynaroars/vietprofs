@@ -1,18 +1,27 @@
 import { stripDiacritics } from '../../src/utils.ts';
 import { stripHtml } from './utils.ts';
 
-type ContentCheck = { warning?: string; unverifiable?: string };
+export const emptyProfile = 'Empty HTML or JavaScript shell';
+
+export type ContentCheck = { warning?: string; unverifiable?: string };
 
 const challenge =
-  /<title[^>]*>\s*(?:just a moment|access denied|attention required|security verification|robot check|checking your browser)|request unsuccessful\.\s*incapsula incident|performing security verification|verify (?:that )?you are human|anti-ddos flood protection/i;
+  /<title[^>]*>\s*(?:just a moment|access denied|attention required|security verification|robot check|radware captcha page|checking your browser)|request unsuccessful\.\s*incapsula incident|performing security verification|verify (?:that )?you are human|anti-ddos flood protection/i;
 const missing =
   /<(title|h1)\b[^>]*>[^<]*(?:\b404\b|not found|does not exist|page non trouvée|fehlerseite)[^<]*<\/(?:title|h1)>/i;
 
 // Restrict placeholders to headings. Research on outages or a site-wide
 // maintenance notice in a footer should not disqualify a faculty bio.
 function placeholder(html: string): ContentCheck | undefined {
-  for (const match of html.matchAll(/<(title|h1)\b[^>]*>([\s\S]*?)<\/\1\s*>/gi)) {
+  for (const match of html.matchAll(/<(title|h[12])\b[^>]*>([\s\S]*?)<\/\1\s*>/gi)) {
     const heading = stripHtml(match[2]);
+    if (
+      /^(?:crowdsec challenge|making sure you(?:['’]|&#39;|&apos;)re not a bot!?|the request\s*\/\s*response that are contrary to the web firewall security policies have been blocked\.?)$/i.test(
+        heading,
+      )
+    )
+      return { unverifiable: 'Access challenge' };
+    if (match[1].toLowerCase() === 'h2') continue;
     if (
       /^(?:service outage|(?:web)?site (?:is )?(?:temporarily unavailable|under maintenance)|scheduled maintenance)(?:$|\s+[|–—-]\s)/i.test(
         heading,
@@ -80,14 +89,89 @@ export function inspectHtml(html: string, profileName?: string): ContentCheck {
       : Number(digits);
     return code <= 0x10ffff ? String.fromCodePoint(code) : ' ';
   });
-  if (!/[\p{L}\p{N}]/u.test(text)) return { unverifiable: 'Empty HTML or JavaScript shell' };
+  // Discovery portals include a legacy browser fallback even when the
+  // profile itself needs JavaScript. Ignore it only when it is the entire body.
   if (
-    /this page could not be found|the requested URL was not found|profile no longer available|employee not found|faculty member not found|resource you are looking for has been removed/i.test(
+    !/[\p{L}\p{N}]/u.test(text) ||
+    /^[ |]*browser not supported[ |]+your browser \(internet explorer or other legacy browser\) is not supported by this application\.?[ |]*$/i.test(
+      text,
+    )
+  )
+    return { unverifiable: emptyProfile };
+  if (
+    /this page could not be found|the requested URL was not found|profile no longer available|the staff profile you are trying to view does not exist|employee not found|faculty member not found|resource you are looking for has been removed/i.test(
       text,
     )
   )
     return { warning: 'Possible soft 404 in page text' };
+  // Profiles RNS can retain the person's name in an h2 above an empty
+  // profile panel. A title and a site footer alone cannot verify a role.
+  if (
+    profileName &&
+    /\bid=["']profilesMainRow["']/i.test(visible) &&
+    /\bitemtype=["']https?:\/\/schema\.org\/Person["']/i.test(visible) &&
+    /<div\b[^>]*\sclass=["']panelMain["'][^>]*>\s*<\/div\s*>/i.test(visible)
+  )
+    return { warning: 'Empty Profiles RNS panel. Check the current appointment manually.' };
   if (profileName && !mentionsName(text, profileName))
     return { warning: 'Full name not located together in page text. Check the profile manually.' };
   return {};
+}
+
+// A search index can still contain the person's full name in a filter or
+// result. Check whether a redirect lost the individual profile, independently
+// of the HTML name check. Avoid including private query values in the report.
+export function redirectWarning(from: string, to: string, field: string): string | undefined {
+  if (!to || from === to) return;
+  try {
+    const start = new URL(from);
+    const end = new URL(to);
+    const path = (u: URL) => u.pathname.replace(/\/+$/, '') || '/';
+    const original = path(start);
+    const destination = path(end);
+    // A login wall can return HTTP 200 and repeat a profile name or URL.
+    // Report only the host, never an identity hint or continuation token.
+    if (
+      end.hostname === 'accounts.google.com' ||
+      end.hostname === 'login.microsoftonline.com' ||
+      end.hostname === 'login.live.com'
+    )
+      return `Redirected to a sign-in page (${end.hostname}). Check public access manually.`;
+    // Session, locale and tracking parameters do not identify a person.
+    // A search term can reappear in the results without opening a profile.
+    const search = /\/(?:search|search-results)(?:\.(?:html?|php|aspx?))?$/i.test(destination);
+    const identifyingQuery = (u: URL) =>
+      [...u.searchParams].some(([key, value]) => {
+        // Miami names an individual directory path in up. Uppsala uses a
+        // staff number in query. Neither a generic search nor a blank key
+        // establishes that the redirect retained an individual profile.
+        if (key === 'up')
+          return /\/directory$/i.test(path(u)) && /^\/directory\/[\w-][\w.-]*\/?$/.test(value);
+        if (key === 'query') return /\/staff$/i.test(path(u)) && /^N\d{2}-\d{4}$/.test(value);
+        return (
+          (!search || key.toLowerCase() !== 'q') &&
+          /^(?:(?:user|person|profile|staff|faculty|member|author|expert|res|researcher)(?:[_-]?(?:id|name))?|id|uid|pid|slug|name|q)$/i.test(
+            key,
+          ) &&
+          value.trim()
+        );
+      });
+    if (identifyingQuery(end)) return;
+    const lostQuery = identifyingQuery(start);
+    if (original.toLowerCase() === destination.toLowerCase() && !lostQuery) return;
+    if (original === '/' && !lostQuery && !search) return;
+
+    const root = /^\/(?:faculty|people|directory)?$/i.test(destination);
+    const directory =
+      search ||
+      /\/(?:people|faculty|directory|staff|researchers|experts|profiles|faculty-directory|staff-directory)(?:\.(?:html?|php|aspx?))?$/i.test(
+        destination,
+      );
+    if ((root && (original.length > 5 || lostQuery)) || (field === 'profileUrl' && directory)) {
+      return `Redirected to a directory root or search page (${end.hostname}${destination}). Check manually.`;
+    }
+  } catch {
+    // Malformed source URLs are handled by the URL validator.
+  }
+  return undefined;
 }

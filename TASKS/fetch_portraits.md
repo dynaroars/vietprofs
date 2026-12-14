@@ -84,7 +84,8 @@ swallows errors.
 ```bash
 git checkout main && git pull --ff-only
 npx playwright install chromium                    # once per session: headless fallback for JavaScript-built pages and curl-blocked images
-node scripts/fetch-portraits.ts --status        # syncs the queue with the roster; newestPending = what --next picks
+node scripts/fetch-portraits.ts --status         # preview the current queue and next pending IDs
+node scripts/fetch-portraits.ts --status --sync  # save a full reconciliation when needed
 node scripts/fetch-portraits.ts --next=10 --apply      # newest never-attempted 10; stores HIGH-confidence candidates
 node scripts/fetch-portraits.ts --refused=10 --apply   # 10 entries whose photo was refused by the old size/aspect gate
 node scripts/fetch-portraits.ts --ids=vp-0123,vp-0456 --apply   # specific entries (the links rotation uses this)
@@ -97,6 +98,16 @@ review-only: the ledger note gives the snapshot date, and you should look for a 
 the live page or a newer official source before accepting one. An image whose live URL fails is
 also fetched from its archived copy, so the stored bytes still match `portraitSource`. Pass
 `--no-wayback` to skip both lookups.
+
+Run `node scripts/fetch-portraits.ts --sample` to preview the regression sample.
+Without `--apply`, searches print the candidate page, image and outcome and leave
+the evidence log, queue and roster alone. For an existing portrait, only a
+successful `--replace --apply` updates its provenance. A blocked page or a
+rejected replacement leaves the published source in place.
+
+Targeted `--ids`, `--refused`, `--sample` and `--store` runs keep unrelated queue rows unchanged.
+A full sync restores missing batch numbers, drops retired IDs and adds missing portraits.
+It preserves existing batch numbers and retry status.
 
 Then open every portrait this batch added (`git status --porcelain public/portraits/`) and look at
 it against the section 2 rejection rules. For any that fail, remove that entry's `portrait` and
@@ -124,6 +135,21 @@ someone looks at it. Until 2026-10-14 nobody did, so most found photos were neve
 ```bash
 node scripts/fetch-portraits.ts --review        # needs_review candidates still missing a portrait
 ```
+
+A URL in a query string can be a tracking referrer. The scanner ignores
+known beacons, sharing widgets, Profiles RNS expand and collapse controls,
+and common stock avatars. The same exclusions apply to saved candidates in
+`--review` and `--store`. When a review entry points at a control, return to
+the person’s profile or affiliated hospital page to look for a labeled image.
+The scanner recognizes names in image filenames, labels and
+individual photo endpoints. A shared lab directory alone cannot identify a
+person. If the filename and an explicit portrait label disagree, check the
+person's card and a second named source before accepting a `conflicting_label`
+candidate. Image optimizers can supply a nested image filename. A social preview alone
+(`social_preview`) requires manual review. A generic `profile_markup` lead
+must be the only candidate on its page. For directories, check the individual
+profile and the image label on that person's card, including the original
+language if the English page lacks a label.
 
 For each one, reject it on sight if the URL is a logo, a default or placeholder avatar, or another
 person's name. Otherwise open `pageUrl` and confirm the image is the one beside this person's
