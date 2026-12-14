@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-12T14:15:00.000Z",
+  "updatedAt": "2026-12-14T01:22:18.074Z",
   "relationships": [
     {
       "id": "rel-coauthor-vp-0015-vp-0018",
@@ -6779,6 +6779,53 @@
         }
       ],
       "verifiedAt": "2026-12-12T14:15:00.000Z",
+      "direct": false,
+      "notes": ""
+    },
+    {
+      "id": "rel-doctoral-advisor-vp-1174-vp-1207",
+      "type": "doctoral-advisor",
+      "sourceId": "vp-1174",
+      "targetId": "vp-1207",
+      "sources": [
+        "https://www.math.hcmus.edu.vn/images/CV-TheAnhBui.pdf",
+        "https://researchers.mq.edu.au/en/persons/xuan-duong",
+        "https://researchers.mq.edu.au/en/persons/the-bui"
+      ],
+      "evidence": "The Anh Bui's CV (page 1, Education) explicitly names Professor Xuan Thinh Duong as advisor for the Macquarie University mathematics PhD on singular integrals and function spaces. The university profiles confirm both researchers in the School of Mathematical and Physical Sciences and their work in harmonic analysis.",
+      "works": [],
+      "verifiedAt": "2026-12-14T01:22:18.074Z",
+      "direct": false,
+      "notes": ""
+    },
+    {
+      "id": "rel-coauthor-vp-1399-vp-1647",
+      "type": "coauthor",
+      "sourceId": "vp-1399",
+      "targetId": "vp-1647",
+      "sources": [
+        "https://www.mdx.ac.uk/about-us/our-people/staff-directory/dr-quoc-tuan-vien/",
+        "https://www.mdx.ac.uk/about-us/our-people/staff-directory/prof-huan-nguyen/",
+        "https://api.crossref.org/works/10.1109/ACCESS.2021.3049770",
+        "https://repository.mdx.ac.uk/download/ee7386eb2af013730b5f611993ed7ec8232a17e8d3d7e4767d3ebeba7c494de7/946854/09316692_VoR.pdf",
+        "https://repository.mdx.ac.uk/download/6be66d986e0a711e9e253277950af134269ef49ee2957399c685fdaffb4acb90/11528815/IEEE_Access2018.pdf"
+      ],
+      "evidence": "Both IEEE Access papers name Quoc-Tuan Vien and Huan X. Nguyen with Middlesex University affiliations. The 2021 Crossref record gives their ORCIDs as 0000-0001-5490-904X and 0000-0002-4105-2558 respectively, matching their staff profiles. Both articles cover wireless communications.",
+      "works": [
+        {
+          "identifier": "doi:10.1109/access.2021.3049770",
+          "title": "On the Cooperative Relaying Strategies for Multi-Core Wireless Network-on-Chip",
+          "date": "2021-01-08",
+          "url": "https://doi.org/10.1109/ACCESS.2021.3049770"
+        },
+        {
+          "identifier": "doi:10.1109/access.2018.2793532",
+          "title": "Disaster Management Using D2D Communication With Power Transfer and Clustering Techniques",
+          "date": "2018-01-15",
+          "url": "https://doi.org/10.1109/ACCESS.2018.2793532"
+        }
+      ],
+      "verifiedAt": "2026-12-14T01:22:18.074Z",
       "direct": false,
       "notes": ""
     }
