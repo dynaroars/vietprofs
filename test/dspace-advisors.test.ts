@@ -440,3 +440,80 @@ test('a legacy Cornell approval page must match the signed doctoral title page',
   ])
     assert.ok(checkCornellApproval({ ...input, ...change }));
 });
+
+test('Griffith keeps primary and other advisors in separate ordered fields', () => {
+  const item = url.replace('utoronto.scholaris.ca', 'research-repository.griffith.edu.au');
+  const catalog = {
+    'dc.type': fields('Griffith thesis'),
+    'dc.identifier.uri': fields('https://hdl.handle.net/10072/123456'),
+    'gro.thesis.degreelevel': fields('Thesis (PhD Doctorate)'),
+    'gro.thesis.degreeprogram': fields('Doctor of Philosophy (PhD)'),
+    'dc.contributor.author': metadata['dc.contributor.author'],
+    'dc.contributor.advisor': metadata['dc.contributor.advisor'],
+  };
+  const secondary = 'dc.contributor.otheradvisor';
+  const label = `${entry.quote} ${secondary} Smith, Kim ${secondary} Chu, Kai`;
+  const check = (
+    changes: Record<string, unknown>,
+    advisors = entry.advisors,
+    quote = entry.quote,
+  ) =>
+    checkDSpaceRecord({
+      ...entry,
+      url: item,
+      responseUrl: item,
+      institution: 'Griffith University',
+      json: { ...json, metadata: { ...catalog, ...changes } },
+      advisors,
+      quote,
+    });
+  assert.equal(check({}), null);
+  const both = { [secondary]: fields('Smith, Kim', 'Chu, Kai') };
+  const names = [...entry.advisors, 'Kim Smith', 'Kai Chu'];
+  assert.equal(check(both, names, label), null);
+  assert.equal(
+    check(
+      {
+        ...both,
+        'gro.thesis.degreeprogram': fields('Doctor of Philosophy'),
+        'dc.identifier.uri': fields('http://hdl.handle.net/10072/235'),
+      },
+      names,
+      label,
+    ),
+    null,
+  );
+  assert.ok(check(both));
+  assert.ok(check(both, names.slice(0, 3), label));
+  assert.ok(check(both, names, label.replace(secondary, 'dc.contributor.advisor')));
+  assert.ok(check(both, [...entry.advisors, 'Kai Chu', 'Kim Smith'], label));
+  assert.ok(check({ ...both, [secondary]: [...both[secondary]].reverse() }, names, label));
+  assert.ok(check({ ...both, 'dc.contributor.otheradvisor2': fields('Lee, Mai') }, names, label));
+  assert.ok(
+    check(
+      { [secondary]: fields('Jones, Ann') },
+      [...entry.advisors, 'Ann Jones'],
+      `${entry.quote} ${secondary} Jones, Ann`,
+    ),
+  );
+  assert.ok(
+    check(
+      { [secondary]: catalog['dc.contributor.advisor'], 'dc.contributor.advisor': [] },
+      entry.advisors,
+      entry.quote.replaceAll('dc.contributor.advisor', secondary),
+    ),
+  );
+  assert.ok(check({ ...both, 'gro.thesis.supervisor': fields('Lee, Mai') }, names, label));
+  assert.ok(checkMetadata(both));
+  for (const changes of [
+    { 'dc.type': fields('Thesis') },
+    { 'dc.identifier.uri': fields('https://hdl.handle.net/123/123456') },
+    { 'gro.thesis.degreelevel': fields('Thesis (Masters)') },
+    { 'gro.thesis.degreeprogram': fields('Master of Philosophy') },
+    { 'gro.thesis.degreeprogram': fields('Doctor of Philosophy', 'Master of Philosophy') },
+    { 'gro.thesis.degreeprogram': [] },
+    { 'thesis.degree.name': fields('M.Sc.') },
+    { [secondary]: [] },
+  ])
+    assert.ok(check(changes));
+});

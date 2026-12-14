@@ -7,9 +7,12 @@ import { isMinnesotaTwinCities } from './minnesota-register.ts';
 const cambridge = 'api.repository.cam.ac.uk';
 const western = 'uwo.scholaris.ca';
 const cornell = 'ecommons.cornell.edu';
+const griffith = 'research-repository.griffith.edu.au';
+const otherAdvisor = 'dc.contributor.otheradvisor';
 const chair = 'dc.contributor.chair';
 const institutions = new Map([
   [cornell, 'Cornell University'],
+  [griffith, 'Griffith University'],
   [western, 'Western University'],
   [cambridge, 'University of Cambridge'],
   ['conservancy.umn.edu', 'University of Minnesota'],
@@ -114,6 +117,15 @@ function doctoralItem(host: string, metadata: Record<string, unknown>) {
   )
     return false;
   if (host === cornell) return true;
+  // Both master's and doctoral records have type "Griffith thesis".
+  if (host === griffith) {
+    return (
+      kind[0] === 'Griffith thesis' &&
+      /^https?:\/\/hdl\.handle\.net\/10072\/\d+$/.test(single('dc.identifier.uri') ?? '') &&
+      single('gro.thesis.degreelevel') === 'Thesis (PhD Doctorate)' &&
+      /^Doctor of Philosophy(?: \(PhD\))?$/.test(single('gro.thesis.degreeprogram') ?? '')
+    );
+  }
   if (host === 'dr.lib.iastate.edu') return kind[0] === 'dissertation' && degrees.length > 0;
   // Minnesota records the degree and major in a single catalog description.
   if (host === 'conservancy.umn.edu') return kind[0] === 'Thesis or Dissertation';
@@ -291,26 +303,34 @@ export function checkDSpaceRecord({
     return 'wrong campus supervisor field';
   const minnesota = match[1] === 'conservancy.umn.edu';
   if (keys.length !== (minnesota ? 0 : 1)) return 'missing or ambiguous thesis advisor field';
+  const griffithItem = match[1] === griffith;
+  if (griffithItem && keys[0] !== 'dc.contributor.advisor')
+    return 'missing Griffith primary advisor';
   // A numbered or secondary supervisor field must not silently disappear.
   // Use the dissertation itself for unrecognized combinations of labels.
   if (
     Object.keys(metadata).some(
       (key) =>
-        /(?:\.contributor\.|^cam\.).*(?:supervisor|advis[eo]r)/i.test(key) &&
+        /(?:\.contributor\.|^cam\.|^gro\.thesis\.).*(?:supervisor|advis[eo]r)/i.test(key) &&
         !(match[1] === cambridge && key === 'cam.supervisor.orcid') &&
+        !(griffithItem && key === otherAdvisor) &&
         key !== keys[0] &&
         key !== 'dc.contributor.supervisoremail',
     )
   )
     return 'additional supervisor field, verify the dissertation';
   const advisorKey = keys[0];
-  const fields = minnesota
+  const primary = minnesota
     ? minnesotaAdvisors(metadata, quote, author, cover)
     : values(metadata, advisorKey);
-  if (minnesota && !fields)
+  if (minnesota && !primary)
     return 'verify the Minnesota doctoral clause and corresponding title page';
-  if (!fields?.length || fields.length !== advisors.length)
-    return 'missing or incomplete thesis advisor list';
+  // Griffith starts each ordered field at place 0. A co-supervisor must
+  // never substitute for an absent primary supervisor.
+  const secondary = griffithItem ? values(metadata, otherAdvisor) : [];
+  if (!primary?.length || !secondary) return 'invalid thesis advisor field';
+  const fields = [...primary, ...secondary];
+  if (fields.length !== advisors.length) return 'missing or incomplete thesis advisor list';
   // A separate Cambridge identifier field sometimes repeats a subset of
   // the supervisors. It must never introduce a name omitted from the list.
   if (match[1] === cambridge) {
@@ -334,7 +354,7 @@ export function checkDSpaceRecord({
     !minnesota &&
     quote.trim().replace(/\s+/g, ' ') !==
       fields
-        .map((name) => `${advisorKey} ${name}`)
+        .map((name, index) => `${index < primary.length ? advisorKey : otherAdvisor} ${name}`)
         .join(' ')
         .replace(/\s+/g, ' ')
   )

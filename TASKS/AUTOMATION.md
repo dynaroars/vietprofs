@@ -507,6 +507,13 @@ institution and no `phdAdvisors`, CS and STEM first, skipping ids checked recent
    identifier can repeat one of these names. Do not count it twice. Submission,
    accession and publication have separate dates. Use an explicit award record
    or faculty bio for `phdYear`.
+   [Griffith Research Online](https://research-repository.griffith.edu.au/) groups
+   master's and doctoral works under `Griffith thesis`. Check both
+   `gro.thesis.degreelevel` and `gro.thesis.degreeprogram`. Quote every
+   `dc.contributor.advisor` followed by every `dc.contributor.otheradvisor`,
+   preserving the order within each field. Compare the full list with the
+   dissertation. Cross-check the research topic and department for common
+   names, even when the author and university match.
    Minnesota puts the degree and advisor list in `dc.description`.
    For those records copy the full `Advisor:` or `Advisors:` clause up to its final period.
    Preserve any `Dr.` in the quote and omit it from the display name.
