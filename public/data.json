@@ -29071,7 +29071,14 @@
     "portraitSource": "https://researchportalplus.anu.edu.au/files-asset/166545019/2T8A3922_-_small2.jpg?w=160&f=jpg",
     "vietnameseNameInferred": "Ngô T. H. Phong",
     "phdInstitution": "Australian National University",
-    "phdYear": 2006
+    "phdYear": 2006,
+    "undergradInstitution": "University of Adelaide",
+    "undergradYear": 2001,
+    "phdAdvisors": [
+      "Tom Smith",
+      "Chris Jones",
+      "Martin Richardson"
+    ]
   },
   {
     "id": "vp-1014",
@@ -30097,7 +30104,12 @@
     "portrait": "portraits/vp-1060-long-chu.webp",
     "portraitSource": "https://crawford.anu.edu.au/sites/default/files/styles/profile_portrait/public/2026-02/Long%20CHU.jpg",
     "vietnameseNameInferred": "Chu Long",
-    "linkedinUrl": "https://www.linkedin.com/in/long-chu-4188313a/"
+    "linkedinUrl": "https://www.linkedin.com/in/long-chu-4188313a/",
+    "phdAdvisors": [
+      "Tom Kompas",
+      "Quentin Grafton",
+      "Michael Ward"
+    ]
   },
   {
     "id": "vp-1061",
@@ -45799,7 +45811,14 @@
     "portrait": "portraits/vp-1744-thanh-le.webp",
     "portraitSource": "https://scholars.uow.edu.au/thanh-le/thumbnail",
     "vietnameseNameInferred": "Lê Thanh",
-    "phdInstitution": "Australian National University"
+    "phdInstitution": "Australian National University",
+    "undergradInstitution": "Foreign Trade University",
+    "msInstitution": "University of Adelaide",
+    "postdocInstitution": "University of Queensland; Cournot Centre for Economic Studies",
+    "websiteUrl": "https://sites.google.com/site/lequangthanh1976/home",
+    "phdAdvisors": [
+      "Steve Dowrick"
+    ]
   },
   {
     "id": "vp-1745",
@@ -47643,7 +47662,11 @@
     "phdInstitution": "Australian National University",
     "portrait": "portraits/vp-1823-jeremy-nguyen.webp",
     "portraitSource": "https://experts.swinburne.edu.au/1918-jeremy-nguyen/thumbnail",
-    "vietnameseNameInferred": "Nguyễn Jeremy"
+    "vietnameseNameInferred": "Nguyễn Jeremy",
+    "websiteUrl": "https://dr-jeremy-nguyen.com/",
+    "phdAdvisors": [
+      "Warwick McKibbin"
+    ]
   },
   {
     "id": "vp-1824",
@@ -51780,7 +51803,10 @@
     "phdInstitution": "Australian National University",
     "portrait": "portraits/vp-2022-yen-le.webp",
     "portraitSource": "https://researchportalplus.anu.edu.au/files-asset/146963207/YenProfilePhoto1.jpg/",
-    "postdocInstitution": "Kyoto University"
+    "postdocInstitution": "Kyoto University",
+    "phdAdvisors": [
+      "Philip Taylor"
+    ]
   },
   {
     "id": "vp-2023",
@@ -57180,7 +57206,12 @@
     ],
     "phdInstitution": "Australian National University",
     "phdYear": 2017,
-    "vietnameseNameInferred": "Lê Hoàng Anh Thư"
+    "vietnameseNameInferred": "Lê Hoàng Anh Thư",
+    "phdAdvisors": [
+      "Philip Taylor"
+    ],
+    "portrait": "portraits/vp-2267-hoang-anh-thu-le.webp",
+    "portraitSource": "https://researcher.apu.ac.jp/apuhp/KgApp?fname=pymbygiodggyogoiyoyeydgigb.jpg"
   },
   {
     "id": "vp-2268",
@@ -61914,7 +61945,7 @@
     "city": "Launceston",
     "state": "Tasmania",
     "department": "Tasmanian School of Business and Economics",
-    "rank": "Lecturer",
+    "rank": "Senior Lecturer",
     "track": "Tenure-line",
     "profileUrl": "https://discover.utas.edu.au/B.Nguyen",
     "linkedinUrl": "https://www.linkedin.com/in/bao-nguyen-94996320",
@@ -61929,7 +61960,11 @@
       "Warwick McKibbin",
       "Renee Fry-McKibbin",
       "Nam Hoang"
-    ]
+    ],
+    "undergradInstitution": "University of Economics Ho Chi Minh City",
+    "msInstitution": "University of Economics Ho Chi Minh City",
+    "websiteUrl": "https://sites.google.com/site/nguyenhoaibao/home",
+    "scholarUrl": "https://scholar.google.com/citations?user=uPkCFO0AAAAJ"
   },
   {
     "id": "vp-2490",
@@ -74007,10 +74042,18 @@
       "Conversational AI",
       "Vision-language models"
     ],
-    "profileUrl": "https://www.amazon.science/author/cong-phuoc-huynh",
+    "profileUrl": "https://www.linkedin.com/in/cong-phuoc-huynh-61891b15",
     "phdInstitution": "Australian National University",
     "linkedinUrl": "https://www.linkedin.com/in/cong-phuoc-huynh-61891b15",
-    "vietnameseNameInferred": "Huỳnh Công Phước"
+    "vietnameseNameInferred": "Huỳnh Công Phước",
+    "confirmed": false,
+    "phdYear": 2012,
+    "undergradYear": 2006,
+    "undergradInstitution": "University of Canterbury",
+    "msInstitution": "Australian National University",
+    "phdAdvisors": [
+      "Antonio Robles-Kelly"
+    ]
   },
   {
     "id": "vp-3050",
@@ -79599,6 +79642,9 @@
       "Quantum dynamics simulation",
       "High-performance computing",
       "Quantum software"
+    ],
+    "phdAdvisors": [
+      "Matthew James"
     ]
   },
   {
@@ -80797,7 +80843,14 @@
     "websiteUrl": "https://sites.google.com/view/nguyen-ha",
     "scholarUrl": "https://scholar.google.com/citations?user=ZQqwWTsAAAAJ",
     "portrait": "portraits/vp-3328-ha-nguyen-the-kids-research-institute-australia.webp",
-    "portraitSource": "https://www.thekids.org.au/globalassets/media/images/pagessections/people-profiles/n/ha_nguyen.jpg"
+    "portraitSource": "https://www.thekids.org.au/globalassets/media/images/pagessections/people-profiles/n/ha_nguyen.jpg",
+    "msInstitution": "Erasmus University Rotterdam; National Economics University",
+    "phdAdvisors": [
+      "Suiwah Leung",
+      "Amy Liu",
+      "Alison Booth",
+      "Trevor Breusch"
+    ]
   },
   {
     "id": "vp-3329",
@@ -86346,7 +86399,10 @@
     "profileUrl": "https://www.uu.se/en/contact-and-organisation/staff?query=N17-1987",
     "vietnameseNameInferred": "Trần Tuấn Thiện",
     "portrait": "portraits/vp-3569-tuan-thien-tran.webp",
-    "portraitSource": "https://www.uu.se/images/200.173cb5241a1ce6549b012e2b/1794739088663/N17-1987.jpg"
+    "portraitSource": "https://www.uu.se/images/200.173cb5241a1ce6549b012e2b/1794739088663/N17-1987.jpg",
+    "phdAdvisors": [
+      "Jim Williams"
+    ]
   },
   {
     "id": "vp-3570",
@@ -112013,14 +112069,18 @@
       "Cross-Cultural Design"
     ],
     "profileUrl": "https://www.unsw.edu.au/staff/bic-tieu",
-    "websiteUrl": "http://www.bictieu.com",
+    "websiteUrl": "https://www.bictieu.com/",
     "phdInstitution": "Australian National University",
     "phdYear": 2022,
     "portrait": "portraits/vp-4864-bic-tieu.webp",
     "portraitSource": "https://api.research.unsw.edu.au/sites/default/files/images/profile/Bic_Tieu_head.jpg",
     "linkedinUrl": "https://www.linkedin.com/in/bic-tieu",
     "msInstitution": "University of New South Wales",
-    "undergradInstitution": "University of New South Wales"
+    "undergradInstitution": "University of New South Wales",
+    "phdAdvisors": [
+      "Christina Clarke",
+      "Rohan Nicol"
+    ]
   },
   {
     "id": "vp-4865",
@@ -125664,7 +125724,10 @@
     "msInstitution": "International University of Japan",
     "undergradInstitution": "Hanoi University of Culture",
     "portrait": "portraits/vp-5542-linh-bui.webp",
-    "portraitSource": "https://profiles.auckland.ac.nz/linh-bui/thumbnail"
+    "portraitSource": "https://profiles.auckland.ac.nz/linh-bui/thumbnail",
+    "phdAdvisors": [
+      "Guihyun Park"
+    ]
   },
   {
     "id": "vp-5543",

@@ -10283,10 +10283,19 @@
     },
     "vp-2267": {
       "name": "Hoang Anh Thu Le",
-      "outcome": "not_found",
-      "identitySignals": [],
-      "retrievedAt": "2026-11-04T03:18:05.932Z",
-      "note": "no identity-verified candidate exposed by inspected pages"
+      "outcome": "found",
+      "identitySignals": [
+        "name",
+        "institution",
+        "rank",
+        "doctoral institution"
+      ],
+      "retrievedAt": "2026-12-14T12:02:54.149Z",
+      "note": "Candidate stored after visual review",
+      "pageUrl": "https://researcher.apu.ac.jp/apuhp/KgApp?Language=2&resId=S001587",
+      "imageUrl": "https://researcher.apu.ac.jp/apuhp/KgApp?fname=pymbygiodggyogoiyoyeydgigb.jpg",
+      "sourceType": "official_faculty",
+      "confidence": "HIGH"
     },
     "vp-2268": {
       "name": "Thang Tran",

@@ -1653,6 +1653,16 @@
       "outcome": "not-found",
       "note": "Checked personal site and official profile (and CV/bio pages where linked); no explicit PhD advisor statement."
     },
+    "vp-1013": {
+      "checkedAt": "2026-12-14",
+      "outcome": "applied",
+      "advisors": [
+        "Tom Smith",
+        "Chris Jones",
+        "Martin Richardson"
+      ],
+      "source": "https://openresearch-repository.anu.edu.au/server/api/core/bitstreams/951ec042-fdd7-4fd6-93ce-0f53ab10bac9/content"
+    },
     "vp-1019": {
       "checkedAt": "2026-11-28",
       "outcome": "not-found",
@@ -1686,6 +1696,16 @@
         "Huu Nhan Duong"
       ],
       "source": "https://api.figshare.com/v2/articles/7471319"
+    },
+    "vp-1060": {
+      "checkedAt": "2026-12-14",
+      "outcome": "applied",
+      "advisors": [
+        "Tom Kompas",
+        "Quentin Grafton",
+        "Michael Ward"
+      ],
+      "source": "https://openresearch-repository.anu.edu.au/server/api/core/bitstreams/c7d24365-77ab-482a-ba4e-2bb1f5b68d4d/content"
     },
     "vp-1067": {
       "checkedAt": "2026-11-28",
@@ -2063,6 +2083,14 @@
       ],
       "source": "https://mcgill.scholaris.ca/handle/20.500.14905/120718"
     },
+    "vp-1744": {
+      "checkedAt": "2026-12-14",
+      "outcome": "applied",
+      "advisors": [
+        "Steve Dowrick"
+      ],
+      "source": "https://openresearch-repository.anu.edu.au/server/api/core/bitstreams/afd509f5-98e7-4653-8795-26ab9c07c8b5/content"
+    },
     "vp-1752": {
       "checkedAt": "2026-11-28",
       "outcome": "applied",
@@ -2087,6 +2115,14 @@
         "Kazuhiro Ogata"
       ],
       "source": "https://duongtd23.github.io/"
+    },
+    "vp-1823": {
+      "checkedAt": "2026-12-14",
+      "outcome": "applied",
+      "advisors": [
+        "Warwick McKibbin"
+      ],
+      "source": "https://openresearch-repository.anu.edu.au/server/api/core/bitstreams/ea6f12e0-dedf-43bc-8eb3-0a2ef69d1db0/content"
     },
     "vp-1830": {
       "checkedAt": "2026-11-28",
@@ -2125,6 +2161,14 @@
       ],
       "source": "https://ndownloader.figshare.com/files/50392281"
     },
+    "vp-2022": {
+      "checkedAt": "2026-12-14",
+      "outcome": "applied",
+      "advisors": [
+        "Philip Taylor"
+      ],
+      "source": "https://openresearch-repository.anu.edu.au/server/api/core/items/82968121-950a-4db3-817f-6780c6c109e0"
+    },
     "vp-2077": {
       "checkedAt": "2026-12-04",
       "outcome": "applied",
@@ -2149,6 +2193,14 @@
         "Willem Zuidema"
       ],
       "source": "https://lephong.github.io/"
+    },
+    "vp-2267": {
+      "checkedAt": "2026-12-14",
+      "outcome": "applied",
+      "advisors": [
+        "Philip Taylor"
+      ],
+      "source": "https://openresearch-repository.anu.edu.au/server/api/core/items/acc9dce9-f0f1-49d5-aa9d-63746ddfdaa1"
     },
     "vp-2455": {
       "checkedAt": "2026-11-28",
@@ -2338,6 +2390,14 @@
       "outcome": "not-found",
       "note": "Own site/profile read; no explicit doctoral advisor statement (or page blocked/404); one search run"
     },
+    "vp-3049": {
+      "checkedAt": "2026-12-14",
+      "outcome": "applied",
+      "advisors": [
+        "Antonio Robles-Kelly"
+      ],
+      "source": "https://users.cecs.anu.edu.au/~huynh/"
+    },
     "vp-3053": {
       "checkedAt": "2026-11-28",
       "outcome": "applied",
@@ -2434,6 +2494,25 @@
       "outcome": "not-found",
       "note": "Site gives thesis title (ULB 2015) but no supervisor; ULB DI-fusion record unreachable; a search snippet mentioned supervisors De Smet, Milojevic, Robert from conference slides I could not open"
     },
+    "vp-3279": {
+      "checkedAt": "2026-12-14",
+      "outcome": "applied",
+      "advisors": [
+        "Matthew James"
+      ],
+      "source": "https://users.cecs.anu.edu.au/~u5465137/biography.html"
+    },
+    "vp-3328": {
+      "checkedAt": "2026-12-14",
+      "outcome": "applied",
+      "advisors": [
+        "Suiwah Leung",
+        "Amy Liu",
+        "Alison Booth",
+        "Trevor Breusch"
+      ],
+      "source": "https://openresearch-repository.anu.edu.au/server/api/core/bitstreams/78682a43-ce4a-4940-a104-fe46992fd743/content"
+    },
     "vp-3331": {
       "checkedAt": "2026-12-14",
       "outcome": "applied",
@@ -2495,6 +2574,14 @@
         "Tuan Vo-Dinh"
       ],
       "source": "https://floridapoly.edu/faculty/bios/hoan-ngo/"
+    },
+    "vp-3569": {
+      "checkedAt": "2026-12-14",
+      "outcome": "applied",
+      "advisors": [
+        "Jim Williams"
+      ],
+      "source": "https://openresearch-repository.anu.edu.au/server/api/core/items/75848007-5409-4335-8452-eca78832e773"
     },
     "vp-3576": {
       "checkedAt": "2026-11-28",
@@ -2623,6 +2710,15 @@
       ],
       "source": "https://theses.fr/api/v1/theses/recherche/?q=Vu%20Thi%20Xuan&debut=0&nombre=10"
     },
+    "vp-4864": {
+      "checkedAt": "2026-12-14",
+      "outcome": "applied",
+      "advisors": [
+        "Christina Clarke",
+        "Rohan Nicol"
+      ],
+      "source": "https://openresearch-repository.anu.edu.au/server/api/core/bitstreams/800dc437-8acd-4eba-be37-eabe6031c22a/content"
+    },
     "vp-4904": {
       "checkedAt": "2026-12-14",
       "outcome": "applied",
@@ -2711,6 +2807,14 @@
       "checkedAt": "2026-12-04",
       "outcome": "not-found",
       "note": "Own site/profile read; no explicit doctoral advisor statement (or page blocked/404); one search run"
+    },
+    "vp-5542": {
+      "checkedAt": "2026-12-14",
+      "outcome": "applied",
+      "advisors": [
+        "Guihyun Park"
+      ],
+      "source": "https://openresearch-repository.anu.edu.au/server/api/core/items/c9f80462-b80d-4b62-8f61-f2aed4bf0ef6"
     }
   }
 }
