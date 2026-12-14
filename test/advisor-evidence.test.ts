@@ -580,6 +580,22 @@ test('Florida State accepts a dissertation director separately from committee me
   assert.ok(checkAdvisorPassage(page, role, ['Giray Ökten'], 'Other College'));
 });
 
+test('older Florida State approvals bind the director to the named graduate', () => {
+  const quote =
+    'The members of the committee approve the dissertation of Mai Thi Nguyen defended on June 23, 2010. Anne J. Smith Professor Directing Dissertation';
+  const page = `Doctor of Philosophy. ${quote} Chris Le Committee Member.`;
+  const check = (graduate?: string, advisors = ['Anne J. Smith'], source = page) =>
+    checkAdvisorPassage(source, quote, advisors, 'Florida State University', graduate);
+  assert.equal(check('Mai Nguyen'), null);
+  assert.ok(check());
+  assert.ok(check('Linh Nguyen'));
+  assert.ok(check('Mai Nguyen', ['Chris Le']));
+  assert.ok(check('Mai Nguyen', ['Smith']));
+  assert.ok(check('Mai Nguyen', undefined, page.replace('2010', '2009')));
+  assert.ok(check('Mai Nguyen', undefined, page.replace('Doctor of Philosophy', 'Master of Arts')));
+  assert.ok(check('Mai Nguyen', undefined, `${page} Jane Doe Professor Co-Directing Dissertation`));
+});
+
 test('Vietnamese advisor evidence needs doctoral wording and an explicit role', () => {
   const quote =
     'Sơn bảo vệ thành công luận án tiến sĩ năm 25 tuổi. Người hướng dẫn Sơn là GS. Valery Rubakov';

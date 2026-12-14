@@ -321,7 +321,7 @@ async function checkSource(
       institution: entry.phdInstitution,
     });
   }
-  return checkAdvisorPassage(documentText(buf), quote, advisors, entry.phdInstitution);
+  return checkAdvisorPassage(documentText(buf), quote, advisors, entry.phdInstitution, entry.name);
 }
 
 async function check(

@@ -222,6 +222,7 @@ export function checkAdvisorPassage(
   quote: string | string[],
   advisors: string[],
   institution?: string,
+  graduate?: string,
 ): string | null {
   if (!advisors.length || new Set(advisors.map(normalized)).size !== advisors.length)
     return 'missing or duplicate advisor';
@@ -232,12 +233,21 @@ export function checkAdvisorPassage(
   if (/\bprofessor directing dissertation\b/.test(passage)) {
     const director = normalized(advisors[0]);
     const front = normalized(page.slice(0, 6000));
+    // Older approvals name the graduate and defense date before the director.
+    const approval = passage.match(
+      /^the members of the committee approve the dissertation of ([\p{L} ]{3,100}) defended on [a-z]{3,9} \d{1,2} \d{4} (.+) professor directing dissertation$/u,
+    );
+    const matches = approval
+      ? graduate &&
+        namesMatch(nameTokens(approval[1]), nameTokens(graduate)) &&
+        approval[2] === director
+      : passage ===
+        `the members of the supervisory committee were ${director} professor directing dissertation`;
     if (
       institution !== 'Florida State University' ||
       advisors.length !== 1 ||
       !director.includes(' ') ||
-      passage !==
-        `the members of the supervisory committee were ${director} professor directing dissertation` ||
+      !matches ||
       !` ${front} `.includes('doctor of philosophy') ||
       !` ${front} `.includes(` ${passage} `) ||
       front.match(/\bdirecting dissertation\b/g)?.length !== 1
