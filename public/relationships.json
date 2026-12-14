@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-14T03:37:39.087Z",
+  "updatedAt": "2026-12-14T03:57:17.393Z",
   "relationships": [
     {
       "id": "rel-coauthor-vp-0015-vp-0018",
@@ -7572,6 +7572,488 @@
         }
       ],
       "verifiedAt": "2026-12-14T03:37:39.087Z",
+      "direct": false,
+      "notes": ""
+    },
+    {
+      "id": "rel-doctoral-advisor-vp-0005-vp-3466",
+      "type": "doctoral-advisor",
+      "sourceId": "vp-0005",
+      "targetId": "vp-3466",
+      "sources": [
+        "https://hthieu.web.illinois.edu/",
+        "https://hthieu166.github.io/resources/HieuHoang_CV.pdf",
+        "https://ece.illinois.edu/about/directory/faculty/minhdo"
+      ],
+      "evidence": "Hoang’s Illinois biography and CV explicitly identify Minh N. Do as his electrical and computer engineering PhD advisor. The CV dates the UIUC doctorate to 2025 and distinguishes his undergraduate advisor at VNU-HCM.",
+      "works": [],
+      "verifiedAt": "2026-12-14T03:57:17.393Z",
+      "direct": false,
+      "notes": ""
+    },
+    {
+      "id": "rel-doctoral-advisor-vp-0501-vp-3274",
+      "type": "doctoral-advisor",
+      "sourceId": "vp-0501",
+      "targetId": "vp-3274",
+      "sources": [
+        "https://sites.google.com/view/dinhtuanphan/home",
+        "https://experts.griffith.edu.au/18898-namtrung-nguyen",
+        "https://sites.google.com/view/dinhtuanphan/publications"
+      ],
+      "evidence": "Phan names Nam-Trung Nguyen and Charles Yang Chun as advisors for the 2015 Nanyang Technological University doctorate. Griffith confirms Nguyen’s previous NTU appointment. Phan’s publication list identifies the microfluidics collaborators.",
+      "works": [],
+      "verifiedAt": "2026-12-14T03:57:17.393Z",
+      "direct": false,
+      "notes": ""
+    },
+    {
+      "id": "rel-coauthor-vp-0501-vp-3274",
+      "type": "coauthor",
+      "sourceId": "vp-0501",
+      "targetId": "vp-3274",
+      "sources": [
+        "https://sites.google.com/view/dinhtuanphan/home",
+        "https://sites.google.com/view/dinhtuanphan/publications",
+        "https://experts.griffith.edu.au/18898-namtrung-nguyen"
+      ],
+      "evidence": "The author’s NTU doctoral account and the Griffith profile resolve the names. All six publisher DOIs appear on Phan’s publication list with matching coauthors, including N.-T. Nguyen and D.-T. Phan.",
+      "works": [
+        {
+          "identifier": "doi:10.1016/j.addr.2013.05.008",
+          "title": "Design, fabrication and characterization of drug delivery systems based on lab-on-a-chip technology",
+          "date": "2013-11",
+          "url": "https://doi.org/10.1016/j.addr.2013.05.008"
+        },
+        {
+          "identifier": "doi:10.1063/1.4866970",
+          "title": "Self-triggering regime for synchronized formation of two droplets",
+          "date": "2014-02-24",
+          "url": "https://doi.org/10.1063/1.4866970"
+        },
+        {
+          "identifier": "doi:10.1039/c5ra07491f",
+          "title": "A continuous-flow droplet-based concentrator using ion concentration polarization",
+          "date": "2015",
+          "url": "https://doi.org/10.1039/c5ra07491f"
+        },
+        {
+          "identifier": "doi:10.1088/0960-1317/25/11/115019",
+          "title": "Fabrication of nanoporous junctions using off-the-shelf Nafion membrane",
+          "date": "2015-10-09",
+          "url": "https://doi.org/10.1088/0960-1317/25/11/115019"
+        },
+        {
+          "identifier": "doi:10.1039/c6ra11703a",
+          "title": "Mass transport improvement in microscale using diluted ferrofluid and a non-uniform magnetic field",
+          "date": "2016",
+          "url": "https://doi.org/10.1039/c6ra11703a"
+        },
+        {
+          "identifier": "doi:10.1016/j.snb.2015.08.127",
+          "title": "Sample concentration in a microfluidic paper-based analytical device using ion concentration polarization",
+          "date": "2016-01",
+          "url": "https://doi.org/10.1016/j.snb.2015.08.127"
+        }
+      ],
+      "verifiedAt": "2026-12-14T03:57:17.393Z",
+      "direct": false,
+      "notes": ""
+    },
+    {
+      "id": "rel-coauthor-vp-0005-vp-3273",
+      "type": "coauthor",
+      "sourceId": "vp-0005",
+      "targetId": "vp-3273",
+      "sources": [
+        "https://vmdlab.github.io/",
+        "https://vmdlab.github.io/publications",
+        "https://openaccess.thecvf.com/content/CVPR2024W/TCV2024/papers/Hoang_Improving_the_Robustness_of_3D_Human_Pose_Estimation_A_Benchmark_CVPRW_2024_paper.pdf",
+        "https://arxiv.org/pdf/2311.18193",
+        "https://arxiv.org/pdf/2412.01154",
+        "https://proceedings.neurips.cc/paper_files/paper/2024/hash/df29d63af05cb91d705cf06ba5945b9d-Abstract-Conference.html",
+        "https://ece.illinois.edu/about/directory/faculty/minhdo"
+      ],
+      "evidence": "Vo’s site identifies the 2022–2025 Tokyo appointment and links the NeurIPS paper as Duc Minh Vo. All three bylines give the same Tokyo lab and Illinois identifiers for Vo, Hoang and Do. The conference and arXiv versions of each study count once.",
+      "works": [
+        {
+          "identifier": "doi:10.52202/079017-3923",
+          "title": "Persistent Test-time Adaptation in Recurring Testing Scenarios",
+          "date": "2024",
+          "url": "https://doi.org/10.52202/079017-3923"
+        },
+        {
+          "identifier": "doi:10.1109/cvprw63382.2024.00016",
+          "title": "Improving the Robustness of 3D Human Pose Estimation: A Benchmark Dataset and Learning from Noisy Input",
+          "date": "2024-06-17",
+          "url": "https://doi.org/10.1109/cvprw63382.2024.00016"
+        },
+        {
+          "identifier": "https://arxiv.org/abs/2412.01154",
+          "title": "R.I.P.: A Simple Black-box Attack on Continual Test-time Adaptation",
+          "date": "2024-12-02",
+          "url": "https://arxiv.org/abs/2412.01154"
+        }
+      ],
+      "verifiedAt": "2026-12-14T03:57:17.393Z",
+      "direct": false,
+      "notes": ""
+    },
+    {
+      "id": "rel-coauthor-vp-3273-vp-3466",
+      "type": "coauthor",
+      "sourceId": "vp-3273",
+      "targetId": "vp-3466",
+      "sources": [
+        "https://vmdlab.github.io/",
+        "https://vmdlab.github.io/publications",
+        "https://openaccess.thecvf.com/content/CVPR2024W/TCV2024/papers/Hoang_Improving_the_Robustness_of_3D_Human_Pose_Estimation_A_Benchmark_CVPRW_2024_paper.pdf",
+        "https://arxiv.org/pdf/2311.18193",
+        "https://arxiv.org/pdf/2412.01154",
+        "https://proceedings.neurips.cc/paper_files/paper/2024/hash/df29d63af05cb91d705cf06ba5945b9d-Abstract-Conference.html",
+        "https://hthieu.web.illinois.edu/"
+      ],
+      "evidence": "Vo’s site identifies the 2022–2025 Tokyo appointment and links the NeurIPS paper as Duc Minh Vo. All three bylines give the same Tokyo lab and Illinois identifiers for Vo, Hoang and Do. The conference and arXiv versions of each study count once.",
+      "works": [
+        {
+          "identifier": "doi:10.52202/079017-3923",
+          "title": "Persistent Test-time Adaptation in Recurring Testing Scenarios",
+          "date": "2024",
+          "url": "https://doi.org/10.52202/079017-3923"
+        },
+        {
+          "identifier": "doi:10.1109/cvprw63382.2024.00016",
+          "title": "Improving the Robustness of 3D Human Pose Estimation: A Benchmark Dataset and Learning from Noisy Input",
+          "date": "2024-06-17",
+          "url": "https://doi.org/10.1109/cvprw63382.2024.00016"
+        },
+        {
+          "identifier": "https://arxiv.org/abs/2412.01154",
+          "title": "R.I.P.: A Simple Black-box Attack on Continual Test-time Adaptation",
+          "date": "2024-12-02",
+          "url": "https://arxiv.org/abs/2412.01154"
+        }
+      ],
+      "verifiedAt": "2026-12-14T03:57:17.393Z",
+      "direct": false,
+      "notes": ""
+    },
+    {
+      "id": "rel-coauthor-vp-0005-vp-3466",
+      "type": "coauthor",
+      "sourceId": "vp-0005",
+      "targetId": "vp-3466",
+      "sources": [
+        "https://hthieu.web.illinois.edu/",
+        "https://hthieu166.github.io/resources/HieuHoang_CV.pdf",
+        "https://openaccess.thecvf.com/content/CVPR2024W/TCV2024/papers/Hoang_Improving_the_Robustness_of_3D_Human_Pose_Estimation_A_Benchmark_CVPRW_2024_paper.pdf",
+        "https://openaccess.thecvf.com/content_CVPRW_2020/papers/w35/Tran_iTASK_-_Intelligent_Traffic_Analysis_Software_Kit_CVPRW_2020_paper.pdf",
+        "https://davischallenge.org/challenge2019/papers/DAVIS-Semisupervised-Challenge-3rd-Team.pdf",
+        "https://openaccess.thecvf.com/content_CVPRW_2019/papers/AI%20City/Nguyen_Vehicle_Re-identification_with_Learned_Representation_and_Spatial_Verification_and_Abnormality_CVPRW_2019_paper.pdf",
+        "https://libna.mntl.illinois.edu/pdf/publications/331_Lim.pdf",
+        "https://publish.illinois.edu/enriquevalera/publications-2/",
+        "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID%3A43130580&format=json",
+        "https://proceedings.neurips.cc/paper_files/paper/2024/hash/df29d63af05cb91d705cf06ba5945b9d-Abstract-Conference.html"
+      ],
+      "evidence": "The Illinois page, CV and papers connect Hoang’s VNU-HCM and UIUC work with Do at Illinois. The Illinois publication list and engineering affiliations resolve the two bylines using Minh Do. Europe PMC gives the first publication date of the Lab on a Chip paper. Preprints of published papers count once.",
+      "works": [
+        {
+          "identifier": "https://davischallenge.org/challenge2019/papers/DAVIS-Semisupervised-Challenge-3rd-Team.pdf",
+          "title": "Guided Instance Segmentation Framework for Semi-supervised Video Instance Segmentation",
+          "date": "2019",
+          "url": "https://davischallenge.org/challenge2019/papers/DAVIS-Semisupervised-Challenge-3rd-Team.pdf"
+        },
+        {
+          "identifier": "https://openaccess.thecvf.com/content_CVPRW_2019/html/AI_City/Nguyen_Vehicle_Re-identification_with_Learned_Representation_and_Spatial_Verification_and_Abnormality_CVPRW_2019_paper.html",
+          "title": "Vehicle Re-identification with Learned Representation and Spatial Verification and Abnormality Detection with Multi-Adaptive Vehicle Detectors for Traffic Video Analysis",
+          "date": "2019",
+          "url": "https://openaccess.thecvf.com/content_CVPRW_2019/html/AI_City/Nguyen_Vehicle_Re-identification_with_Learned_Representation_and_Spatial_Verification_and_Abnormality_CVPRW_2019_paper.html"
+        },
+        {
+          "identifier": "doi:10.1109/cvprw50498.2020.00314",
+          "title": "iTASK - Intelligent Traffic Analysis Software Kit",
+          "date": "2020-06",
+          "url": "https://doi.org/10.1109/cvprw50498.2020.00314"
+        },
+        {
+          "identifier": "doi:10.1039/d2an00438k",
+          "title": "Smartphone clip-on instrument and microfluidic processor for rapid sample-to-answer detection of Zika virus in whole blood using spatial RT-LAMP",
+          "date": "2022",
+          "url": "https://doi.org/10.1039/d2an00438k"
+        },
+        {
+          "identifier": "doi:10.1109/jbhi.2022.3167927",
+          "title": "Towards a Comprehensive Solution for a Vision-Based Digitized Neurological Examination",
+          "date": "2022-08",
+          "url": "https://doi.org/10.1109/jbhi.2022.3167927"
+        },
+        {
+          "identifier": "doi:10.52202/079017-3923",
+          "title": "Persistent Test-time Adaptation in Recurring Testing Scenarios",
+          "date": "2024",
+          "url": "https://doi.org/10.52202/079017-3923"
+        },
+        {
+          "identifier": "doi:10.1109/cvprw63382.2024.00016",
+          "title": "Improving the Robustness of 3D Human Pose Estimation: A Benchmark Dataset and Learning from Noisy Input",
+          "date": "2024-06-17",
+          "url": "https://doi.org/10.1109/cvprw63382.2024.00016"
+        },
+        {
+          "identifier": "doi:10.1021/acssensors.4c00992",
+          "title": "Point-of-Care Multiplex Detection of Respiratory Viruses",
+          "date": "2024-08-05",
+          "url": "https://doi.org/10.1021/acssensors.4c00992"
+        },
+        {
+          "identifier": "doi:10.1109/jbhi.2024.3439492",
+          "title": "Smartphone-Based Digitized Neurological Examination Toolbox for Multi-Test Neurological Abnormality Detection and Documentation",
+          "date": "2024-12",
+          "url": "https://doi.org/10.1109/jbhi.2024.3439492"
+        },
+        {
+          "identifier": "https://arxiv.org/abs/2412.01154",
+          "title": "R.I.P.: A Simple Black-box Attack on Continual Test-time Adaptation",
+          "date": "2024-12-02",
+          "url": "https://arxiv.org/abs/2412.01154"
+        },
+        {
+          "identifier": "doi:10.1039/d6lc00632a",
+          "title": "Rapid multiplex detection of tropical viral pathogens from whole blood using a portable, smartphone-assisted handheld instrument",
+          "date": "2026-12-03",
+          "url": "https://doi.org/10.1039/d6lc00632a"
+        }
+      ],
+      "verifiedAt": "2026-12-14T03:57:17.393Z",
+      "direct": false,
+      "notes": ""
+    },
+    {
+      "id": "rel-coauthor-vp-0005-vp-0030",
+      "type": "coauthor",
+      "sourceId": "vp-0005",
+      "targetId": "vp-0030",
+      "sources": [
+        "https://ece.illinois.edu/about/directory/faculty/minhdo",
+        "https://udayton.edu/directory/engineering/computerscience/nguyen-tam.php",
+        "https://openaccess.thecvf.com/content_CVPRW_2020/papers/w35/Tran_iTASK_-_Intelligent_Traffic_Analysis_Software_Kit_CVPRW_2020_paper.pdf",
+        "https://davischallenge.org/challenge2019/papers/DAVIS-Semisupervised-Challenge-3rd-Team.pdf",
+        "https://ojs.aaai.org/index.php/AAAI/article/view/28068",
+        "https://openaccess.thecvf.com/content/CVPR2022W/AICity/papers/Nguyen-Ho_Text_Query_Based_Traffic_Video_Event_Retrieval_With_Global-Local_Fusion_CVPRW_2022_paper.pdf"
+      ],
+      "evidence": "The DAVIS, iTASK, traffic retrieval and MaskDiff papers give the Dayton and Illinois affiliations. The smaller traffic retrieval paper also gives the corresponding institutional email addresses.",
+      "works": [
+        {
+          "identifier": "https://davischallenge.org/challenge2019/papers/DAVIS-Semisupervised-Challenge-3rd-Team.pdf",
+          "title": "Guided Instance Segmentation Framework for Semi-supervised Video Instance Segmentation",
+          "date": "2019",
+          "url": "https://davischallenge.org/challenge2019/papers/DAVIS-Semisupervised-Challenge-3rd-Team.pdf"
+        },
+        {
+          "identifier": "doi:10.1109/cvprw50498.2020.00314",
+          "title": "iTASK - Intelligent Traffic Analysis Software Kit",
+          "date": "2020-06",
+          "url": "https://doi.org/10.1109/cvprw50498.2020.00314"
+        },
+        {
+          "identifier": "doi:10.1109/cvprw56347.2022.00353",
+          "title": "Text Query based Traffic Video Event Retrieval with Global-Local Fusion Embedding",
+          "date": "2022-06",
+          "url": "https://doi.org/10.1109/cvprw56347.2022.00353"
+        },
+        {
+          "identifier": "doi:10.1609/aaai.v38i3.28068",
+          "title": "MaskDiff: Modeling Mask Distribution with Diffusion Probabilistic Model for Few-Shot Instance Segmentation",
+          "date": "2024-03-24",
+          "url": "https://doi.org/10.1609/aaai.v38i3.28068"
+        }
+      ],
+      "verifiedAt": "2026-12-14T03:57:17.393Z",
+      "direct": false,
+      "notes": ""
+    },
+    {
+      "id": "rel-coauthor-vp-0030-vp-3466",
+      "type": "coauthor",
+      "sourceId": "vp-0030",
+      "targetId": "vp-3466",
+      "sources": [
+        "https://udayton.edu/directory/engineering/computerscience/nguyen-tam.php",
+        "https://hthieu.web.illinois.edu/",
+        "https://hthieu166.github.io/resources/HieuHoang_CV.pdf",
+        "https://ojs.aaai.org/index.php/AAAI/article/view/18014",
+        "https://davischallenge.org/challenge2019/papers/DAVIS-Semisupervised-Challenge-3rd-Team.pdf",
+        "https://openaccess.thecvf.com/content_CVPRW_2020/papers/w35/Tran_iTASK_-_Intelligent_Traffic_Analysis_Software_Kit_CVPRW_2020_paper.pdf"
+      ],
+      "evidence": "The AAAI paper lists Nguyen at Dayton and Hoang at VNU-HCM. Dayton lists this paper. Hoang lists the two earlier workshop papers, whose bylines show the same affiliations and collaborators.",
+      "works": [
+        {
+          "identifier": "https://davischallenge.org/challenge2019/papers/DAVIS-Semisupervised-Challenge-3rd-Team.pdf",
+          "title": "Guided Instance Segmentation Framework for Semi-supervised Video Instance Segmentation",
+          "date": "2019",
+          "url": "https://davischallenge.org/challenge2019/papers/DAVIS-Semisupervised-Challenge-3rd-Team.pdf"
+        },
+        {
+          "identifier": "doi:10.1109/cvprw50498.2020.00314",
+          "title": "iTASK - Intelligent Traffic Analysis Software Kit",
+          "date": "2020-06",
+          "url": "https://doi.org/10.1109/cvprw50498.2020.00314"
+        },
+        {
+          "identifier": "doi:10.1609/aaai.v35i18.18014",
+          "title": "Interactive Video Object Mask Annotation",
+          "date": "2021-05-18",
+          "url": "https://doi.org/10.1609/aaai.v35i18.18014"
+        }
+      ],
+      "verifiedAt": "2026-12-14T03:57:17.393Z",
+      "direct": false,
+      "notes": ""
+    },
+    {
+      "id": "rel-coauthor-vp-0030-vp-0559",
+      "type": "coauthor",
+      "sourceId": "vp-0030",
+      "targetId": "vp-0559",
+      "sources": [
+        "https://udayton.edu/directory/engineering/computerscience/nguyen-tam.php",
+        "https://sites.google.com/view/thanhtoando",
+        "https://sites.google.com/view/thanhtoando/publications",
+        "https://ojs.aaai.org/index.php/AAAI/article/view/28068",
+        "https://openaccess.thecvf.com/content/WACV2025/papers/Le_CamoFA_A_Learnable_Fourier-Based_Augmentation_for_Camouflage_Segmentation_WACV_2025_paper.pdf",
+        "https://api.crossref.org/works/10.1016/j.neucom.2026.134716",
+        "https://api.crossref.org/works/10.1109/tmm.2026.3724743"
+      ],
+      "evidence": "The Dayton and Monash researchers’ publication lists overlap on vision and image retrieval work. MaskDiff, CamoFA and the CPAM metadata give both affiliations. ShowFlow shares the CPAM collaborators and full names. The correction to The Art of Camouflage is excluded.",
+      "works": [
+        {
+          "identifier": "doi:10.1145/3314051",
+          "title": "From Selective Deep Convolutional Features to Compact Binary Representations for Image Retrieval",
+          "date": "2019-05-31",
+          "url": "https://doi.org/10.1145/3314051"
+        },
+        {
+          "identifier": "doi:10.1109/tip.2019.2894284",
+          "title": "Semantic Prior Analysis for Salient Object Detection",
+          "date": "2019-06",
+          "url": "https://doi.org/10.1109/tip.2019.2894284"
+        },
+        {
+          "identifier": "doi:10.1109/tip.2019.2913509",
+          "title": "Simultaneous Feature Aggregating and Hashing for Compact Binary Code Learning",
+          "date": "2019-10",
+          "url": "https://doi.org/10.1109/tip.2019.2913509"
+        },
+        {
+          "identifier": "doi:10.1109/tip.2020.3014727",
+          "title": "Unsupervised Deep Cross-modality Spectral Hashing",
+          "date": "2020",
+          "url": "https://doi.org/10.1109/tip.2020.3014727"
+        },
+        {
+          "identifier": "doi:10.24963/ijcai.2020/292",
+          "title": "Direct Quantization for Training Highly Accurate Low Bit-width Deep Neural Networks",
+          "date": "2020-07",
+          "url": "https://doi.org/10.24963/ijcai.2020/292"
+        },
+        {
+          "identifier": "doi:10.1109/access.2021.3064443",
+          "title": "MirrorNet: Bio-Inspired Camouflaged Object Segmentation",
+          "date": "2021",
+          "url": "https://doi.org/10.1109/access.2021.3064443"
+        },
+        {
+          "identifier": "doi:10.1109/tip.2021.3130490",
+          "title": "Camouflaged Instance Segmentation In-the-Wild: Dataset, Method, and Benchmark Suite",
+          "date": "2022",
+          "url": "https://doi.org/10.1109/tip.2021.3130490"
+        },
+        {
+          "identifier": "doi:10.1016/j.imavis.2022.104398",
+          "title": "Few-shot object detection via baby learning",
+          "date": "2022-04",
+          "url": "https://doi.org/10.1016/j.imavis.2022.104398"
+        },
+        {
+          "identifier": "doi:10.1109/tip.2023.3267621",
+          "title": "Instance-Level Few-Shot Learning With Class Hierarchy Mining",
+          "date": "2023",
+          "url": "https://doi.org/10.1109/tip.2023.3267621"
+        },
+        {
+          "identifier": "doi:10.1109/tnnls.2021.3135420",
+          "title": "Multimodal Mutual Information Maximization: A Novel Approach for Unsupervised Deep Cross-Modal Hashing",
+          "date": "2023-09",
+          "url": "https://doi.org/10.1109/tnnls.2021.3135420"
+        },
+        {
+          "identifier": "doi:10.1109/access.2024.3432873",
+          "title": "The Art of Camouflage: Few-Shot Learning for Animal Detection and Segmentation",
+          "date": "2024",
+          "url": "https://doi.org/10.1109/access.2024.3432873"
+        },
+        {
+          "identifier": "doi:10.1609/aaai.v38i3.28068",
+          "title": "MaskDiff: Modeling Mask Distribution with Diffusion Probabilistic Model for Few-Shot Instance Segmentation",
+          "date": "2024-03-24",
+          "url": "https://doi.org/10.1609/aaai.v38i3.28068"
+        },
+        {
+          "identifier": "doi:10.1109/wacv61041.2025.00338",
+          "title": "CamoFA: A Learnable Fourier-Based Augmentation for Camouflage Segmentation",
+          "date": "2025-02-26",
+          "url": "https://doi.org/10.1109/wacv61041.2025.00338"
+        },
+        {
+          "identifier": "doi:10.1016/j.cviu.2025.104350",
+          "title": "Few-shot object detection via synthetic features with optimal transport",
+          "date": "2025-06",
+          "url": "https://doi.org/10.1016/j.cviu.2025.104350"
+        },
+        {
+          "identifier": "doi:10.1109/tmm.2026.3724743",
+          "title": "CPAM: Context-Preserving Adaptive Manipulation for Zero-Shot Real Image Editing",
+          "date": "2026",
+          "url": "https://doi.org/10.1109/tmm.2026.3724743"
+        },
+        {
+          "identifier": "doi:10.1016/j.neucom.2026.134716",
+          "title": "ShowFlow: From robust single concept to condition-free multi-concept generation",
+          "date": "2026-11",
+          "url": "https://doi.org/10.1016/j.neucom.2026.134716"
+        }
+      ],
+      "verifiedAt": "2026-12-14T03:57:17.393Z",
+      "direct": false,
+      "notes": ""
+    },
+    {
+      "id": "rel-coauthor-vp-3053-vp-3055",
+      "type": "coauthor",
+      "sourceId": "vp-3053",
+      "targetId": "vp-3055",
+      "sources": [
+        "https://montimage.com/about",
+        "https://strongcourage.github.io/",
+        "https://montimage.com/pubs/page%3A3",
+        "https://www.montimage.com/pubs"
+      ],
+      "evidence": "The Montimage team and personal page distinguish the researchers. Both named authors appear on the employer’s 2024 and 2025 publication lists and in the corresponding publisher bylines. The two sources use different author order for the 2025 chapter.",
+      "works": [
+        {
+          "identifier": "doi:10.1145/3664476.3670453",
+          "title": "A Framework for In-network Inference using P4",
+          "date": "2024-07-30",
+          "url": "https://doi.org/10.1145/3664476.3670453"
+        },
+        {
+          "identifier": "doi:10.1007/978-3-032-00644-8_13",
+          "title": "An Intelligent Network Fuzzer for Protocol Testing in Healthcare Systems",
+          "date": "2025",
+          "url": "https://doi.org/10.1007/978-3-032-00644-8_13"
+        }
+      ],
+      "verifiedAt": "2026-12-14T03:57:17.393Z",
       "direct": false,
       "notes": ""
     }
