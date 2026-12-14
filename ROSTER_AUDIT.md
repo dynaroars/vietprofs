@@ -384,9 +384,52 @@ Searches overlapped, and we did not record separate reviewer hours per group.
 
 ### Discovery comparison
 
-Compare 25 department directory leads with 25 lab alumni leads in the same two fields.
-Alternate the sources, skip recently covered pages, and give each channel the same review budget.
-For each source, record pages opened, readable profiles, prior IDs, eligible candidates, submissions, rejections, and merges.
-Use [the project routing rules](AGENTS.md) for every result.
-Count surviving IDs after independent review and again after 30 days.
-Repeat the comparison before reallocating effort.
+Two directory leads met the criteria for a new entry.
+[Hau Trung Ngo](https://github.com/dynaroars/vietprofs/issues/1613) and [Peter Bui](https://github.com/dynaroars/vietprofs/issues/1614) await independent review.
+The other 23 directory leads matched existing IDs, including a [rank discrepancy at UT Dallas](https://github.com/dynaroars/vietprofs/issues/1615).
+Alumni pages also supplied evidence for existing records.
+For example, Brown’s [placement list](https://h2r.cs.brown.edu/people/) and the [Haverford scholar’s account](https://thao-nguyen-ai.github.io/) identify one Thao Nguyen, while [UW](https://homes.cs.washington.edu/~sewoong/index.html) lists a [different graduate at Anthropic](https://thaonguyen19.github.io/).
+
+| Source | Pages read / tried | Initial destinations read / tried | Leads with a readable destination | Prior IDs | Excluded | Unresolved | New submissions |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| Department directories and appointment pages | 146 / 178 | 30 / 32 | 22 | 23 | 0 | 0 | 2 |
+| Lab, alumni and placement pages | 144 / 162 | 36 / 38 | 21 | 6 | 8 | 11 | 0 |
+
+We alternated channels and searched 18 surnames in computer science and electrical engineering.
+Each channel had two query patterns per field and surname, with up to three pages from the first pattern and two from the second.
+We skipped known sources from earlier searches and reused no page across channels.
+The [source log](maintenance/discovery-comparison.tsv) gives each selection slot, URL and retrieval result.
+It omits search tracking parameters and uses the Manitoba lab’s individual biography for one malformed search URL.
+
+We selected names from readable pages before matching them with active and retired IDs.
+Each group contains 13 leads from computing queries and 12 from engineering queries.
+The field identifies the query and can differ from a graduate’s specialty.
+We allowed two name searches and up to three initial destination checks per lead.
+A destination can be a CV, biography or directory.
+We counted a readable page once per lead, even when it mentioned a namesake.
+Later checks of titles, employers, credentials and identity links are outside those counts.
+The [alumni log](maintenance/network-discovery.json) records the next check for each open lead.
+
+To reproduce the source counts, run the command below from the repository root.
+It prints the channel, pages tried and read, destinations tried and read, leads with a readable destination, prior IDs, exclusions, unresolved leads and submissions.
+
+```sh
+awk -F '\t' 'NR > 1 {
+  c = $1
+  pages[c]++
+  read[c] += $15 == "ok"
+  tried[c] += $8
+  dest[c] += $9
+  reached[c] += $9 > 0
+  n[c,$10]++
+}
+END {
+  for (c in pages) print c, pages[c], read[c], tried[c], dest[c], reached[c],
+    n[c,"already-listed"]+0, n[c,"excluded"]+0, n[c,"unresolved"]+0, n[c,"submitted"]+0
+}' maintenance/discovery-comparison.tsv
+```
+
+At the checkpoint on 14 December, independent review had accepted or rejected neither submission.
+Count surviving IDs after review and again 30 days after inclusion.
+The sample is small, we chose leads by hand, and we did not measure reviewer time.
+Repeat the comparison before changing the search schedule.

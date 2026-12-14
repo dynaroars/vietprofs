@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-11-05T16:58:00.000Z",
+  "updatedAt": "2026-12-14T19:26:31.774Z",
   "scope": "Alumni, former-member, placement-announcement, and collaborator discovery.",
   "sources": [
     {
@@ -549,6 +549,545 @@
           "status": "excluded",
           "evidenceUrls": ["https://nguyenlab.ai/"],
           "nextAction": "No follow-up: the source identifies a PhD student / graduate researcher."
+        }
+      ]
+    },
+    {
+      "seedMember": "Brown Humans to Robots Laboratory",
+      "scanDate": "2026-12-14",
+      "sourceUrls": [
+        "https://h2r.cs.brown.edu/people/"
+      ],
+      "status": "resolved",
+      "candidates": [
+        {
+          "name": "Thao Nguyen",
+          "aliases": [],
+          "reportedInstitution": "Haverford College",
+          "status": "already-listed",
+          "rosterId": "vp-0737",
+          "evidenceUrls": [
+            "https://h2r.cs.brown.edu/people/",
+            "https://thao-nguyen-ai.github.io/"
+          ],
+          "nextAction": "Brown lists her Haverford appointment. The robotics homepage identifies Stefanie Tellex as doctoral advisor."
+        }
+      ]
+    },
+    {
+      "seedMember": "Sewoong Oh, University of Washington",
+      "scanDate": "2026-12-14",
+      "sourceUrls": [
+        "https://homes.cs.washington.edu/~sewoong/index.html"
+      ],
+      "status": "resolved",
+      "candidates": [
+        {
+          "name": "Thao Nguyen",
+          "aliases": [],
+          "reportedInstitution": "Anthropic",
+          "status": "already-listed",
+          "rosterId": "vp-2935",
+          "evidenceUrls": [
+            "https://homes.cs.washington.edu/~sewoong/index.html",
+            "https://thaonguyen19.github.io/"
+          ],
+          "nextAction": "The alumni list and the graduate’s site agree on UW, both advisors and Anthropic. Distinct from the Brown graduate."
+        }
+      ]
+    },
+    {
+      "seedMember": "Maryland Event Driven Software Lab",
+      "scanDate": "2026-12-14",
+      "sourceUrls": [
+        "https://www.cs.umd.edu/~atif/edsl/alumni.shtml"
+      ],
+      "status": "resolved",
+      "candidates": [
+        {
+          "name": "Bao N. Nguyen",
+          "aliases": [
+            "Bao Nguyen"
+          ],
+          "reportedInstitution": "VMware",
+          "status": "excluded",
+          "evidenceUrls": [
+            "https://www.cs.umd.edu/~atif/edsl/alumni.shtml"
+          ],
+          "nextAction": "The alumni listing describes user interface development. It gives no evidence of a research appointment or research output there."
+        }
+      ]
+    },
+    {
+      "seedMember": "Cold Spring Harbor Laboratory",
+      "scanDate": "2026-12-14",
+      "sourceUrls": [
+        "https://www.cshl.edu/phd-program/alumni/"
+      ],
+      "status": "unresolved",
+      "candidates": [
+        {
+          "name": "Ngoc Tran",
+          "aliases": [
+            "Ngoc Tumi Tran",
+            "Tumi Tran"
+          ],
+          "reportedInstitution": "Bristol Myers Squibb",
+          "status": "unresolved",
+          "evidenceUrls": [
+            "https://www.cshl.edu/phd-program/alumni/",
+            "https://www.cshl.edu/phd-program/student-perspectives/ngoc-tumi-tran/"
+          ],
+          "nextAction": "The alumni biography reports a principal scientist in Brisbane, California. Check for direct evidence of current employment as requested in #1233. The earlier training profile only confirms identity."
+        }
+      ]
+    },
+    {
+      "seedMember": "University of Illinois Chicago Computer Science",
+      "scanDate": "2026-12-14",
+      "sourceUrls": [
+        "https://cs.uic.edu/graduate/phd-alumni-list/"
+      ],
+      "status": "resolved",
+      "candidates": [
+        {
+          "name": "Christopher Tran",
+          "aliases": [],
+          "reportedInstitution": "US Securities and Exchange Commission",
+          "status": "excluded",
+          "evidenceUrls": [
+            "https://cs.uic.edu/graduate/phd-alumni-list/",
+            "https://christran16.github.io/",
+            "https://christran16.github.io/docs/chris_tran_resume.pdf"
+          ],
+          "nextAction": "The July 2026 résumé supersedes the SIFT placement in #1118. It describes an agency software and analytics role with no demonstrated research appointment."
+        }
+      ]
+    },
+    {
+      "seedMember": "UC Irvine Health and Information Lab",
+      "scanDate": "2026-12-14",
+      "sourceUrls": [
+        "https://hai.ics.uci.edu/people"
+      ],
+      "status": "resolved",
+      "candidates": [
+        {
+          "name": "Brian Tran",
+          "aliases": [],
+          "reportedInstitution": "University of California, Irvine",
+          "status": "excluded",
+          "evidenceUrls": [
+            "https://hai.ics.uci.edu/people"
+          ],
+          "nextAction": "The lab describes an MD student after an informatics doctorate."
+        }
+      ]
+    },
+    {
+      "seedMember": "Stanford ARMLab",
+      "scanDate": "2026-12-14",
+      "sourceUrls": [
+        "https://arm.stanford.edu/people/"
+      ],
+      "status": "unresolved",
+      "candidates": [
+        {
+          "name": "Giuse Pham",
+          "aliases": [],
+          "reportedInstitution": "Stanford University",
+          "status": "unresolved",
+          "evidenceUrls": [
+            "https://arm.stanford.edu/people/"
+          ],
+          "nextAction": "The lab identifies a 2026 graduate. Check for a subsequent qualifying research or faculty appointment."
+        }
+      ]
+    },
+    {
+      "seedMember": "Carnegie Mellon Beneficial Intelligence Group",
+      "scanDate": "2026-12-14",
+      "sourceUrls": [
+        "https://www.cs.cmu.edu/~big-lab/team.html"
+      ],
+      "status": "unresolved",
+      "candidates": [
+        {
+          "name": "Jessica Huynh",
+          "aliases": [],
+          "reportedInstitution": "Ensemble AI",
+          "status": "unresolved",
+          "evidenceUrls": [
+            "https://www.cs.cmu.edu/~big-lab/team.html",
+            "https://jessicah25.github.io/jessicah25/",
+            "https://lti.cmu.edu/people/alumni/alumni-2021/huynh-jessica.html"
+          ],
+          "nextAction": "The lab reports an industry research role. The personal page still describes doctoral study. Recheck the employer and worksite when a current profile appears. See #1135."
+        }
+      ]
+    },
+    {
+      "seedMember": "MIT Coley Research Group",
+      "scanDate": "2026-12-14",
+      "sourceUrls": [
+        "https://coley.mit.edu/people"
+      ],
+      "status": "resolved",
+      "candidates": [
+        {
+          "name": "Justin Bui",
+          "aliases": [],
+          "reportedInstitution": "New York University",
+          "status": "already-listed",
+          "rosterId": "vp-2756",
+          "evidenceUrls": [
+            "https://coley.mit.edu/people",
+            "https://engineering.nyu.edu/faculty/justin-bui"
+          ],
+          "nextAction": "The MIT postdoctoral placement and NYU faculty page match the Berkeley graduate."
+        }
+      ]
+    },
+    {
+      "seedMember": "University of Memphis Computer Science",
+      "scanDate": "2026-12-14",
+      "sourceUrls": [
+        "https://classic.memphis.edu/cs/people/alumni.php"
+      ],
+      "status": "unresolved",
+      "candidates": [
+        {
+          "name": "Nam Vo",
+          "aliases": [],
+          "reportedInstitution": "University of Chicago",
+          "status": "unresolved",
+          "evidenceUrls": [
+            "https://classic.memphis.edu/cs/people/alumni.php",
+            "https://www.memphis.edu/cs/people/alumni.php"
+          ],
+          "nextAction": "Look for a current permanent research appointment tied to the Memphis 2016 doctorate. The university alumni listing alone does not establish it."
+        }
+      ]
+    },
+    {
+      "seedMember": "Toyota Technological Institute at Chicago",
+      "scanDate": "2026-12-14",
+      "sourceUrls": [
+        "https://www.ttic.edu/student-alumni/"
+      ],
+      "status": "unresolved",
+      "candidates": [
+        {
+          "name": "Hoang Trinh",
+          "aliases": [],
+          "reportedInstitution": "Misfit Wearables",
+          "status": "unresolved",
+          "evidenceUrls": [
+            "https://www.ttic.edu/student-alumni/"
+          ],
+          "nextAction": "The last placement shown is from 2014. Look for a current role tied to the 2010 TTIC doctorate. The NYU graduate on the roster is a different person."
+        }
+      ]
+    },
+    {
+      "seedMember": "University of Manitoba HCI Lab",
+      "scanDate": "2026-12-14",
+      "sourceUrls": [
+        "https://hci.cs.umanitoba.ca/people/bio/minh-phan"
+      ],
+      "status": "resolved",
+      "candidates": [
+        {
+          "name": "Minh Phan",
+          "aliases": [],
+          "reportedInstitution": "University of Manitoba",
+          "status": "excluded",
+          "evidenceUrls": [
+            "https://hci.cs.umanitoba.ca/people/bio/minh-phan"
+          ],
+          "nextAction": "The lab biography describes an undergraduate honours student. No subsequent faculty or qualifying research appointment surfaced."
+        }
+      ]
+    },
+    {
+      "seedMember": "Cornell Sabuncu Lab",
+      "scanDate": "2026-12-14",
+      "sourceUrls": [
+        "https://sabuncu.engineering.cornell.edu/people/"
+      ],
+      "status": "resolved",
+      "candidates": [
+        {
+          "name": "Gia H Ngo",
+          "aliases": [
+            "Gia H. Ngo",
+            "Gia Ngo"
+          ],
+          "reportedInstitution": "Klutch AI",
+          "status": "excluded",
+          "evidenceUrls": [
+            "https://sabuncu.engineering.cornell.edu/people/",
+            "https://ngohgia.github.io/GiaNgo_Resume.pdf"
+          ],
+          "nextAction": "The current résumé describes engineering management at Klutch after the listed CTO role. Neither position shows a qualifying research appointment."
+        }
+      ]
+    },
+    {
+      "seedMember": "UT Austin Process and Energy Systems Engineering",
+      "scanDate": "2026-12-14",
+      "sourceUrls": [
+        "https://sites.utexas.edu/baldea/people/group-alumni/"
+      ],
+      "status": "unresolved",
+      "candidates": [
+        {
+          "name": "Nha Tran",
+          "aliases": [],
+          "reportedInstitution": "Louisiana State University",
+          "status": "unresolved",
+          "evidenceUrls": [
+            "https://sites.utexas.edu/baldea/people/group-alumni/",
+            "https://www.spf2050.org/researchers"
+          ],
+          "nextAction": "UT Austin lists a completed postdoc. Check for a permanent role tied to the 2021 LSU mathematics doctorate. The Arctic University graduate is distinct."
+        }
+      ]
+    },
+    {
+      "seedMember": "Stanford Bao Group",
+      "scanDate": "2026-12-14",
+      "sourceUrls": [
+        "https://baogroup.stanford.edu/people/alumni/postdoctoral-scholars-alumni"
+      ],
+      "status": "unresolved",
+      "candidates": [
+        {
+          "name": "Van Chinh Tran",
+          "aliases": [
+            "Robert Van Chinh Tran"
+          ],
+          "reportedInstitution": "Chalmers University of Technology",
+          "status": "unresolved",
+          "evidenceUrls": [
+            "https://baogroup.stanford.edu/people/alumni/postdoctoral-scholars-alumni",
+            "https://pub.orcid.org/v3.0/0000-0003-0122-4914/employments"
+          ],
+          "nextAction": "Stanford reports a researcher position. The public employment list still ends with the Stanford postdoc. Check the new appointment type and duration at Chalmers."
+        }
+      ]
+    },
+    {
+      "seedMember": "University of Houston Cullen College of Engineering",
+      "scanDate": "2026-12-14",
+      "sourceUrls": [
+        "https://www.egr.uh.edu/news/201006/gala-honors-six-high-achievers"
+      ],
+      "status": "unresolved",
+      "candidates": [
+        {
+          "name": "Tranh Tran",
+          "aliases": [],
+          "reportedInstitution": "University of Houston",
+          "status": "unresolved",
+          "evidenceUrls": [
+            "https://www.egr.uh.edu/news/201006/gala-honors-six-high-achievers"
+          ],
+          "nextAction": "The 2010 alumni article describes entrepreneurship. Look for current faculty or research evidence tied to the 2001 electrical engineering doctorate."
+        }
+      ]
+    },
+    {
+      "seedMember": "Berkeley BISL",
+      "scanDate": "2026-12-14",
+      "sourceUrls": [
+        "https://bisl.studentorg.berkeley.edu/people/"
+      ],
+      "status": "resolved",
+      "candidates": [
+        {
+          "name": "Quincy L. Huynh",
+          "aliases": [],
+          "reportedInstitution": "Empo Health",
+          "status": "already-listed",
+          "rosterId": "vp-3044",
+          "evidenceUrls": [
+            "https://bisl.studentorg.berkeley.edu/people/",
+            "https://quincyhuynh.github.io/"
+          ],
+          "nextAction": "The Berkeley EECS degree, advisor and year match the existing record. The placement alone does not establish current employment."
+        }
+      ]
+    },
+    {
+      "seedMember": "Penn Career Services",
+      "scanDate": "2026-12-14",
+      "sourceUrls": [
+        "https://careerservices.upenn.edu/faculty-job-search-prep-camp-2026/"
+      ],
+      "status": "resolved",
+      "candidates": [
+        {
+          "name": "Truong Nghiem",
+          "aliases": [],
+          "reportedInstitution": "University of Central Florida",
+          "status": "already-listed",
+          "rosterId": "vp-0019",
+          "evidenceUrls": [
+            "https://careerservices.upenn.edu/faculty-job-search-prep-camp-2026/",
+            "https://www.cecs.ucf.edu/faculty/truong-nghiem/"
+          ],
+          "nextAction": "The employer and Penn agree on the electrical engineering doctorate and UCF appointment."
+        }
+      ]
+    },
+    {
+      "seedMember": "UC San Diego Jacobs School of Engineering",
+      "scanDate": "2026-12-14",
+      "sourceUrls": [
+        "https://moxiecenter.ucsd.edu/alumni/news"
+      ],
+      "status": "resolved",
+      "candidates": [
+        {
+          "name": "Phuong Truong",
+          "aliases": [],
+          "reportedInstitution": "University of California, San Diego",
+          "status": "excluded",
+          "evidenceUrls": [
+            "https://moxiecenter.ucsd.edu/alumni/news",
+            "https://moxiecenter.ucsd.edu/news/release/3990"
+          ],
+          "nextAction": "The university identifies an adjunct lecturer and education specialist."
+        }
+      ]
+    },
+    {
+      "seedMember": "Guoning Chen, University of Houston",
+      "scanDate": "2026-12-14",
+      "sourceUrls": [
+        "https://www2.cs.uh.edu/~chengu/mentoring.html"
+      ],
+      "status": "unresolved",
+      "candidates": [
+        {
+          "name": "Duong Binh Nguyen",
+          "aliases": [],
+          "reportedInstitution": "Microsoft",
+          "status": "unresolved",
+          "evidenceUrls": [
+            "https://www2.cs.uh.edu/~chengu/mentoring.html"
+          ],
+          "nextAction": "Check for current published research or a research title tied to the Houston visualization graduate. The placement gives only the company."
+        }
+      ]
+    },
+    {
+      "seedMember": "Karlsruhe Institute of Technology ITIV",
+      "scanDate": "2026-12-14",
+      "sourceUrls": [
+        "https://www.itiv.kit.edu/english/225.php"
+      ],
+      "status": "unresolved",
+      "candidates": [
+        {
+          "name": "Con Tran Vu",
+          "aliases": [
+            "Vu Con Tran"
+          ],
+          "reportedInstitution": "Karlsruhe Institute of Technology",
+          "status": "unresolved",
+          "evidenceUrls": [
+            "https://www.itiv.kit.edu/english/225.php",
+            "https://publikationen.bibliothek.kit.edu/en/1000170834",
+            "https://www.itiv.kit.edu/english/10552.php"
+          ],
+          "nextAction": "The report documents a completed doctorate. Check for a subsequent career appointment."
+        }
+      ]
+    },
+    {
+      "seedMember": "Colorado School of Mines MIRRORLab",
+      "scanDate": "2026-12-14",
+      "sourceUrls": [
+        "https://mirrorlab.mines.edu/people/"
+      ],
+      "status": "resolved",
+      "candidates": [
+        {
+          "name": "Albert Phan",
+          "aliases": [],
+          "reportedInstitution": "Salesforce",
+          "status": "excluded",
+          "evidenceUrls": [
+            "https://mirrorlab.mines.edu/people/"
+          ],
+          "nextAction": "The bachelor’s placement provides no research appointment, doctorate or current research publication record."
+        }
+      ]
+    },
+    {
+      "seedMember": "UC San Diego ECE student list",
+      "scanDate": "2026-12-14",
+      "sourceUrls": [
+        "https://eceweb.ucsd.edu/~smirarab/students.html"
+      ],
+      "status": "unresolved",
+      "candidates": [
+        {
+          "name": "Uyen Mai",
+          "aliases": [],
+          "reportedInstitution": "Princeton University",
+          "status": "unresolved",
+          "evidenceUrls": [
+            "https://eceweb.ucsd.edu/~smirarab/students.html",
+            "https://raphael-group.github.io/people/",
+            "https://www.cs.princeton.edu/news/uyen-mai-named-presidential-postdoctoral-research-fellow",
+            "https://uym2.github.io/"
+          ],
+          "nextAction": "Princeton lists a postdoctoral fellowship that ended in 2024. Check for a subsequent permanent role."
+        }
+      ]
+    },
+    {
+      "seedMember": "University of Michigan Locomotor Control Systems Laboratory",
+      "scanDate": "2026-12-14",
+      "sourceUrls": [
+        "https://locolab.robotics.umich.edu/team.html"
+      ],
+      "status": "resolved",
+      "candidates": [
+        {
+          "name": "Jack Doan",
+          "aliases": [],
+          "reportedInstitution": "Rivian",
+          "status": "excluded",
+          "evidenceUrls": [
+            "https://locolab.robotics.umich.edu/team.html"
+          ],
+          "nextAction": "The bachelor’s placement gives no research appointment or qualifying publication evidence."
+        }
+      ]
+    },
+    {
+      "seedMember": "Georgia Tech Graduate Education",
+      "scanDate": "2026-12-14",
+      "sourceUrls": [
+        "https://grad.gatech.edu/news/georgia-tech-ece-phds-and-postdocs-accept-faculty-positions-around-world-0"
+      ],
+      "status": "resolved",
+      "candidates": [
+        {
+          "name": "Thinh Doan",
+          "aliases": [],
+          "reportedInstitution": "University of Texas at Austin",
+          "status": "already-listed",
+          "rosterId": "vp-1322",
+          "evidenceUrls": [
+            "https://grad.gatech.edu/news/georgia-tech-ece-phds-and-postdocs-accept-faculty-positions-around-world-0",
+            "https://www.ae.utexas.edu/people/faculty/faculty-directory/doan"
+          ],
+          "nextAction": "UT Austin confirms the Georgia Tech fellowship and subsequent Virginia Tech position in the older placement notice."
         }
       ]
     }
