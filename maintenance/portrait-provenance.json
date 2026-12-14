@@ -15263,10 +15263,20 @@
     },
     "vp-2724": {
       "name": "Gloria Luong",
-      "outcome": "not_found",
-      "identitySignals": [],
-      "retrievedAt": "2026-11-10T03:20:22.060Z",
-      "note": "no identity-verified candidate exposed by inspected pages"
+      "outcome": "found",
+      "pageUrl": "https://www.chhs.colostate.edu/hdfs/research/health-emotion-and-aging-research-team/heart-members/",
+      "imageUrl": "https://www.chhs.colostate.edu/hdfs/wp-content/uploads/sites/13/2019/05/luong-cropped-1000x750-c-left.jpg",
+      "sourceType": "official_faculty",
+      "confidence": "HIGH",
+      "identitySignals": [
+        "name",
+        "institution",
+        "lab director",
+        "department",
+        "linked individual faculty profile"
+      ],
+      "retrievedAt": "2026-12-14T17:08:06.710Z",
+      "note": "Candidate stored after visual review"
     },
     "vp-2725": {
       "name": "Lien Luong",
