@@ -1705,9 +1705,13 @@
       "note": "Checked personal site and official profile (and CV/bio pages where linked); no explicit PhD advisor statement."
     },
     "vp-1019": {
-      "checkedAt": "2026-11-28",
-      "outcome": "not-found",
-      "note": "Checked personal website, official profile, and available dissertation/genealogy sources; no page explicitly naming the PhD advisor was fetched"
+      "checkedAt": "2026-12-14",
+      "outcome": "applied",
+      "advisors": [
+        "Christina Christara",
+        "Kenneth Jackson"
+      ],
+      "source": "https://utoronto.scholaris.ca/server/api/core/items/b940477c-4193-4579-8c9e-086337bb121a"
     },
     "vp-1020": {
       "checkedAt": "2026-12-14",
@@ -1742,6 +1746,14 @@
       "checkedAt": "2026-11-28",
       "outcome": "not-found",
       "note": "Checked personal website, official profile, and available dissertation/genealogy sources; no page explicitly naming the PhD advisor was fetched"
+    },
+    "vp-1074": {
+      "checkedAt": "2026-12-14",
+      "outcome": "applied",
+      "advisors": [
+        "Charles A. Eckert"
+      ],
+      "source": "https://repository.gatech.edu/server/api/core/items/4b3e5ee1-6ebe-40e3-a996-a725070c2237"
     },
     "vp-1088": {
       "checkedAt": "2026-11-28",
