@@ -8588,7 +8588,6 @@
     "portraitSource": "https://www.colorado.edu/cs/sites/default/files/people/hoang_truong.png",
     "msInstitution": "KAIST",
     "undergradInstitution": "KAIST",
-    "undergradYear": 2019,
     "phdAdvisors": [
       "Nikolaus Correll",
       "Jacob Segil"
@@ -10076,7 +10075,7 @@
     "portrait": "portraits/304-thu-huong-nguyen-vo-university-of-california-los-angeles.webp",
     "portraitSource": "https://alc.ucla.edu/wp-content/uploads/2015/02/FACULTY-NGUYENVO.jpg",
     "msInstitution": "California State University, Long Beach",
-    "undergradYear": 2015
+    "phdYear": 1998
   },
   {
     "id": "vp-0301",
@@ -10202,9 +10201,12 @@
     "portrait": "portraits/308-hieu-tran-university-of-massachusetts-boston.webp",
     "portraitSource": "https://mhieutran.com/wp-content/uploads/2023/05/image002.jpg",
     "websiteUrl": "https://mhieutran.com/",
-    "undergradYear": 2000,
-    "msInstitution": "Vanderbilt University",
-    "undergradInstitution": "Singapore Management University"
+    "undergradYear": 2013,
+    "undergradInstitution": "Singapore Management University",
+    "phdYear": 2024,
+    "phdAdvisors": [
+      "Ugur Lel"
+    ]
   },
   {
     "id": "vp-0305",
@@ -18234,9 +18236,12 @@
     "phdInstitution": "University of Hong Kong",
     "portrait": "portraits/610-ngoc-son-bui-university-of-oxford.webp",
     "portraitSource": "https://www.law.ox.ac.uk/sites/default/files/styles/person_portrait/public/migrated/bui_photo_2.jpeg?itok=W54liVkm",
-    "undergradYear": 2020,
     "undergradInstitution": "Vietnam National University, Hanoi",
-    "msInstitution": "Vietnam National University, Hanoi"
+    "msInstitution": "Vietnam National University, Hanoi",
+    "phdYear": 2013,
+    "phdAdvisors": [
+      "Albert Chen"
+    ]
   },
   {
     "id": "vp-0591",
@@ -18969,7 +18974,10 @@
     "phdYear": 2006,
     "portrait": "portraits/0618-quoc-nghi-pham-universite-paris-saclay.webp",
     "portraitSource": "https://scholar.googleusercontent.com/citations?view_op=medium_photo&user=o6aeJeYAAAAJ&citpid=1",
-    "undergradYear": 2000
+    "undergradYear": 2000,
+    "phdAdvisors": [
+      "Claude Bohnke"
+    ]
   },
   {
     "id": "vp-0619",
@@ -18993,7 +19001,7 @@
     "portrait": "portraits/640-thuy-tran-universite-paris-saclay.webp",
     "portraitSource": "https://www.institut-galien.universite-paris-saclay.fr/wp-content/uploads/connections-images/thuy-tran/TRAN-c3a2153bcdc609b1d7741cb6768627a6.jpg",
     "websiteUrl": "https://www.institut-galien.universite-paris-saclay.fr/4-pnas",
-    "undergradYear": 2021
+    "postdocInstitution": "French Alternative Energies and Atomic Energy Commission (CEA); University of Oxford"
   },
   {
     "id": "vp-0620",
@@ -23034,7 +23042,8 @@
     "country": "Taiwan",
     "portrait": "portraits/0764-quang-thai-truong-national-taipei-university.webp",
     "portraitSource": "https://www.gmba.ntpu.edu.tw/uploads/root/HARRY_PP.jpg",
-    "undergradYear": 2021
+    "msInstitution": "Ho Chi Minh City University of Technology",
+    "postdocInstitution": "National Yang Ming Chiao Tung University"
   },
   {
     "id": "vp-0765",
@@ -24928,10 +24937,13 @@
     "department": "School of Computer Science and Statistics",
     "rank": "Assistant Professor",
     "phdInstitution": "National University of Singapore",
-    "postdocInstitution": "University of Tokyo",
-    "undergradYear": 2022,
+    "postdocInstitution": "University of Tokyo; Singapore University of Technology and Design",
+    "undergradYear": 2008,
     "portrait": "portraits/0839-binh-son-hua-trinity-college-dublin.webp",
-    "portraitSource": "https://pxl-tcdie.terminalfour.net/fit-in/320x320/filters:no_upscale()/filters:format(webp)/filters:quality(100)/prod01/channel_3/media/tcd/scss/headshots/5091-169-BW.jpg"
+    "portraitSource": "https://pxl-tcdie.terminalfour.net/fit-in/320x320/filters:no_upscale()/filters:format(webp)/filters:quality(100)/prod01/channel_3/media/tcd/scss/headshots/5091-169-BW.jpg",
+    "websiteUrl": "https://sonhua.github.io/",
+    "undergradInstitution": "Ho Chi Minh City University of Technology",
+    "phdYear": 2015
   },
   {
     "id": "vp-0840",
@@ -28917,11 +28929,17 @@
       "Environmental Economics",
       "Agricultural Economics"
     ],
-    "undergradYear": 2016,
     "portrait": "portraits/vp-1007-viet-ngu-hoang.webp",
     "portraitSource": "https://scholar.googleusercontent.com/citations?view_op=medium_photo&user=rqIiGpwAAAAJ",
     "vietnameseNameInferred": "Hoàng Việt-Ngữ",
-    "linkedinUrl": "https://www.linkedin.com/in/vincent-hoang-8b60117/"
+    "linkedinUrl": "https://www.linkedin.com/in/vincent-hoang-8b60117/",
+    "phdYear": 2010,
+    "phdAdvisors": [
+      "Chris O'Donnell",
+      "Prasada Rao",
+      "Mohammad Alauddin",
+      "Tim Coelli"
+    ]
   },
   {
     "id": "vp-1008",
@@ -30630,8 +30648,11 @@
     "directFields": [
       "name"
     ],
-    "undergradYear": 2017,
-    "vietnameseNameInferred": "Tô Thùy-Dương"
+    "vietnameseNameInferred": "Tô Thùy-Dương",
+    "phdYear": 2005,
+    "phdAdvisors": [
+      "Carl Chiarella"
+    ]
   },
   {
     "id": "vp-1081",
@@ -37263,8 +37284,8 @@
     "department": "Department of Physiology, Cochin Hospital",
     "rank": "Professor",
     "track": "Tenure-line",
-    "profileUrl": "https://u-paris.fr/en/",
-    "mdInstitution": "Faculty of Cochin - Port Royal",
+    "profileUrl": "https://hopital-cochin-port-royal.aphp.fr/pr-dinh-xuan-anh-tuan",
+    "mdInstitution": "Université Paris Descartes",
     "phdInstitution": "University of Cambridge",
     "researchAreas": [
       "Respiratory Physiology",
@@ -37272,7 +37293,7 @@
       "Nitric Oxide",
       "COPD"
     ],
-    "undergradYear": 2014
+    "linkedinUrl": "https://www.linkedin.com/in/anh-tuan-dinh-xuan-44632527/"
   },
   {
     "id": "vp-1353",
@@ -37419,8 +37440,7 @@
     ],
     "websiteUrl": "https://www.uclahealth.org/gastro/research/han-lab",
     "portrait": "portraits/vp-1358-steven-huy-b-han.webp",
-    "portraitSource": "https://www.uclahealth.org/sites/default/files/styles/portrait_3x4_010000_300x400/public/images/han-stevenhuy-1841218880.jpg?h=e53b1726",
-    "undergradYear": 2003
+    "portraitSource": "https://www.uclahealth.org/sites/default/files/styles/portrait_3x4_010000_300x400/public/images/han-stevenhuy-1841218880.jpg?h=e53b1726"
   },
   {
     "id": "vp-1359",
@@ -40359,11 +40379,15 @@
       "Fire Behavior of Structures",
       "Structural Mechanics"
     ],
-    "profileUrl": "https://lmc2.univ-lyon1.fr/?page_id=1105",
+    "profileUrl": "https://lmc2.univ-lyon1.fr/?page_id=653",
     "portrait": "portraits/vp-1478-xuan-hong-vu.webp",
     "portraitSource": "https://lmc2.univ-lyon1.fr/wp-content/uploads/2025/07/carous01-400x400.jpg",
-    "websiteUrl": "https://lmc2.univ-lyon1.fr/?page_id=653",
-    "undergradYear": 2016
+    "phdInstitution": "Université Joseph Fourier Grenoble I",
+    "phdYear": 2007,
+    "phdAdvisors": [
+      "Laurent Daudeville",
+      "Yann Malécot"
+    ]
   },
   {
     "id": "vp-1479",
