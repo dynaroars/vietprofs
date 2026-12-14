@@ -591,8 +591,9 @@ later qualify again. None of that is a new person, so none of it gets a new ID.
   retired ID reappears in the roster without being removed from the ledger.
 - **`npm test` blocks the common duplicates:** the same Scholar profile, LinkedIn slug, or homepage
   (in any URL form) on two entries, and matching names at one institution. A pair confirmed to be
-  different people goes in `DISTINCT_PEOPLE` in `scripts/validate-data.ts` with how it was
-  confirmed. `npm run find-roster-matches -- --roster` lists the remaining likely pairs (for
+  different people goes in `DISTINCT_PEOPLE` in `scripts/lib/distinct-people.ts` with how it was
+  confirmed. This exempts shared lab pages and name matches. Personal Scholar or LinkedIn
+  accounts shared across IDs still require correction, even when used as a primary profile. `npm run find-roster-matches -- --roster` lists the remaining likely pairs (for
   example, same name and PhD at different institutions).
 - **Never remove an entry silently.** Removing someone (ineligible, deceased without a record, a
   merge) needs its reason in the commit message and a row in `maintenance/retired-ids.json`.
@@ -651,6 +652,11 @@ Each entry should use the following conventions:
   on the roster.) There are no majors, other degrees, or master's/MD/postdoc years (removed 2026-09-27; `npm test` rejects them). The one chronology rule is at least 2 years
   between `undergradYear` and `phdYear`. Don't force a JD, MBA, or other professional degree into
   these fields; leave it on the linked profile.
+- When a source names multiple institutions for one training field, separate them with a
+  semicolon and a space. Preserve school names that include commas, slashes or “and”. Search,
+  alumni pages, statistics and discovery count each school separately. A person with several
+  degrees at one institution counts once in that school's alumni total. A completed postdoc
+  contributes to training counts and is excluded from degree-only structured data.
 - For undergraduate education, use the explicitly stated bachelor’s institution and completion year. A professional degree such as a JD is separate from undergraduate education and must not be substituted for it.
 - Use the person's full published academic name only when an official profile or maintained academic homepage supplies it. Expand initials only with direct evidence.
 - Store `name` without Vietnamese diacritics and in First (Middle) Last order. This is a display normalization, not a claim about publishing name order.

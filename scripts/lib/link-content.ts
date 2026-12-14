@@ -91,3 +91,46 @@ export function inspectHtml(html: string, profileName?: string): ContentCheck {
     return { warning: 'Full name not located together in page text. Check the profile manually.' };
   return {};
 }
+
+// A search index can still contain the person's full name in a filter or
+// result. Check whether a redirect lost the individual profile, independently
+// of the HTML name check. Avoid including private query values in the report.
+export function redirectWarning(from: string, to: string, field: string): string | undefined {
+  if (!to || from === to) return;
+  try {
+    const start = new URL(from);
+    const end = new URL(to);
+    const path = (u: URL) => u.pathname.replace(/\/+$/, '') || '/';
+    const original = path(start);
+    const destination = path(end);
+    // Session, locale and tracking parameters do not identify a person.
+    // A search term can reappear in the results without opening a profile.
+    const search = /\/(?:search|search-results)(?:\.(?:html?|php|aspx?))?$/i.test(destination);
+    const identifyingQuery = (u: URL) =>
+      [...u.searchParams].some(
+        ([key, value]) =>
+          (!search || key.toLowerCase() !== 'q') &&
+          /^(?:(?:user|person|profile|staff|faculty|member|author|expert|res|researcher)(?:[_-]?(?:id|name))?|id|uid|pid|slug|name|q)$/i.test(
+            key,
+          ) &&
+          value.trim(),
+      );
+    if (identifyingQuery(end)) return;
+    const lostQuery = identifyingQuery(start);
+    if (original.toLowerCase() === destination.toLowerCase() && !lostQuery) return;
+    if (original === '/' && !lostQuery && !search) return;
+
+    const root = /^\/(?:faculty|people|directory)?$/i.test(destination);
+    const directory =
+      search ||
+      /\/(?:people|faculty|directory|staff|researchers|experts|profiles|faculty-directory|staff-directory)(?:\.(?:html?|php|aspx?))?$/i.test(
+        destination,
+      );
+    if ((root && (original.length > 5 || lostQuery)) || (field === 'profileUrl' && directory)) {
+      return `Redirected to a directory root or search page (${end.hostname}${destination}). Check manually.`;
+    }
+  } catch {
+    // Malformed source URLs are handled by the URL validator.
+  }
+  return undefined;
+}

@@ -2,6 +2,56 @@
 // bibliography or a different student's record, cannot corroborate an advisor.
 import { nameTokens, namesMatch } from '../../src/identity.ts';
 import { stripDiacritics } from '../../src/utils.ts';
+import { stripTags } from './utils.ts';
+
+// Some older university pages encode even the letters in the supervisor's
+// name and role. Decode once, after stripping markup, so &amp;eacute; stays literal.
+const letters = new Map<string, string>(
+  [
+    'Agrave Aacute Acirc Atilde Auml Aring AElig Ccedil Egrave Eacute Ecirc Euml Igrave Iacute Icirc Iuml',
+    'ETH Ntilde Ograve Oacute Ocirc Otilde Ouml times Oslash Ugrave Uacute Ucirc Uuml Yacute THORN szlig',
+    'agrave aacute acirc atilde auml aring aelig ccedil egrave eacute ecirc euml igrave iacute icirc iuml',
+    'eth ntilde ograve oacute ocirc otilde ouml divide oslash ugrave uacute ucirc uuml yacute thorn yuml',
+  ]
+    .join(' ')
+    .split(' ')
+    .map((name, n) => [name, String.fromCodePoint(0xc0 + n)]),
+);
+const otherEntities = new Map(
+  Object.entries({
+    OElig: 'Œ',
+    oelig: 'œ',
+    Yuml: 'Ÿ',
+    Scaron: 'Š',
+    scaron: 'š',
+    nbsp: ' ',
+    amp: '&',
+    quot: '"',
+    apos: "'",
+    rsquo: '’',
+    lsquo: '‘',
+    ndash: '–',
+    mdash: '—',
+    shy: '\u00ad',
+  }),
+);
+
+export function advisorPageText(html: string): string {
+  const visible = html.replace(
+    /<!--[\s\S]*?-->|<(head|template|noscript)\b[^>]*>[\s\S]*?<\/\1\s*>/gi,
+    ' ',
+  );
+  return stripTags(visible)
+    .replace(/&(#x[\da-f]+|#\d+|[a-z]+);/gi, (entity, key: string) => {
+      if (!key.startsWith('#')) return letters.get(key) ?? otherEntities.get(key) ?? entity;
+      const code = /^#x/i.test(key) ? Number.parseInt(key.slice(2), 16) : Number(key.slice(1));
+      return code > 0 && code <= 0x10ffff && (code < 0xd800 || code > 0xdfff)
+        ? String.fromCodePoint(code)
+        : ' ';
+    })
+    .replace(/\s+/g, ' ')
+    .trim();
+}
 
 const cue =
   /\b(?:advis(?:or|er)s?|advised by|studied under|ph ?d under|d ?phil under|under (?:professor|prof|dr)|under the (?:guidance|direction|supervision|mentorship)|supervis(?:ors?|ed by|ion)|mentors?|mentored by|directed by|directors?|promotor(?:s|es)?|promoteur|betreuer(?:in)?|unter der betreuung von|betreut (?:von|durch)|doktorvater|doktormutter|direct(?:eurs?|rices?)|direction de|sous la (?:co ?)?direction (?:du|des|d)|encadre[es]? par|major professor)\b/;
@@ -76,15 +126,132 @@ function checkAdvisorBlocks(page: string, quotes: string[], advisors: string[]) 
   return null;
 }
 
+// At ANU the formally appointed PhD panel consists of supervisors and advisors.
+// https://www.anu.edu.au/students/program-administration/enrolment/enrol-for-the-first-time-as-a-research-student
+// Restrict this wording to an ANU doctoral thesis. A general committee, another
+// student's panel, or a thank-you to an individual cannot supply this list.
+export function checkANUPanel({
+  url,
+  responseUrl,
+  page,
+  institution,
+  graduate,
+  advisors,
+  quote,
+}: {
+  url: string;
+  responseUrl: string;
+  page: string;
+  institution?: string;
+  graduate: string;
+  advisors: string[];
+  quote: string;
+}): string | null {
+  if (
+    institution !== 'Australian National University' ||
+    url !== responseUrl ||
+    !/^https:\/\/openresearch-repository\.anu\.edu\.au\/server\/api\/core\/bitstreams\/[\da-f]{8}-(?:[\da-f]{4}-){3}[\da-f]{12}\/content$/.test(
+      url,
+    )
+  )
+    return 'expected a single ANU thesis file';
+
+  const front = page.slice(0, 20000).normalize('NFKC').replace(/\s+/g, ' ');
+  const title = normalized(front.slice(0, 1200));
+  const author = nameTokens(graduate);
+  const submission =
+    /\b(?:thesis submitted|submitted to the school of .{1,150} in partial fulfil{1,2}ment of the requirements) for the degree of (?:the )?doctor of philosophy\b/.exec(
+      title,
+    );
+  if (
+    !submission ||
+    author.length < 2 ||
+    !title
+      .slice(0, submission.index)
+      .trim()
+      .split(' ')
+      .some((_, i, words) => {
+        const window = words.slice(i, i + author.length + 3);
+        return author.every((token) => window.includes(token));
+      })
+  )
+    return 'expected the graduate on the ANU doctoral title page';
+
+  const panels = [...front.matchAll(/\bsupervisory panel\b/gi)];
+  if (panels.length !== 1) return 'expected one named supervisory panel';
+  const start = panels[0].index;
+  const before = front.slice(0, start);
+  const local = front.slice(start, start + 500);
+  const formal =
+    /^Supervisory Panel (?=Professor |Dr\.? )/.test(local) &&
+    !/\bAcknowledg(?:e)?ments\b/i.test(before);
+  if (!formal && !/\b(?:thank|thanks to) my $/i.test(before))
+    return 'not the graduate’s own supervisory panel';
+
+  // Read the whole list from the file, without letting the quote decide
+  // where the list ends. Distinguish the standalone heading from prose.
+  const list = formal
+    ? /^(Supervisory Panel [^;:]+?) \d+ Acknowledg(?:e)?ments\b/.exec(local)
+    : /^(supervisory panel(?:, especially|[:,])? .+?)(?= for their |(?<!\bDr|\bProf)\. )/i.exec(
+        local,
+      );
+  if (!list || list[1] !== quote.normalize('NFKC').trim().replace(/\s+/g, ' '))
+    return 'expected the full supervisory panel passage';
+
+  const fields = list[1]
+    .replace(/^supervisory panel(?:, especially|[:,])? /i, '')
+    .replace(/, (?:my panel chair|my principal supervisor|Chair)\b/gi, '')
+    .replace(/\bAssociate Prof/g, 'Prof')
+    .split(/, (?:and )?| and | (?=(?:Prof(?:essor)?|Dr)\.? )/)
+    .map((s) => normalized(s.replace(/^(?:Prof(?:essor)?|Dr)\.? /i, '')));
+  if (
+    fields.length < 2 ||
+    fields.length !== advisors.length ||
+    new Set(fields).size !== fields.length ||
+    fields.some(
+      (s, i) =>
+        !s.includes(' ') || s !== normalized(advisors[i]) || namesMatch(nameTokens(s), author),
+    )
+  )
+    return 'unverified or incomplete supervisory panel';
+  return null;
+}
+
 export function checkAdvisorPassage(
   page: string,
   quote: string | string[],
   advisors: string[],
+  institution?: string,
 ): string | null {
   if (!advisors.length || new Set(advisors.map(normalized)).size !== advisors.length)
     return 'missing or duplicate advisor';
   if (Array.isArray(quote)) return checkAdvisorBlocks(page, quote, advisors);
   const passage = normalized(quote);
+  // Georgia Tech specifies that the thesis advisor chairs the advisory
+  // committee. Require the CV to distinguish doctoral chairs from members.
+  // A department chair or generic committee chair cannot establish this role.
+  if (/\bdissertation chairs?\b/.test(passage) && !cue.test(passage)) {
+    const text = quote.trim().replace(/\s+/g, ' ');
+    const role =
+      /^Ph\.?\s?D\.? [^;:]{0,160}Georgia Institute of Technology(?:, Atlanta GA)? Dissertation (Chairs?): ([^;:]+); Committee:$/i.exec(
+        text,
+      );
+    if (
+      !role ||
+      institution !== 'Georgia Institute of Technology' ||
+      !page.replace(/\s+/g, ' ').includes(text)
+    )
+      return 'unverified doctoral chair';
+    const names = role[2].split(/, | and /).map(normalized);
+    const plural = role[1].toLowerCase() === 'chairs';
+    if (
+      names.length !== advisors.length ||
+      plural !== names.length > 1 ||
+      names.some((n, i) => !n.includes(' ') || n !== normalized(advisors[i]))
+    )
+      return 'different dissertation chairs';
+    return null;
+  }
   // In some university catalogs the English field is "Promoter". Require
   // the author/role fields and a doctoral record. The word also occurs in titles.
   const promoter = /^author (?:[\p{L}\p{N}]+ ){1,12}promoters? (.+)$/u.exec(passage);

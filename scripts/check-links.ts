@@ -24,7 +24,7 @@ import { resolve } from 'node:path';
 import { readFile, writeFile } from 'node:fs/promises';
 import { parseArgs } from 'node:util';
 import type { RosterEntry } from '../src/data.ts';
-import { inspectHtml } from './lib/link-content.ts';
+import { inspectHtml, redirectWarning } from './lib/link-content.ts';
 import { runPool } from './lib/utils.ts';
 import { findSnapshot, waybackEligible, type Snapshot } from './wayback.ts';
 
@@ -241,22 +241,7 @@ async function checkOne(entry: UrlEntry): Promise<CheckResult> {
       };
     }
 
-    // Check Redirects to directory roots
-    if (res.ok && finalUrl && finalUrl !== entry.url) {
-      try {
-        const origPath = new URL(entry.url).pathname;
-        const finalPath = new URL(finalUrl).pathname.replace(/\/+$/, '') || '/';
-        if (
-          origPath.length > 5 &&
-          (finalPath === '/' ||
-            finalPath === '/faculty' ||
-            finalPath === '/people' ||
-            finalPath === '/directory')
-        ) {
-          warning = `Redirected to a directory root (${new URL(finalUrl).hostname}${finalPath}). Check manually.`;
-        }
-      } catch {}
-    }
+    if (res.ok) warning = redirectWarning(entry.url, finalUrl, entry.field);
 
     // Portrait Source MIME Type Validation
     if (entry.field === 'portraitSource' && res.ok) {
@@ -275,7 +260,7 @@ async function checkOne(entry: UrlEntry): Promise<CheckResult> {
         );
         if (check.unverifiable)
           return { ...entry, status: res.status, ok: false, unverifiable: check.unverifiable };
-        warning = check.warning ?? warning;
+        warning ??= check.warning;
       } else if (entry.field === 'profileUrl' && !warning) {
         return {
           ...entry,

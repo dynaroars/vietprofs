@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { checkDSpaceRecord } from '../scripts/lib/dspace-advisors.ts';
+import { checkCornellApproval, checkDSpaceRecord } from '../scripts/lib/dspace-advisors.ts';
 
 const id = '109334de-31cf-4cc8-a447-feb9d2c12414';
 const url = `https://utoronto.scholaris.ca/server/api/core/items/${id}`;
@@ -62,6 +62,31 @@ test('DSpace rejects other graduates, conflicting degrees and incomplete metadat
     { 'dc.contributor.advisor': [...metadata['dc.contributor.advisor']].reverse() },
   ])
     assert.ok(checkMetadata(changes));
+});
+test('Toronto accepts a doctoral thesis with a supplementary video only on the same item', () => {
+  const media = { 'dc.type': fields('Thesis', 'Video'), 'dc.description.degree': fields('PhD') };
+  assert.equal(checkMetadata(media), null);
+  for (const changes of [
+    { 'dc.type': fields('Video') },
+    { 'dc.type': fields('Video', 'Thesis') },
+    { 'dc.type': fields('Thesis', 'Article') },
+    { 'dc.type': fields('Thesis', 'Video', 'Thesis') },
+    { 'dc.description.degree': fields('M.Sc.') },
+    { 'thesis.degree.level': fields('Masters') },
+    { 'dc.contributor.author': fields('Tran, Linh', 'Le, Trang') },
+    { 'dc.contributor.advisor': fields('Jones, Ann') },
+  ])
+    assert.ok(checkMetadata({ ...media, ...changes }));
+  const other = url.replace('utoronto.scholaris.ca', 'dspace.mit.edu');
+  assert.ok(
+    checkDSpaceRecord({
+      ...entry,
+      url: other,
+      responseUrl: other,
+      institution: 'Massachusetts Institute of Technology',
+      json: { ...json, metadata: { ...metadata, ...media } },
+    }),
+  );
 });
 test('DSpace requires each labeled value and its complete matching name in source order', () => {
   for (const advisors of [
@@ -163,7 +188,15 @@ test('Minnesota requires a complete doctoral catalog description and the entire 
   const sentence = 'Advisors: Ann Jones, An Lê';
   const description = (role: string) =>
     `University of Minnesota Ph.D. dissertation.August  2018. Major: Design, Housing and Apparel. ${role}. 1 computer file (PDF); xi, 132 pages.`;
-  const verify = (role = sentence, advisors = entry.advisors, changes = {}, quote = role) =>
+  const title = 'A Study of Design';
+  const page = `${title} A thesis submitted to the University of Minnesota by Linh Thi Tran in partial fulfillment of the requirements for the degree of Doctor of Philosophy Ann M. Jones and An Lê August 2018`;
+  const verify = (
+    role = sentence,
+    advisors = entry.advisors,
+    changes = {},
+    quote = role,
+    cover: string | undefined = advisors.length > 1 ? page : undefined,
+  ) =>
     checkDSpaceRecord({
       ...entry,
       url: source,
@@ -171,10 +204,12 @@ test('Minnesota requires a complete doctoral catalog description and the entire 
       institution: 'University of Minnesota',
       quote,
       advisors,
+      cover,
       json: {
         ...json,
         metadata: {
           'dc.type': fields('Thesis or Dissertation'),
+          'dc.title': fields(title),
           'dc.contributor.author': metadata['dc.contributor.author'],
           'dc.description': fields(description(role)),
           ...changes,
@@ -184,6 +219,17 @@ test('Minnesota requires a complete doctoral catalog description and the entire 
   assert.equal(verify(), null);
   assert.equal(verify('Advisor: Dr. Anja-Katrin Jones', ['Anja-Katrin Jones']), null);
   assert.equal(verify('Advisors: Ann M. Jones and An Lê', ['Ann M. Jones', 'An Lê']), null);
+  for (const cover of [
+    '',
+    page.replace(title, 'A Different Title'),
+    page.replace('Linh Thi Tran', 'Vinh Vo'),
+    page.replace('2018', '2017'),
+    page.replace('Ann M. Jones and An Lê', 'An Lê and Ann M. Jones'),
+    page.replace(' and An Lê', '').concat(' Acknowledgments. Thank you, An Lê.'),
+    page.replace('Ann M. Jones', 'Ann M. Jones and Jo Smith'),
+  ])
+    assert.ok(verify(sentence, entry.advisors, {}, sentence, cover));
+  assert.ok(verify('Advisor: Ann Jones', ['Ann Jones'], {}, 'Advisor: Ann Jones', page));
   for (const changes of [
     { 'dc.type': fields('Thesis') },
     { 'dc.description.degree': fields('M.A.') },
@@ -193,7 +239,7 @@ test('Minnesota requires a complete doctoral catalog description and the entire 
       'dc.description': fields('Dissertation'),
       'dc.description.abstract': fields(description(sentence)),
     },
-    { 'dc.description': fields(description(sentence) + ' Co-advisor: Jane Smith.') },
+    { 'dc.description': fields(`${description(sentence)} Co-advisor: Jane Smith.`) },
     { 'dc.contributor.advisor': fields('Jones, Ann') },
     { 'dc.contributor.supervisor2': fields('Another Person') },
   ])
@@ -207,4 +253,157 @@ test('Minnesota requires a complete doctoral catalog description and the entire 
   assert.ok(verify('Advisors: Ann Jones, Ann Jones', ['Ann Jones', 'Ann Jones']));
   assert.ok(verify('Advisor: Linh Tran', ['Linh Tran']));
   assert.ok(verify('Committee: Ann Jones, An Lê'));
+});
+
+test('Cambridge requires the awarding institution, doctoral qualification and complete supervisor list', () => {
+  const source = url.replace('utoronto.scholaris.ca', 'api.repository.cam.ac.uk');
+  const record = {
+    'dc.type': fields('Thesis'),
+    'dc.publisher.institution': fields('University of Cambridge'),
+    'dc.type.qualificationlevel': fields('Doctoral'),
+    'dc.type.qualificationname': fields('Doctor of Philosophy (PhD)'),
+    'dc.type.qualificationtitle': fields('PhD in Engineering'),
+    'dc.contributor.author': metadata['dc.contributor.author'],
+    'cam.supervisor': metadata['dc.contributor.advisor'],
+    'cam.supervisor.orcid': fields('Jones, Ann [0000-0000-0000-0001]'),
+  };
+  const check = (updates: Record<string, unknown> = {}) =>
+    checkDSpaceRecord({
+      ...entry,
+      url: source,
+      responseUrl: source,
+      institution: 'University of Cambridge',
+      quote: 'cam.supervisor Jones, Ann cam.supervisor Lê, An',
+      json: { ...json, metadata: { ...record, ...updates } },
+    });
+  assert.equal(check(), null);
+  assert.equal(check({ 'dc.type.qualificationtitle': fields('Doctor in Law') }), null);
+  for (const changes of [
+    { 'dc.type': fields('Article') },
+    { 'dc.publisher.institution': fields('Cambridge College') },
+    { 'dc.type.qualificationname': fields('Master of Philosophy (MPhil)') },
+    { 'dc.type.qualificationlevel': fields('Masters') },
+    { 'dc.type.qualificationtitle': fields('MPhil in Engineering') },
+    { 'cam.supervisor': fields('Jones, Ann') },
+    { 'cam.supervisor.orcid': fields('Tran, Phu [0000-0000-0000-0001]') },
+    { 'cam.supervisor.orcid': fields('Jones, Ann') },
+    { 'cam.supervisor2': fields('Other person') },
+    { 'dc.contributor.advisor': fields('Other person') },
+  ])
+    assert.ok(check(changes));
+  assert.ok(checkMetadata({ 'cam.supervisor': fields('Extra, Jane') }));
+});
+
+test('only Cornell PhD records can use the official special committee chair', () => {
+  const source = url.replace('utoronto.scholaris.ca', 'ecommons.cornell.edu');
+  const record = {
+    'dc.identifier.uri': fields('https://hdl.handle.net/1813/12345'),
+    'dc.type': fields('dissertation or thesis'),
+    'thesis.degree.level': fields('Doctor of Philosophy'),
+    'thesis.degree.discipline': fields('Government'),
+    'thesis.degree.name': fields('Ph. D., Government'),
+    'dc.contributor.author': metadata['dc.contributor.author'],
+    'dc.contributor.chair': fields('Frank, Jason'),
+    'dc.contributor.committeeMember': fields('Jones, Ann', 'Green, Max'),
+  };
+  const check = (
+    changes: Record<string, unknown> = {},
+    advisor = 'Jason Frank',
+    quote = 'dc.contributor.chair Frank, Jason',
+  ) =>
+    checkDSpaceRecord({
+      ...entry,
+      url: source,
+      responseUrl: source,
+      institution: 'Cornell University',
+      quote,
+      advisors: [advisor],
+      json: { ...json, metadata: { ...record, ...changes } },
+    });
+  assert.equal(check(), null);
+  assert.equal(check({ 'thesis.degree.grantor': fields('Cornell University') }), null);
+  assert.ok(check({}, 'Ann Jones', 'dc.contributor.committeeMember Jones, Ann'));
+  assert.ok(check({}, 'Ann Jones'));
+  for (const changes of [
+    { 'dc.type': fields('Thesis') },
+    { 'dc.identifier.uri': fields('https://hdl.handle.net/0000/12345') },
+    { 'thesis.degree.grantor': fields('Other University') },
+    { 'thesis.degree.level': fields('Masters') },
+    { 'dc.description.degree': fields('MA') },
+    { 'thesis.degree.discipline': fields('History') },
+    { 'thesis.degree.name': fields('MA, Government') },
+    { 'thesis.degree.name': fields('Ph. D., Government', 'MA, Government') },
+    { 'dc.contributor.chair': [] },
+    { 'dc.contributor.chair': fields('Frank, Jason', 'Jones, Ann') },
+    { 'dc.contributor.coChair': fields('Jones, Ann') },
+    { 'dc.contributor.advisor': fields('Jones, Ann') },
+    { 'local.supervisor2': fields('Jones, Ann') },
+  ])
+    assert.ok(check(changes));
+  const { 'dc.contributor.advisor': _, ...otherSchool } = metadata;
+  assert.ok(
+    checkDSpaceRecord({
+      ...entry,
+      json: {
+        ...json,
+        metadata: { ...otherSchool, 'dc.contributor.chair': fields('Frank, Jason') },
+      },
+      advisors: ['Jason Frank'],
+      quote: 'dc.contributor.chair Frank, Jason',
+    }),
+  );
+});
+
+test('a legacy Cornell approval page must match the signed doctoral title page', () => {
+  const url = `https://ecommons.cornell.edu/server/api/core/bitstreams/${id}/content`;
+  const quote = 'Jones,Ann (Chairperson)';
+  const page =
+    'WORK ON CITIES by Linh Thi Tran This thesis/dissertation document has been electronically approved by the following individuals:\n' +
+    quote +
+    '\nRoss,Lee (Minor Member)\nGreen,Max (Minor Member)\n\f' +
+    'WORK ON CITIES\nA Dissertation Presented to the Faculty of the Graduate School of Cornell University In Partial Fulfillment of the Requirements for the Degree of Doctor of Philosophy by Linh Thi Tran August 2010\f';
+  const input = {
+    url,
+    responseUrl: url,
+    graduate: 'Linh Tran',
+    institution: 'Cornell University',
+    quote,
+    advisors: ['Ann Jones'],
+    page,
+  };
+  assert.equal(checkCornellApproval(input), null);
+  assert.equal(
+    checkCornellApproval({
+      ...input,
+      page: page.replace('WORK ON CITIES', 'Work on Cities').replace('In Partial', 'in Partial'),
+    }),
+    null,
+  );
+  const asset =
+    'https://cf003.cdn.4science.cloud/4s-assetstore-prod--cornell--ecommons/12/18/89/12345?Expires=0';
+  assert.equal(checkCornellApproval({ ...input, responseUrl: asset }), null);
+  for (const change of [
+    { responseUrl: asset.replace('cornell--ecommons', 'university--archive') },
+    { responseUrl: asset.replace('cloud/', 'cloud.example.org/') },
+    { url: asset, responseUrl: asset },
+    { institution: 'University of Toronto' },
+    { url: `${url}?other` },
+    { responseUrl: `${url}?other` },
+    { url: 'https://example.org/', responseUrl: 'https://example.org/' },
+    { graduate: 'Linh Pham' },
+    { advisors: ['Ann Jones', 'Lee Ross'] },
+    { quote: 'Ross,Lee (Minor Member)', advisors: ['Lee Ross'] },
+    { page: page.replace('Doctor of Philosophy', 'Master of Arts') },
+    { page: page.replace('WORK ON CITIES', 'WORK ON TOWNS') },
+    { page: page.replace('Linh Thi Tran', 'Thanh Pham') },
+    { page: page.replace('(Minor Member)', '(Chairperson)') },
+    { page: page.replace('(Chairperson)', '(Minor Member)') + quote },
+    {
+      page: page.replace('Jones,Ann', 'Tran,Linh Thi'),
+      quote: 'Tran,Linh Thi (Chairperson)',
+      advisors: ['Linh Thi Tran'],
+    },
+    { page: page.replace('\f', ' ') },
+  ])
+    assert.ok(checkCornellApproval({ ...input, ...change }));
 });
