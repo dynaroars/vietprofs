@@ -455,6 +455,26 @@ institution and no `phdAdvisors`, CS and STEM first, skipping ids checked recent
    can leave the catalog public. Use only the published metadata in that case. A combined
    advisor or committee chair label is ambiguous. Look for an explicit doctoral role in
    another source.
+   For UC [eScholarship](https://help.escholarship.org/support/solutions/articles/9000147730-escholarship-api/),
+   use the public `https://escholarship.org/uc/item/<id>` permalink as `source`. The checker
+   reads the matching item through the public API. Verify the author's identity, doctoral
+   program, thesis title and campus. A UC electronic thesis (ETD) can be a master's thesis.
+   Check the abstract for a statement that this work is a dissertation. If it offers no
+   such statement, supply `degreeSource`, an HTTPS link to a CV, title page or university
+   record identifying the author and exact doctoral dissertation title.
+   If the title has changed or is absent, also supply `degreeQuote` with a complete
+   PhD entry on that second page. Match the author, degree, campus, year and
+   catalog subject, for example `2022 University of California, San Diego PhD in Political Science`.
+   A biography can instead describe the graduate thesis at that campus, name
+   the same sole supervisor and give the year of receiving the PhD. Confirm the
+   research topic separately. A lab affiliation or committee role alone gives
+   no evidence of supervision. Reject ambiguous identities, competing degrees,
+   planned completion dates and conflicting supervisor lists.
+   For `quote` use all
+   the role and name pairs in catalog order, for example `ADVISOR Lee, Jane ADVISOR Park, Ann`.
+   Supply `Jane Lee` and `Ann Park` as the display names. Keep initials and accents. The checker
+   verifies the author, campus, year, doctoral evidence and complete list. Space consecutive
+   runs to respect the [two requests per minute limit](https://help.escholarship.org/support/solutions/articles/9000223035-about-escholarship-apis).
    For a DSpace record, open the single archived item at
    `https://<university-repository>/server/api/core/items/<uuid>`. Check the author, topic,
    doctoral program, degree and year. A search response may mix several authors and degrees.
@@ -468,6 +488,12 @@ institution and no `phdAdvisors`, CS and STEM first, skipping ids checked recent
    the upload date. If the catalog and signed dissertation differ on who supervised the
    doctorate, check the graduate program's register and faculty CVs. Leave unresolved
    conflicts for review even when a source passes the automated check.
+   Cambridge's [Apollo](https://www.repository.cam.ac.uk/) lists ordered `cam.supervisor`
+   fields at `https://api.repository.cam.ac.uk/server/api/core/items/<uuid>`.
+   Check the qualification and awarding university. A `cam.supervisor.orcid`
+   identifier can repeat one of these names. Do not count it twice. Submission,
+   accession and publication have separate dates. Use an explicit award record
+   or faculty bio for `phdYear`.
    Minnesota puts the degree and advisor list in `dc.description`.
    For those records copy the full `Advisor:` or `Advisors:` clause up to its final period.
    Preserve any `Dr.` in the quote and omit it from the display name.
