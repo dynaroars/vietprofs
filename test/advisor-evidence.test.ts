@@ -382,6 +382,36 @@ test('theses.fr rejects wrong subjects, ambiguous roles and self-supervision', (
   );
 });
 
+test('an unlinked theses.fr author requires a full byline and consistent defense dates', () => {
+  const author = person('aut', '000000001', 'Le, An');
+  const unlinked = author
+    .replace(' rdf:about="http://www.idref.fr/000000001/id"', '')
+    .replace('Le, An', 'Le, Thu An');
+  const date = '<dc:date>2023</dc:date><dcterms:dateAccepted>2023-12-20</dcterms:dateAccepted>';
+  const xml = thesis.replace(author, date + unlinked);
+  const record = { ...example, xml, graduate: 'Thu An Le', year: 2023 };
+  assert.equal(checkThesesFrRecord(record), null);
+  for (const changes of [
+    { graduate: 'An Le' },
+    { graduate: 'Thu An My Le' },
+    { graduate: 'Thu An Le Thi' },
+    { graduate: 'An Thu Le' },
+    { graduate: 'An Le', xml: xml.replace('Le, Thu An', 'Le, An') },
+    { year: 2024 },
+    { year: undefined },
+    { xml: xml.replace(date, '') },
+    { xml: xml.replace('2023-12-20', '2024-12-20') },
+    { xml: xml.replace(date, date + date) },
+    { xml: xml.replace(unlinked, unlinked + author) },
+    { xml: xml.replace(unlinked, `<!--${unlinked}-->`) },
+    { xml: xml.replace(date, `<!--${date}-->`) },
+    { xml: xml.replace('000000003', '000000002') },
+    { xml: xml.replace('Le Blanc, Cécile', 'Le, Thu An') },
+    { advisors: catalogNames.slice(1) },
+  ])
+    assert.ok(checkThesesFrRecord({ ...record, ...changes }));
+});
+
 test('theses.fr accepts its own export only for the same thesis identifier', () => {
   const check = (url: string) => checkThesesFrRecord({ ...example, responseUrl: url });
   assert.equal(check('https://theses.fr/api/v1/export/rdf/2024EXAM1234'), null);

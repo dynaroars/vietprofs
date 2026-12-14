@@ -11,6 +11,7 @@
  *   npm run check-links -- --portraits          # Check portrait source URLs & local portrait files
  *   npm run check-links -- --verify-content     # Inspect HTML for soft 404s and profile names
  *   npm run check-links -- --verify-profiles --report findings.json # Inspect profile HTML only
+ *   npm run check-links -- --field profileUrl --render-profiles # Open empty profiles in Chromium
  *   npm run check-links -- --id vp-0020         # Check all URLs for a specific person
  *   npm run check-links -- --no-wayback         # Skip archived-copy lookups for failed URLs
  *
@@ -25,6 +26,7 @@ import { readFile, writeFile } from 'node:fs/promises';
 import { parseArgs } from 'node:util';
 import type { RosterEntry } from '../src/data.ts';
 import { inspectHtml, redirectWarning } from './lib/link-content.ts';
+import { needsBrowser, renderProfile } from './lib/render-profile.ts';
 import { runPool } from './lib/utils.ts';
 import { findSnapshot, waybackEligible, type Snapshot } from './wayback.ts';
 
@@ -47,10 +49,8 @@ interface CheckResult extends UrlEntry {
   archived?: Snapshot;
 }
 
-// Only these mean the page is really gone. Everything else that fails (403 bot walls, 429 rate
-// limits, 5xx, timeouts) is reported as "could not check": a university site that answers 403
-// to a data-center IP usually opens fine in a browser, and treating it as dead sends agents to
-// "fix" links that work.
+// Only these are broken-link candidates. Other failures (403 bot walls, 429
+// rate limits, 5xx, timeouts) leave the state of the page unknown.
 const DEAD_STATUSES = new Set([404, 410]);
 const DEAD_ERROR_CODES = new Set(['ENOTFOUND', 'EAI_NONAME']);
 
@@ -64,6 +64,7 @@ const { values: cli } = parseArgs({
     field: { type: 'string' },
     concurrency: { type: 'string' },
     timeout: { type: 'string' },
+    'render-profiles': { type: 'boolean', default: false },
     'verify-profiles': { type: 'boolean', default: false },
     report: { type: 'string' },
     'verify-content': { type: 'boolean', default: false },
@@ -84,7 +85,8 @@ Options:
   --field <field>       Filter by field (e.g. profileUrl, websiteUrl, portraitSource)
   --portraits           Audit portrait images (HTTP image MIME type & local file integrity)
   --verify-content      Inspect HTML for soft 404s and profile name mentions
-  --verify-profiles     Limit HTML inspection to profile URLs
+  --verify-profiles     Inspect profile HTML and recheck broken profiles once
+  --render-profiles     Verify profiles and open empty HTTP 200 profiles in Chromium
   --report <file>       Save broken, warning and unverifiable results as JSON
   --concurrency <N>     Number of parallel requests (default: 16)
   --timeout <ms>        Request timeout in milliseconds (default: 12000)
@@ -99,6 +101,7 @@ const targetId = cli.id?.toLowerCase();
 const targetField = cli.field;
 const CONCURRENCY = cli.concurrency ? parseInt(cli.concurrency, 10) : 16;
 const TIMEOUT_MS = cli.timeout ? parseInt(cli.timeout, 10) : 12000;
+const verifyProfiles = cli['verify-profiles'] || cli['render-profiles'];
 const verifyContent = cli['verify-content'] || cli['verify-identity'];
 const checkPortraitsOnly = cli.portraits;
 const useWayback = !cli['no-wayback'];
@@ -193,11 +196,12 @@ process.on('uncaughtException', (error: NodeJS.ErrnoException) => {
   process.exit(1);
 });
 
-const USER_AGENT =
-  'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0 Safari/537.36';
+// Use the same project identity as the source verifiers. Some directories
+// return a spurious 404 to a stale browser user-agent (e.g. UMKC Medicine).
+const USER_AGENT = 'VietProfs/1.0 (https://github.com/dynaroars/vietprofs)';
 
 async function checkOne(entry: UrlEntry): Promise<CheckResult> {
-  const inspect = verifyContent || (cli['verify-profiles'] && entry.field === 'profileUrl');
+  const inspect = verifyContent || (verifyProfiles && entry.field === 'profileUrl');
   const isGetRequired = inspect || entry.field === 'portraitSource';
   const fetchWith = (method: 'HEAD' | 'GET') =>
     fetch(entry.url, {
@@ -214,17 +218,11 @@ async function checkOne(entry: UrlEntry): Promise<CheckResult> {
     } else {
       try {
         res = await fetchWith('HEAD');
-        if (
-          res.status === 405 ||
-          res.status === 403 ||
-          res.status === 400 ||
-          DEAD_STATUSES.has(res.status)
-        ) {
-          await res.body?.cancel().catch(() => {});
-          res = await fetchWith('GET');
-        }
       } catch (err) {
         if (err instanceof Error && err.name === 'TimeoutError') throw err;
+      }
+      if (!res || [400, 403, 405].includes(res.status) || DEAD_STATUSES.has(res.status)) {
+        await res?.body?.cancel().catch(() => {});
         res = await fetchWith('GET');
       }
     }
@@ -281,7 +279,9 @@ async function checkOne(entry: UrlEntry): Promise<CheckResult> {
   } catch (err: unknown) {
     const errorMsg = err instanceof Error ? err.message : String(err);
     const code = (err as { cause?: { code?: string } })?.cause?.code;
-    const errorDetail = errorMsg.includes('aborted') ? 'Request timeout' : (code ?? errorMsg);
+    const errorDetail = errorMsg.includes('aborted')
+      ? 'Request timeout'
+      : code || errorMsg || 'Request failed';
     return {
       ...entry,
       status: 'ERROR',
@@ -294,6 +294,32 @@ async function checkOne(entry: UrlEntry): Promise<CheckResult> {
   }
 }
 
+function isBroken(result: CheckResult) {
+  return !result.ok && !result.unverifiable;
+}
+
+// Several people can share a staff page via different fragments. Count
+// distinct requested pages, keeping person query keys and omitting fragments.
+// Only host names and counts are exposed in this summary.
+function groupProfileFailures(results: CheckResult[]) {
+  const hosts = new Map<string, { pages: Set<string>; failures: Set<string> }>();
+  for (const result of results) {
+    if (result.field !== 'profileUrl' || !URL.canParse(result.url)) continue;
+    const page = new URL(result.url);
+    page.hash = '';
+    const host = page.hostname;
+    if (!host) continue;
+    const group = hosts.get(host) ?? { pages: new Set<string>(), failures: new Set<string>() };
+    group.pages.add(page.href);
+    if (isBroken(result)) group.failures.add(page.href);
+    hosts.set(host, group);
+  }
+  return [...hosts]
+    .filter(([, group]) => group.failures.size > 1)
+    .map(([host, group]) => ({ host, broken: group.failures.size, checked: group.pages.size }))
+    .sort((a, b) => b.broken - a.broken || a.host.localeCompare(b.host));
+}
+
 console.log(
   `🔍 Checking ${entries.length} URLs (concurrency ${CONCURRENCY}, timeout ${TIMEOUT_MS}ms)...`,
 );
@@ -304,7 +330,52 @@ const results = await runPool(entries, CONCURRENCY, checkOne, (done, total) => {
 });
 console.log('\n');
 
-const broken = results.filter((r) => !r.ok && !r.unverifiable);
+// Profile inspection starts with GET. Recheck a 404, 410 or DNS failure
+// once after the main pass, at low concurrency. Never retry a block, timeout,
+// challenge or rate limit. Use the original input to avoid stale error fields.
+const retryIndices: number[] = [];
+if (verifyContent || verifyProfiles) {
+  for (const [index, result] of results.entries()) {
+    if (result.field === 'profileUrl' && isBroken(result)) retryIndices.push(index);
+  }
+}
+const profileRetries = await runPool(retryIndices, Math.min(2, CONCURRENCY), async (index) => {
+  const first = results[index];
+  const next = await checkOne(entries[index]);
+  results[index] = next;
+  return {
+    id: first.id,
+    initial: first.errorDetail ?? first.status,
+    final: next.status === 'ERROR' && isBroken(next) ? next.errorDetail : next.status,
+  };
+});
+// A browser is optional. Never use it to retry a block, challenge or timeout.
+// Run serially, with a fresh browsing context for each profile.
+const renderedProfiles: { id: string; outcome: string }[] = [];
+if (cli['render-profiles'] && results.some(needsBrowser)) {
+  const total = results.filter(needsBrowser).length;
+  console.log(`Rendering ${total} profiles that had no static text...`);
+  const { launchChromium } = await import('./lib/chromium.ts');
+  const browser = await launchChromium();
+  try {
+    for (const result of results) {
+      if (!needsBrowser(result)) continue;
+      const check = await renderProfile(browser, result.url, result.name, TIMEOUT_MS);
+      result.unverifiable = check.unverifiable;
+      result.warning = check.warning;
+      result.ok = !check.unverifiable;
+      const outcome = check.unverifiable ? 'unverifiable' : check.warning ? 'warning' : 'reachable';
+      renderedProfiles.push({ id: result.id, outcome });
+      if (renderedProfiles.length % 25 === 0)
+        console.log(`  Rendered ${renderedProfiles.length}/${total}`);
+    }
+  } finally {
+    await browser.close();
+  }
+}
+
+const brokenProfileHosts = groupProfileFailures(results);
+const broken = results.filter(isBroken);
 const unverifiable = results.filter((r) => r.unverifiable);
 
 const failed = [...broken, ...unverifiable].filter((r) => waybackEligible(r.url));
@@ -322,7 +393,7 @@ const warnings = results.filter((r) => r.warning);
 if (cli.report) {
   await writeFile(
     cli.report,
-    `${JSON.stringify({ checked: results.length, broken, warnings, unverifiable }, null, 2)}\n`,
+    `${JSON.stringify({ checked: results.length, broken, warnings, unverifiable, profileRetries, brokenProfileHosts, renderedProfiles }, null, 2)}\n`,
   );
 }
 const successful = results.filter((r) => r.ok && !r.warning);
@@ -342,6 +413,25 @@ console.log(
       : ' (lookups off)') +
     '\n',
 );
+
+if (renderedProfiles.length) {
+  console.log(
+    `Checked ${renderedProfiles.length} empty profile pages in Chromium. Counts above include the results.`,
+  );
+}
+if (profileRetries.length) {
+  console.log(
+    `Rechecked ${profileRetries.length} profile failures. Counts above use the last response.`,
+  );
+}
+if (brokenProfileHosts.length) {
+  console.log(
+    'Multiple broken profile pages on the same host. Check for a directory move or outage first.',
+  );
+  for (const { host, broken, checked } of brokenProfileHosts)
+    console.log(`  - ${host} — ${broken} of ${checked} distinct pages checked`);
+  console.log();
+}
 
 if (broken.length > 0) {
   console.log(`🚨 BROKEN LINKS (${broken.length}):`);

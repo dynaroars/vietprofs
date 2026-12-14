@@ -29,9 +29,10 @@ import {
   checkThesesFrRecord,
   completeAdvisorList,
 } from './lib/advisor-evidence.ts';
-import { checkCornellApproval, checkDSpaceRecord } from './lib/dspace-advisors.ts';
+import { checkCornellApproval, checkDSpaceRecord, checkEPFLRecord } from './lib/dspace-advisors.ts';
 import { checkUCRecord, isUCItem, loadUCItems } from './lib/escholarship-advisors.ts';
 import { checkFigshareRecord } from './lib/figshare-advisors.ts';
+import { checkVaasaDissertation, readVaasaPage } from './lib/vaasa-advisors.ts';
 import { checkMinnesotaRegister } from './lib/minnesota-register.ts';
 
 const LOG = 'maintenance/advisor-fill.json';
@@ -134,6 +135,36 @@ async function checkSource(
   titlePage?: string,
 ) {
   const { buf, res } = await download(url);
+  if ([url, res.url].some((u) => u && new URL(u).hostname === 'osuva.uwasa.fi')) {
+    if (Array.isArray(quote) || buf.subarray(0, 4).toString() !== '%PDF')
+      return 'expected a Vaasa dissertation PDF and the complete supervisor table';
+    return checkVaasaDissertation({
+      url,
+      responseUrl: res.url,
+      graduate: entry.name,
+      institution: entry.phdInstitution,
+      year: entry.phdYear,
+      quote,
+      advisors,
+      readPage: (page) => readVaasaPage(buf, page),
+    });
+  }
+  if (
+    [url, res.url].some((u) => u && new URL(u).hostname === 'infoscience.epfl.ch') &&
+    buf.subarray(0, 4).toString() !== '%PDF'
+  ) {
+    if (Array.isArray(quote)) return 'expected all ordered EPFL advisor fields';
+    return checkEPFLRecord({
+      url,
+      responseUrl: res.url,
+      html: buf.toString('utf8'),
+      graduate: entry.name,
+      institution: entry.phdInstitution,
+      year: entry.phdYear,
+      quote,
+      advisors,
+    });
+  }
   // A search page or redirected item can display an unrelated advisor.
   if (
     [url, res.url].some((u) => u && new URL(u).hostname === 'escholarship.org') &&
@@ -160,6 +191,7 @@ async function checkSource(
       responseUrl: res.url,
       xml: buf.toString('utf8'),
       graduate: entry.name,
+      year: entry.phdYear,
       quote,
       advisors,
     });

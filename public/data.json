@@ -26881,7 +26881,11 @@
     "portrait": "portraits/0929-nhan-huu-nguyen.webp",
     "portraitSource": "https://fp.jaist.ac.jp/data/photo/766.jpg",
     "websiteUrl": "https://www.jaist.ac.jp/english/laboratory/aiw/nhnhan.html",
-    "scholarUrl": "https://scholar.google.com/citations?user=y5JVISgAAAAJ"
+    "scholarUrl": "https://scholar.google.com/citations?user=y5JVISgAAAAJ",
+    "phdAdvisors": [
+      "Van Anh Ho",
+      "Nak Young Chong"
+    ]
   },
   {
     "id": "vp-0930",
@@ -26937,7 +26941,10 @@
     ],
     "websiteUrl": "https://www.jaist.ac.jp/english/laboratory/cs/vu-tran.html",
     "phdYear": 2025,
-    "scholarUrl": "https://scholar.google.com/citations?user=tZYQOWIAAAAJ"
+    "scholarUrl": "https://scholar.google.com/citations?user=tZYQOWIAAAAJ",
+    "phdAdvisors": [
+      "Le Minh Nguyen"
+    ]
   },
   {
     "id": "vp-0932",
@@ -38486,7 +38493,11 @@
     ],
     "phdInstitution": "Japan Advanced Institute of Science and Technology",
     "phdYear": 2020,
-    "msInstitution": "University of Science, Vietnam National University Ho Chi Minh City"
+    "msInstitution": "University of Science, Vietnam National University Ho Chi Minh City",
+    "phdAdvisors": [
+      "Van-Nam Huynh",
+      "Takashi Hashimoto"
+    ]
   },
   {
     "id": "vp-1403",
@@ -47305,7 +47316,12 @@
     "portraitSource": "https://portfolio.jcu.edu.au/api/photos/JCU44004",
     "phdInstitution": "Griffith University",
     "phdYear": 2016,
-    "vietnameseNameInferred": "Nguyễn Thanh"
+    "vietnameseNameInferred": "Nguyễn Thanh",
+    "phdAdvisors": [
+      "Eduardo Roca",
+      "Parmendra Sharma",
+      "Son Hong Nghiem"
+    ]
   },
   {
     "id": "vp-1808",
@@ -52836,7 +52852,12 @@
     "undergradInstitution": "National Economics University",
     "msInstitution": "National Economics University",
     "linkedinUrl": "https://www.linkedin.com/in/dr-benjamin-vu-6a63a655",
-    "scholarUrl": "https://scholar.google.com/citations?user=7xIaqyAAAAAJ"
+    "scholarUrl": "https://scholar.google.com/citations?user=7xIaqyAAAAAJ",
+    "phdAdvisors": [
+      "Tom Nguyen",
+      "Christine Smith",
+      "Son Nghiem"
+    ]
   },
   {
     "id": "vp-2068",
@@ -54323,7 +54344,10 @@
       "Corporate Governance"
     ],
     "portrait": "portraits/vp-2134-nam-h-nguyen.webp",
-    "portraitSource": "https://www.utrgv.edu/rcvcobe/_files/images/faculty/nam-nguyen1.jpg"
+    "portraitSource": "https://www.utrgv.edu/rcvcobe/_files/images/faculty/nam-nguyen1.jpg",
+    "phdAdvisors": [
+      "Hieu V. Phan"
+    ]
   },
   {
     "id": "vp-2135",
@@ -85172,7 +85196,11 @@
     "state": "Nebraska",
     "vietnameseNameInferred": "Lưu Khánh Quân",
     "portrait": "portraits/vp-3518-quan-khanh-luu.webp",
-    "portraitSource": "https://engineering.unl.edu/sites/unl.edu.engineering/files/styles/1_1_720x720/public/node/person/photo/2026-11/Quan_08_2024_compressed_square.jpg?itok=bCLHA7jc"
+    "portraitSource": "https://engineering.unl.edu/sites/unl.edu.engineering/files/styles/1_1_720x720/public/node/person/photo/2026-11/Quan_08_2024_compressed_square.jpg?itok=bCLHA7jc",
+    "phdAdvisors": [
+      "Van Anh Ho",
+      "Yonghoon Ji"
+    ]
   },
   {
     "id": "vp-3519",
@@ -103592,7 +103620,11 @@
     "phdInstitution": "Griffith University",
     "msInstitution": "Texas A&M University-Corpus Christi",
     "portrait": "portraits/vp-4423-huy-d-dang.webp",
-    "portraitSource": "https://ww4.gannon.edu/GetEmployeeSecurityPhoto.ashx?NetworkID=DANG009"
+    "portraitSource": "https://ww4.gannon.edu/GetEmployeeSecurityPhoto.ashx?NetworkID=DANG009",
+    "phdAdvisors": [
+      "Sara Quach Thaichon",
+      "Robin E. Roberts"
+    ]
   },
   {
     "id": "vp-4424",
@@ -128039,7 +128071,10 @@
     "undergradInstitution": "University of California, Los Angeles",
     "undergradYear": 1998,
     "portrait": "portraits/vp-5665-baochi-nguyen.webp",
-    "portraitSource": "https://www.mtsac.edu/math/images/NguyenBaochi.jpg"
+    "portraitSource": "https://www.mtsac.edu/math/images/NguyenBaochi.jpg",
+    "phdAdvisors": [
+      "Michael P. Brenner"
+    ]
   },
   {
     "id": "vp-5666",
@@ -128231,6 +128266,9 @@
       "Privacy-Preserving Algorithms",
       "Network Science",
       "Machine Learning"
+    ],
+    "phdAdvisors": [
+      "Anil Vullikanti"
     ]
   }
 ]

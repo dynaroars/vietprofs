@@ -208,18 +208,20 @@ test('social preview cards and SEO metadata cover primary entry points', async (
     'utf8',
   );
   assert.match(generator, /function renderIndexFallback/);
+  assert.match(generator, /function renderConnectionsFallback/);
   assert.match(generator, /<loc>\$\{siteUrl\}\/connections\.html<\/loc>/);
   assert.match(generator, /<sitemapindex xmlns=/);
   assert.match(generator, /sitemaps\/core\.xml/);
   assert.match(generator, /sitemaps\/hubs\.xml/);
-  assert.match(generator, /sitemaps\/people\.xml/);
+  assert.doesNotMatch(generator, /sitemaps\/people\.xml/);
   assert.match(generator, /noindex, follow/);
   assert.match(generator, /function buildProfileSummary/);
   assert.doesNotMatch(generator, /index\.html\?/);
+  assert.doesNotMatch(generator, /<dt>build<\/dt>/);
 
   const robotsTxt = await readFile(new URL('../public/robots.txt', import.meta.url), 'utf8');
-  assert.match(robotsTxt, /^Disallow: \/index\.html$/m);
-  assert.match(robotsTxt, /^Disallow: \/\?$/m);
+  assert.doesNotMatch(robotsTxt, /^Disallow: \/index\.html$/m);
+  assert.doesNotMatch(robotsTxt, /^Disallow: \/\?$/m);
   assert.match(robotsTxt, /^Disallow: \/submit\.html\?$/m);
   assert.doesNotMatch(robotsTxt, /Disallow: \/\*\?\*/);
 
