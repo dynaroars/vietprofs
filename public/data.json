@@ -33605,7 +33605,7 @@
     "state": "New South Wales",
     "country": "Australia",
     "department": "School of Mathematical and Physical Sciences",
-    "rank": "Associate Professor",
+    "rank": "Senior Lecturer",
     "track": "Tenure-line",
     "researchAreas": [
       "Harmonic Analysis",
@@ -33614,13 +33614,15 @@
       "Operator Theory"
     ],
     "phdInstitution": "Macquarie University",
-    "phdYear": 2014,
+    "phdYear": 2013,
     "portrait": "portraits/vp-1207-the-anh-bui.webp",
     "portraitSource": "https://researchers.mq.edu.au/files-asset/128164461/Anh.jpg?w=160&f=jpg",
     "scholarUrl": "https://scholar.google.com/citations?user=pZE6sKUAAAAJ",
     "phdAdvisors": [
       "Xuan Thinh Duong"
-    ]
+    ],
+    "msInstitution": "Ho Chi Minh City University of Education",
+    "undergradInstitution": "Ho Chi Minh City University of Education"
   },
   {
     "id": "vp-1208",
@@ -36064,7 +36066,7 @@
     "vietnameseName": "Nghiêm Huỳnh Linh",
     "university": "The University of Sydney",
     "department": "School of Mathematics and Statistics",
-    "rank": "Associate Professor",
+    "rank": "Senior Lecturer",
     "track": "Tenure-line",
     "city": "Sydney",
     "state": "New South Wales",
@@ -36079,7 +36081,7 @@
     ],
     "phdInstitution": "Southern Methodist University",
     "phdYear": 2019,
-    "websiteUrl": "https://linhnghiem.org/",
+    "websiteUrl": "https://lnghiemum.github.io/",
     "portrait": "portraits/vp-1301-linh-h-nghiem.webp",
     "portraitSource": "https://profiles.sydney.edu.au/linh.nghiem/thumbnail",
     "postdocInstitution": "Australian National University"
@@ -36255,7 +36257,7 @@
     "vietnameseName": "Vương Quốc Chí",
     "university": "Newcastle University",
     "department": "School of Psychology",
-    "rank": "Associate Professor",
+    "rank": "Senior Lecturer",
     "track": "Tenure-line",
     "city": "Newcastle upon Tyne",
     "country": "United Kingdom",
@@ -36269,9 +36271,11 @@
     ],
     "phdInstitution": "Brown University",
     "undergradInstitution": "University of Alberta",
-    "websiteUrl": "http://www.staff.ncl.ac.uk/q.c.vuong",
-    "undergradYear": 2024,
-    "postdocInstitution": "Max Planck Institute for Biological Cybernetics"
+    "websiteUrl": "https://www.staff.ncl.ac.uk/q.c.vuong/",
+    "postdocInstitution": "Max Planck Institute for Biological Cybernetics",
+    "msInstitution": "Brown University",
+    "portrait": "portraits/vp-1309-quoc-c-vuong.webp",
+    "portraitSource": "https://blogs.ncl.ac.uk/painresearch/files/2023/06/quoc.png"
   },
   {
     "id": "vp-1310",
@@ -36380,13 +36384,13 @@
     "name": "Son Lam Phung",
     "vietnameseName": "Phùng Lâm Sơn",
     "university": "University of Wollongong",
-    "department": "School of Electrical, Computer and Telecommunications Engineering",
+    "department": "School of Engineering",
     "rank": "Professor",
     "track": "Tenure-line",
     "city": "Wollongong",
     "state": "New South Wales",
     "country": "Australia",
-    "profileUrl": "https://scholars.uow.edu.au/son-lam-phung",
+    "profileUrl": "https://scholars.uow.edu.au/lam-phung",
     "researchAreas": [
       "Image and Video Processing",
       "Pattern Recognition",
@@ -36399,7 +36403,8 @@
     "websiteUrl": "https://www.uow.edu.au/~phung",
     "portrait": "portraits/vp-1315-son-lam-phung.webp",
     "portraitSource": "https://documents.uow.edu.au/~phung/images/photo.jpg",
-    "undergradYear": 2018
+    "undergradYear": 1999,
+    "phdYear": 2003
   },
   {
     "id": "vp-1316",
@@ -36633,7 +36638,7 @@
     "city": "Melbourne",
     "state": "Victoria",
     "department": "School of Engineering",
-    "rank": "Associate Professor",
+    "rank": "Senior Lecturer",
     "track": "Tenure-line",
     "researchAreas": [
       "Machine Learning in Materials Science",
@@ -36643,7 +36648,8 @@
     ],
     "portrait": "portraits/vp-1324-tu-c-le.webp",
     "portraitSource": "https://academics.rmit.edu.au/tu-le/thumbnail",
-    "postdocInstitution": "Commonwealth Scientific and Industrial Research Organisation"
+    "postdocInstitution": "Commonwealth Scientific and Industrial Research Organisation",
+    "linkedinUrl": "https://www.linkedin.com/in/tu-le-4b758a5a/"
   },
   {
     "id": "vp-1134",
@@ -37213,8 +37219,7 @@
   {
     "id": "vp-1349",
     "name": "Ngan Thi Luong",
-    "profileUrl": "https://peoplefinder.lsbu.ac.uk/researcher/827w4/dr-emily-ngan",
-    "confirmed": false,
+    "profileUrl": "https://researchportal.lsbu.ac.uk/en/persons/emily-ngan/",
     "scholarUrl": "https://scholar.google.com/citations?user=sqKyP9IAAAAJ",
     "linkedinUrl": "https://www.linkedin.com/in/dr-emily-ngan-luong-28a38342/",
     "university": "London South Bank University",
@@ -37227,14 +37232,15 @@
       "Sustainable Business"
     ],
     "track": "Tenure-line",
-    "department": "School of Business",
-    "rank": "Associate Professor",
+    "department": "LSBU Business School",
+    "rank": "Senior Lecturer",
     "undergradInstitution": "Foreign Trade University",
     "msInstitution": "University of Strathclyde",
     "phdInstitution": "University of Birmingham",
     "portrait": "portraits/vp-1349-ngan-thi-luong.webp",
     "portraitSource": "https://scholar.googleusercontent.com/citations?view_op=medium_photo&user=sqKyP9IAAAAJ",
-    "vietnameseNameInferred": "Lương Thị Ngân"
+    "vietnameseNameInferred": "Lương Thị Ngân",
+    "phdYear": 2017
   },
   {
     "id": "vp-1350",
@@ -38353,12 +38359,12 @@
     "id": "vp-1396",
     "name": "Thuan Thai",
     "vietnameseName": "Thái Thuận",
-    "profileUrl": "https://www.notredame.edu.au/about/schools/sydney/education/school-staff/thuan-thai",
+    "profileUrl": "https://www.notredame.edu.au/about-us/faculties-and-schools/school-of-education/sydney/staff/thuan-thai",
     "university": "The University of Notre Dame Australia",
     "city": "Sydney",
     "country": "Australia",
     "department": "School of Education",
-    "rank": "Associate Professor",
+    "rank": "Senior Lecturer",
     "track": "Tenure-line",
     "researchAreas": [
       "Educational Assessment",
@@ -38378,12 +38384,12 @@
     "id": "vp-1397",
     "name": "Duc Thanh Nguyen",
     "vietnameseName": "Nguyễn Thành Đức",
-    "profileUrl": "https://www.deakin.edu.au/about-deakin/people/duc-thanh-nguyen",
+    "profileUrl": "https://experts.deakin.edu.au/37904-duc-thanh-nguyen",
     "university": "Deakin University",
     "city": "Geelong",
     "country": "Australia",
     "department": "School of Information Technology",
-    "rank": "Associate Professor",
+    "rank": "Senior Lecturer",
     "track": "Tenure-line",
     "researchAreas": [
       "Computer Vision",
@@ -38392,7 +38398,18 @@
       "Deep Learning"
     ],
     "phdInstitution": "University of Wollongong",
-    "phdYear": 2012
+    "phdYear": 2012,
+    "websiteUrl": "https://ducthanhnguyen.weebly.com/",
+    "undergradInstitution": "University of Science, Vietnam National University Ho Chi Minh City",
+    "msInstitution": "Asian Institute of Technology",
+    "postdocInstitution": "Singapore University of Technology and Design",
+    "portrait": "portraits/vp-1397-duc-thanh-nguyen.webp",
+    "portraitSource": "https://ducthanhnguyen.weebly.com/uploads/2/7/4/1/27413149/ducthanhnguyen-1_orig.png",
+    "undergradYear": 2002,
+    "phdAdvisors": [
+      "Philip Ogunbona",
+      "Wanqing Li"
+    ]
   },
   {
     "id": "vp-1398",
@@ -38420,12 +38437,12 @@
     "id": "vp-1399",
     "name": "Quoc-Tuan Vien",
     "vietnameseName": "Viên Quốc Tuấn",
-    "profileUrl": "https://www.mdx.ac.uk/about-us/our-people/staff-directory/profile/vien-quoc-tuan",
+    "profileUrl": "https://www.mdx.ac.uk/about-us/our-people/staff-directory/dr-quoc-tuan-vien/",
     "university": "Middlesex University",
     "city": "London",
     "country": "United Kingdom",
-    "department": "Faculty of Science and Technology",
-    "rank": "Associate Professor",
+    "department": "Design Engineering & Mathematics",
+    "rank": "Senior Lecturer",
     "track": "Tenure-line",
     "researchAreas": [
       "Wireless Communications",
@@ -38433,10 +38450,13 @@
       "Network Coding",
       "Physical Layer Security"
     ],
-    "phdInstitution": "University of New South Wales",
-    "phdYear": 2011,
+    "phdInstitution": "Glasgow Caledonian University",
+    "phdYear": 2012,
     "portrait": "portraits/vp-1399-quoc-tuan-vien.webp",
-    "portraitSource": "https://repository.mdx.ac.uk/download/09bfe5edafc75e3414903568f8085b73a784849473790077741694853a4acef2/21011/webdisplay/quoctuan_vien.jpg"
+    "portraitSource": "https://repository.mdx.ac.uk/download/09bfe5edafc75e3414903568f8085b73a784849473790077741694853a4acef2/21011/webdisplay/quoctuan_vien.jpg",
+    "msInstitution": "Kyung Hee University",
+    "undergradInstitution": "Ho Chi Minh City University of Technology",
+    "undergradYear": 2005
   },
   {
     "id": "vp-1401",
@@ -39453,7 +39473,7 @@
     "state": "NSW",
     "country": "Australia",
     "department": "School of Population Health",
-    "rank": "Associate Professor",
+    "rank": "Senior Lecturer",
     "track": "Tenure-line",
     "phdInstitution": "University of New South Wales",
     "phdYear": 2017,
@@ -39727,11 +39747,11 @@
     "vietnameseName": "Tô Vinh",
     "profileUrl": "https://discover.utas.edu.au/Vinh.To",
     "university": "University of Tasmania",
-    "city": "Hobart",
+    "city": "Launceston",
     "state": "TAS",
     "country": "Australia",
-    "department": "School of Education",
-    "rank": "Associate Professor",
+    "department": "School of Education, Arts and Society",
+    "rank": "Senior Lecturer",
     "track": "Tenure-line",
     "researchAreas": [
       "Educational Linguistics",
@@ -39822,12 +39842,12 @@
     "id": "vp-1457",
     "name": "Minh Kieu",
     "vietnameseName": "Kiều Minh",
-    "profileUrl": "https://profiles.auckland.ac.nz/l-kieu",
+    "profileUrl": "https://profiles.auckland.ac.nz/minh-kieu",
     "university": "University of Auckland",
     "city": "Auckland",
     "country": "New Zealand",
     "department": "Department of Civil and Environmental Engineering",
-    "rank": "Associate Professor",
+    "rank": "Senior Lecturer",
     "track": "Tenure-line",
     "researchAreas": [
       "Transport Analytics",
@@ -39843,7 +39863,9 @@
     "phdInstitution": "Queensland University of Technology",
     "phdYear": 2015,
     "undergradInstitution": "University of Transport and Communications",
-    "msInstitution": "Linköping University"
+    "msInstitution": "Linköping University",
+    "linkedinUrl": "https://www.linkedin.com/in/le-minh-kieu-83590626/",
+    "postdocInstitution": "Queensland University of Technology"
   },
   {
     "id": "vp-1458",
@@ -39879,7 +39901,7 @@
     "city": "Wellington",
     "country": "New Zealand",
     "department": "School of Engineering and Computer Science",
-    "rank": "Associate Professor",
+    "rank": "Senior Lecturer",
     "track": "Tenure-line",
     "phdInstitution": "Victoria University of Wellington",
     "undergradInstitution": "Victoria University of Wellington",
@@ -39921,9 +39943,9 @@
     "state": "England",
     "country": "United Kingdom",
     "department": "Centre for Defence and Security Management and Informatics",
-    "rank": "Associate Professor",
+    "rank": "Senior Lecturer",
     "track": "Tenure-line",
-    "phdInstitution": "University of Bordeaux",
+    "phdInstitution": "Budapest University of Technology and Economics",
     "researchAreas": [
       "Cybersecurity",
       "Network Security",
@@ -39932,10 +39954,15 @@
       "Applied Artificial Intelligence"
     ],
     "websiteUrl": "https://sites.google.com/site/drvinhthongta/home",
-    "phdYear": 2023,
+    "phdYear": 2014,
     "portrait": "portraits/vp-1460-vinh-thong-ta.webp",
     "portraitSource": "https://www.cranfield.ac.uk/-/media/people/e3586.ashx?w=200",
-    "linkedinUrl": "https://www.linkedin.com/in/vinh-thong-ta-1b1b3941"
+    "linkedinUrl": "https://www.linkedin.com/in/vinh-thong-ta-1b1b3941",
+    "msInstitution": "Budapest University of Technology and Economics",
+    "postdocInstitution": "Inria",
+    "phdAdvisors": [
+      "Levente Buttyán"
+    ]
   },
   {
     "id": "vp-1461",
@@ -40819,13 +40846,13 @@
   {
     "id": "vp-1497",
     "name": "Tess Do",
-    "profileUrl": "https://findanexpert.unimelb.edu.au/profile/13813-tess-do",
+    "profileUrl": "https://arts.unimelb.edu.au/school-of-languages-and-linguistics/our-people/french-studies",
     "university": "University of Melbourne",
     "city": "Melbourne",
     "state": "VIC",
     "country": "Australia",
     "department": "School of Languages and Linguistics",
-    "rank": "Associate Professor",
+    "rank": "Senior Lecturer",
     "track": "Tenure-line",
     "phdInstitution": "University of Melbourne",
     "researchAreas": [
@@ -40834,7 +40861,6 @@
       "Indochina Colonial History",
       "Cultural Memory"
     ],
-    "websiteUrl": "https://findanexpert.unimelb.edu.au/profile/7139-tess-do",
     "portrait": "portraits/1497-tess-do.webp",
     "portraitSource": "https://pictures.staff.unimelb.edu.au/squiz/index_eis.php?cid=0YjVBCBS4Hba9ajl3Q1Zn5H3KIS6fXGougN44znmRyE%3D&h=RNrL2NuxCUcr4dfds4%2BHiux8uPDyEze%2BWKkBaIwxNLYsGaQ9sIFzKDML1Ztfu%2FjW",
     "vietnameseNameInferred": "Đỗ Tess"
@@ -95895,7 +95921,7 @@
       "Innovation",
       "AI and Business"
     ],
-    "profileUrl": "https://www.ship.edu/academics/business/grove-college-of-business-faculty-and-staff/dr.-viet-dao/",
+    "profileUrl": "https://www.ship.edu/academics/business/grove-college-of-business-faculty-and-staff/dr-viet-dao/",
     "phdInstitution": "University of Oklahoma",
     "scholarUrl": "https://scholar.google.com/citations?user=FaTq1SkAAAAJ",
     "portrait": "portraits/vp-4011-viet-dao.webp",
