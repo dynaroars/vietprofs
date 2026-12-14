@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-14T16:47:36.883Z",
+  "updatedAt": "2026-12-14T18:20:22.280Z",
   "relationships": [
     {
       "id": "rel-coauthor-vp-0015-vp-0018",
@@ -210,9 +210,11 @@
       "targetId": "vp-0063",
       "sources": [
         "https://arxiv.org/abs/1111.5258",
-        "https://arxiv.org/abs/1111.0332"
+        "https://arxiv.org/abs/1111.0332",
+        "https://repository.gatech.edu/bitstreams/3a47fa1d-6c40-4af7-89a7-70be376f32a0/download",
+        "https://api.crossref.org/works/10.1142/s0218216510008534"
       ],
-      "evidence": "Thang Le (vp-0056, Georgia Tech Mathematics, knot theory/quantum topology) and Anh T. Tran (vp-0063, Georgia Tech Mathematics PhD 2012, now UT Dallas, knot theory/quantum topology) are the sole two authors on both retained works; names, shared Georgia Tech affiliation at the time, and matching research area (knot theory, quantum topology) confirm both identities.",
+      "evidence": "Thang Le (vp-0056, Georgia Tech Mathematics, knot theory/quantum topology) and Anh T. Tran (vp-0063, Georgia Tech Mathematics PhD 2012, now UT Dallas, knot theory/quantum topology) are the sole two authors on both retained works; names, shared Georgia Tech affiliation at the time, and matching research area (knot theory, quantum topology) confirm both identities. Tran’s dissertation also cites their 2010 knots paper. The published version of the AJ conjecture paper is counted once under its existing arXiv ID.",
       "works": [
         {
           "identifier": "doi:10.1090/S0002-9939-2013-11835-6",
@@ -225,9 +227,15 @@
           "title": "On the AJ conjecture for knots",
           "date": "2015-01-01",
           "url": "https://arxiv.org/abs/1111.5258"
+        },
+        {
+          "identifier": "doi:10.1142/s0218216510008534",
+          "title": "ON THE VOLUME CONJECTURE FOR CABLES OF KNOTS",
+          "date": "2010-12",
+          "url": "https://doi.org/10.1142/s0218216510008534"
         }
       ],
-      "verifiedAt": "2026-09-22T00:00:00.000Z",
+      "verifiedAt": "2026-12-14T18:20:22.280Z",
       "direct": false,
       "notes": ""
     },
@@ -16512,6 +16520,402 @@
       "evidence": "The March 2006 JAIST master’s thesis names Professor Tu Bao Ho as supervisor. It uses Hao Canh Nguyen and lists the same imbalanced data paper as Canh Hao Nguyen’s Kyoto CV. His CV dates the JAIST master’s to March 2006 and distinguishes it from his 2009 doctorate.",
       "works": [],
       "verifiedAt": "2026-12-14T16:47:36.883Z",
+      "direct": false,
+      "notes": ""
+    },
+    {
+      "id": "rel-doctoral-advisor-vp-0056-vp-0063",
+      "type": "doctoral-advisor",
+      "sourceId": "vp-0056",
+      "targetId": "vp-0063",
+      "sources": [
+        "https://repository.gatech.edu/bitstreams/3a47fa1d-6c40-4af7-89a7-70be376f32a0/download",
+        "https://mathgenealogy.org/id.php?id=184101",
+        "https://math.gatech.edu/people/thang-le",
+        "https://profiles.utdallas.edu/anh.tran3"
+      ],
+      "evidence": "The August 2012 Georgia Tech mathematics dissertation by Anh Tuan Tran names Thang T.Q. Le as advisor on the approval page. Its title matches the genealogy record for Thang Tu Quoc Le and the UT Dallas profile identifies the same knot theorist.",
+      "works": [],
+      "verifiedAt": "2026-12-14T18:20:22.280Z",
+      "direct": false,
+      "notes": ""
+    },
+    {
+      "id": "rel-doctoral-advisor-vp-0055-vp-0443",
+      "type": "doctoral-advisor",
+      "sourceId": "vp-0055",
+      "targetId": "vp-0443",
+      "sources": [
+        "https://math.ufl.edu/alumni/phd-alumni/",
+        "https://sites.google.com/view/nguyen-ngoc-hung/homepage",
+        "https://www.mathgenealogy.org/id.php?id=14822",
+        "https://math.rutgers.edu/people/department-directory/detail/344-department-directory/1865-tiep-pham-huu"
+      ],
+      "evidence": "Florida lists Pham Tiep as Hung Ngoc Nguyen’s May 2008 PhD advisor. The Akron mathematician publishes as Nguyen Ngoc Hung and gives the same degree and the full name Pham Huu Tiep. The Rutgers professor’s genealogy record lists Nguyen at Florida in 2008.",
+      "works": [],
+      "verifiedAt": "2026-12-14T18:20:22.280Z",
+      "direct": false,
+      "notes": ""
+    },
+    {
+      "id": "rel-coauthor-vp-0055-vp-0443",
+      "type": "coauthor",
+      "sourceId": "vp-0055",
+      "targetId": "vp-0443",
+      "sources": [
+        "https://sites.google.com/view/nguyen-ngoc-hung/homepage",
+        "https://sites.math.rutgers.edu/~pht19/papers.html",
+        "https://math.ufl.edu/alumni/phd-alumni/",
+        "https://math.rutgers.edu/people/department-directory/detail/344-department-directory/1865-tiep-pham-huu"
+      ],
+      "evidence": "The Rutgers bibliography lists all seven papers. The joint papers use both Hung Ngoc Nguyen and Nguyen Ngoc Hung. Florida identifies the same 2008 graduate in finite group representations and the author’s Akron page links two recent papers with Tiep.",
+      "works": [
+        {
+          "identifier": "doi:10.1515/jgt.2008.041",
+          "title": "Cross characteristic representations of 3 D 4(q) are reducible over proper subgroups",
+          "date": "2008-01",
+          "url": "https://doi.org/10.1515/jgt.2008.041"
+        },
+        {
+          "identifier": "doi:10.1007/s00013-009-0051-2",
+          "title": "On the restriction of cross characteristic representations of 2 F 4(q) to proper subgroups",
+          "date": "2009-10-17",
+          "url": "https://doi.org/10.1007/s00013-009-0051-2"
+        },
+        {
+          "identifier": "doi:10.1017/s0305004116000669",
+          "title": "Irreducible characters of even degree and normal Sylow 2-subgroups",
+          "date": "2016-07-15",
+          "url": "https://doi.org/10.1017/s0305004116000669"
+        },
+        {
+          "identifier": "doi:10.1016/j.jalgebra.2019.12.022",
+          "title": "The average character degree and an improvement of the Itô-Michler theorem",
+          "date": "2020-05",
+          "url": "https://doi.org/10.1016/j.jalgebra.2019.12.022"
+        },
+        {
+          "identifier": "doi:10.1007/s40879-023-00633-0",
+          "title": "Degrees and fields of values of irreducible characters",
+          "date": "2023-05-12",
+          "url": "https://doi.org/10.1007/s40879-023-00633-0"
+        },
+        {
+          "identifier": "doi:10.1007/s11856-024-2613-1",
+          "title": "Bounding p-Brauer characters in finite groups with two conjugacy classes of p-elements",
+          "date": "2024-04-24",
+          "url": "https://doi.org/10.1007/s11856-024-2613-1"
+        },
+        {
+          "identifier": "doi:10.1007/s00209-024-03669-4",
+          "title": "The field of values of prime-degree characters and Feit’s conjecture",
+          "date": "2024-12-24",
+          "url": "https://doi.org/10.1007/s00209-024-03669-4"
+        }
+      ],
+      "verifiedAt": "2026-12-14T18:20:22.280Z",
+      "direct": false,
+      "notes": ""
+    },
+    {
+      "id": "rel-doctoral-advisor-vp-0037-vp-2636",
+      "type": "doctoral-advisor",
+      "sourceId": "vp-0037",
+      "targetId": "vp-2636",
+      "sources": [
+        "https://scholarwolf.unr.edu/server/api/core/bitstreams/e49f0072-30b1-4697-865d-a20aa409c03d/content",
+        "https://webpages.csus.edu/s.tran/",
+        "https://engineering.wayne.edu/profile/ex6091",
+        "https://tinnguyen-lab.com/home/"
+      ],
+      "evidence": "The Reno dissertation title page names Tin Nguyen as Bang Sy Tran’s advisor in August 2023. The Sacramento faculty page uses Bang Tran. Wayne State records Nguyen’s 2017–23 Nevada appointment and his bioinformatics lab lists Tran as an alumnus.",
+      "works": [],
+      "verifiedAt": "2026-12-14T18:20:22.280Z",
+      "direct": false,
+      "notes": ""
+    },
+    {
+      "id": "rel-coauthor-vp-0037-vp-2636",
+      "type": "coauthor",
+      "sourceId": "vp-0037",
+      "targetId": "vp-2636",
+      "sources": [
+        "https://webpages.csus.edu/s.tran/files/CV-Bang.pdf",
+        "https://tinnguyen-lab.com/home/files/Tin_CurriculumVitae.pdf",
+        "https://scholarwolf.unr.edu/server/api/core/bitstreams/e49f0072-30b1-4697-865d-a20aa409c03d/content",
+        "https://webpages.csus.edu/s.tran/",
+        "https://engineering.wayne.edu/profile/ex6091",
+        "https://tinnguyen-lab.com/home/",
+        "https://www.nature.com/articles/s41598-022-14218-6"
+      ],
+      "evidence": "Tran’s CV and dissertation list the Reno collaboration with Tin Nguyen. The scCAN article gives both affiliations and the Wayne State lab and Sacramento publication lists identify the two later joint papers on analysis software and teaching.",
+      "works": [
+        {
+          "identifier": "doi:10.1109/kse.2019.8919334",
+          "title": "RIA: a novel Regression-based Imputation Approach for single-cell RNA sequencing",
+          "date": "2019-10",
+          "url": "https://doi.org/10.1109/kse.2019.8919334"
+        },
+        {
+          "identifier": "doi:10.1093/bib/bbaa190",
+          "title": "A comprehensive survey of regulatory network inference methods using single cell RNA sequencing data",
+          "date": "2020-09-16",
+          "url": "https://doi.org/10.1093/bib/bbaa190"
+        },
+        {
+          "identifier": "doi:10.1109/kse50997.2020.9287843",
+          "title": "Disease subtyping using community detection from consensus networks",
+          "date": "2020-11-12",
+          "url": "https://doi.org/10.1109/kse50997.2020.9287843"
+        },
+        {
+          "identifier": "doi:10.1007/978-3-030-70416-2_52",
+          "title": "Single-Cell RNA Sequencing Data Imputation Using Deep Neural Network",
+          "date": "2021",
+          "url": "https://doi.org/10.1007/978-3-030-70416-2_52"
+        },
+        {
+          "identifier": "doi:10.1038/s41467-021-21312-2",
+          "title": "Fast and precise single-cell data analysis using a hierarchical autoencoder",
+          "date": "2021-02-15",
+          "url": "https://doi.org/10.1038/s41467-021-21312-2"
+        },
+        {
+          "identifier": "doi:10.3389/fonc.2021.725133",
+          "title": "SMRT: Randomized Data Transformation for Cancer Subtyping and Big Data Analysis",
+          "date": "2021-10-20",
+          "url": "https://doi.org/10.3389/fonc.2021.725133"
+        },
+        {
+          "identifier": "doi:10.1109/kse53942.2021.9648664",
+          "title": "scIDS: Single-cell Imputation by combining Deep autoencoder neural networks and Subspace regression",
+          "date": "2021-11-10",
+          "url": "https://doi.org/10.1109/kse53942.2021.9648664"
+        },
+        {
+          "identifier": "doi:10.1038/s41598-022-06500-4",
+          "title": "A novel method for single-cell data imputation using subspace regression",
+          "date": "2022-02-17",
+          "url": "https://doi.org/10.1038/s41598-022-06500-4"
+        },
+        {
+          "identifier": "doi:10.1038/s41598-022-14218-6",
+          "title": "scCAN: single-cell clustering using autoencoder and network fusion",
+          "date": "2022-06-17",
+          "url": "https://doi.org/10.1038/s41598-022-14218-6"
+        },
+        {
+          "identifier": "doi:10.1002/cpz1.1036",
+          "title": "RCPA: An Open‐Source R Package for Data Processing, Differential Analysis, Consensus Pathway Analysis, and Visualization",
+          "date": "2024-05",
+          "url": "https://doi.org/10.1002/cpz1.1036"
+        },
+        {
+          "identifier": "doi:10.1093/bib/bbae222",
+          "title": "CCPA: cloud-based, self-learning modules for consensus pathway analysis using GO, KEGG and Reactome",
+          "date": "2024-07",
+          "url": "https://doi.org/10.1093/bib/bbae222"
+        }
+      ],
+      "verifiedAt": "2026-12-14T18:20:22.280Z",
+      "direct": false,
+      "notes": ""
+    },
+    {
+      "id": "rel-doctoral-advisor-vp-1318-vp-3160",
+      "type": "doctoral-advisor",
+      "sourceId": "vp-1318",
+      "targetId": "vp-3160",
+      "sources": [
+        "https://nguyentthong.github.io/",
+        "https://tuanluu.github.io/"
+      ],
+      "evidence": "Thong T. Nguyen identifies See-Kiong Ng and Anh-Tuan Luu as his advisors for the 2025 NUS PhD. His advisor link goes directly to Luu Anh Tuan’s NTU faculty site.",
+      "works": [],
+      "verifiedAt": "2026-12-14T18:20:22.280Z",
+      "direct": false,
+      "notes": ""
+    },
+    {
+      "id": "rel-coauthor-vp-1318-vp-3160",
+      "type": "coauthor",
+      "sourceId": "vp-1318",
+      "targetId": "vp-3160",
+      "sources": [
+        "https://nguyentthong.github.io/",
+        "https://tuanluu.github.io/",
+        "https://nguyentthong.github.io/publications/"
+      ],
+      "evidence": "Nguyen’s NUS advisor link identifies the NTU professor. Their publication lists use Thong Nguyen and Thong Thanh Nguyen with Anh Tuan Luu or Luu Anh Tuan. Both list joint work on cross-lingual summarization, multimodal learning and topic models.",
+      "works": [
+        {
+          "identifier": "doi:10.18653/v1/2021.emnlp-main.744",
+          "title": "Enriching and Controlling Global Semantics for Text Summarization",
+          "date": "2021",
+          "url": "https://doi.org/10.18653/v1/2021.emnlp-main.744"
+        },
+        {
+          "identifier": "doi:10.18653/v1/2022.emnlp-main.686",
+          "title": "Adaptive Contrastive Learning on Multimodal Transformer for Review Helpfulness Prediction",
+          "date": "2022",
+          "url": "https://doi.org/10.18653/v1/2022.emnlp-main.686"
+        },
+        {
+          "identifier": "doi:10.1609/aaai.v36i10.21359",
+          "title": "Improving Neural Cross-Lingual Abstractive Summarization via Employing Optimal Transport Distance for Knowledge Distillation",
+          "date": "2022-06-28",
+          "url": "https://doi.org/10.1609/aaai.v36i10.21359"
+        },
+        {
+          "identifier": "doi:10.18653/v1/2023.findings-acl.106",
+          "title": "Gradient-Boosted Decision Tree for Listwise Context Model in Multimodal Review Helpfulness Prediction",
+          "date": "2023",
+          "url": "https://doi.org/10.18653/v1/2023.findings-acl.106"
+        },
+        {
+          "identifier": "doi:10.1609/aaai.v37i11.26612",
+          "title": "InfoCTM: A Mutual Information Maximization Perspective of Cross-Lingual Topic Modeling",
+          "date": "2023-06-26",
+          "url": "https://doi.org/10.1609/aaai.v37i11.26612"
+        },
+        {
+          "identifier": "doi:10.1145/3581783.3612248",
+          "title": "Expand BERT Representation with Visual Information via Grounded Language Learning with Multimodal Partial Alignment",
+          "date": "2023-10-26",
+          "url": "https://doi.org/10.1145/3581783.3612248"
+        },
+        {
+          "identifier": "doi:10.18653/v1/2024.naacl-long.42",
+          "title": "KDMCSE: Knowledge Distillation Multimodal Sentence Embeddings with Adaptive Angular margin Contrastive Learning",
+          "date": "2024",
+          "url": "https://doi.org/10.18653/v1/2024.naacl-long.42"
+        },
+        {
+          "identifier": "doi:10.18653/v1/2024.findings-acl.183",
+          "title": "Modeling Dynamic Topics in Chain-Free Fashion by Evolution-Tracking Contrastive Learning and Unassociated Word Exclusion",
+          "date": "2024",
+          "url": "https://doi.org/10.18653/v1/2024.findings-acl.183"
+        },
+        {
+          "identifier": "doi:10.18653/v1/2024.emnlp-main.400",
+          "title": "Encoding and Controlling Global Semantics for Long-form Video Question Answering",
+          "date": "2024",
+          "url": "https://doi.org/10.18653/v1/2024.emnlp-main.400"
+        },
+        {
+          "identifier": "doi:10.1007/s10462-023-10661-7",
+          "title": "A survey on neural topic models: methods, applications, and challenges",
+          "date": "2024-01-25",
+          "url": "https://doi.org/10.1007/s10462-023-10661-7"
+        },
+        {
+          "identifier": "doi:10.1609/aaai.v38i17.29895",
+          "title": "On the Affinity, Rationality, and Diversity of Hierarchical Topic Modeling",
+          "date": "2024-03-24",
+          "url": "https://doi.org/10.1609/aaai.v38i17.29895"
+        },
+        {
+          "identifier": "doi:10.18653/v1/2025.naacl-long.341",
+          "title": "Enhancing Multimodal Entity Linking with Jaccard Distance-based Conditional Contrastive Learning and Contextual Visual Augmentation",
+          "date": "2025",
+          "url": "https://doi.org/10.18653/v1/2025.naacl-long.341"
+        },
+        {
+          "identifier": "doi:10.1145/3672608.3707810",
+          "title": "Curriculum Demonstration Selection for In-Context Learning",
+          "date": "2025-03-31",
+          "url": "https://doi.org/10.1145/3672608.3707810"
+        },
+        {
+          "identifier": "doi:10.1609/aaai.v39i6.32665",
+          "title": "Motion-aware Contrastive Learning for Temporal Panoptic Scene Graph Generation",
+          "date": "2025-04-11",
+          "url": "https://doi.org/10.1609/aaai.v39i6.32665"
+        },
+        {
+          "identifier": "doi:10.1609/aaai.v39i6.32666",
+          "title": "Multi-Scale Contrastive Learning for Video Temporal Grounding",
+          "date": "2025-04-11",
+          "url": "https://doi.org/10.1609/aaai.v39i6.32666"
+        },
+        {
+          "identifier": "doi:10.18653/2026.emnlp-main.1153",
+          "title": "Don’t Read Everything: A Curvature-Conditioned Query for Linear Attention",
+          "date": "2026",
+          "url": "https://doi.org/10.18653/2026.emnlp-main.1153"
+        },
+        {
+          "identifier": "doi:10.1145/3748522.3779721",
+          "title": "More Bias, Less Bias: BiasPrompting for Enhanced Multiple-Choice Question Answering",
+          "date": "2026-03-23",
+          "url": "https://doi.org/10.1145/3748522.3779721"
+        }
+      ],
+      "verifiedAt": "2026-12-14T18:20:22.280Z",
+      "direct": false,
+      "notes": ""
+    },
+    {
+      "id": "rel-doctoral-advisor-vp-0743-vp-3870",
+      "type": "doctoral-advisor",
+      "sourceId": "vp-0743",
+      "targetId": "vp-3870",
+      "sources": [
+        "https://www.mi.uni-koeln.de/~vuviet/CV_PubList_Vu.pdf",
+        "https://blog.nus.edu.sg/dinh/",
+        "https://blog.nus.edu.sg/dinh/files/2026/11/Dinh-CV_2026-11.pdf"
+      ],
+      "evidence": "Duc Viet Vu’s CV explicitly names Tien-Cuong Dinh as supervisor of the 2017 Pierre et Marie Curie doctorate. Dinh’s NUS CV identifies D.-V. Vu in Cologne and lists their work in complex analysis.",
+      "works": [],
+      "verifiedAt": "2026-12-14T18:20:22.280Z",
+      "direct": false,
+      "notes": ""
+    },
+    {
+      "id": "rel-coauthor-vp-0743-vp-3870",
+      "type": "coauthor",
+      "sourceId": "vp-0743",
+      "targetId": "vp-3870",
+      "sources": [
+        "https://www.mi.uni-koeln.de/~vuviet/CV_PubList_Vu.pdf",
+        "https://blog.nus.edu.sg/dinh/",
+        "https://blog.nus.edu.sg/dinh/files/2026/11/Dinh-CV_2026-11.pdf",
+        "https://www.mi.uni-koeln.de/~vuviet/research.html"
+      ],
+      "evidence": "Dinh’s CV identifies the Cologne professor as D.-V. Vu. The NUS list and Vu’s research page cover the same pair in complex geometry and spectral theory. The covariance paper uses Estimate in the CV and Estimation in the published record.",
+      "works": [
+        {
+          "identifier": "doi:10.1007/s00220-013-1842-7",
+          "title": "Asymptotic Number of Scattering Resonances for Generic Schrödinger Operators",
+          "date": "2013-11-23",
+          "url": "https://doi.org/10.1007/s00220-013-1842-7"
+        },
+        {
+          "identifier": "doi:10.1016/j.aim.2018.04.005",
+          "title": "Super-potentials, densities of currents and number of periodic points for holomorphic maps",
+          "date": "2018-06",
+          "url": "https://doi.org/10.1016/j.aim.2018.04.005"
+        },
+        {
+          "identifier": "doi:10.1307/mmj/1559894544",
+          "title": "Estimation of Deviation for Random Covariance Matrices",
+          "date": "2019-08-01",
+          "url": "https://doi.org/10.1307/mmj/1559894544"
+        },
+        {
+          "identifier": "doi:10.4171/cmh/492",
+          "title": "Algebraic flows on commutative complex Lie groups",
+          "date": "2020-09-15",
+          "url": "https://doi.org/10.4171/cmh/492"
+        },
+        {
+          "identifier": "doi:10.2422/2036-2145.202010_043",
+          "title": "Moser-Trudinger inequalities and complex Monge-Ampère equation",
+          "date": "2023-06-26",
+          "url": "https://doi.org/10.2422/2036-2145.202010_043"
+        }
+      ],
+      "verifiedAt": "2026-12-14T18:20:22.280Z",
       "direct": false,
       "notes": ""
     }
