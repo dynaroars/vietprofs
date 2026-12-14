@@ -2248,10 +2248,19 @@
     },
     "vp-1397": {
       "name": "Duc Thanh Nguyen",
-      "outcome": "not_found",
-      "identitySignals": [],
-      "retrievedAt": "2026-10-14T12:21:50.645Z",
-      "note": "no identity-verified candidate exposed by inspected pages"
+      "outcome": "found",
+      "pageUrl": "https://ducthanhnguyen.weebly.com/",
+      "imageUrl": "https://ducthanhnguyen.weebly.com/uploads/2/7/4/1/27413149/ducthanhnguyen-1_orig.png",
+      "sourceType": "personal_homepage",
+      "confidence": "HIGH",
+      "identitySignals": [
+        "name",
+        "institution",
+        "department",
+        "rank",
+        "stored_roster_url"
+      ],
+      "retrievedAt": "2026-12-14T01:25:37.267Z"
     },
     "vp-1401": {
       "name": "Kim Khoa Nguyen",
@@ -9858,10 +9867,19 @@
     },
     "vp-1309": {
       "name": "Quoc C. Vuong",
-      "outcome": "not_found",
-      "identitySignals": [],
-      "retrievedAt": "2026-11-18T11:05:55.534Z",
-      "note": "no identity-verified candidate exposed by inspected pages"
+      "outcome": "found",
+      "pageUrl": "https://blogs.ncl.ac.uk/painresearch/people/",
+      "imageUrl": "https://blogs.ncl.ac.uk/painresearch/files/2023/06/quoc.png",
+      "sourceType": "lab_site",
+      "confidence": "MEDIUM",
+      "identitySignals": [
+        "name",
+        "institution",
+        "rank",
+        "linked_official_profile"
+      ],
+      "retrievedAt": "2026-12-14T01:26:16.759Z",
+      "note": "MEDIUM candidate stored after visual review"
     },
     "vp-1335": {
       "name": "Tran Trung Luu",
