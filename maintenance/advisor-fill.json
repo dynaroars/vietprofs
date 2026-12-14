@@ -1497,9 +1497,12 @@
       "note": "Checked personal website, official profile page, and web searches for dissertation/repository metadata; no page explicitly naming the PhD advisor found (unfetchable repositories or none). Unverified search leads not recorded."
     },
     "vp-0528": {
-      "checkedAt": "2026-11-28",
-      "outcome": "not-found",
-      "note": "Checked personal website, official profile page, and web searches for dissertation/repository metadata; no page explicitly naming the PhD advisor found (unfetchable repositories or none). Unverified search leads not recorded."
+      "checkedAt": "2026-12-14",
+      "outcome": "applied",
+      "advisors": [
+        "Erich S. Weibel"
+      ],
+      "source": "https://infoscience.epfl.ch/entities/publication/de6253fe-976d-4911-b71c-3127943ad5ae"
     },
     "vp-0529": {
       "checkedAt": "2026-12-14",
@@ -2855,6 +2858,14 @@
       "outcome": "not-found",
       "note": "Checked personal website, official profile, and available dissertation/genealogy sources; no page explicitly naming the PhD advisor was fetched"
     },
+    "vp-1230": {
+      "checkedAt": "2026-12-14",
+      "outcome": "applied",
+      "advisors": [
+        "Christof Walter Burckhardt"
+      ],
+      "source": "https://infoscience.epfl.ch/entities/publication/1f45890c-6346-4eef-baa2-5de435698174"
+    },
     "vp-1231": {
       "checkedAt": "2026-11-28",
       "outcome": "not-found",
@@ -3593,6 +3604,14 @@
       ],
       "source": "https://ndownloader.figshare.com/files/21558765"
     },
+    "vp-1940": {
+      "checkedAt": "2026-12-14",
+      "outcome": "applied",
+      "advisors": [
+        "Andreas Züttel"
+      ],
+      "source": "https://infoscience.epfl.ch/entities/publication/f2cfdc58-9cfa-4cda-b8f9-e24c2bb5a70e"
+    },
     "vp-1952": {
       "checkedAt": "2026-12-14",
       "outcome": "applied",
@@ -4075,6 +4094,14 @@
         "Corine Girard"
       ],
       "source": "https://www.ucly.fr/recherche/les-enseignants-chercheurs/enseignants-chercheurs/pham-thanh-nhat-11456/"
+    },
+    "vp-2618": {
+      "checkedAt": "2026-12-14",
+      "outcome": "applied",
+      "advisors": [
+        "János Pach"
+      ],
+      "source": "https://infoscience.epfl.ch/entities/publication/5b1f7ff4-628e-4d67-a83c-820bc9d34ec1"
     },
     "vp-2633": {
       "checkedAt": "2026-11-28",
@@ -4934,6 +4961,14 @@
       ],
       "source": "https://api.figshare.com/v2/articles/4657918"
     },
+    "vp-3358": {
+      "checkedAt": "2026-12-14",
+      "outcome": "applied",
+      "advisors": [
+        "Patrick Thiran"
+      ],
+      "source": "https://infoscience.epfl.ch/entities/publication/3b71845a-9a62-4d13-85b0-6e6a6b4b5267"
+    },
     "vp-3372": {
       "checkedAt": "2026-12-14",
       "outcome": "applied",
@@ -5426,6 +5461,15 @@
       ],
       "source": "https://www.tuananhle.co.uk/assets/pdf/tuananhle_cv.pdf"
     },
+    "vp-3868": {
+      "checkedAt": "2026-12-14",
+      "outcome": "applied",
+      "advisors": [
+        "Rolf Gruetter",
+        "Jean-Noël Hyacinthe"
+      ],
+      "source": "https://infoscience.epfl.ch/entities/publication/8d922a1e-7e24-46db-ac06-c9247409104b"
+    },
     "vp-3870": {
       "checkedAt": "2026-11-28",
       "outcome": "applied",
@@ -5727,6 +5771,15 @@
         "Jacqueline Nacache"
       ],
       "source": "https://api.archives-ouvertes.fr/search/?q=halId_s%3Atel-03434605&fl=docType_s%2CauthFullName_s%2CproducedDate_s%2CauthorityInstitution_s%2Cdirector_s%2Curi_s%2CfileMain_s%2Ctitle_s%2CnntId_s&wt=json&rows=25&sort=producedDate_s+asc"
+    },
+    "vp-5068": {
+      "checkedAt": "2026-12-14",
+      "outcome": "applied",
+      "advisors": [
+        "Majed Chergui",
+        "Christian Bressler"
+      ],
+      "source": "https://infoscience.epfl.ch/entities/publication/f4dd7429-7e13-4dce-9d69-970e4686ab3a"
     },
     "vp-5073": {
       "checkedAt": "2026-12-14",
