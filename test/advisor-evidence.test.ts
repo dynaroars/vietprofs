@@ -3,6 +3,7 @@ import test from 'node:test';
 import {
   advisorPageText,
   checkAdvisorPassage,
+  checkANUPanel,
   checkThesesFrRecord,
   completeAdvisorList,
 } from '../scripts/lib/advisor-evidence.ts';
@@ -439,4 +440,97 @@ test('Georgia Tech dissertation chairs require a bounded doctoral CV field', () 
     quote.replace('Chairs:', 'Chair:'),
   ])
     assert.ok(checkAdvisorPassage(invalid, invalid, pair, school));
+});
+
+const anuFile =
+  'https://openresearch-repository.anu.edu.au/server/api/core/bitstreams/5b60de31-696c-4b43-ba19-e3beec623c45/content';
+const anuPanel = 'supervisory panel: Anne Yu, Harry Snow, and David Smith';
+const anuTitle =
+  'Economic growth Lan Thi Tran A thesis submitted for the degree of Doctor of Philosophy of the Australian National University';
+const anuInput = {
+  institution: 'Australian National University',
+  graduate: 'Lan Tran',
+  advisors: ['Anne Yu', 'Harry Snow', 'David Smith'],
+  page: `${anuTitle} Acknowledgements I thank my ${anuPanel}. My friends also helped.`,
+  url: anuFile,
+  responseUrl: anuFile,
+  quote: anuPanel,
+};
+
+test('ANU names a formally appointed PhD panel in the thesis front matter', () => {
+  assert.equal(checkANUPanel(anuInput), null);
+  const heading = 'Supervisory Panel Professor Anne Yu, Chair Dr. Harry Snow Professor David Smith';
+  assert.equal(
+    checkANUPanel({
+      ...anuInput,
+      page: `${anuTitle} ${heading} 3 Acknowledgements I thank my family.`,
+      quote: heading,
+    }),
+    null,
+  );
+  const olderTitle =
+    'Economics Lan Tran Submitted to the School of Economics in partial fulfillment of the requirements for the degree of Doctor of Philosophy at the Australian National University';
+  assert.equal(
+    checkANUPanel({
+      ...anuInput,
+      page: `${olderTitle} ${heading} 3 Acknowledgements I thank my family.`,
+      quote: heading,
+    }),
+    null,
+  );
+  for (const quote of [
+    'supervisory panel, especially Prof. Anne Yu, my principal supervisor, Prof. Harry Snow and Dr. David Smith',
+    'supervisory panel, Associate Prof Anne Yu, my panel chair, Dr Harry Snow, my principal supervisor, Prof David Smith',
+    'supervisory panel Dr Anne Yu, Dr Harry Snow and Dr David Smith',
+  ]) {
+    assert.equal(
+      checkANUPanel({
+        ...anuInput,
+        page: `${anuTitle} I thank my ${quote} for their support.`,
+        quote,
+      }),
+      null,
+    );
+  }
+});
+test('ANU rejects a borrowed panel, another campus, omitted members or a committee', () => {
+  const incomplete = 'supervisory panel: Anne Yu, Harry Snow';
+  for (const patch of [
+    { responseUrl: `${anuFile}?other` },
+    { url: anuFile.replace('anu.edu.au', 'example.edu') },
+    {
+      url: anuFile.replace('/bitstreams/', '/items/'),
+      responseUrl: anuFile.replace('/bitstreams/', '/items/'),
+    },
+    { institution: 'Somewhere Else' },
+    { graduate: 'Lan Bui' },
+    { quote: incomplete, advisors: anuInput.advisors.slice(0, 2) },
+    { advisors: anuInput.advisors.slice(0, 2) },
+    { advisors: anuInput.advisors.slice().reverse() },
+    { page: anuInput.page.replace('Doctor of Philosophy', 'Master of Philosophy') },
+    { page: anuInput.page.replace('my supervisory', 'the supervisory') },
+    {
+      page: anuInput.page.replace(
+        'thank my supervisory',
+        'mention a colleague instead of my supervisory',
+      ),
+    },
+    { page: anuInput.page.replace('thesis submitted', 'report prepared') },
+    { page: anuInput.page.replace('supervisory panel', 'examination committee') },
+    { page: anuInput.page.replace('supervisory panel', 'thesis committee') },
+    { page: anuInput.page.repeat(2) },
+    { page: `${anuTitle} I thank my ${anuPanel}, and Emily James for their advice.` },
+    { page: anuInput.page.replace('I thank my ', 'I thank my former supervisor on the ') },
+    {
+      page: anuInput.page.replace('David Smith', 'Lan Tran'),
+      quote: anuPanel.replace('David Smith', 'Lan Tran'),
+      advisors: ['Anne Yu', 'Harry Snow', 'Lan Tran'],
+    },
+    {
+      page: anuInput.page.replace('David Smith', 'Anne Yu'),
+      quote: anuPanel.replace('David Smith', 'Anne Yu'),
+      advisors: ['Anne Yu', 'Harry Snow', 'Anne Yu'],
+    },
+  ])
+    assert.ok(checkANUPanel({ ...anuInput, ...patch }), JSON.stringify(patch));
 });

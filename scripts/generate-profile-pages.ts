@@ -27,8 +27,9 @@ import {
 import {
   almaMaterInfo,
   almaMaterPath,
-  canonicalAlmaMater,
-  isVietnameseInstitution,
+  degreeInstitutions,
+  institutionNames,
+  vietnameseAlmaMaters,
 } from '../src/alma-mater.ts';
 import { missingFields, REQUESTABLE_FIELDS } from '../src/missing-fields.ts';
 import {
@@ -350,18 +351,8 @@ function profilePage(
     ? `<section class="man-section"><h2>RESEARCH</h2><ul>${person.researchAreas.map((area) => `<li><a href="${escapeHtml(`${site}?${sectorParam}q=${encodeURIComponent(area)}`)}" rel="nofollow" class="research-area-link">${escapeHtml(area)}</a></li>`).join('')}</ul></section>`
     : '';
   const education = formatEducationDetails(person, { fullLabels: true });
-  const alumniLinks = [
-    ...new Set(
-      [
-        person.undergradInstitution,
-        person.msInstitution,
-        person.mdInstitution,
-        person.phdInstitution,
-        person.postdocInstitution,
-      ].map((school) => canonicalAlmaMater(school)),
-    ),
-  ]
-    .filter((school): school is string => Boolean(school && related.alumniHubs.has(school)))
+  const alumniLinks = vietnameseAlmaMaters(person)
+    .filter((school) => related.alumniHubs.has(school))
     .map((school) => {
       const info = almaMaterInfo(school);
       const label = info?.short ?? school;
@@ -516,14 +507,10 @@ if (rawDetails) {
     person.scholarUrl,
     person.linkedinUrl,
   ].filter(Boolean) as string[];
-  const alumniOf = [
-    person.phdInstitution,
-    person.mdInstitution,
-    person.undergradInstitution,
-    person.msInstitution,
-  ]
-    .filter(Boolean)
-    .map((inst) => ({ '@type': 'EducationalOrganization', name: inst }));
+  const alumniOf = degreeInstitutions(person).map((inst) => ({
+    '@type': 'EducationalOrganization',
+    name: inst,
+  }));
   const employerType =
     sector === 'academia'
       ? 'EducationalOrganization'
@@ -932,12 +919,7 @@ async function main() {
   ] as const;
   const byAlmaMater = new Map<string, RosterEntry[]>();
   for (const person of roster) {
-    const schools = new Set(
-      DEGREE_STAGES.map(([field]) => canonicalAlmaMater(person[field])).filter(
-        (school): school is string => Boolean(school) && isVietnameseInstitution(school),
-      ),
-    );
-    for (const school of schools)
+    for (const school of vietnameseAlmaMaters(person))
       byAlmaMater.set(school, [...(byAlmaMater.get(school) ?? []), person]);
   }
   const alumniHubPaths = new Map(
@@ -1135,7 +1117,7 @@ async function main() {
         interactiveUrl: `?q=${encodeURIComponent(`Trained: ${info?.short ?? school}`)}`,
         otherCategories: [],
         noteFor: (person: RosterEntry) =>
-          `· ${DEGREE_STAGES.filter(([field]) => canonicalAlmaMater(person[field]) === school)
+          `· ${DEGREE_STAGES.filter(([field]) => institutionNames(person[field]).includes(school))
             .map(([, yearField, en]) => {
               const year = yearField ? person[yearField] : undefined;
               return `${en}${year ? ` ${year}` : ''}`;

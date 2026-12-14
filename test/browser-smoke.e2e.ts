@@ -1390,3 +1390,30 @@ test('Gov & Labs and Industry profile pages avoid academic wording and universit
     await page.close();
   }
 });
+
+test('profiles name each degree institution once and exclude postdoc-only hosts from alumniOf', async () => {
+  const roster: RosterEntry[] = await (await context.request.get(`${baseUrl}/data.json`)).json();
+  const page = await context.newPage();
+  try {
+    for (const person of roster) {
+      const degreeFields = [
+        person.undergradInstitution,
+        person.msInstitution,
+        person.phdInstitution,
+        person.mdInstitution,
+      ];
+      if (![...degreeFields, person.postdocInstitution].some((s) => s?.includes(';'))) continue;
+      const expected = new Set(degreeFields.flatMap((s) => s?.split('; ') ?? []));
+      await page.goto(`${baseUrl}/people/${person.id}.html`, { waitUntil: 'domcontentloaded' });
+      const data = JSON.parse(await textOf(page.locator('script[type="application/ld+json"]')));
+      const profile = data['@graph'].find(
+        (item: { '@type': string }) => item['@type'] === 'Person',
+      );
+      const names: string[] = (profile.alumniOf ?? []).map((s: { name: string }) => s.name);
+      assert.equal(names.length, expected.size, person.id);
+      assert.deepEqual(new Set(names), expected, person.id);
+    }
+  } finally {
+    await page.close();
+  }
+});

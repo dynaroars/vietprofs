@@ -12,6 +12,7 @@ import {
   sectorOf,
   vietnameseName,
 } from './data.ts';
+import { institutionNames } from './alma-mater.ts';
 import { isFavorite } from './favorites-store.ts';
 import { escapeHtml, isUnitedStates, safeHttpUrl } from './utils.ts';
 
@@ -64,6 +65,10 @@ export function applyFavoriteToggle(button: HTMLButtonElement, favorited: boolea
   button.title = label;
 }
 
+function displaySchools(value: string): string {
+  return institutionNames(value).map(displayUniversity).join('; ');
+}
+
 // The PhD line; full labels (profile pages) also name the doctoral advisors when known.
 function phdLine(person: RosterEntry, withAdvisors: boolean): string | undefined {
   const advisors = withAdvisors && person.phdAdvisors?.length ? person.phdAdvisors : undefined;
@@ -71,9 +76,7 @@ function phdLine(person: RosterEntry, withAdvisors: boolean): string | undefined
     ? `advisor${advisors.length > 1 ? 's' : ''}: ${advisors.join(', ')}`
     : undefined;
   if (!person.phdInstitution) return advisorText && `PhD ${advisorText}`;
-  const degree = [displayUniversity(person.phdInstitution), person.phdYear]
-    .filter(Boolean)
-    .join(', ');
+  const degree = [displaySchools(person.phdInstitution), person.phdYear].filter(Boolean).join(', ');
   return `PhD: ${degree}${advisorText ? ` (${advisorText})` : ''}`;
 }
 
@@ -81,13 +84,12 @@ export function formatEducationDetails(person: RosterEntry, { fullLabels = false
   const postdocPrefix = fullLabels ? 'Postdoctoral training' : 'Postdoc';
   const undergradPrefix = fullLabels ? 'Undergraduate' : 'Undergrad';
   return [
-    person.postdocInstitution &&
-      `${postdocPrefix}: ${displayUniversity(person.postdocInstitution)}`,
+    person.postdocInstitution && `${postdocPrefix}: ${displaySchools(person.postdocInstitution)}`,
     phdLine(person, fullLabels),
-    person.msInstitution && `MS: ${displayUniversity(person.msInstitution)}`,
-    person.mdInstitution && `MD: ${displayUniversity(person.mdInstitution)}`,
+    person.msInstitution && `MS: ${displaySchools(person.msInstitution)}`,
+    person.mdInstitution && `MD: ${displaySchools(person.mdInstitution)}`,
     person.undergradInstitution &&
-      `${undergradPrefix}: ${[displayUniversity(person.undergradInstitution), person.undergradYear].filter(Boolean).join(', ')}`,
+      `${undergradPrefix}: ${[displaySchools(person.undergradInstitution), person.undergradYear].filter(Boolean).join(', ')}`,
   ].filter(Boolean) as string[];
 }
 

@@ -45,8 +45,8 @@ import {
 import {
   almaMaterInfo,
   almaMaterPath,
-  canonicalAlmaMater,
-  isVietnameseInstitution,
+  trainingInstitutions,
+  vietnameseAlmaMaters,
 } from './alma-mater.ts';
 import { abbreviateInsightText, escapeHtml, isUnitedStates, showToast } from './utils.ts';
 import { applyFavoriteToggle, fieldDropdownLabel, renderRosterEntry } from './render.ts';
@@ -617,18 +617,8 @@ async function init() {
     if (person.university) {
       universityCounts.set(person.university, (universityCounts.get(person.university) ?? 0) + 1);
     }
-    const schools = new Set(
-      [
-        person.undergradInstitution,
-        person.msInstitution,
-        person.mdInstitution,
-        person.phdInstitution,
-        person.postdocInstitution,
-      ]
-        .map((school) => canonicalAlmaMater(school))
-        .filter((school): school is string => Boolean(school) && isVietnameseInstitution(school)),
-    );
-    for (const school of schools) alumniCounts.set(school, (alumniCounts.get(school) ?? 0) + 1);
+    for (const school of vietnameseAlmaMaters(person))
+      alumniCounts.set(school, (alumniCounts.get(school) ?? 0) + 1);
   }
   const availableRegionHubs = new Set<string>();
   for (const [key, count] of allCountryCounts) {
@@ -780,17 +770,7 @@ async function init() {
     ['department', uniqueDepartments(roster)],
     ['phd', uniquePhdInstitutions(roster)],
     ['undergrad', uniqueUndergradInstitutions(roster)],
-    [
-      'trained',
-      [
-        ...new Set([
-          ...uniqueUndergradInstitutions(roster),
-          ...uniquePhdInstitutions(roster),
-          ...roster.map((p) => p.msInstitution).filter((v): v is string => Boolean(v)),
-          ...roster.map((p) => p.postdocInstitution).filter((v): v is string => Boolean(v)),
-        ]),
-      ].sort(),
-    ],
+    ['trained', [...new Set(roster.flatMap(trainingInstitutions))].sort()],
     ['city', uniqueCities(roster)],
   ]);
   const searchInput = document.getElementById('search') as HTMLInputElement;

@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-14T11:21:42.690Z",
+  "updatedAt": "2026-12-14T11:53:41.765Z",
   "relationships": [
     {
       "id": "rel-coauthor-vp-0015-vp-0018",
@@ -14652,6 +14652,43 @@
         }
       ],
       "verifiedAt": "2026-12-14T11:21:42.690Z",
+      "direct": false,
+      "notes": ""
+    },
+    {
+      "id": "rel-doctoral-advisor-vp-1033-vp-2489",
+      "type": "doctoral-advisor",
+      "sourceId": "vp-1033",
+      "targetId": "vp-2489",
+      "sources": [
+        "https://www.dropbox.com/s/ksh2751smifsg5i/BaoNguyen_CV.pdf?dl=1",
+        "https://openresearch-repository.anu.edu.au/server/api/core/bitstreams/32baba16-4be8-460d-8aa9-9bf5ebded52f/content",
+        "https://sites.google.com/site/nguyenhoaibao/home/cv",
+        "https://www.une.edu.au/staff-profiles/business/nhoang",
+        "https://discover.utas.edu.au/B.Nguyen"
+      ],
+      "evidence": "Bao H. Nguyen’s CV lists Nam Hoang among three supervisors for the ANU economics doctorate. The dissertation identifies the same panel. The CV ties Hoang to UNE Business School with the email on the UNE faculty profile, and the Tasmania profile confirms the graduate’s ANU degree and economics appointment.",
+      "works": [],
+      "verifiedAt": "2026-12-14T11:53:41.765Z",
+      "direct": false,
+      "notes": ""
+    },
+    {
+      "id": "rel-doctoral-advisor-vp-1013-vp-4926",
+      "type": "doctoral-advisor",
+      "sourceId": "vp-1013",
+      "targetId": "vp-4926",
+      "sources": [
+        "https://openresearch-repository.anu.edu.au/server/api/core/bitstreams/fed7e9bc-5dbb-4b45-bfb6-be30a2fe8a2c/content",
+        "https://www.anu.edu.au/students/program-administration/enrolment/enrol-for-the-first-time-as-a-research-student",
+        "https://reporter.anu.edu.au/people/phong-ngo",
+        "https://sites.google.com/site/phongthngo/home",
+        "https://api.crossref.org/works/10.2139/ssrn.3747607",
+        "https://research-repository.uwa.edu.au/en/publications/polarized-corporate-boards/"
+      ],
+      "evidence": "Thao Thi Phuong Hoang names Phong Ngo on her four-person supervisory panel in the ANU doctorate in corporate finance. ANU defines this panel as appointed supervisors and advisors. The thesis declaration and the UWA record of Polarized Corporate Boards link her to the same ANU finance researcher, Phong T. H. Ngo.",
+      "works": [],
+      "verifiedAt": "2026-12-14T11:53:41.765Z",
       "direct": false,
       "notes": ""
     }
