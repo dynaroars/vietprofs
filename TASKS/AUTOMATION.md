@@ -514,6 +514,13 @@ institution and no `phdAdvisors`, CS and STEM first, skipping ids checked recent
    preserving the order within each field. Compare the full list with the
    dissertation. Cross-check the research topic and department for common
    names, even when the author and university match.
+   [EPFL Infoscience](https://infoscience.epfl.ch/) may show only the first
+   supervisor in a citation. Use the publication's permanent `/handle/20.500.14299/…`
+   or `/entities/publication/…` URL. Match the doctoral thesis number, DOI, author
+   and topic. Quote each `dc.contributor.advisor` with its original value in order,
+   including co-supervisors. The verifier reads the full item embedded in the page.
+   Check the dissertation when available and hold conflicting lists for review.
+   The catalog date alone does not establish `phdYear`.
    Minnesota puts the degree and advisor list in `dc.description`.
    For those records copy the full `Advisor:` or `Advisors:` clause up to its final period.
    Preserve any `Dr.` in the quote and omit it from the display name.

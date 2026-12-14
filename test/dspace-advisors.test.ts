@@ -1,6 +1,10 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { checkCornellApproval, checkDSpaceRecord } from '../scripts/lib/dspace-advisors.ts';
+import {
+  checkCornellApproval,
+  checkDSpaceRecord,
+  checkEPFLRecord,
+} from '../scripts/lib/dspace-advisors.ts';
 
 const id = '109334de-31cf-4cc8-a447-feb9d2c12414';
 const url = `https://utoronto.scholaris.ca/server/api/core/items/${id}`;
@@ -516,4 +520,116 @@ test('Griffith keeps primary and other advisors in separate ordered fields', () 
     { [secondary]: [] },
   ])
     assert.ok(check(changes));
+});
+
+const handle = '20.500.14299/12345';
+const epflUrl = `https://infoscience.epfl.ch/handle/${handle}`;
+const publication = `https://infoscience.epfl.ch/entities/publication/${id}`;
+const epflMetadata = {
+  ...metadata,
+  'dc.type': fields('thesis::doctoral thesis'),
+  'dc.title': fields("A & B's comparison"),
+  'dspace.entity.type': fields('Publication'),
+  'dc.publisher': fields('EPFL'),
+  'epfl.thesis.number': fields('1234'),
+  'dc.identifier.uri': fields(epflUrl),
+  'dc.identifier.doi': fields('10.5075/epfl-thesis-1234'),
+  'dc.date.issued': fields('2014'),
+  'epfl.thesis.jury': fields('Green, Max'),
+};
+const epflItem = {
+  id,
+  uuid: id,
+  type: 'item',
+  entityType: 'Publication',
+  handle,
+  isArchived: true,
+  isWithdrawn: false,
+  isDiscoverable: true,
+  metadata: epflMetadata,
+};
+
+function infoscience(...items: unknown[]) {
+  const slots = items.map((data, i) => [i, { data }]);
+  const state = { NGRX_STATE: { core: { 'cache/object': Object.fromEntries(slots) } } };
+  const json = JSON.stringify(state)
+    .replaceAll('&', '&a;')
+    .replaceAll('"', '&q;')
+    .replaceAll("'", '&s;');
+  return `<script id="dspace-angular-state" type="application/json">${json}</script>`;
+}
+const epflEntry = {
+  ...entry,
+  institution: 'École Polytechnique Fédérale de Lausanne',
+  year: 2014,
+  url: epflUrl,
+  responseUrl: publication,
+  html: infoscience(epflItem),
+};
+
+test('Infoscience binds one archived EPFL publication to its handle and final URL', () => {
+  assert.equal(checkEPFLRecord(epflEntry), null);
+  assert.equal(
+    checkEPFLRecord({
+      ...epflEntry,
+      year: 2015,
+      institution: 'Swiss Federal Institute of Technology Lausanne (EPFL)',
+      url: publication,
+    }),
+    null,
+  );
+  const other = { ...epflItem, id: 'other', uuid: 'other', handle: `${handle}9` };
+  assert.equal(checkEPFLRecord({ ...epflEntry, html: infoscience(other, epflItem) }), null);
+  for (const changes of [
+    { institution: 'University of Lausanne' },
+    { url: `${epflUrl}8` },
+    { url },
+    { responseUrl: `${publication}?foo` },
+    { responseUrl: publication.replace('epfl.ch', 'example.org') },
+    { html: infoscience(other) },
+    { html: infoscience(epflItem, epflItem) },
+    { html: epflEntry.html + epflEntry.html },
+    { html: epflEntry.html.replace('&q;', 'bad') },
+    { html: entry.quote },
+    { year: 2017 },
+    { graduate: 'Linh Pham' },
+  ])
+    assert.ok(checkEPFLRecord({ ...epflEntry, ...changes }));
+  for (const changes of [
+    { id: 'wrong' },
+    { uuid: 'wrong' },
+    { handle: 'wrong' },
+    { entityType: 'Person' },
+    { isArchived: false },
+    { isWithdrawn: true },
+    { isDiscoverable: false },
+    { metadata: null },
+  ])
+    assert.ok(checkEPFLRecord({ ...epflEntry, html: infoscience({ ...epflItem, ...changes }) }));
+});
+
+test('Infoscience rejects partial citations, jury members and conflicting thesis fields', () => {
+  for (const changes of [
+    { advisors: ['Ann Jones'], quote: 'dc.contributor.advisor Jones, Ann' },
+    { advisors: ['An Lê', 'Ann Jones'] },
+    { advisors: ['Ann Jones', 'Max Green'] },
+    { quote: 'dc.contributor.advisor Jones, Ann' },
+  ])
+    assert.ok(checkEPFLRecord({ ...epflEntry, ...changes }));
+  for (const changes of [
+    { 'dc.type': fields('thesis::master thesis') },
+    { 'dc.publisher': fields('UNIL') },
+    { 'dc.description.degree': fields('MSc') },
+    { 'dc.date.issued': fields('unknown') },
+    { 'epfl.thesis.number': fields('2345') },
+    { 'dc.identifier.uri': fields(`${epflUrl}5`) },
+    { 'dc.identifier.doi': fields('10.5075/epfl-thesis-12345') },
+    { 'dc.creator': fields('Tran, Linh') },
+    { 'dc.contributor.author': fields('Tran, Linh', 'Le, An') },
+    { 'dc.contributor.advisor': [{ value: 'Jones, Ann', place: 1 }] },
+    { 'epfl.thesis.coSupervisor': fields('Pham, Linh') },
+  ]) {
+    const html = infoscience({ ...epflItem, metadata: { ...epflMetadata, ...changes } });
+    assert.ok(checkEPFLRecord({ ...epflEntry, html }));
+  }
 });
