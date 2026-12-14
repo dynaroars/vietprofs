@@ -634,9 +634,12 @@
       "source": "https://dspace.mit.edu/handle/1721.1/30340?show=full"
     },
     "vp-0123": {
-      "checkedAt": "2026-11-28",
-      "outcome": "not-found",
-      "note": "Lab site pages and searches checked; Rice 2000 advisor not stated."
+      "checkedAt": "2026-12-14",
+      "outcome": "applied",
+      "advisors": [
+        "Larry V. McIntire"
+      ],
+      "source": "https://repository.rice.edu/server/api/core/items/33ab26cf-c787-4cb1-b7df-0dd3fb2460ad"
     },
     "vp-0127": {
       "checkedAt": "2026-11-28",
@@ -685,6 +688,14 @@
       "checkedAt": "2026-11-28",
       "outcome": "not-found",
       "note": "Personal site, MTU profile, searches checked; no explicit advisor."
+    },
+    "vp-0166": {
+      "checkedAt": "2026-12-14",
+      "outcome": "applied",
+      "advisors": [
+        "Éva Tardos"
+      ],
+      "source": "https://ecommons.cornell.edu/server/api/core/bitstreams/e7590b48-9876-4810-9d78-673bf0ece83b/content"
     },
     "vp-0208": {
       "checkedAt": "2026-11-28",
@@ -735,6 +746,14 @@
       ],
       "source": "https://tonys2berry.github.io/"
     },
+    "vp-0262": {
+      "checkedAt": "2026-12-14",
+      "outcome": "applied",
+      "advisors": [
+        "N'Dri Therese Assie-Lumumba"
+      ],
+      "source": "https://ecommons.cornell.edu/server/api/core/items/baa6b35d-ab73-45dd-a725-22bf8f05753e"
+    },
     "vp-0270": {
       "checkedAt": "2026-11-28",
       "outcome": "applied",
@@ -774,6 +793,14 @@
       ],
       "source": "https://vuthailuan.github.io/cv.html"
     },
+    "vp-0296": {
+      "checkedAt": "2026-12-14",
+      "outcome": "applied",
+      "advisors": [
+        "Xiaodong Cao"
+      ],
+      "source": "https://ecommons.cornell.edu/server/api/core/items/09994d9f-a0f4-46f3-9dd7-ca0a148ed096"
+    },
     "vp-0297": {
       "checkedAt": "2026-11-28",
       "outcome": "applied",
@@ -811,10 +838,21 @@
       "outcome": "not-found",
       "note": "Lab/UTSW profile checked; Otago thesis not located."
     },
+    "vp-0321": {
+      "checkedAt": "2026-12-14",
+      "outcome": "applied",
+      "advisors": [
+        "Jason Frank"
+      ],
+      "source": "https://ecommons.cornell.edu/server/api/core/items/d8ff00d0-b64b-49a5-891a-a0497ab0437c"
+    },
     "vp-0323": {
-      "checkedAt": "2026-11-28",
-      "outcome": "not-found",
-      "note": "Lab and VT profile list Cornell PhD only."
+      "checkedAt": "2026-12-14",
+      "outcome": "applied",
+      "advisors": [
+        "Samuel Cartinhour"
+      ],
+      "source": "https://ecommons.cornell.edu/server/api/core/items/81dd1349-8e60-44d9-a8fd-1410de5c2643"
     },
     "vp-0328": {
       "checkedAt": "2026-11-28",
@@ -888,6 +926,14 @@
       "outcome": "not-found",
       "note": "Lab and CCNY profile checked; UCSB 2004 advisor not found."
     },
+    "vp-0387": {
+      "checkedAt": "2026-12-14",
+      "outcome": "applied",
+      "advisors": [
+        "Keith Weller Taylor"
+      ],
+      "source": "https://ecommons.cornell.edu/server/api/core/items/82422b28-3e0a-47b2-803b-38e6a21203c5"
+    },
     "vp-0404": {
       "checkedAt": "2026-11-28",
       "outcome": "applied",
@@ -895,6 +941,14 @@
         "Jeffery R. Roesler"
       ],
       "source": "https://www.mtu.edu/cege/people/faculty-staff/faculty/tran/quang-tran-cv.pdf"
+    },
+    "vp-0407": {
+      "checkedAt": "2026-12-14",
+      "outcome": "applied",
+      "advisors": [
+        "Thomas Pepinsky"
+      ],
+      "source": "https://ecommons.cornell.edu/server/api/core/items/95555221-8621-4933-a08b-30f9da95cb4e"
     },
     "vp-0418": {
       "checkedAt": "2026-11-28",
@@ -1409,6 +1463,14 @@
       "checkedAt": "2026-11-28",
       "outcome": "not-found",
       "note": "Checked personal site and official profile (and CV/bio pages where linked); no explicit PhD advisor statement."
+    },
+    "vp-0776": {
+      "checkedAt": "2026-12-14",
+      "outcome": "applied",
+      "advisors": [
+        "Keith Weller Taylor"
+      ],
+      "source": "https://ecommons.cornell.edu/server/api/core/items/462dda0b-6c03-4bc3-8462-c68e9745a141"
     },
     "vp-0782": {
       "checkedAt": "2026-11-28",
@@ -2224,6 +2286,14 @@
       ],
       "source": "https://hoavu.org/"
     },
+    "vp-2634": {
+      "checkedAt": "2026-12-14",
+      "outcome": "applied",
+      "advisors": [
+        "Qi Wang"
+      ],
+      "source": "https://ecommons.cornell.edu/server/api/core/bitstreams/90edae0b-4249-48bb-b7dc-e485be5385b8/content"
+    },
     "vp-2636": {
       "checkedAt": "2026-11-28",
       "outcome": "applied",
@@ -2248,6 +2318,14 @@
         "Tho Le-Ngoc"
       ],
       "source": "https://mcgill.scholaris.ca/handle/20.500.14905/108505"
+    },
+    "vp-2750": {
+      "checkedAt": "2026-12-14",
+      "outcome": "applied",
+      "advisors": [
+        "Eduardo Salas"
+      ],
+      "source": "https://repository.rice.edu/server/api/core/bitstreams/55248681-9fc4-481c-a42f-c30ab68f8c8b/content"
     },
     "vp-2761": {
       "checkedAt": "2026-11-28",
@@ -2424,6 +2502,14 @@
       ],
       "source": "https://sites.google.com/view/anhhoangngocnguyen/home"
     },
+    "vp-3222": {
+      "checkedAt": "2026-12-14",
+      "outcome": "applied",
+      "advisors": [
+        "Antonios G Mikos"
+      ],
+      "source": "https://repository.rice.edu/server/api/core/items/d386b394-6c15-487e-8609-3806855f2d3d"
+    },
     "vp-3262": {
       "checkedAt": "2026-11-28",
       "outcome": "not-found",
@@ -2488,6 +2574,15 @@
       "outcome": "not-found",
       "note": "Read website and UT Dallas profile; no advisor named"
     },
+    "vp-3517": {
+      "checkedAt": "2026-12-14",
+      "outcome": "applied",
+      "advisors": [
+        "Behnaam Aazhang",
+        "James F. Young"
+      ],
+      "source": "https://repository.rice.edu/server/api/core/items/c4273252-6391-4e7b-a8ec-8de064e605da"
+    },
     "vp-3519": {
       "checkedAt": "2026-12-14",
       "outcome": "applied",
@@ -2544,6 +2639,14 @@
       ],
       "source": "https://anh-tong.github.io/experience/"
     },
+    "vp-3753": {
+      "checkedAt": "2026-12-14",
+      "outcome": "applied",
+      "advisors": [
+        "H. E. Burkhart"
+      ],
+      "source": "https://vtechworks.lib.vt.edu/server/api/core/bitstreams/1c1da899-b8b8-4918-bb85-5871b4e60958/content"
+    },
     "vp-3780": {
       "checkedAt": "2026-11-28",
       "outcome": "not-found",
@@ -2577,6 +2680,14 @@
         "Antonio Pascoal"
       ],
       "source": "https://nt-hung.github.io/"
+    },
+    "vp-4116": {
+      "checkedAt": "2026-12-14",
+      "outcome": "applied",
+      "advisors": [
+        "Rick K. Wilson"
+      ],
+      "source": "https://repository.rice.edu/server/api/core/items/acfa5d37-31bc-4467-8631-04a496a2df15"
     },
     "vp-4122": {
       "checkedAt": "2026-11-28",
@@ -2612,6 +2723,14 @@
         "Ngan Le"
       ],
       "source": "https://vhvkhoa.github.io/"
+    },
+    "vp-4707": {
+      "checkedAt": "2026-12-14",
+      "outcome": "applied",
+      "advisors": [
+        "Amina A. Qutub"
+      ],
+      "source": "https://repository.rice.edu/server/api/core/items/02808f05-958b-42b3-8209-92256384bb63"
     },
     "vp-4775": {
       "checkedAt": "2026-11-28",
