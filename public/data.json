@@ -1266,7 +1266,7 @@
   {
     "id": "vp-0037",
     "name": "Tin Nguyen - Wayne State University",
-    "vietnameseName": "Nguyễn Tin",
+    "vietnameseName": "Nguyễn Chí Tín",
     "profileUrl": "https://engineering.wayne.edu/profile/ex6091",
     "university": "Wayne State University",
     "city": "Detroit",
@@ -1302,7 +1302,8 @@
     "portraitSource": "https://eng.auburn.edu/images/programs/csse/headshots/nguyen-tin.jpg",
     "phdAdvisors": [
       "Sorin Draghici"
-    ]
+    ],
+    "undergradYear": 2004
   },
   {
     "id": "vp-0038",
@@ -20017,7 +20018,16 @@
     "msInstitution": "University of Calgary",
     "websiteUrl": "https://www.painandpoppies.com",
     "phdInstitution": "Queen's University",
-    "undergradInstitution": "Queen's University"
+    "undergradInstitution": "Queen's University",
+    "honors": [
+      {
+        "name": "Rita Allen Foundation Award in Pain",
+        "year": 2014,
+        "category": "career_award",
+        "organization": "Rita Allen Foundation and American Pain Society",
+        "source": "https://ritaallen.org/pain-scholars/"
+      }
+    ]
   },
   {
     "id": "vp-0657",
@@ -21703,6 +21713,20 @@
         "category": "career_award",
         "organization": "Alfred P. Sloan Foundation",
         "source": "https://chem.uic.edu/news-stories/two-uic-researchers-earn-prestigious-2026-sloan-fellowships/"
+      },
+      {
+        "name": "NSF CAREER Award",
+        "year": 2025,
+        "category": "career_award",
+        "organization": "National Science Foundation",
+        "source": "https://chem.uic.edu/news-stories/celebrating-success-dr-andy-nguyen-wins-nsf-career-award/"
+      },
+      {
+        "name": "DOE Early Career Award",
+        "year": 2024,
+        "category": "career_award",
+        "organization": "U.S. Department of Energy",
+        "source": "https://chem.uic.edu/news-stories/dr-nguyen-receives-prestigious-doe-early-career-award/"
       }
     ],
     "portrait": "portraits/737-andy-i-nguyen-university-of-illinois-chicago.webp",
@@ -35090,12 +35114,12 @@
   {
     "id": "vp-1264",
     "name": "Van Huynh Nguyen",
-    "vietnameseName": "Nguyễn Văn Huynh",
+    "vietnameseName": "Nguyễn Văn Huỳnh",
     "university": "University of Liverpool",
     "city": "Liverpool",
     "country": "United Kingdom",
     "department": "School of Computer Science and Informatics",
-    "rank": "Assistant Professor",
+    "rank": "Lecturer",
     "track": "Tenure-line",
     "profileUrl": "https://www.liverpool.ac.uk/people/huynh-nguyen",
     "researchAreas": [
@@ -35121,7 +35145,8 @@
       "Diep N. Nguyen",
       "Hoang Dinh",
       "Eryk Dutkiewicz"
-    ]
+    ],
+    "postdocInstitution": "Imperial College London"
   },
   {
     "id": "vp-1265",
@@ -76634,7 +76659,8 @@
     "phdAdvisors": [
       "See-Kiong Ng",
       "Anh-Tuan Luu"
-    ]
+    ],
+    "phdYear": 2025
   },
   {
     "id": "vp-3161",
@@ -81466,7 +81492,7 @@
       "Sensor fusion",
       "Multi-robot systems"
     ],
-    "profileUrl": "https://about.uq.edu.au/experts/52005?page=0",
+    "profileUrl": "https://about.uq.edu.au/experts/52005",
     "phdInstitution": "Nanyang Technological University",
     "phdYear": 2020,
     "undergradInstitution": "Ho Chi Minh City University of Technology",
@@ -81474,10 +81500,11 @@
     "city": "Brisbane",
     "state": "Queensland",
     "linkedinUrl": "https://www.linkedin.com/in/thien-minh-nguyen-5aa15b7a",
-    "postdocInstitution": "Nanyang Technological University",
+    "postdocInstitution": "Nanyang Technological University; KTH Royal Institute of Technology",
     "scholarUrl": "https://scholar.google.com/citations?user=fDY335cAAAAJ",
     "portrait": "portraits/vp-3356-thien-minh-nguyen.webp",
-    "portraitSource": "https://about.uq.edu.au/sites/default/files/profiles/52005.jpg"
+    "portraitSource": "https://about.uq.edu.au/sites/default/files/profiles/52005.jpg",
+    "websiteUrl": "https://brytsknguyen.github.io/"
   },
   {
     "id": "vp-3357",
@@ -82645,7 +82672,7 @@
     "msInstitution": "Tokyo Institute of Technology",
     "undergradInstitution": "Hanoi University of Science and Technology",
     "postdocInstitution": "Deakin University",
-    "city": "University Park",
+    "city": "Malvern",
     "state": "Pennsylvania",
     "vietnameseNameInferred": "Lê Minh Thảo",
     "phdAdvisors": [
@@ -82654,7 +82681,8 @@
       "Vuong Le"
     ],
     "portrait": "portraits/vp-3408-thao-minh-le.webp",
-    "portraitSource": "https://greatvalley.psu.edu/sites/greatvalley/files/styles/person_headshot/public/2025-08/thaole.png?itok=RNEDb96A"
+    "portraitSource": "https://greatvalley.psu.edu/sites/greatvalley/files/styles/person_headshot/public/2025-08/thaole.png?itok=RNEDb96A",
+    "linkedinUrl": "https://www.linkedin.com/in/thaolmk54/"
   },
   {
     "id": "vp-3409",
@@ -113095,7 +113123,8 @@
       "Health Informatics"
     ],
     "profileUrl": "https://experts.deakin.edu.au/37836-phuoc-nguyen",
-    "phdInstitution": "University of Canberra"
+    "phdInstitution": "University of Canberra",
+    "undergradInstitution": "Ho Chi Minh City University of Education"
   },
   {
     "id": "vp-4915",
@@ -113170,7 +113199,12 @@
       "Svetha Venkatesh"
     ],
     "portrait": "portraits/vp-4917-dang-nguyen-deakin-university.webp",
-    "portraitSource": "https://nphdang.wordpress.com/wp-content/uploads/2014/02/dang-nguyen-e1511991101880.jpg"
+    "portraitSource": "https://nphdang.wordpress.com/wp-content/uploads/2014/02/dang-nguyen-e1511991101880.jpg",
+    "undergradInstitution": "University of Science, Vietnam National University Ho Chi Minh City",
+    "msInstitution": "University of Information Technology, Vietnam National University Ho Chi Minh City",
+    "phdYear": 2018,
+    "postdocInstitution": "Deakin University",
+    "scholarUrl": "https://scholar.google.com/citations?user=UtlivOcAAAAJ"
   },
   {
     "id": "vp-4918",
@@ -123285,7 +123319,7 @@
     "researchAreas": [
       "Pharmacy Practice"
     ],
-    "profileUrl": "https://www.roseman.edu/directory/?offset=2&profile_school=44",
+    "profileUrl": "https://www.roseman.edu/research-faculty/directory/quynh-nhu-doan-pharmd/",
     "portrait": "portraits/vp-5420-quynh-nhu-doan.webp",
     "portraitSource": "https://www.roseman.edu/app/uploads/2022/08/doan-quynh-nhu-e1661812462503-160x160.jpg"
   },
