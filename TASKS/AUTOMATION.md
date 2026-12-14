@@ -530,7 +530,12 @@ institution and no `phdAdvisors`, CS and STEM first, skipping ids checked recent
    source. Copy the adjacent `Directeur de thèse / Thesis advisor` labels and `Family, Given`
    values in order from the `marcrel:ths` fields for the quote. Enter each advisor as
    `Given Family`. The checker compares the record identifier, author and complete supervisor
-   list. Also check the dissertation or CV for co-supervisors missing from the catalog.
+   list. When the author has no IdRef, check the exact byline and the two catalog dates
+   against `phdYear`. This path requires three distinct name tokens. The NNT prefix
+   and the publication year can differ from the defense year. For a second check, use
+   the [Sudoc doctoral note](https://documentation.abes.fr/guide/html/regles/Catalogage/Regles_Theses_RecapDetail.pdf)
+   in field `328` of the UNIMARC record. Subfields `$e` and `$d` give the institution
+   and year of defense. Also check the dissertation or CV for additional supervisors.
    To replace a search URL or a broken reference for an already verified list, pass
    `--refresh-source --dry` with the current name and exact advisor list, then repeat without
    `--dry`. Only a successful live check can update the log. This mode leaves the roster alone.

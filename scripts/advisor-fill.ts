@@ -160,6 +160,7 @@ async function checkSource(
       responseUrl: res.url,
       xml: buf.toString('utf8'),
       graduate: entry.name,
+      year: entry.phdYear,
       quote,
       advisors,
     });
