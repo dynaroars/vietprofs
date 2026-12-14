@@ -29285,7 +29285,10 @@
     "vietnameseName": "Huỳnh David Nhân",
     "portrait": "portraits/vp-1024-nhan-huynh.webp",
     "portraitSource": "https://sites.google.com/sitesv-images-rt/APXyLQcHXaW_wa1H9iESFTCafa04PoUkUWM-tYeOmIdFpaeqjHflpNTJsa_bGwUT7Om7oKRZZPnEIduG67AQF9VZA95a2l3e6qcYZkuzAakipocV8Xy02QqZ_crFnwAkWFhv2jmHFi6GJiC7P4mExf2NGT3VBoguhSRWi_b_NwGwf3mM3OTt52amZrnZi3u4KPOfW7F07kD0Bp8TXUL-S6tS8xDz8Gmn4VsciCehZCsk_Vo=w1280",
-    "linkedinUrl": "https://www.linkedin.com/in/david-huynh-nhan-a533aa170/"
+    "linkedinUrl": "https://www.linkedin.com/in/david-huynh-nhan-a533aa170/",
+    "undergradInstitution": "Banking University of Ho Chi Minh City",
+    "undergradYear": 2016,
+    "msInstitution": "Swinburne University of Technology"
   },
   {
     "id": "vp-1025",
@@ -37320,7 +37323,9 @@
     "phdInstitution": "University of New South Wales",
     "undergradInstitution": "University of Queensland",
     "msInstitution": "University of Queensland",
-    "mdInstitution": "University of Medicine and Pharmacy at Ho Chi Minh City"
+    "mdInstitution": "University of Medicine and Pharmacy at Ho Chi Minh City",
+    "portrait": "portraits/vp-1354-hai-phung.webp",
+    "portraitSource": "https://experts.griffith.edu.au/7188-hai-phung/thumbnail"
   },
   {
     "id": "vp-1355",
@@ -38952,7 +38957,7 @@
     "id": "vp-1423",
     "name": "Van Thanh Dau",
     "vietnameseName": "Đậu Văn Thanh",
-    "profileUrl": "https://experts.griffith.edu.au/18881-van-thanh-dau",
+    "profileUrl": "https://experts.griffith.edu.au/9701-van-dau",
     "university": "Griffith University",
     "city": "Gold Coast",
     "state": "QLD",
@@ -38962,14 +38967,18 @@
     "track": "Tenure-line",
     "phdInstitution": "Ritsumeikan University",
     "phdYear": 2007,
-    "undergradInstitution": "Hanoi University of Science and Technology",
+    "undergradInstitution": "Ho Chi Minh City University of Technology",
     "undergradYear": 2002,
     "researchAreas": [
       "Microfluidics",
       "MEMS",
       "Sensors",
       "Fluid Dynamics"
-    ]
+    ],
+    "msInstitution": "Ritsumeikan University",
+    "postdocInstitution": "Ritsumeikan University",
+    "portrait": "portraits/vp-1423-van-thanh-dau.webp",
+    "portraitSource": "https://experts.griffith.edu.au/9701-van-dau/thumbnail"
   },
   {
     "id": "vp-1424",
@@ -41661,7 +41670,12 @@
     ],
     "directFields": [
       "name"
-    ]
+    ],
+    "undergradInstitution": "Hanoi Medical University",
+    "msInstitution": "Queensland University of Technology",
+    "phdInstitution": "Queensland University of Technology",
+    "portrait": "portraits/vp-1555-mai-tran.webp",
+    "portraitSource": "https://experts.griffith.edu.au/43433-mai-tran/thumbnail"
   },
   {
     "id": "vp-1556",
@@ -47160,7 +47174,7 @@
     "profileUrl": "https://experts.griffith.edu.au/9203-henry-nguyen",
     "scholarUrl": "https://scholar.google.com/citations?user=OdNOgl4AAAAJ",
     "university": "Griffith University",
-    "city": "Brisbane",
+    "city": "Gold Coast",
     "state": "Queensland",
     "country": "Australia",
     "department": "School of Information and Communication Technology",
@@ -47178,7 +47192,16 @@
     "phdYear": 2014,
     "undergradInstitution": "Ho Chi Minh City University of Technology",
     "undergradYear": 2005,
-    "msInstitution": "École polytechnique fédérale de Lausanne"
+    "msInstitution": "École polytechnique fédérale de Lausanne",
+    "honors": [
+      {
+        "name": "ARC DECRA Fellowship",
+        "year": 2020,
+        "category": "career_award",
+        "organization": "Australian Research Council",
+        "source": "https://experts.griffith.edu.au/9203-henry-nguyen"
+      }
+    ]
   },
   {
     "id": "vp-1804",
@@ -47212,7 +47235,7 @@
     "profileUrl": "https://experts.griffith.edu.au/33388-thanh-tam-nguyen",
     "scholarUrl": "https://scholar.google.com/citations?user=NeJMcjYAAAAJ",
     "university": "Griffith University",
-    "city": "Brisbane",
+    "city": "Gold Coast",
     "state": "Queensland",
     "country": "Australia",
     "department": "School of Information and Communication Technology",
@@ -47228,14 +47251,25 @@
     "phdYear": 2019,
     "portrait": "portraits/vp-1805-thanh-tam-nguyen.webp",
     "portraitSource": "https://experts.griffith.edu.au/33388-thanh-tam-nguyen/thumbnail",
-    "vietnameseNameInferred": "Nguyễn Thanh Tâm"
+    "vietnameseNameInferred": "Nguyễn Thanh Tâm",
+    "websiteUrl": "https://sites.google.com/view/tamdblp/",
+    "linkedinUrl": "https://www.linkedin.com/in/tamlhp/",
+    "honors": [
+      {
+        "name": "ARC DECRA Fellowship",
+        "year": 2026,
+        "category": "career_award",
+        "organization": "Australian Research Council",
+        "source": "https://experts.griffith.edu.au/33388-thanh-tam-nguyen/grants"
+      }
+    ]
   },
   {
     "id": "vp-1806",
     "name": "Lan Nguyen - Griffith University",
     "profileUrl": "https://experts.griffith.edu.au/10672-lan-nguyen",
     "university": "Griffith University",
-    "city": "Brisbane",
+    "city": "Gold Coast",
     "state": "Queensland",
     "country": "Australia",
     "department": "School of Applied Psychology",
@@ -47251,7 +47285,13 @@
     "phdYear": 2024,
     "portrait": "portraits/vp-1806-lan-nguyen-griffith-university.webp",
     "portraitSource": "https://experts.griffith.edu.au/10672-lan-nguyen/thumbnail",
-    "vietnameseNameInferred": "Nguyễn Lan"
+    "vietnameseNameInferred": "Nguyễn Lan",
+    "phdAdvisors": [
+      "Karen A Murphy",
+      "Amanda L Duffy",
+      "Glenda Andrews"
+    ],
+    "scholarUrl": "https://scholar.google.com/citations?user=ux3vcwsAAAAJ"
   },
   {
     "id": "vp-1807",
@@ -52880,7 +52920,7 @@
     "name": "Truc Le",
     "profileUrl": "https://experts.griffith.edu.au/11195-truc-le",
     "university": "Griffith University",
-    "city": "Gold Coast",
+    "city": "Brisbane",
     "state": "Queensland",
     "country": "Australia",
     "department": "Department of Tourism and Marketing",
@@ -52893,7 +52933,15 @@
     ],
     "phdInstitution": "Griffith University",
     "portrait": "portraits/vp-2071-truc-le.webp",
-    "portraitSource": "https://experts.griffith.edu.au/11195-truc-le/thumbnail"
+    "portraitSource": "https://experts.griffith.edu.au/11195-truc-le/thumbnail",
+    "phdAdvisors": [
+      "Charles Arcodia",
+      "Anna L Kralj",
+      "Margarida C Abreu Novais"
+    ],
+    "undergradInstitution": "Griffith University",
+    "scholarUrl": "https://scholar.google.com/citations?user=sk-JYe8AAAAJ",
+    "linkedinUrl": "https://www.linkedin.com/in/truc-hoang-le"
   },
   {
     "id": "vp-2072",
@@ -52938,7 +52986,7 @@
     "name": "Mai Nguyen - Griffith University",
     "profileUrl": "https://experts.griffith.edu.au/17418-mai-nguyen",
     "university": "Griffith University",
-    "city": "Gold Coast",
+    "city": "Brisbane",
     "state": "Queensland",
     "country": "Australia",
     "department": "Department of Tourism and Marketing",
@@ -52952,7 +53000,15 @@
     "portrait": "portraits/vp-2074-mai-nguyen-griffith-university.webp",
     "portraitSource": "https://experts.griffith.edu.au/17418-mai-nguyen/thumbnail",
     "phdInstitution": "Griffith University",
-    "undergradInstitution": "National Economics University"
+    "undergradInstitution": "National Economics University",
+    "phdAdvisors": [
+      "Marie-Louise Fry",
+      "Deborah Griffin",
+      "Denni Arli"
+    ],
+    "websiteUrl": "https://mainguyen.au/",
+    "scholarUrl": "https://scholar.google.com/citations?user=R-G2tX0AAAAJ",
+    "linkedinUrl": "https://www.linkedin.com/in/tuyetmainguyen"
   },
   {
     "id": "vp-2075",
@@ -66535,7 +66591,19 @@
     "undergradInstitution": "Ho Chi Minh City University of Technology",
     "undergradYear": 2002,
     "msInstitution": "The University of Queensland",
-    "postdocInstitution": "Baker Heart and Diabetes Institute"
+    "postdocInstitution": "Baker Heart and Diabetes Institute",
+    "websiteUrl": "https://hangta.group/",
+    "scholarUrl": "https://scholar.google.com/citations?user=FEqMQxIAAAAJ",
+    "linkedinUrl": "https://www.linkedin.com/in/hang-ta-b286ab6",
+    "honors": [
+      {
+        "name": "ARC Future Fellowship",
+        "year": 2024,
+        "category": "career_award",
+        "organization": "Australian Research Council",
+        "source": "https://news.griffith.edu.au/2024/08/01/griffith-awarded-more-than-third-of-future-fellowships/"
+      }
+    ]
   },
   {
     "id": "vp-2689",
@@ -67387,7 +67455,9 @@
     "phdInstitution": "RMIT University",
     "phdYear": 2017,
     "msInstitution": "University of Wollongong",
-    "postdocInstitution": "The University of Queensland"
+    "postdocInstitution": "The University of Queensland",
+    "scholarUrl": "https://scholar.google.com/citations?user=4DU0jQwAAAAJ",
+    "linkedinUrl": "https://www.linkedin.com/in/hai-thanh-luong-9424378a"
   },
   {
     "id": "vp-2727",
