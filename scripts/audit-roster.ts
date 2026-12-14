@@ -3,11 +3,16 @@
 import { execFileSync } from 'node:child_process';
 import { readFileSync } from 'node:fs';
 import { parseArgs } from 'node:util';
-import { compareCoverage, inSampleOrder } from './lib/audit-comparison.ts';
+import {
+  compareCoverage,
+  inSampleOrder,
+  missingAdvisorsWithWebsiteAndPhd,
+  paginatedProfile,
+} from './lib/audit-comparison.ts';
 import { active, schools, feederAudit } from './lib/discovery.ts';
 import { fieldOf, SECTORS, sectorOf, type Roster, type RosterEntry } from '../src/data.ts';
 import { identityKey, namesMatch, nameTokens } from '../src/identity.ts';
-import type { RelationshipDatabase } from '../src/relationships.ts';
+import type { AcademicRelationship, RelationshipDatabase } from '../src/relationships.ts';
 
 const ids = (rows: Roster) => rows.map((p) => p.id).sort();
 
@@ -152,6 +157,39 @@ export function yearCohort(
   };
 }
 
+// A recorded name can point to several IDs. Keep the alternatives together
+// until the dissertation and appointment sources identify one person.
+export function advisorLeads(
+  rows: Roster,
+  edges: Pick<AcademicRelationship, 'type' | 'sourceId' | 'targetId'>[],
+) {
+  const key = (name: string) => {
+    const tokens = nameTokens(name);
+    return tokens.length >= 2 ? tokens.sort().join(' ') : '';
+  };
+  const people = new Map<string, Set<string>>();
+  for (const person of rows) {
+    for (const name of [person.name, person.vietnameseName]) {
+      if (!name) continue;
+      const k = key(name);
+      if (!k) continue;
+      const matches = people.get(k) ?? new Set();
+      matches.add(person.id);
+      people.set(k, matches);
+    }
+  }
+  const linked = new Set(
+    edges.filter((e) => e.type === 'doctoral-advisor').map((e) => `${e.sourceId}/${e.targetId}`),
+  );
+  return rows.flatMap(({ id, phdAdvisors }) =>
+    (phdAdvisors ?? []).flatMap((advisor) => {
+      const candidates = [...(people.get(key(advisor)) ?? [])].filter((other) => other !== id);
+      if (!candidates.length || candidates.some((other) => linked.has(`${other}/${id}`))) return [];
+      return [{ student: id, advisor, candidates: candidates.sort() }];
+    }),
+  );
+}
+
 export function auditRoster(rows: Roster) {
   const fields = new Map<string, Roster>();
   for (const p of rows) {
@@ -177,9 +215,8 @@ export function auditRoster(rows: Roster) {
           (p) => active(p) && sectorOf(p) !== 'academia' && !p.phdInstitution && !p.mdInstitution,
         ),
       ),
-      missingAdvisorsWithWebsiteAndPhd: ids(
-        rows.filter((p) => p.websiteUrl && p.phdInstitution && p.phdYear && !p.phdAdvisors?.length),
-      ),
+      missingAdvisorsWithWebsiteAndPhd: ids(rows.filter(missingAdvisorsWithWebsiteAndPhd)),
+      paginatedProfile: ids(rows.filter(paginatedProfile)),
       sameProfileAndWebsite: ids(
         rows.filter(
           (p) =>
@@ -246,6 +283,7 @@ if (import.meta.main) {
         ...auditRoster(roster),
         relationships: {
           edges: relationships.length,
+          advisorLeads: advisorLeads(roster, relationships),
           people: roster.filter((p) => linked.has(p.id)).length,
         },
         portraits: {

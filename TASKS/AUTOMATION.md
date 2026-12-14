@@ -463,6 +463,15 @@ institution and no `phdAdvisors`, CS and STEM first, skipping ids checked recent
    can leave the catalog public. Use only the published metadata in that case. A combined
    advisor or committee chair label is ambiguous. Look for an explicit doctoral role in
    another source.
+   For UC Irvine Social Ecology, open the individual record linked from the
+   [PhD alumni table](https://grads.soceco.uci.edu/views/phd-alumni-table).
+   [Irvine’s doctoral committee rule](https://grad.uci.edu/uc-irvine-graduate-policies-and-procedures/standards-and-requirements-for-graduate-degree-programs/)
+   assigns primary dissertation guidance to the chair. Check the program and
+   dissertation against a second source. Copy the full passage from the graduate’s
+   name through the `Members` label, including program, year, title and `Faculty Chair(s)`.
+   The checker accepts one explicitly labeled `(Chair)` on the individual page.
+   If the role is missing or there are multiple names, verify the full list
+   through another source. Exclude other committee members.
    For UC [eScholarship](https://help.escholarship.org/support/solutions/articles/9000147730-escholarship-api/),
    use the public `https://escholarship.org/uc/item/<id>` permalink as `source`. The checker
    reads the matching item through the public API. Verify the author's identity, doctoral

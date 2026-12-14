@@ -63,6 +63,14 @@ try {
     // The caption describes the U.S. view, whose choropleth grid only renders with a U.S. location.
     { file: 'screenshot-interesting.png', path: '/?loc=US&view=insights' },
     {
+      // Connections view: verified mentorship lineages, coauthorship table, and shortest-path explorer.
+      file: 'screenshot-connections.png',
+      path: '/connections.html',
+      prepare: async (page) => {
+        await page.locator('#connections-table tbody tr').first().waitFor();
+      },
+    },
+    {
       // The caption describes the existing-record suggestion, so type a name already on the roster.
       file: 'screenshot-submit.png',
       path: '/submit.html',

@@ -104,6 +104,15 @@ export function inspectHtml(html: string, profileName?: string): ContentCheck {
     )
   )
     return { warning: 'Possible soft 404 in page text' };
+  // Profiles RNS can retain the person's name in an h2 above an empty
+  // profile panel. A title and a site footer alone cannot verify a role.
+  if (
+    profileName &&
+    /\bid=["']profilesMainRow["']/i.test(visible) &&
+    /\bitemtype=["']https?:\/\/schema\.org\/Person["']/i.test(visible) &&
+    /<div\b[^>]*\sclass=["']panelMain["'][^>]*>\s*<\/div\s*>/i.test(visible)
+  )
+    return { warning: 'Empty Profiles RNS panel. Check the current appointment manually.' };
   if (profileName && !mentionsName(text, profileName))
     return { warning: 'Full name not located together in page text. Check the profile manually.' };
   return {};
