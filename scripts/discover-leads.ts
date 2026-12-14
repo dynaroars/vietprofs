@@ -2,7 +2,7 @@
 // by mining multiple internal and external channels against the current roster:
 //
 //   node scripts/discover-leads.ts --mode=grants      # NSF Award Search & NIH RePORTER PIs/co-PIs
-//   node scripts/discover-leads.ts --mode=coauthors   # Crossref co-authors of rostered scholars
+//   node scripts/discover-leads.ts --mode=coauthors   # Crossref co-authors and a separate OpenAlex surname search
 //   node scripts/discover-leads.ts --mode=feeders     # OpenAlex authors who published at a Vietnamese university, now abroad
 //   node scripts/discover-leads.ts --mode=network     # OpenAlex co-authors of a rotating slice of the roster
 //   node scripts/discover-leads.ts --mode=pairs       # OpenAlex minor surname x Vietnamese given name, rotating
@@ -21,7 +21,7 @@ import { displayName, type RosterEntry } from '../src/data.ts';
 import { namesMatch, nameTokens } from '../src/identity.ts';
 import { inspectHtml } from './lib/link-content.ts';
 import { labPlacements } from './lib/lab-placements.ts';
-import { feederAudit, selectSeeds, peopleLinks } from './lib/discovery.ts';
+import { feederAudit, selectSeeds, peopleLinks, weeklySlice } from './lib/discovery.ts';
 import { stripDiacritics } from '../src/utils.ts';
 import { openAlexFetch, resolveOpenAlexApiKey } from './lib/utils.ts';
 import { hasVietnameseSurnameAndGivenName, isLikelyVietnameseName } from './name-screen.ts';
@@ -39,6 +39,8 @@ const { values: cli } = parseArgs({
 const mode = cli.mode;
 const limit = Number(cli.limit);
 const seedIds: Record<string, string[]> = {};
+const labPages: Record<string, string[]> = {};
+const authorSearches: string[] = [];
 const failedSeeds: { id: string; source: string; reason: string }[] = [];
 if (cli.after !== undefined && mode !== 'labs' && mode !== 'coauthors')
   throw new Error('--after requires --mode=labs or --mode=coauthors');
@@ -493,63 +495,69 @@ async function discoverFromCoauthors(
     }
   }
 
-  // If an OpenAlex API key is configured (via --api-key, OPENALEX_API_KEY, or ~/.config/cspicks/openalex-api.key),
-  // also query OpenAlex authors with works_count:>30 at non-Vietnam education/facility institutions.
-  if (openAlexApiKey) {
-    const oaSurnames = [
-      'Truong',
-      'Doan',
-      'Vuong',
-      'Phung',
-      'Nghiem',
-      'Duong',
-      'Huynh',
-      'Trinh',
-      'Luong',
-      'Kieu',
-      'Quach',
-      'Trieu',
-      'Ton-That',
-      'Hoang',
-      'Dinh',
-      'Dao',
-      'Ngo',
-      'Bui',
-      'Phan',
-      'Vo',
-      'Vu',
-      'Pham',
-      'Tran',
-      'Nguyen',
-    ];
-    for (const surname of oaSurnames.slice(0, Math.max(1, Math.floor(limit / 3)))) {
-      try {
-        const url = `https://api.openalex.org/authors?search=${encodeURIComponent(surname)}&filter=works_count:>30,last_known_institutions.type:education|facility,last_known_institutions.country_code:!vn&select=id,display_name,works_count,cited_by_count,last_known_institutions&per_page=100&api_key=${encodeURIComponent(openAlexApiKey)}`;
-        const { stdout } = await execFileAsync('curl', ['-s', '-m', '15', url]);
-        const data = JSON.parse(stdout);
-        for (const author of data.results ?? []) {
-          const fullName = (author.display_name ?? '').trim();
-          if (!isLikelyVietnameseName(fullName)) continue;
-          const inst = author.last_known_institutions?.[0]?.display_name ?? '';
-          const countryCode = author.last_known_institutions?.[0]?.country_code ?? '';
-          if (!inst || countryCode === 'VN') continue;
-          const key = author.id ?? `${nameTokens(fullName).join('-')}@${inst}`;
-          if (seen.has(key)) continue;
-          seen.add(key);
-          recordLead(leads, matchRoster, {
-            name: fullName,
-            institution: `${inst} (${countryCode})`,
-            channel: 'crossref-coauthor',
-            sourceUrl: author.id,
-            evidence: `OpenAlex author (${author.works_count} works, cited by ${author.cited_by_count}) at ${inst}`,
-          });
-        }
-      } catch {
-        // continue
+  return leads;
+}
+
+// These authors have matching surnames. No shared paper with a roster member is required.
+async function discoverBySurname(
+  matchRoster: Awaited<ReturnType<typeof loadRosterContext>>['matchRoster'],
+): Promise<Lead[]> {
+  const leads: Lead[] = [];
+  const seen = new Set<string>();
+  const oaSurnames = [
+    'Truong',
+    'Doan',
+    'Vuong',
+    'Phung',
+    'Nghiem',
+    'Duong',
+    'Huynh',
+    'Trinh',
+    'Luong',
+    'Kieu',
+    'Quach',
+    'Trieu',
+    'Ton-That',
+    'Hoang',
+    'Dinh',
+    'Dao',
+    'Ngo',
+    'Bui',
+    'Phan',
+    'Vo',
+    'Vu',
+    'Pham',
+    'Tran',
+    'Nguyen',
+  ];
+  for (const surname of weeklySlice(oaSurnames, Math.max(1, Math.floor(limit / 3)))) {
+    authorSearches.push(surname);
+    try {
+      const data = await openAlex(
+        `/authors?search=${encodeURIComponent(surname)}&filter=works_count:>30,last_known_institutions.type:education|facility,last_known_institutions.country_code:!vn&select=id,display_name,works_count,cited_by_count,last_known_institutions&per_page=100`,
+      );
+      if (!Array.isArray(data.results)) throw new Error('Missing author results');
+      for (const author of data.results) {
+        const fullName = (author.display_name ?? '').trim();
+        if (!isLikelyVietnameseName(fullName)) continue;
+        const inst = author.last_known_institutions?.[0]?.display_name ?? '';
+        const countryCode = author.last_known_institutions?.[0]?.country_code ?? '';
+        if (!inst || countryCode === 'VN') continue;
+        const key = author.id ?? `${nameTokens(fullName).join('-')}@${inst}`;
+        if (seen.has(key)) continue;
+        seen.add(key);
+        recordLead(leads, matchRoster, {
+          name: fullName,
+          institution: `${inst} (${countryCode})`,
+          channel: 'openalex-author',
+          sourceUrl: author.id,
+          evidence: `OpenAlex author (${author.works_count} works, cited by ${author.cited_by_count}) at ${inst}`,
+        });
       }
+    } catch {
+      failedSeeds.push({ id: surname, source: 'OpenAlex', reason: 'Author search failed' });
     }
   }
-
   return leads;
 }
 
@@ -595,6 +603,7 @@ async function discoverFromLabs(
           failedSeeds.push({ id: seed.id, source: u, reason });
           continue;
         }
+        (labPages[seed.id] ??= []).push(finalUrl);
         if (u === baseUrl) urlsToTry.push(...peopleLinks(stdout, finalUrl).slice(0, 3));
         for (const { name, title, snippet } of labPlacements(stdout)) {
           if (namesMatch(nameTokens(name), nameTokens(seed.name))) continue;
@@ -884,6 +893,11 @@ if (mode === 'all' || mode === 'coauthors') {
   const coauthorLeads = await discoverFromCoauthors(roster, matchRoster);
   console.error(`  Found ${coauthorLeads.length} leads from Crossref co-authors.`);
   allLeads.push(...coauthorLeads);
+  if (openAlexApiKey) {
+    const authors = await discoverBySurname(matchRoster);
+    console.error(`  Found ${authors.length} leads from OpenAlex surname searches.`);
+    allLeads.push(...authors);
+  }
 }
 
 if (mode === 'all' || mode === 'labs') {
@@ -949,6 +963,8 @@ const report = {
   feederGaps,
   possibleVariants: gaps?.possibleVariants,
   seedIds,
+  authorSearches,
+  labPages,
   failedSeeds,
   nameMatches,
 };

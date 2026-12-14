@@ -3,6 +3,8 @@ import { stripHtml } from './utils.ts';
 
 const labStopWords = new Set([
   'University',
+  'City',
+  'Province',
   'Professor',
   'Assistant',
   'Associate',
