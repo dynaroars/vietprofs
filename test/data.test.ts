@@ -71,6 +71,21 @@ test('public relationship database is valid and connects roster IDs only', () =>
   assert.ok(relationships.relationships.length > 0);
 });
 
+test('relationship validation locates invalid sources even alongside valid HTTPS URLs', () => {
+  const check = (sources: unknown) =>
+    validateRelationshipDatabase(
+      { ...relationships, relationships: [{ ...relationships.relationships[0], sources }] },
+      roster,
+    );
+  const url = 'https://example.edu/dissertation';
+  assert.deepEqual(check([url, 'http://example.edu/lab', null]), [
+    'relationship 1 source 2 must be an HTTPS URL',
+    'relationship 1 source 3 must be an HTTPS URL',
+  ]);
+  assert.deepEqual(check([]), ['relationship 1 sources must contain at least one HTTPS URL']);
+  assert.deepEqual(check([url, url]), ['relationship 1 sources must not contain duplicates']);
+});
+
 test('relationship database validates normalized roster-internal edges', () => {
   const sourceId = roster[0].id;
   const targetId = roster[1].id;
