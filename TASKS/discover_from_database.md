@@ -17,7 +17,7 @@ Empirical testing across all discovery channels shows a clear hierarchy of effec
 | **2. OpenAlex High-Citation & Co-Author Graph Sweep** | `npm run discover-leads -- --mode=coauthors --limit=60` | **~50–65%** (with `works_count:>30`) | International faculty (Canada, UK, France, Netherlands, Switzerland, Nordics, Australia, Singapore) and senior national-lab/institute scientists (CNRS, Inserm, CEA, A\*STAR). |
 | **2b. OpenAlex Vietnamese-Feeder Sweep** | `npm run discover-leads -- --mode=feeders` | **~40%** of sampled leads (2026-11-14) | Faculty abroad who first published at a Vietnamese university (FTU, NEU, UEH, HUST, VNU, medical schools, ...): mid-career and senior social scientists, business-school and Australian faculty with too few works or no NIH/NSF grants for channels 1–2 (Chi Ta, Vinh Thai, Tuan Trong Luu). |
 | **2c. OpenAlex Co-Author Network Sweep** | `npm run discover-leads -- --mode=network --limit=60` | **~33%** of sampled leads (2026-11-14) | Unlisted co-authors (last four years) of a day-rotating `--limit`-member slice of the roster; reaches nursing, psychology, and business faculty (Van Ta Park, UCSF). |
-| **3. Feeder-vs-Faculty Institutional Gap Sweep** | `npm run discover-leads -- --mode=gaps` + `./scripts/faculty-discovery-queries.ts` | **High** | Major universities where `public/data.json` records 5–40 alumni degrees/postdocs (`phdInstitution`, `postdocInstitution`) but only 0–2 current faculty (e.g., CMU, Princeton, MIT, Caltech, UTMB). |
+| **3. Feeder-vs-Faculty Institutional Gap Sweep** | `npm run discover-leads -- --mode=gaps` + `./scripts/faculty-discovery-queries.ts` | **High** | Major universities where `public/data.json` records at least five distinct people trained there across all five institution fields and at most two active roster entries. |
 | **4. Expanded Surname & Given-Name Lexicon** | `./scripts/faculty-discovery-queries.ts --given-names` | **High** | Catching the ~7% of Vietnamese scholars whose surnames (`Hoang`, `Dinh`, `Doan`, `Phung`, `Vuong`, `Luong`, `Kieu`) or married/hyphenated names were missed by the original surname list. |
 | **5. Lab Website & Alumni Placement Sweep** | `npm run discover-leads -- --mode=labs --limit=30` | **~5% per page** (high value for junior hires) | Brand-new Assistant Professors (hired within the last 1–2 years) listed on their PhD/postdoc advisor's `/people` or `/alumni` page before they appear in grant or citation databases. |
 
@@ -30,7 +30,7 @@ Empirical testing across all discovery channels shows a clear hierarchy of effec
 Run `npm run discover-leads` across one or more channels. The script automatically reads the OpenAlex API key from `--api-key=<key>`, `OPENALEX_API_KEY`, `~/.config/cspicks/openalex-api.key`, or `~/.config/vietprofs/openalex-api.key`, and writes structured output to `maintenance/discovery-leads.json` (gitignored):
 
 ```bash
-# Run all 5 channels at once:
+# Run all channels at once:
 npm run discover-leads -- --mode=all --limit=50
 
 # Or target a specific high-yield channel:
@@ -42,6 +42,8 @@ npm run discover-leads -- --mode=pairs --limit=40   # minor surnames (Tong, Ta, 
 npm run discover-leads -- --mode=labs --limit=30
 npm run discover-leads -- --mode=gaps
 ```
+
+For `labs` and the Crossref part of `coauthors`, include the last ID in the report's `seedIds.labs` or `seedIds.crossref` in the Issue coverage section. Pass it to the next run of that channel (for example, `--after=vp-0123`). This works even if that ID was retired. Without a cursor the selection changes weekly. Both slices are capped at 30 seeds. Review `failedSeeds` before treating a run as exhausted. Lab discovery follows up to three linked directory pages per seed, favoring alumni. Check campus aliases before treating a feeder gap as meaningful.
 
 ### Step 2: Filter & Triage Leads Before Web Research
 
@@ -63,7 +65,7 @@ npm run discover-leads -- --mode=gaps
    - Leads from Korean, Japanese, and Taiwanese labs in `network` output are usually current
      students of a rostered member's collaborator; spend research time on them last.
 3. **Feeder-Gap Universities (`feederGaps`):**
-   - Pick top universities from `feederGaps` in `maintenance/discovery-leads.json` (where `degreeOrPostdocCount >= 6` and `currentFacultyCount <= 2`) and generate targeted queries using the expanded 29-surname + 48-given-name lists:
+   - Pick top universities from `feederGaps` in `maintenance/discovery-leads.json` (where `trainedCount >= 5` and `currentFacultyCount <= 2`) and generate targeted queries using the expanded 29-surname + 48-given-name lists:
      ```bash
      ./scripts/faculty-discovery-queries.ts --university "Carnegie Mellon University" --field "Business" --domain cmu.edu --given-names
      ```

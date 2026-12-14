@@ -19,7 +19,7 @@ import { readFile, writeFile } from 'node:fs/promises';
 import { parseArgs, promisify } from 'node:util';
 import { displayName, type RosterEntry } from '../src/data.ts';
 import { namesMatch, nameTokens } from '../src/identity.ts';
-import { isVietnameseInstitution } from '../src/alma-mater.ts';
+import { feederAudit, selectSeeds, peopleLinks } from './lib/discovery.ts';
 import { stripDiacritics } from '../src/utils.ts';
 import { openAlexFetch, resolveOpenAlexApiKey } from './lib/utils.ts';
 import { hasVietnameseSurnameAndGivenName, isLikelyVietnameseName } from './name-screen.ts';
@@ -30,11 +30,16 @@ const { values: cli } = parseArgs({
   options: {
     mode: { type: 'string', default: 'all' },
     limit: { type: 'string', default: '40' },
+    after: { type: 'string' },
     'api-key': { type: 'string' },
   },
 });
 const mode = cli.mode;
 const limit = Number(cli.limit);
+const seedIds: Record<string, string[]> = {};
+const failedSeeds: { id: string; source: string }[] = [];
+if (cli.after !== undefined && mode !== 'labs' && mode !== 'coauthors')
+  throw new Error('--after requires --mode=labs or --mode=coauthors');
 const openAlexApiKey = resolveOpenAlexApiKey(cli['api-key']);
 
 type Lead = {
@@ -405,18 +410,20 @@ async function discoverFromCoauthors(
   const leads: Lead[] = [];
   const seen = new Set<string>();
   // Pick a sample of rostered scholars and query Crossref for their recent works (2023-2026) with affiliation metadata
-  const sample = roster.slice(0, Math.min(limit, 30));
+  const sample = selectSeeds(roster, limit, cli.after);
+  seedIds.crossref = sample.map((p) => p.id);
   for (const member of sample) {
     const cleanName = member.name.split(' - ')[0].trim();
     try {
       const { stdout } = await execFileAsync('curl', [
-        '-s',
+        '-fsS',
         '-m',
         '15',
         `https://api.crossref.org/works?query.author=${encodeURIComponent(cleanName)}&filter=from-pub-date:2023-01-01&rows=8&mailto=vietprofs@roars.dev`,
       ]);
       const data = JSON.parse(stdout);
-      for (const item of data.message?.items ?? []) {
+      if (!Array.isArray(data.message?.items)) throw new Error('Invalid Crossref response');
+      for (const item of data.message.items) {
         const authors: any[] = item.author ?? [];
         // Verify this paper likely belongs to our roster member (one author matches cleanName)
         const hasMember = authors.some((a) =>
@@ -463,7 +470,7 @@ async function discoverFromCoauthors(
         }
       }
     } catch {
-      // continue
+      failedSeeds.push({ id: member.id, source: 'Crossref' });
     }
   }
 
@@ -537,15 +544,20 @@ async function discoverFromLabs(
   const leads: Lead[] = [];
   const seen = new Set<string>();
   const netDisc = JSON.parse(await readFile('maintenance/network-discovery.json', 'utf8'));
-  const doneSeeds = new Set<string>(netDisc.sources.map((s: any) => s.seedMember));
-  const candidates = roster
-    .filter(
+  const doneSeeds = new Set<string>(
+    netDisc.sources.map((s: { seedMember: string }) => s.seedMember),
+  );
+  const candidates = selectSeeds(
+    roster.filter(
       (p) =>
         p.websiteUrl &&
         !doneSeeds.has(p.name) &&
         /github\.io|lab|group|people|team|sites\.google/i.test(p.websiteUrl),
-    )
-    .slice(0, Math.min(limit, 30));
+    ),
+    limit,
+    cli.after,
+  );
+  seedIds.labs = candidates.map((p) => p.id);
 
   const nameRegex =
     /\b([A-Z][a-z]+(?:-[A-Z][a-z]+)?(?:\s+[A-Z]\.?)?(?:\s+[A-Z][a-z]+(?:-[A-Z][a-z]+)?){1,2})\b/g;
@@ -601,26 +613,37 @@ async function discoverFromLabs(
   for (const seed of candidates) {
     const baseUrl = seed.websiteUrl as string;
     const urlsToTry = [baseUrl];
-    if (!/\/(people|team|alumni|members|group)/i.test(baseUrl)) {
-      const cleanBase = baseUrl.replace(/\/$/, '');
-      urlsToTry.push(`${cleanBase}/people`, `${cleanBase}/team`, `${cleanBase}/alumni`);
-    }
-    for (const u of urlsToTry.slice(0, 2)) {
+    // Follow at most three actual directory links from the landing page, one hop only.
+    for (const u of urlsToTry) {
       try {
-        const { stdout } = await execFileAsync('curl', ['-sL', '-m', '10', u], {
-          maxBuffer: 4 * 1024 * 1024,
-        });
-        if (!stdout || stdout.length < 200 || /404 Not Found/i.test(stdout.slice(0, 400))) continue;
+        const { stdout: response } = await execFileAsync(
+          'curl',
+          ['-fsSL', '--proto', '=http,https', '-m', '10', '-w', '\n%{url_effective}', u],
+          { maxBuffer: 4 * 1024 * 1024 },
+        );
+        const boundary = response.lastIndexOf('\n');
+        const stdout = response.slice(0, boundary);
+        const finalUrl = response.slice(boundary + 1);
+        if (!stdout || /404 Not Found|<title>Just a moment/i.test(stdout.slice(0, 400))) {
+          failedSeeds.push({ id: seed.id, source: u });
+          continue;
+        }
+        if (u === baseUrl) urlsToTry.push(...peopleLinks(stdout, finalUrl).slice(0, 3));
         const text = stdout
           .replace(/<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>/gi, ' ')
           .replace(/<[^>]+>/g, ' | ')
           .replace(/\s+/g, ' ');
         // Look for occurrences of "Assistant Professor", "Associate Professor", "Professor", "Lecturer", "Staff Scientist"
         for (const match of text.matchAll(
-          /.{0,100}\b(Assistant Professor|Associate Professor|Staff Scientist|Senior Lecturer|Lecturer)\b.{0,100}/gi,
+          /.{0,100}\b(Assistant Professor|Associate Professor|Staff Scientist|Senior Lecturer|Lecturer|Professor)\b.{0,100}/gi,
         )) {
           const snippet = match[0];
-          for (const nm of snippet.matchAll(nameRegex)) {
+          // Keep adjacent titles out of the capitalized name candidate.
+          const names = snippet.replace(
+            /\b(?:Assistant Professor|Associate Professor|Staff Scientist|Senior Lecturer|Lecturer|Professor)\b/gi,
+            '|',
+          );
+          for (const nm of names.matchAll(nameRegex)) {
             const rawName = nm[1].trim();
             if (rawName.split(/\s+/).some((w) => labStopWords.has(w.replace(/\./g, '')))) continue;
             if (!isLikelyVietnameseName(rawName)) continue;
@@ -634,14 +657,14 @@ async function discoverFromLabs(
                 name: rawName,
                 title: match[1],
                 channel: 'lab-alumni-network',
-                sourceUrl: u,
+                sourceUrl: finalUrl,
                 evidence: `Found on ${seed.id} (${seed.name}) site ${u}: "${snippet.trim()}"`,
               });
             }
           }
         }
       } catch {
-        // ignore fetch error
+        failedSeeds.push({ id: seed.id, source: u });
       }
     }
   }
@@ -893,53 +916,6 @@ async function discoverFromPairs(
   return [...leads.values()].sort((a, b) => b.works - a.works).map(({ works, ...lead }) => lead);
 }
 
-async function analyzeGaps(roster: RosterEntry[]) {
-  const norm = (s: string) =>
-    s
-      .toLowerCase()
-      .replace(/^the\s+/, '')
-      .replace(/\s+at\s+/g, ' ')
-      .replace(/,/g, '')
-      .trim();
-
-  const currentByNorm = new Map<string, number>();
-  for (const p of roster) {
-    const k = norm(p.university);
-    currentByNorm.set(k, (currentByNorm.get(k) ?? 0) + 1);
-  }
-
-  const degByNorm = new Map<string, number>();
-  const origName = new Map<string, string>();
-
-  for (const p of roster) {
-    for (const f of [
-      'phdInstitution',
-      'msInstitution',
-      'undergradInstitution',
-      'mdInstitution',
-      'postdocInstitution',
-    ] as const) {
-      const val = p[f];
-      if (val && !isVietnameseInstitution(val)) {
-        const k = norm(val);
-        degByNorm.set(k, (degByNorm.get(k) ?? 0) + 1);
-        if (!origName.has(k)) origName.set(k, val);
-      }
-    }
-  }
-
-  const feederGaps = [...degByNorm.entries()]
-    .map(([k, trainedCount]) => ({
-      institution: origName.get(k) ?? k,
-      trainedCount,
-      currentFacultyCount: currentByNorm.get(k) ?? 0,
-    }))
-    .filter((x) => x.trainedCount >= 5 && x.currentFacultyCount <= 2)
-    .sort((a, b) => b.trainedCount - a.trainedCount);
-
-  return { feederGaps };
-}
-
 const { roster, matchRoster } = await loadRosterContext();
 const allLeads: Lead[] = [];
 
@@ -1003,7 +979,14 @@ if (mode === 'all' || mode === 'pairs') {
   }
 }
 
-const gaps = mode === 'all' || mode === 'gaps' ? await analyzeGaps(roster) : { feederGaps: [] };
+const feederGaps =
+  mode === 'all' || mode === 'gaps'
+    ? feederAudit(roster).targets.map(({ institution, people, active }) => ({
+        institution,
+        trainedCount: people,
+        currentFacultyCount: active,
+      }))
+    : [];
 
 const report = {
   generatedAt: new Date().toISOString(),
@@ -1014,11 +997,13 @@ const report = {
       return acc;
     }, {}),
     promotionsOrMoves: allLeads.filter((l) => l.promotionOrMoveHint).length,
-    feederGapsCount: gaps.feederGaps.length,
+    feederGapsCount: feederGaps.length,
   },
   promotionsOrMoves: allLeads.filter((l) => l.promotionOrMoveHint),
   newCandidateLeads: allLeads.filter((l) => !l.promotionOrMoveHint),
-  feederGaps: gaps.feederGaps.slice(0, 35),
+  feederGaps,
+  seedIds,
+  failedSeeds,
 };
 
 await writeFile('maintenance/discovery-leads.json', `${JSON.stringify(report, null, 2)}\n`);

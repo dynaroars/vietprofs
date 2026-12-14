@@ -4,19 +4,11 @@ import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import { parseArgs } from 'node:util';
-import { isVietnameseInstitution } from '../src/alma-mater.ts';
+import { active, schools, feederAudit } from './lib/discovery.ts';
 import { fieldOf, SECTORS, sectorOf, type Roster, type RosterEntry } from '../src/data.ts';
 import { identityKey } from '../src/identity.ts';
 import type { RelationshipDatabase } from '../src/relationships.ts';
 
-const schools = [
-  'undergradInstitution',
-  'msInstitution',
-  'phdInstitution',
-  'mdInstitution',
-  'postdocInstitution',
-] as const;
-const active = (p: RosterEntry) => p.track !== 'Emeritus' && p.track !== 'Deceased';
 const ids = (rows: Roster) => rows.map((p) => p.id).sort();
 
 function coverage(rows: Roster) {
@@ -46,56 +38,6 @@ function coverage(rows: Roster) {
     phdWithAdvisors: count((p) => p.phdInstitution && p.phdAdvisors?.length),
     undergradYear: count((p) => p.undergradYear),
     undergradWithYear: count((p) => p.undergradInstitution && p.undergradYear),
-  };
-}
-
-// Compare with discover-leads --mode=gaps using its normalization and thresholds.
-// People with several degrees at one school count once. Keep the original counts for comparison.
-export function feederAudit(rows: Roster) {
-  const key = (s: string) =>
-    s
-      .toLowerCase()
-      .replace(/^the\s+/, '')
-      .replace(/\s+at\s+/g, ' ')
-      .replace(/,/g, '')
-      .trim();
-  const groups = new Map<
-    string,
-    { institution: string; mentions: number; people: number; employed: number; active: number }
-  >();
-  function group(name: string) {
-    const k = key(name);
-    let g = groups.get(k);
-    if (!g) {
-      g = { institution: name, mentions: 0, people: 0, employed: 0, active: 0 };
-      groups.set(k, g);
-    }
-    return g;
-  }
-  for (const p of rows) {
-    const employer = group(p.university);
-    employer.employed++;
-    if (active(p)) employer.active++;
-    const seen = new Set<ReturnType<typeof group>>();
-    for (const k of schools) {
-      const s = p[k];
-      if (!s || isVietnameseInstitution(s)) continue;
-      const g = group(s);
-      g.mentions++;
-      if (!seen.has(g)) g.people++;
-      seen.add(g);
-    }
-  }
-  const all = [...groups.values()];
-  const original = all.filter((g) => g.mentions >= 5 && g.employed <= 2);
-  const targets = all
-    .filter((g) => g.people >= 5 && g.active <= 2)
-    .sort((a, b) => b.people - a.people || a.institution.localeCompare(b.institution));
-  return {
-    originalCount: original.length,
-    belowFivePeople: original.filter((g) => g.people < 5).length,
-    addedByActiveFilter: targets.filter((g) => g.employed > 2).length,
-    targets,
   };
 }
 

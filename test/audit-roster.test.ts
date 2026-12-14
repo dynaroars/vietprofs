@@ -1,7 +1,8 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import type { RosterEntry } from '../src/data.ts';
-import { auditRoster, feederAudit, yearCohort } from '../scripts/audit-roster.ts';
+import { feederAudit } from '../scripts/lib/discovery.ts';
+import { auditRoster, yearCohort } from '../scripts/audit-roster.ts';
 
 function row(id: string, fields: Partial<RosterEntry> = {}): RosterEntry {
   return {

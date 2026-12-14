@@ -15,6 +15,7 @@ import { resolve } from 'node:path';
 import { parseArgs } from 'node:util';
 import { displayName, type RosterEntry } from '../src/data.ts';
 import { stripDiacritics } from '../src/utils.ts';
+import { peopleLinks } from './lib/discovery.ts';
 import { runPool, stripHtml } from './lib/utils.ts';
 
 const { values: cli } = parseArgs({
@@ -47,9 +48,6 @@ const STUDENT_WORDS =
   /\b(ph\.?d|doctoral|students?|alumni|alumnus|graduated|graduates?|advisees?|mentees?|now (an? |at )|currently|postdoc|thesis|dissertation)\b/i;
 // Publication author lists ("A, B, C, D, Tam Vu") name coauthors, not students.
 const looksLikeAuthorList = (context: string) => (context.match(/,/g) ?? []).length >= 5;
-const LINK_WORDS =
-  /\b(people|members?|team|students?|alumni|group|lab|former|graduates?|advisees?|mentees?|thanh vien)\b/i;
-
 // Name forms to look for: "Anh Nguyen", "Nguyen Anh", and the name without middle initials.
 const nameForms = roster.map((person) => {
   const base = fold(displayName(person.name).replace(/\(.*?\)/g, ' '))
@@ -85,19 +83,6 @@ async function fetchText(url: string): Promise<{ html: string; text: string } | 
   } catch {
     return undefined;
   }
-}
-
-function peopleLinks(html: string, base: string): string[] {
-  const links = new Set<string>();
-  for (const m of html.matchAll(/<a\b[^>]*href=["']([^"'#]+)["'][^>]*>([\s\S]*?)<\/a>/gi)) {
-    const label = m[2].replace(/<[^>]+>/g, ' ');
-    if (!LINK_WORDS.test(label) && !LINK_WORDS.test(m[1])) continue;
-    try {
-      const url = new URL(m[1], base);
-      if (url.host === new URL(base).host && /^https?:$/.test(url.protocol)) links.add(url.href);
-    } catch {}
-  }
-  return [...links].slice(0, 6);
 }
 
 async function scan(advisor: RosterEntry) {

@@ -218,14 +218,14 @@ Supported `--mode` channels (`all`, `grants`, `coauthors`, `labs`, `logs`, `gaps
   scholars, extracts co-authors matching the Vietnamese surname + given-name lexicon whose published
   affiliations name universities or public/nonprofit research institutes outside Vietnam, and
   deduplicates against the roster.
-- `labs`: Crawls stored lab/group/personal `websiteUrl` entries (including `/people`, `/team`,
-  `/members`, `/alumni` subpages) not yet recorded in `maintenance/network-discovery.json` for
+- `labs`: Checks stored lab/group/personal `websiteUrl` entries not yet recorded in
+  `maintenance/network-discovery.json` and up to three linked directory pages for
   faculty placement announcements and academic collaborators.
 - `logs`: Extracts out-of-roster Vietnamese-named dissertation advisors, advisees, and co-authors
   noted during `maintenance/relationship-research.json` batches and verifies whether they have since
   been added to `public/data.json`.
 - `gaps`: Computes feeder-vs-faculty institutional coverage gaps by comparing normalized counts of
-  non-Vietnam degree and postdoc institutions (`phdInstitution`, `msInstitution`,
+  distinct people per non-Vietnam degree and postdoc institution (`phdInstitution`, `msInstitution`,
   `undergradInstitution`, `mdInstitution`, `postdocInstitution`) against active faculty counts in
   `public/data.json`.
 
@@ -533,8 +533,8 @@ Entries from an external dataset or lead list are **leads only**: the source doe
    - Exclude ineligible roles:
      - Postdoctoral fellows, research assistants, and graduate students.
      - Purely clinical medical staff, hospital residents, and fellows without a qualifying university academic faculty appointment.
-     - Corporate/industry scientists and commercial R&D staff (e.g. pharmaceutical or software companies).
-     - Funding agency program officers without active research appointments.
+     - Corporate staff without a qualifying research role. Apply the Industry Research criteria above to corporate scientists.
+     - Funding agency staff outside the eligible scientific program and research roles. Apply the Government & Defense criteria above.
 
 4. **Cultural & Disambiguation Checks:**
    - Exclude candidates matching substring/surname filters who are not of Vietnamese heritage:
@@ -615,7 +615,7 @@ Each entry should use the following conventions:
 - `track` must be one of:
   - University and research-institute entries: `Tenure-line`, `Teaching`, `Research`, `Clinical`, `Admin and Staff`, `Emeritus`, or `Deceased`.
   - Defense/government, corporate, and policy entries: `Government & Defense`, `Industry Research`, `Policy & Think Tank`, or `Research`.
-- `institutionType`, when present, must be `University`, `Public research institute`, `Independent nonprofit research institute`, `Corporate research lab`, `Policy & international organization`, or `Think tank`. Omit it for ordinary university records; it is required for non-university institutes, corporate research labs, policy organizations, and think tanks. Non-university entries in `public/data.json` must use the `Research` track.
+- `institutionType`, when present, must be `University`, `Public research institute`, `Independent nonprofit research institute`, `Corporate research lab`, `Policy & international organization`, or `Think tank`. Omit it for ordinary university records; it is required for non-university institutes, corporate research labs, policy organizations, and think tanks. Use the matching track from the inclusion standard above for each non-university employer.
 - `profileUrl` must be a current, working academic or official institutional profile and must not be a Google Scholar URL. Store Scholar separately in `scholarUrl` (must be a canonical citations profile URL `https://scholar.google.com/citations?user=...`, never a search query). Store one maintained personal or lab homepage in `websiteUrl` (there is no separate lab field; prefer the personal page when both exist); store a verified LinkedIn profile in `linkedinUrl` (must be a direct personal profile URL `https://linkedin.com/in/...` or `https://www.linkedin.com/in/...`, never search or company pages). Verify Scholar and LinkedIn matches strictly: confirm name, institution, and publication/field overlap before attaching them — never guess from name alone. Prefer LinkedIn profiles directly linked from the faculty member's institutional bio or homepage.
 - Evidence for a non-university entry (owner rule 2026-11-17). An individual profile page is
   preferred, but an official team, group, or member-list page on the current employer's site is
@@ -938,6 +938,8 @@ order:
    batch.
 ## Education-field consistency sweep
 
+Run `npm run --silent audit-roster` for read-only coverage and review lists. See [the December audit](ROSTER_AUDIT.md) for the sample, the optional Git import check and source-specific follow-up strategies.
+
 This is a separate, cheaper technique from the periodic full-roster refresh above. It targets
 records already in `public/data.json` whose education fields are structurally incomplete, using
 each person's already-stored `profileUrl` instead of a new discovery search. Because the source is
@@ -948,10 +950,7 @@ page in fact states the missing fact.
 Two gap patterns are easy to find with a plain scan of the roster file, with very different yield:
 
 - **A degree year without its paired institution** (`phdYear` present but `phdInstitution` absent,
-  and likewise for `undergradYear`/`undergradInstitution`). This is
-  close to always resolvable: whatever page supplied the year almost always names the institution
-  next to it, so the original entry was very likely an incomplete transcription rather than a gap
-  in the source.
+  and likewise for `undergradYear`/`undergradInstitution`). Check the degree type and completion year independently. An orphan year can come from an appointment, grant, publication or medical degree. Even when a school is present, verify the year belongs to that degree.
 - **A record with no education field populated at all.** This resolves at a much lower rate.
   Directory-style listings for adjunct, lecturer, and teaching-track staff frequently omit degree
   history entirely — refetching the same terse page a second time will not produce new information.
