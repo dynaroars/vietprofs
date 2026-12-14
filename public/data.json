@@ -650,11 +650,12 @@
     ],
     "portrait": "portraits/019-truong-nghiem-university-of-central-florida.webp",
     "portraitSource": "https://www.cecs.ucf.edu/web/wp-content/uploads/2024/08/Truong-Ngheim-cropped-1x1_8.jpg",
-    "msInstitution": "University of Pennsylvania",
     "websiteUrl": "https://nxtlab.org/",
     "phdAdvisors": [
       "George J. Pappas"
-    ]
+    ],
+    "undergradInstitution": "Hanoi University of Science and Technology",
+    "undergradYear": 2003
   },
   {
     "id": "vp-0020",
@@ -3837,7 +3838,7 @@
     "phdInstitution": "University of Connecticut",
     "postdocInstitution": "Lawrence Livermore National Laboratory and Lawrence Berkeley National Laboratory (The Molecular Foundry)",
     "country": "United States",
-    "undergradInstitution": "HoChiMinh City University of Technology",
+    "undergradInstitution": "Ho Chi Minh City University of Technology",
     "portrait": "portraits/097-ngoc-bui-university-of-oklahoma-university-of-oklahoma.webp",
     "portraitSource": "https://www.ou.edu/content/coe/cees/people/faculty/ngoc-bui/_jcr_content/content/section_1925581255_c/par/image.img.jpg/1750939936130.jpg",
     "msInstitution": "Chonnam National University",
@@ -4458,8 +4459,7 @@
       }
     ],
     "portrait": "portraits/115-hoang-pham-rutgers-university-rutgers-university.webp",
-    "portraitSource": "https://ise.rutgers.edu/sites/default/files/styles/3x4_one_third_full_500_2x/public/2023-07/hoang_pham.jpg?h=63a55707&itok=ExoB8l_c",
-    "msInstitution": "Rutgers University–New Brunswick"
+    "portraitSource": "https://ise.rutgers.edu/sites/default/files/styles/3x4_one_third_full_500_2x/public/2023-07/hoang_pham.jpg?h=63a55707&itok=ExoB8l_c"
   },
   {
     "id": "vp-0116",
@@ -5593,10 +5593,9 @@
     "phdYear": 2012,
     "phdInstitution": "University of Rhode Island",
     "country": "United States",
-    "undergradInstitution": "International University of Japan",
+    "undergradInstitution": "Vietnam Maritime University; Hanoi University of Civil Engineering",
     "portrait": "portraits/147-liem-nguyen-westfield-state-university.webp",
-    "portraitSource": "https://www.westfield.ma.edu/sites/default/files/styles/mobile_square/public/2024-08/Liem%20Nguyen_Department%20Chair.jpg",
-    "msInstitution": "International University of Japan"
+    "portraitSource": "https://www.westfield.ma.edu/sites/default/files/styles/mobile_square/public/2024-08/Liem%20Nguyen_Department%20Chair.jpg"
   },
   {
     "id": "vp-0147",
@@ -6216,7 +6215,7 @@
     "country": "United States",
     "portrait": "portraits/169-thien-dong-pennsylvania-state-university.webp",
     "portraitSource": "https://greatvalley.psu.edu/sites/greatvalley/files/styles/person_headshot/public/2025-08/thien-dong-2-cropped.jpg?itok=BAHdb53g",
-    "msInstitution": "University of Amsterdam",
+    "msInstitution": "University of Amsterdam; Vrije Universiteit Amsterdam",
     "phdYear": 2025,
     "undergradInstitution": "Foreign Trade University",
     "websiteUrl": "https://www.mythien.com/",
@@ -8141,7 +8140,7 @@
     "id": "vp-0223",
     "name": "Mai-Nhung Le",
     "vietnameseName": "Lê Mai-Nhung",
-    "profileUrl": "https://aas.sfsu.edu/le-mai-nhung",
+    "profileUrl": "https://www.sfsu.edu/faculty-staff/mai-nhung-le",
     "linkedinUrl": "https://www.linkedin.com/in/mai-nhung-le-53703031/",
     "university": "San Francisco State University",
     "city": "San Francisco",
@@ -8154,7 +8153,7 @@
     "department": "Asian American Studies",
     "rank": "Professor",
     "country": "United States",
-    "undergradInstitution": "University of California at Davis, Art Studio",
+    "undergradInstitution": "University of California, Davis",
     "portrait": "portraits/225-mai-nhung-le-san-francisco-state-university.webp",
     "portraitSource": "https://aas.sfsu.edu/sites/default/files/styles/sf_state_250x250/public/images/AAS-SF-State-Mai-Nhung-Le.jpg?h=2a479378&itok=lvrWe2-Q",
     "phdInstitution": "University of California, Berkeley",
@@ -8647,8 +8646,10 @@
     "country": "United States",
     "portrait": "portraits/240-nguyen-phan-university-of-houston.webp",
     "portraitSource": "https://www.uh.edu/nsm/_images/cosc/faculty/phan-nguyen.png",
-    "msInstitution": "Clemson University",
-    "scholarUrl": "https://scholar.google.com/citations?user=92kHkLAAAAAJ"
+    "scholarUrl": "https://scholar.google.com/citations?user=92kHkLAAAAAJ",
+    "phdAdvisors": [
+      "Guoning Chen"
+    ]
   },
   {
     "id": "vp-0239",
@@ -10577,7 +10578,7 @@
     "phdInstitution": "University of Kansas",
     "portrait": "portraits/316-nhung-nguyen-university-of-south-alabama.webp",
     "portraitSource": "https://www.southalabama.edu/colleges/artsandsci/communication/images/nguyen.jpg",
-    "msInstitution": "University of Social Sciences and Humanities",
+    "msInstitution": "University for Peace; VNU University of Social Sciences and Humanities, Hanoi",
     "phdYear": 2024,
     "undergradInstitution": "Academy of Journalism and Communication",
     "undergradYear": 2007
@@ -14558,7 +14559,6 @@
     "country": "United States",
     "portrait": "portraits/470-lan-chi-nguyen-university-of-houston.webp",
     "portraitSource": "https://www.opt.uh.edu/_images/people/faculty/lcnguye2/lcnguye2_large.png",
-    "msInstitution": "University of Texas (Brownsville)",
     "rank": "Assistant Professor",
     "phdInstitution": "University of Houston",
     "phdYear": 2022,
@@ -15538,8 +15538,9 @@
     "phdInstitution": "University of Illinois at Urbana-Champaign",
     "portrait": "portraits/510-tuan-tran-nanyang-technological-university.webp",
     "portraitSource": "https://dr.ntu.edu.sg/server/api/core/bitstreams/5ad72c5b-57c2-4ec2-8c86-0f3f37f0c43b/content",
-    "undergradInstitution": "National University of Singapore",
-    "undergradYear": 2004
+    "undergradInstitution": "VNU University of Science, Hanoi",
+    "undergradYear": 2004,
+    "postdocInstitution": "University of Twente"
   },
   {
     "id": "vp-0495",
@@ -19198,11 +19199,13 @@
     "phdInstitution": "University of Rennes 1",
     "portrait": "portraits/638-ngoc-diep-lai-ecole-normale-superieure-paris-saclay.webp",
     "portraitSource": "https://lumin.ens-paris-saclay.fr/sites/lumin/files/styles/img__320x300__crop_main/public/media/images/laingocdiep.png?itok=t6GgQ1J8",
-    "msInstitution": "University of Rennes 1",
     "websiteUrl": "https://lumin.ens-paris-saclay.fr/en",
     "phdAdvisors": [
       "Fabien Bretenaker"
-    ]
+    ],
+    "undergradInstitution": "Hanoi National University of Education",
+    "undergradYear": 1999,
+    "postdocInstitution": "National Chung Cheng University"
   },
   {
     "id": "vp-0618",
@@ -20035,7 +20038,7 @@
       "Executive Compensation"
     ],
     "phdInstitution": "Drexel University",
-    "undergradInstitution": "Boston University",
+    "undergradInstitution": "Foreign Trade University",
     "portrait": "portraits/668-tu-nguyen-university-of-waterloo-university-of-waterloo.webp",
     "portraitSource": "https://uwaterloo.ca/school-of-accounting-and-finance/sites/default/files/uploads/images/tu_nguyen8.jpg",
     "scholarUrl": "https://scholar.google.com/citations?user=I5HYnkwAAAAJ",
@@ -20047,8 +20050,7 @@
         "organization": "University of Waterloo",
         "source": "https://uwaterloo.ca/school-of-accounting-and-finance/profiles/tu-nguyen"
       }
-    ],
-    "msInstitution": "Boston University"
+    ]
   },
   {
     "id": "vp-0648",
@@ -21317,10 +21319,16 @@
       "Corporate Finance",
       "Financial Technology"
     ],
-    "phdInstitution": "The University of Sheffield",
+    "phdInstitution": "University of Nottingham",
     "portrait": "portraits/717-thach-nguyen-university-of-sheffield.webp",
     "portraitSource": "https://sheffield.ac.uk/sites/default/files/styles/profile_square_lg_1x/public/2024-06/IMG_E3749.JPG?h=f8ee4b44&itok=o55Jf5JZ",
-    "undergradYear": 2021
+    "phdYear": 2021,
+    "phdAdvisors": [
+      "Thanaset Chevapatrakul",
+      "Enrico Onali",
+      "Shamim Ahmed",
+      "Dev Vencappa"
+    ]
   },
   {
     "id": "vp-0696",
@@ -22036,11 +22044,11 @@
     "phdInstitution": "Bonch-Bruevich Saint Petersburg State University of Telecommunications",
     "portrait": "portraits/738-tran-duc-le-university-of-wisconsin-stout.webp",
     "portraitSource": "https://tranducle.github.io/images/ava.jpg",
-    "msInstitution": "University of Wisconsin-Stout Polytechnic",
     "websiteUrl": "https://tranducle.github.io/",
     "phdAdvisors": [
       "Ol’ga Simonina"
-    ]
+    ],
+    "phdYear": 2018
   },
   {
     "id": "vp-0716",
