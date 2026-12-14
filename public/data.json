@@ -5440,7 +5440,10 @@
     "scholarUrl": "https://scholar.google.com/citations?user=G94Pd-UAAAAJ",
     "linkedinUrl": "https://www.linkedin.com/in/julietdngo/",
     "portrait": "portraits/0140-julie-ngo-loyola-marymount-university.webp",
-    "portraitSource": "https://media-speakerfile-pre.s3.amazonaws.com/images_avatars/ba4a3f191719acc04a57fb166912eb7e1694146566_o.jpg"
+    "portraitSource": "https://media-speakerfile-pre.s3.amazonaws.com/images_avatars/ba4a3f191719acc04a57fb166912eb7e1694146566_o.jpg",
+    "phdAdvisors": [
+      "Yan Wang"
+    ]
   },
   {
     "id": "vp-0141",
@@ -5465,7 +5468,10 @@
     "undergradInstitution": "University of Economics and Finance, Vietnam",
     "msInstitution": "EDHEC Business School",
     "portrait": "portraits/142-thanh-dat-le-university-of-northern-colorado.webp",
-    "portraitSource": "https://www.unco.edu/app/uploads/2025/10/headshot_DatLe-scaled.jpg"
+    "portraitSource": "https://www.unco.edu/app/uploads/2025/10/headshot_DatLe-scaled.jpg",
+    "phdAdvisors": [
+      "Jitka Hilliard"
+    ]
   },
   {
     "id": "vp-0142",
@@ -41448,7 +41454,11 @@
     "postdocInstitution": "University of Florida",
     "portrait": "portraits/vp-1490-ly-nguyen.webp",
     "portraitSource": "https://scholar.googleusercontent.com/citations?view_op=medium_photo&user=RnH55PsAAAAJ",
-    "vietnameseNameInferred": "Nguyễn Ly"
+    "vietnameseNameInferred": "Nguyễn Ly",
+    "phdYear": 2016,
+    "phdAdvisors": [
+      "Henry Kinnucan"
+    ]
   },
   {
     "id": "vp-1491",
@@ -57250,7 +57260,13 @@
     "rank": "Assistant Professor",
     "phdInstitution": "Auburn University",
     "undergradInstitution": "Sam Houston State University",
-    "msInstitution": "Sam Houston State University"
+    "msInstitution": "Sam Houston State University",
+    "phdYear": 2016,
+    "phdAdvisors": [
+      "Steven Mansoorabadi"
+    ],
+    "portrait": "portraits/vp-2216-phong-ngo.webp",
+    "portraitSource": "https://www.shsu.edu/directory/employee-profiles/ngo-hs.gif"
   },
   {
     "id": "vp-2217",
@@ -75292,7 +75308,9 @@
     "undergradInstitution": "University of Saigon",
     "websiteUrl": "https://www.ctahr.hawaii.edu/huen/nvh/",
     "portrait": "portraits/vp-3040-hue-v-nguyen.webp",
-    "portraitSource": "https://scholar.googleusercontent.com/citations?view_op=medium_photo&user=h_MrG74AAAAJ"
+    "portraitSource": "https://scholar.googleusercontent.com/citations?view_op=medium_photo&user=h_MrG74AAAAJ",
+    "phdYear": 1981,
+    "undergradYear": 1972
   },
   {
     "id": "vp-3041",
@@ -75985,7 +76003,10 @@
     "phdYear": 2023,
     "undergradInstitution": "University of Medicine and Pharmacy at Ho Chi Minh City",
     "msInstitution": "Auburn University",
-    "undergradYear": 2017
+    "undergradYear": 2017,
+    "phdAdvisors": [
+      "Jingjing Qian"
+    ]
   },
   {
     "id": "vp-3068",
@@ -85524,7 +85545,11 @@
     "state": "New York",
     "msInstitution": "Technical University of Budapest",
     "portrait": "portraits/vp-3452-thanh-d-nguyen-weill-cornell-medicine.webp",
-    "portraitSource": "https://directory.weill.cornell.edu/api/v1/person/profile/tdn2001.png?returnGenericOn404=false"
+    "portraitSource": "https://directory.weill.cornell.edu/api/v1/person/profile/tdn2001.png?returnGenericOn404=false",
+    "phdAdvisors": [
+      "T.S. Denney Jr.",
+      "Stanley J. Reeves"
+    ]
   },
   {
     "id": "vp-3453",
@@ -105421,7 +105446,14 @@
     "profileUrl": "https://www.uis.edu/directory/tung-nguyen",
     "phdInstitution": "Auburn University",
     "portrait": "portraits/vp-4406-tung-nguyen.webp",
-    "portraitSource": "https://www.uis.edu/sites/default/files/styles/webp_250_x_250_scale_and_crop_/public/directory_photos/Tung%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20_Nguyen_tnguy2.jpg.webp?itok=o_vXIJRx"
+    "portraitSource": "https://www.uis.edu/sites/default/files/styles/webp_250_x_250_scale_and_crop_/public/directory_photos/Tung%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20_Nguyen_tnguy2.jpg.webp?itok=o_vXIJRx",
+    "undergradInstitution": "University of Ho Chi Minh City",
+    "undergradYear": 1996,
+    "phdYear": 2006,
+    "phdAdvisors": [
+      "Georg Hetzer",
+      "Wenxian Shen"
+    ]
   },
   {
     "id": "vp-4407",
@@ -123729,7 +123761,13 @@
     "phdInstitution": "Auburn University",
     "phdYear": 2019,
     "portrait": "portraits/vp-5321-tri-trinh.webp",
-    "portraitSource": "https://neoma-bs.fr/sites/default/files/styles/large/public/uploaded_images/photos_academ/30241-trinh-tri.jpg?itok=L9UZzWNT"
+    "portraitSource": "https://neoma-bs.fr/sites/default/files/styles/large/public/uploaded_images/photos_academ/30241-trinh-tri.jpg?itok=L9UZzWNT",
+    "scholarUrl": "https://scholar.google.com/citations?user=-Y9lWecAAAAJ",
+    "phdAdvisors": [
+      "David Cicero",
+      "Keven Yost"
+    ],
+    "vietnameseName": "Trịnh Trần Trí"
   },
   {
     "id": "vp-5322",
