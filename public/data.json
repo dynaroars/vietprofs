@@ -127993,7 +127993,10 @@
     "undergradInstitution": "University of California, Los Angeles",
     "undergradYear": 1998,
     "portrait": "portraits/vp-5665-baochi-nguyen.webp",
-    "portraitSource": "https://www.mtsac.edu/math/images/NguyenBaochi.jpg"
+    "portraitSource": "https://www.mtsac.edu/math/images/NguyenBaochi.jpg",
+    "phdAdvisors": [
+      "Michael P. Brenner"
+    ]
   },
   {
     "id": "vp-5666",
@@ -128185,6 +128188,9 @@
       "Privacy-Preserving Algorithms",
       "Network Science",
       "Machine Learning"
+    ],
+    "phdAdvisors": [
+      "Anil Vullikanti"
     ]
   }
 ]
