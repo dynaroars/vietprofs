@@ -461,7 +461,16 @@ institution and no `phdAdvisors`, CS and STEM first, skipping ids checked recent
    program, thesis title and campus. A UC electronic thesis (ETD) can be a master's thesis.
    Check the abstract for a statement that this work is a dissertation. If it offers no
    such statement, supply `degreeSource`, an HTTPS link to a CV, title page or university
-   record identifying the author and exact doctoral dissertation title. For `quote` use all
+   record identifying the author and exact doctoral dissertation title.
+   If the title has changed or is absent, also supply `degreeQuote` with a complete
+   PhD entry on that second page. Match the author, degree, campus, year and
+   catalog subject, for example `2022 University of California, San Diego PhD in Political Science`.
+   A biography can instead describe the graduate thesis at that campus, name
+   the same sole supervisor and give the year of receiving the PhD. Confirm the
+   research topic separately. A lab affiliation or committee role alone gives
+   no evidence of supervision. Reject ambiguous identities, competing degrees,
+   planned completion dates and conflicting supervisor lists.
+   For `quote` use all
    the role and name pairs in catalog order, for example `ADVISOR Lee, Jane ADVISOR Park, Ann`.
    Supply `Jane Lee` and `Ann Park` as the display names. Keep initials and accents. The checker
    verifies the author, campus, year, doctoral evidence and complete list. Space consecutive

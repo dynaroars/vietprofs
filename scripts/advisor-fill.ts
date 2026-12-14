@@ -69,6 +69,7 @@ interface Result {
   source?: string;
   titlePage?: string;
   degreeSource?: string;
+  degreeQuote?: string;
   quote?: string | string[];
   note?: string;
 }
@@ -246,9 +247,11 @@ async function check(
         quote: r.quote,
         advisors: r.advisors ?? [],
         degreeText,
+        degreeQuote: r.degreeQuote,
       });
     }
-    if (r.degreeSource !== undefined) return 'degreeSource requires a UC thesis record';
+    if (r.degreeSource !== undefined || r.degreeQuote !== undefined)
+      return 'degreeSource requires a UC thesis record';
     return await checkSource(r.source, r.quote, r.advisors ?? [], entry, r.titlePage);
   } catch (e) {
     return `source not readable (${(e as Error).message})`;

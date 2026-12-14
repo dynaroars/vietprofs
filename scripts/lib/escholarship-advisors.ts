@@ -31,7 +31,7 @@ export async function loadUCItems(urls: string[], request = fetch) {
   const unique = [...new Set(urls.filter(isUCItem))];
   const result = new Map<string, unknown>();
   const fields =
-    'id permalink title published status type abstract authors{total nodes{name}} contributors{total nodes{name role}} units{id}';
+    'id permalink title published status type abstract subjects authors{total nodes{name}} contributors{total nodes{name role}} units{id}';
   for (let i = 0; i < unique.length; i += 8) {
     if (i) await wait(32_000);
     const batch = unique.slice(i, i + 8);
@@ -94,6 +94,98 @@ function doctoralTitle(text: string, title: string, family: string) {
   return false;
 }
 
+// Some UC records include neither a title page nor degree information
+// in the abstract. Require an exact, independently retrieved degree entry.
+// A reference to the thesis in a talk or publication list can't supply this.
+function doctoralEntry(
+  page: string,
+  quote: string,
+  author: string,
+  campus: string,
+  year: number,
+  subjects: unknown,
+  advisors: string[],
+) {
+  const source = ` ${fold(page)} `;
+  const passage = fold(quote);
+  if (!passage || passage.length > 320) return false;
+  const at = source.indexOf(` ${passage} `);
+  if (at < 0) return false;
+  const before = source.slice(Math.max(0, at - 900), at + 1);
+  const after = source.slice(at + passage.length + 1, at + passage.length + 40);
+  if (
+    /\b(?:expected|anticipated|candidate|enrolled|pursuing|pending|projected|starting)(?: in)? $/.test(
+      before,
+    ) ||
+    /^ (?:expected|anticipated|candidate|pending|projected|to present)\b/.test(after)
+  )
+    return false;
+
+  // Keep the family name and a full given name. A CV can abbreviate a
+  // first or middle name, but initials alone don't establish identity.
+  const [family, given] = author.split(', ').map(fold);
+  const parts = given.split(' ');
+  const names = [given, parts[0]];
+  if (parts.length > 1) {
+    for (let i = 0; i < parts.length; i++) {
+      names.push(parts.map((s, j) => (i === j ? s[0] : s)).join(' '));
+    }
+  }
+  if (!names.some((n) => nameTokens(n).length && before.includes(` ${n} ${family} `))) return false;
+
+  const school = `uc ${fold(campus)}`;
+  const degree = passage
+    .replace(/\buniversity of california\b/g, 'uc')
+    .replace(/\b(?:ph d|doctor of philosophy)\b/g, 'phd');
+  if (
+    /\b(?:masters?|ms|ma|msc|bs|ba|postdoc\w*|expected|candidate|pending|anticipated)\b/.test(
+      degree,
+    )
+  )
+    return false;
+
+  // A graduate thesis narrative can identify the campus, the same
+  // supervisor and a completed PhD. Only the UC record supplies the role.
+  if (
+    advisors.length === 1 &&
+    degree.startsWith(`graduate thesis work at the ${school} `) &&
+    ['his', 'her', 'their'].some((pronoun) =>
+      degree.endsWith(` after receiving ${pronoun} phd in ${year}`),
+    )
+  ) {
+    const tokens = nameTokens(advisors[0]);
+    return (
+      tokens.length > 1 &&
+      degree.includes(` ${tokens.join(' ')} `) &&
+      degree.split(' phd ').length === 2 &&
+      degree.split(' uc ').length === 2
+    );
+  }
+  if (!Array.isArray(subjects)) return false;
+  // When a joint program (Social/Health Psychology) is indexed under
+  // the first specialty, accept that form only with a literal slash.
+  const joint = /\b(\p{L}+)\/(\p{L}+)\s+\p{L}+$/u.exec(quote);
+  const primary =
+    joint && page.replace(/[\s\u200b]+/g, ' ').includes(quote)
+      ? degree.replace(` ${fold(joint[1])} ${fold(joint[2])} `, ` ${fold(joint[1])} `)
+      : degree;
+  const row = primary
+    .replace(/\bwhere (?:he|she|they) received (?:his|her|their)\b/g, ' ')
+    .replace(/\b(?:from the|from|in)\b/g, ' ')
+    .replace(/ +/g, ' ')
+    .trim();
+  return subjects.some((s) => {
+    if (typeof s !== 'string' || !fold(s)) return false;
+    const subject = fold(s);
+    return [
+      `${year} ${school} phd ${subject}`,
+      `${school} phd ${subject} ${year}`,
+      `phd ${subject} ${school} ${year}`,
+      `${year} phd ${school} ${subject}`,
+    ].includes(row);
+  });
+}
+
 export function checkUCRecord(input: {
   url: string;
   item: unknown;
@@ -103,8 +195,10 @@ export function checkUCRecord(input: {
   advisors: string[];
   quote: string;
   degreeText?: string;
+  degreeQuote?: string;
 }): string | null {
-  const { url, item, institution, year, graduate, advisors, quote, degreeText } = input;
+  const { url, item, institution, year, graduate, advisors, quote, degreeText, degreeQuote } =
+    input;
   const id = itemURL.exec(url)?.[1];
   if (
     !id ||
@@ -152,10 +246,15 @@ export function checkUCRecord(input: {
     return 'UC author mismatch';
   const abstract = typeof item.abstract === 'string' ? fold(advisorPageText(item.abstract)) : '';
   if (
-    /\b(?:master s?|masters|ma|ms|msc) (?:thesis|dissertation)\b/.test(abstract) ||
-    !(degreeText !== undefined
-      ? doctoralTitle(degreeText, item.title, family)
-      : /\b(?:this|my) (?:doctoral )?dissertation\b/.test(abstract))
+    /\b(?:(?:master s?|masters|ma|ms|msc) (?:thesis|dissertation)|degree of master|master of (?:arts|science))\b/.test(
+      abstract,
+    ) ||
+    !(degreeQuote !== undefined
+      ? degreeText &&
+        doctoralEntry(degreeText, degreeQuote, author, campus, year, item.subjects, advisors)
+      : degreeText !== undefined
+        ? doctoralTitle(degreeText, item.title, family)
+        : /\b(?:this|my) (?:doctoral )?dissertation\b/.test(abstract))
   )
     return 'missing doctoral evidence for this UC thesis';
   if (
