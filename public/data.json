@@ -19073,7 +19073,10 @@
     "portrait": "portraits/236-van-tam-nguyen-telecom-paris.webp",
     "portraitSource": "https://perso.telecom-paristech.fr/vtnguyen/biography/index.fld/image002.png",
     "websiteUrl": "https://perso.telecom-paristech.fr/vtnguyen/",
-    "msInstitution": "Université Paris-Saclay"
+    "msInstitution": "Université Paris-Saclay",
+    "phdAdvisors": [
+      "Patrick Loumeau"
+    ]
   },
   {
     "id": "vp-0623",
@@ -40069,7 +40072,10 @@
     "portrait": "portraits/vp-1467-minh-huong-ha-thi.webp",
     "portraitSource": "https://www.ismo.universite-paris-saclay.fr/wp-content/uploads/2023/12/PhotoID.016.jpeg",
     "phdInstitution": "École Normale Supérieure de Cachan",
-    "phdYear": 2007
+    "phdYear": 2007,
+    "phdAdvisors": [
+      "Isabelle Leray"
+    ]
   },
   {
     "id": "vp-1468",
@@ -42741,7 +42747,10 @@
     "linkedinUrl": "https://www.linkedin.com/in/daniel-hoang-834548",
     "msInstitution": "Universität Karlsruhe",
     "phdYear": 2010,
-    "scholarUrl": "https://scholar.google.com/citations?user=6Xd6Du0AAAAJ"
+    "scholarUrl": "https://scholar.google.com/citations?user=6Xd6Du0AAAAJ",
+    "phdAdvisors": [
+      "Martin Ruckes"
+    ]
   },
   {
     "id": "vp-1607",
@@ -49225,8 +49234,11 @@
     "portrait": "portraits/vp-1898-kim-cuong-le.webp",
     "portraitSource": "https://portal.research.lu.se/files-asset/145652206/IMG_1114_min.JPG/",
     "postdocInstitution": "Lund University",
-    "phdInstitution": "Institut des Sciences Moléculaires d'Orsay",
-    "phdYear": 2017
+    "phdInstitution": "Université Paris-Saclay",
+    "phdYear": 2017,
+    "phdAdvisors": [
+      "Thomas Pino"
+    ]
   },
   {
     "id": "vp-1899",
@@ -54192,7 +54204,6 @@
     "undergradInstitution": "University of Southern Mississippi",
     "portrait": "portraits/vp-2130-joanne-m-tran.webp",
     "portraitSource": "https://www.usm.edu/_resources/digital-measures/faculty-images/joanne-tran.jpg",
-    "msInstitution": "University of Southern Mississippi",
     "phdYear": 2016,
     "undergradYear": 2008
   },
@@ -63599,6 +63610,10 @@
       "Super-Resolution",
       "Image Segmentation",
       "Medical Imaging"
+    ],
+    "phdAdvisors": [
+      "Didier Maquin",
+      "José Ragot"
     ]
   },
   {
@@ -67457,7 +67472,7 @@
     "msInstitution": "Asian Institute of Technology",
     "phdInstitution": "University of Alberta",
     "phdYear": 2016,
-    "postdocInstitution": "Durham University",
+    "postdocInstitution": "University of Twente; Durham University",
     "portrait": "portraits/vp-2730-cuong-dao.webp",
     "portraitSource": "https://www.bradford.ac.uk/__data/assets/image/0026/50795/19468.jpg",
     "undergradYear": 2006,
@@ -81149,10 +81164,15 @@
     "profileUrl": "https://research.pasteur.fr/en/member/minh-ha-nguyen/",
     "portrait": "portraits/vp-3344-minh-ha-nguyen.webp",
     "portraitSource": "https://research.pasteur.fr/wp-content/uploads/2022/11/research_pasteur-minh-ha-nguyen-imgp2936-970x1024.jpg",
-    "postdocInstitution": "Claude Bernard University Lyon 1",
+    "postdocInstitution": "Claude Bernard University Lyon 1; Institut Pasteur",
     "linkedinUrl": "https://www.linkedin.com/in/mh-nguyen",
     "phdYear": 2019,
-    "scholarUrl": "https://scholar.google.com/citations?user=l7aBOVkAAAAJ"
+    "scholarUrl": "https://scholar.google.com/citations?user=l7aBOVkAAAAJ",
+    "phdInstitution": "Université de Lyon",
+    "phdAdvisors": [
+      "Olivier Walker",
+      "Maggy Hologne"
+    ]
   },
   {
     "id": "vp-3345",
@@ -81742,7 +81762,8 @@
     "undergradInstitution": "Saint-Petersburg State Polytechnic University",
     "undergradYear": 2003,
     "portrait": "portraits/vp-3369-hoa-ngo.webp",
-    "portraitSource": "https://people.csiro.au/-/media/People-Finder/N/H/Hoa-Ngo/0c1c98e.jpg?mh=600&mw=600&hash=62A01F1315B84F3106B15D8AA9FE6EED6CA4C6D0"
+    "portraitSource": "https://people.csiro.au/-/media/People-Finder/N/H/Hoa-Ngo/0c1c98e.jpg?mh=600&mw=600&hash=62A01F1315B84F3106B15D8AA9FE6EED6CA4C6D0",
+    "phdYear": 2013
   },
   {
     "id": "vp-3370",
@@ -88030,7 +88051,8 @@
     "msInstitution": "University of Science, Vietnam National University Ho Chi Minh City",
     "phdYear": 2018,
     "undergradInstitution": "University of Science, Vietnam National University Ho Chi Minh City",
-    "undergradYear": 2012
+    "undergradYear": 2012,
+    "postdocInstitution": "ENSEA; Université de Cergy-Pontoise"
   },
   {
     "id": "vp-3646",
@@ -88411,7 +88433,11 @@
     "vietnameseNameInferred": "Nguyễn Việt Dũng",
     "msInstitution": "University of Science, Vietnam National University Ho Chi Minh City",
     "undergradInstitution": "University of Science, Vietnam National University Ho Chi Minh City",
-    "undergradYear": 1998
+    "undergradYear": 1998,
+    "phdAdvisors": [
+      "Bruno Merz",
+      "András Bárdossy"
+    ]
   },
   {
     "id": "vp-3662",
