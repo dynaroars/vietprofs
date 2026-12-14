@@ -441,6 +441,14 @@ institution and no `phdAdvisors`, CS and STEM first, skipping ids checked recent
    and the doctoral role yourself. Other results are logged as held or not found. PDF sources
    need `pdftotext` (install `poppler-utils` if it is missing). Don't edit `phdAdvisors` by hand
    to get around a hold.
+   Some University of Vaasa dissertations have scanned preliminary pages. For the
+   Osuva format with the public examination notice on PDF page 3 and the author and
+   supervisor table on page 4, inspect both images. Use the university's direct
+   `/server/api/core/bitstreams/<uuid>/content` PDF and transcribe the entire table
+   from Supervisors through the last affiliation before Custos. Keep the names in
+   order and omit titles from `advisors`. The checker uses `pdftoppm` and Tesseract
+   with English language data to read those two pages. A mismatch or missing tool
+   leaves the result held. Never count a reviewer or opponent from a different row.
    For Carnegie Mellon's KiltHub and Monash University's Bridges, use the single public
    [Figshare item](https://docs.figshare.com/old_docs/api/articles/) at
    `https://api.figshare.com/v2/articles/<number>`. Check the institutional landing page,
