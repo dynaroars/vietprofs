@@ -441,6 +441,20 @@ institution and no `phdAdvisors`, CS and STEM first, skipping ids checked recent
    and the doctoral role yourself. Other results are logged as held or not found. PDF sources
    need `pdftotext` (install `poppler-utils` if it is missing). Don't edit `phdAdvisors` by hand
    to get around a hold.
+   For Carnegie Mellon's KiltHub and Monash University's Bridges, use the single public
+   [Figshare item](https://docs.figshare.com/old_docs/api/articles/) at
+   `https://api.figshare.com/v2/articles/<number>`. Check the institutional landing page,
+   author, thesis subject, degree, and year against the person's own CV or university bio.
+   Search by author and repeat with alternate name orders. A search result alone cannot
+   establish identity. For KiltHub copy the entire `Advisor(s)` field including its label
+   and line breaks between names. For Monash copy the principal supervisor and every
+   populated numbered field in order, including the labels, e.g.
+   `Principal supervisor Ann Jones Additional supervisor 1 Minh Le`.
+   Check `Course` and `Year of Award` separately from publication dates. Resolve year
+   discrepancies before applying. A [file-only embargo](https://info.figshare.com/user-guide/how-figshare-aligns-with-the-fair-principles/)
+   can leave the catalog public. Use only the published metadata in that case. A combined
+   advisor or committee chair label is ambiguous. Look for an explicit doctoral role in
+   another source.
    For a DSpace record, open the single archived item at
    `https://<university-repository>/server/api/core/items/<uuid>`. Check the author, topic,
    doctoral program, degree and year. A search response may mix several authors and degrees.
@@ -448,7 +462,13 @@ institution and no `phdAdvisors`, CS and STEM first, skipping ids checked recent
    advisor in order, for example `dc.contributor.advisor Lee, Jane dc.contributor.advisor Park, Ann`.
    Use the actual supervisor key if different. Enter advisors in display order (`Jane Lee`,
    `Ann Park`). The checker verifies the repository against the doctoral institution and
-   requires a complete list. Minnesota puts the degree and advisor list in `dc.description`.
+   requires a complete list. Toronto sometimes lists a supplementary video after the thesis
+   in `dc.type`. Check the written dissertation and the explicit doctoral degree on the
+   same item. For graduation dates, distinguish the university's convocation record from
+   the upload date. If the catalog and signed dissertation differ on who supervised the
+   doctorate, check the graduate program's register and faculty CVs. Leave unresolved
+   conflicts for review even when a source passes the automated check.
+   Minnesota puts the degree and advisor list in `dc.description`.
    For those records copy the full `Advisor:` or `Advisors:` clause up to its final period.
    Preserve any `Dr.` in the quote and omit it from the display name.
    Include the Minnesota repository PDF URL in `titlePage` when available. Two advisors

@@ -63,6 +63,31 @@ test('DSpace rejects other graduates, conflicting degrees and incomplete metadat
   ])
     assert.ok(checkMetadata(changes));
 });
+test('Toronto accepts a doctoral thesis with a supplementary video only on the same item', () => {
+  const media = { 'dc.type': fields('Thesis', 'Video'), 'dc.description.degree': fields('PhD') };
+  assert.equal(checkMetadata(media), null);
+  for (const changes of [
+    { 'dc.type': fields('Video') },
+    { 'dc.type': fields('Video', 'Thesis') },
+    { 'dc.type': fields('Thesis', 'Article') },
+    { 'dc.type': fields('Thesis', 'Video', 'Thesis') },
+    { 'dc.description.degree': fields('M.Sc.') },
+    { 'thesis.degree.level': fields('Masters') },
+    { 'dc.contributor.author': fields('Tran, Linh', 'Le, Trang') },
+    { 'dc.contributor.advisor': fields('Jones, Ann') },
+  ])
+    assert.ok(checkMetadata({ ...media, ...changes }));
+  const other = url.replace('utoronto.scholaris.ca', 'dspace.mit.edu');
+  assert.ok(
+    checkDSpaceRecord({
+      ...entry,
+      url: other,
+      responseUrl: other,
+      institution: 'Massachusetts Institute of Technology',
+      json: { ...json, metadata: { ...metadata, ...media } },
+    }),
+  );
+});
 test('DSpace requires each labeled value and its complete matching name in source order', () => {
   for (const advisors of [
     ['Ann Jones'],

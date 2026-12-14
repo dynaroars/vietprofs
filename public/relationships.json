@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-14T08:04:19.843Z",
+  "updatedAt": "2026-12-14T09:39:08.667Z",
   "relationships": [
     {
       "id": "rel-coauthor-vp-0015-vp-0018",
@@ -13999,6 +13999,239 @@
         }
       ],
       "verifiedAt": "2026-12-14T08:04:19.843Z",
+      "direct": false,
+      "notes": ""
+    },
+    {
+      "id": "rel-doctoral-advisor-vp-2715-vp-3086",
+      "type": "doctoral-advisor",
+      "sourceId": "vp-2715",
+      "targetId": "vp-3086",
+      "sources": [
+        "https://utoronto.scholaris.ca/server/api/core/items/2e55085f-4b81-438a-8973-081367875593",
+        "https://utoronto.scholaris.ca/server/api/core/bitstreams/886c9ab6-18a3-4bab-84e8-ea802e07586e/content",
+        "https://www.ece.utoronto.ca/people/truong-k/",
+        "https://www.immuno-oncologysummit.com/20/speaker-biographies"
+      ],
+      "evidence": "The University of Toronto catalog names Kevin Truong as Elizabeth Pham’s PhD advisor. Her dissertation on calcium signaling names him as thesis supervisor. The dissertation identifies the biomedical engineering doctorate in 2011. Her Amgen biography confirms the Toronto biomedical engineering PhD.",
+      "works": [],
+      "verifiedAt": "2026-12-14T09:00:20.157Z",
+      "direct": false,
+      "notes": ""
+    },
+    {
+      "id": "rel-coauthor-vp-2715-vp-3086",
+      "type": "coauthor",
+      "sourceId": "vp-2715",
+      "targetId": "vp-3086",
+      "sources": [
+        "https://utoronto.scholaris.ca/server/api/core/bitstreams/886c9ab6-18a3-4bab-84e8-ea802e07586e/content",
+        "https://www.ece.utoronto.ca/people/truong-k/",
+        "https://www.immuno-oncologysummit.com/20/speaker-biographies",
+        "https://api.crossref.org/works/10.1117/12.763634",
+        "https://api.crossref.org/works/10.1109/iembs.2006.259224",
+        "https://api.crossref.org/works/10.1016/j.ceca.2012.01.007",
+        "https://api.crossref.org/works/10.1016/j.chembiol.2011.04.014"
+      ],
+      "evidence": "The Toronto dissertation and publication records identify Elizabeth Pham and Kevin Truong on protein engineering, FRET biosensors and calcium signaling work. The two DOI records for the same FPMOD conference paper count once.",
+      "works": [
+        {
+          "identifier": "doi:10.1109/iembs.2006.259224",
+          "title": "FPMOD: A Modeling Tool for Sampling the Conformational Space of Fusion Proteins",
+          "url": "https://doi.org/10.1109/iembs.2006.259224",
+          "date": "2006-08"
+        },
+        {
+          "identifier": "doi:10.1007/s10529-006-9193-5",
+          "title": "Protein biosensors based on the principle of fluorescence resonance energy transfer for monitoring cellular dynamics",
+          "url": "https://doi.org/10.1007/s10529-006-9193-5",
+          "date": "2006-10-05"
+        },
+        {
+          "identifier": "doi:10.1007/978-0-387-76713-0_2",
+          "title": "Current Approaches for Engineering Proteins with Diverse Biological Properties",
+          "url": "https://doi.org/10.1007/978-0-387-76713-0_2",
+          "date": "2007"
+        },
+        {
+          "identifier": "doi:10.1016/j.str.2007.03.009",
+          "title": "A Computational Tool for Designing FRET Protein Biosensors by Rigid-Body Sampling of Their Conformational Space",
+          "url": "https://doi.org/10.1016/j.str.2007.03.009",
+          "date": "2007-05"
+        },
+        {
+          "identifier": "doi:10.1117/12.763634",
+          "title": "Exploring the conformational space of FRET biosensors for improved designs",
+          "url": "https://doi.org/10.1117/12.763634",
+          "date": "2008-02-07"
+        },
+        {
+          "identifier": "doi:10.2174/157489308784340667",
+          "title": "Computational Modeling Approaches for Studying of Synthetic Biological Networks",
+          "url": "https://doi.org/10.2174/157489308784340667",
+          "date": "2008-05-01"
+        },
+        {
+          "identifier": "doi:10.1016/j.bbrc.2008.06.034",
+          "title": "FRET evidence that an isoform of caspase-7 binds but does not cleave its substrate",
+          "url": "https://doi.org/10.1016/j.bbrc.2008.06.034",
+          "date": "2008-08"
+        },
+        {
+          "identifier": "doi:10.1007/978-1-60761-404-3_4",
+          "title": "Design of Fluorescent Fusion Protein Probes",
+          "url": "https://doi.org/10.1007/978-1-60761-404-3_4",
+          "date": "2009-10-24"
+        },
+        {
+          "identifier": "doi:10.1016/j.ceca.2010.08.009",
+          "title": "Structure based design of a Ca2+-sensitive RhoA protein that controls cell morphology",
+          "url": "https://doi.org/10.1016/j.ceca.2010.08.009",
+          "date": "2010-10"
+        },
+        {
+          "identifier": "doi:10.1002/pro.518",
+          "title": "TEV protease‐facilitated stoichiometric delivery of multiple genes using a single expression vector",
+          "url": "https://doi.org/10.1002/pro.518",
+          "date": "2010-11-18"
+        },
+        {
+          "identifier": "doi:10.1016/j.chembiol.2011.04.014",
+          "title": "A Synthetic Photoactivated Protein to Generate Local or Global Ca2+ Signals",
+          "url": "https://doi.org/10.1016/j.chembiol.2011.04.014",
+          "date": "2011-07"
+        },
+        {
+          "identifier": "doi:10.1021/sb200008j",
+          "title": "Engineering a Photoactivated Caspase-7 for Rapid Induction of Apoptosis",
+          "url": "https://doi.org/10.1021/sb200008j",
+          "date": "2011-11-04"
+        },
+        {
+          "identifier": "doi:10.1093/protein/gzs020",
+          "title": "Engineered regulation of lysozyme by the SH3-CB1 binding interaction",
+          "url": "https://doi.org/10.1093/protein/gzs020",
+          "date": "2012-04-23"
+        },
+        {
+          "identifier": "doi:10.1016/j.ceca.2012.01.007",
+          "title": "Effects of rapamycin-induced oligomerization of parvalbumin, Stim1 and Orai1 in puncta formation",
+          "url": "https://doi.org/10.1016/j.ceca.2012.01.007",
+          "date": "2012-05"
+        },
+        {
+          "identifier": "doi:10.1021/sb3000172",
+          "title": "Engineered Networks of Synthetic and Natural Proteins To Control Cell Migration",
+          "url": "https://doi.org/10.1021/sb3000172",
+          "date": "2012-05-04"
+        }
+      ],
+      "verifiedAt": "2026-12-14T09:00:20.157Z",
+      "direct": false,
+      "notes": ""
+    },
+    {
+      "id": "rel-doctoral-advisor-vp-1002-vp-1048",
+      "type": "doctoral-advisor",
+      "sourceId": "vp-1002",
+      "targetId": "vp-1048",
+      "sources": [
+        "https://api.figshare.com/v2/articles/22698817",
+        "https://www.rmit.edu.au/profiles/t/ha-truong",
+        "https://www.monash.edu/business/banking-and-finance/our-people/staff-directory",
+        "https://ndownloader.figshare.com/files/40298614",
+        "https://sites.google.com/view/thanhhuynh/home",
+        "https://www.monash.edu/business/research/our-researchers/previous-phd-candidates-and-placements/banking-and-finance"
+      ],
+      "evidence": "Monash lists Thanh Huynh as a supervisor of Hoang Mai Ha Truong’s 2023 finance PhD. The dissertation names all three supervisors. RMIT identifies Ha Truong’s Monash doctorate and the same research on common ownership and corporate culture. The finance directory and Huynh’s homepage confirm his department.",
+      "works": [],
+      "verifiedAt": "2026-12-14T09:39:08.667Z",
+      "direct": false,
+      "notes": ""
+    },
+    {
+      "id": "rel-doctoral-advisor-vp-1686-vp-1055",
+      "type": "doctoral-advisor",
+      "sourceId": "vp-1686",
+      "targetId": "vp-1055",
+      "sources": [
+        "https://api.figshare.com/v2/articles/7471319",
+        "https://www.lancaster.ac.uk/lums/our-departments/accounting-and-finance/people/manh-pham",
+        "https://www.monash.edu/business/banking-and-finance/our-people/staff-directory",
+        "https://ndownloader.figshare.com/files/14574920",
+        "https://api.crossref.org/works/10.1002/for.2405",
+        "https://www.monash.edu/business/research/our-researchers/previous-phd-candidates-and-placements/econometrics-and-business-statistics"
+      ],
+      "evidence": "Monash names Huu Nhan Duong as a supervisor of Manh Cuong Pham’s 2018 econometrics PhD. The dissertation credits him with Heather Anderson and Paul Lajbcygier. The journal byline confirms Duong’s Monash finance affiliation and Pham’s econometrics affiliation. Monash lists Lancaster as Pham’s first placement.",
+      "works": [],
+      "verifiedAt": "2026-12-14T09:39:08.667Z",
+      "direct": false,
+      "notes": ""
+    },
+    {
+      "id": "rel-doctoral-advisor-vp-3769-vp-4904",
+      "type": "doctoral-advisor",
+      "sourceId": "vp-3769",
+      "targetId": "vp-4904",
+      "sources": [
+        "https://api.figshare.com/v2/articles/11301398",
+        "https://www.rmit.edu.au/profiles/p/anh-pham2",
+        "https://www.monash.edu/business/banking-and-finance/our-people/staff-directory",
+        "https://api.crossref.org/works/10.1016/j.jcorpfin.2021.101914",
+        "https://www.monash.edu/business/research/our-researchers/previous-phd-candidates-and-placements/banking-and-finance"
+      ],
+      "evidence": "The Monash catalog credits Viet Nga Cao as a supervisor of the 2019 finance PhD on political risk. Monash lists the author Viet Anh Pham as Anh Viet Pham with a Newcastle placement. RMIT confirms the 2019 doctorate and former Newcastle position. Their joint journal byline also uses Anh Viet Pham.",
+      "works": [],
+      "verifiedAt": "2026-12-14T09:39:08.667Z",
+      "direct": false,
+      "notes": ""
+    },
+    {
+      "id": "rel-doctoral-advisor-vp-1686-vp-4921",
+      "type": "doctoral-advisor",
+      "sourceId": "vp-1686",
+      "targetId": "vp-4921",
+      "sources": [
+        "https://api.figshare.com/v2/articles/28261070",
+        "https://www.flinders.edu.au/people/cuong.phan",
+        "https://www.monash.edu/business/banking-and-finance/our-people/staff-directory",
+        "https://api.crossref.org/works/10.2139/ssrn.4540033",
+        "https://www.monash.edu/business/research/our-researchers/previous-phd-candidates-and-placements/banking-and-finance"
+      ],
+      "evidence": "Monash identifies Huu Nhan Duong as principal supervisor for Cuong Quoc Phan’s 2025 PhD on corporate information and institutional ownership. Its placement register gives Flinders. Cuong Phan’s Flinders biography confirms the school and doctoral year. Their joint paper uses the shorter name.",
+      "works": [],
+      "verifiedAt": "2026-12-14T09:39:08.667Z",
+      "direct": false,
+      "notes": ""
+    },
+    {
+      "id": "rel-coauthor-vp-1055-vp-1686",
+      "type": "coauthor",
+      "sourceId": "vp-1055",
+      "targetId": "vp-1686",
+      "sources": [
+        "https://api.crossref.org/works/10.1002/for.2405",
+        "https://api.crossref.org/works/10.1016/j.jedc.2020.103992",
+        "https://ndownloader.figshare.com/files/14574920",
+        "https://www.lancaster.ac.uk/lums/our-departments/accounting-and-finance/people/manh-pham",
+        "https://www.monash.edu/business/banking-and-finance/our-people/staff-directory"
+      ],
+      "evidence": "Both journal bylines name Manh Cuong Pham, Huu Nhan Duong and Paul Lajbcygier. The 2016 paper identifies the Monash departments. The 2020 paper adds Heather Anderson. Pham’s dissertation connects these coauthors to his research on trade durations and price impact. Earlier working papers are excluded.",
+      "works": [
+        {
+          "identifier": "doi:10.1002/for.2405",
+          "title": "A Comparison of the Forecasting Ability of Immediate Price Impact Models",
+          "date": "2016-03-02",
+          "url": "https://doi.org/10.1002/for.2405"
+        },
+        {
+          "identifier": "doi:10.1016/j.jedc.2020.103992",
+          "title": "The effects of trade size and market depth on immediate price impact in a limit order book market",
+          "date": "2020-11",
+          "url": "https://doi.org/10.1016/j.jedc.2020.103992"
+        }
+      ],
+      "verifiedAt": "2026-12-14T09:39:08.667Z",
       "direct": false,
       "notes": ""
     }

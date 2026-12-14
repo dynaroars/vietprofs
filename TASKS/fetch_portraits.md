@@ -84,7 +84,8 @@ swallows errors.
 ```bash
 git checkout main && git pull --ff-only
 npx playwright install chromium                    # once per session: headless fallback for JavaScript-built pages and curl-blocked images
-node scripts/fetch-portraits.ts --status        # syncs the queue with the roster; newestPending = what --next picks
+node scripts/fetch-portraits.ts --status         # preview the current queue and next pending IDs
+node scripts/fetch-portraits.ts --status --sync  # save a full reconciliation when needed
 node scripts/fetch-portraits.ts --next=10 --apply      # newest never-attempted 10; stores HIGH-confidence candidates
 node scripts/fetch-portraits.ts --refused=10 --apply   # 10 entries whose photo was refused by the old size/aspect gate
 node scripts/fetch-portraits.ts --ids=vp-0123,vp-0456 --apply   # specific entries (the links rotation uses this)
@@ -97,6 +98,10 @@ review-only: the ledger note gives the snapshot date, and you should look for a 
 the live page or a newer official source before accepting one. An image whose live URL fails is
 also fetched from its archived copy, so the stored bytes still match `portraitSource`. Pass
 `--no-wayback` to skip both lookups.
+
+Targeted `--ids`, `--refused` and `--store` runs keep unrelated queue rows unchanged.
+A full sync restores missing batch numbers, drops retired IDs and adds missing portraits.
+It preserves existing batch numbers and retry status.
 
 Then open every portrait this batch added (`git status --porcelain public/portraits/`) and look at
 it against the section 2 rejection rules. For any that fail, remove that entry's `portrait` and
