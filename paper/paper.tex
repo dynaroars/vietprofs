@@ -53,8 +53,7 @@
 \newcommand{\vplink}[2]{\href{https://vietprofs.roars.dev/?q=#1}{#2}}
 
 \title{\includegraphics[width=0.13\textwidth]{figures/vietprofs-bamboo-v-2048.png}\\[-2pt]
-\tool{}: A Public Directory of the Vietnamese Academic and Research Diaspora\\[4pt]
-\large Purpose, Eligibility, and Design, with a Technical Report on Keeping It Accurate}
+\tool{}: Building and Maintaining a Public Directory of the Vietnamese Research Diaspora}
 \author{ThanhVu Nguyen\\George Mason University\\}
 \date{December 2026}
 
@@ -70,55 +69,93 @@
 \maketitle
 
 \begin{abstract}
-The Vietnamese research diaspora spans thousands of universities, public research institutes, and corporate labs worldwide, yet there has never been a centralized, searchable directory to find scholars in this community.
-Prospective graduate students seeking advisors, researchers looking for collaborators, and organizers assembling panels have had to rely on ad hoc web searches.
-To fill this gap, we built \tool{} (\url{https://vietprofs.roars.dev}), an open directory of Vietnamese and Vietnamese-diaspora faculty, research scientists, and scientific leaders outside Vietnam across three sectors: Academia, Gov, Defense \& Labs, and Industry.
-Each profile pairs a verified portrait and Vietnamese-diacritic name with appointment, degree, honors, and link metadata in a fast client-side web interface.
+% The Vietnamese research diaspora spans thousands of universities, public research institutes, and corporate labs worldwide, yet there has never been a centralized, searchable directory to find scholars in this community.
+% Prospective graduate students seeking advisors, researchers looking for collaborators, and organizers assembling panels have had to rely on ad hoc web searches.
+% To fill this gap, we built \tool{} (\url{https://vietprofs.roars.dev}), an open directory of Vietnamese and Vietnamese-diaspora faculty, research scientists, and scientific leaders outside Vietnam across three sectors: Academia, Gov, Defense \& Labs, and Industry.
+% Each profile pairs a verified portrait and Vietnamese-diacritic name with appointment, degree, honors, and link metadata in a fast client-side web interface.
+%
+% In this paper, we present both the design of \tool{} (Part~I) and the agent-assisted engineering pipeline we built to keep it accurate against a shifting web (Part~II).
+% We organize maintenance around scheduled LLM routines, deterministic CI validation gates, and an independent nightly auditor under one rule: \emph{AI proposes, evidence decides}.
+% As of December 2026, \tool{} indexes 5,512 verified records across 1,596 institutions in 49 countries, spanning doctoral cohorts from 1939 to 2026, along with 370 verified academic relationships.
+% All summary statistics are computed dynamically at runtime, and every change is audited in public Git history.
+The Vietnamese research diaspora spans thousands of universities, public research institutes, and corporate labs worldwide, yet there has never been a centralized, searchable directory of this community.
+Prospective graduate students looking for advisors, researchers searching for collaborators, and organizers assembling panels have had to rely on ad hoc web searches.
+We built \tool{} (\url{https://vietprofs.roars.dev}) to fill this gap: an open directory of Vietnamese and Vietnamese-diaspora faculty, research scientists, and scientific leaders outside Vietnam across three sectors (Academia, Gov, Defense \& Labs, and Industry).
+Each profile pairs a verified portrait and Vietnamese diacritic name with appointment, education, curated honors, and link metadata in a static client-side web application.
 
-In this paper, we present both the design of \tool{} (Part~I) and the agent-assisted engineering pipeline we built to keep it accurate against a shifting web (Part~II).
-We organize maintenance around scheduled LLM routines, deterministic CI validation gates, and an independent nightly auditor under one rule: \emph{AI proposes, evidence decides}.
-As of December 2026, \tool{} indexes 5,512 verified records across 1,596 institutions in 49 countries, spanning doctoral cohorts from 1939 to 2026, along with 370 verified academic relationships.
-All summary statistics are computed dynamically at runtime, and every change is audited in public Git history.
+This paper presents the design of \tool{} (Part~I) and the agent-assisted engineering pipeline that keeps it accurate as scholars move, get promoted, or update their webpages (Part~II).
+Our maintenance pipeline combines scheduled LLM research routines, deterministic CI validation against live institutional pages, and an independent nightly auditor that re-verifies proposals before merging.
+As of December 2026, \tool{} indexes 5,512 verified records across 1,596 institutions in 49 countries (spanning doctoral cohorts from 1939 to 2026, including historical pioneers and active researchers), together with 370 verified academic relationships.
+All aggregate counts and charts are computed at runtime in the browser, and every roster change is recorded in public Git history.
 \end{abstract}
 
 \section{Introduction}
 \label{sec:intro}
-Vietnamese and Vietnamese-diaspora faculty, research scientists, and scientific leaders work across thousands of institutions worldwide.
-Despite the size and impact of this community, there has never been a centralized, searchable directory of it.
-A student searching for a graduate advisor who shares their background, a faculty member looking for colleagues in a new city, or an organizer assembling a workshop panel has had no better option than manual web searches, one name at a time.
-In other diaspora communities, informal rosters maintained by alumni networks or professional associations have long supported mentorship, scientific collaboration, and knowledge transfer~\cite{meyer1999scientific,kerr2008ethnic}.
+% Vietnamese and Vietnamese-diaspora faculty, research scientists, and scientific leaders work across thousands of institutions worldwide.
+% Despite the size and impact of this community, there has never been a centralized, searchable directory of it.
+% A student searching for a graduate advisor who shares their background, a faculty member looking for colleagues in a new city, or an organizer assembling a workshop panel has had no better option than manual web searches, one name at a time.
+% In other diaspora communities, informal rosters maintained by alumni networks or professional associations have long supported mentorship, scientific collaboration, and knowledge transfer~\cite{meyer1999scientific,kerr2008ethnic}.
+%
+% We built \tool{} to fill this gap: an open, searchable directory of Vietnamese and Vietnamese-diaspora scholars outside Vietnam.
+% Compiling an initial list is only the first step; the harder engineering challenge is keeping thousands of records accurate as scholars move, get promoted, retire, or redesign their webpages~\cite{bar-yossef2004sic}.
+% We combine scheduled AI research agents, strict deterministic verification against live public pages, and an independent nightly auditor so the directory stays current with minimal manual effort.
+Vietnamese and Vietnamese-diaspora faculty, research scientists, and scientific leaders work at thousands of universities, public research institutes, and corporate labs worldwide.
+Yet there has never been a centralized, searchable directory of this community.
+A prospective graduate student looking for an advisor with a shared background, a researcher relocating to a new city, or a workshop organizer assembling a panel has had to search department pages manually, one name at a time.
+In other diaspora communities, shared rosters maintained by alumni networks or professional societies have long supported mentorship and collaboration~\cite{meyer1999scientific,kerr2008ethnic}.
 
-We built \tool{} to fill this gap: an open, searchable directory of Vietnamese and Vietnamese-diaspora scholars outside Vietnam.
-Compiling an initial list is only the first step; the harder engineering challenge is keeping thousands of records accurate as scholars move, get promoted, retire, or redesign their webpages~\cite{bar-yossef2004sic}.
-We combine scheduled AI research agents, strict deterministic verification against live public pages, and an independent nightly auditor so the directory stays current with minimal manual effort.
+We built \tool{} (\url{https://vietprofs.roars.dev}) to fill this gap.
+Compiling an initial roster is only the first step.
+The harder engineering problem is keeping thousands of records accurate as scholars move, get promoted, retire, or have their department pages redesigned~\cite{bar-yossef2004sic}.
+To keep \tool{} current without manual auditing, we combine scheduled LLM research routines, deterministic CI validation against live public pages, and an independent nightly auditor.
 
 \subsection{What \tool{} Is}
 \label{sec:intro-what}
-\tool{} brings scattered departmental and lab profiles into one searchable resource across three sectors: \emph{Academia} (university faculty), \emph{Gov, Defense \& Labs} (public/nonprofit research institutes, defense labs, and policy bodies), and \emph{Industry} (corporate research labs).
-Inclusion follows a clear, name-independent rule: a verified, stable appointment outside Vietnam in one of ten accepted tracks, ranging from Tenure-line and Clinical faculty to permanent Research, Industry Research, and Government \& Defense roles~(\autoref{sec:eligibility}).
-We exclude temporary, visiting, postdoctoral, and adjunct roles to keep the directory stable.
+% \tool{} brings scattered departmental and lab profiles into one searchable resource across three sectors: \emph{Academia} (university faculty), \emph{Gov, Defense \& Labs} (public/nonprofit research institutes, defense labs, and policy bodies), and \emph{Industry} (corporate research labs).
+% Inclusion follows a clear, name-independent rule: a verified, stable appointment outside Vietnam in one of ten accepted tracks, ranging from Tenure-line and Clinical faculty to permanent Research, Industry Research, and Government \& Defense roles~(\autoref{sec:eligibility}).
+% We exclude temporary, visiting, postdoctoral, and adjunct roles to keep the directory stable.
+%
+% We map each scholar to one of 17 broad fields of study~(\autoref{sec:fields}), adapted from U.S. federal classifications used by the National Center for Education Statistics (NCES), the National Science Foundation (NSF), and the National Institutes of Health (NIH).
+% As of December 2026, \tool{} contains 5,512 verified records across 1,596 institutions in 49 countries~(\autoref{sec:results}), together with 370 verified advisor, mentorship, and collaboration links.
+% Each profile card displays a portrait, authoritative diacritic name, institution, department, rank, location, degrees, curated honors, research tags, and external links~(\autoref{sec:whatshown}).
+% The client-side interface supports instant scoped search, sector and facet filters, shareable URLs, dynamic leaderboards, an interactive U.S. map, a connections view, and a public submission form~(\autoref{sec:ui}).
+\tool{} brings scattered institutional profiles into one searchable directory across three sectors: \emph{Academia} (university faculty), \emph{Gov, Defense \& Labs} (public and nonprofit research institutes, defense labs, and policy bodies), and \emph{Industry} (corporate research labs).
+Inclusion follows a name-independent rule: a verified, continuing appointment outside Vietnam in one of ten accepted tracks, ranging from Tenure-line and Clinical faculty to permanent Research, Industry Research, and Government \& Defense positions~(\autoref{sec:eligibility}).
+We exclude temporary roles (e.g., postdocs, visiting scholars, and adjuncts) so the directory stays stable over time.
 
 We map each scholar to one of 17 broad fields of study~(\autoref{sec:fields}), adapted from U.S. federal classifications used by the National Center for Education Statistics (NCES), the National Science Foundation (NSF), and the National Institutes of Health (NIH).
-As of December 2026, \tool{} contains 5,512 verified records across 1,596 institutions in 49 countries~(\autoref{sec:results}), together with 370 verified advisor, mentorship, and collaboration links.
-Each profile card displays a portrait, authoritative diacritic name, institution, department, rank, location, degrees, curated honors, research tags, and external links~(\autoref{sec:whatshown}).
-The client-side interface supports instant scoped search, sector and facet filters, shareable URLs, dynamic leaderboards, an interactive U.S. map, a connections view, and a public submission form~(\autoref{sec:ui}).
+As of December 2026, \tool{} indexes 5,512 verified records across 1,596 institutions in 49 countries~(\autoref{sec:results}), along with 370 verified advisor, mentorship, and collaboration links.
+Each profile displays a verified portrait, authoritative Vietnamese diacritic name, institution, department, rank, location, degrees, curated honors, research tags, and external links~(\autoref{sec:whatshown}).
+The site runs entirely in the browser, supporting instant scoped search, sector and facet filters, shareable URLs, runtime leaderboards, an interactive U.S. map, a connections view, and a public submission form~(\autoref{sec:ui}).
 
-\subsection{The Engineering Challenge: Keeping \tool{} Accurate}
+\subsection{Keeping \tool{} Accurate}
 \label{sec:intro-how}
-Public directories decay quickly because careers evolve while static tables do not.
-Manually auditing thousands of profiles against the live web does not scale.
-We address this problem with two continuous maintenance loops: \emph{expansion} (discovering eligible scholars not yet in the roster) and \emph{revalidation} (re-checking existing records for moves, promotions, degrees, honors, and broken links; \autoref{sec:maintenance}).
+% Public directories decay quickly because careers evolve while static tables do not.
+% Manually auditing thousands of profiles against the live web does not scale.
+% We address this problem with two continuous maintenance loops: \emph{expansion} (discovering eligible scholars not yet in the roster) and \emph{revalidation} (re-checking existing records for moves, promotions, degrees, honors, and broken links; \autoref{sec:maintenance}).
+%
+% One central lesson from running \tool{} in production is the sharp asymmetry between candidate discovery and claim verification.
+% Modern LLMs extract structured facts well from a target webpage, but unconstrained web crawling for new scholars has poor yield and frequently returns duplicates or ineligible postdocs~(\autoref{sec:discovery}).
+% In contrast, community leads from our public submission form~(\autoref{sec:submit}) and human-guided network browsing give high-precision candidate lists that our agents can verify against official pages.
+% Because LLMs still make mistakes (e.g., matching a portrait to a neighboring colleague), deterministic CI checks and an independent nightly auditor gate every change, with human review reserved for ambiguous cases and protected fields~(\autoref{sec:architecture}).
+%
+% We organize this paper in two parts:
+% \begin{itemize}
+% \item \textbf{Part~I} (\autoref{sec:goals}--\autoref{sec:limitations}) presents \tool{} as a public resource: its goals, eligibility rules, field taxonomy, data model, user interface, and December 2026 snapshot.
+% \item \textbf{Part~II} (\autoref{sec:hard}--\autoref{sec:conclusion}) reports on the maintenance system: our architecture, scheduled routines, discovery economics, revalidation loop, testing gates, and operational lessons.
+% \end{itemize}
+Public directories go stale quickly, and auditing thousands of profiles by hand does not scale.
+We maintain \tool{} with two continuous loops: \emph{expansion}, which discovers eligible scholars not yet in the roster, and \emph{revalidation}, which re-checks existing records for moves, promotions, degrees, honors, and broken links~(\autoref{sec:maintenance}).
 
-One central lesson from running \tool{} in production is the sharp asymmetry between candidate discovery and claim verification.
-Modern LLMs extract structured facts well from a target webpage, but unconstrained web crawling for new scholars has poor yield and frequently returns duplicates or ineligible postdocs~(\autoref{sec:discovery}).
-In contrast, community leads from our public submission form~(\autoref{sec:submit}) and human-guided network browsing give high-precision candidate lists that our agents can verify against official pages.
-Because LLMs still make mistakes (e.g., matching a portrait to a neighboring colleague), deterministic CI checks and an independent nightly auditor gate every change, with human review reserved for ambiguous cases and protected fields~(\autoref{sec:architecture}).
+In practice, candidate discovery and claim verification behave very differently.
+Modern LLMs extract structured facts reliably from a given webpage, i.e., checking whether a listed scholar was promoted or moved to another university.
+Unconstrained web crawling for new scholars, however, has low yield and frequently returns duplicates or ineligible postdocs~(\autoref{sec:discovery}).
+In contrast, community leads from our submission form~(\autoref{sec:submit}) and human-guided browsing of professional networks yield high-precision candidate lists that our agents can verify against official pages.
+Because LLMs still make mistakes (e.g., scraping a neighboring colleague's portrait or misclassifying a term contract), deterministic CI checks and an independent nightly auditor gate every change, leaving ambiguous cases and protected fields for human review~(\autoref{sec:architecture}).
 
-We organize this paper in two parts:
-\begin{itemize}
-\item \textbf{Part~I} (\autoref{sec:goals}--\autoref{sec:limitations}) presents \tool{} as a public resource: its goals, eligibility rules, field taxonomy, data model, user interface, and December 2026 snapshot.
-\item \textbf{Part~II} (\autoref{sec:hard}--\autoref{sec:conclusion}) reports on the maintenance system: our architecture, scheduled routines, discovery economics, revalidation loop, testing gates, and operational lessons.
-\end{itemize}
+The rest of this paper has two parts.
+Part~I (\autoref{sec:goals}--\autoref{sec:limitations}) describes \tool{} as a public resource, covering its goals, eligibility rules, field taxonomy, data model, interface, and December 2026 snapshot.
+Part~II (\autoref{sec:hard}--\autoref{sec:conclusion}) reports on the maintenance system, including our architecture, scheduled routines, discovery economics, revalidation loop, testing gates, and operational lessons.
 
 \begin{center}
 \setlength{\fboxsep}{6pt}
@@ -132,45 +169,54 @@ We organize this paper in two parts:
 \vspace{0.6em}
 \noindent\rule{\linewidth}{0.4pt}
 \begin{center}
-{\Large\textbf{Part I: \tool{}: Purpose, People, and Content}}
+{\Large\textbf{Part I: Directory Design and Content}}
 \end{center}
 \noindent\rule{\linewidth}{0.4pt}
 \vspace{0.4em}
 
 \section{Goals and Intended Uses}
 \label{sec:goals}
+% \tool{} answers a practical question: if someone wants to find Vietnamese-heritage scholars in a specific country, institution, sector, or field, where can they look?
+% We designed the site around five primary use cases:
+% \begin{itemize}
+% \item \textbf{Finding a mentor or advisor.}
+% Prospective graduate students seeking advisors who share their background can filter by field and location instead of scanning department pages one by one.
+% For example, an engineering query immediately surfaces established researchers such as \vplink{Nam-Trung+Nguyen}{Nam-Trung Nguyen} at Griffith University and \vplink{Tho+Le-Ngoc}{Tho Le-Ngoc} at McGill University.
+% \item \textbf{Connecting across institutions.}
+% A scholar relocating to a new region can filter by city, state, or country to find nearby peers (e.g., \vplink{Nhan+Phan-Thien}{Nhan Phan-Thien}, \vplink{Hai+Minh+Duong}{Hai Minh Duong}, and \vplink{Han+Vinh+Huynh}{Han Vinh Huynh} at the National University of Singapore).
+% \item \textbf{Organizing events and committees.}
+% Conference chairs, professional societies, and student groups can combine field, sector, and honors filters to identify keynote speakers, panelists, and committee members.
+% \item \textbf{Documenting diaspora contributions.}
+% Journalists, academic offices, and cultural organizations have a verified starting point for highlighting Vietnamese scholarly reach across generations---from 1939 Paris doctorate \vplink{Buu-Hoi+Nguyen-Phuc}{Buu-Hoi Nguyen-Phuc} (CNRS Director of Research) and 1962 UC Berkeley PhD \vplink{Xuong+Nguyen-Huu}{Xuong Nguyen-Huu} (UC San Diego) to newly hired assistant professors and industry research leads.
+% \item \textbf{Exploring institutional and geographic patterns.}
+% Runtime aggregations~(\autoref{sec:results}) let visitors inspect how recorded scholars distribute across disciplines, sectors, institutions, and countries.
+% \end{itemize}
+%
+% It is equally important to state what \tool{} is \emph{not}.
+% We do not rank scholars or institutions, and we never intend to.
+% Nor is \tool{} a demographic census: coverage reflects web visibility and search scope~(\autoref{sec:limitations}).
 \tool{} answers a practical question: if someone wants to find Vietnamese-heritage scholars in a specific country, institution, sector, or field, where can they look?
-We designed the site around five primary use cases:
-\begin{itemize}
-\item \textbf{Finding a mentor or advisor.}
-Prospective graduate students seeking advisors who share their background can filter by field and location instead of scanning department pages one by one.
-For example, an engineering query immediately surfaces established researchers such as \vplink{Nam-Trung+Nguyen}{Nam-Trung Nguyen} at Griffith University and \vplink{Tho+Le-Ngoc}{Tho Le-Ngoc} at McGill University.
-\item \textbf{Connecting across institutions.}
-A scholar relocating to a new region can filter by city, state, or country to find nearby peers (e.g., \vplink{Nhan+Phan-Thien}{Nhan Phan-Thien}, \vplink{Hai+Minh+Duong}{Hai Minh Duong}, and \vplink{Han+Vinh+Huynh}{Han Vinh Huynh} at the National University of Singapore).
-\item \textbf{Organizing events and committees.}
-Conference chairs, professional societies, and student groups can combine field, sector, and honors filters to identify keynote speakers, panelists, and committee members.
-\item \textbf{Documenting diaspora contributions.}
-Journalists, academic offices, and cultural organizations have a verified starting point for highlighting Vietnamese scholarly reach across generations---from 1939 Paris doctorate \vplink{Buu-Hoi+Nguyen-Phuc}{Buu-Hoi Nguyen-Phuc} (CNRS Director of Research) and 1962 UC Berkeley PhD \vplink{Xuong+Nguyen-Huu}{Xuong Nguyen-Huu} (UC San Diego) to newly hired assistant professors and industry research leads.
-\item \textbf{Exploring institutional and geographic patterns.}
-Runtime aggregations~(\autoref{sec:results}) let visitors inspect how recorded scholars distribute across disciplines, sectors, institutions, and countries.
-\end{itemize}
+Prospective graduate students seeking advisors can filter by field and location instead of scanning department pages one by one (e.g., an engineering query immediately surfaces \vplink{Nam-Trung+Nguyen}{Nam-Trung Nguyen} at Griffith University and \vplink{Tho+Le-Ngoc}{Tho Le-Ngoc} at McGill University).
+Similarly, a researcher relocating to a new city or country can locate nearby peers (e.g., \vplink{Nhan+Phan-Thien}{Nhan Phan-Thien}, \vplink{Hai+Minh+Duong}{Hai Minh Duong}, and \vplink{Han+Vinh+Huynh}{Han Vinh Huynh} at the National University of Singapore), and conference chairs or student organizations can combine field, sector, and honors filters to identify keynote speakers, panelists, and committee members.
 
-It is equally important to state what \tool{} is \emph{not}.
-We do not rank scholars or institutions, and we never intend to.
-Nor is \tool{} a demographic census: coverage reflects web visibility and search scope~(\autoref{sec:limitations}).
+The directory also documents Vietnamese scholarly contributions across generations.
+It spans both historical pioneers who have passed away and prominent active researchers across academia and industry, from 1939 Paris doctorate \vplink{Buu-Hoi+Nguyen-Phuc}{Buu-Hoi Nguyen-Phuc} (CNRS Director of Research), computer graphics pioneer \vplink{Tuong-Phong+Bui}{Bui Tuong Phong} (Stanford University, creator of Phong shading), and 1962 UC Berkeley PhD \vplink{Xuong+Nguyen-Huu}{Xuong Nguyen-Huu} (UC San Diego) to Fields Medalist \vplink{Bao+Chau+Ngo}{Bao Chau Ngo} (The University of Hong Kong) and AI researcher \vplink{Quoc+V.+Le}{Quoc V. Le} (Le Viet Quoc, Discovery Loop).
+In addition, runtime aggregations~(\autoref{sec:results}) let visitors inspect how recorded scholars distribute across disciplines, sectors, institutions, and countries.
+We deliberately avoid ranking scholars or institutions, and \tool{} is not a demographic census: coverage reflects web visibility and search scope~(\autoref{sec:limitations}).
 
-\section{Who Is Included: Eligibility}
+\section{Eligibility}
 \label{sec:eligibility}
-A directory is only as useful as its inclusion rule is clear, and only as trustworthy as that rule is applied consistently.
-Here we summarize who is eligible to appear in \tool{} and why.
+% A directory is only as useful as its inclusion rule is clear, and only as trustworthy as that rule is applied consistently.
+% Here we summarize who is eligible to appear in \tool{} and why.
+To keep \tool{} consistent as it grows, we apply explicit inclusion and exclusion rules to every candidate.
 
 \subsection{Sectors and Accepted Tracks}
 We organize \tool{} into three mutually exclusive sectors backed by a single unified roster: \emph{Academia} (4,772 records), \emph{Gov, Defense \& Labs} (379 records), and \emph{Industry} (361 records).
-A person is included only if reliable public evidence---preferably an official institutional page---confirms (i)~a current primary appointment outside Vietnam (with exceptions for Emeritus and Deceased scholars) and (ii)~a role in one of ten accepted tracks~(\autoref{tab:tracks}).
+A person is included only if reliable public evidence (preferably an official institutional page) confirms (i)~a current primary appointment outside Vietnam, with exceptions for Emeritus and Deceased scholars, and (ii)~a role in one of ten accepted tracks~(\autoref{tab:tracks}).
 
 \begin{table}[t]
 \centering
-\caption{Accepted appointment tracks in \tool{} across all three sectors (December 2026 counts).}
+\caption{Accepted appointment tracks in \tool{} across all three sectors (December 2026 counts; 5,512 total records).}
 \label{tab:tracks}
 \small
 \begin{tabularx}{\linewidth}{@{}lrX@{}}
@@ -193,16 +239,17 @@ Admin and Staff & 10 & Senior academic leader (president, provost, dean) without
 
 \emph{Outside Vietnam} is a scope decision, not a value judgment on Vietnamese universities.
 Domestic institutions already maintain local faculty directories, whereas diaspora scholars are scattered across nearly 1,600 institutions globally without a shared index.
-Each sector and track has clear representatives in our roster: \vplink{Nam-Trung+Nguyen}{Nam-Trung Nguyen} (Tenure-line, Griffith University), \vplink{Thanh+Tran}{Thanh Tran} (Teaching, Rice University), \vplink{Lisa+Huynh}{Lisa Huynh} (Clinical, Stanford University), \vplink{Xuong+Nguyen-Huu}{Xuong Nguyen-Huu} (Emeritus, UC San Diego), \vplink{Jane+X.+Luu}{Jane X. Luu} (Government \& Defense, MIT Lincoln Laboratory), and \vplink{Minh-Thang+Luong}{Minh-Thang Luong} (Industry Research, Google DeepMind).
+We also retain \emph{Emeritus} and \emph{Deceased} tracks so historical figures who shaped their fields remain part of the record.
+Across our ten tracks, representative entries include \vplink{Bao+Chau+Ngo}{Bao Chau Ngo} (Tenure-line, The University of Hong Kong), \vplink{Nam-Trung+Nguyen}{Nam-Trung Nguyen} (Tenure-line, Griffith University), \vplink{Thanh+Tran}{Thanh Tran} (Teaching, Rice University), \vplink{Lisa+Huynh}{Lisa Huynh} (Clinical, Stanford University), \vplink{Xuong+Nguyen-Huu}{Xuong Nguyen-Huu} (Emeritus, UC San Diego), \vplink{Tuong-Phong+Bui}{Bui Tuong Phong} (Deceased, Stanford University), \vplink{Jane+X.+Luu}{Jane X. Luu} (Government \& Defense, MIT Lincoln Laboratory), and \vplink{Quoc+V.+Le}{Quoc V. Le} (Discovery Loop) and \vplink{Minh-Thang+Luong}{Minh-Thang Luong} (Google DeepMind) in Industry Research.
 
-\subsection{Who Is Excluded, and Why}
+\subsection{Exclusions}
 We exclude temporary or term-limited roles, including postdocs, visiting scholars, adjuncts, graduate assistants, and pure software-engineering or non-research industry positions.
 This is a stability choice rather than a judgment on research quality: postdocs and visiting roles turn over every one to three years, which would flood the directory with stale profiles.
 Borderline titles are checked case by case.
 We include plain \code{Instructor} or \code{Research Assistant Professor} appointments only when institutional documentation confirms a continuing faculty ladder rather than a term contract.
 For Professors of Practice and comparable titles, we preserve the institution's official title under the Teaching track.
 
-\subsection{Identity Is Not Inferred from a Name}
+\subsection{Name Signals and Identity}
 We use common Vietnamese given names and surnames (e.g., \code{Nguyen}, \code{Tran}, \code{Le}, \code{Pham}, \code{Vo}, \code{Vu}, \code{Bui}, \code{Do}, \code{Phan}) as search leads, just as a human researcher would.
 A name is only a discovery signal, never proof.
 Once a scholar holds an eligible appointment~(\autoref{tab:tracks}), we never require proof of ethnicity or heritage.
@@ -215,12 +262,14 @@ Anyone who has been misidentified or prefers not to be listed can request a corr
 
 \section{Fields of Study Covered}
 \label{sec:fields}
+% To make over 5,500 records easy to browse by discipline, we classify every entry into one of 17 broad fields~(\autoref{tab:fieldmap}).
+% Rather than inventing an ad hoc taxonomy, we adapt two U.S. federal statistical standards:
+% \begin{itemize}
+% \item The NCES \emph{Classification of Instructional Programs} (CIP), used by U.S. universities for federal reporting~\cite{nces_cip2020}.
+% \item The NSF \emph{Survey of Earned Doctorates} (SED), which groups doctorates into broad disciplinary fields~\cite{nsf_sed}.
+% \end{itemize}
 To make over 5,500 records easy to browse by discipline, we classify every entry into one of 17 broad fields~(\autoref{tab:fieldmap}).
-Rather than inventing an ad hoc taxonomy, we adapt two U.S. federal statistical standards:
-\begin{itemize}
-\item The NCES \emph{Classification of Instructional Programs} (CIP), used by U.S. universities for federal reporting~\cite{nces_cip2020}.
-\item The NSF \emph{Survey of Earned Doctorates} (SED), which groups doctorates into broad disciplinary fields~\cite{nsf_sed}.
-\end{itemize}
+We adapt two U.S. federal statistical standards instead of inventing an ad hoc taxonomy: the NCES \emph{Classification of Instructional Programs} (CIP), used by U.S. universities for federal reporting~\cite{nces_cip2020}, and the NSF \emph{Survey of Earned Doctorates} (SED), which groups doctorates into broad disciplinary fields~\cite{nsf_sed}.
 
 \begin{table}[t]
 \centering
@@ -254,7 +303,7 @@ Others & 30 Multi/Interdisciplinary Studies; unmapped institution-specific field
 
 Several fields combine closely related CIP families for cleaner browsing (e.g., Humanities groups literature, history, philosophy, and languages, while Business \& Economics pairs two disciplines frequently housed in the same school).
 Health Sciences is our largest field, representing 33\% of the roster (1,829 records, including 1,217 Clinical and 415 Tenure-line appointments).
-To keep this group navigable, we subdivide Health Sciences into seven subfields~(\autoref{tab:healthnih}) aligned with the NIH institute structure~\cite{nih_ics}.
+To keep this large group easy to browse, we subdivide Health Sciences into seven subfields~(\autoref{tab:healthnih}) aligned with the NIH institute structure~\cite{nih_ics}.
 
 \begin{table}[t]
 \centering
@@ -276,33 +325,42 @@ Medical Education & CIP 51.12 (Medicine) \\
 \end{tabularx}
 \end{table}
 
-\section{What Information Is Shown, and Why}
+\section{Profile Information}
 \label{sec:whatshown}
-Every field on a profile card~(\autoref{fig:home}) serves a concrete visitor need:
-\begin{itemize}
-\item \textbf{Portrait:}
-Photos help visitors distinguish scholars who share common surnames.
-We store verified portraits locally as WebP assets with recorded source URLs (\code{portraitSource}).
-\item \textbf{Vietnamese Name with Diacritics:}
-Most English-language websites strip diacritics or invert name order.
-We record the authoritative diacritic form (\code{vietnameseName}), and mark any unverified inference separately (\code{vietnameseNameInferred}).
-\item \textbf{Institution, Sector, Department, Rank, and Location:}
-These core fields establish where a scholar works and power faceted filtering.
-\item \textbf{Educational Background:}
-Recorded undergraduate, master's, doctoral, medical, and postdoctoral institutions---plus PhD years and advisors---help students find familiar programs.
-\item \textbf{Curated Honors:}
-We highlight major field-wide distinctions (e.g., academy elections and career awards) while filtering out routine CV entries~(\autoref{sec:honors}).
-\item \textbf{Research Areas and External Links:}
-Keyword tags and links to official profiles, Google Scholar, LinkedIn, and personal/lab pages let visitors verify facts and explore publications directly.
-\item \textbf{Update Timestamp (\code{lastUpdatedAt}):}
-Displaying when stored facts last changed gives visitors an explicit freshness signal.
-\end{itemize}
+% Every field on a profile card~(\autoref{fig:home}) serves a concrete visitor need:
+% \begin{itemize}
+% \item \textbf{Portrait:}
+% Photos help visitors distinguish scholars who share common surnames.
+% We store verified portraits locally as WebP assets with recorded source URLs (\code{portraitSource}).
+% \item \textbf{Vietnamese Name with Diacritics:}
+% Most English-language websites strip diacritics or invert name order.
+% We record the authoritative diacritic form (\code{vietnameseName}), and mark any unverified inference separately (\code{vietnameseNameInferred}).
+% \item \textbf{Institution, Sector, Department, Rank, and Location:}
+% These core fields establish where a scholar works and power faceted filtering.
+% \item \textbf{Educational Background:}
+% Recorded undergraduate, master's, doctoral, medical, and postdoctoral institutions---plus PhD years and advisors---help students find familiar programs.
+% \item \textbf{Curated Honors:}
+% We highlight major field-wide distinctions (e.g., academy elections and career awards) while filtering out routine CV entries~(\autoref{sec:honors}).
+% \item \textbf{Research Areas and External Links:}
+% Keyword tags and links to official profiles, Google Scholar, LinkedIn, and personal/lab pages let visitors verify facts and explore publications directly.
+% \item \textbf{Update Timestamp (\code{lastUpdatedAt}):}
+% Displaying when stored facts last changed gives visitors an explicit freshness signal.
+% \end{itemize}
+Every field on a profile card~(\autoref{fig:home}) is chosen to help visitors identify a scholar quickly and verify facts directly.
+Because Vietnamese surnames are highly concentrated, each card displays a locally stored WebP portrait with a recorded provenance URL (\code{portraitSource}) alongside the scholar's diacritic name.
+Most English-language department pages strip diacritics or invert name order, so we store authoritative diacritic spellings in \code{vietnameseName} and flag any unverified inference separately in \code{vietnameseNameInferred}.
+Core appointment fields (institution, sector, department, rank, and location) establish where a scholar works and power faceted filtering.
+
+Below the appointment header, cards list recorded educational history (undergraduate, master's, doctoral, medical, and postdoctoral institutions, plus PhD years and advisors), which helps prospective students find familiar programs and academic lineages.
+We also show curated honors (e.g., national academy elections and career awards, filtered to exclude routine CV items; \autoref{sec:honors}), research-area tags, and outbound links to official institutional profiles, Google Scholar, LinkedIn, and personal or lab pages.
+Finally, each card surfaces a \code{lastUpdatedAt} timestamp showing when stored facts last changed, giving visitors an explicit freshness signal.
 
 \section{Data Model and Curated Attributes}
 \label{sec:model}
 The public source of truth is a single JSON roster file (\code{public/data.json}), paired with a separate relationship graph (\code{public/relationships.json}) and a per-record timestamp map (\code{public/updates.json}).
 \autoref{tab:schema} summarizes the stored record schema in \code{src/data.ts}.
-Each entry carries an immutable \code{vp-\#\#\#\#} identifier shared across all three sectors; the sector itself is derived deterministically from \code{institutionType} and \code{track}.
+Early versions of \tool{} split Academia, Gov/Labs, and Industry into separate roster files and HTML entry points, which duplicated search logic and caused schema drift across maintenance routines.
+Consolidating all three sectors into \code{public/data.json} under one immutable \code{vp-\#\#\#\#} identifier namespace (with the sector derived deterministically from \code{institutionType} and \code{track}) eliminated that drift while keeping the legacy \code{labs.html} and \code{industry.html} URLs as redirects.
 Keeping \code{lastUpdatedAt} in \code{updates.json} lets our build stamp timestamps automatically only when a record's facts change, keeping Git diffs focused on real data edits.
 
 \begin{table}[t]
@@ -406,15 +464,15 @@ Every submission enters a review queue; no external form submission can mutate \
 \label{fig:submit}
 \end{figure}
 
-\section{What the Directory Reveals}
+\section{December 2026 Snapshot}
 \label{sec:results}
-Beyond individual lookup, \tool{} gives an empirical snapshot of the recorded Vietnamese research diaspora.
-Rather than storing static numbers that drift out of date, we recompute all aggregate views in the browser whenever the page renders.
+\tool{} also summarizes the current roster directly in the browser, recomputing all counts and charts on page load so summary views never drift from the underlying records.
 
 \autoref{tab:snapshot} summarizes the December 2026 snapshot (generated via \code{npm run analyze}).
 The roster contains 5,512 verified records across 1,596 institutions in 49 countries: 4,772 in Academia, 379 in Gov, Defense \& Labs, and 361 in Industry.
 Among the 3,224 U.S. records, California (898), Texas (422), New York (158), Massachusetts (133), Illinois (114), and Florida (107) hold the largest counts; California and Texas alone account for 41\% of U.S. entries.
-Among the 2,288 international records, the largest concentrations appear in Australia (507), France (396), the United Kingdom (266), Canada (228), Japan (174), Germany (104), Taiwan (79), and Singapore (64).
+
+Internationally, the 2,288 records are most concentrated in Australia (507), France (396), the United Kingdom (266), Canada (228), Japan (174), Germany (104), Taiwan (79), and Singapore (64).
 Across broad fields, Health Sciences (1,829), Business \& Economics (754), Computer \& Information Sciences (625), Engineering (624), and Mathematics (276) are the five largest groups.
 Within the roster, Health Sciences makes up 48\% of U.S. entries versus 13\% internationally, whereas Business \& Economics (23\% vs.\ 7\%), Engineering (18\% vs.\ 7\%), and Computing (16\% vs.\ 8%) hold higher shares outside the United States.
 
@@ -440,7 +498,7 @@ Earliest Doctoral Year & 1939 & Latest Doctoral Year & 2026 \\
 \end{tabular}
 \end{table}
 
-Recorded doctoral years span 87 years (1939--2026), from early pioneers such as \vplink{Buu-Hoi+Nguyen-Phuc}{Buu-Hoi Nguyen-Phuc} (1939, Paris) and \vplink{Xuong+Nguyen-Huu}{Xuong Nguyen-Huu} (1962, UC Berkeley) to 2026 graduates.
+Recorded doctoral years span 87 years (1939--2026), from early pioneers such as \vplink{Buu-Hoi+Nguyen-Phuc}{Buu-Hoi Nguyen-Phuc} (1939, Paris), \vplink{Xuong+Nguyen-Huu}{Xuong Nguyen-Huu} (1962, UC Berkeley), and \vplink{Tuong-Phong+Bui}{Bui Tuong Phong} (1973, University of Utah) to 2026 graduates.
 Because every derived chart and count is recomputed from primary records at render time, moving a scholar or correcting a track updates all dependent views automatically.
 
 \section{Limitations and Ethical Considerations}
@@ -453,27 +511,34 @@ Ethically, we collect only publicly available professional data and never store 
 \vspace{0.6em}
 \noindent\rule{\linewidth}{0.4pt}
 \begin{center}
-{\Large\textbf{Part II: Building and Maintaining \tool{}: A Technical Report}}
+{\Large\textbf{Part II: Automated Maintenance}}
 \end{center}
 \noindent\rule{\linewidth}{0.4pt}
 \vspace{0.4em}
 
-\section{Why Maintaining the Directory Is Hard}
+\section{Maintenance Challenges}
 \label{sec:hard}
-Keeping a public scholarly directory accurate against the open web poses five recurring engineering challenges:
-\begin{enumerate}
-\item \textbf{Open-World Search:}
-No global registry of Vietnamese-diaspora scholars exists; eligible researchers are spread across thousands of departments and labs.
-\item \textbf{Heterogeneous Web Sources:}
-Department pages, lab sites, CVs, and institutional directories vary widely in layout, freshness, and authority.
-\item \textbf{Non-Standard Academic Titles:}
-Titles such as ``Lecturer'' (U.K./Australia vs.\ U.S.) or ``Research Assistant Professor'' carry very different permanence rules across institutions.
-\item \textbf{Name Disambiguation:}
-Vietnamese surnames are highly concentrated, so verifying identity requires jointly checking full names, affiliations, portraits, and research topics.
-\item \textbf{Link Rot and Site Redesigns:}
-Universities routinely migrate CMS platforms and break profile URLs~\cite{bar-yossef2004sic}.
-Our pipeline must distinguish a broken link or redirect from a genuine departure.
-\end{enumerate}
+% Keeping a public scholarly directory accurate against the open web poses five recurring engineering challenges:
+% \begin{enumerate}
+% \item \textbf{Open-World Search:}
+% No global registry of Vietnamese-diaspora scholars exists; eligible researchers are spread across thousands of departments and labs.
+% \item \textbf{Heterogeneous Web Sources:}
+% Department pages, lab sites, CVs, and institutional directories vary widely in layout, freshness, and authority.
+% \item \textbf{Non-Standard Academic Titles:}
+% Titles such as ``Lecturer'' (U.K./Australia vs.\ U.S.) or ``Research Assistant Professor'' carry very different permanence rules across institutions.
+% \item \textbf{Name Disambiguation:}
+% Vietnamese surnames are highly concentrated, so verifying identity requires jointly checking full names, affiliations, portraits, and research topics.
+% \item \textbf{Link Rot and Site Redesigns:}
+% Universities routinely migrate CMS platforms and break profile URLs~\cite{bar-yossef2004sic}.
+% Our pipeline must distinguish a broken link or redirect from a genuine departure.
+% \end{enumerate}
+Keeping a public scholarly directory accurate against the open web is hard for two reasons: the initial discovery space is unbounded, and existing institutional pages drift constantly.
+Because no global registry of Vietnamese-diaspora scholars exists, eligible researchers are scattered across thousands of department pages, lab sites, CVs, and institutional directories that vary widely in layout and freshness.
+Titles are not standardized across countries either: ``Lecturer'' denotes a permanent faculty role in the U.K. and Australia but often a term contract in the United States, and ``Research Assistant Professor'' carries different permanence rules from one university to the next.
+
+Identity resolution and link rot compound these issues.
+Vietnamese surnames are highly concentrated, so matching two pages requires jointly checking full names, affiliations, portraits, and research areas rather than relying on name strings alone.
+At the same time, universities regularly migrate CMS platforms and break profile URLs~\cite{bar-yossef2004sic}, forcing our maintenance pipeline to distinguish a broken link or redirect from an actual departure.
 
 \section{System Architecture}
 \label{sec:architecture}
@@ -537,15 +602,16 @@ Audit & Nightly & Re-verify PRs and Issues at least 12 hours old against live so
 
 Four deterministic GitHub Actions complement the cloud routines without invoking an LLM: a monthly link-health sweep, a twice-weekly automation watchdog that flags stalled routines or aged PRs, Playwright end-to-end tests on code changes, and automatic branch cleanup after merges.
 
-Before any change lands on \code{main}, CI enforces strict deterministic invariants:
-\begin{itemize}
-\item \textbf{Schema Conformance:}
-Mandatory fields must be present, URLs must use valid HTTP(S) schemes, and tracks must match our ten accepted values.
-\item \textbf{Identifier Stability:}
-Identifiers are immutable, one person keeps one identifier across moves, and retired identifiers are never reused.
-\item \textbf{Provenance Enforcement:}
-Stored honors must declare an accepted category, HTTPS source URL, and non-future year (or \code{null}).
-\end{itemize}
+% Before any change lands on \code{main}, CI enforces strict deterministic invariants:
+% \begin{itemize}
+% \item \textbf{Schema Conformance:}
+% Mandatory fields must be present, URLs must use valid HTTP(S) schemes, and tracks must match our ten accepted values.
+% \item \textbf{Identifier Stability:}
+% Identifiers are immutable, one person keeps one identifier across moves, and retired identifiers are never reused.
+% \item \textbf{Provenance Enforcement:}
+% Stored honors must declare an accepted category, HTTPS source URL, and non-future year (or \code{null}).
+% \end{itemize}
+Before any change lands on \code{main}, CI enforces three deterministic invariants: (i)~schema conformance (mandatory fields present, valid HTTP(S) URLs, and tracks limited to our ten accepted values), (ii)~identifier stability (immutable \code{vp-\#\#\#\#} IDs preserved across institutional moves, with retired IDs never reused), and (iii)~provenance enforcement (every stored honor declares an accepted category, HTTPS source URL, and non-future year or \code{null}).
 
 The nightly auditor runs in a separate session and only processes items at least 12 hours old.
 It re-verifies each claim against live webpages rather than trusting the producer's summary, merges only when CI is green, and leaves ambiguous identities or conflicts with human-submitted \code{directFields} open for the maintainer.
@@ -561,36 +627,46 @@ Candidate leads are deduplicated against the canonical roster (checking names an
 
 \subsection{Cold-Start Discovery vs.\ Targeted Maintenance}
 \label{sec:economics}
-Scaling \tool{} from zero to 5,512 verified records exposed a clear operational asymmetry between \emph{cold-start discovery} and \emph{targeted maintenance}:
-\begin{itemize}
-\item \textbf{Cold-Start Discovery (High Effort, Lower Yield):}
-Because Vietnamese scholars represent a small share of global faculty, broad autonomous web sweeps spend substantial search and reasoning effort per eligible addition.
-Agents frequently rediscover listed scholars, encounter ineligible postdocs or students, or parse noisy staff directories.
-\item \textbf{Targeted Maintenance (Bounded Effort, High Precision):}
-Once a scholar or candidate lead is known, LLM agents excel at targeted verification against official URLs (e.g., checking for promotions, moves, soft-404 redirects, new honors, or updated Scholar links) because the task is bounded and checked by deterministic validation gates.
-\end{itemize}
+% Scaling \tool{} from zero to 5,512 verified records exposed a clear operational asymmetry between \emph{cold-start discovery} and \emph{targeted maintenance}:
+% \begin{itemize}
+% \item \textbf{Cold-Start Discovery (High Effort, Lower Yield):}
+% Because Vietnamese scholars represent a small share of global faculty, broad autonomous web sweeps spend substantial search and reasoning effort per eligible addition.
+% Agents frequently rediscover listed scholars, encounter ineligible postdocs or students, or parse noisy staff directories.
+% \item \textbf{Targeted Maintenance (Bounded Effort, High Precision):}
+% Once a scholar or candidate lead is known, LLM agents excel at targeted verification against official URLs (e.g., checking for promotions, moves, soft-404 redirects, new honors, or updated Scholar links) because the task is bounded and checked by deterministic validation gates.
+% \end{itemize}
+Scaling \tool{} from zero to 5,512 verified records showed a clear gap between \emph{cold-start discovery} and \emph{targeted maintenance}.
+Because Vietnamese scholars make up a small share of global faculty, broad autonomous web sweeps spend substantial search and reasoning effort per eligible addition; agents frequently rediscover already-listed scholars, encounter ineligible postdocs or students, or parse noisy staff directories.
+Once a scholar or candidate lead is known, however, targeted verification is much cheaper and far more precise: checking an official URL for promotions, moves, soft-404 redirects, new honors, or updated Scholar links is a bounded task whose outputs are checked by deterministic validation gates.
 
 \subsection{Human-Guided Network Sourcing}
 \label{sec:linkedin}
-To overcome cold-start friction without wasting agent capacity on blind crawling, we pair automated verification with human-guided sourcing from professional networks (such as LinkedIn) and community submissions.
-Professional recommendation graphs encode strong co-authorship, labmate, and alumni clustering: a human curator scanning those clusters can collect dozens of high-precision candidate leads quickly without automated search cost.
-Those leads then flow into our standard verification pipeline:
-\begin{enumerate}
-\item An agent locates the scholar's official institutional directory or research-lab page (whether on a U.S. \code{.edu} domain, an international university domain, or a lab site).
-\item The agent extracts the verified track, official rank, department, and education or honors evidence.
-\item Deterministic CI checks validate schema rules, deduplication, local WebP portraits, and HTTPS sources.
-\item The independent auditor re-checks the live source and commits the verified record.
-\end{enumerate}
+% To overcome cold-start friction without wasting agent capacity on blind crawling, we pair automated verification with human-guided sourcing from professional networks (such as LinkedIn) and community submissions.
+% Professional recommendation graphs encode strong co-authorship, labmate, and alumni clustering: a human curator scanning those clusters can collect dozens of high-precision candidate leads quickly without automated search cost.
+% Those leads then flow into our standard verification pipeline:
+% \begin{enumerate}
+% \item An agent locates the scholar's official institutional directory or research-lab page (whether on a U.S. \code{.edu} domain, an international university domain, or a lab site).
+% \item The agent extracts the verified track, official rank, department, and education or honors evidence.
+% \item Deterministic CI checks validate schema rules, deduplication, local WebP portraits, and HTTPS sources.
+% \item The independent auditor re-checks the live source and commits the verified record.
+% \end{enumerate}
+%
+% This division of labor---human curators and community contributors supplying high-yield leads, paired with agent pipelines for live verification and ongoing revalidation---scales far better than either purely manual curation or blind autonomous crawling.
+To avoid spending agent capacity on blind crawling, we pair automated verification with human-guided sourcing from professional networks (e.g., LinkedIn) and community submissions.
+Professional recommendation graphs reflect co-authorship, labmate, and alumni clusters, allowing a human curator to collect dozens of high-precision candidate leads quickly at minimal cost.
 
-This division of labor---human curators and community contributors supplying high-yield leads, paired with agent pipelines for live verification and ongoing revalidation---scales far better than either purely manual curation or blind autonomous crawling.
+Each lead then enters the standard verification pipeline.
+An agent locates the scholar's official institutional or lab page (e.g., a U.S. \code{.edu} profile, an international university directory, or a corporate research page) and extracts the verified track, rank, department, and education or honors evidence.
+Deterministic CI checks then validate schema rules, deduplication, local WebP portraits, and HTTPS provenance, and the independent nightly auditor re-checks the live source before committing the record.
+In practice, letting humans and community contributors supply high-yield leads while agents handle live verification and ongoing revalidation scales far better than purely manual curation or unconstrained web crawling.
 
 \section{Evidence and Verification}
 \label{sec:evidence}
 We separate candidate discovery strictly from claim verification.
-An official institutional page is our primary evidence standard, corroborated by personal/lab pages, Google Scholar profiles, and award announcements for education and honors.
-Under the principle \emph{AI proposes, evidence decides}~\cite{amershi2014power}, we treat every LLM output as an unverified hypothesis until confirmed against live public sources.
+An official institutional page is our primary evidence standard, corroborated by personal or lab pages, Google Scholar profiles, and award announcements for education and honors.
+Every LLM output is treated as an unverified proposal until confirmed against live public sources~\cite{amershi2014power}.
 
-\section{Continuous Revalidation and Self-Maintenance}
+\section{Continuous Revalidation}
 \label{sec:maintenance}
 \autoref{fig:lifecycle} illustrates the two loops governing \tool{} maintenance: expansion and periodic revalidation.
 
@@ -601,120 +677,209 @@ Under the principle \emph{AI proposes, evidence decides}~\cite{amershi2014power}
 \label{fig:lifecycle}
 \end{figure}
 
-Our revalidation loop checks six things in sequence:
-\begin{enumerate}
-\item \textbf{Profile Liveness:}
-Confirm that the profile URL loads and still names the scholar at the listed institution, distinguishing site redesigns from departures.
-\item \textbf{URL Role Disambiguation:}
-Keep official institutional profiles separate from personal or lab homepages.
-\item \textbf{External Profile Matching:}
-Match Google Scholar and LinkedIn profiles using publication titles and affiliations rather than names alone.
-\item \textbf{Appointment \& Rank Audit:}
-Catch promotions, title updates, emeritus transitions, and track reclassifications.
-\item \textbf{Education, Honors \& Advisor Backfill:}
-Extract verified degrees, doctoral advisors, and qualifying major awards with HTTPS provenance.
-\item \textbf{Auditable Batch Logging:}
-Record every entry checked---including unchanged ones---in the batch PR so the rotation resumes cleanly on the next run.
-\end{enumerate}
+% Our revalidation loop checks six things in sequence:
+% \begin{enumerate}
+% \item \textbf{Profile Liveness:}
+% Confirm that the profile URL loads and still names the scholar at the listed institution, distinguishing site redesigns from departures.
+% \item \textbf{URL Role Disambiguation:}
+% Keep official institutional profiles separate from personal or lab homepages.
+% \item \textbf{External Profile Matching:}
+% Match Google Scholar and LinkedIn profiles using publication titles and affiliations rather than names alone.
+% \item \textbf{Appointment \& Rank Audit:}
+% Catch promotions, title updates, emeritus transitions, and track reclassifications.
+% \item \textbf{Education, Honors \& Advisor Backfill:}
+% Extract verified degrees, doctoral advisors, and qualifying major awards with HTTPS provenance.
+% \item \textbf{Auditable Batch Logging:}
+% Record every entry checked---including unchanged ones---in the batch PR so the rotation resumes cleanly on the next run.
+% \end{enumerate}
+During each revalidation pass, our routines check records in rotation along three stages.
+First, they verify profile liveness and link hygiene, confirming that the official \code{profileUrl} loads and still names the scholar at the listed institution (distinguishing CMS redesigns from departures) while keeping official institutional profiles separate from personal or lab sites.
+Second, they audit appointment and identity metadata: catching promotions, title updates, emeritus transitions, and track reclassifications, while matching external Google Scholar and LinkedIn profiles via publication titles and affiliations rather than names alone.
+Third, they backfill verified degrees, doctoral advisors, and qualifying major honors with HTTPS provenance, and log every checked entry (including unchanged records) in the batch PR so the next rotation resumes cleanly.
 
 \section{Testing and Validation}
 \label{sec:testing}
-Every commit and pull request runs through a layered automated test suite:
-\begin{itemize}
-\item \textbf{Data Invariants:}
-Re-verifies all schema constraints, URL schemes, local portrait files, unique IDs, retired-ID non-reuse, and \code{directFields} protection.
-\item \textbf{Unit Tests:}
-Covers field-mapping heuristics, sector classification, search indexing, diacritic normalization, dynamic facts, and identity matching.
-\item \textbf{Build \& Route Integrity:}
-Verifies deterministic static generation of all 5,512 profile pages, 819 hub pages, and slimmed JSON payloads.
-\item \textbf{End-to-End Smoke Tests:}
-Headless Playwright tests run on code and UI changes to verify search, filter combinations, and the submission flow on the built site.
-\end{itemize}
+% Every commit and pull request runs through a layered automated test suite:
+% \begin{itemize}
+% \item \textbf{Data Invariants:}
+% Re-verifies all schema constraints, URL schemes, local portrait files, unique IDs, retired-ID non-reuse, and \code{directFields} protection.
+% \item \textbf{Unit Tests:}
+% Covers field-mapping heuristics, sector classification, search indexing, diacritic normalization, dynamic facts, and identity matching.
+% \item \textbf{Build \& Route Integrity:}
+% Verifies deterministic static generation of all 5,512 profile pages, 819 hub pages, and slimmed JSON payloads.
+% \item \textbf{End-to-End Smoke Tests:}
+% Headless Playwright tests run on code and UI changes to verify search, filter combinations, and the submission flow on the built site.
+% \end{itemize}
+Every commit and pull request runs through a four-layer automated test suite.
+Data-invariant tests re-verify schema constraints, URL schemes, local portrait files, unique IDs, retired-ID non-reuse, and \code{directFields} protection across the entire roster.
+Unit tests cover field-mapping rules, sector classification, search indexing, diacritic normalization, runtime facts, and identity matching.
+Build tests verify deterministic static generation of all 5,512 profile pages, 819 hub pages, and slimmed JSON payloads, while headless Playwright end-to-end tests run on code and UI changes to exercise search, filter combinations, and the submission workflow on the built site.
 
 \section{Operational Experience}
 \label{sec:experience}
-\autoref{tab:cases} lists six representative maintenance events from our public Git history.
-These commits illustrate how automated proposals, deterministic gates, and human oversight handle duplicates, policy removals, track corrections, institutional moves, diacritic cleanup, and negative regional sweeps.
-Git history provides an auditable event trail, though it is not a controlled benchmark; we do not claim measured precision, recall, or token-cost figures here (see \autoref{sec:conclusion}).
+\tool{} began on August 15, 2026 as a small Computer Science directory (\commitlink{1abd77ec}), expanded within days across STEM and all 17 broad fields (\commitlink{a30f042d}, \commitlink{4799fe81}), and grew through more than 2,650 public commits into its December 2026 snapshot of 5,512 verified records.
+\autoref{tab:cases} lists six representative commits from our public Git history that show how the maintenance pipeline handles real edge cases in practice.
+
+Identity collisions appear in both directions.
+In commit \commitlink{2aa15c0}, an audit flagged ``Tam Nguyen'' and ``Tam V. Nguyen'' at the University of Dayton as potential duplicates; checking the official department page confirmed identical degrees (PhD from NUS in 2013, MS from Chonnam in 2009, BSc from the University of Science in 2005), so we merged them into one record.
+Conversely, in \commitlink{c0c0603}, we removed a duplicate ``Vinh Nguyen'' entry at the University of Waterloo while adding a university suffix to ``Liem Nguyen'' at Case Western to distinguish him from two unrelated ``Liem Nguyen'' entries already on the roster.
+
+Borderline titles and negative sweeps require the same level of evidence.
+In \commitlink{9a4a171}, an automated refresh flagged a UCSF scholar holding the University of California's ``Assistant Adjunct Professor'' title, which is a continuing appointment at UC but conflicts with our exclusion of adjunct roles; the maintainer confirmed the policy boundary and removed the entry rather than carving out an institution-specific exception.
+In \commitlink{ba71beb}, checking Boston University's dental faculty page showed that a scholar stored under a generic ``Teaching'' placeholder actually held a Clinical Assistant Professor appointment, prompting a track correction.
+
+Negative sweeps are logged just as carefully.
+Commit \commitlink{9b31b95} records a bounded Taiwan sweep against a curated 28-person list: 24 scholars were already in \tool{}, and the remaining four were excluded after individual verification (two held Taiwan's term-limited ``Project Assistant Professor'' title, and two lacked an official source).
+Recording negative sweeps prevents later sessions from re-checking the same excluded leads.
+
+Larger maintenance waves show where agent-assisted curation scales well.
+Dispatching bounded institutional slices (e.g., regional groups of four-year universities or historically underrepresented institution lists) across parallel worker sessions scaled discovery far faster than sequential sweeps.
+Agents also reliably verified doctoral advisors against primary institutional archives (e.g., French national thesis records in \commitlink{4bc887ba} and Cornell special-committee chair records in \commitlink{9846ba79}).
+
+Dedicated cross-model audit passes (running one model family to audit repositories and backlogs produced by another) uncovered subtle pipeline bugs that routine checks missed.
+Examples include employer institutions accidentally imported as PhD institutions (\commitlink{702450f0}), cross-field shared personal profiles (\commitlink{283c00ee}), translated university names distorting coverage counts (\commitlink{8f8306f2}), and audit summaries conflating pending proposals with measured outcomes (\commitlink{547a7e1f}).
+Cross-model audits also caught bilingual dissertation metadata pitfalls, such as trailing supervisor roles on McGill records (\commitlink{a4500ff3}) and repository promoter fields accidentally counting the thesis author (\commitlink{19c1ca58}).
+
+At the same time, even past 5,500 records, community submissions and manual leads continue to surface prominent missing faculty and industry researchers, confirming that automated sweeps alone do not reach complete coverage.
+Git history provides an auditable trail of these decisions, though it is not a controlled benchmark; we do not claim measured precision, recall, or token-cost figures here (see \autoref{sec:conclusion}).
 
 \begin{table}[t]
 \centering
-\caption{Representative maintenance events verified in the public Git history.}
+\caption{Six representative maintenance commits in the public \tool{} Git history, illustrating how automated proposals, live verification, and maintainer review handle duplicates, borderline titles, moves, and negative sweeps.}
 \label{tab:cases}
 \small
 \begin{tabularx}{\linewidth}{@{}p{0.18\linewidth}p{0.16\linewidth}X@{}}
 \toprule
 Case & Commit & Action and operational rationale \\
 \midrule
-Duplicate & \commitlink{2aa15c0} & Merged duplicate entries for Tam V. Nguyen at University of Dayton. \\
-Policy removal & \commitlink{9a4a171} & Removed temporary non-faculty role under inclusion criteria. \\
-Track correction & \commitlink{ba71beb} & Reclassified clinical dental faculty from Teaching to Clinical track. \\
+Duplicate & \commitlink{2aa15c0} & Merged ``Tam Nguyen'' and ``Tam V. Nguyen'' at University of Dayton after confirming identical degrees. \\
+Policy removal & \commitlink{9a4a171} & Removed UC ``Assistant Adjunct Professor'' entry after maintainer confirmed the adjunct exclusion rule. \\
+Track correction & \commitlink{ba71beb} & Reclassified BU dental faculty from generic Teaching placeholder to Clinical Assistant Professor. \\
 Affiliation move & \commitlink{c1f4380} & Updated institution and profile URL for Nguyen-Truc-Dao Nguyen. \\
-Name cleanup & \commitlink{c0c0603} & Standardized diacritic spelling and resolved redundant name suffixes. \\
-Negative sweep & \commitlink{9b31b95} & Recorded completed Taiwan audit with zero false-positive additions. \\
+Name disambiguation & \commitlink{c0c0603} & Removed a duplicate Waterloo entry and standardized institution suffixes for distinct ``Liem Nguyen'' records. \\
+Negative sweep & \commitlink{9b31b95} & Audited 28-person Taiwan list: 24 already listed, four excluded (two term-limited titles, two unsourced). \\
 \bottomrule
 \end{tabularx}
 \end{table}
 
-\section{What Failed and Practical Engineering Lessons}
+\section{Lessons Learned}
 \label{sec:lessons}
-Running \tool{} in production exposed several automation shortcuts that failed in practice, each yielding a concrete engineering rule we now enforce:
-\begin{enumerate}
-\item \textbf{No Unconstrained LLM Recall (AI Proposes, Determinism Decides):}
-Asking models to list faculty from memory produces plausible hallucinations---fabricated titles, wrong departments, and non-existent appointments~\cite{ji2023survey}.
-We restrict LLMs to live web retrieval and proposal generation, while deterministic code enforces every schema and business invariant.
-\item \textbf{No Surname-Only Filtering (Partition and Verify):}
-Inferring heritage from surnames alone yields high false-positive rates while missing scholars with non-Vietnamese surnames~\cite{mateos2007name}.
-We partition discovery into bounded institution-by-field slices and require independent institutional verification.
-\item \textbf{No Status-Code-Only Liveness (Semantic Verification \& Corroborated Removals):}
-Checking HTTP 200 vs.\ 404 fails because university CMS platforms (e.g., Drupal and WordPress) frequently redirect deleted faculty URLs to generic department pages with HTTP 200 (soft-404s).
-We require semantic checks confirming the scholar's name and affiliation on the destination page, and we never remove an entry from a broken link alone without secondary corroboration.
-\item \textbf{No Unconstrained Portrait Scraping (Face and Aspect Gates):}
-Naive image extraction grabs campus buildings, logos, or neighboring headshots in faculty grids.
-Every portrait must pass aspect-ratio bounds, single-face detection, and visual verification before landing as a local WebP asset.
-\item \textbf{Protect Ground-Truth Submissions (\code{directFields}):}
-Unattended sweeps previously tried to overwrite human-submitted diacritic names, honors, or portraits with stripped web data.
-We shield facts the web cannot settle in a sorted \code{directFields} list that automation cannot mutate, while leaving checkable appointment fields open to verified updates.
-\item \textbf{Prevent Honors Inflation (Strict Taxonomy + Provenance):}
-Prompting LLMs to scrape ``awards'' from CVs pulls in travel grants, poster prizes, and internal stipends.
-We enforce a five-category schema backed by mandatory HTTPS provenance URLs.
-\item \textbf{Separate Producers from Reviewers (Independent Audit):}
-No producer agent merges its own roster PR or assigns a new ID; a separate nightly auditor re-verifies proposals against live sources on green CI.
-\item \textbf{Compute Aggregates at Runtime:}
-We never store precomputed counts or leaderboards in the repository, eliminating silent statistical drift whenever underlying records change.
-\end{enumerate}
+% Running \tool{} in production exposed several automation shortcuts that failed in practice, each yielding a concrete engineering rule we now enforce:
+% \begin{enumerate}
+% \item \textbf{No Unconstrained LLM Recall (AI Proposes, Determinism Decides):}
+% Asking models to list faculty from memory produces plausible hallucinations---fabricated titles, wrong departments, and non-existent appointments~\cite{ji2023survey}.
+% We restrict LLMs to live web retrieval and proposal generation, while deterministic code enforces every schema and business invariant.
+% \item \textbf{No Surname-Only Filtering (Partition and Verify):}
+% Inferring heritage from surnames alone yields high false-positive rates while missing scholars with non-Vietnamese surnames~\cite{mateos2007name}.
+% We partition discovery into bounded institution-by-field slices and require independent institutional verification.
+% \item \textbf{No Status-Code-Only Liveness (Semantic Verification \& Corroborated Removals):}
+% Checking HTTP 200 vs.\ 404 fails because university CMS platforms (e.g., Drupal and WordPress) frequently redirect deleted faculty URLs to generic department pages with HTTP 200 (soft-404s).
+% We require semantic checks confirming the scholar's name and affiliation on the destination page, and we never remove an entry from a broken link alone without secondary corroboration.
+% \item \textbf{No Unconstrained Portrait Scraping (Face and Aspect Gates):}
+% Naive image extraction grabs campus buildings, logos, or neighboring headshots in faculty grids.
+% Every portrait must pass aspect-ratio bounds, single-face detection, and visual verification before landing as a local WebP asset.
+% \item \textbf{Protect Ground-Truth Submissions (\code{directFields}):}
+% Unattended sweeps previously tried to overwrite human-submitted diacritic names, honors, or portraits with stripped web data.
+% We shield facts the web cannot settle in a sorted \code{directFields} list that automation cannot mutate, while leaving checkable appointment fields open to verified updates.
+% \item \textbf{Prevent Honors Inflation (Strict Taxonomy + Provenance):}
+% Prompting LLMs to scrape ``awards'' from CVs pulls in travel grants, poster prizes, and internal stipends.
+% We enforce a five-category schema backed by mandatory HTTPS provenance URLs.
+% \item \textbf{Separate Producers from Reviewers (Independent Audit):}
+% No producer agent merges its own roster PR or assigns a new ID; a separate nightly auditor re-verifies proposals against live sources on green CI.
+% \item \textbf{Compute Aggregates at Runtime:}
+% We never store precomputed counts or leaderboards in the repository, eliminating silent statistical drift whenever underlying records change.
+% \end{enumerate}
+Running \tool{} in production exposed several automation shortcuts that looked reasonable on paper but failed against the live web.
+Each failure led to a concrete engineering invariant that our pipeline now enforces.
+
+\paragraph{Live retrieval and Vietnamese names.}
+Early experiments that asked LLMs to list faculty from parametric memory produced plausible hallucinations, i.e., fabricated titles, wrong departments, and non-existent appointments~\cite{ji2023survey}.
+Filtering candidates by surname alone likewise produced high false-positive rates (e.g., matching Gaelic \code{Mac} surnames or non-Vietnamese scholars with overlapping romanized names) while missing scholars with non-Vietnamese surnames~\cite{mateos2007name}.
+
+Even when an LLM correctly identified a Vietnamese scholar, diacritic inference frequently inverted two-syllable given and middle names (e.g., reversing the order of \code{Thu Hang} when reconstructing diacritics), while automated screening occasionally rejected genuine Vietnamese names until human review updated the rules.
+Borderline appointments also required explicit maintainer rulings codified in our instructions, including treating ``Lecturer Emeritus'' as Emeritus, keeping actively publishing industry researchers even without a PhD, and trusting an official university page whenever a scholar's personal site is outdated.
+We therefore restrict LLMs to live web retrieval over bounded institution-by-field slices and require independent institutional verification for every proposed record, while deterministic code enforces all schema and business invariants.
+
+\paragraph{Modern web liveness hazards.}
+Checking HTTP status codes (200 vs.\ 404) proved unreliable for link maintenance.
+Drupal and WordPress sites often redirect deleted faculty URLs to generic department pages with HTTP 200 (soft-404s), and production runs also hit SSO sign-in redirects, browser placeholders, and closed staff pages (\commitlink{eddeee92}), empty Profiles RNS records whose page headings still matched (\commitlink{c4a19e6b}), live servers returning \code{HEAD 410} that succeeded on \code{GET} (\commitlink{b30709b5}), and JavaScript-rendered profiles that required an optional headless Chromium pass (\commitlink{971a2d2d}).
+We require semantic verification confirming the scholar's name and affiliation on the destination page, and we never remove an entry from a broken link alone without secondary corroboration.
+
+\paragraph{Portrait-scraping hazards.}
+Portrait extraction failed in similarly subtle ways.
+Automated scrapers pulled in directory UI controls and stock images (\commitlink{4555352b}), tracking beacons and ambiguous group galleries (\commitlink{7f1fb8a7}), shared-site photos lacking person-specific evidence (\commitlink{d20b5b70}), and wrong-person headshots (\commitlink{b4f4c5a3}), at one point requiring us to repair 103 invalid portrait batches (\commitlink{cc0b4482}) and strip contradictory boilerplate from 38 review notes (\commitlink{ec63b26d}).
+Every candidate portrait now passes aspect-ratio bounds, single-face detection, person-specific provenance checks, and visual review before landing as a local WebP asset.
+
+\paragraph{Protecting ground-truth submissions and preventing honors inflation.}
+Unattended refresh routines previously overwrote human-submitted diacritic names, honors, and portraits with ASCII-stripped or lower-quality web data.
+To stop this regression, we record facts that the web cannot settle (e.g., \code{vietnameseName}, \code{honors}, and \code{portrait}) in a sorted \code{directFields} array that automation cannot modify, while leaving checkable appointment fields (e.g., rank, department, and profile URL) open to verified updates.
+We also found that prompting LLMs to extract ``awards'' from CVs pulled in travel grants, student poster prizes, and internal stipends.
+Restricting \code{honors} to five defined categories (\autoref{tab:honors}) and requiring an HTTPS provenance URL for every item eliminated that noise.
+
+\paragraph{Routine stalls and model tiering.}
+Running scheduled cloud routines over months revealed operational failure modes that rarely appear in one-off prototypes.
+Cloud routines occasionally stalled silently and opened zero PRs or Issues because of permission prompts, missing environment tools, or egress-proxy and access-denied blocks on institutional pages; meanwhile, long-running interactive sessions degraded as context grew and hit token limits unless broken into bounded waves.
+Even the nightly auditor occasionally kept appending comments to multi-week-old Issues instead of closing or escalating them, motivating explicit queue tracking by ID (\commitlink{8371e3b6}) and our twice-weekly GitHub Actions watchdog.
+
+In practice, model tiering and strict role separation both mattered.
+Lighter models handled bounded lookup and verification waves cheaply, whereas stronger frontier models were needed when relationship or link-audit routines stalled or missed indirect academic lineages.
+Separating producers from reviewers (no producer merges its own roster PR or assigns a new \code{vp-\#\#\#\#} identifier) and computing all counts and leaderboards at runtime prevented both self-approved errors and silent statistical drift.
+
+\paragraph{SEO, search, and UI issues.}
+Publishing thousands of static profile pages introduced web-engineering issues outside the data pipeline itself.
+Listing all 5,500+ individual profile pages in \code{sitemap.xml} and regenerating HTML asset hashes on every build caused search-engine crawl-budget leaks; focusing \code{sitemap.xml} on core and hub pages (\commitlink{98234c28}) and stopping HTML build-hash churn (\commitlink{b9e8442b}) resolved those indexing issues.
+Real-world browsing also exposed UX issues that automated unit tests missed: custom keyboard shortcuts interfered with standard browser shortcuts (e.g., Find in Firefox) and were removed, mobile profile cards wrapped action icons awkwardly until fixed, and search tokenization initially missed queries that omitted middle initials (e.g., searching ``Minh Ta'' failed to match ``Minh C. Ta'').
 
 \section{Related Work}
 \label{sec:related}
-\tool{} builds on three lines of prior work:
-\begin{itemize}
-\item \textbf{Entity Resolution and Web Extraction:}
-Classical entity resolution focuses on blocking and deduplication in relational databases~\cite{christophides2019er,elmagarmid2007duplicate}, while recent work applies LLMs to entity matching~\cite{peeters2023llm,li2024er}.
-In contrast, we combine LLM extraction with deterministic provenance gates and an independent audit loop for ongoing scholarly appointment maintenance.
-\item \textbf{Scholarly Knowledge Graphs:}
-Platforms such as OpenAlex~\cite{priem2022openalex}, DBLP, and ORCID index publications and citation networks, but do not track active appointment tracks, diaspora community visibility, or curated major honors across sectors.
-\item \textbf{Federal Educational Taxonomies:}
-We ground our browsing taxonomy in NCES CIP~\cite{nces_cip2020}, NSF SED~\cite{nsf_sed}, and NIH institute structures~\cite{nih_ics} so visitors encounter familiar categories rather than an ad hoc schema.
-\end{itemize}
+% \tool{} builds on three lines of prior work:
+% \begin{itemize}
+% \item \textbf{Entity Resolution and Web Extraction:}
+% Classical entity resolution focuses on blocking and deduplication in relational databases~\cite{christophides2019er,elmagarmid2007duplicate}, while recent work applies LLMs to entity matching~\cite{peeters2023llm,li2024er}.
+% In contrast, we combine LLM extraction with deterministic provenance gates and an independent audit loop for ongoing scholarly appointment maintenance.
+% \item \textbf{Scholarly Knowledge Graphs:}
+% Platforms such as OpenAlex~\cite{priem2022openalex}, DBLP, and ORCID index publications and citation networks, but do not track active appointment tracks, diaspora community visibility, or curated major honors across sectors.
+% \item \textbf{Federal Educational Taxonomies:}
+% We ground our browsing taxonomy in NCES CIP~\cite{nces_cip2020}, NSF SED~\cite{nsf_sed}, and NIH institute structures~\cite{nih_ics} so visitors encounter familiar categories rather than an ad hoc schema.
+% \end{itemize}
+\tool{} relates to three lines of prior work: entity resolution, scholarly knowledge graphs, and federal disciplinary taxonomies.
+
+\paragraph{Entity resolution and LLM web extraction.}
+Classical entity resolution focuses on blocking, schema matching, and deduplication over relational tables~\cite{christophides2019er,elmagarmid2007duplicate}.
+More recent work applies LLMs directly to entity matching and structured web extraction~\cite{peeters2023llm,li2024er}.
+In contrast, \tool{} targets continuous maintenance over a changing public web, pairing LLM extraction with deterministic provenance gates, protected \code{directFields}, and an independent nightly audit loop.
+
+\paragraph{Scholarly knowledge graphs.}
+Open scholarly platforms such as OpenAlex~\cite{priem2022openalex}, DBLP, and ORCID index publications, venues, and citation links at global scale.
+However, these systems focus on bibliographic metadata rather than active appointment tracks, diaspora community discovery, or curated major honors across academic, government, and industry labs.
+\tool{} complements them by linking directly to Google Scholar and institutional profiles while maintaining verified appointment and sector metadata.
+
+\paragraph{Federal educational taxonomies.}
+We base \tool{}'s browsing hierarchy on established U.S. statistical standards: NCES CIP~\cite{nces_cip2020}, NSF SED~\cite{nsf_sed}, and the NIH institute structure~\cite{nih_ics}.
+Adapting these standards into 17 broad fields and seven Health Sciences subfields gives visitors familiar categories while keeping cross-institution comparisons consistent.
 
 \section{Conclusion and Future Work}
 \label{sec:conclusion}
-\tool{} shows that a specialized, evidence-backed public directory can scale past 5,500 verified scholars and stay current without an army of human editors.
-By combining bounded LLM research routines, deterministic validation gates, and an independent nightly auditor, we keep profiles across Academia, Gov, Defense \& Labs, and Industry grounded in verifiable public sources.
+% \tool{} shows that a specialized, evidence-backed public directory can scale past 5,500 verified scholars and stay current without an army of human editors.
+% By combining bounded LLM research routines, deterministic validation gates, and an independent nightly auditor, we keep profiles across Academia, Gov, Defense \& Labs, and Industry grounded in verifiable public sources.
+%
+% Looking ahead, we plan to extend \tool{} in four directions:
+% \begin{itemize}
+% \item \textbf{Quantitative Maintenance Evaluation:}
+% Instrument candidate denominators, rejection reasons, API cost, and detection latency on a labeled benchmark to measure precision and recall.
+% \item \textbf{Expanding Academic Genealogy:}
+% Grow our initial graph of 370 verified advisor and collaboration links in \code{public/relationships.json} into broader multi-generational mentorship trees.
+% \item \textbf{Collaboration Bridges with Vietnam:}
+% Help domestic universities and institutes connect with diaspora researchers for guest lectures, joint grants, and sabbatical visits.
+% \item \textbf{Self-Service Profile Claiming:}
+% Let listed scholars verify their institutional email to propose direct updates while preserving our deterministic validation gates.
+% \end{itemize}
+%
+% Across all of these extensions, our operating rule remains unchanged: \emph{AI proposes, evidence decides}.
+\tool{} demonstrates that a specialized, evidence-backed public directory can scale past 5,500 verified scholars and stay current without a large manual editorial team.
+Combining bounded LLM research routines, deterministic validation gates, and an independent nightly auditor keeps records across Academia, Gov, Defense \& Labs, and Industry grounded in verifiable institutional sources.
 
-Looking ahead, we plan to extend \tool{} in four directions:
-\begin{itemize}
-\item \textbf{Quantitative Maintenance Evaluation:}
-Instrument candidate denominators, rejection reasons, API cost, and detection latency on a labeled benchmark to measure precision and recall.
-\item \textbf{Expanding Academic Genealogy:}
-Grow our initial graph of 370 verified advisor and collaboration links in \code{public/relationships.json} into broader multi-generational mentorship trees.
-\item \textbf{Collaboration Bridges with Vietnam:}
-Help domestic universities and institutes connect with diaspora researchers for guest lectures, joint grants, and sabbatical visits.
-\item \textbf{Self-Service Profile Claiming:}
-Let listed scholars verify their institutional email to propose direct updates while preserving our deterministic validation gates.
-\end{itemize}
-
-Across all of these extensions, our operating rule remains unchanged: \emph{AI proposes, evidence decides}.
+We plan to extend \tool{} in four directions: (i)~instrumenting candidate denominators, rejection reasons, API cost, and detection latency on a labeled benchmark to measure precision and recall directly; (ii)~expanding our initial graph of 370 verified advisor and collaboration links in \code{public/relationships.json} into broader multi-generational academic genealogies; (iii)~building practical collaboration links between domestic Vietnamese institutions and diaspora researchers (e.g., for guest lectures, joint grants, and sabbatical visits); and (iv)~adding institutional-email verification so listed scholars can claim their profiles and submit updates directly under the same deterministic validation gates.
 
 \clearpage
 \bibliographystyle{plain}
