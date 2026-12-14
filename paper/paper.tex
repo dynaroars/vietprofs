@@ -85,7 +85,7 @@ Each profile pairs a verified portrait and Vietnamese diacritic name with appoin
 
 This paper presents the design of \tool{} (Part~I) and the agent-assisted engineering pipeline that keeps it accurate as scholars move, get promoted, or update their webpages (Part~II).
 Our maintenance pipeline combines scheduled LLM research routines, deterministic CI validation against live institutional pages, and an independent nightly auditor that re-verifies proposals before merging.
-As of December 2026, \tool{} indexes 5,512 verified records across 1,596 institutions in 49 countries (spanning doctoral cohorts from 1939 to 2026, including historical pioneers and active researchers), together with 370 verified academic relationships.
+As of December 2026, \tool{} indexes 5,512 verified records across 1,596 institutions in 49 countries (spanning doctoral cohorts from 1939 to 2026, including historical pioneers and active researchers), together with 401 verified academic relationships across 332 scholars.
 All aggregate counts and charts are computed at runtime in the browser, and every roster change is recorded in public Git history.
 \end{abstract}
 
@@ -124,8 +124,8 @@ Inclusion follows a name-independent rule: a verified, continuing appointment ou
 We exclude temporary roles (e.g., postdocs, visiting scholars, and adjuncts) so the directory stays stable over time.
 
 We map each scholar to one of 17 broad fields of study~(\autoref{sec:fields}), adapted from U.S. federal classifications used by the National Center for Education Statistics (NCES), the National Science Foundation (NSF), and the National Institutes of Health (NIH).
-As of December 2026, \tool{} indexes 5,512 verified records across 1,596 institutions in 49 countries~(\autoref{sec:results}), along with 370 verified advisor, mentorship, and collaboration links.
-Each profile displays a verified portrait, authoritative Vietnamese diacritic name, institution, department, rank, location, degrees, curated honors, research tags, and external links~(\autoref{sec:whatshown}).
+As of December 2026, \tool{} indexes 5,512 verified records across 1,596 institutions in 49 countries~(\autoref{sec:results}), along with 401 verified advisor, mentorship, and collaboration links~(\autoref{sec:connections}).
+Each profile displays a verified portrait, authoritative Vietnamese diacritic name, institution, department, rank, location, degrees, curated honors, research tags, and external links~(\autoref{sec:model}).
 The site runs entirely in the browser, supporting instant scoped search, sector and facet filters, shareable URLs, runtime leaderboards, an interactive U.S. map, a connections view, and a public submission form~(\autoref{sec:ui}).
 
 \subsection{Keeping \tool{} Accurate}
@@ -154,7 +154,7 @@ In contrast, community leads from our submission form~(\autoref{sec:submit}) and
 Because LLMs still make mistakes (e.g., scraping a neighboring colleague's portrait or misclassifying a term contract), deterministic CI checks and an independent nightly auditor gate every change, leaving ambiguous cases and protected fields for human review~(\autoref{sec:architecture}).
 
 The rest of this paper has two parts.
-Part~I (\autoref{sec:goals}--\autoref{sec:limitations}) describes \tool{} as a public resource, covering its goals, eligibility rules, field taxonomy, data model, interface, and December 2026 snapshot.
+Part~I (\autoref{sec:goals}--\autoref{sec:results}) describes \tool{} as a public resource, covering its goals, eligibility rules, field taxonomy, data model, interface, and December 2026 snapshot.
 Part~II (\autoref{sec:hard}--\autoref{sec:conclusion}) reports on the maintenance system, including our architecture, scheduled routines, discovery economics, revalidation loop, testing gates, and operational lessons.
 
 \begin{center}
@@ -202,7 +202,7 @@ Similarly, a researcher relocating to a new city or country can locate nearby pe
 The directory also documents Vietnamese scholarly contributions across generations.
 It spans both historical pioneers who have passed away and prominent active researchers across academia and industry, from 1939 Paris doctorate \vplink{Buu-Hoi+Nguyen-Phuc}{Buu-Hoi Nguyen-Phuc} (CNRS Director of Research), computer graphics pioneer \vplink{Tuong-Phong+Bui}{Bui Tuong Phong} (Stanford University, creator of Phong shading), and 1962 UC Berkeley PhD \vplink{Xuong+Nguyen-Huu}{Xuong Nguyen-Huu} (UC San Diego) to Fields Medalist \vplink{Bao+Chau+Ngo}{Bao Chau Ngo} (The University of Hong Kong) and AI researcher \vplink{Quoc+V.+Le}{Quoc V. Le} (Le Viet Quoc, Discovery Loop).
 In addition, runtime aggregations~(\autoref{sec:results}) let visitors inspect how recorded scholars distribute across disciplines, sectors, institutions, and countries.
-We deliberately avoid ranking scholars or institutions, and \tool{} is not a demographic census: coverage reflects web visibility and search scope~(\autoref{sec:limitations}).
+We deliberately avoid ranking scholars or institutions, and \tool{} is not a demographic census: coverage reflects institutional web visibility and search scope.
 
 \section{Eligibility}
 \label{sec:eligibility}
@@ -325,43 +325,17 @@ Medical Education & CIP 51.12 (Medicine) \\
 \end{tabularx}
 \end{table}
 
-\section{Profile Information}
-\label{sec:whatshown}
-% Every field on a profile card~(\autoref{fig:home}) serves a concrete visitor need:
-% \begin{itemize}
-% \item \textbf{Portrait:}
-% Photos help visitors distinguish scholars who share common surnames.
-% We store verified portraits locally as WebP assets with recorded source URLs (\code{portraitSource}).
-% \item \textbf{Vietnamese Name with Diacritics:}
-% Most English-language websites strip diacritics or invert name order.
-% We record the authoritative diacritic form (\code{vietnameseName}), and mark any unverified inference separately (\code{vietnameseNameInferred}).
-% \item \textbf{Institution, Sector, Department, Rank, and Location:}
-% These core fields establish where a scholar works and power faceted filtering.
-% \item \textbf{Educational Background:}
-% Recorded undergraduate, master's, doctoral, medical, and postdoctoral institutions---plus PhD years and advisors---help students find familiar programs.
-% \item \textbf{Curated Honors:}
-% We highlight major field-wide distinctions (e.g., academy elections and career awards) while filtering out routine CV entries~(\autoref{sec:honors}).
-% \item \textbf{Research Areas and External Links:}
-% Keyword tags and links to official profiles, Google Scholar, LinkedIn, and personal/lab pages let visitors verify facts and explore publications directly.
-% \item \textbf{Update Timestamp (\code{lastUpdatedAt}):}
-% Displaying when stored facts last changed gives visitors an explicit freshness signal.
-% \end{itemize}
-Every field on a profile card~(\autoref{fig:home}) is chosen to help visitors identify a scholar quickly and verify facts directly.
-Because Vietnamese surnames are highly concentrated, each card displays a locally stored WebP portrait with a recorded provenance URL (\code{portraitSource}) alongside the scholar's diacritic name.
-Most English-language department pages strip diacritics or invert name order, so we store authoritative diacritic spellings in \code{vietnameseName} and flag any unverified inference separately in \code{vietnameseNameInferred}.
-Core appointment fields (institution, sector, department, rank, and location) establish where a scholar works and power faceted filtering.
-
-Below the appointment header, cards list recorded educational history (undergraduate, master's, doctoral, medical, and postdoctoral institutions, plus PhD years and advisors), which helps prospective students find familiar programs and academic lineages.
-We also show curated honors (e.g., national academy elections and career awards, filtered to exclude routine CV items; \autoref{sec:honors}), research-area tags, and outbound links to official institutional profiles, Google Scholar, LinkedIn, and personal or lab pages.
-Finally, each card surfaces a \code{lastUpdatedAt} timestamp showing when stored facts last changed, giving visitors an explicit freshness signal.
-
-\section{Data Model and Curated Attributes}
+\section{Data Model and Profile Attributes}
 \label{sec:model}
 The public source of truth is a single JSON roster file (\code{public/data.json}), paired with a separate relationship graph (\code{public/relationships.json}) and a per-record timestamp map (\code{public/updates.json}).
 \autoref{tab:schema} summarizes the stored record schema in \code{src/data.ts}.
 Early versions of \tool{} split Academia, Gov/Labs, and Industry into separate roster files and HTML entry points, which duplicated search logic and caused schema drift across maintenance routines.
 Consolidating all three sectors into \code{public/data.json} under one immutable \code{vp-\#\#\#\#} identifier namespace (with the sector derived deterministically from \code{institutionType} and \code{track}) eliminated that drift while keeping the legacy \code{labs.html} and \code{industry.html} URLs as redirects.
-Keeping \code{lastUpdatedAt} in \code{updates.json} lets our build stamp timestamps automatically only when a record's facts change, keeping Git diffs focused on real data edits.
+
+Every field surfaced on a profile card~(\autoref{fig:home}) helps visitors identify a scholar quickly and verify facts directly.
+Because Vietnamese surnames are highly concentrated, each card pairs a locally stored WebP portrait (with recorded \code{portraitSource}) with an authoritative diacritic spelling in \code{vietnameseName} (flagging any unverified inference separately in \code{vietnameseNameInferred}).
+Core appointment fields (institution, sector, department, rank, and location) power faceted filtering, while recorded degrees, PhD years and advisors, curated honors~(\autoref{sec:honors}), research-area tags, and outbound profile links support deeper verification.
+Keeping \code{lastUpdatedAt} in \code{updates.json} lets our build stamp timestamps automatically only when a record's facts change, giving visitors an explicit freshness signal while keeping Git diffs focused on real data edits.
 
 \begin{table}[t]
 \centering
@@ -422,8 +396,8 @@ The browser loads the slimmed JSON roster and runs search, filtering, and aggreg
 \label{fig:home}
 \end{figure}
 
-\autoref{fig:home} shows the landing page: a scoped search bar, sector tabs (Academia, Gov \& Labs, Industry), combinable location, field, and track filters, dynamic query chips, and scholar cards.
-Alongside the main directory, we provide a connections view (\code{connections.html}) that renders the 370 verified mentor-student and collaboration links from \code{public/relationships.json}.
+\autoref{fig:home} shows the landing page: a scoped search bar, sector tabs (Academia, Gov \& Labs, Industry), combinable location, field, and track filters, dynamic query chips, a client-side shortlist for saving profiles, and scholar cards.
+Alongside the main directory, we generate 5,512 standalone man-page-style profile pages, 819 topic, region, university, and Vietnamese-alumni hub pages, Vietnamese-language mirror pages (\code{/vi/}), and an interactive connections view (\code{connections.html}; \autoref{sec:connections}).
 
 \subsection{Scoped Search and Diacritic Normalization}
 Our search index matches across names, institutions, departments, ranks, research tags, honors, and doctoral alma maters.
@@ -440,13 +414,39 @@ All active filters sync to URL query parameters, making any slice (e.g., Compute
 
 \subsection{Leaderboards, Geographic Map, and Dynamic Facts}
 Below the listing, \tool{} computes live leaderboards for ``Top Faculty Hubs'' and ``Top PhD Alma Maters'' over the currently filtered subset; clicking any entry drills directly into that institution.
-Selecting a U.S. filter or opening ``\emph{Show me something interesting}'' displays an interactive U.S. choropleth map~(\autoref{fig:interesting}) and runtime statistics computed directly from the active roster.
+Selecting a U.S. filter or opening ``\emph{Show me something interesting}'' displays an interactive U.S. choropleth map~(\autoref{fig:interesting}) and runtime tables computed directly from the active roster, including top host countries, top cities, PhD cohorts by decade, top Vietnamese alma maters, and common PhD-to-current-institution paths.
 
 \begin{figure}[t]
 \centering
 \includegraphics[width=0.90\linewidth]{figures/screenshot-interesting.png}
 \caption{Dynamic facts view: interactive U.S. state map and live runtime aggregate counts.}
 \label{fig:interesting}
+\end{figure}
+
+\subsection{Research Connections, Mentorships, and Coauthors}
+\label{sec:connections}
+Beyond individual profiles, \tool{} maps verified academic relationships between listed scholars in \code{public/relationships.json} and renders them on \href{https://vietprofs.roars.dev/connections.html}{\code{connections.html}}~(\autoref{fig:connections}).
+We model seven relationship types: four directional mentorship types (\code{doctoral-advisor}, \code{masters-advisor}, \code{undergraduate-advisor}, and \code{postdoctoral-mentor}) and three symmetric collaboration types (\code{coauthor}, requiring at least two shared works, \code{grant-collaborator}, and \code{patent-coinventor}).
+Every edge stores HTTPS provenance URLs, an evidence summary, and structured work identifiers (e.g., DOIs, grant numbers, or patent IDs) so visitors can audit each link directly.
+
+As of December 2026, the graph holds 401 verified links connecting 332 scholars: 265 coauthor pairs, 106 doctoral-advisor links, eight postdoctoral-mentor links, seven grant-collaborator links, seven patent-coinventor links, six master's-advisor links, and two undergraduate-advisor links.
+Of these 401 links, 312 connect scholars across different institutions and 118 span different countries, illustrating cross-border diaspora collaboration.
+Concrete examples from the live graph include:
+\begin{itemize}
+\item \textbf{Multi-generational academic lineages:}
+The connections view automatically extracts multi-generation mentorship chains, such as \vplink{XuanLong+Nguyen}{XuanLong Nguyen} (University of Michigan) $\to$ \vplink{Nhat+Ho}{Nhat Ho} (UT Austin) $\to$ \vplink{Khai+Nguyen}{Khai Nguyen} (Texas A\&M University); \vplink{Dinh+Phung}{Dinh Phung} (Monash University) $\to$ \vplink{Truyen+Tran}{Truyen Tran} (Deakin University) $\to$ \vplink{Hung+Le}{Hung Le} (Deakin), \vplink{Thanh+Nguyen}{Thanh Nguyen} (NJIT), and \vplink{Thao+Minh+Le}{Thao Minh Le} (Penn State); and an academia-to-industry chain from \vplink{Tien+D.+Bui}{Tien D. Bui} (Concordia University) $\to$ \vplink{Khoa+Luu}{Khoa Luu} (University of Arkansas) $\to$ \vplink{Pha+Nguyen}{Pha Nguyen} (Amazon Web Services).
+\item \textbf{Mentorship and collaboration hubs:}
+High-degree mentors and collaborators surface in live summary tables, e.g., \vplink{Dinh+Phung}{Dinh Phung} (Monash University, 29 links), \vplink{Long+Bao+Le}{Long Bao Le} (INRS, 14), \vplink{Truyen+Tran}{Truyen Tran} (Deakin University, 13), and \vplink{Tho+Le-Ngoc}{Tho Le-Ngoc} (McGill University, 11).
+\item \textbf{Evidence-backed coauthorship:}
+Symmetric edges link directly to shared publications, e.g., \vplink{Ngan+Le}{Ngan Le} $\leftrightarrow$ \vplink{Khoa+Luu}{Khoa Luu} (University of Arkansas, backed by PubMed and DOI records).
+\end{itemize}
+Visitors can filter edges by person, institution, or relationship type, click through to source URLs, and compute the shortest verified path between any two connected scholars directly in the browser.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.90\linewidth]{figures/screenshot-connections.png}
+\caption{Research Connections view: summary metrics, filterable relationship table with clickable evidence links, mentorship lineages, and interactive shortest-path explorer.}
+\label{fig:connections}
 \end{figure}
 
 \subsection{Community Submissions and Corrections}
@@ -476,6 +476,17 @@ Internationally, the 2,288 records are most concentrated in Australia (507), Fra
 Across broad fields, Health Sciences (1,829), Business \& Economics (754), Computer \& Information Sciences (625), Engineering (624), and Mathematics (276) are the five largest groups.
 Within the roster, Health Sciences makes up 48\% of U.S. entries versus 13\% internationally, whereas Business \& Economics (23\% vs.\ 7\%), Engineering (18\% vs.\ 7\%), and Computing (16\% vs.\ 8%) hold higher shares outside the United States.
 
+Institutional concentrations span all three sectors.
+In Academia, the largest recorded hubs are Baylor College of Medicine (85), UC Irvine (83), UCLA (80), UT Southwestern Medical Center (61), Stanford University (59), UCSF (59), UC San Diego (54), and Monash University (52).
+In Gov, Defense \& Labs, the largest hubs are CNRS (34), CSIRO (17), A*STAR (14), Pacific Northwest National Laboratory (11), SINTEF (11), and the World Bank (8).
+In Industry, the largest hubs are Amazon Science (28), IBM Research (15), Google Research (14), Microsoft Research (10), Google DeepMind (8), and Meta (8).
+
+Recorded education metadata also surfaces recurring training pipelines.
+Among Vietnamese undergraduate and training alma maters (also indexed via 37 dedicated alumni hub pages), the largest recorded counts come from Ho Chi Minh City University of Technology (105), Hanoi University of Science and Technology (93), VNU-HCM University of Science (55), Foreign Trade University (38), VNU-Hanoi (36), and National Economics University (31).
+Among doctoral alma maters, UCLA (62), UC Berkeley (61), Monash University (48), the University of Toronto (35), UC Irvine (31), and UIUC (30) lead the roster.
+For curated distinctions, 311 scholars hold 582 verified honors: 185 career awards, 149 major awards, 113 society fellowships, 97 distinguished professorships, and 38 national academy elections.
+Diacritic Vietnamese names appear on 2,767 entries (1,584 sourced, 1,183 inferred), and 158 entries carry protected \code{directFields}.
+
 \begin{table}[t]
 \centering
 \caption{\tool{} snapshot and attribute coverage (December 2026, generated by \code{npm run analyze}).}
@@ -492,21 +503,23 @@ Profile URLs & 5,512 & Local Portraits & 3,737 \\
 Google Scholar URLs & 1,267 & LinkedIn URLs & 1,299 \\
 Personal / Lab URLs & 1,103 & PhD Institutions & 3,664 \\
 PhD Graduation Years & 2,502 & PhD Advisors & 364 \\
-Honors-Bearing Records & 311 & Verified Relationships & 370 \\
+Sourced / Inferred Diacritics & 1,584 / 1,183 & Protected \code{directFields} & 158 \\
+Verified Honors (Scholars) & 582 (311) & Verified Relationships (Scholars) & 401 (332) \\
 Earliest Doctoral Year & 1939 & Latest Doctoral Year & 2026 \\
 \bottomrule
 \end{tabular}
 \end{table}
 
+\begin{figure}[t]
+\centering
+\input{figures/growth.tikz}
+\caption{Growth of \tool{} across 116 daily snapshots from \code{public/stats-history.json} (August 16 to December 14, 2026): verified records grew from 53 to 5,512 across 1,596 institutions, alongside 3,737 local portraits and 582 curated honors.}
+\label{fig:growth}
+\end{figure}
+
+\autoref{fig:growth} plots the directory's growth across 116 daily Git snapshots in \code{public/stats-history.json}, from 53 scholars at 43 U.S. institutions on August 16, 2026 to 5,512 scholars across 1,596 institutions in 49 countries on December 14, 2026.
 Recorded doctoral years span 87 years (1939--2026), from early pioneers such as \vplink{Buu-Hoi+Nguyen-Phuc}{Buu-Hoi Nguyen-Phuc} (1939, Paris), \vplink{Xuong+Nguyen-Huu}{Xuong Nguyen-Huu} (1962, UC Berkeley), and \vplink{Tuong-Phong+Bui}{Bui Tuong Phong} (1973, University of Utah) to 2026 graduates.
 Because every derived chart and count is recomputed from primary records at render time, moving a scholar or correcting a track updates all dependent views automatically.
-
-\section{Limitations and Ethical Considerations}
-\label{sec:limitations}
-\tool{} is a curated public directory, not a demographic census.
-Coverage depends on institutional web transparency, English-language profile availability, and where our search sweeps have focused.
-Roster counts therefore must not be read as population totals, migration paths, or measures of institutional prestige; the U.S.--international field differences in \autoref{sec:results}, for example, reflect search coverage as much as underlying demographics.
-Ethically, we collect only publicly available professional data and never store private contact details, unverified biographical claims, or invasive ethnicity checks.
 
 \vspace{0.6em}
 \noindent\rule{\linewidth}{0.4pt}
@@ -543,7 +556,7 @@ At the same time, universities regularly migrate CMS platforms and break profile
 \section{System Architecture}
 \label{sec:architecture}
 \autoref{fig:arch} shows the \tool{} maintenance architecture.
-Bounded discovery and periodic revalidation tasks feed evidence to LLM agents, whose proposals must pass deterministic CI validation and an independent nightly audit before updating \code{public/data.json}.
+Bounded discovery and periodic revalidation tasks feed evidence to LLM agents under one rule---\emph{AI proposes, evidence decides}~\cite{amershi2014power}: an official institutional page is our primary evidence standard (corroborated by personal or lab pages, Google Scholar profiles, and award announcements), and every proposal must pass deterministic CI validation and an independent nightly audit before updating \code{public/data.json}.
 \autoref{tab:pipeline} summarizes the main subsystems and their automation boundaries.
 
 \begin{figure}[t]
@@ -659,12 +672,6 @@ Each lead then enters the standard verification pipeline.
 An agent locates the scholar's official institutional or lab page (e.g., a U.S. \code{.edu} profile, an international university directory, or a corporate research page) and extracts the verified track, rank, department, and education or honors evidence.
 Deterministic CI checks then validate schema rules, deduplication, local WebP portraits, and HTTPS provenance, and the independent nightly auditor re-checks the live source before committing the record.
 In practice, letting humans and community contributors supply high-yield leads while agents handle live verification and ongoing revalidation scales far better than purely manual curation or unconstrained web crawling.
-
-\section{Evidence and Verification}
-\label{sec:evidence}
-We separate candidate discovery strictly from claim verification.
-An official institutional page is our primary evidence standard, corroborated by personal or lab pages, Google Scholar profiles, and award announcements for education and honors.
-Every LLM output is treated as an unverified proposal until confirmed against live public sources~\cite{amershi2014power}.
 
 \section{Continuous Revalidation}
 \label{sec:maintenance}
@@ -832,31 +839,8 @@ Real-world browsing also exposed UX issues that automated unit tests missed: cus
 
 \section{Related Work}
 \label{sec:related}
-% \tool{} builds on three lines of prior work:
-% \begin{itemize}
-% \item \textbf{Entity Resolution and Web Extraction:}
-% Classical entity resolution focuses on blocking and deduplication in relational databases~\cite{christophides2019er,elmagarmid2007duplicate}, while recent work applies LLMs to entity matching~\cite{peeters2023llm,li2024er}.
-% In contrast, we combine LLM extraction with deterministic provenance gates and an independent audit loop for ongoing scholarly appointment maintenance.
-% \item \textbf{Scholarly Knowledge Graphs:}
-% Platforms such as OpenAlex~\cite{priem2022openalex}, DBLP, and ORCID index publications and citation networks, but do not track active appointment tracks, diaspora community visibility, or curated major honors across sectors.
-% \item \textbf{Federal Educational Taxonomies:}
-% We ground our browsing taxonomy in NCES CIP~\cite{nces_cip2020}, NSF SED~\cite{nsf_sed}, and NIH institute structures~\cite{nih_ics} so visitors encounter familiar categories rather than an ad hoc schema.
-% \end{itemize}
-\tool{} relates to three lines of prior work: entity resolution, scholarly knowledge graphs, and federal disciplinary taxonomies.
-
-\paragraph{Entity resolution and LLM web extraction.}
-Classical entity resolution focuses on blocking, schema matching, and deduplication over relational tables~\cite{christophides2019er,elmagarmid2007duplicate}.
-More recent work applies LLMs directly to entity matching and structured web extraction~\cite{peeters2023llm,li2024er}.
-In contrast, \tool{} targets continuous maintenance over a changing public web, pairing LLM extraction with deterministic provenance gates, protected \code{directFields}, and an independent nightly audit loop.
-
-\paragraph{Scholarly knowledge graphs.}
-Open scholarly platforms such as OpenAlex~\cite{priem2022openalex}, DBLP, and ORCID index publications, venues, and citation links at global scale.
-However, these systems focus on bibliographic metadata rather than active appointment tracks, diaspora community discovery, or curated major honors across academic, government, and industry labs.
-\tool{} complements them by linking directly to Google Scholar and institutional profiles while maintaining verified appointment and sector metadata.
-
-\paragraph{Federal educational taxonomies.}
-We base \tool{}'s browsing hierarchy on established U.S. statistical standards: NCES CIP~\cite{nces_cip2020}, NSF SED~\cite{nsf_sed}, and the NIH institute structure~\cite{nih_ics}.
-Adapting these standards into 17 broad fields and seven Health Sciences subfields gives visitors familiar categories while keeping cross-institution comparisons consistent.
+\tool{} complements scholarly knowledge graphs such as OpenAlex~\cite{priem2022openalex}, DBLP, and ORCID, which index publications and citations rather than active appointment tracks, curated honors, or diaspora community visibility across sectors.
+For discipline browsing, we ground our taxonomy in established U.S. federal classifications---NCES CIP~\cite{nces_cip2020}, NSF SED~\cite{nsf_sed}, and the NIH institute structure~\cite{nih_ics}---instead of an ad hoc schema.
 
 \section{Conclusion and Future Work}
 \label{sec:conclusion}
@@ -879,7 +863,7 @@ Adapting these standards into 17 broad fields and seven Health Sciences subfield
 \tool{} demonstrates that a specialized, evidence-backed public directory can scale past 5,500 verified scholars and stay current without a large manual editorial team.
 Combining bounded LLM research routines, deterministic validation gates, and an independent nightly auditor keeps records across Academia, Gov, Defense \& Labs, and Industry grounded in verifiable institutional sources.
 
-We plan to extend \tool{} in four directions: (i)~instrumenting candidate denominators, rejection reasons, API cost, and detection latency on a labeled benchmark to measure precision and recall directly; (ii)~expanding our initial graph of 370 verified advisor and collaboration links in \code{public/relationships.json} into broader multi-generational academic genealogies; (iii)~building practical collaboration links between domestic Vietnamese institutions and diaspora researchers (e.g., for guest lectures, joint grants, and sabbatical visits); and (iv)~adding institutional-email verification so listed scholars can claim their profiles and submit updates directly under the same deterministic validation gates.
+We plan to extend \tool{} in four directions: (i)~instrumenting candidate denominators, rejection reasons, API cost, and detection latency on a labeled benchmark to measure precision and recall directly; (ii)~expanding our graph of 401 verified advisor and collaboration links in \code{public/relationships.json} into broader multi-generational academic genealogies; (iii)~building practical collaboration links between domestic Vietnamese institutions and diaspora researchers (e.g., for guest lectures, joint grants, and sabbatical visits); and (iv)~adding institutional-email verification so listed scholars can claim their profiles and submit updates directly under the same deterministic validation gates.
 
 \clearpage
 \bibliographystyle{plain}
