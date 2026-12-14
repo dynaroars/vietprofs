@@ -118,10 +118,19 @@
     },
     "vp-0773": {
       "name": "Nghi Nhan Nguyen",
-      "outcome": "not_found",
-      "identitySignals": [],
-      "retrievedAt": "2026-09-15T04:06:34.690Z",
-      "note": "no identity-verified candidate exposed by inspected pages"
+      "outcome": "found",
+      "pageUrl": "https://mse.nfu.edu.tw/en/department/Full_time/Nguyen-Thi-Nghi-Nhan-53279980",
+      "imageUrl": "https://mse.nfu.edu.tw/uploads/member_profile/avatar/693f63b4085777406c36029a/%E9%98%AE%E6%B0%8F%E5%84%80%E4%BB%81.jpeg",
+      "sourceType": "official_faculty",
+      "confidence": "HIGH",
+      "identitySignals": [
+        "name",
+        "institution",
+        "department",
+        "academic profile"
+      ],
+      "retrievedAt": "2026-12-14T15:23:27.174Z",
+      "note": "Visually reviewed. The individual staff page labels this photograph Nguyen Thi Nghi Nhan. Its Chinese counterpart names 阮氏儀仁 and links the same file. The old image is labeled 謝淑惠 on a different card."
     },
     "vp-0794": {
       "name": "Tri Nguyen-Quang",
@@ -141,10 +150,19 @@
     },
     "vp-0814": {
       "name": "Phuong D. Nguyen",
-      "outcome": "not_found",
-      "identitySignals": [],
-      "retrievedAt": "2026-10-14T11:50:37.807Z",
-      "note": "no identity-verified candidate exposed by inspected pages"
+      "outcome": "found",
+      "pageUrl": "https://news.cuanschutz.edu/department-of-surgery/phuong-nguyen-associate-vice-chair-of-global-surgery",
+      "imageUrl": "https://news.cuanschutz.edu/hubfs/Department%20of%20Surgery/Phuong%20Nguyen%2c%20MD.jpeg",
+      "sourceType": "authoritative_academic",
+      "confidence": "MEDIUM",
+      "identitySignals": [
+        "name",
+        "institution",
+        "department",
+        "appointment announcement"
+      ],
+      "retrievedAt": "2026-12-14T15:23:26.976Z",
+      "note": "Visually reviewed. The CU Department of Surgery appointment names Phuong Nguyen, MD and links this image in his article. His role in global surgery and craniofacial work agree with the school and the children’s hospital."
     },
     "vp-0819": {
       "name": "Mylinh T. Nguyen",
@@ -10640,18 +10658,10 @@
       "name": "Jen Nguyen",
       "outcome": "not_found",
       "pageUrl": "https://www.bucknell.edu/fac-staff/jen-nguyen",
-      "imageUrl": "https://px.mountain.com/st?ga_tracking_id=G-XQW5SZLG0R&ga_client_id=712421856.1793829082&shpt=Jen%20Nguyen%20-%20Assistant%20Professor%20of%20Philosophy&dcm_cid=s1793829082%24o1%24g0%24t1793829082%24j60%24l0%24h0.undefined&available_ga=%5B%7B%22id%22%3A%22G-XQW5SZLG0R%22%2C%22sess_id%22%3A%221793829082%22%7D%5D&ga_info=%7B%22status%22%3A%22OK%22%2C%22available_ga%22%3A%5B%7B%22id%22%3A%22G-XQW5SZLG0R%22%2C%22sess_id%22%3A%221793829082%22%7D%5D%2C%22hardcoded_ga%22%3A%22G-XQW5SZLG0R%22%2C%22ga_tracking_id%22%3A%22G-XQW5SZLG0R%22%2C%22ga_client_id%22%3A%22712421856.1793829082%22%2C%22shpt%22%3A%22Jen%20Nguyen%20-%20Assistant%20Professor%20of%20Philosophy%22%2C%22dcm_cid%22%3A%22s1793829082%24o1%24g0%24t1793829082%24j60%24l0%24h0.undefined%22%2C%22mntnis%22%3A%22uqR1c8cR1tM7IjcjjO1mgN8larD1c8zV%22%2C%22execution_workflow%22%3A%7B%22iteration%22%3A1%2C%22getClientIdByCookie%22%3A%22OK%22%2C%22shpt%22%3A%22OK%22%2C%22dcm_cid%22%3A%22OK%22%7D%7D&hardcoded_ga=G-XQW5SZLG0R&meta_tag_data=%5B%7B%22description.content%22%3A%22Jen%20Nguyen%20who%20is%20Assistant%20Professor%20of%20Philosophy.%22%7D%5D&dxver=4.0.0&shaid=39733&plh=https%3A%2F%2Fwww.bucknell.edu%2Ffac-staff%2Fjen-nguyen&cb=76012742596704780term%3Dvalue&shoid=712421856.1793829082&shadditional=googletagmanager%3Dtrue%2Cga4%3Dtrue",
       "sourceType": "official_faculty",
-      "confidence": "HIGH",
-      "identitySignals": [
-        "name",
-        "institution",
-        "department",
-        "rank",
-        "stored_roster_url"
-      ],
+      "identitySignals": [],
       "retrievedAt": "2026-11-04T21:51:21.725Z",
-      "note": "candidate image could not be downloaded"
+      "note": "Rejected a tracking or page-sharing URL on px.mountain.com. No verified portrait in this attempt."
     },
     "vp-2295": {
       "name": "Christine Nguyen - Hawaiʻi Pacific University",
@@ -12577,17 +12587,10 @@
       "name": "Dinh Anh Nhue Nguyen",
       "outcome": "not_found",
       "pageUrl": "https://www.sanbonaventuraseraphicum.org/it/docenti/prof-dinh-anh-nhue-nguyen",
-      "imageUrl": "https://e.dtscout.com/e/?v=1a&pid=5200&site=1&l=https%3A%2F%2Fwww.sanbonaventuraseraphicum.org%2Fit%2Fdocenti%2Fprof-dinh-anh-nhue-nguyen&j=",
       "sourceType": "official_faculty",
-      "confidence": "HIGH",
-      "identitySignals": [
-        "name",
-        "institution",
-        "department",
-        "stored_roster_url"
-      ],
+      "identitySignals": [],
       "retrievedAt": "2026-11-04T22:25:14.277Z",
-      "note": "candidate could not be converted to a local image"
+      "note": "Rejected a tracking or page-sharing URL on e.dtscout.com. No verified portrait in this attempt."
     },
     "vp-2440": {
       "name": "Thang Quyet Tran",
@@ -14298,18 +14301,10 @@
       "name": "Manh Cuong Nguyen",
       "outcome": "not_found",
       "pageUrl": "https://www.uel.ac.uk/about-uel/staff/cuong-nguyen",
-      "imageUrl": "https://bat.bing.net/action/0?ti=121004756&tm=gtm002&Ver=2&mid=bfc86916-98ad-447e-9ed2-ab0043629f0d&bo=2&pi=0&lg=en-US&sw=1280&sh=720&sc=24&nwd=1&tl=Cuong%20Nguyen%20%7C%20University%20of%20East%20London&p=https%3A%2F%2Fwww.uel.ac.uk%2Fabout-uel%2Fstaff%2Fcuong-nguyen&r=&lt=1813&evt=pageLoad&sv=2&asc=D&cdb=AQcB&rn=722539",
       "sourceType": "official_faculty",
-      "confidence": "HIGH",
-      "identitySignals": [
-        "name",
-        "institution",
-        "department",
-        "rank",
-        "stored_roster_url"
-      ],
+      "identitySignals": [],
       "retrievedAt": "2026-11-04T23:26:47.617Z",
-      "note": "candidate image could not be downloaded"
+      "note": "Rejected a tracking or page-sharing URL on bat.bing.net. No verified portrait in this attempt."
     },
     "vp-2585": {
       "name": "Tan Thu Hien Nguyen",
@@ -14503,20 +14498,20 @@
       "confidence": "MEDIUM"
     },
     "vp-0702": {
-      "name": "Hieu P. T. Nguyen",
-      "outcome": "not_found",
-      "pageUrl": "https://ece.njit.edu/hieu-p-t-nguyen",
-      "imageUrl": "https://tvspix.com/t.png?&t=1793790303872&l=tvscientific-pix-o-05f9bf38-e2d3-479e-8b43-65457bfd9039&u3=https%3A%2F%2Fece.njit.edu%2Fhieu-p-t-nguyen",
+      "name": "Hieu Pham Trung Nguyen",
+      "outcome": "found",
+      "pageUrl": "https://www.depts.ttu.edu/ece/faculty/hieu_nguyen/index.php",
+      "imageUrl": "https://www.depts.ttu.edu/ece/faculty/hieu_nguyen/HieuPhoto.JPG",
       "sourceType": "official_faculty",
       "confidence": "HIGH",
       "identitySignals": [
         "name",
         "institution",
         "department",
-        "stored_roster_url"
+        "academic profile"
       ],
-      "retrievedAt": "2026-11-04T11:05:02.248Z",
-      "note": "candidate image could not be downloaded"
+      "retrievedAt": "2026-12-14T15:29:13.689Z",
+      "note": "Visually reviewed. Texas Tech’s Hieu P. Nguyen profile in Electrical and Computer Engineering links HieuPhoto.JPG. The page title, research and faculty image path match the existing portrait. Rechecked the credit and left the archived file unchanged."
     },
     "vp-1369": {
       "name": "Yen Hai Doan",
@@ -21812,16 +21807,10 @@
       "name": "Phong Thanh Tran",
       "outcome": "not_found",
       "pageUrl": "https://institut-curie.org/person/phong-thanh-tran",
-      "imageUrl": "https://nocookie.avads.net/v1/tracking?type=behavior&owner=institutcurie&act=visit&actionTrigger=0&market=FR&lang=fr-FR&url=https%3A%2F%2Finstitut-curie.org%2Fperson%2Fphong-thanh-tran&pageLoadId=institutcurie_1794948335288_551255179",
       "sourceType": "official_faculty",
-      "confidence": "HIGH",
-      "identitySignals": [
-        "name",
-        "institution",
-        "stored_roster_url"
-      ],
+      "identitySignals": [],
       "retrievedAt": "2026-11-17T20:45:33.146Z",
-      "note": "candidate image could not be downloaded"
+      "note": "Rejected a tracking or page-sharing URL on nocookie.avads.net. No verified portrait in this attempt."
     },
     "vp-3639": {
       "name": "Hong Van Le",
@@ -23827,18 +23816,10 @@
       "name": "David Thanh Hien Pucik",
       "outcome": "not_found",
       "pageUrl": "https://www.kcg.edu/en/faculty/associate-professor/d-pucik",
-      "imageUrl": "https://social-plugins.line.me/widget/share?url=https%3A%2F%2Fwww.kcg.edu%2Fen%2Ffaculty%2Fassociate-professor%2Fd-pucik&buttonType=share-a&size=small&count=false&color=default&lang=ja&type=share&ver=3&id=0&origin=https%3A%2F%2Fwww.kcg.edu%2Fen%2Ffaculty%2Fassociate-professor%2Fd-pucik&title=David%20Thanh%20Hien%20Pucik%20%7C%20The%20Kyoto%20College%20of%20Graduate%20Studies%20for%20Informatics&env=REAL",
       "sourceType": "personal_homepage",
-      "confidence": "HIGH",
-      "identitySignals": [
-        "name",
-        "institution",
-        "department",
-        "rank",
-        "stored_roster_url"
-      ],
+      "identitySignals": [],
       "retrievedAt": "2026-12-02T03:01:40.406Z",
-      "note": "candidate could not be converted to a local image"
+      "note": "Rejected a tracking or page-sharing URL on social-plugins.line.me. No verified portrait in this attempt."
     },
     "vp-5443": {
       "name": "Kim Ngan Le Nguyen",
@@ -27724,18 +27705,10 @@
       "name": "Linda Tu Nguyen Rodgers",
       "outcome": "not_found",
       "pageUrl": "https://drexel.edu/medicine/faculty/profiles/linda-tu-nguyen-rodgers/",
-      "imageUrl": "https://tvspix.com/t.png?&t=1796214860138&l=tvscientific-pix-o-f4b13a6f-15a9-4859-93b5-d80178b612af&u3=https%3A%2F%2Fdrexel.edu%2Fmedicine%2Ffaculty%2Fprofiles%2Flinda-tu-nguyen-rodgers%2F",
       "sourceType": "official_faculty",
-      "confidence": "HIGH",
-      "identitySignals": [
-        "name",
-        "institution",
-        "department",
-        "rank",
-        "stored_roster_url"
-      ],
+      "identitySignals": [],
       "retrievedAt": "2026-12-02T12:34:18.243Z",
-      "note": "candidate image could not be downloaded"
+      "note": "Rejected a tracking or page-sharing URL on tvspix.com. No verified portrait in this attempt."
     },
     "vp-4855": {
       "name": "Justin Hien Minh Nguyen",
@@ -28618,17 +28591,10 @@
       "name": "Victor Dang",
       "outcome": "not_found",
       "pageUrl": "https://www.vu.edu.au/staff/victor-dang",
-      "imageUrl": "https://ads-engagement.presage.io/script?site=www.vu.edu.au&full_url=https%3A%2F%2Fwww.vu.edu.au%2Fstaff%2Fvictor-dang&src=gtm",
       "sourceType": "official_faculty",
-      "confidence": "HIGH",
-      "identitySignals": [
-        "name",
-        "institution",
-        "department",
-        "stored_roster_url"
-      ],
+      "identitySignals": [],
       "retrievedAt": "2026-12-02T12:38:44.909Z",
-      "note": "candidate could not be converted to a local image"
+      "note": "Rejected a tracking or page-sharing URL on ads-engagement.presage.io. No verified portrait in this attempt."
     },
     "vp-4920": {
       "name": "Hoa Bui",
@@ -30957,18 +30923,10 @@
       "name": "Elizabeth Bui",
       "outcome": "not_found",
       "pageUrl": "https://www.uttyler.edu/directory/internal-medicine/elizabeth-bui.php",
-      "imageUrl": "https://ad.ipredictive.com/d/track/event?upid=115060&url=[url]&p1=https%3A%2F%2Fwww.uttyler.edu%2Fdirectory%2Finternal-medicine%2Felizabeth-bui.php&p2=undefined&p3=undefined&cache_buster=[timestamp]&ps=1",
       "sourceType": "official_faculty",
-      "confidence": "HIGH",
-      "identitySignals": [
-        "name",
-        "institution",
-        "department",
-        "rank",
-        "stored_roster_url"
-      ],
+      "identitySignals": [],
       "retrievedAt": "2026-12-02T12:52:19.094Z",
-      "note": "candidate image could not be downloaded"
+      "note": "Rejected a tracking or page-sharing URL on ad.ipredictive.com. No verified portrait in this attempt."
     },
     "vp-5090": {
       "name": "Hoang Jacob Vu",
@@ -31200,17 +31158,10 @@
       "name": "Aurelie Du Thanh",
       "outcome": "not_found",
       "pageUrl": "https://www.chu-montpellier.fr/fr/a-propos-du-chu/offre-de-soins/medecins/aurelie-du-thanh-47402",
-      "imageUrl": "https://www.chu-montpellier.fr/fr/envoyer-cette-page-a-un-ami?send_doctor_id=47402&tipurl=https%253A%2F%2Fwww.chu-montpellier.fr%2Ffr%2Fa-propos-du-chu%2Foffre-de-soins%2Fmedecins%2Faurelie-du-thanh-47402&cHash=d56fe1c6ef0a99159672d49ba0479d59",
       "sourceType": "official_faculty",
-      "confidence": "HIGH",
-      "identitySignals": [
-        "name",
-        "institution",
-        "department",
-        "stored_roster_url"
-      ],
+      "identitySignals": [],
       "retrievedAt": "2026-12-02T12:53:57.506Z",
-      "note": "candidate could not be converted to a local image"
+      "note": "Rejected a tracking or page-sharing URL on www.chu-montpellier.fr. No verified portrait in this attempt."
     },
     "vp-5109": {
       "name": "Quang-Nghiep Cao",
@@ -34719,18 +34670,10 @@
       "name": "Bang Tri Tang",
       "outcome": "not_found",
       "pageUrl": "https://drexel.edu/medicine/faculty/profiles/bang-tri-tang/",
-      "imageUrl": "https://tvspix.com/t.png?&t=1796217665948&l=tvscientific-pix-o-f4b13a6f-15a9-4859-93b5-d80178b612af&u3=https%3A%2F%2Fdrexel.edu%2Fmedicine%2Ffaculty%2Fprofiles%2Fbang-tri-tang%2F",
       "sourceType": "official_faculty",
-      "confidence": "HIGH",
-      "identitySignals": [
-        "name",
-        "institution",
-        "department",
-        "rank",
-        "stored_roster_url"
-      ],
+      "identitySignals": [],
       "retrievedAt": "2026-12-02T13:21:04.031Z",
-      "note": "candidate image could not be downloaded"
+      "note": "Rejected a tracking or page-sharing URL on tvspix.com. No verified portrait in this attempt."
     },
     "vp-4558": {
       "name": "Khanh Trinh",
@@ -36889,18 +36832,10 @@
       "name": "Tuan Dinh Le",
       "outcome": "not_found",
       "pageUrl": "https://www.uttyler.edu/directory/epidemiology-and-biostatistics/tuan-dinh-le.php",
-      "imageUrl": "https://ad.ipredictive.com/d/track/event?upid=115060&url=[url]&p1=https%3A%2F%2Fwww.uttyler.edu%2Fdirectory%2Fepidemiology-and-biostatistics%2Ftuan-dinh-le.php&p2=undefined&p3=undefined&cache_buster=[timestamp]&ps=1",
       "sourceType": "official_faculty",
-      "confidence": "HIGH",
-      "identitySignals": [
-        "name",
-        "institution",
-        "department",
-        "rank",
-        "stored_roster_url"
-      ],
+      "identitySignals": [],
       "retrievedAt": "2026-12-02T13:42:06.035Z",
-      "note": "candidate image could not be downloaded"
+      "note": "Rejected a tracking or page-sharing URL on ad.ipredictive.com. No verified portrait in this attempt."
     },
     "vp-4723": {
       "name": "Minh Le",
@@ -38930,18 +38865,10 @@
       "name": "Ngoc Bich Dang",
       "outcome": "not_found",
       "pageUrl": "https://www.excelia-group.fr/faculte-recherche/corps-professoral/departement-academique-marketing/ngoc-bich-dang",
-      "imageUrl": "https://prism.app-us1.com/?a=799410841&u=https%3A%2F%2Fwww.excelia-group.fr%2Ffaculte-recherche%2Fcorps-professoral%2Fdepartement-academique-marketing%2Fngoc-bich-dang",
       "sourceType": "official_faculty",
-      "confidence": "HIGH",
-      "identitySignals": [
-        "name",
-        "institution",
-        "department",
-        "rank",
-        "stored_roster_url"
-      ],
+      "identitySignals": [],
       "retrievedAt": "2026-12-02T14:06:11.422Z",
-      "note": "candidate image could not be downloaded"
+      "note": "Rejected a tracking or page-sharing URL on prism.app-us1.com. No verified portrait in this attempt."
     },
     "vp-3946": {
       "name": "Minh-Ly Lieu",
@@ -41045,18 +40972,10 @@
       "name": "Thanh-Mai Vo",
       "outcome": "not_found",
       "pageUrl": "https://www.slu.edu/medicine/internal-medicine/faculty/vo-thanh-mai.php",
-      "imageUrl": "https://ad.ipredictive.com/d/track/event?upid=116793&cache_buster=1796221010&url=https%3A%2F%2Fwww.slu.edu%2Fmedicine%2Finternal-medicine%2Ffaculty%2Fvo-thanh-mai.php&p1=remarketing&ps=0",
       "sourceType": "official_faculty",
-      "confidence": "HIGH",
-      "identitySignals": [
-        "name",
-        "institution",
-        "department",
-        "rank",
-        "stored_roster_url"
-      ],
+      "identitySignals": [],
       "retrievedAt": "2026-12-02T14:16:48.583Z",
-      "note": "candidate image could not be downloaded"
+      "note": "Rejected a tracking or page-sharing URL on ad.ipredictive.com. No verified portrait in this attempt."
     },
     "vp-4091": {
       "name": "Huong D. Meeks",
@@ -46841,18 +46760,10 @@
       "name": "Ha Van Vo",
       "outcome": "not_found",
       "pageUrl": "https://engineering.mercer.edu/meet-the-faculty/dr-ha-van-vo/",
-      "imageUrl": "https://ad.ipredictive.com/d/track/event?upid=115101&url=[url]&p1=https%3A%2F%2Fengineering.mercer.edu%2Fmeet-the-faculty%2Fdr-ha-van-vo%2F&cache_buster=[timestamp]&ps=1",
       "sourceType": "official_faculty",
-      "confidence": "HIGH",
-      "identitySignals": [
-        "name",
-        "institution",
-        "department",
-        "rank",
-        "stored_roster_url"
-      ],
+      "identitySignals": [],
       "retrievedAt": "2026-12-02T15:16:28.635Z",
-      "note": "candidate image could not be downloaded"
+      "note": "Rejected a tracking or page-sharing URL on ad.ipredictive.com. No verified portrait in this attempt."
     },
     "vp-3420": {
       "name": "Samantha Hoang",
@@ -48541,17 +48452,10 @@
       "name": "Diep Phan",
       "outcome": "not_found",
       "pageUrl": "https://www.beloit.edu/live/profiles/9973-diep-phan",
-      "imageUrl": "https://d.adroll.com/cm/b/out?af0=622e9e02&adroll_fpc=7cc958b46cfd4068082f8eaba807523e-1796225478204&pv=21963227611.30004&arrfrr=https%3A%2F%2Fwww.beloit.edu%2Flive%2Fprofiles%2F9973-diep-phan&advertisable=T2WAU3C5CJCDNKI5IORNUF",
       "sourceType": "official_faculty",
-      "confidence": "HIGH",
-      "identitySignals": [
-        "name",
-        "institution",
-        "department",
-        "stored_roster_url"
-      ],
+      "identitySignals": [],
       "retrievedAt": "2026-12-02T15:31:15.598Z",
-      "note": "candidate image could not be downloaded"
+      "note": "Rejected a tracking or page-sharing URL on d.adroll.com. No verified portrait in this attempt."
     },
     "vp-3538": {
       "name": "Quynh-Anh Nguyen",
@@ -48589,16 +48493,10 @@
       "name": "Tuan Ho Quoc",
       "outcome": "not_found",
       "pageUrl": "https://central.edu/faculty/tuan-ho-quoc/",
-      "imageUrl": "https://d.adroll.com/cm/b/out?af0=622e9e02&adroll_fpc=de000f19c1e8628e3f1b4da917e44776-1796225489872&pv=26417661321.8943&arrfrr=https%3A%2F%2Fcentral.edu%2Ffaculty%2Ftuan-ho-quoc%2F&advertisable=6O5OAIAUNRDQTNUJQO7D42",
       "sourceType": "official_faculty",
-      "confidence": "HIGH",
-      "identitySignals": [
-        "name",
-        "institution",
-        "stored_roster_url"
-      ],
+      "identitySignals": [],
       "retrievedAt": "2026-12-02T15:31:27.807Z",
-      "note": "candidate image could not be downloaded"
+      "note": "Rejected a tracking or page-sharing URL on d.adroll.com. No verified portrait in this attempt."
     },
     "vp-3541": {
       "name": "Giang-Nguyen Thi Nguyen",
@@ -49393,18 +49291,10 @@
       "name": "Buu-Khanh Lam",
       "outcome": "not_found",
       "pageUrl": "https://www.uottawa.ca/faculty-medicine/directory/dr-buu-khanh-lam",
-      "imageUrl": "https://t.co/1/i/adsct?bci=4&dv=America%2FNew_York%26en-US%26Google%20Inc.%26Linux%20x86_64%26255%261280%26720%2624%2624%261280%26720%260%26na%261&eci=3&event=%7B%7D&event_id=33a49d33-2ab5-4a5c-99e1-7e24b7c2cede&integration=advertiser&p_id=Twitter&p_user_id=0&pl_id=3e0a25b9-7714-4ab5-953b-d097b3470a46&tw_ch_fvl=Not%3AA-Brand%2F8.0.0.0%2CChromium%2F156.0.8078.4%2CHeadlessChrome%2F156.0.8078.4&tw_document_href=https%3A%2F%2Fwww.uottawa.ca%2Ffaculty-medicine%2Fdirectory%2Fdr-buu-khanh-lam&tw_engaged_ms=1&tw_iframe_status=0&tw_pid_src=1&tw_session_count=1&tw_session_id=1796225937877-242969226&tw_session_start=1&twpid=tw.1796225937876.29818582964578151&txn_id=o90ux&type=javascript&version=2.4.12",
       "sourceType": "official_faculty",
-      "confidence": "HIGH",
-      "identitySignals": [
-        "name",
-        "institution",
-        "department",
-        "rank",
-        "stored_roster_url"
-      ],
+      "identitySignals": [],
       "retrievedAt": "2026-12-02T15:38:56.714Z",
-      "note": "candidate image could not be downloaded"
+      "note": "Rejected a tracking or page-sharing URL on t.co. No verified portrait in this attempt."
     },
     "vp-3757": {
       "name": "Thi Minh Thai",
@@ -49541,18 +49431,10 @@
       "name": "Jasmine Trang Ha",
       "outcome": "not_found",
       "pageUrl": "https://sociology.uwo.ca/people/faculty-profiles/jasmine-trang-ha.html",
-      "imageUrl": "https://t.co/i/adsct?bci=3&dv=America%2FNew_York%26en-US%26Google%20Inc.%26Linux%20x86_64%26255%261280%26720%2624%2624%261280%26720%260%26na%261&eci=2&event_id=4c7879d4-1ba0-4789-b7ab-b1dfe552e2af&events=%5B%5B%22pageview%22%2C%7B%7D%5D%5D&integration=advertiser&p_id=Twitter&p_user_id=0&pl_id=40ff558e-5c8c-4ac9-9f0f-c9e8cdec6c24&tw_document_href=https%3A%2F%2Fsociology.uwo.ca%2Fpeople%2Ffaculty-profiles%2Fjasmine-trang-ha.html&tw_engaged_ms=10&tw_iframe_status=0&tw_order_quantity=0&tw_pid_src=1&tw_sale_amount=0&tw_session_count=1&tw_session_id=1796226052898-122231486&twpid=tw.1796226052898.62365966740867651&txn_id=o7wj2&type=javascript&version=2.4.12",
       "sourceType": "official_faculty",
-      "confidence": "HIGH",
-      "identitySignals": [
-        "name",
-        "institution",
-        "department",
-        "rank",
-        "stored_roster_url"
-      ],
+      "identitySignals": [],
       "retrievedAt": "2026-12-02T15:40:52.126Z",
-      "note": "candidate image could not be downloaded"
+      "note": "Rejected a tracking or page-sharing URL on t.co. No verified portrait in this attempt."
     },
     "vp-3769": {
       "name": "Viet Nga Cao",
@@ -50369,18 +50251,10 @@
       "name": "Thanh Hai Bui",
       "outcome": "not_found",
       "pageUrl": "https://www.ri.se/en/person/thanh-bui",
-      "imageUrl": "https://bat.bing.net/action/0?ti=97244083&tm=gtm002&Ver=2&mid=d00350b5-acb6-4f43-b75b-016bef45df47&bo=2&gtm_tag_source=1&pi=0&lg=en-US&sw=1280&sh=720&sc=24&nwd=1&tl=Thanh%20Bui%20%7C%20RISE&p=https%3A%2F%2Fwww.ri.se%2Fen%2Fperson%2Fthanh-bui&r=https%3A%2F%2Fwww.ri.se%2Fen%2Fperson%2Fthanh-bui&lt=2396&evt=pageLoad&sv=2&asc=D&cdb=AQIR&rn=52391",
       "sourceType": "official_faculty",
-      "confidence": "HIGH",
-      "identitySignals": [
-        "name",
-        "institution",
-        "department",
-        "rank",
-        "stored_roster_url"
-      ],
+      "identitySignals": [],
       "retrievedAt": "2026-12-02T15:53:22.492Z",
-      "note": "candidate image could not be downloaded"
+      "note": "Rejected a tracking or page-sharing URL on bat.bing.net. No verified portrait in this attempt."
     },
     "vp-3835": {
       "name": "Maria Suong Tjonnas",
@@ -50402,17 +50276,10 @@
       "name": "Huong Nguyen - RISE",
       "outcome": "not_found",
       "pageUrl": "https://www.ri.se/en/person/huong-nguyen",
-      "imageUrl": "https://bat.bing.net/action/0?ti=97244083&tm=gtm002&Ver=2&mid=e49c8fe7-0592-49b4-a8dc-0eeb48c9d43b&bo=2&gtm_tag_source=1&pi=0&lg=en-US&sw=1280&sh=720&sc=24&nwd=1&tl=Huong%20Nguyen,%20Gruppchef%20%7C%20RISE&p=https%3A%2F%2Fwww.ri.se%2Fen%2Fperson%2Fhuong-nguyen&r=https%3A%2F%2Fwww.ri.se%2Fen%2Fperson%2Fhuong-nguyen&lt=2294&evt=pageLoad&sv=2&asc=D&cdb=AQIR&rn=654076",
       "sourceType": "official_faculty",
-      "confidence": "HIGH",
-      "identitySignals": [
-        "name",
-        "institution",
-        "department",
-        "stored_roster_url"
-      ],
+      "identitySignals": [],
       "retrievedAt": "2026-12-02T15:53:37.198Z",
-      "note": "candidate image could not be downloaded"
+      "note": "Rejected a tracking or page-sharing URL on bat.bing.net. No verified portrait in this attempt."
     },
     "vp-3837": {
       "name": "Thanh H. Dellinger",
