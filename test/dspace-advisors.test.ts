@@ -1,0 +1,159 @@
+import assert from 'node:assert/strict';
+import test from 'node:test';
+import { checkDSpaceRecord } from '../scripts/lib/dspace-advisors.ts';
+
+const id = '109334de-31cf-4cc8-a447-feb9d2c12414';
+const url = `https://utoronto.scholaris.ca/server/api/core/items/${id}`;
+const fields = (...values: string[]) => values.map((value, place) => ({ value, place }));
+const metadata = {
+  'dc.type': fields('Thesis'),
+  'dc.description.degree': fields('Ph.D.'),
+  'dc.contributor.author': fields('Tran, Linh Thi'),
+  'dc.contributor.advisor': fields('Jones, Ann ', 'Lê, An'),
+  'dc.contributor.committeeMember': fields('Green, Max'),
+};
+const json = { id, uuid: id, type: 'item', inArchive: true, withdrawn: false, metadata };
+const entry = {
+  url,
+  responseUrl: url,
+  json,
+  graduate: 'Linh Tran',
+  institution: 'University of Toronto',
+  quote: 'dc.contributor.advisor Jones, Ann dc.contributor.advisor Lê, An',
+  advisors: ['Ann Jones', 'An Lê'],
+};
+const checkMetadata = (changes: Record<string, unknown>) =>
+  checkDSpaceRecord({ ...entry, json: { ...json, metadata: { ...metadata, ...changes } } });
+
+test('DSpace requires a single archived item from the doctoral institution', () => {
+  assert.equal(checkDSpaceRecord(entry), null);
+  for (const changes of [
+    { institution: 'Example University' },
+    { institution: undefined },
+    { responseUrl: `${url}?page=1` },
+    { url: url.replace('utoronto.', 'www.'), responseUrl: url.replace('utoronto.', 'www.') },
+    {
+      url: url.replace('core/items', 'discover/search'),
+      responseUrl: url.replace('core/items', 'discover/search'),
+    },
+    { json: { ...json, id: 'wrong' } },
+    { json: { ...json, uuid: 'other' } },
+    { json: { ...json, withdrawn: true } },
+    { json: { ...json, inArchive: false } },
+    { json: { _embedded: { items: [json] } } },
+    { json: null },
+  ])
+    assert.ok(checkDSpaceRecord({ ...entry, ...changes }));
+});
+test('DSpace rejects other graduates, conflicting degrees and incomplete metadata', () => {
+  assert.ok(checkDSpaceRecord({ ...entry, graduate: 'Lan Le' }));
+  for (const changes of [
+    { 'dc.contributor.author': fields('Tran, Linh', 'Vo, Minh') },
+    { 'dc.creator': fields('Vo, Minh') },
+    { 'dc.description.degree': fields('M.Sc.') },
+    { 'thesis.degree.level': fields('Masters') },
+    { 'dc.description.degree': [] },
+    { 'dc.description.degree': [null] },
+    { 'dc.type': fields('Article') },
+    { 'dc.contributor.advisor': fields('Jones, Ann', 'Tran, Linh') },
+    { 'dc.contributor.supervisor': fields('Lee, David') },
+    { 'dc.contributor.supervisor2': fields('Lee, David') },
+    { 'dc.contributor.co-advisor': fields('Lee, David') },
+    { 'dc.contributor.advisor': [...metadata['dc.contributor.advisor']].reverse() },
+  ])
+    assert.ok(checkMetadata(changes));
+});
+test('DSpace requires each labeled value and its complete matching name in source order', () => {
+  for (const advisors of [
+    ['Ann Jones'],
+    ['An Lê', 'Ann Jones'],
+    ['Ann Jones', 'Max Green'],
+    ['Ann Jones', 'Le'],
+    ['Ann Jones', 'Ann Jones'],
+  ])
+    assert.ok(checkDSpaceRecord({ ...entry, advisors }));
+  for (const quote of [
+    'Jones, Ann and Lê, An',
+    'dc.contributor.advisor Jones, Ann',
+    `${entry.quote} dc.contributor.committeeMember Green, Max`,
+  ])
+    assert.ok(checkDSpaceRecord({ ...entry, quote }));
+});
+test('DSpace rejects self-supervision, repeated names and multiple people in one field', () => {
+  for (const field of ['Linh Thi Tran', 'Ann Jones', 'Binh Vu and An Le']) {
+    const label = 'dc.contributor.advisor ';
+    assert.ok(
+      checkDSpaceRecord({
+        ...entry,
+        quote: `${label}Jones, Ann ${label}${field}`,
+        advisors: ['Ann Jones', field],
+        json: {
+          ...json,
+          metadata: { ...metadata, 'dc.contributor.advisor': fields('Jones, Ann', field) },
+        },
+      }),
+    );
+  }
+});
+test('DSpace checks the original supervisor field and local doctoral designation', () => {
+  const anuUrl = url.replace('utoronto.scholaris.ca', 'openresearch-repository.anu.edu.au');
+  const record = {
+    ...entry,
+    url: anuUrl,
+    responseUrl: anuUrl,
+    institution: 'Australian National University',
+    advisors: ['Ann Jones'],
+    quote: 'local.contributor.supervisor Jones, Ann',
+    json: {
+      ...json,
+      metadata: {
+        'dc.type': fields('Thesis (PhD)'),
+        'local.type.degree': fields('Doctor of Philosophy (PhD)'),
+        'dc.contributor.author': fields('Tran, Linh'),
+        'local.contributor.supervisor': fields('Jones, Ann'),
+      },
+    },
+  };
+  assert.equal(checkDSpaceRecord(record), null);
+  assert.ok(checkDSpaceRecord({ ...record, quote: 'dc.contributor.advisor Jones, Ann' }));
+  assert.ok(
+    checkDSpaceRecord({
+      ...record,
+      json: {
+        ...record.json,
+        metadata: { ...record.json.metadata, 'dc.type': fields('Thesis (Masters)') },
+      },
+    }),
+  );
+});
+
+test('Iowa State multi-name advisor metadata can include committee members', () => {
+  const source = url.replace('utoronto.scholaris.ca', 'dr.lib.iastate.edu');
+  const thesis = {
+    ...entry,
+    institution: 'Iowa State University',
+    url: source,
+    responseUrl: source,
+    json: {
+      ...json,
+      metadata: {
+        ...metadata,
+        'dc.type': fields('dissertation'),
+        'thesis.degree.level': fields('dissertation'),
+      },
+    },
+  };
+  assert.match(checkDSpaceRecord(thesis) ?? '', /major professors/);
+  assert.equal(
+    checkDSpaceRecord({
+      ...thesis,
+      advisors: ['Ann Jones'],
+      quote: 'dc.contributor.advisor Jones, Ann',
+      json: {
+        ...json,
+        metadata: { ...thesis.json.metadata, 'dc.contributor.advisor': fields('Jones, Ann') },
+      },
+    }),
+    null,
+  );
+});
