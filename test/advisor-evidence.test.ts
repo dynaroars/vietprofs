@@ -43,6 +43,22 @@ test('advisor evidence must be a passage on the page, with names in that passage
   assert.equal(checkAdvisorPassage(page, 'My PhD advisor was Ann Smith', ['Ann Smith']), null);
 });
 
+test('a repository may put a compound family name before a comma in its advisor field', () => {
+  const quote = 'Mathematical Sciences Advisor/Mentor Van Horn-Morris, Jeremy';
+  const page = `PhD. ${quote}. Committee Member Ryan, John`;
+  const name = 'Jeremy Van Horn-Morris';
+  assert.equal(checkAdvisorPassage(page, quote, [name]), null);
+  const wrong = `advisor not in quote: ${name}`;
+  assert.equal(checkAdvisorPassage(page.replace(',', ''), quote, [name]), wrong);
+  assert.equal(checkAdvisorPassage(page, quote.replace(',', ''), [name]), wrong);
+  const list = 'Supervisor: Jill Gray. Committee Member Van Horn-Morris, Jeremy';
+  assert.equal(checkAdvisorPassage(list, list, [name]), wrong);
+  const reversed = 'Advisor: de la Cruz, José A.';
+  assert.equal(checkAdvisorPassage(reversed, reversed, ['José A. de la Cruz']), null);
+  const longer = `${quote}son`;
+  assert.equal(checkAdvisorPassage(longer, longer, [name]), wrong);
+});
+
 test('passage matching respects line breaks, accents, initials, non-Latin names and co-advisors', () => {
   const page = 'Bio. Ph.D. Supervisors:\nDr. Thiện-Hà Nguyễn, Prof. J. A. Silva and 李明. More.';
   const quote = 'Ph.D. Supervisors: Dr Thien Ha Nguyen, Prof J A Silva and 李明';

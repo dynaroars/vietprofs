@@ -14,6 +14,25 @@ function normalized(value: string) {
     .trim();
 }
 
+// Some repositories use "Advisor/Mentor: Van Horn-Morris, Jeremy". Preserve
+// the comma in both the live passage and the quote before moving more than
+// one token. Trying every rotation of a plain list can join different names.
+function hasInvertedFamilyName(page: string, quote: string, tokens: string[]) {
+  if (tokens.length < 3 || !quote.includes(',')) return false;
+  const withCommas = (text: string) => text.split(',').map(normalized).join(' , ');
+  const quoted = withCommas(quote);
+  if (!` ${withCommas(page)} `.includes(` ${quoted} `)) return false;
+  for (let at = 1; at < tokens.length - 1; at++) {
+    const family = tokens.slice(at).join(' ');
+    const given = tokens.slice(0, at).join(' ');
+    const entry = `${family} , ${given}`;
+    if (!quoted.endsWith(entry)) continue;
+    const label = quoted.slice(0, -entry.length);
+    if (/\b(?:advis[oe]r(?: mentor)?|supervisor|promotor) $/.test(label)) return true;
+  }
+  return false;
+}
+
 export function checkAdvisorPassage(
   page: string,
   quote: string,
@@ -45,7 +64,14 @@ export function checkAdvisorPassage(
     const name = normalized(advisor);
     const tokens = name.split(' ');
     const inverted = [tokens.at(-1), ...tokens.slice(0, -1)].join(' ');
-    if (!name || !(padded.includes(` ${name} `) || padded.includes(` ${inverted} `))) {
+    if (
+      !name ||
+      !(
+        padded.includes(` ${name} `) ||
+        padded.includes(` ${inverted} `) ||
+        (!promoter && hasInvertedFamilyName(page, quote, tokens))
+      )
+    ) {
       return `advisor not in quote: ${advisor}`;
     }
   }
