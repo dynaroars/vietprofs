@@ -692,9 +692,12 @@
       "note": "Site says PhD Princeton 2013 \"worked with Professor Michael McAlpine\" only (not an explicit advisor statement); not accepted."
     },
     "vp-0210": {
-      "checkedAt": "2026-12-04",
-      "outcome": "not-found",
-      "note": "Own site/profile read; no explicit doctoral advisor statement (or page blocked/404); one search run"
+      "checkedAt": "2026-12-14",
+      "outcome": "applied",
+      "advisors": [
+        "Vladimír Šverák"
+      ],
+      "source": "https://conservancy.umn.edu/server/api/core/bitstreams/a39d91d7-561e-4ae4-bd75-6bf0782aa3eb/content"
     },
     "vp-0212": {
       "checkedAt": "2026-11-28",
@@ -2586,6 +2589,15 @@
       "checkedAt": "2026-11-28",
       "outcome": "not-found",
       "note": "Personal site/resume have no advisor text; University of Iowa dissertation record not found"
+    },
+    "vp-5298": {
+      "checkedAt": "2026-12-14",
+      "outcome": "applied",
+      "advisors": [
+        "Bongsoon Kang",
+        "Gi-Dong Lee"
+      ],
+      "source": "https://origin.secure.website/wscfus/10577420/30736287/resume-datngo.pdf"
     },
     "vp-5310": {
       "checkedAt": "2026-11-28",
