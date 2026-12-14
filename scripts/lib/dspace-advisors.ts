@@ -5,7 +5,10 @@ import { stripDiacritics } from '../../src/utils.ts';
 import { isMinnesotaTwinCities } from './minnesota-register.ts';
 
 const cambridge = 'api.repository.cam.ac.uk';
+const cornell = 'ecommons.cornell.edu';
+const chair = 'dc.contributor.chair';
 const institutions = new Map([
+  [cornell, 'Cornell University'],
   [cambridge, 'University of Cambridge'],
   ['conservancy.umn.edu', 'University of Minnesota'],
   ['dr.lib.iastate.edu', 'Iowa State University'],
@@ -58,6 +61,25 @@ function doctoralItem(host: string, metadata: Record<string, unknown>) {
     kind[1] === 'Video' &&
     values(metadata, 'dc.description.degree')?.length === 1;
   if (kind.length !== 1 && !thesisWithVideo) return false;
+  const single = (key: string) => {
+    const field = values(metadata, key);
+    return field?.length === 1 ? field[0] : undefined;
+  };
+  // eCommons qualifies its degree name with the discipline. Require the
+  // explicit PhD level and the same field, even on older items with no grantor.
+  if (host === cornell) {
+    const discipline = single('thesis.degree.discipline');
+    if (
+      kind[0] !== 'dissertation or thesis' ||
+      !/^https:\/\/hdl\.handle\.net\/1813\/\d+$/.test(single('dc.identifier.uri') ?? '') ||
+      ('thesis.degree.grantor' in metadata &&
+        single('thesis.degree.grantor') !== institutions.get(host)) ||
+      single('thesis.degree.level') !== 'Doctor of Philosophy' ||
+      !discipline ||
+      single('thesis.degree.name') !== `Ph. D., ${discipline}`
+    )
+      return false;
+  }
   // Reject an explicit conflicting degree even when a different field says PhD.
   const degrees: string[] = [];
   for (const key of [
@@ -67,6 +89,7 @@ function doctoralItem(host: string, metadata: Record<string, unknown>) {
     'mit.thesis.degree',
     'local.type.degree',
   ]) {
+    if (host === cornell && key === 'thesis.degree.name') continue;
     const fields = values(metadata, key);
     if (!fields || fields.length > 1) return false;
     if (
@@ -88,6 +111,7 @@ function doctoralItem(host: string, metadata: Record<string, unknown>) {
     degrees.some((v) => !/^(?:Ph\.?\s?D\.?|Doctoral|Doctor of Philosophy(?: \(PhD\))?)$/i.test(v))
   )
     return false;
+  if (host === cornell) return true;
   if (host === 'dr.lib.iastate.edu') return kind[0] === 'dissertation' && degrees.length > 0;
   // Minnesota records the degree and major in a single catalog description.
   if (host === 'conservancy.umn.edu') return kind[0] === 'Thesis or Dissertation';
@@ -101,15 +125,11 @@ function doctoralItem(host: string, metadata: Record<string, unknown>) {
   }
   if (kind[0] !== 'Thesis') return false;
   if (host === cambridge) {
-    const field = (key: string) => {
-      const vs = values(metadata, key);
-      return vs?.length === 1 ? vs[0] : undefined;
-    };
     return (
-      field('dc.publisher.institution') === institutions.get(host) &&
-      field('dc.type.qualificationlevel') === 'Doctoral' &&
-      field('dc.type.qualificationname') === 'Doctor of Philosophy (PhD)' &&
-      /^(?:PhD|Doctor) in .+/.test(field('dc.type.qualificationtitle') ?? '')
+      single('dc.publisher.institution') === institutions.get(host) &&
+      single('dc.type.qualificationlevel') === 'Doctoral' &&
+      single('dc.type.qualificationname') === 'Doctor of Philosophy (PhD)' &&
+      /^(?:PhD|Doctor) in .+/.test(single('dc.type.qualificationtitle') ?? '')
     );
   }
   if (host === 'digital.lib.washington.edu') {
@@ -242,6 +262,18 @@ export function checkDSpaceRecord({
   if (author.length < 2 || !namesMatch(nameTokens(graduate), author))
     return 'thesis author does not match roster name';
   const keys = [...advisorKeys, 'cam.supervisor'].filter((key) => key in metadata);
+  // The Cornell Graduate School designates the special committee chair as
+  // dissertation supervisor. Other committee members have no such designation.
+  // https://gradschool.cornell.edu/academic-progress/degrees-fields/research-degree-requirements/nominating-your-special-committee/
+  if (match[1] === cornell) {
+    if (
+      keys.length ||
+      values(metadata, chair)?.length !== 1 ||
+      Object.keys(metadata).some((k) => k !== chair && /chair|supervisor|advis[eo]r/i.test(k))
+    )
+      return 'expected one Cornell dissertation chair and no competing supervision fields';
+    keys.push(chair);
+  }
   if ((match[1] === cambridge) !== keys.includes('cam.supervisor'))
     return 'wrong campus supervisor field';
   const minnesota = match[1] === 'conservancy.umn.edu';

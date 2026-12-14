@@ -293,3 +293,63 @@ test('Cambridge requires the awarding institution, doctoral qualification and co
     assert.ok(check(changes));
   assert.ok(checkMetadata({ 'cam.supervisor': fields('Extra, Jane') }));
 });
+
+test('only Cornell PhD records can use the official special committee chair', () => {
+  const source = url.replace('utoronto.scholaris.ca', 'ecommons.cornell.edu');
+  const record = {
+    'dc.identifier.uri': fields('https://hdl.handle.net/1813/12345'),
+    'dc.type': fields('dissertation or thesis'),
+    'thesis.degree.level': fields('Doctor of Philosophy'),
+    'thesis.degree.discipline': fields('Government'),
+    'thesis.degree.name': fields('Ph. D., Government'),
+    'dc.contributor.author': metadata['dc.contributor.author'],
+    'dc.contributor.chair': fields('Frank, Jason'),
+    'dc.contributor.committeeMember': fields('Jones, Ann', 'Green, Max'),
+  };
+  const check = (
+    changes: Record<string, unknown> = {},
+    advisor = 'Jason Frank',
+    quote = 'dc.contributor.chair Frank, Jason',
+  ) =>
+    checkDSpaceRecord({
+      ...entry,
+      url: source,
+      responseUrl: source,
+      institution: 'Cornell University',
+      quote,
+      advisors: [advisor],
+      json: { ...json, metadata: { ...record, ...changes } },
+    });
+  assert.equal(check(), null);
+  assert.equal(check({ 'thesis.degree.grantor': fields('Cornell University') }), null);
+  assert.ok(check({}, 'Ann Jones', 'dc.contributor.committeeMember Jones, Ann'));
+  assert.ok(check({}, 'Ann Jones'));
+  for (const changes of [
+    { 'dc.type': fields('Thesis') },
+    { 'dc.identifier.uri': fields('https://hdl.handle.net/0000/12345') },
+    { 'thesis.degree.grantor': fields('Other University') },
+    { 'thesis.degree.level': fields('Masters') },
+    { 'dc.description.degree': fields('MA') },
+    { 'thesis.degree.discipline': fields('History') },
+    { 'thesis.degree.name': fields('MA, Government') },
+    { 'thesis.degree.name': fields('Ph. D., Government', 'MA, Government') },
+    { 'dc.contributor.chair': [] },
+    { 'dc.contributor.chair': fields('Frank, Jason', 'Jones, Ann') },
+    { 'dc.contributor.coChair': fields('Jones, Ann') },
+    { 'dc.contributor.advisor': fields('Jones, Ann') },
+    { 'local.supervisor2': fields('Jones, Ann') },
+  ])
+    assert.ok(check(changes));
+  const { 'dc.contributor.advisor': _, ...otherSchool } = metadata;
+  assert.ok(
+    checkDSpaceRecord({
+      ...entry,
+      json: {
+        ...json,
+        metadata: { ...otherSchool, 'dc.contributor.chair': fields('Frank, Jason') },
+      },
+      advisors: ['Jason Frank'],
+      quote: 'dc.contributor.chair Frank, Jason',
+    }),
+  );
+});
