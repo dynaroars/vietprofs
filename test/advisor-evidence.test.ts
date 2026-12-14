@@ -1,6 +1,37 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { checkAdvisorPassage, completeAdvisorList } from '../scripts/lib/advisor-evidence.ts';
+import {
+  advisorPageText,
+  checkAdvisorPassage,
+  checkThesesFrRecord,
+  completeAdvisorList,
+} from '../scripts/lib/advisor-evidence.ts';
+
+test('a French dissertation can name a director and co-director with HTML accents', () => {
+  const page = advisorPageText(
+    '<li>Didier Maquin (Co-directeur de th&egrave;se)</li>' +
+      '<li>Jos&eacute; Ragot (Directeur de th&egrave;se)</li>',
+  );
+  const quote = 'Didier Maquin (Co-directeur de thèse) José Ragot (Directeur de thèse)';
+  assert.equal(page, quote);
+  assert.equal(checkAdvisorPassage(page, quote, ['Didier Maquin', 'José Ragot']), null);
+  assert.equal(
+    checkAdvisorPassage(page, quote, ['Marie Luong']),
+    'advisor not in quote: Marie Luong',
+  );
+});
+
+test('decode visible advisor HTML once, preserving unknown references and skipping hidden text', () => {
+  const hidden = ['head', 'script', 'style', 'template', 'noscript']
+    .map((tag) => `<${tag}>Advisor: Ann Smith</${tag}>`)
+    .join('');
+  assert.equal(
+    advisorPageText(
+      `${hidden}<!--Advisor: Ann Smith-->&Eacute;cole&nbsp;d&rsquo;&OElig;uvres &#x110;&#7913;c &amp;eacute; &unknown; &#99999999;`,
+    ),
+    'École d’Œuvres Đức &eacute; &unknown;',
+  );
+});
 
 test('advisor evidence must be a passage on the page, with names in that passage', () => {
   for (const label of [
@@ -37,6 +68,44 @@ test('advisor evidence must be a passage on the page, with names in that passage
     'quote not on page',
   );
   assert.equal(checkAdvisorPassage(page, 'My PhD advisor was Ann Smith', ['Ann Smith']), null);
+});
+
+test('a repository may put a compound family name before a comma in its advisor field', () => {
+  const quote = 'Mathematical Sciences Advisor/Mentor Van Horn-Morris, Jeremy';
+  const page = `PhD. ${quote}. Committee Member Ryan, John`;
+  const name = 'Jeremy Van Horn-Morris';
+  assert.equal(checkAdvisorPassage(page, quote, [name]), null);
+  const wrong = `advisor not in quote: ${name}`;
+  assert.equal(checkAdvisorPassage(page.replace(',', ''), quote, [name]), wrong);
+  assert.equal(checkAdvisorPassage(page, quote.replace(',', ''), [name]), wrong);
+  const list = 'Supervisor: Jill Gray. Committee Member Van Horn-Morris, Jeremy';
+  assert.equal(checkAdvisorPassage(list, list, [name]), wrong);
+  const reversed = 'Advisor: de la Cruz, José A.';
+  assert.equal(checkAdvisorPassage(reversed, reversed, ['José A. de la Cruz']), null);
+  const longer = `${quote}son`;
+  assert.equal(checkAdvisorPassage(longer, longer, [name]), wrong);
+});
+
+test('a trailing parenthesized supervisor role works in both McGill interface languages', () => {
+  const quote = 'Le-Ngoc, Tho (Supervisor)';
+  const name = ['Tho Le-Ngoc'];
+  for (const [role, degree] of [
+    ['Advisor', 'Degree'],
+    ['Direction de recherche', 'Diplôme'],
+  ]) {
+    const page = `${role} ${quote} ${degree} Doctor of Philosophy`;
+    assert.equal(checkAdvisorPassage(page, quote, name), null);
+    for (const invalid of [
+      page.replace(',', ''),
+      page.replace('(Supervisor)', 'Supervisor'),
+      page.replace('Doctor of Philosophy', 'Master of Science'),
+      page.replace('Tho (Supervisor)', 'Thomas (Supervisor)'),
+      page.replace('(Supervisor)', '(Member) Smith, Jane (Supervisor)'),
+      page.replace('(Supervisor)', 'Supervisor Smith, Jane (Supervisor)'),
+    ])
+      assert.ok(checkAdvisorPassage(invalid, quote, name));
+    assert.ok(checkAdvisorPassage(page, 'Le-Ngoc, Tho Supervisor', name));
+  }
 });
 
 test('passage matching respects line breaks, accents, initials, non-Latin names and co-advisors', () => {
@@ -156,6 +225,22 @@ test('an unsuccessful completion preserves both the advisor list and its source'
   const applied = await run(valid, '--complete');
   assert.deepEqual(applied.rows[0].phdAdvisors, ['Ann Louise Smith', 'Hòa Trần']);
   assert.equal(applied.log.people[id].source, source);
+
+  const replacement = 'https://example.edu/thesis';
+  const refresh = {
+    id,
+    name: roster[0].name,
+    found: true,
+    source: replacement,
+    advisors: applied.rows[0].phdAdvisors,
+    quote: 'PhD supervisors: Ann Louise Smith and Hòa Trần',
+  };
+  await writeFile(join(dir, 'input.json'), JSON.stringify([refresh]));
+  assert.deepEqual(await run(valid, '--refresh-source'), applied);
+  assert.deepEqual(await run(refresh.quote, '--refresh-source', '--dry'), applied);
+  const refreshed = await run(refresh.quote, '--refresh-source');
+  assert.deepEqual(refreshed.rows, applied.rows);
+  assert.equal(refreshed.log.people[id].source, replacement);
 });
 
 test('advisor import rejects stale identity, duplicate results and inconsistent hits before writing', async (t) => {
@@ -216,4 +301,142 @@ test('English promoter labels require a doctoral repository record and names aft
   );
   const mismatch = quote.replace('Robert Smith', 'Bob Jones');
   assert.equal(checkAdvisorPassage(record, mismatch, ['Bob Jones']), 'quote not on page');
+});
+
+const recordUrl = 'https://theses.fr/2024EXAM1234.rdf';
+const roleLabel = 'Directeur de thèse / Thesis advisor';
+const person = (role: string, id: string, name: string) =>
+  `<marcrel:${role}>
+  <foaf:Person rdf:about="http://www.idref.fr/${id}/id">
+    <foaf:name>${name}</foaf:name>
+  </foaf:Person>
+</marcrel:${role}>`;
+const thesis = `<rdf:RDF xmlns:marcrel="http://www.loc.gov/loc.terms/relators/">
+  <bibo:Thesis rdf:about="http://www.theses.fr/2024EXAM1234/id">
+    ${person('aut', '000000001', 'Le, An')}
+    <!--${roleLabel}-->${person('ths', '000000002', 'Le Blanc, Cécile')}
+    <!--${roleLabel}-->${person('ths', '000000003', 'Nguyen, Minh')}
+    <!--Committee: Other, Person-->${person('oth', '000000004', 'Other, Person')}
+  </bibo:Thesis>
+</rdf:RDF>`;
+const catalogNames = ['Cécile Le Blanc', 'Minh Nguyen'];
+const catalogQuote = `${roleLabel} Le Blanc, Cécile ${roleLabel} Nguyen, Minh`;
+
+const example = {
+  url: recordUrl,
+  responseUrl: recordUrl,
+  xml: thesis,
+  graduate: 'An Le - Example University',
+  advisors: catalogNames,
+  quote: catalogQuote,
+};
+
+test('theses.fr matches the adjacent labeled MARC fields in catalog order', () => {
+  const check = (names: string[], quote = catalogQuote) =>
+    checkThesesFrRecord({ ...example, quote, advisors: names });
+  assert.equal(check(catalogNames), null);
+  assert.equal(
+    checkThesesFrRecord({ ...example, graduate: 'Binh Nguyen' }),
+    'thesis author does not match roster name',
+  );
+  assert.equal(
+    checkThesesFrRecord({
+      ...example,
+      xml: thesis.replace('Le, An', 'Le Blanc, Cécile'),
+      graduate: 'Cécile Le Blanc',
+    }),
+    'thesis author listed as advisor',
+  );
+  assert.equal(check(['Cecile Le Blanc', 'Minh Nguyen']), null);
+  assert.ok(check(catalogNames.slice(0, 1)));
+  assert.ok(check([...catalogNames].reverse()));
+  assert.ok(check(['Cécile Le Blanc', 'Person Other']));
+  assert.ok(check(['Cécile Blanc', 'Minh Nguyen']));
+  assert.ok(check(catalogNames, 'Thesis advisor Le Blanc, Cécile and Nguyen, Minh'));
+  assert.ok(check(catalogNames, 'Directeur de thèse / Thesis advisor Le Blanc, Cécile'));
+});
+
+test('theses.fr rejects wrong subjects, ambiguous roles and self-supervision', () => {
+  for (const changed of [
+    thesis.replace('2024EXAM1234', '2024EXAM1235'),
+    thesis + thesis,
+    thesis.replace('000000002', '000000001'),
+    thesis.replace('000000003', '000000002'),
+    thesis.replace('Le, An', 'Le Blanc, Cécile'),
+    thesis.replace('marcrel:ths', 'marcrel:oth'),
+    thesis.replace(roleLabel, 'Committee'),
+    thesis.replace('</marcrel:ths>', '</marcrel:ths> <other>gap</other>'),
+    thesis.replace('</bibo:Thesis>', ''),
+    thesis.replace('</bibo:Thesis>', '<marcrel:ths rdf:resource="other"/></bibo:Thesis>'),
+    thesis.replace('marcrel:aut', 'marcrel:oth'),
+  ]) {
+    assert.ok(checkThesesFrRecord({ ...example, xml: changed }));
+  }
+  assert.ok(
+    checkThesesFrRecord({
+      ...example,
+      url: 'https://example.org/2024EXAM1234.rdf',
+      responseUrl: 'https://example.org/2024EXAM1234.rdf',
+    }),
+  );
+});
+
+test('theses.fr accepts its own export only for the same thesis identifier', () => {
+  const check = (url: string) => checkThesesFrRecord({ ...example, responseUrl: url });
+  assert.equal(check('https://theses.fr/api/v1/export/rdf/2024EXAM1234'), null);
+  assert.ok(check('https://theses.fr/api/v1/export/rdf/2024EXAM1235'));
+  assert.ok(check('https://example.org/api/v1/export/rdf/2024EXAM1234'));
+});
+
+test('TeX accent extraction preserves the displayed vowel without folding plain dotless i', () => {
+  const printed = 'Advisor: Vladimír Šverák';
+  const extracted = 'Advisor: Vladimı\u0301r S\u030Cvera\u0301k';
+  assert.equal(checkAdvisorPassage(extracted, printed, ['Vladimír Šverák']), null);
+  assert.ok(checkAdvisorPassage('Advisor: Işık', 'Advisor: Işık', ['Işik']));
+});
+
+test('separate CV blocks each need their own complete doctoral role in source order', () => {
+  const quotes = ['Ann Smith (M.Sc.Eng. and Ph.D. Supervisor)', 'Joe Tran (Ph.D. Co-Supervisor)'];
+  const names = ['Ann Smith', 'Joe Tran'];
+  const page = quotes.join(' Department of Mathematics. Office hours on Monday. ');
+  assert.equal(checkAdvisorPassage(page, quotes, names), null);
+  assert.ok(checkAdvisorPassage(page, quotes.slice(0, 1), names));
+  assert.ok(checkAdvisorPassage(page, [...quotes].reverse(), [...names].reverse()));
+  assert.ok(checkAdvisorPassage(page, quotes, [...names].reverse()));
+  assert.ok(checkAdvisorPassage(page, quotes, ['Ann Smith', 'Ann Smith']));
+  assert.ok(checkAdvisorPassage(quotes.join(' words '.repeat(120)), quotes, names));
+  for (const text of [
+    'Joe Tran',
+    'Joe Tran (M.Sc. Supervisor)',
+    'Joe Tran, committee member. PhD supervisor',
+    'Joe Tran, PhD student',
+    'Joe Tran (postdoctoral supervisor)',
+  ]) {
+    const wrong = [quotes[0], text];
+    assert.ok(checkAdvisorPassage(wrong.join(' '), wrong, names));
+  }
+  const labels = ['PhD supervisor Ann Smith', 'Doctoral co-adviser Joe Tran'];
+  assert.equal(checkAdvisorPassage(labels.join('\n'), labels, names), null);
+  assert.ok(checkAdvisorPassage(page, labels, names));
+});
+
+test('Georgia Tech dissertation chairs require a bounded doctoral CV field', () => {
+  const school = 'Georgia Institute of Technology';
+  const quote = `Ph.D. Student, Operations | ${school}, Atlanta GA Dissertation Chairs: Ana Jones, An Le; Committee:`;
+  const page = `${quote} Bao Vu, J. Lin`;
+  const pair = ['Ana Jones', 'An Le'];
+  assert.equal(checkAdvisorPassage(page, quote, pair, school), null);
+  assert.ok(checkAdvisorPassage(page, quote, pair, 'Another University'));
+  assert.ok(checkAdvisorPassage(page, quote, ['Ana Jones'], school));
+  assert.ok(checkAdvisorPassage(page, quote, ['An Le', 'Ana Jones'], school));
+  assert.ok(checkAdvisorPassage(page, quote, ['Ana Jones', 'Bao Vu'], school));
+  assert.ok(checkAdvisorPassage(page, quote.split(';')[0], pair, school));
+  assert.ok(checkAdvisorPassage(page, quote.replace(', An Le', ''), ['Ana Jones'], school));
+  for (const invalid of [
+    quote.replace('Ph.D.', 'M.S.'),
+    quote.replace('Dissertation Chairs', 'Committee Chairs'),
+    quote.replace(school, 'Example University'),
+    quote.replace('Chairs:', 'Chair:'),
+  ])
+    assert.ok(checkAdvisorPassage(invalid, invalid, pair, school));
 });

@@ -10,6 +10,19 @@ export const schools = [
   'postdocInstitution',
 ] as const;
 export const active = (p: RosterEntry) => p.track !== 'Emeritus' && p.track !== 'Deceased';
+
+// Spot translated university labels for manual review. Preserve the whole campus name
+// and its word order. Even an exact match here is insufficient to combine two counts.
+function universityLabel(name: string) {
+  const english = /^university of (.+)$|^(.+) university$/.exec(name);
+  if (english) return { english: true, place: english[1] ?? english[2] };
+  const local =
+    /^(?:universite (?:de |d )?|universitat |universita (?:degli studi )?di |universidad de )(.+)$|^(.+) (?:universite|universitat)$/.exec(
+      name,
+    );
+  return local ? { english: false, place: local[1] ?? local[2] } : undefined;
+}
+
 // Compare distinct people with the former degree-mention threshold.
 // People with several degrees at one school count once. Keep the original counts for comparison.
 export function feederAudit(rows: Roster) {
@@ -59,13 +72,26 @@ export function feederAudit(rows: Roster) {
     stripDiacritics(key(s))
       .replace(/[^a-z0-9]+/g, ' ')
       .trim();
-  const employers = all.filter((g) => g.active > 0).map((g) => ({ g, label: fold(g.institution) }));
+  const employers = all
+    .filter((g) => g.active > 0)
+    .map((g) => {
+      const label = fold(g.institution);
+      return { g, label, local: universityLabel(label) };
+    });
   const possibleVariants = targets.flatMap((target) => {
     const name = fold(target.institution);
+    const training = universityLabel(name);
     return employers
-      .filter(({ g, label }) => {
+      .filter(({ g, label, local }) => {
         if (target === g || !label || !name) return false;
         if (label === name) return true;
+        if (
+          training &&
+          local &&
+          training.english !== local.english &&
+          training.place === local.place
+        )
+          return true;
         const [short, long] = label.length < name.length ? [label, name] : [name, label];
         return short.split(' ').length >= 3 && long.startsWith(`${short} `);
       })

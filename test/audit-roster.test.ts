@@ -120,3 +120,37 @@ test('feeder gaps flag similar employer names without combining campuses', () =>
     },
   ]);
 });
+
+test('translated labels flag active employers while retaining distinct training counts', () => {
+  for (const [institution, employer] of [
+    ['University of Orléans', 'Université d’Orléans'],
+    ['Aix-Marseille University', 'Aix-Marseille Université'],
+    ['Université Paris-Saclay', 'Paris-Saclay University'],
+    ['University of Lorraine', 'Université de Lorraine'],
+    ['Heidelberg University', 'Universität Heidelberg'],
+    ['University of Trento', 'Università degli Studi di Trento'],
+    ['University of Barcelona', 'Universidad de Barcelona'],
+  ]) {
+    const rows = Array.from({ length: 5 }, (_, i) =>
+      row(String(i), { university: employer, phdInstitution: institution }),
+    );
+    rows.push(row('retired', { university: employer, track: 'Emeritus' }));
+    const report = feederAudit(rows);
+    assert.deepEqual(report.possibleVariants, [{ institution, employer, active: 5 }]);
+    assert.deepEqual(report.targets, [
+      { institution, people: 5, mentions: 5, active: 0, employed: 0 },
+    ]);
+  }
+});
+
+test('translation checks retain campus qualifiers and do not reorder English names', () => {
+  const rows = Array.from({ length: 5 }, (_, i) =>
+    row(String(i), {
+      university: 'Washington University',
+      phdInstitution: 'University of Washington',
+      msInstitution: 'Sorbonne University',
+    }),
+  );
+  rows.push(row('other', { university: 'Université Sorbonne Paris Nord' }));
+  assert.deepEqual(feederAudit(rows).possibleVariants, []);
+});

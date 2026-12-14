@@ -925,6 +925,15 @@
       "outcome": "not-found",
       "note": "Lab/Tufts profile checked; no advisor named."
     },
+    "vp-0442": {
+      "checkedAt": "2026-12-14",
+      "outcome": "applied",
+      "advisors": [
+        "Ha H. Nguyen",
+        "Tho Le-Ngoc"
+      ],
+      "source": "https://www.uakron.edu/engineering/filesdocs/tran_ece_cv.pdf"
+    },
     "vp-0443": {
       "checkedAt": "2026-11-28",
       "outcome": "applied",
@@ -1325,9 +1334,12 @@
       "note": "Checked personal website, official profile page, and web searches for dissertation/repository metadata; no page explicitly naming the PhD advisor found (unfetchable repositories or none). Unverified search leads not recorded."
     },
     "vp-0707": {
-      "checkedAt": "2026-11-28",
-      "outcome": "not-found",
-      "note": "Checked personal website, official profile page, and web searches for dissertation/repository metadata; no page explicitly naming the PhD advisor found (unfetchable repositories or none). Unverified search leads not recorded."
+      "checkedAt": "2026-12-14",
+      "outcome": "applied",
+      "advisors": [
+        "Tho Le-Ngoc"
+      ],
+      "source": "https://mcgill.scholaris.ca/handle/20.500.14905/120214"
     },
     "vp-0714": {
       "checkedAt": "2026-11-28",
@@ -1645,6 +1657,26 @@
       ],
       "source": "https://www.mathgenealogy.org/id.php?id=184625",
       "note": ""
+    },
+    "vp-1048": {
+      "checkedAt": "2026-12-14",
+      "outcome": "applied",
+      "advisors": [
+        "Yulia Merkoulova",
+        "Thanh Huynh",
+        "Emdad Islam"
+      ],
+      "source": "https://api.figshare.com/v2/articles/22698817"
+    },
+    "vp-1055": {
+      "checkedAt": "2026-12-14",
+      "outcome": "applied",
+      "advisors": [
+        "Heather Anderson",
+        "Paul Lajbcygier",
+        "Huu Nhan Duong"
+      ],
+      "source": "https://api.figshare.com/v2/articles/7471319"
     },
     "vp-1067": {
       "checkedAt": "2026-11-28",
@@ -1975,6 +2007,14 @@
       "outcome": "not-found",
       "note": "Checked RIKEN pages only; no advisor named; Brown thesis not located."
     },
+    "vp-1530": {
+      "checkedAt": "2026-12-14",
+      "outcome": "applied",
+      "advisors": [
+        "Long Bao Le"
+      ],
+      "source": "https://espace.inrs.ca/id/eprint/6534/1/Nguyen%2C%20Hieu%20Trung.pdf"
+    },
     "vp-1533": {
       "checkedAt": "2026-12-14",
       "outcome": "applied",
@@ -1998,6 +2038,14 @@
       ],
       "source": "https://researchonline.ljmu.ac.uk/id/eprint/9241/"
     },
+    "vp-1616": {
+      "checkedAt": "2026-12-14",
+      "outcome": "applied",
+      "advisors": [
+        "Long Bao Le"
+      ],
+      "source": "https://espace.inrs.ca/id/eprint/7869/1/Ha%2C%20Vu%20N.pdf"
+    },
     "vp-1683": {
       "checkedAt": "2026-11-28",
       "outcome": "applied",
@@ -2005,6 +2053,14 @@
         "Ioannis Havoutis"
       ],
       "source": "https://ori.ox.ac.uk/people/kim-tien-ly"
+    },
+    "vp-1691": {
+      "checkedAt": "2026-12-14",
+      "outcome": "applied",
+      "advisors": [
+        "Tho Le-Ngoc"
+      ],
+      "source": "https://mcgill.scholaris.ca/handle/20.500.14905/120718"
     },
     "vp-1752": {
       "checkedAt": "2026-11-28",
@@ -2165,6 +2221,14 @@
       ],
       "source": "https://publications.tno.nl/publication/100086/3ov5iJ/truong-2009-dis.pdf"
     },
+    "vp-2654": {
+      "checkedAt": "2026-12-14",
+      "outcome": "applied",
+      "advisors": [
+        "Tho Le-Ngoc"
+      ],
+      "source": "https://mcgill.scholaris.ca/handle/20.500.14905/108505"
+    },
     "vp-2761": {
       "checkedAt": "2026-11-28",
       "outcome": "not-found",
@@ -2221,12 +2285,12 @@
       "source": "https://namkhanhtran.github.io/"
     },
     "vp-2984": {
-      "checkedAt": "2026-11-28",
+      "checkedAt": "2026-12-14",
       "outcome": "applied",
       "advisors": [
         "Tien N. Nguyen"
       ],
-      "source": "https://dr.lib.iastate.edu/server/api/discover/search/objects?query=Nguyen%20Hoan%20Anh%20dissertation&dsoType=ITEM"
+      "source": "https://dr.lib.iastate.edu/server/api/core/items/2aa8365a-829e-46fe-bf9b-be3b56f6a3cf"
     },
     "vp-2987": {
       "checkedAt": "2026-11-28",
@@ -2264,12 +2328,20 @@
       "source": "https://strongcourage.github.io/CV-ManhDungNGUYEN.pdf"
     },
     "vp-3083": {
-      "checkedAt": "2026-11-28",
+      "checkedAt": "2026-12-14",
       "outcome": "applied",
       "advisors": [
         "Peter Christen"
       ],
-      "source": "https://openresearch-repository.anu.edu.au/server/api/discover/search/objects?query=Khoi-Nguyen%20Tran%20Wikipedia%20vandalism%20thesis%20Christen&dsoType=ITEM"
+      "source": "https://openresearch-repository.anu.edu.au/server/api/core/items/4f92a2e7-08bb-4fea-8707-509c680c26b4"
+    },
+    "vp-3086": {
+      "checkedAt": "2026-12-14",
+      "outcome": "applied",
+      "advisors": [
+        "Kevin Truong"
+      ],
+      "source": "https://utoronto.scholaris.ca/server/api/core/items/2e55085f-4b81-438a-8973-081367875593"
     },
     "vp-3129": {
       "checkedAt": "2026-11-28",
@@ -2334,12 +2406,12 @@
       "note": "Site gives thesis title (ULB 2015) but no supervisor; ULB DI-fusion record unreachable; a search snippet mentioned supervisors De Smet, Milojevic, Robert from conference slides I could not open"
     },
     "vp-3331": {
-      "checkedAt": "2026-11-28",
+      "checkedAt": "2026-12-14",
       "outcome": "applied",
       "advisors": [
         "Chew Lock Yue"
       ],
-      "source": "https://dr.ntu.edu.sg/server/api/discover/search/objects?query=Huynh%20Hoai%20Nguyen%20thesis&dsoType=ITEM"
+      "source": "https://dr.ntu.edu.sg/server/api/core/items/5d7894f3-2fcf-4456-8d7e-f2e75870ef46"
     },
     "vp-3336": {
       "checkedAt": "2026-11-28",
@@ -2386,6 +2458,14 @@
       "checkedAt": "2026-12-11",
       "outcome": "not-found",
       "note": "Read website and UT Dallas profile; no advisor named"
+    },
+    "vp-3519": {
+      "checkedAt": "2026-12-14",
+      "outcome": "applied",
+      "advisors": [
+        "Tuan Vo-Dinh"
+      ],
+      "source": "https://floridapoly.edu/faculty/bios/hoan-ngo/"
     },
     "vp-3576": {
       "checkedAt": "2026-11-28",
@@ -2514,6 +2594,15 @@
       ],
       "source": "https://theses.fr/api/v1/theses/recherche/?q=Vu%20Thi%20Xuan&debut=0&nombre=10"
     },
+    "vp-4904": {
+      "checkedAt": "2026-12-14",
+      "outcome": "applied",
+      "advisors": [
+        "Philip Gray",
+        "Viet Nga Cao"
+      ],
+      "source": "https://api.figshare.com/v2/articles/11301398"
+    },
     "vp-4917": {
       "checkedAt": "2026-11-28",
       "outcome": "applied",
@@ -2523,6 +2612,15 @@
         "Svetha Venkatesh"
       ],
       "source": "https://ndownloader.figshare.com/files/37456810"
+    },
+    "vp-4921": {
+      "checkedAt": "2026-12-14",
+      "outcome": "applied",
+      "advisors": [
+        "Huu Nhan Duong",
+        "Ying Dou"
+      ],
+      "source": "https://api.figshare.com/v2/articles/28261070"
     },
     "vp-4976": {
       "checkedAt": "2026-11-28",
@@ -2537,6 +2635,14 @@
       "checkedAt": "2026-11-28",
       "outcome": "not-found",
       "note": "Site and CV give PhD (Forest Science, CSU, 2015) and dissertation title but no advisor; mountainscholar record not found"
+    },
+    "vp-5085": {
+      "checkedAt": "2026-12-14",
+      "outcome": "applied",
+      "advisors": [
+        "Hung V. Tran"
+      ],
+      "source": "https://tunguyenthaison.github.io/"
     },
     "vp-5087": {
       "checkedAt": "2026-11-28",
