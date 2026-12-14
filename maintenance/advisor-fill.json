@@ -1005,6 +1005,14 @@
       "outcome": "not-found",
       "note": "Checked personal site/profile page (little or no advisor text, JS-only or empty pages), search for dissertation/MGP; no explicit advisor statement found"
     },
+    "vp-0304": {
+      "checkedAt": "2026-12-14",
+      "outcome": "applied",
+      "advisors": [
+        "Ugur Lel"
+      ],
+      "source": "https://openscholar.uga.edu/record/2325/files/TranHieuPHD.pdf"
+    },
     "vp-0305": {
       "checkedAt": "2026-12-14",
       "outcome": "applied",
@@ -1687,6 +1695,14 @@
       ],
       "source": "https://utoronto.scholaris.ca/server/api/core/bitstreams/867fd263-c69a-4147-9a77-e0d4e947bb89/content"
     },
+    "vp-0590": {
+      "checkedAt": "2026-12-14",
+      "outcome": "applied",
+      "advisors": [
+        "Albert Chen"
+      ],
+      "source": "https://researchblog.law.hku.hk/2016/02/bui-ngoc-son-phd-2013-on-confucian.html"
+    },
     "vp-0592": {
       "checkedAt": "2026-11-28",
       "outcome": "not-found",
@@ -1754,6 +1770,14 @@
         "Fabien Bretenaker"
       ],
       "source": "https://api.archives-ouvertes.fr/search/?q=authFullName_s:%22Ngoc%20Diep%20Lai%22%20AND%20docType_s:THESE&fl=halId_s,authFullName_s,director_s,defenseDate_s,authorityInstitution_s"
+    },
+    "vp-0618": {
+      "checkedAt": "2026-12-14",
+      "outcome": "applied",
+      "advisors": [
+        "Claude Bohnke"
+      ],
+      "source": "https://theses.fr/2006LEMA1002.rdf"
     },
     "vp-0621": {
       "checkedAt": "2026-11-28",
@@ -2449,6 +2473,17 @@
       ],
       "source": "https://dspace.mit.edu/server/api/core/bitstreams/df4318ac-1e5f-46ed-8445-b6fa33bb962d/content"
     },
+    "vp-1007": {
+      "checkedAt": "2026-12-14",
+      "outcome": "applied",
+      "advisors": [
+        "Chris O'Donnell",
+        "Prasada Rao",
+        "Mohammad Alauddin",
+        "Tim Coelli"
+      ],
+      "source": "https://economics.uq.edu.au/rhd-awards"
+    },
     "vp-1009": {
       "checkedAt": "2026-12-14",
       "outcome": "applied",
@@ -2598,6 +2633,14 @@
         "Duc Nghia Pham"
       ],
       "source": "https://research-repository.griffith.edu.au/server/api/core/items/a5bbad31-d883-56f8-9854-2f85a6aad348"
+    },
+    "vp-1080": {
+      "checkedAt": "2026-12-14",
+      "outcome": "applied",
+      "advisors": [
+        "Carl Chiarella"
+      ],
+      "source": "https://www.uts.edu.au/about/faculties/business/research/finance-phd/past-students"
     },
     "vp-1088": {
       "checkedAt": "2026-11-28",
@@ -3107,6 +3150,15 @@
         "Hervé Di Benedetto"
       ],
       "source": "https://api.archives-ouvertes.fr/search/?q=halId_s%3Atel-04544144&fl=docType_s%2CauthFullName_s%2CproducedDate_s%2CauthorityInstitution_s%2Cdirector_s%2Curi_s%2CfileMain_s%2Ctitle_s%2CnntId_s&wt=json&rows=25&sort=producedDate_s+asc"
+    },
+    "vp-1478": {
+      "checkedAt": "2026-12-14",
+      "outcome": "applied",
+      "advisors": [
+        "Laurent Daudeville",
+        "Yann Malécot"
+      ],
+      "source": "https://theses.fr/2007GRE10115.rdf"
     },
     "vp-1479": {
       "checkedAt": "2026-11-28",
