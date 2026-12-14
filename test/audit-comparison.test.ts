@@ -40,6 +40,18 @@ test('industry comparisons match the earlier employer and count absent IDs separ
   assert.deepEqual(withoutLink.confirmationFlagCleared, []);
 });
 
+test('source reviews distinguish changes to the primary URL and confirmation status', () => {
+  const site = { profileUrl: 'https://sites.google.com/view/example' };
+  const before = [row('bio', site), row('flag', site), row('missing', site), row('other')];
+  const after = [row('bio'), row('flag', { ...site, confirmed: false }), row('other', site)];
+  const result = compareCoverage(before, after).queues.profileSourceReview;
+  assert.equal(result.count, 3);
+  assert.deepEqual(result.absent, ['missing']);
+  assert.deepEqual(result.profileChanged, ['bio']);
+  assert.deepEqual(result.confirmationFlagAdded, ['flag']);
+  assert.deepEqual(result.confirmationFlagCleared, []);
+});
+
 test('advisor matching holds sector, degree school and field fixed and takes the nearest year', () => {
   const site = row('a', { websiteUrl: 'https://example.org/lab' });
   const before = [

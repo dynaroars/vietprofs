@@ -58,10 +58,38 @@ test('audit separates coverage from evidence queues and uses the site sectors', 
     missingAdvisorsWithWebsiteAndPhd: [],
     sameProfileAndWebsite: ['a'],
     paginatedProfile: [],
+    profileSourceReview: [],
     bothNameForms: ['a'],
     unconfirmed: ['b'],
   });
   assert.equal(auditRoster([]).sectors.academia.records, 0);
+});
+
+test('profile source review flags active confirmations and separates employer posts from personal links', () => {
+  const site = 'https://lee.github.io/';
+  const result = auditRoster([
+    row('academic', { profileUrl: site }),
+    row('retired', { profileUrl: site, track: 'Emeritus' }),
+    row('former', { profileUrl: site, track: 'Deceased' }),
+    row('reviewed', { profileUrl: site, confirmed: false }),
+    row('team', { profileUrl: 'https://linkedin.com/posts/company-news/' }),
+    row('person', { profileUrl: 'https://ca.linkedin.com/in/person/' }),
+    row('award', { profileUrl: 'https://www.nsf.gov/awardsearch/showAward?AWD_ID=1' }),
+    row('staff', { profileUrl: 'https://www.nsf.gov/staff/person' }),
+    row('id', { profileUrl: 'https://orcid.org/0000-0001-1234-5678' }),
+    row('name', { name: 'Tâm H. Lê - Company', profileUrl: 'https://www.tam-le.com/about/' }),
+    row('similar', { name: 'Tam Le', profileUrl: 'https://tamle.example.edu/' }),
+    row('suffix', { profileUrl: 'https://notgithub.io/' }),
+    row('secondary', { websiteUrl: site, profileUrl: 'https://example.org/bio' }),
+  ]);
+  assert.deepEqual(result.queues.profileSourceReview, [
+    'academic',
+    'award',
+    'id',
+    'name',
+    'person',
+  ]);
+  assert.deepEqual(result.queues.unconfirmed, ['reviewed']);
 });
 
 test('feeder comparison counts one person per school and separates former from active jobs', () => {

@@ -8,6 +8,7 @@ import {
   inSampleOrder,
   missingAdvisorsWithWebsiteAndPhd,
   paginatedProfile,
+  profileSourceReview,
 } from './lib/audit-comparison.ts';
 import { active, schools, feederAudit } from './lib/discovery.ts';
 import { fieldOf, SECTORS, sectorOf, type Roster, type RosterEntry } from '../src/data.ts';
@@ -217,6 +218,7 @@ export function auditRoster(rows: Roster) {
       ),
       missingAdvisorsWithWebsiteAndPhd: ids(rows.filter(missingAdvisorsWithWebsiteAndPhd)),
       paginatedProfile: ids(rows.filter(paginatedProfile)),
+      profileSourceReview: ids(rows.filter(profileSourceReview)),
       sameProfileAndWebsite: ids(
         rows.filter(
           (p) =>

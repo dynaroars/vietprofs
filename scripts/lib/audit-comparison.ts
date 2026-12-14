@@ -2,7 +2,7 @@
 // measure recorded coverage, not verified outcomes or the cause of a change.
 import { createHash } from 'node:crypto';
 import { fieldOf, sectorOf, type Roster, type RosterEntry } from '../../src/data.ts';
-import { identityKey } from '../../src/identity.ts';
+import { identityKey, nameTokens } from '../../src/identity.ts';
 import { active } from './discovery.ts';
 
 export function inSampleOrder(rows: Roster): Roster {
@@ -30,6 +30,26 @@ export function paginatedProfile(p: RosterEntry) {
     if (/^(?:page|paged|offset|start|pageno|_page)$/i.test(key) && /^\d+$/.test(value)) return true;
   }
   return false;
+}
+
+// Look for active, confirmed records whose primary link might only document
+// identity or a past grant. Employer teams can also use public hosting.
+export function profileSourceReview(p: RosterEntry) {
+  if (!active(p) || p.confirmed === false || !p.profileUrl || !URL.canParse(p.profileUrl))
+    return false;
+  const key = identityKey(p.profileUrl);
+  if (/^(?:linkedin|scholar):/.test(key)) return true;
+  const url = new URL(p.profileUrl);
+  const host = url.hostname.replace(/^www\./, '');
+  if (/(^|\.)(?:github\.io|sites\.google\.com|orcid\.org|wordpress\.com|blogspot\.com)$/.test(host))
+    return true;
+  if (host === 'nsf.gov' && /^\/awardsearch\//i.test(url.pathname)) return true;
+  if (host === 'ideas.repec.org' && url.pathname.startsWith('/e/')) return true;
+  const labels = host.split('.');
+  const tokens = nameTokens(p.name);
+  if (labels.length !== 2 || tokens.length < 2) return false;
+  const domain = labels[0].replaceAll('-', '');
+  return domain === tokens.join('') || domain === tokens[0] + tokens.at(-1);
 }
 
 function unconfirmedIndustry(p: RosterEntry) {
@@ -100,6 +120,7 @@ function matchAdvisors(rows: Roster) {
 function outcomes(rows: Roster, current: Map<string, RosterEntry>) {
   const absent: string[] = [];
   const confirmationFlagCleared: string[] = [];
+  const confirmationFlagAdded: string[] = [];
   const employerChanged: string[] = [];
   const profileChanged: string[] = [];
   const advisorListAdded: string[] = [];
@@ -120,6 +141,7 @@ function outcomes(rows: Roster, current: Map<string, RosterEntry>) {
       continue;
     }
     if (before.confirmed === false && after.confirmed !== false) confirmationFlagCleared.push(id);
+    if (before.confirmed !== false && after.confirmed === false) confirmationFlagAdded.push(id);
     if (before.university !== after.university) employerChanged.push(id);
     if (before.profileUrl !== after.profileUrl) profileChanged.push(id);
     if (!before.phdAdvisors?.length && after.phdAdvisors?.length) advisorListAdded.push(id);
@@ -129,6 +151,7 @@ function outcomes(rows: Roster, current: Map<string, RosterEntry>) {
     count: rows.length,
     absent,
     confirmationFlagCleared,
+    confirmationFlagAdded,
     employerChanged,
     profileChanged,
     advisorListAdded,
@@ -169,6 +192,7 @@ export function compareCoverage(baseline: Roster, current: Roster) {
         byId,
       ),
       paginatedProfile: outcomes(ordered.filter(paginatedProfile), byId),
+      profileSourceReview: outcomes(ordered.filter(profileSourceReview), byId),
     },
     industryLinkedIn: compare(matchIndustry(pool), 15),
     advisorWebsite: compare(matchAdvisors(pool), 20),

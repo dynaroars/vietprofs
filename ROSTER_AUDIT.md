@@ -280,12 +280,21 @@ jq '.comparison | .industryLinkedIn, .advisorWebsite' /tmp/vietprofs-comparison.
 jq '.comparison.queues | map_values(map_values(if type == "array" then length else . end))' /tmp/vietprofs-comparison.json
 ```
 
-`comparison.queues` follows every ID in three baseline groups, including former appointments.
+`comparison.queues` follows each ID from the original group, even if the entry changes or disappears.
+The industry, advisor and pagination groups include former appointments.
 An ID can leave the advisor queue because its website or PhD year disappeared.
 Count `advisorListAdded` directly and inspect `absent` separately.
 The `paginatedProfile` group flags numeric page or offset parameters.
 Some lead to individual profiles (e.g., a page of publications).
 Open the link and check the faculty member’s name, title, and department.
+
+`profileSourceReview` checks the primary link of active entries that lack an explicit `confirmed: false`.
+It flags personal LinkedIn and Scholar profiles, ORCID and RePEc records, NSF award pages, common hosting services, and some domains that match the person’s name.
+The 37 baseline matches include an [NSF award that outlasted a faculty appointment](https://github.com/dynaroars/vietprofs/issues/1629).
+Employers also use these services, as the [Valeo team page](https://valeoai.github.io/team/) illustrates.
+Read the page before proposing a status change.
+In each comparison group, `confirmationFlagAdded` tracks a change to unconfirmed status and `confirmationFlagCleared` tracks a change in the other direction.
+A profile URL can change without either flag changing.
 
 Both matched groups are selected **from the baseline alone**.
 The audit excludes emeritus and deceased entries and uses SHA-256 of each ID for a stable order.
