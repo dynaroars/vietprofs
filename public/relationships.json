@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-14T07:17:32.792Z",
+  "updatedAt": "2026-12-14T07:30:07.383Z",
   "relationships": [
     {
       "id": "rel-coauthor-vp-0015-vp-0018",
@@ -2318,9 +2318,11 @@
         "https://escholarship.org/uc/item/5wr4r3tn",
         "https://dblp.org/rec/journals/twc/NguyenSN21",
         "https://doi.org/10.1109/TWC.2022.3193885",
-        "https://doi.org/10.1109/TSP.2024.3429009"
+        "https://doi.org/10.1109/TSP.2024.3429009",
+        "https://nguyen.sdsu.edu/publications.html",
+        "https://blogs.uakron.edu/tran/publications/"
       ],
-      "evidence": "The official SDSU profile identifies Duy H. N. Nguyen and documents Ly V. Nguyen as his PhD student. The official University of Kansas publication list identifies Van Ly Nguyen (vp-1178) and Duy H. N. Nguyen (vp-0707) as coauthors on four distinct peer-reviewed works; retained here are the 2021 IEEE Transactions on Signal Processing paper, the 2023 IEEE Transactions on Wireless Communications paper, and the 2024 IEEE Transactions on Signal Processing paper. The 2021 UC eScholarship record and the listed DOI records support the authorship and publication details. Their research fields and SDSU doctoral history resolve the identities.",
+      "evidence": "The SDSU and University of Kansas publication lists identify Duy H. N. Nguyen and Van Ly Nguyen, credited as Ly V. Nguyen. Six distinct journal papers cover data detection, channel estimation and learned receivers. Earlier conference versions are excluded.",
       "works": [
         {
           "identifier": "doi:10.1109/TSP.2021.3068629",
@@ -2339,9 +2341,27 @@
           "title": "Variational Bayes for Joint Channel Estimation and Data Detection in Few-Bit Massive MIMO Systems",
           "date": "2024-07",
           "url": "https://doi.org/10.1109/TSP.2024.3429009"
+        },
+        {
+          "identifier": "doi:10.1109/twc.2020.2964661",
+          "title": "Supervised and Semi-Supervised Learning for MIMO Blind Detection With Low-Resolution ADCs",
+          "url": "https://doi.org/10.1109/twc.2020.2964661",
+          "date": "2020-04"
+        },
+        {
+          "identifier": "doi:10.1109/twc.2021.3082844",
+          "title": "Linear and Deep Neural Network-Based Receivers for Massive MIMO Systems With One-Bit ADCs",
+          "url": "https://doi.org/10.1109/twc.2021.3082844",
+          "date": "2021-11"
+        },
+        {
+          "identifier": "doi:10.1109/mwc.013.2100652",
+          "title": "Leveraging Deep Neural Networks for Massive MIMO Data Detection",
+          "url": "https://doi.org/10.1109/mwc.013.2100652",
+          "date": "2023-02"
         }
       ],
-      "verifiedAt": "2026-09-23T10:47:46.000Z",
+      "verifiedAt": "2026-12-14T07:30:07.383Z",
       "direct": false,
       "notes": ""
     },
@@ -11352,6 +11372,1605 @@
       "evidence": "Under past supervision Long Bao Le identifies Duy Nguyen as his 2013–15 FRQNT postdoctoral fellow and gives the McGill PhD and SDSU appointment. Duy H. N. Nguyen’s biography confirms the same fellowship at INRS and distinguishes a concurrent McGill research appointment.",
       "works": [],
       "verifiedAt": "2026-12-14T07:17:32.792Z",
+      "direct": false,
+      "notes": ""
+    },
+    {
+      "id": "rel-doctoral-advisor-vp-0507-vp-0442",
+      "type": "doctoral-advisor",
+      "sourceId": "vp-0507",
+      "targetId": "vp-0442",
+      "sources": [
+        "https://www.uakron.edu/engineering/filesdocs/tran_ece_cv.pdf",
+        "https://blogs.uakron.edu/tran/about/",
+        "https://www.mcgill.ca/ece/tho-le-ngoc"
+      ],
+      "evidence": "Nghi H. Tran’s University of Akron CV names Ha H. Nguyen and Tho Le-Ngoc of McGill as advisors for his May 2008 University of Saskatchewan PhD. The master’s thesis lists Ha H. Nguyen alone.",
+      "works": [],
+      "verifiedAt": "2026-12-14T07:30:07.383Z",
+      "direct": false,
+      "notes": ""
+    },
+    {
+      "id": "rel-doctoral-advisor-vp-1179-vp-4006",
+      "type": "doctoral-advisor",
+      "sourceId": "vp-1179",
+      "targetId": "vp-4006",
+      "sources": [
+        "https://sites.google.com/site/thanhtantp/2-education",
+        "https://longbaole.github.io/",
+        "https://longbaole.github.io/pub/LongLe_CV.pdf",
+        "https://sites.google.com/site/thanhtantp/4-publications",
+        "https://home.hamptonu.edu/engineering/dr-tan-le/"
+      ],
+      "evidence": "Tan Le’s education page identifies the INRS doctorate, dissertation on dynamic spectrum sharing and supervisor Long Le. The INRS professor publishes as Long Bao Le and Long Le. His past supervision list identifies Tan Le’s doctorate. The researcher also publishes as Le Thanh Tan.",
+      "works": [],
+      "verifiedAt": "2026-12-14T07:30:07.383Z",
+      "direct": false,
+      "notes": ""
+    },
+    {
+      "id": "rel-coauthor-vp-0049-vp-0358",
+      "type": "coauthor",
+      "sourceId": "vp-0049",
+      "targetId": "vp-0358",
+      "sources": [
+        "https://nitrieu.github.io/publications/",
+        "https://search.asu.edu/profile/3720292",
+        "https://sites.google.com/asu.edu/duonglabasu/publications",
+        "https://search.asu.edu/profile/3714024"
+      ],
+      "evidence": "The ASU lab publication list names Duong Tung Nguyen and Ni Trieu. Trieu also lists their joint MPCCache work. The retained bylines include Duong Tung Nguyen separately from Duong Thuy Anh Nguyen on multi-author papers.",
+      "works": [
+        {
+          "identifier": "doi:10.1007/978-3-031-18283-9_5",
+          "title": "MPCCache: Privacy-Preserving Multi-Party Cooperative Cache Sharing at the Edge",
+          "url": "https://doi.org/10.1007/978-3-031-18283-9_5",
+          "date": "2022"
+        },
+        {
+          "identifier": "doi:10.1109/jiot.2021.3090442",
+          "title": "Two-Stage Robust Edge Service Placement and Sizing Under Demand Uncertainty",
+          "url": "https://doi.org/10.1109/jiot.2021.3090442",
+          "date": "2022-01-15"
+        },
+        {
+          "identifier": "doi:10.1109/lnet.2023.3245072",
+          "title": "A Fairness-Aware Attacker-Defender Model for Optimal Edge Network Operation and Protection",
+          "url": "https://doi.org/10.1109/lnet.2023.3245072",
+          "date": "2023-06"
+        },
+        {
+          "identifier": "doi:10.1109/icnc59896.2024.10555962",
+          "title": "Optimal Workload Allocation for Distributed Edge Clouds with Renewable Energy and Battery Storage",
+          "url": "https://doi.org/10.1109/icnc59896.2024.10555962",
+          "date": "2024-02-19"
+        },
+        {
+          "identifier": "doi:10.1109/tnse.2025.3548020",
+          "title": "Delay-Aware Robust Edge Network Hardening Under Decision-Dependent Uncertainty",
+          "url": "https://doi.org/10.1109/tnse.2025.3548020",
+          "date": "2025-05"
+        },
+        {
+          "identifier": "doi:10.1109/ton.2025.3589342",
+          "title": "A Mixed-Integer Bi-Level Model for Joint Optimal Edge Resource Pricing and Provisioning",
+          "url": "https://doi.org/10.1109/ton.2025.3589342",
+          "date": "2025-12"
+        },
+        {
+          "identifier": "doi:10.1109/tmc.2025.3611963",
+          "title": "Bi-CrowdCache: A Decentralized Game-Theoretic Model for Edge Content Sharing Over Time-Varying Communication Networks",
+          "url": "https://doi.org/10.1109/tmc.2025.3611963",
+          "date": "2026-02"
+        }
+      ],
+      "verifiedAt": "2026-12-14T07:30:07.383Z",
+      "direct": false,
+      "notes": ""
+    },
+    {
+      "id": "rel-coauthor-vp-0358-vp-1179",
+      "type": "coauthor",
+      "sourceId": "vp-0358",
+      "targetId": "vp-1179",
+      "sources": [
+        "https://sites.google.com/asu.edu/duonglabasu/publications",
+        "https://search.asu.edu/profile/3714024",
+        "https://longbaole.github.io/pub/LongLe_CV.pdf",
+        "https://longbaole.github.io/",
+        "https://espace.inrs.ca/id/eprint/2427/1/Nguyen%2C%20Duong%20Tung.pdf"
+      ],
+      "evidence": "The ASU and INRS publication lists, the INRS master’s thesis and Le’s supervision history connect Duong Tung Nguyen with Long Bao Le. The 2013 household energy work credits Duong Nguyen. Later energy and edge computing articles use his full name.",
+      "works": [
+        {
+          "identifier": "doi:10.1109/smartgridcomm.2013.6688016",
+          "title": "Home energy management with generic thermal dynamics and user temperature preference",
+          "url": "https://doi.org/10.1109/smartgridcomm.2013.6688016",
+          "date": "2013-10"
+        },
+        {
+          "identifier": "doi:10.1109/smartgridcomm.2013.6688037",
+          "title": "Optimal energy management for cooperative microgrids with renewable energy resources",
+          "url": "https://doi.org/10.1109/smartgridcomm.2013.6688037",
+          "date": "2013-10"
+        },
+        {
+          "identifier": "doi:10.1109/tsg.2013.2274521",
+          "title": "Joint Optimization of Electric Vehicle and Home Energy Scheduling Considering User Comfort Preference",
+          "url": "https://doi.org/10.1109/tsg.2013.2274521",
+          "date": "2014-01"
+        },
+        {
+          "identifier": "doi:10.1109/isgt.2014.6816461",
+          "title": "Optimal energy trading for building microgrid with electric vehicles and renewable energy resources",
+          "url": "https://doi.org/10.1109/isgt.2014.6816461",
+          "date": "2014-02"
+        },
+        {
+          "identifier": "doi:10.1109/tsg.2014.2313612",
+          "title": "Optimal Bidding Strategy for Microgrids Considering Renewable Energy and Building Thermal Dynamics",
+          "url": "https://doi.org/10.1109/tsg.2014.2313612",
+          "date": "2014-07"
+        },
+        {
+          "identifier": "doi:10.1109/smartgridcomm.2014.7007636",
+          "title": "Coordinated dispatch of renewable energy sources and HVAC load using stochastic programming",
+          "url": "https://doi.org/10.1109/smartgridcomm.2014.7007636",
+          "date": "2014-11"
+        },
+        {
+          "identifier": "doi:10.1109/tsg.2014.2346024",
+          "title": "Risk-Constrained Profit Maximization for Microgrid Aggregators With Demand Response",
+          "url": "https://doi.org/10.1109/tsg.2014.2346024",
+          "date": "2015-01"
+        },
+        {
+          "identifier": "doi:10.1109/tsg.2014.2350831",
+          "title": "Energy Management for Households With Solar Assisted Thermal Load Considering Renewable Energy and Price Uncertainty",
+          "url": "https://doi.org/10.1109/tsg.2014.2350831",
+          "date": "2015-01"
+        },
+        {
+          "identifier": "doi:10.1109/tpwrs.2015.2510612",
+          "title": "Dynamic Pricing Design for Demand Response Integration in Power Distribution Networks",
+          "url": "https://doi.org/10.1109/tpwrs.2015.2510612",
+          "date": "2016-09"
+        },
+        {
+          "identifier": "doi:10.1109/wf-iot.2018.8355134",
+          "title": "Edge computing resource procurement: An online optimization approach",
+          "url": "https://doi.org/10.1109/wf-iot.2018.8355134",
+          "date": "2018-02"
+        },
+        {
+          "identifier": "doi:10.1109/tnet.2019.2912077",
+          "title": "A Market-Based Framework for Multi-Resource Allocation in Fog Computing",
+          "url": "https://doi.org/10.1109/tnet.2019.2912077",
+          "date": "2019-06"
+        },
+        {
+          "identifier": "doi:10.1109/tcc.2018.2844379",
+          "title": "Price-Based Resource Allocation for Edge Computing: A Market Equilibrium Approach",
+          "url": "https://doi.org/10.1109/tcc.2018.2844379",
+          "date": "2021-01-01"
+        }
+      ],
+      "verifiedAt": "2026-12-14T07:30:07.383Z",
+      "direct": false,
+      "notes": ""
+    },
+    {
+      "id": "rel-coauthor-vp-0358-vp-1530",
+      "type": "coauthor",
+      "sourceId": "vp-0358",
+      "targetId": "vp-1530",
+      "sources": [
+        "https://sites.google.com/asu.edu/duonglabasu/publications",
+        "https://search.asu.edu/profile/3714024",
+        "https://sites.google.com/view/htn-ncat/publications",
+        "https://espace.inrs.ca/id/eprint/6534/1/Nguyen%2C%20Hieu%20Trung.pdf",
+        "https://espace.inrs.ca/id/eprint/2427/1/Nguyen%2C%20Duong%20Tung.pdf"
+      ],
+      "evidence": "The two distinct INRS theses record Duong Tung Nguyen and Hieu Trung Nguyen. Their publication lists and the publisher bylines connect four energy papers and a later edge service placement paper at ASU.",
+      "works": [
+        {
+          "identifier": "doi:10.1109/smartgridcomm.2013.6688016",
+          "title": "Home energy management with generic thermal dynamics and user temperature preference",
+          "url": "https://doi.org/10.1109/smartgridcomm.2013.6688016",
+          "date": "2013-10"
+        },
+        {
+          "identifier": "doi:10.1109/smartgridcomm.2014.7007636",
+          "title": "Coordinated dispatch of renewable energy sources and HVAC load using stochastic programming",
+          "url": "https://doi.org/10.1109/smartgridcomm.2014.7007636",
+          "date": "2014-11"
+        },
+        {
+          "identifier": "doi:10.1109/tsg.2014.2350831",
+          "title": "Energy Management for Households With Solar Assisted Thermal Load Considering Renewable Energy and Price Uncertainty",
+          "url": "https://doi.org/10.1109/tsg.2014.2350831",
+          "date": "2015-01"
+        },
+        {
+          "identifier": "doi:10.1109/tpwrs.2015.2510612",
+          "title": "Dynamic Pricing Design for Demand Response Integration in Power Distribution Networks",
+          "url": "https://doi.org/10.1109/tpwrs.2015.2510612",
+          "date": "2016-09"
+        },
+        {
+          "identifier": "doi:10.1109/jiot.2021.3090442",
+          "title": "Two-Stage Robust Edge Service Placement and Sizing Under Demand Uncertainty",
+          "url": "https://doi.org/10.1109/jiot.2021.3090442",
+          "date": "2022-01-15"
+        }
+      ],
+      "verifiedAt": "2026-12-14T07:30:07.383Z",
+      "direct": false,
+      "notes": ""
+    },
+    {
+      "id": "rel-coauthor-vp-0442-vp-0507",
+      "type": "coauthor",
+      "sourceId": "vp-0442",
+      "targetId": "vp-0507",
+      "sources": [
+        "https://blogs.uakron.edu/tran/publications/",
+        "https://blogs.uakron.edu/tran/about/",
+        "https://www.mcgill.ca/ece/tho-le-ngoc",
+        "https://www.uakron.edu/engineering/filesdocs/tran_ece_cv.pdf"
+      ],
+      "evidence": "Nghi H. Tran’s University of Akron publication list and publisher records identify the two authors. His CV names Tho Le-Ngoc as one of his Saskatchewan doctoral advisors and documents Tran’s subsequent McGill appointment.",
+      "works": [
+        {
+          "identifier": "doi:10.1109/tsp.2006.887107",
+          "title": "Bit-Interleaved Coded OFDM With Signal Space Diversity: Subcarrier Grouping and Rotation Matrix Design",
+          "url": "https://doi.org/10.1109/tsp.2006.887107",
+          "date": "2007-03"
+        },
+        {
+          "identifier": "doi:10.1109/tcomm.2007.894092",
+          "title": "Coded Unitary Space–Time Modulation With Iterative Decoding: Error Performance and Mapping Design",
+          "url": "https://doi.org/10.1109/tcomm.2007.894092",
+          "date": "2007-04"
+        },
+        {
+          "identifier": "doi:10.1109/isit.2007.4557162",
+          "title": "BICM-ID with Signal Space Diversity for Keyhole Nakagami-m Fading Channels",
+          "url": "https://doi.org/10.1109/isit.2007.4557162",
+          "date": "2007-06"
+        },
+        {
+          "identifier": "doi:10.1109/tvt.2007.899970",
+          "title": "Subcarrier Grouping for OFDM With Linear Constellation Precoding Over Multipath Fading Channels",
+          "url": "https://doi.org/10.1109/tvt.2007.899970",
+          "date": "2007-09"
+        },
+        {
+          "identifier": "doi:10.4108/icst.broadnets2009.7271",
+          "title": "A Simple Near-Capacity Concatenation Scheme Over MISO Channels",
+          "url": "https://doi.org/10.4108/icst.broadnets2009.7271",
+          "date": "2009"
+        },
+        {
+          "identifier": "doi:10.1109/lsp.2008.2010809",
+          "title": "Application of Signal Space Diversity Over Multiplicative Fading Channels",
+          "url": "https://doi.org/10.1109/lsp.2008.2010809",
+          "date": "2009-03"
+        },
+        {
+          "identifier": "doi:10.1109/tit.2009.2013001",
+          "title": "Performance Analysis and Design Criteria of BICM-ID With Signal Space Diversity for Keyhole Nakagami-$m$ Fading Channels",
+          "url": "https://doi.org/10.1109/tit.2009.2013001",
+          "date": "2009-04"
+        },
+        {
+          "identifier": "doi:10.1109/bsc.2010.5472983",
+          "title": "High-rate BICM-ID with superposition modulation over amplify-and-forward relay channels",
+          "url": "https://doi.org/10.1109/bsc.2010.5472983",
+          "date": "2010-05"
+        },
+        {
+          "identifier": "doi:10.1109/ccece.2010.5575189",
+          "title": "Optimal amplify-and-forward scheme based on superposition modulation over relay channels",
+          "url": "https://doi.org/10.1109/ccece.2010.5575189",
+          "date": "2010-05"
+        },
+        {
+          "identifier": "doi:10.21553/rev-jec.7",
+          "title": "Jointly Optimal Precoder and Power Allocation for an Amplify-and-Forward Half-Duplex Relay System",
+          "url": "https://doi.org/10.21553/rev-jec.7",
+          "date": "2011-04-01"
+        },
+        {
+          "identifier": "doi:10.1109/tvt.2011.2138176",
+          "title": "Bandwidth-Efficient Bit-Interleaved Coded Modulation Over NAF Relay Channels: Error Performance and Precoder Design",
+          "url": "https://doi.org/10.1109/tvt.2011.2138176",
+          "date": "2011-06"
+        },
+        {
+          "identifier": "doi:10.1109/vetecf.2011.6093128",
+          "title": "Capacity-Approaching Design for Half-Duplex NAF Relay Channels",
+          "url": "https://doi.org/10.1109/vetecf.2011.6093128",
+          "date": "2011-09"
+        },
+        {
+          "identifier": "doi:10.1109/tvt.2011.2162970",
+          "title": "Iterative Receiver Design With Joint Doubly Selective Channel and CFO Estimation for Coded MIMO-OFDM Transmissions",
+          "url": "https://doi.org/10.1109/tvt.2011.2162970",
+          "date": "2011-10"
+        },
+        {
+          "identifier": "doi:10.1002/wcm.1242",
+          "title": "Multiple‐frame precoding and multi‐D mapping for BICM over ergodic NAF relay channels",
+          "url": "https://doi.org/10.1002/wcm.1242",
+          "date": "2011-12"
+        },
+        {
+          "identifier": "doi:10.1109/icc.2012.6364379",
+          "title": "On optimal input distribution and capacity limit of Bernoulli-Gaussian impulsive noise channels",
+          "url": "https://doi.org/10.1109/icc.2012.6364379",
+          "date": "2012-06"
+        },
+        {
+          "identifier": "doi:10.1109/pimrc.2012.6362622",
+          "title": "Capacity limit of cognitive radio with dynamic frequency hopping under imperfect spectrum sensing",
+          "url": "https://doi.org/10.1109/pimrc.2012.6362622",
+          "date": "2012-09"
+        },
+        {
+          "identifier": "doi:10.1109/vtcfall.2012.6399098",
+          "title": "Capacity and Power Allocation of Dual-Hop AF Relaying over Rayleigh Fading Channels",
+          "url": "https://doi.org/10.1109/vtcfall.2012.6399098",
+          "date": "2012-09"
+        },
+        {
+          "identifier": "doi:10.1109/tcomm.2012.091012.110253",
+          "title": "Rotated Multi-D Constellations in Rayleigh Fading: Mutual Information Improvement and Pragmatic Approach for Near-Capacity Performance in High-Rate Regions",
+          "url": "https://doi.org/10.1109/tcomm.2012.091012.110253",
+          "date": "2012-12"
+        },
+        {
+          "identifier": "doi:10.1109/vtcspring.2013.6691853",
+          "title": "Achievable Sum-Rate of Two-Way AF Relay Networks with Relay Adaptation",
+          "url": "https://doi.org/10.1109/vtcspring.2013.6691853",
+          "date": "2013-06"
+        },
+        {
+          "identifier": "doi:10.1109/tvt.2013.2245927",
+          "title": "Precoding and Symbol Grouping for NAF Relaying in BICM Systems",
+          "url": "https://doi.org/10.1109/tvt.2013.2245927",
+          "date": "2013-07"
+        },
+        {
+          "identifier": "doi:10.1109/twc.2013.010214.130868",
+          "title": "On the Capacity of the Static Half-Duplex Non-Orthogonal AF Relay Channel",
+          "url": "https://doi.org/10.1109/twc.2013.010214.130868",
+          "date": "2014-02"
+        },
+        {
+          "identifier": "doi:10.1109/tvt.2013.2287997",
+          "title": "Achievable Rate and Power Allocation for Single-Relay AF Systems Over Rayleigh Fading Channels at High and Low SNRs",
+          "url": "https://doi.org/10.1109/tvt.2013.2287997",
+          "date": "2014-05"
+        },
+        {
+          "identifier": "doi:10.1109/jsac.2014.2330151",
+          "title": "Performance of Full-Duplex AF Relaying in the Presence of Residual Self-Interference",
+          "url": "https://doi.org/10.1109/jsac.2014.2330151",
+          "date": "2014-09"
+        },
+        {
+          "identifier": "doi:10.1109/lcomm.2014.2385093",
+          "title": "Optimal Power Control and Error Performance for Full-Duplex Dual-Hop AF Relaying Under Residual Self-Interference",
+          "url": "https://doi.org/10.1109/lcomm.2014.2385093",
+          "date": "2015-02"
+        },
+        {
+          "identifier": "doi:10.1109/tcomm.2015.2451096",
+          "title": "Capacity-Achieving Input Distributions of Additive Quadrature Gaussian Mixture Noise Channels",
+          "url": "https://doi.org/10.1109/tcomm.2015.2451096",
+          "date": "2015-10"
+        },
+        {
+          "identifier": "doi:10.1109/mcom.2015.7355563",
+          "title": "Physical layer security in wireless cooperative relay networks: state of the art and beyond",
+          "url": "https://doi.org/10.1109/mcom.2015.7355563",
+          "date": "2015-12"
+        },
+        {
+          "identifier": "doi:10.1109/tvt.2015.2443043",
+          "title": "Optimal Power Allocation Schemes for the Single AF Relay and Jammer Wiretap Channels",
+          "url": "https://doi.org/10.1109/tvt.2015.2443043",
+          "date": "2016-05"
+        },
+        {
+          "identifier": "doi:10.1109/tvt.2015.2501242",
+          "title": "On the Sum Rate of BICM-ID Transmission Over Vector-Perturbation Precoding in Multiuser Downlink",
+          "url": "https://doi.org/10.1109/tvt.2015.2501242",
+          "date": "2016-09"
+        },
+        {
+          "identifier": "doi:10.1109/tcomm.2016.2602342",
+          "title": "Approximation of Achievable Rates in Additive Gaussian Mixture Noise Channels",
+          "url": "https://doi.org/10.1109/tcomm.2016.2602342",
+          "date": "2016-12"
+        },
+        {
+          "identifier": "doi:10.1109/icc.2018.8422590",
+          "title": "On Coverage Probabilities and Sum-Rate of Full-Duplex Device-to-Device Cellular Networks",
+          "url": "https://doi.org/10.1109/icc.2018.8422590",
+          "date": "2018-05"
+        },
+        {
+          "identifier": "doi:10.1109/tvt.2019.2898999",
+          "title": "Full-Duplex Device-to-Device Cellular Networks: Power Control and Performance Analysis",
+          "url": "https://doi.org/10.1109/tvt.2019.2898999",
+          "date": "2019-04"
+        }
+      ],
+      "verifiedAt": "2026-12-14T07:30:07.383Z",
+      "direct": false,
+      "notes": ""
+    },
+    {
+      "id": "rel-coauthor-vp-0442-vp-0707",
+      "type": "coauthor",
+      "sourceId": "vp-0442",
+      "targetId": "vp-0707",
+      "sources": [
+        "https://blogs.uakron.edu/tran/publications/",
+        "https://blogs.uakron.edu/tran/about/",
+        "https://nguyen.sdsu.edu/publications.html",
+        "https://nguyen.sdsu.edu/",
+        "https://www.uakron.edu/engineering/filesdocs/tran_ece_cv.pdf"
+      ],
+      "evidence": "The Akron and SDSU publication lists identify Nghi H. Tran and Duy H. N. Nguyen. The publisher records link the same bylines across wireless communications and MIMO signal processing. The editorial is excluded.",
+      "works": [
+        {
+          "identifier": "doi:10.1109/tvt.2015.2501242",
+          "title": "On the Sum Rate of BICM-ID Transmission Over Vector-Perturbation Precoding in Multiuser Downlink",
+          "url": "https://doi.org/10.1109/tvt.2015.2501242",
+          "date": "2016-09"
+        },
+        {
+          "identifier": "doi:10.1109/milcom.2017.8170771",
+          "title": "Outage probability analysis of the Protected Tactical Waveform (PTW) on the return link",
+          "url": "https://doi.org/10.1109/milcom.2017.8170771",
+          "date": "2017-10"
+        },
+        {
+          "identifier": "doi:10.1109/milcom.2018.8599815",
+          "title": "Outage Probability and Constrained Capacity of Moderate-Length Codes for Gaussian Mixture Over AWGN Channel",
+          "url": "https://doi.org/10.1109/milcom.2018.8599815",
+          "date": "2018-10"
+        },
+        {
+          "identifier": "doi:10.1109/tcomm.2018.2863391",
+          "title": "Optimal Signaling Schemes and Capacities of Non-Coherent Correlated MISO Channels Under Per-Antenna Power Constraints",
+          "url": "https://doi.org/10.1109/tcomm.2018.2863391",
+          "date": "2019-01"
+        },
+        {
+          "identifier": "doi:10.1109/milcom47813.2019.9021002",
+          "title": "Outage Probability and Performance of Moderate-Length Codes under Partial-Band Noise Jamming (PBNJ)",
+          "url": "https://doi.org/10.1109/milcom47813.2019.9021002",
+          "date": "2019-11"
+        },
+        {
+          "identifier": "doi:10.1109/twc.2020.2964661",
+          "title": "Supervised and Semi-Supervised Learning for MIMO Blind Detection With Low-Resolution ADCs",
+          "url": "https://doi.org/10.1109/twc.2020.2964661",
+          "date": "2020-04"
+        },
+        {
+          "identifier": "doi:10.1109/milcom52596.2021.9652944",
+          "title": "SATCOM Jamming Resiliency under Non-Uniform Probability of Attacks",
+          "url": "https://doi.org/10.1109/milcom52596.2021.9652944",
+          "date": "2021-11-29"
+        },
+        {
+          "identifier": "doi:10.1109/mwc.013.2100652",
+          "title": "Leveraging Deep Neural Networks for Massive MIMO Data Detection",
+          "url": "https://doi.org/10.1109/mwc.013.2100652",
+          "date": "2023-02"
+        },
+        {
+          "identifier": "doi:10.1109/milcom64451.2025.11310017",
+          "title": "Deep Reinforcement Learning with Deep Double Q-Network Against Smart Jammers",
+          "url": "https://doi.org/10.1109/milcom64451.2025.11310017",
+          "date": "2025-10-06"
+        }
+      ],
+      "verifiedAt": "2026-12-14T07:30:07.383Z",
+      "direct": false,
+      "notes": ""
+    },
+    {
+      "id": "rel-coauthor-vp-0442-vp-1178",
+      "type": "coauthor",
+      "sourceId": "vp-0442",
+      "targetId": "vp-1178",
+      "sources": [
+        "https://blogs.uakron.edu/tran/publications/",
+        "https://blogs.uakron.edu/tran/about/",
+        "https://people.eecs.ku.edu/~v532n390/publications-journal.html",
+        "https://people.eecs.ku.edu/~v532n390/"
+      ],
+      "evidence": "Van Ly Nguyen’s Kansas journal list identifies the Ly V. Nguyen byline. The same two journal papers appear under Nghi H. Tran at Akron, with their matching publisher records.",
+      "works": [
+        {
+          "identifier": "doi:10.1109/twc.2020.2964661",
+          "title": "Supervised and Semi-Supervised Learning for MIMO Blind Detection With Low-Resolution ADCs",
+          "url": "https://doi.org/10.1109/twc.2020.2964661",
+          "date": "2020-04"
+        },
+        {
+          "identifier": "doi:10.1109/mwc.013.2100652",
+          "title": "Leveraging Deep Neural Networks for Massive MIMO Data Detection",
+          "url": "https://doi.org/10.1109/mwc.013.2100652",
+          "date": "2023-02"
+        }
+      ],
+      "verifiedAt": "2026-12-14T07:30:07.383Z",
+      "direct": false,
+      "notes": ""
+    },
+    {
+      "id": "rel-coauthor-vp-0503-vp-0567",
+      "type": "coauthor",
+      "sourceId": "vp-0503",
+      "targetId": "vp-0567",
+      "sources": [
+        "https://profiles.sydney.edu.au/nguyen.tran",
+        "https://pub.orcid.org/v3.0/0000-0001-7323-9213/record",
+        "https://pureadmin.qub.ac.uk/ws/portalfiles/portal/212609930/TWC19_200611_twocolumns_HN.pdf",
+        "https://pureadmin.qub.ac.uk/ws/portalfiles/portal/328458071/IoT21_final.pdf",
+        "https://sites.google.com/site/nqhienqn/home",
+        "https://sites.google.com/site/nqhienqn/publications"
+      ],
+      "evidence": "The two accepted manuscripts place N. H. Tran in computer science at the University of Sydney. ORCID 0000-0001-7323-9213 lists both DOIs. The coauthor identity is corroborated by Hien Quoc Ngo’s own list.",
+      "works": [
+        {
+          "identifier": "doi:10.1109/twc.2020.3002988",
+          "title": "Cell-Free Massive MIMO for Wireless Federated Learning",
+          "url": "https://doi.org/10.1109/twc.2020.3002988",
+          "date": "2020-10"
+        },
+        {
+          "identifier": "doi:10.1109/jiot.2022.3183295",
+          "title": "Joint Resource Allocation to Minimize Execution Time of Federated Learning in Cell-Free Massive MIMO",
+          "url": "https://doi.org/10.1109/jiot.2022.3183295",
+          "date": "2022-11-01"
+        }
+      ],
+      "verifiedAt": "2026-12-14T07:30:07.383Z",
+      "direct": false,
+      "notes": ""
+    },
+    {
+      "id": "rel-coauthor-vp-0503-vp-1691",
+      "type": "coauthor",
+      "sourceId": "vp-0503",
+      "targetId": "vp-1691",
+      "sources": [
+        "https://profiles.sydney.edu.au/nguyen.tran",
+        "https://pub.orcid.org/v3.0/0000-0001-7323-9213/record",
+        "https://pureadmin.qub.ac.uk/ws/portalfiles/portal/212609930/TWC19_200611_twocolumns_HN.pdf",
+        "https://pureadmin.qub.ac.uk/ws/portalfiles/portal/328458071/IoT21_final.pdf",
+        "https://mcgill.scholaris.ca/bitstreams/df8708ed-5a34-46e6-b319-159583cdf2dc/download",
+        "https://pureadmin.qub.ac.uk/ws/portalfiles/portal/246689716/Tung_TWC18.pdf",
+        "https://www.thanhtungvu.com/publications"
+      ],
+      "evidence": "The two accepted manuscripts place N. H. Tran in computer science at the University of Sydney. ORCID 0000-0001-7323-9213 lists both DOIs. The coauthor identity is corroborated by the Newcastle collaborators’ bibliography and Ngo’s published biography.",
+      "works": [
+        {
+          "identifier": "doi:10.1109/twc.2020.3002988",
+          "title": "Cell-Free Massive MIMO for Wireless Federated Learning",
+          "url": "https://doi.org/10.1109/twc.2020.3002988",
+          "date": "2020-10"
+        },
+        {
+          "identifier": "doi:10.1109/jiot.2022.3183295",
+          "title": "Joint Resource Allocation to Minimize Execution Time of Federated Learning in Cell-Free Massive MIMO",
+          "url": "https://doi.org/10.1109/jiot.2022.3183295",
+          "date": "2022-11-01"
+        }
+      ],
+      "verifiedAt": "2026-12-14T07:30:07.383Z",
+      "direct": false,
+      "notes": ""
+    },
+    {
+      "id": "rel-coauthor-vp-0503-vp-1743",
+      "type": "coauthor",
+      "sourceId": "vp-0503",
+      "targetId": "vp-1743",
+      "sources": [
+        "https://profiles.sydney.edu.au/nguyen.tran",
+        "https://pub.orcid.org/v3.0/0000-0001-7323-9213/record",
+        "https://pureadmin.qub.ac.uk/ws/portalfiles/portal/212609930/TWC19_200611_twocolumns_HN.pdf",
+        "https://pureadmin.qub.ac.uk/ws/portalfiles/portal/328458071/IoT21_final.pdf",
+        "https://www.thanhtungvu.com/publications",
+        "https://www.thanhtungvu.com/cv"
+      ],
+      "evidence": "The two accepted manuscripts place N. H. Tran in computer science at the University of Sydney. ORCID 0000-0001-7323-9213 lists both DOIs. The coauthor identity is corroborated by Thanh Tung Vu’s CV and publication list under Tung Thanh Vu.",
+      "works": [
+        {
+          "identifier": "doi:10.1109/twc.2020.3002988",
+          "title": "Cell-Free Massive MIMO for Wireless Federated Learning",
+          "url": "https://doi.org/10.1109/twc.2020.3002988",
+          "date": "2020-10"
+        },
+        {
+          "identifier": "doi:10.1109/jiot.2022.3183295",
+          "title": "Joint Resource Allocation to Minimize Execution Time of Federated Learning in Cell-Free Massive MIMO",
+          "url": "https://doi.org/10.1109/jiot.2022.3183295",
+          "date": "2022-11-01"
+        }
+      ],
+      "verifiedAt": "2026-12-14T07:30:07.383Z",
+      "direct": false,
+      "notes": ""
+    },
+    {
+      "id": "rel-coauthor-vp-0503-vp-5263",
+      "type": "coauthor",
+      "sourceId": "vp-0503",
+      "targetId": "vp-5263",
+      "sources": [
+        "https://profiles.sydney.edu.au/nguyen.tran",
+        "https://pub.orcid.org/v3.0/0000-0001-7323-9213/record",
+        "https://pureadmin.qub.ac.uk/ws/portalfiles/portal/212609930/TWC19_200611_twocolumns_HN.pdf",
+        "https://pureadmin.qub.ac.uk/ws/portalfiles/portal/328458071/IoT21_final.pdf",
+        "https://www.rmit.edu.au/profiles/d/minh-dao",
+        "https://pub.orcid.org/v3.0/0000-0002-8074-6675/record"
+      ],
+      "evidence": "The two accepted manuscripts place N. H. Tran in computer science at the University of Sydney. ORCID 0000-0001-7323-9213 lists both DOIs. The coauthor identity is corroborated by Minh N. Dao’s RMIT profile and ORCID record.",
+      "works": [
+        {
+          "identifier": "doi:10.1109/twc.2020.3002988",
+          "title": "Cell-Free Massive MIMO for Wireless Federated Learning",
+          "url": "https://doi.org/10.1109/twc.2020.3002988",
+          "date": "2020-10"
+        },
+        {
+          "identifier": "doi:10.1109/jiot.2022.3183295",
+          "title": "Joint Resource Allocation to Minimize Execution Time of Federated Learning in Cell-Free Massive MIMO",
+          "url": "https://doi.org/10.1109/jiot.2022.3183295",
+          "date": "2022-11-01"
+        }
+      ],
+      "verifiedAt": "2026-12-14T07:30:07.383Z",
+      "direct": false,
+      "notes": ""
+    },
+    {
+      "id": "rel-coauthor-vp-0507-vp-0567",
+      "type": "coauthor",
+      "sourceId": "vp-0507",
+      "targetId": "vp-0567",
+      "sources": [
+        "https://www.mcgill.ca/ece/tho-le-ngoc",
+        "https://sites.google.com/site/nqhienqn/home",
+        "https://sites.google.com/site/nqhienqn/publications"
+      ],
+      "evidence": "The publications lists of Hien Quoc Ngo and Thanh Tung Vu identify Hien Quoc Ngo and McGill’s Tho Le-Ngoc on the same two wireless papers, with Duy Trong Ngo as a separate author.",
+      "works": [
+        {
+          "identifier": "doi:10.1109/icc.2019.8761711",
+          "title": "Full-Duplex Cell-Free Massive MIMO",
+          "url": "https://doi.org/10.1109/icc.2019.8761711",
+          "date": "2019-05"
+        },
+        {
+          "identifier": "doi:10.1109/ojcoms.2022.3222749",
+          "title": "Energy-Efficient Massive MIMO for Federated Learning: Transmission Designs and Resource Allocations",
+          "url": "https://doi.org/10.1109/ojcoms.2022.3222749",
+          "date": "2022"
+        }
+      ],
+      "verifiedAt": "2026-12-14T07:30:07.383Z",
+      "direct": false,
+      "notes": ""
+    },
+    {
+      "id": "rel-coauthor-vp-0507-vp-0707",
+      "type": "coauthor",
+      "sourceId": "vp-0507",
+      "targetId": "vp-0707",
+      "sources": [
+        "https://www.mcgill.ca/ece/tho-le-ngoc",
+        "https://nguyen.sdsu.edu/publications.html",
+        "https://nguyen.sdsu.edu/",
+        "https://mcgill.scholaris.ca/handle/20.500.14905/120214",
+        "https://nguyen.sdsu.edu/downloads/DNguyen_PhD_Defense_slides.pdf"
+      ],
+      "evidence": "The McGill doctoral record and the SDSU defense slides resolve Duy H. N. Nguyen. His publication list and publisher records link him to Tho Le-Ngoc. The Springer monograph counts once, with its chapters omitted. The separately published handbook contribution has its own title and byline.",
+      "works": [
+        {
+          "identifier": "doi:10.1109/glocom.2009.5425752",
+          "title": "Joint Power Allocation and Relay Selection in Cooperative Networks",
+          "url": "https://doi.org/10.1109/glocom.2009.5425752",
+          "date": "2009-11"
+        },
+        {
+          "identifier": "doi:10.1109/glocom.2010.5683289",
+          "title": "Competitive Downlink Beamforming Design in Multiuser Multicell Wireless Systems",
+          "url": "https://doi.org/10.1109/glocom.2010.5683289",
+          "date": "2010-12"
+        },
+        {
+          "identifier": "doi:10.1109/tsp.2011.2135347",
+          "title": "Multiuser Downlink Beamforming in Multicell Wireless Systems: A Game Theoretical Approach",
+          "url": "https://doi.org/10.1109/tsp.2011.2135347",
+          "date": "2011-07"
+        },
+        {
+          "identifier": "doi:10.1109/glocom.2011.6134050",
+          "title": "Efficient Coordinated Multicell Beamforming with Per-Base-Station Power Constraints",
+          "url": "https://doi.org/10.1109/glocom.2011.6134050",
+          "date": "2011-12"
+        },
+        {
+          "identifier": "doi:10.1016/b978-0-12-415844-3.00006-1",
+          "title": "Intercell Interference Coordination: Towards a Greener Cellular Network",
+          "url": "https://doi.org/10.1016/b978-0-12-415844-3.00006-1",
+          "date": "2013"
+        },
+        {
+          "identifier": "doi:10.1049/iet-com.2012.0603",
+          "title": "Joint beamforming design and base‐station assignment in a coordinated multicell system",
+          "url": "https://doi.org/10.1049/iet-com.2012.0603",
+          "date": "2013-07"
+        },
+        {
+          "identifier": "doi:10.1007/978-3-319-06337-9",
+          "title": "Wireless Coordinated Multicell Systems",
+          "url": "https://doi.org/10.1007/978-3-319-06337-9",
+          "date": "2014"
+        },
+        {
+          "identifier": "doi:10.1109/twc.2013.052213.120802",
+          "title": "Sum-Rate Maximization in the Multicell MIMO Multiple-Access Channel with Interference Coordination",
+          "url": "https://doi.org/10.1109/twc.2013.052213.120802",
+          "date": "2014-01"
+        },
+        {
+          "identifier": "doi:10.1109/twc.2013.010214.130724",
+          "title": "Block-Diagonalization Precoding in a Multiuser Multicell MIMO System: Competition and Coordination",
+          "url": "https://doi.org/10.1109/twc.2013.010214.130724",
+          "date": "2014-02"
+        },
+        {
+          "identifier": "doi:10.1109/ciss.2014.6814084",
+          "title": "Power scheduling for MSE minimization with peak and average power constraints",
+          "url": "https://doi.org/10.1109/ciss.2014.6814084",
+          "date": "2014-03"
+        },
+        {
+          "identifier": "doi:10.1109/tsp.2014.2299512",
+          "title": "Sum-Rate Maximization in the Multicell MIMO Broadcast Channel With Interference Coordination",
+          "url": "https://doi.org/10.1109/tsp.2014.2299512",
+          "date": "2014-03"
+        },
+        {
+          "identifier": "doi:10.1109/wcnc.2014.6952275",
+          "title": "Regularized zero-forcing precoding with non-homogeneous user conditions",
+          "url": "https://doi.org/10.1109/wcnc.2014.6952275",
+          "date": "2014-04"
+        },
+        {
+          "identifier": "doi:10.1186/1687-6180-2014-85",
+          "title": "MMSE precoding for multiuser MISO downlink transmission with non-homogeneous user SNR conditions",
+          "url": "https://doi.org/10.1186/1687-6180-2014-85",
+          "date": "2014-06-06"
+        },
+        {
+          "identifier": "doi:10.1109/access.2015.2441652",
+          "title": "Multiuser Admission Control and Beamforming Optimization Algorithms for MISO Heterogeneous Networks",
+          "url": "https://doi.org/10.1109/access.2015.2441652",
+          "date": "2015"
+        },
+        {
+          "identifier": "doi:10.1109/access.2015.2475237",
+          "title": "Vector Perturbation Precoding for Multi-User CoMP Downlink Transmission",
+          "url": "https://doi.org/10.1109/access.2015.2475237",
+          "date": "2015"
+        },
+        {
+          "identifier": "doi:10.1109/lwc.2014.2387833",
+          "title": "Linear Precoding Game for MIMO MAC With Dynamic Access Point Selection",
+          "url": "https://doi.org/10.1109/lwc.2014.2387833",
+          "date": "2015-04"
+        },
+        {
+          "identifier": "doi:10.1109/icc.2015.7249110",
+          "title": "Optimal joint base station association and beamforming design for downlink transmission",
+          "url": "https://doi.org/10.1109/icc.2015.7249110",
+          "date": "2015-06"
+        },
+        {
+          "identifier": "doi:10.1109/tvt.2015.2394742",
+          "title": "Vector Perturbation Precoding Under Quantized CSI",
+          "url": "https://doi.org/10.1109/tvt.2015.2394742",
+          "date": "2016-01"
+        },
+        {
+          "identifier": "doi:10.1109/tvt.2015.2501242",
+          "title": "On the Sum Rate of BICM-ID Transmission Over Vector-Perturbation Precoding in Multiuser Downlink",
+          "url": "https://doi.org/10.1109/tvt.2015.2501242",
+          "date": "2016-09"
+        },
+        {
+          "identifier": "doi:10.1109/access.2017.2754979",
+          "title": "Hybrid MMSE Precoding and Combining Designs for mmWave Multiuser Systems",
+          "url": "https://doi.org/10.1109/access.2017.2754979",
+          "date": "2017"
+        },
+        {
+          "identifier": "doi:10.1109/twc.2016.2626444",
+          "title": "Optimal Dynamic Point Selection for Power Minimization in Multiuser Downlink CoMP",
+          "url": "https://doi.org/10.1109/twc.2016.2626444",
+          "date": "2017-01"
+        },
+        {
+          "identifier": "doi:10.1109/twc.2017.2730185",
+          "title": "Joint Hybrid Tx–Rx Design for Wireless Backhaul With Delay-Outage Constraint in Massive MIMO Systems",
+          "url": "https://doi.org/10.1109/twc.2017.2730185",
+          "date": "2017-10"
+        },
+        {
+          "identifier": "doi:10.1109/twc.2018.2825380",
+          "title": "Two-Timescale Hybrid RF-Baseband Precoding With MMSE-VP for Multi-User Massive MIMO Broadcast Channels",
+          "url": "https://doi.org/10.1109/twc.2018.2825380",
+          "date": "2018-07"
+        }
+      ],
+      "verifiedAt": "2026-12-14T07:30:07.383Z",
+      "direct": false,
+      "notes": ""
+    },
+    {
+      "id": "rel-coauthor-vp-0507-vp-1179",
+      "type": "coauthor",
+      "sourceId": "vp-0507",
+      "targetId": "vp-1179",
+      "sources": [
+        "https://www.mcgill.ca/ece/tho-le-ngoc",
+        "https://longbaole.github.io/pub/LongLe_CV.pdf",
+        "https://longbaole.github.io/",
+        "https://nguyen.sdsu.edu/publications.html"
+      ],
+      "evidence": "The INRS publication list and CV identify Long B. Le and Tho Le-Ngoc on work with the McGill wireless group. Publisher bylines also give the full form Long Bao Le. I counted one version of repeated conference and journal titles.",
+      "works": [
+        {
+          "identifier": "doi:10.1145/1185373.1185432",
+          "title": "Effects of link-level queueing and truncated ARQ on TCP throughput in multi-rate wireless networks",
+          "url": "https://doi.org/10.1145/1185373.1185432",
+          "date": "2006"
+        },
+        {
+          "identifier": "doi:10.1109/ccece.2011.6030568",
+          "title": "QoS provisioning for OFDMA-based wireless network infrastructure in smart grids",
+          "url": "https://doi.org/10.1109/ccece.2011.6030568",
+          "date": "2011-05"
+        },
+        {
+          "identifier": "doi:10.1109/pimrc.2011.6139928",
+          "title": "Joint cooperative scheduling and power control for interference-limited wireless networks",
+          "url": "https://doi.org/10.1109/pimrc.2011.6139928",
+          "date": "2011-09"
+        },
+        {
+          "identifier": "doi:10.1109/twc.2012.012712.110073",
+          "title": "Distributed Interference Management in Two-Tier CDMA Femtocell Networks",
+          "url": "https://doi.org/10.1109/twc.2012.012712.110073",
+          "date": "2012-03"
+        },
+        {
+          "identifier": "doi:10.1109/twc.2012.090312.111454",
+          "title": "Distributed Pareto-Optimal Power Control for Utility Maximization in Femtocell Networks",
+          "url": "https://doi.org/10.1109/twc.2012.090312.111454",
+          "date": "2012-10"
+        },
+        {
+          "identifier": "doi:10.1109/ciss.2014.6814084",
+          "title": "Power scheduling for MSE minimization with peak and average power constraints",
+          "url": "https://doi.org/10.1109/ciss.2014.6814084",
+          "date": "2014-03"
+        },
+        {
+          "identifier": "doi:10.1109/wcnc.2014.6952364",
+          "title": "Joint subchannel and power allocation for D2D communications in cellular networks",
+          "url": "https://doi.org/10.1109/wcnc.2014.6952364",
+          "date": "2014-04"
+        },
+        {
+          "identifier": "doi:10.1109/access.2015.2441652",
+          "title": "Multiuser Admission Control and Beamforming Optimization Algorithms for MISO Heterogeneous Networks",
+          "url": "https://doi.org/10.1109/access.2015.2441652",
+          "date": "2015"
+        },
+        {
+          "identifier": "doi:10.1109/icc.2015.7249110",
+          "title": "Optimal joint base station association and beamforming design for downlink transmission",
+          "url": "https://doi.org/10.1109/icc.2015.7249110",
+          "date": "2015-06"
+        },
+        {
+          "identifier": "doi:10.1109/glocom.2015.7417275",
+          "title": "Dual Decomposition Method for Energy-Efficient Resource Allocation in D2D Communications Underlying Cellular Networks",
+          "url": "https://doi.org/10.1109/glocom.2015.7417275",
+          "date": "2015-12"
+        },
+        {
+          "identifier": "doi:10.1109/glocom.2015.7417306",
+          "title": "Relay Selection, Link Scheduling, and Rate Allocation in Dual-Hop Buffer-Aided Networks with Statistical Delay Constraints",
+          "url": "https://doi.org/10.1109/glocom.2015.7417306",
+          "date": "2015-12"
+        },
+        {
+          "identifier": "doi:10.1109/tcomm.2016.2515620",
+          "title": "Optimal Resource Allocation for Buffer-Aided Relaying With Statistical QoS Constraint",
+          "url": "https://doi.org/10.1109/tcomm.2016.2515620",
+          "date": "2016-03"
+        },
+        {
+          "identifier": "doi:10.1109/icc.2016.7511328",
+          "title": "Joint prioritized link scheduling and resource allocation for OFDMA-based wireless networks",
+          "url": "https://doi.org/10.1109/icc.2016.7511328",
+          "date": "2016-05"
+        },
+        {
+          "identifier": "doi:10.1109/tvt.2015.2482388",
+          "title": "Energy-Efficient Resource Allocation for D2D Communications in Cellular Networks",
+          "url": "https://doi.org/10.1109/tvt.2015.2482388",
+          "date": "2016-09"
+        },
+        {
+          "identifier": "doi:10.1109/twc.2016.2597283",
+          "title": "Resource Allocation for D2D Communication Underlaid Cellular Networks Using Graph-Based Approach",
+          "url": "https://doi.org/10.1109/twc.2016.2597283",
+          "date": "2016-10"
+        },
+        {
+          "identifier": "doi:10.1109/access.2017.2754979",
+          "title": "Hybrid MMSE Precoding and Combining Designs for mmWave Multiuser Systems",
+          "url": "https://doi.org/10.1109/access.2017.2754979",
+          "date": "2017"
+        },
+        {
+          "identifier": "doi:10.1109/twc.2016.2626444",
+          "title": "Optimal Dynamic Point Selection for Power Minimization in Multiuser Downlink CoMP",
+          "url": "https://doi.org/10.1109/twc.2016.2626444",
+          "date": "2017-01"
+        },
+        {
+          "identifier": "doi:10.1109/lcomm.2016.2617863",
+          "title": "Joint Mode Selection and Resource Allocation for Relay-Based D2D Communications",
+          "url": "https://doi.org/10.1109/lcomm.2016.2617863",
+          "date": "2017-02"
+        }
+      ],
+      "verifiedAt": "2026-12-14T07:30:07.383Z",
+      "direct": false,
+      "notes": ""
+    },
+    {
+      "id": "rel-coauthor-vp-0507-vp-1691",
+      "type": "coauthor",
+      "sourceId": "vp-0507",
+      "targetId": "vp-1691",
+      "sources": [
+        "https://www.mcgill.ca/ece/tho-le-ngoc",
+        "https://mcgill.scholaris.ca/bitstreams/df8708ed-5a34-46e6-b319-159583cdf2dc/download",
+        "https://pureadmin.qub.ac.uk/ws/portalfiles/portal/246689716/Tung_TWC18.pdf",
+        "https://mcgill.scholaris.ca/handle/20.500.14905/120718",
+        "https://www.thanhtungvu.com/publications"
+      ],
+      "evidence": "The McGill dissertation gives Duy Trong Ngo’s full name. McGill names Tho Le-Ngoc as supervisor. The dissertation, publisher bylines and the Newcastle group’s publication list connect the same people across the two institutions.",
+      "works": [
+        {
+          "identifier": "doi:10.1109/tvt.2011.2157845",
+          "title": "Distributed Resource Allocation for Cognitive Radio Networks With Spectrum-Sharing Constraints",
+          "url": "https://doi.org/10.1109/tvt.2011.2157845",
+          "date": "2011-09"
+        },
+        {
+          "identifier": "doi:10.1109/twc.2012.012712.110073",
+          "title": "Distributed Interference Management in Two-Tier CDMA Femtocell Networks",
+          "url": "https://doi.org/10.1109/twc.2012.012712.110073",
+          "date": "2012-03"
+        },
+        {
+          "identifier": "doi:10.1109/twc.2012.090312.111454",
+          "title": "Distributed Pareto-Optimal Power Control for Utility Maximization in Femtocell Networks",
+          "url": "https://doi.org/10.1109/twc.2012.090312.111454",
+          "date": "2012-10"
+        },
+        {
+          "identifier": "doi:10.1016/b978-0-12-415844-3.00006-1",
+          "title": "Intercell Interference Coordination: Towards a Greener Cellular Network",
+          "url": "https://doi.org/10.1016/b978-0-12-415844-3.00006-1",
+          "date": "2013"
+        },
+        {
+          "identifier": "doi:10.1109/twc.2013.111313.130645",
+          "title": "Joint Subchannel Assignment and Power Allocation for OFDMA Femtocell Networks",
+          "url": "https://doi.org/10.1109/twc.2013.111313.130645",
+          "date": "2014-01"
+        },
+        {
+          "identifier": "doi:10.1109/icc.2019.8761711",
+          "title": "Full-Duplex Cell-Free Massive MIMO",
+          "url": "https://doi.org/10.1109/icc.2019.8761711",
+          "date": "2019-05"
+        },
+        {
+          "identifier": "doi:10.1109/ojcoms.2022.3222749",
+          "title": "Energy-Efficient Massive MIMO for Federated Learning: Transmission Designs and Resource Allocations",
+          "url": "https://doi.org/10.1109/ojcoms.2022.3222749",
+          "date": "2022"
+        }
+      ],
+      "verifiedAt": "2026-12-14T07:30:07.383Z",
+      "direct": false,
+      "notes": ""
+    },
+    {
+      "id": "rel-coauthor-vp-0507-vp-1743",
+      "type": "coauthor",
+      "sourceId": "vp-0507",
+      "targetId": "vp-1743",
+      "sources": [
+        "https://www.mcgill.ca/ece/tho-le-ngoc",
+        "https://www.thanhtungvu.com/publications",
+        "https://www.thanhtungvu.com/cv",
+        "https://sites.google.com/site/nqhienqn/publications"
+      ],
+      "evidence": "Thanh Tung Vu lists the two papers as Tung T. Vu and Tung Thanh Vu. The coauthor list of Hien Quoc Ngo confirms both Vu and McGill’s Tho Le-Ngoc on these works.",
+      "works": [
+        {
+          "identifier": "doi:10.1109/icc.2019.8761711",
+          "title": "Full-Duplex Cell-Free Massive MIMO",
+          "url": "https://doi.org/10.1109/icc.2019.8761711",
+          "date": "2019-05"
+        },
+        {
+          "identifier": "doi:10.1109/ojcoms.2022.3222749",
+          "title": "Energy-Efficient Massive MIMO for Federated Learning: Transmission Designs and Resource Allocations",
+          "url": "https://doi.org/10.1109/ojcoms.2022.3222749",
+          "date": "2022"
+        }
+      ],
+      "verifiedAt": "2026-12-14T07:30:07.383Z",
+      "direct": false,
+      "notes": ""
+    },
+    {
+      "id": "rel-coauthor-vp-0567-vp-1691",
+      "type": "coauthor",
+      "sourceId": "vp-0567",
+      "targetId": "vp-1691",
+      "sources": [
+        "https://sites.google.com/site/nqhienqn/home",
+        "https://sites.google.com/site/nqhienqn/publications",
+        "https://mcgill.scholaris.ca/bitstreams/df8708ed-5a34-46e6-b319-159583cdf2dc/download",
+        "https://pureadmin.qub.ac.uk/ws/portalfiles/portal/246689716/Tung_TWC18.pdf"
+      ],
+      "evidence": "Hien Quoc Ngo’s bibliography and the Newcastle group’s publication list distinguish the two Ngo authors. The publisher records identify Hien Quoc Ngo and Duy Trong Ngo together, including the abbreviated Duy T. Ngo form.",
+      "works": [
+        {
+          "identifier": "doi:10.1109/icc.2019.8761711",
+          "title": "Full-Duplex Cell-Free Massive MIMO",
+          "url": "https://doi.org/10.1109/icc.2019.8761711",
+          "date": "2019-05"
+        },
+        {
+          "identifier": "doi:10.1109/twc.2020.3002988",
+          "title": "Cell-Free Massive MIMO for Wireless Federated Learning",
+          "url": "https://doi.org/10.1109/twc.2020.3002988",
+          "date": "2020-10"
+        },
+        {
+          "identifier": "doi:10.1109/ojcoms.2022.3222749",
+          "title": "Energy-Efficient Massive MIMO for Federated Learning: Transmission Designs and Resource Allocations",
+          "url": "https://doi.org/10.1109/ojcoms.2022.3222749",
+          "date": "2022"
+        },
+        {
+          "identifier": "doi:10.1109/jiot.2022.3183295",
+          "title": "Joint Resource Allocation to Minimize Execution Time of Federated Learning in Cell-Free Massive MIMO",
+          "url": "https://doi.org/10.1109/jiot.2022.3183295",
+          "date": "2022-11-01"
+        }
+      ],
+      "verifiedAt": "2026-12-14T07:30:07.383Z",
+      "direct": false,
+      "notes": ""
+    },
+    {
+      "id": "rel-coauthor-vp-0567-vp-1743",
+      "type": "coauthor",
+      "sourceId": "vp-0567",
+      "targetId": "vp-1743",
+      "sources": [
+        "https://sites.google.com/site/nqhienqn/home",
+        "https://sites.google.com/site/nqhienqn/publications",
+        "https://www.thanhtungvu.com/publications",
+        "https://www.thanhtungvu.com/cv"
+      ],
+      "evidence": "Hien Quoc Ngo and Thanh Tung Vu each list these publications. Vu’s CV and the published order Tung Thanh Vu identify the same Newcastle researcher. I counted the expanded multiple-group learning work once.",
+      "works": [
+        {
+          "identifier": "doi:10.1109/icc.2019.8761711",
+          "title": "Full-Duplex Cell-Free Massive MIMO",
+          "url": "https://doi.org/10.1109/icc.2019.8761711",
+          "date": "2019-05"
+        },
+        {
+          "identifier": "doi:10.1109/twc.2020.3002988",
+          "title": "Cell-Free Massive MIMO for Wireless Federated Learning",
+          "url": "https://doi.org/10.1109/twc.2020.3002988",
+          "date": "2020-10"
+        },
+        {
+          "identifier": "doi:10.1109/ojcoms.2022.3222749",
+          "title": "Energy-Efficient Massive MIMO for Federated Learning: Transmission Designs and Resource Allocations",
+          "url": "https://doi.org/10.1109/ojcoms.2022.3222749",
+          "date": "2022"
+        },
+        {
+          "identifier": "doi:10.1109/jiot.2022.3183295",
+          "title": "Joint Resource Allocation to Minimize Execution Time of Federated Learning in Cell-Free Massive MIMO",
+          "url": "https://doi.org/10.1109/jiot.2022.3183295",
+          "date": "2022-11-01"
+        }
+      ],
+      "verifiedAt": "2026-12-14T07:30:07.383Z",
+      "direct": false,
+      "notes": ""
+    },
+    {
+      "id": "rel-coauthor-vp-0707-vp-1179",
+      "type": "coauthor",
+      "sourceId": "vp-0707",
+      "targetId": "vp-1179",
+      "sources": [
+        "https://nguyen.sdsu.edu/publications.html",
+        "https://nguyen.sdsu.edu/",
+        "https://longbaole.github.io/pub/LongLe_CV.pdf",
+        "https://longbaole.github.io/"
+      ],
+      "evidence": "The SDSU publication list, INRS supervision history and publisher bylines connect Duy H. N. Nguyen to Long Bao Le. Their collaboration includes Nguyen’s INRS postdoctoral period. The hybrid MMSE article counts once.",
+      "works": [
+        {
+          "identifier": "doi:10.1109/ciss.2014.6814084",
+          "title": "Power scheduling for MSE minimization with peak and average power constraints",
+          "url": "https://doi.org/10.1109/ciss.2014.6814084",
+          "date": "2014-03"
+        },
+        {
+          "identifier": "doi:10.1109/access.2015.2441652",
+          "title": "Multiuser Admission Control and Beamforming Optimization Algorithms for MISO Heterogeneous Networks",
+          "url": "https://doi.org/10.1109/access.2015.2441652",
+          "date": "2015"
+        },
+        {
+          "identifier": "doi:10.1109/wcnc.2015.7127715",
+          "title": "Sparse precoding design for cloud-RANs sum-rate maximization",
+          "url": "https://doi.org/10.1109/wcnc.2015.7127715",
+          "date": "2015-03"
+        },
+        {
+          "identifier": "doi:10.1109/icc.2015.7249110",
+          "title": "Optimal joint base station association and beamforming design for downlink transmission",
+          "url": "https://doi.org/10.1109/icc.2015.7249110",
+          "date": "2015-06"
+        },
+        {
+          "identifier": "doi:10.1109/icc.2016.7510742",
+          "title": "Optimal uplink and downlink channel assignment in a full-duplex multiuser system",
+          "url": "https://doi.org/10.1109/icc.2016.7510742",
+          "date": "2016-05"
+        },
+        {
+          "identifier": "doi:10.1109/access.2017.2754979",
+          "title": "Hybrid MMSE Precoding and Combining Designs for mmWave Multiuser Systems",
+          "url": "https://doi.org/10.1109/access.2017.2754979",
+          "date": "2017"
+        },
+        {
+          "identifier": "doi:10.1109/twc.2016.2626444",
+          "title": "Optimal Dynamic Point Selection for Power Minimization in Multiuser Downlink CoMP",
+          "url": "https://doi.org/10.1109/twc.2016.2626444",
+          "date": "2017-01"
+        }
+      ],
+      "verifiedAt": "2026-12-14T07:30:07.383Z",
+      "direct": false,
+      "notes": ""
+    },
+    {
+      "id": "rel-coauthor-vp-0707-vp-1691",
+      "type": "coauthor",
+      "sourceId": "vp-0707",
+      "targetId": "vp-1691",
+      "sources": [
+        "https://nguyen.sdsu.edu/publications.html",
+        "https://nguyen.sdsu.edu/",
+        "https://mcgill.scholaris.ca/bitstreams/df8708ed-5a34-46e6-b319-159583cdf2dc/download",
+        "https://pureadmin.qub.ac.uk/ws/portalfiles/portal/246689716/Tung_TWC18.pdf",
+        "https://www.thanhtungvu.com/publications",
+        "https://nguyen.sdsu.edu/downloads/DuyNguyen_PhD_Thesis.pdf"
+      ],
+      "evidence": "The handbook chapter names both Duy Trong Ngo and Duy Huu Ngoc Nguyen in full. Their separate McGill dissertations and the SDSU and Newcastle collaborators’ lists distinguish the two researchers. The subsequent journal articles credit both.",
+      "works": [
+        {
+          "identifier": "doi:10.1016/b978-0-12-415844-3.00006-1",
+          "title": "Intercell Interference Coordination: Towards a Greener Cellular Network",
+          "url": "https://doi.org/10.1016/b978-0-12-415844-3.00006-1",
+          "date": "2013"
+        },
+        {
+          "identifier": "doi:10.1109/twc.2018.2834370",
+          "title": "Energy Efficiency Maximization for Downlink Cloud Radio Access Networks With Data Sharing and Data Compression",
+          "url": "https://doi.org/10.1109/twc.2018.2834370",
+          "date": "2018-08"
+        },
+        {
+          "identifier": "doi:10.1109/twc.2020.2964661",
+          "title": "Supervised and Semi-Supervised Learning for MIMO Blind Detection With Low-Resolution ADCs",
+          "url": "https://doi.org/10.1109/twc.2020.2964661",
+          "date": "2020-04"
+        }
+      ],
+      "verifiedAt": "2026-12-14T07:30:07.383Z",
+      "direct": false,
+      "notes": ""
+    },
+    {
+      "id": "rel-coauthor-vp-1179-vp-1530",
+      "type": "coauthor",
+      "sourceId": "vp-1179",
+      "targetId": "vp-1530",
+      "sources": [
+        "https://longbaole.github.io/pub/LongLe_CV.pdf",
+        "https://longbaole.github.io/",
+        "https://sites.google.com/view/htn-ncat/publications",
+        "https://espace.inrs.ca/id/eprint/6534/1/Nguyen%2C%20Hieu%20Trung.pdf"
+      ],
+      "evidence": "Hieu Trung Nguyen’s NC A&T publication list and INRS dissertation identify the same smart-grid work with Long Bao Le. The longer journal articles on bidding and profit sharing are retained once each.",
+      "works": [
+        {
+          "identifier": "doi:10.1109/smartgridcomm.2013.6688016",
+          "title": "Home energy management with generic thermal dynamics and user temperature preference",
+          "url": "https://doi.org/10.1109/smartgridcomm.2013.6688016",
+          "date": "2013-10"
+        },
+        {
+          "identifier": "doi:10.1109/smartgridcomm.2014.7007635",
+          "title": "Optimal energy management for building microgrid with constrained renewable energy utilization",
+          "url": "https://doi.org/10.1109/smartgridcomm.2014.7007635",
+          "date": "2014-11"
+        },
+        {
+          "identifier": "doi:10.1109/smartgridcomm.2014.7007636",
+          "title": "Coordinated dispatch of renewable energy sources and HVAC load using stochastic programming",
+          "url": "https://doi.org/10.1109/smartgridcomm.2014.7007636",
+          "date": "2014-11"
+        },
+        {
+          "identifier": "doi:10.1109/tsg.2014.2350831",
+          "title": "Energy Management for Households With Solar Assisted Thermal Load Considering Renewable Energy and Price Uncertainty",
+          "url": "https://doi.org/10.1109/tsg.2014.2350831",
+          "date": "2015-01"
+        },
+        {
+          "identifier": "doi:10.1109/tpwrs.2015.2510612",
+          "title": "Dynamic Pricing Design for Demand Response Integration in Power Distribution Networks",
+          "url": "https://doi.org/10.1109/tpwrs.2015.2510612",
+          "date": "2016-09"
+        },
+        {
+          "identifier": "doi:10.1109/icset.2016.7811815",
+          "title": "Online ensemble learning for security assessment in PMU based power system",
+          "url": "https://doi.org/10.1109/icset.2016.7811815",
+          "date": "2016-11"
+        },
+        {
+          "identifier": "doi:10.1109/tia.2018.2828379",
+          "title": "A Bidding Strategy for Virtual Power Plants With the Intraday Demand Response Exchange Market Using the Stochastic Programming",
+          "url": "https://doi.org/10.1109/tia.2018.2828379",
+          "date": "2018-07"
+        },
+        {
+          "identifier": "doi:10.1109/tsg.2017.2653060",
+          "title": "Bi-Objective-Based Cost Allocation for Cooperative Demand-Side Resource Aggregators",
+          "url": "https://doi.org/10.1109/tsg.2017.2653060",
+          "date": "2018-09"
+        },
+        {
+          "identifier": "doi:10.1109/tste.2018.2819137",
+          "title": "Sharing Profit From Joint Offering of a Group of Wind Power Producers in Day Ahead Markets",
+          "url": "https://doi.org/10.1109/tste.2018.2819137",
+          "date": "2018-10"
+        }
+      ],
+      "verifiedAt": "2026-12-14T07:30:07.383Z",
+      "direct": false,
+      "notes": ""
+    },
+    {
+      "id": "rel-coauthor-vp-1179-vp-1616",
+      "type": "coauthor",
+      "sourceId": "vp-1179",
+      "targetId": "vp-1616",
+      "sources": [
+        "https://longbaole.github.io/pub/LongLe_CV.pdf",
+        "https://longbaole.github.io/",
+        "https://espace.inrs.ca/id/eprint/7869/1/Ha%2C%20Vu%20N.pdf",
+        "https://espace.inrs.ca/id/eprint/7869/"
+      ],
+      "evidence": "The INRS dissertation, Le’s former student list and the publication list identify Vu Nguyen Ha, also credited as Ha Nguyen Vu, working with Long Bao Le on cellular network resource allocation. The registered author lists match the cited works.",
+      "works": [
+        {
+          "identifier": "doi:10.1109/vtcfall.2012.6399156",
+          "title": "Hybrid Access Design for Femtocell Networks with Dynamic User Association and Power Control",
+          "url": "https://doi.org/10.1109/vtcfall.2012.6399156",
+          "date": "2012-09"
+        },
+        {
+          "identifier": "doi:10.1109/tvt.2013.2273503",
+          "title": "Distributed Base Station Association and Power Control for Heterogeneous Cellular Networks",
+          "url": "https://doi.org/10.1109/tvt.2013.2273503",
+          "date": "2014-01"
+        },
+        {
+          "identifier": "doi:10.1109/tvt.2013.2284572",
+          "title": "Fair Resource Allocation for OFDMA Femtocell Networks With Macrocell Protection",
+          "url": "https://doi.org/10.1109/tvt.2013.2284572",
+          "date": "2014-03"
+        },
+        {
+          "identifier": "doi:10.1109/access.2015.2464352",
+          "title": "Resource Allocation Optimization in Multi-User Multi-Cell Massive MIMO Networks Considering Pilot Contamination",
+          "url": "https://doi.org/10.1109/access.2015.2464352",
+          "date": "2015"
+        },
+        {
+          "identifier": "doi:10.1109/wcnc.2015.7127715",
+          "title": "Sparse precoding design for cloud-RANs sum-rate maximization",
+          "url": "https://doi.org/10.1109/wcnc.2015.7127715",
+          "date": "2015-03"
+        },
+        {
+          "identifier": "doi:10.1109/wcnc.2016.7564946",
+          "title": "Computation capacity constrained joint transmission design for C-RANs",
+          "url": "https://doi.org/10.1109/wcnc.2016.7564946",
+          "date": "2016-04"
+        },
+        {
+          "identifier": "doi:10.1109/tvt.2015.2485668",
+          "title": "Coordinated Multipoint Transmission Design for Cloud-RANs With Limited Fronthaul Capacity Constraints",
+          "url": "https://doi.org/10.1109/tvt.2015.2485668",
+          "date": "2016-09"
+        },
+        {
+          "identifier": "doi:10.1109/vtcfall.2016.7880975",
+          "title": "Dynamic Resource Allocation for Full-Duplex OFDMA Wireless Cellular Networks",
+          "url": "https://doi.org/10.1109/vtcfall.2016.7880975",
+          "date": "2016-09"
+        },
+        {
+          "identifier": "doi:10.1109/access.2017.2754461",
+          "title": "End-to-End Network Slicing in Virtualized OFDMA-Based Cloud Radio Access Networks",
+          "url": "https://doi.org/10.1109/access.2017.2754461",
+          "date": "2017"
+        },
+        {
+          "identifier": "doi:10.1109/wcnc.2017.7925880",
+          "title": "Uplink/Downlink Matching Based Resource Allocation for Full-Duplex OFDMA Wireless Cellular Networks",
+          "url": "https://doi.org/10.1109/wcnc.2017.7925880",
+          "date": "2017-03"
+        },
+        {
+          "identifier": "doi:10.1109/twc.2019.2944165",
+          "title": "Joint Data Compression and Computation Offloading in Hierarchical Fog-Cloud Systems",
+          "url": "https://doi.org/10.1109/twc.2019.2944165",
+          "date": "2020-01"
+        },
+        {
+          "identifier": "doi:10.1109/lcomm.2019.2951375",
+          "title": "Wireless Scheduling for Heterogeneous Services With Mixed Numerology in 5G Wireless Networks",
+          "url": "https://doi.org/10.1109/lcomm.2019.2951375",
+          "date": "2020-02"
+        },
+        {
+          "identifier": "doi:10.1109/lnet.2019.2959733",
+          "title": "Admission Control and Network Slicing for Multi-Numerology 5G Wireless Networks",
+          "url": "https://doi.org/10.1109/lnet.2019.2959733",
+          "date": "2020-03"
+        }
+      ],
+      "verifiedAt": "2026-12-14T07:30:07.383Z",
+      "direct": false,
+      "notes": ""
+    },
+    {
+      "id": "rel-coauthor-vp-1179-vp-1691",
+      "type": "coauthor",
+      "sourceId": "vp-1179",
+      "targetId": "vp-1691",
+      "sources": [
+        "https://longbaole.github.io/pub/LongLe_CV.pdf",
+        "https://longbaole.github.io/",
+        "https://mcgill.scholaris.ca/bitstreams/df8708ed-5a34-46e6-b319-159583cdf2dc/download",
+        "https://pureadmin.qub.ac.uk/ws/portalfiles/portal/246689716/Tung_TWC18.pdf",
+        "https://www.thanhtungvu.com/publications"
+      ],
+      "evidence": "Duy Trong Ngo’s McGill dissertation explicitly identifies Long Bao Le as an INRS research collaborator. Le’s publication list and the publisher records give both the full names and initial forms on the femtocell and network slicing papers.",
+      "works": [
+        {
+          "identifier": "doi:10.1109/twc.2012.012712.110073",
+          "title": "Distributed Interference Management in Two-Tier CDMA Femtocell Networks",
+          "url": "https://doi.org/10.1109/twc.2012.012712.110073",
+          "date": "2012-03"
+        },
+        {
+          "identifier": "doi:10.1109/twc.2012.090312.111454",
+          "title": "Distributed Pareto-Optimal Power Control for Utility Maximization in Femtocell Networks",
+          "url": "https://doi.org/10.1109/twc.2012.090312.111454",
+          "date": "2012-10"
+        },
+        {
+          "identifier": "doi:10.1109/icc.2019.8761277",
+          "title": "Stackelberg Game-Based Network Slicing for Joint Wireless Access and Backhaul Resource Allocation",
+          "url": "https://doi.org/10.1109/icc.2019.8761277",
+          "date": "2019-05"
+        }
+      ],
+      "verifiedAt": "2026-12-14T07:30:07.383Z",
+      "direct": false,
+      "notes": ""
+    },
+    {
+      "id": "rel-coauthor-vp-1179-vp-4006",
+      "type": "coauthor",
+      "sourceId": "vp-1179",
+      "targetId": "vp-4006",
+      "sources": [
+        "https://longbaole.github.io/pub/LongLe_CV.pdf",
+        "https://longbaole.github.io/",
+        "https://sites.google.com/site/thanhtantp/4-publications",
+        "https://sites.google.com/site/thanhtantp/2-education"
+      ],
+      "evidence": "The Hampton professor publishes as Le Thanh Tan and Tan Le. His dissertation title, his publications and Long Bao Le’s INRS supervision list identify the same doctoral collaboration. Their two publication lists agree on the retained works.",
+      "works": [
+        {
+          "identifier": "doi:10.1109/tvt.2011.2165325",
+          "title": "Distributed MAC Protocol for Cognitive Radio Networks: Design, Analysis, and Optimization",
+          "url": "https://doi.org/10.1109/tvt.2011.2165325",
+          "date": "2011-10"
+        },
+        {
+          "identifier": "doi:10.1109/tvt.2012.2196532",
+          "title": "Channel Assignment With Access Contention Resolution for Cognitive Radio Networks",
+          "url": "https://doi.org/10.1109/tvt.2012.2196532",
+          "date": "2012-07"
+        },
+        {
+          "identifier": "doi:10.1109/glocom.2012.6503270",
+          "title": "Fair channel allocation and access design for cognitive ad hoc networks",
+          "url": "https://doi.org/10.1109/glocom.2012.6503270",
+          "date": "2012-12"
+        },
+        {
+          "identifier": "doi:10.1109/wcnc.2013.6554819",
+          "title": "General analytical framework for cooperative sensing and access trade-off optimization",
+          "url": "https://doi.org/10.1109/wcnc.2013.6554819",
+          "date": "2013-04"
+        },
+        {
+          "identifier": "doi:10.1186/1687-1499-2014-101",
+          "title": "Joint cooperative spectrum sensing and MAC protocol design for multi-channel cognitive radio networks",
+          "url": "https://doi.org/10.1186/1687-1499-2014-101",
+          "date": "2014-06-18"
+        },
+        {
+          "identifier": "doi:10.1109/access.2015.2509449",
+          "title": "Design and Optimal Configuration of Full-Duplex MAC Protocol for Cognitive Radio Networks Considering Self-Interference",
+          "url": "https://doi.org/10.1109/access.2015.2509449",
+          "date": "2015"
+        },
+        {
+          "identifier": "doi:10.1109/icc.2016.7511000",
+          "title": "Multi-channel MAC protocol for full-duplex cognitive radio networks with optimized access control and load balancing",
+          "url": "https://doi.org/10.1109/icc.2016.7511000",
+          "date": "2016-05"
+        },
+        {
+          "identifier": "doi:10.1002/wcm.2710",
+          "title": "Joint data compression and MAC protocol design for smartgrids with renewable energy",
+          "url": "https://doi.org/10.1002/wcm.2710",
+          "date": "2016-07-13"
+        }
+      ],
+      "verifiedAt": "2026-12-14T07:30:07.383Z",
+      "direct": false,
+      "notes": ""
+    },
+    {
+      "id": "rel-coauthor-vp-1691-vp-1743",
+      "type": "coauthor",
+      "sourceId": "vp-1691",
+      "targetId": "vp-1743",
+      "sources": [
+        "https://mcgill.scholaris.ca/bitstreams/df8708ed-5a34-46e6-b319-159583cdf2dc/download",
+        "https://pureadmin.qub.ac.uk/ws/portalfiles/portal/246689716/Tung_TWC18.pdf",
+        "https://www.thanhtungvu.com/publications",
+        "https://www.thanhtungvu.com/cv",
+        "https://sites.google.com/site/nqhienqn/publications"
+      ],
+      "evidence": "The Western Sydney researcher uses Thanh Tung Vu on his CV and Tung Thanh Vu on the publications page. Both his PhD history and Duy Trong Ngo’s biography identify Newcastle. Their joint work appears in Vu’s bibliography under these bylines.",
+      "works": [
+        {
+          "identifier": "doi:10.1109/glocom.2017.8254674",
+          "title": "Joint Optimization of User Association, Data Delivery Rate and Precoding for Cache-Enabled F-RANs",
+          "url": "https://doi.org/10.1109/glocom.2017.8254674",
+          "date": "2017-12"
+        },
+        {
+          "identifier": "doi:10.1109/twc.2018.2834370",
+          "title": "Energy Efficiency Maximization for Downlink Cloud Radio Access Networks With Data Sharing and Data Compression",
+          "url": "https://doi.org/10.1109/twc.2018.2834370",
+          "date": "2018-08"
+        },
+        {
+          "identifier": "doi:10.1109/tcomm.2018.2866458",
+          "title": "Spectral and Energy Efficiency Maximization for Content-Centric C-RANs With Edge Caching",
+          "url": "https://doi.org/10.1109/tcomm.2018.2866458",
+          "date": "2018-12"
+        },
+        {
+          "identifier": "doi:10.1109/icc.2019.8761277",
+          "title": "Stackelberg Game-Based Network Slicing for Joint Wireless Access and Backhaul Resource Allocation",
+          "url": "https://doi.org/10.1109/icc.2019.8761277",
+          "date": "2019-05"
+        },
+        {
+          "identifier": "doi:10.1109/icc.2019.8761711",
+          "title": "Full-Duplex Cell-Free Massive MIMO",
+          "url": "https://doi.org/10.1109/icc.2019.8761711",
+          "date": "2019-05"
+        },
+        {
+          "identifier": "doi:10.1587/transcom.2018ebp3327",
+          "title": "Energy-Efficient Full-Duplex Enabled Cloud Radio Access Networks",
+          "url": "https://doi.org/10.1587/transcom.2018ebp3327",
+          "date": "2020-01-01"
+        },
+        {
+          "identifier": "doi:10.1109/twc.2020.3002988",
+          "title": "Cell-Free Massive MIMO for Wireless Federated Learning",
+          "url": "https://doi.org/10.1109/twc.2020.3002988",
+          "date": "2020-10"
+        },
+        {
+          "identifier": "doi:10.1109/ojcoms.2022.3222749",
+          "title": "Energy-Efficient Massive MIMO for Federated Learning: Transmission Designs and Resource Allocations",
+          "url": "https://doi.org/10.1109/ojcoms.2022.3222749",
+          "date": "2022"
+        },
+        {
+          "identifier": "doi:10.1109/jiot.2022.3183295",
+          "title": "Joint Resource Allocation to Minimize Execution Time of Federated Learning in Cell-Free Massive MIMO",
+          "url": "https://doi.org/10.1109/jiot.2022.3183295",
+          "date": "2022-11-01"
+        }
+      ],
+      "verifiedAt": "2026-12-14T07:30:07.383Z",
       "direct": false,
       "notes": ""
     }
