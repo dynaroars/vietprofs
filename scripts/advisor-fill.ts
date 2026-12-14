@@ -2,18 +2,21 @@
 //
 //   node scripts/advisor-fill.ts --next=40            # print the next queue slice as JSON
 //   node scripts/advisor-fill.ts --apply=results.json [--dry]
+//   node scripts/advisor-fill.ts --apply=complete-lists.json --complete [--dry]
 //
 // The queue is entries with a PhD institution and no phdAdvisors, CS and STEM first (they usually
 // have a website or CV), skipping ids checked recently in maintenance/advisor-fill.json.
+//
 // --apply takes the researcher's findings, [{id, name, found, advisors, source, quote, note}],
 // re-fetches each source, and writes an advisor only when the quote has an advisor cue word,
-// most of the quote is on the live page, and every advisor's surname is on it. Everything else
-// is recorded as held or not-found so later runs don't repeat it too soon.
+// the passage occurs on the live page and names every proposed advisor. Confirm the identity and
+// doctoral role manually before submitting a finding. --complete allows a sourced superset of an
+// existing list, retaining every existing advisor and their spelling.
 import { execFileSync } from 'node:child_process';
 import { readFile, writeFile } from 'node:fs/promises';
 import { parseArgs } from 'node:util';
 import { type RosterEntry, fieldOf } from '../src/data.ts';
-import { stripDiacritics } from '../src/utils.ts';
+import { checkAdvisorPassage, completeAdvisorList } from './lib/advisor-evidence.ts';
 import { stripHtml } from './lib/utils.ts';
 
 const LOG = 'maintenance/advisor-fill.json';
@@ -37,9 +40,6 @@ const FIELD_ORDER = [
   'Arts & Design',
   'Others',
 ];
-const CUE =
-  /advis|studied under|d\.? under|under (professor|prof|dr)|supervis|mentor|directed by|director|under the (guidance|direction)|promotor|betreu|directeur|direction de|encadr|chair/i;
-
 type Outcome = 'applied' | 'held' | 'not-found';
 interface LogRecord {
   checkedAt: string;
@@ -62,6 +62,7 @@ const { values: cli } = parseArgs({
   options: {
     next: { type: 'string' },
     apply: { type: 'string' },
+    complete: { type: 'boolean', default: false },
     dry: { type: 'boolean', default: false },
   },
 });
@@ -71,12 +72,6 @@ const log: { people: Record<string, LogRecord> } = JSON.parse(
   await readFile(LOG, 'utf8').catch(() => '{"people":{}}'),
 );
 const today = new Date().toISOString().slice(0, 10);
-
-const norm = (s: string) =>
-  stripDiacritics(s)
-    .toLowerCase()
-    .replace(/[^a-z0-9]+/g, ' ')
-    .trim();
 
 function due(id: string): boolean {
   const rec = log.people[id];
@@ -99,27 +94,27 @@ async function pageText(url: string): Promise<string> {
   if (buf.subarray(0, 4).toString() === '%PDF') {
     return execFileSync('pdftotext', ['-', '-'], { input: buf, maxBuffer: 64 << 20 }).toString();
   }
-  return stripHtml(buf.toString('utf8'));
+  const html = buf
+    .toString('utf8')
+    .replace(/<!--[\s\S]*?-->|<(head|template|noscript)\b[^>]*>[\s\S]*?<\/\1\s*>/gi, ' ');
+  return stripHtml(html).replace(/&#(x[\da-f]+|\d+);/gi, (_, digits: string) => {
+    const code = digits.toLowerCase().startsWith('x')
+      ? Number.parseInt(digits.slice(1), 16)
+      : Number(digits);
+    return code <= 0x10ffff ? String.fromCodePoint(code) : ' ';
+  });
 }
 
 async function check(r: Result): Promise<string | null> {
-  if (!CUE.test(r.quote ?? '')) return 'quote has no advisor cue';
+  if (!r.quote?.trim()) return 'no quote';
   if (!r.source) return 'no source';
   let page: string;
   try {
-    page = norm(await pageText(r.source));
+    page = await pageText(r.source);
   } catch (e) {
     return `source not readable (${(e as Error).message})`;
   }
-  const words = norm(r.quote ?? '')
-    .split(' ')
-    .filter((w) => w.length > 3)
-    .slice(0, 12);
-  const hit = words.filter((w) => page.includes(w)).length;
-  if (words.length && hit < 0.7 * words.length) return `quote not on page (${hit}/${words.length})`;
-  const missing = (r.advisors ?? []).filter((a) => !page.includes(norm(a).split(' ').at(-1) ?? ''));
-  if (missing.length) return `advisor not on page: ${missing.join(', ')}`;
-  return null;
+  return checkAdvisorPassage(page, r.quote, r.advisors ?? []);
 }
 
 const next = arg('next');
@@ -156,16 +151,22 @@ if (next) {
       console.log(`? ${r.id} unknown id, skipped`);
       continue;
     }
-    if (entry.phdAdvisors?.length) {
-      console.log(`= ${r.id} ${entry.name} already has ${entry.phdAdvisors.join(', ')}`);
+    const current = entry.phdAdvisors ?? [];
+    if (current.length && !cli.complete) {
+      console.log(`= ${r.id} ${entry.name} already has ${current.join(', ')}`);
       continue;
     }
-    const advisors = (r.advisors ?? []).map((a) => a.trim()).filter(Boolean);
+    const proposed = (r.advisors ?? []).map((a) => a.trim()).filter(Boolean);
+    const advisors = current.length ? completeAdvisorList(current, proposed) : proposed;
+    if (!advisors || (current.length && !r.found)) {
+      console.log(`= ${r.id} ${entry.name} no unambiguous completion, skipped`);
+      continue;
+    }
     let rec: LogRecord;
     if (!r.found || !advisors.length) {
       rec = { checkedAt: today, outcome: 'not-found', note: r.note };
     } else {
-      const why = await check({ ...r, advisors });
+      const why = await check({ ...r, advisors: proposed });
       rec = why
         ? { checkedAt: today, outcome: 'held', advisors, source: r.source, note: why }
         : { checkedAt: today, outcome: 'applied', advisors, source: r.source };
@@ -176,7 +177,8 @@ if (next) {
     console.log(
       `${mark} ${r.id} ${entry.name} ${advisors.join('; ')} ${rec.note ?? r.source ?? ''}`,
     );
-    log.people[r.id] = rec;
+    // A failed attempt to extend an existing list cannot replace its provenance.
+    if (!current.length || rec.outcome === 'applied') log.people[r.id] = rec;
   }
   console.log(`applied ${counts.applied}, held ${counts.held}, not found ${counts['not-found']}`);
   if (!dry) {
