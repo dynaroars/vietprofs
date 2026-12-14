@@ -8,14 +8,13 @@ import {
   UTC_TIMESTAMP_PATTERN,
 } from '../src/roster-constants.ts';
 import { canonicalState, looksSurnameFirst, type RosterEntry } from '../src/data.ts';
-import { identityKey, namesMatch, nameTokens } from '../src/identity.ts';
 import {
   validateEducationChronology,
   validateExternalUrl,
   validateInstitutionFormat,
 } from '../src/validation-rules.ts';
 import { validateRelationshipDatabase } from '../src/relationships.ts';
-import { areDistinctPeople } from './lib/distinct-people.ts';
+import { rosterMatches } from './lib/roster-matches.ts';
 
 const rosterFile = resolve('public/data.json');
 const relationshipsFile = resolve('public/relationships.json');
@@ -353,37 +352,19 @@ const portraits = new Set();
   }
 }
 
-// One person, one entry. The exact-string checks above miss the same Scholar profile, LinkedIn
-// slug, or homepage written differently, and a person entered twice under reordered names at one
-// Pairs confirmed to be different people live in scripts/lib/distinct-people.ts.
-const allEntries = roster as RosterEntry[];
-const identityOwners = new Map<string, string>();
-const rosterTokens = allEntries.map((person) => nameTokens(person.name));
-for (const [index, person] of allEntries.entries()) {
-  for (const field of ['websiteUrl', 'scholarUrl', 'linkedinUrl'] as const) {
-    const value = person[field];
-    if (!value) continue;
-    const key = identityKey(value);
-    const owner = identityOwners.get(key);
-    if (owner && owner !== person.id && !areDistinctPeople(owner, person.id)) {
-      fail(
-        rosterFile,
-        `${person.id} and ${owner} share ${field} ${key}: probably one person entered twice; merge into the older id (npm run retire-profile-id)`,
-      );
-    }
-    identityOwners.set(key, person.id);
-  }
-  for (let other = 0; other < index; other += 1) {
-    const earlier = allEntries[other];
-    if (
-      earlier.university !== person.university ||
-      !namesMatch(rosterTokens[index], rosterTokens[other])
-    )
-      continue;
-    if (areDistinctPeople(earlier.id, person.id)) continue;
+// Shared PhD training is a review lead. Shared identity URLs and matching
+// names at the same institution are stronger signals and block validation.
+for (const { first, second, reason, detail } of rosterMatches(roster as RosterEntry[])) {
+  if (reason === 'PhD') continue;
+  if (reason === 'URL') {
     fail(
       rosterFile,
-      `${earlier.id} "${earlier.name}" and ${person.id} "${person.name}" look like one person at ${person.university}: merge into the older id, or add the pair to DISTINCT_PEOPLE in scripts/lib/distinct-people.ts with how you confirmed they differ`,
+      `${first.id} and ${second.id} ${detail}. Check URL attribution and merge only if these are the same person.`,
+    );
+  } else {
+    fail(
+      rosterFile,
+      `${first.id} "${first.name}" and ${second.id} "${second.name}" look like one person at ${second.university}. Merge into the older id or document distinct people in scripts/lib/distinct-people.ts.`,
     );
   }
 }
