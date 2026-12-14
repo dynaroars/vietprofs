@@ -789,9 +789,12 @@
       "note": "Checked personal site/profile page (little or no advisor text, JS-only or empty pages), search for dissertation/MGP; no explicit advisor statement found"
     },
     "vp-0305": {
-      "checkedAt": "2026-11-28",
-      "outcome": "not-found",
-      "note": "Checked personal site/profile page (little or no advisor text, JS-only or empty pages), search for dissertation/MGP; no explicit advisor statement found"
+      "checkedAt": "2026-12-14",
+      "outcome": "applied",
+      "advisors": [
+        "Sandra Ball-Rokeach"
+      ],
+      "source": "https://matthewbui.com/s/CV-Bui-042026-web-versiondocx.pdf"
     },
     "vp-0310": {
       "checkedAt": "2026-11-28",
@@ -866,6 +869,14 @@
       "checkedAt": "2026-12-04",
       "outcome": "not-found",
       "note": "Own site/profile read; no explicit doctoral advisor statement (or page blocked/404); one search run"
+    },
+    "vp-0354": {
+      "checkedAt": "2026-12-14",
+      "outcome": "applied",
+      "advisors": [
+        "Wilson Miscamble"
+      ],
+      "source": "https://tuannyriver.com/wp-content/uploads/2024/09/2013-dissertation-hoang.pdf"
     },
     "vp-0358": {
       "checkedAt": "2026-11-28",
@@ -2112,6 +2123,14 @@
       ],
       "source": "https://lephong.github.io/"
     },
+    "vp-2207": {
+      "checkedAt": "2026-12-14",
+      "outcome": "applied",
+      "advisors": [
+        "Robert H. Austin"
+      ],
+      "source": "https://drive.google.com/uc?export=download&id=1NfFS5Qt9TSUTZvaQ5Xa-XCNrxTQwda_2"
+    },
     "vp-2455": {
       "checkedAt": "2026-11-28",
       "outcome": "applied",
@@ -2205,6 +2224,14 @@
       "checkedAt": "2026-11-28",
       "outcome": "not-found",
       "note": "Checked website and SHSU profile; only mentions \"my advisor\" unnamed in an I-Corps context."
+    },
+    "vp-2806": {
+      "checkedAt": "2026-12-14",
+      "outcome": "applied",
+      "advisors": [
+        "Loyal Durand"
+      ],
+      "source": "https://wp.towson.edu/pha/files/2026/08/cv_pha26.pdf"
     },
     "vp-2832": {
       "checkedAt": "2026-12-04",
@@ -2471,6 +2498,15 @@
       ],
       "source": "https://anh-tong.github.io/experience/"
     },
+    "vp-3760": {
+      "checkedAt": "2026-12-14",
+      "outcome": "applied",
+      "advisors": [
+        "Ravishankar Iyer",
+        "Zbigniew Kalbarczyk"
+      ],
+      "source": "https://pcao3.web.engr.illinois.edu/assets/cao-cv.pdf"
+    },
     "vp-3780": {
       "checkedAt": "2026-11-28",
       "outcome": "not-found",
@@ -2596,6 +2632,16 @@
         "Minh-Ngoc Tran"
       ],
       "source": "https://sites.google.com/view/khuedungdang/"
+    },
+    "vp-5319": {
+      "checkedAt": "2026-12-14",
+      "outcome": "applied",
+      "advisors": [
+        "Juan Manuel García Lara",
+        "Beatriz García Osma",
+        "Encarna Guillamon Saorin"
+      ],
+      "source": "https://hahoangnhan.github.io/cv/Curriculum_vitae_JM_NhanHH.pdf"
     },
     "vp-5468": {
       "checkedAt": "2026-11-28",
