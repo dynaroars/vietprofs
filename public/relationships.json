@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-14T18:28:21.616Z",
+  "updatedAt": "2026-12-14T18:32:14.658Z",
   "relationships": [
     {
       "id": "rel-coauthor-vp-0015-vp-0018",
@@ -17463,6 +17463,707 @@
         }
       ],
       "verifiedAt": "2026-12-14T18:28:21.616Z",
+      "direct": false,
+      "notes": ""
+    },
+    {
+      "id": "rel-doctoral-advisor-vp-0797-vp-0703",
+      "type": "doctoral-advisor",
+      "sourceId": "vp-0797",
+      "targetId": "vp-0703",
+      "sources": [
+        "https://www.deakin.edu.au/__data/assets/pdf_file/0016/2702050/A2I2-Annual-Report-2022.pdf#page=16",
+        "https://truyentran.github.io/truyen_fullcv_CS.pdf",
+        "https://people.njit.edu/profile/tn294",
+        "https://thanhnguyentang.github.io/"
+      ],
+      "evidence": "Deakin’s 2022 annual report lists Truyen Tran as an associate supervisor of Thanh Nguyen-Tang alongside Gupta, Rana and Venkatesh. The doctoral medal, Deakin degree and Johns Hopkins placement agree with NJIT. Tran’s CV uses Tang Thanh Nguyen.",
+      "works": [],
+      "verifiedAt": "2026-12-14T18:32:14.658Z",
+      "direct": false,
+      "notes": ""
+    },
+    {
+      "id": "rel-doctoral-advisor-vp-0797-vp-3408",
+      "type": "doctoral-advisor",
+      "sourceId": "vp-0797",
+      "targetId": "vp-3408",
+      "sources": [
+        "https://www.deakin.edu.au/__data/assets/pdf_file/0016/2702050/A2I2-Annual-Report-2022.pdf#page=16",
+        "https://arxiv.org/pdf/2209.11990",
+        "https://truyentran.github.io/truyen_fullcv_CS.pdf",
+        "https://thaolmk54.github.io/",
+        "https://www.psu.edu/news/great-valley/story/great-valley-welcomes-three-new-faculty-ai-management-engineering"
+      ],
+      "evidence": "The institute lists Truyen Tran as principal PhD supervisor of its 2021 doctoral medallist Thao Minh Le. Tran’s CV identifies the student’s dissertation on visual reasoning. The dissertation names the same principal supervisor.",
+      "works": [],
+      "verifiedAt": "2026-12-14T18:32:14.658Z",
+      "direct": false,
+      "notes": ""
+    },
+    {
+      "id": "rel-doctoral-advisor-vp-3104-vp-3408",
+      "type": "doctoral-advisor",
+      "sourceId": "vp-3104",
+      "targetId": "vp-3408",
+      "sources": [
+        "https://www.deakin.edu.au/__data/assets/pdf_file/0016/2702050/A2I2-Annual-Report-2022.pdf#page=16",
+        "https://arxiv.org/pdf/2209.11990",
+        "https://vuongle2.github.io/",
+        "https://vuongle2.github.io/publications/",
+        "https://www.amazon.science/author/vuong-le",
+        "https://cdn.amazon.science/29/a1/861372bd4dd3bae1307590f99ab8/scipub-approval152129-38461072-incontext-learning-for-addressing-user-coldstart-in-sequential-movie-recommenders.pdf"
+      ],
+      "evidence": "The institute’s 2021 medal entry identifies Vuong Le as associate supervisor and the dissertation names him as a co-supervisor. His Deakin website links the same professional profile and identifies the 2014 Illinois PhD. The joint publications appear on his list, and the later paper places him at Amazon in Melbourne.",
+      "works": [],
+      "verifiedAt": "2026-12-14T18:32:14.658Z",
+      "direct": false,
+      "notes": ""
+    },
+    {
+      "id": "rel-coauthor-vp-0797-vp-2077",
+      "type": "coauthor",
+      "sourceId": "vp-0797",
+      "targetId": "vp-2077",
+      "sources": [
+        "https://truyentran.github.io/truyen_fullcv_CS.pdf",
+        "https://thaihungle.github.io/",
+        "https://thaihungle.github.io/publications/"
+      ],
+      "evidence": "Tran lists the Deakin PhD on memory and attention. Thai-Hung Le names Tran as his doctoral supervisor and lists the joint papers under Hung Le. The author lists match the Deakin publications on memory, reasoning and learning.",
+      "works": [
+        {
+          "identifier": "doi:10.1007/978-3-319-93040-4_22",
+          "title": "Dual Control Memory Augmented Neural Networks for Treatment Recommendations",
+          "date": "2018",
+          "url": "https://doi.org/10.1007/978-3-319-93040-4_22"
+        },
+        {
+          "identifier": "doi:10.1145/3219819.3219981",
+          "title": "Dual Memory Neural Computer for Asynchronous Two-view Sequential Learning",
+          "date": "2018-07-19",
+          "url": "https://doi.org/10.1145/3219819.3219981"
+        },
+        {
+          "identifier": "doi:10.1007/978-3-030-91431-8_2",
+          "title": "DeepProcess: Supporting Business Process Execution Using a MANN-Based Recommender System",
+          "date": "2021",
+          "url": "https://doi.org/10.1007/978-3-030-91431-8_2"
+        },
+        {
+          "identifier": "doi:10.1145/3447548.3470803",
+          "title": "From Deep Learning to Deep Reasoning",
+          "date": "2021-08-14",
+          "url": "https://doi.org/10.1145/3447548.3470803"
+        },
+        {
+          "identifier": "doi:10.1007/978-3-031-20065-6_17",
+          "title": "Towards Effective and Robust Neural Trojan Defenses via Input Filtering",
+          "date": "2022",
+          "url": "https://doi.org/10.1007/978-3-031-20065-6_17"
+        },
+        {
+          "identifier": "doi:10.65109/omrm3420",
+          "title": "Learning Theory of Mind via Dynamic Traits Attribution",
+          "date": "2022-05-09",
+          "url": "https://doi.org/10.65109/omrm3420"
+        },
+        {
+          "identifier": "doi:10.1609/aaai.v37i10.26374",
+          "title": "Memory-Augmented Theory of Mind Network",
+          "date": "2023-06-26",
+          "url": "https://doi.org/10.1609/aaai.v37i10.26374"
+        },
+        {
+          "identifier": "doi:10.24963/ijcai.2023/454",
+          "title": "Social Motivation for Modelling Other Agents under Partial Observability in Decentralised Training",
+          "date": "2023-08",
+          "url": "https://doi.org/10.24963/ijcai.2023/454"
+        },
+        {
+          "identifier": "doi:10.1016/j.artint.2023.104021",
+          "title": "Balanced Q-learning: Combining the influence of optimistic and pessimistic targets",
+          "date": "2023-12",
+          "url": "https://doi.org/10.1016/j.artint.2023.104021"
+        },
+        {
+          "identifier": "doi:10.24963/ijcai.2024/19",
+          "title": "Diversifying Training Pool Predictability for Zero-shot Coordination: A Theory of Mind Approach",
+          "date": "2024-08",
+          "url": "https://doi.org/10.24963/ijcai.2024/19"
+        },
+        {
+          "identifier": "doi:10.3233/faia240855",
+          "title": "Revisiting the Dataset Bias Problem from a Statistical Perspective",
+          "date": "2024-10-16",
+          "url": "https://doi.org/10.3233/faia240855"
+        },
+        {
+          "identifier": "doi:10.18653/v1/2025.findings-naacl.107",
+          "title": "SimSMoE: Toward Efficient Training Mixture of Experts via Solving Representational Collapse",
+          "date": "2025",
+          "url": "https://doi.org/10.18653/v1/2025.findings-naacl.107"
+        },
+        {
+          "identifier": "doi:10.1007/s00521-025-11156-y",
+          "title": "LaGR-SEQ: Language-guided reinforcement learning with sample-efficient querying",
+          "date": "2025-04-02",
+          "url": "https://doi.org/10.1007/s00521-025-11156-y"
+        },
+        {
+          "identifier": "doi:10.24963/ijcai.2025/26",
+          "title": "Navigating Social Dilemmas with LLM-based Agents via Consideration of Future Consequences",
+          "date": "2025-09",
+          "url": "https://doi.org/10.24963/ijcai.2025/26"
+        },
+        {
+          "identifier": "doi:10.18653/2026.emnlp-main.726",
+          "title": "SIMPA: Restricting What Experts See, Not What They Produce, in MoE-PEFT",
+          "date": "2026",
+          "url": "https://doi.org/10.18653/2026.emnlp-main.726"
+        }
+      ],
+      "verifiedAt": "2026-12-14T18:32:14.658Z",
+      "direct": false,
+      "notes": ""
+    },
+    {
+      "id": "rel-coauthor-vp-0797-vp-3104",
+      "type": "coauthor",
+      "sourceId": "vp-0797",
+      "targetId": "vp-3104",
+      "sources": [
+        "https://truyentran.github.io/truyen_fullcv_CS.pdf",
+        "https://vuongle2.github.io/publications/",
+        "https://vuongle2.github.io/",
+        "https://cdn.amazon.science/29/a1/861372bd4dd3bae1307590f99ab8/scipub-approval152129-38461072-incontext-learning-for-addressing-user-coldstart-in-sequential-movie-recommenders.pdf",
+        "https://www.amazon.science/author/vuong-le"
+      ],
+      "evidence": "Tran and Le list their joint Deakin research on motion modelling and visual reasoning. The Illinois graduate’s website and professional identifier link the earlier Deakin publications to the Amazon scientist in Melbourne.",
+      "works": [
+        {
+          "identifier": "doi:10.1109/cvpr.2019.01227",
+          "title": "Learning Regularity in Skeleton Trajectories for Anomaly Detection in Videos",
+          "date": "2019-06",
+          "url": "https://doi.org/10.1109/cvpr.2019.01227"
+        },
+        {
+          "identifier": "doi:10.5244/c.34.195",
+          "title": "Learning to Abstract and Predict Human Actions",
+          "date": "2020",
+          "url": "https://doi.org/10.5244/c.34.195"
+        },
+        {
+          "identifier": "doi:10.24963/ijcai.2020/114",
+          "title": "Dynamic Language Binding in Relational Visual Reasoning",
+          "date": "2020-07",
+          "url": "https://doi.org/10.24963/ijcai.2020/114"
+        },
+        {
+          "identifier": "doi:10.1186/s12864-020-6652-7",
+          "title": "Deep in the Bowel: Highly Interpretable Neural Encoder-Decoder Networks Predict Gut Metabolites from Gut Microbiome",
+          "date": "2020-07",
+          "url": "https://doi.org/10.1186/s12864-020-6652-7"
+        },
+        {
+          "identifier": "doi:10.1109/wacv48630.2021.00084",
+          "title": "Goal-driven Long-Term Trajectory Prediction",
+          "date": "2021-01",
+          "url": "https://doi.org/10.1109/wacv48630.2021.00084"
+        },
+        {
+          "identifier": "doi:10.1109/cvpr46437.2021.01578",
+          "title": "Learning Asynchronous and Sparse Human-Object Interaction in Videos",
+          "date": "2021-06",
+          "url": "https://doi.org/10.1109/cvpr46437.2021.01578"
+        },
+        {
+          "identifier": "doi:10.1109/ijcnn52387.2021.9533961",
+          "title": "Object-Centric Representation Learning for Video Question Answering",
+          "date": "2021-07-18",
+          "url": "https://doi.org/10.1109/ijcnn52387.2021.9533961"
+        },
+        {
+          "identifier": "doi:10.24963/ijcai.2021/88",
+          "title": "Hierarchical Object-oriented Spatio-Temporal Reasoning for Video Question Answering",
+          "date": "2021-08",
+          "url": "https://doi.org/10.24963/ijcai.2021/88"
+        },
+        {
+          "identifier": "doi:10.1007/s11263-021-01514-3",
+          "title": "Hierarchical Conditional Relation Networks for Multimodal Video Question Answering",
+          "date": "2021-08-27",
+          "url": "https://doi.org/10.1007/s11263-021-01514-3"
+        },
+        {
+          "identifier": "doi:10.1109/jbhi.2021.3077957",
+          "title": "A Spatio-Temporal Attention-Based Model for Infant Movement Assessment From Videos",
+          "date": "2021-10",
+          "url": "https://doi.org/10.1109/jbhi.2021.3077957"
+        },
+        {
+          "identifier": "doi:10.1007/978-3-031-19842-7_41",
+          "title": "Video Dialog as Conversation About Objects Living in Space-Time",
+          "date": "2022",
+          "url": "https://doi.org/10.1007/978-3-031-19842-7_41"
+        },
+        {
+          "identifier": "doi:10.1109/cvprw56347.2022.00283",
+          "title": "Persistent-Transient Duality in Human Behavior Modeling",
+          "date": "2022-06",
+          "url": "https://doi.org/10.1109/cvprw56347.2022.00283"
+        },
+        {
+          "identifier": "doi:10.1109/wacv56688.2023.00436",
+          "title": "Guiding Visual Question Answering with Attention Priors",
+          "date": "2023-01",
+          "url": "https://doi.org/10.1109/wacv56688.2023.00436"
+        },
+        {
+          "identifier": "doi:10.1109/iccv51070.2023.00904",
+          "title": "Persistent-Transient Duality: A Multi-mechanism Approach for Modeling Human-Object Interaction",
+          "date": "2023-10-01",
+          "url": "https://doi.org/10.1109/iccv51070.2023.00904"
+        },
+        {
+          "identifier": "doi:10.1109/tmm.2023.3322321",
+          "title": "Dynamic Reasoning for Movie QA: A Character-Centric Approach",
+          "date": "2024",
+          "url": "https://doi.org/10.1109/tmm.2023.3322321"
+        },
+        {
+          "identifier": "doi:10.1007/s10489-023-05220-0",
+          "title": "Learning evolving relations for multivariate time series forecasting",
+          "date": "2024-03",
+          "url": "https://doi.org/10.1007/s10489-023-05220-0"
+        },
+        {
+          "identifier": "doi:10.1007/s44163-026-01411-z",
+          "title": "SADL: sampling, deliberation, and pseudo-labeling for in-context learning in compositional visual question answering",
+          "date": "2026-05-19",
+          "url": "https://doi.org/10.1007/s44163-026-01411-z"
+        }
+      ],
+      "verifiedAt": "2026-12-14T18:32:14.658Z",
+      "direct": false,
+      "notes": ""
+    },
+    {
+      "id": "rel-coauthor-vp-0797-vp-3408",
+      "type": "coauthor",
+      "sourceId": "vp-0797",
+      "targetId": "vp-3408",
+      "sources": [
+        "https://www.deakin.edu.au/__data/assets/pdf_file/0016/2702050/A2I2-Annual-Report-2022.pdf#page=16",
+        "https://arxiv.org/pdf/2209.11990",
+        "https://truyentran.github.io/truyen_fullcv_CS.pdf",
+        "https://thaolmk54.github.io/",
+        "https://www.psu.edu/news/great-valley/story/great-valley-welcomes-three-new-faculty-ai-management-engineering",
+        "https://thaolmk54.github.io/resources/cv/Thao_CV_Nov2025.pdf"
+      ],
+      "evidence": "Tran’s CV and Le’s dissertation identify the Deakin researcher now at Penn State. The matching publication lists include the early visual reasoning papers and later collaborations under the name Thao Minh Le.",
+      "works": [
+        {
+          "identifier": "doi:10.1109/ijcnn48605.2020.9207580",
+          "title": "Neural Reasoning, Fast and Slow, for Video Question Answering",
+          "date": "2020-07",
+          "url": "https://doi.org/10.1109/ijcnn48605.2020.9207580"
+        },
+        {
+          "identifier": "doi:10.24963/ijcai.2020/114",
+          "title": "Dynamic Language Binding in Relational Visual Reasoning",
+          "date": "2020-07",
+          "url": "https://doi.org/10.24963/ijcai.2020/114"
+        },
+        {
+          "identifier": "doi:10.1109/ijcnn52387.2021.9533961",
+          "title": "Object-Centric Representation Learning for Video Question Answering",
+          "date": "2021-07-18",
+          "url": "https://doi.org/10.1109/ijcnn52387.2021.9533961"
+        },
+        {
+          "identifier": "doi:10.24963/ijcai.2021/88",
+          "title": "Hierarchical Object-oriented Spatio-Temporal Reasoning for Video Question Answering",
+          "date": "2021-08",
+          "url": "https://doi.org/10.24963/ijcai.2021/88"
+        },
+        {
+          "identifier": "doi:10.1007/s11263-021-01514-3",
+          "title": "Hierarchical Conditional Relation Networks for Multimodal Video Question Answering",
+          "date": "2021-08-27",
+          "url": "https://doi.org/10.1007/s11263-021-01514-3"
+        },
+        {
+          "identifier": "doi:10.1007/978-3-031-19842-7_41",
+          "title": "Video Dialog as Conversation About Objects Living in Space-Time",
+          "date": "2022",
+          "url": "https://doi.org/10.1007/978-3-031-19842-7_41"
+        },
+        {
+          "identifier": "doi:10.1109/tcbb.2021.3094217",
+          "title": "GEFA: Early Fusion Approach in Drug-Target Affinity Prediction",
+          "date": "2022-03-01",
+          "url": "https://doi.org/10.1109/tcbb.2021.3094217"
+        },
+        {
+          "identifier": "doi:10.1109/wacv56688.2023.00436",
+          "title": "Guiding Visual Question Answering with Attention Priors",
+          "date": "2023-01",
+          "url": "https://doi.org/10.1109/wacv56688.2023.00436"
+        },
+        {
+          "identifier": "doi:10.1109/tmm.2023.3322321",
+          "title": "Dynamic Reasoning for Movie QA: A Character-Centric Approach",
+          "date": "2024",
+          "url": "https://doi.org/10.1109/tmm.2023.3322321"
+        },
+        {
+          "identifier": "doi:10.1609/aaai.v39i4.32471",
+          "title": "Progressive Multi-granular Alignments for Grounded Reasoning in Large Vision-Language Models",
+          "date": "2025-04-11",
+          "url": "https://doi.org/10.1609/aaai.v39i4.32471"
+        },
+        {
+          "identifier": "doi:10.3233/faia250846",
+          "title": "Planner-Refiner: Dynamic Space-Time Refinement for Vision-Language Alignment in Videos",
+          "date": "2025-10-21",
+          "url": "https://doi.org/10.3233/faia250846"
+        },
+        {
+          "identifier": "doi:10.18653/v1/2026.findings-acl.942",
+          "title": "Continual Safety Alignment via Gradient-Based Sample Selection",
+          "date": "2026",
+          "url": "https://doi.org/10.18653/v1/2026.findings-acl.942"
+        },
+        {
+          "identifier": "doi:10.1609/aaai.v40i36.40248",
+          "title": "Rethinking Deep Alignment Through the Lens of Incomplete Safety Learning",
+          "date": "2026-03-14",
+          "url": "https://doi.org/10.1609/aaai.v40i36.40248"
+        },
+        {
+          "identifier": "doi:10.1007/s44163-026-01411-z",
+          "title": "SADL: sampling, deliberation, and pseudo-labeling for in-context learning in compositional visual question answering",
+          "date": "2026-05-19",
+          "url": "https://doi.org/10.1007/s44163-026-01411-z"
+        }
+      ],
+      "verifiedAt": "2026-12-14T18:32:14.658Z",
+      "direct": false,
+      "notes": ""
+    },
+    {
+      "id": "rel-coauthor-vp-3104-vp-3408",
+      "type": "coauthor",
+      "sourceId": "vp-3104",
+      "targetId": "vp-3408",
+      "sources": [
+        "https://www.deakin.edu.au/__data/assets/pdf_file/0016/2702050/A2I2-Annual-Report-2022.pdf#page=16",
+        "https://arxiv.org/pdf/2209.11990",
+        "https://vuongle2.github.io/",
+        "https://vuongle2.github.io/publications/",
+        "https://www.amazon.science/author/vuong-le",
+        "https://cdn.amazon.science/29/a1/861372bd4dd3bae1307590f99ab8/scipub-approval152129-38461072-incontext-learning-for-addressing-user-coldstart-in-sequential-movie-recommenders.pdf",
+        "https://thaolmk54.github.io/resources/cv/Thao_CV_Nov2025.pdf",
+        "https://truyentran.github.io/truyen_fullcv_CS.pdf"
+      ],
+      "evidence": "Both authors list the visual reasoning papers. The graduate’s CV and Truyen Tran’s bibliography distinguish Thao Minh Le from Vuong Le and identify the same coauthors across the later joint work.",
+      "works": [
+        {
+          "identifier": "doi:10.1109/ijcnn48605.2020.9207580",
+          "title": "Neural Reasoning, Fast and Slow, for Video Question Answering",
+          "date": "2020-07",
+          "url": "https://doi.org/10.1109/ijcnn48605.2020.9207580"
+        },
+        {
+          "identifier": "doi:10.24963/ijcai.2020/114",
+          "title": "Dynamic Language Binding in Relational Visual Reasoning",
+          "date": "2020-07",
+          "url": "https://doi.org/10.24963/ijcai.2020/114"
+        },
+        {
+          "identifier": "doi:10.1109/ijcnn52387.2021.9533961",
+          "title": "Object-Centric Representation Learning for Video Question Answering",
+          "date": "2021-07-18",
+          "url": "https://doi.org/10.1109/ijcnn52387.2021.9533961"
+        },
+        {
+          "identifier": "doi:10.24963/ijcai.2021/88",
+          "title": "Hierarchical Object-oriented Spatio-Temporal Reasoning for Video Question Answering",
+          "date": "2021-08",
+          "url": "https://doi.org/10.24963/ijcai.2021/88"
+        },
+        {
+          "identifier": "doi:10.1007/s11263-021-01514-3",
+          "title": "Hierarchical Conditional Relation Networks for Multimodal Video Question Answering",
+          "date": "2021-08-27",
+          "url": "https://doi.org/10.1007/s11263-021-01514-3"
+        },
+        {
+          "identifier": "doi:10.1007/978-3-031-19842-7_41",
+          "title": "Video Dialog as Conversation About Objects Living in Space-Time",
+          "date": "2022",
+          "url": "https://doi.org/10.1007/978-3-031-19842-7_41"
+        },
+        {
+          "identifier": "doi:10.1109/wacv56688.2023.00436",
+          "title": "Guiding Visual Question Answering with Attention Priors",
+          "date": "2023-01",
+          "url": "https://doi.org/10.1109/wacv56688.2023.00436"
+        },
+        {
+          "identifier": "doi:10.1109/tmm.2023.3322321",
+          "title": "Dynamic Reasoning for Movie QA: A Character-Centric Approach",
+          "date": "2024",
+          "url": "https://doi.org/10.1109/tmm.2023.3322321"
+        },
+        {
+          "identifier": "doi:10.1007/s44163-026-01411-z",
+          "title": "SADL: sampling, deliberation, and pseudo-labeling for in-context learning in compositional visual question answering",
+          "date": "2026-05-19",
+          "url": "https://doi.org/10.1007/s44163-026-01411-z"
+        }
+      ],
+      "verifiedAt": "2026-12-14T18:32:14.658Z",
+      "direct": false,
+      "notes": ""
+    },
+    {
+      "id": "rel-coauthor-vp-0797-vp-4917",
+      "type": "coauthor",
+      "sourceId": "vp-0797",
+      "targetId": "vp-4917",
+      "sources": [
+        "https://truyentran.github.io/truyen_fullcv_CS.pdf",
+        "https://nphdang.wordpress.com/",
+        "https://experts.deakin.edu.au/45494-dang-nguyen"
+      ],
+      "evidence": "The PhD graduate’s Deakin research page lists all five papers with Truyen Tran. The titles and remaining Deakin coauthors agree with Tran’s CV.",
+      "works": [
+        {
+          "identifier": "doi:10.1007/978-3-030-86523-8_20",
+          "title": "Fast Conditional Network Compression Using Bayesian HyperNetworks",
+          "date": "2021",
+          "url": "https://doi.org/10.1007/978-3-030-86523-8_20"
+        },
+        {
+          "identifier": "doi:10.1007/978-3-030-86520-7_16",
+          "title": "Knowledge Distillation with Distribution Mismatch",
+          "date": "2021",
+          "url": "https://doi.org/10.1007/978-3-030-86520-7_16"
+        },
+        {
+          "identifier": "doi:10.52202/068431-0730",
+          "title": "Momentum Adversarial Distillation: Handling Large Distribution Shifts in Data-Free Knowledge Distillation",
+          "date": "2022",
+          "url": "https://doi.org/10.52202/068431-0730"
+        },
+        {
+          "identifier": "doi:10.1007/978-3-031-20065-6_17",
+          "title": "Towards Effective and Robust Neural Trojan Defenses via Input Filtering",
+          "date": "2022",
+          "url": "https://doi.org/10.1007/978-3-031-20065-6_17"
+        },
+        {
+          "identifier": "doi:10.3233/faia240855",
+          "title": "Revisiting the Dataset Bias Problem from a Statistical Perspective",
+          "date": "2024-10-16",
+          "url": "https://doi.org/10.3233/faia240855"
+        }
+      ],
+      "verifiedAt": "2026-12-14T18:32:14.658Z",
+      "direct": false,
+      "notes": ""
+    },
+    {
+      "id": "rel-coauthor-vp-2077-vp-4917",
+      "type": "coauthor",
+      "sourceId": "vp-2077",
+      "targetId": "vp-4917",
+      "sources": [
+        "https://truyentran.github.io/truyen_fullcv_CS.pdf",
+        "https://nphdang.wordpress.com/",
+        "https://experts.deakin.edu.au/45494-dang-nguyen",
+        "https://thaihungle.github.io/",
+        "https://thaihungle.github.io/publications/"
+      ],
+      "evidence": "The two Deakin researchers list the same three papers with Kien Do, Dung Nguyen and Truyen Tran. The author list on the momentum paper gives Thai Hung Le, the full name used on Le’s own site.",
+      "works": [
+        {
+          "identifier": "doi:10.52202/068431-0730",
+          "title": "Momentum Adversarial Distillation: Handling Large Distribution Shifts in Data-Free Knowledge Distillation",
+          "date": "2022",
+          "url": "https://doi.org/10.52202/068431-0730"
+        },
+        {
+          "identifier": "doi:10.1007/978-3-031-20065-6_17",
+          "title": "Towards Effective and Robust Neural Trojan Defenses via Input Filtering",
+          "date": "2022",
+          "url": "https://doi.org/10.1007/978-3-031-20065-6_17"
+        },
+        {
+          "identifier": "doi:10.3233/faia240855",
+          "title": "Revisiting the Dataset Bias Problem from a Statistical Perspective",
+          "date": "2024-10-16",
+          "url": "https://doi.org/10.3233/faia240855"
+        }
+      ],
+      "verifiedAt": "2026-12-14T18:32:14.658Z",
+      "direct": false,
+      "notes": ""
+    },
+    {
+      "id": "rel-coauthor-vp-0797-vp-4914",
+      "type": "coauthor",
+      "sourceId": "vp-0797",
+      "targetId": "vp-4914",
+      "sources": [
+        "https://truyentran.github.io/truyen_fullcv_CS.pdf",
+        "https://experts.deakin.edu.au/37836-phuoc-nguyen",
+        "https://ojs.aaai.org/index.php/AAAI/article/download/26374/26146",
+        "https://aamas.csc.liv.ac.uk/Proceedings/aamas2022/pdfs/p954.pdf",
+        "https://nphdang.wordpress.com/"
+      ],
+      "evidence": "Deakin places Phuoc Nguyen in the same applied AI institute. The published AAMAS and AAAI papers give the Deakin affiliation, and Tran’s CV identifies the author on the joint series.",
+      "works": [
+        {
+          "identifier": "doi:10.1109/ijcnn.2018.8489390",
+          "title": "Resset: A Recurrent Model for Sequence of Sets with Applications to Electronic Medical Records",
+          "date": "2018-07",
+          "url": "https://doi.org/10.1109/ijcnn.2018.8489390"
+        },
+        {
+          "identifier": "doi:10.1137/1.9781611975673.62",
+          "title": "Incomplete Conditional Density Estimation for Fast Materials Discovery",
+          "date": "2019-05-06",
+          "url": "https://doi.org/10.1137/1.9781611975673.62"
+        },
+        {
+          "identifier": "doi:10.1109/ssci47803.2020.9308219",
+          "title": "Unsupervised Anomaly Detection on Temporal Multiway Data",
+          "date": "2020-12-01",
+          "url": "https://doi.org/10.1109/ssci47803.2020.9308219"
+        },
+        {
+          "identifier": "doi:10.1007/978-3-030-86523-8_20",
+          "title": "Fast Conditional Network Compression Using Bayesian HyperNetworks",
+          "date": "2021",
+          "url": "https://doi.org/10.1007/978-3-030-86523-8_20"
+        },
+        {
+          "identifier": "doi:10.1007/978-3-030-86520-7_16",
+          "title": "Knowledge Distillation with Distribution Mismatch",
+          "date": "2021",
+          "url": "https://doi.org/10.1007/978-3-030-86520-7_16"
+        },
+        {
+          "identifier": "doi:10.65109/xxyf8428",
+          "title": "Learning to Transfer Role Assignment Across Team Sizes",
+          "date": "2022-05-09",
+          "url": "https://doi.org/10.65109/xxyf8428"
+        },
+        {
+          "identifier": "doi:10.65109/omrm3420",
+          "title": "Learning Theory of Mind via Dynamic Traits Attribution",
+          "date": "2022-05-09",
+          "url": "https://doi.org/10.65109/omrm3420"
+        },
+        {
+          "identifier": "doi:10.1021/acs.jpcc.2c03926",
+          "title": "Machine Learning-Aided Exploration of Ultrahard Materials",
+          "date": "2022-09-13",
+          "url": "https://doi.org/10.1021/acs.jpcc.2c03926"
+        },
+        {
+          "identifier": "doi:10.1609/aaai.v37i10.26374",
+          "title": "Memory-Augmented Theory of Mind Network",
+          "date": "2023-06-26",
+          "url": "https://doi.org/10.1609/aaai.v37i10.26374"
+        },
+        {
+          "identifier": "doi:10.1609/aaai.v38i18.30035",
+          "title": "Root Cause Explanation of Outliers under Noisy Mechanisms",
+          "date": "2024-03-24",
+          "url": "https://doi.org/10.1609/aaai.v38i18.30035"
+        },
+        {
+          "identifier": "doi:10.1109/icdm65498.2025.00155",
+          "title": "Score-Based Integrated Gradient for Root Cause Explanations of Outliers",
+          "date": "2025-11-12",
+          "url": "https://doi.org/10.1109/icdm65498.2025.00155"
+        },
+        {
+          "identifier": "doi:10.1609/aaai.v40i31.39801",
+          "title": "Robust SDE Parameter Estimation Under Missing Time Information Setting",
+          "date": "2026-03-14",
+          "url": "https://doi.org/10.1609/aaai.v40i31.39801"
+        }
+      ],
+      "verifiedAt": "2026-12-14T18:32:14.658Z",
+      "direct": false,
+      "notes": ""
+    },
+    {
+      "id": "rel-coauthor-vp-2077-vp-4914",
+      "type": "coauthor",
+      "sourceId": "vp-2077",
+      "targetId": "vp-4914",
+      "sources": [
+        "https://truyentran.github.io/truyen_fullcv_CS.pdf",
+        "https://experts.deakin.edu.au/37836-phuoc-nguyen",
+        "https://ojs.aaai.org/index.php/AAAI/article/download/26374/26146",
+        "https://aamas.csc.liv.ac.uk/Proceedings/aamas2022/pdfs/p954.pdf",
+        "https://thaihungle.github.io/",
+        "https://thaihungle.github.io/publications/"
+      ],
+      "evidence": "The AAMAS 2022 and AAAI 2023 papers list Phuoc Nguyen, Hung Le and Truyen Tran in Deakin’s applied AI institute. Le and Tran also list both papers.",
+      "works": [
+        {
+          "identifier": "doi:10.65109/omrm3420",
+          "title": "Learning Theory of Mind via Dynamic Traits Attribution",
+          "date": "2022-05-09",
+          "url": "https://doi.org/10.65109/omrm3420"
+        },
+        {
+          "identifier": "doi:10.1609/aaai.v37i10.26374",
+          "title": "Memory-Augmented Theory of Mind Network",
+          "date": "2023-06-26",
+          "url": "https://doi.org/10.1609/aaai.v37i10.26374"
+        }
+      ],
+      "verifiedAt": "2026-12-14T18:32:14.658Z",
+      "direct": false,
+      "notes": ""
+    },
+    {
+      "id": "rel-coauthor-vp-4914-vp-4917",
+      "type": "coauthor",
+      "sourceId": "vp-4914",
+      "targetId": "vp-4917",
+      "sources": [
+        "https://truyentran.github.io/truyen_fullcv_CS.pdf",
+        "https://nphdang.wordpress.com/",
+        "https://experts.deakin.edu.au/45494-dang-nguyen",
+        "https://experts.deakin.edu.au/37836-phuoc-nguyen",
+        "https://ojs.aaai.org/index.php/AAAI/article/download/26374/26146",
+        "https://aamas.csc.liv.ac.uk/Proceedings/aamas2022/pdfs/p954.pdf"
+      ],
+      "evidence": "Dang Nguyen’s Deakin bibliography and Tran’s CV identify two 2021 papers with Phuoc Nguyen. The two authors alternate as first author and share the same Deakin research group.",
+      "works": [
+        {
+          "identifier": "doi:10.1007/978-3-030-86523-8_20",
+          "title": "Fast Conditional Network Compression Using Bayesian HyperNetworks",
+          "date": "2021",
+          "url": "https://doi.org/10.1007/978-3-030-86523-8_20"
+        },
+        {
+          "identifier": "doi:10.1007/978-3-030-86520-7_16",
+          "title": "Knowledge Distillation with Distribution Mismatch",
+          "date": "2021",
+          "url": "https://doi.org/10.1007/978-3-030-86520-7_16"
+        }
+      ],
+      "verifiedAt": "2026-12-14T18:32:14.658Z",
       "direct": false,
       "notes": ""
     }
