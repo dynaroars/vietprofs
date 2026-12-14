@@ -1318,9 +1318,13 @@
       "note": "Checked personal site and official profile (and CV/bio pages where linked); no explicit PhD advisor statement."
     },
     "vp-0506": {
-      "checkedAt": "2026-11-28",
-      "outcome": "not-found",
-      "note": "Checked personal site and official profile (and CV/bio pages where linked); no explicit PhD advisor statement."
+      "checkedAt": "2026-12-14",
+      "outcome": "applied",
+      "advisors": [
+        "Chee Yeow Meng",
+        "Ling San"
+      ],
+      "source": "https://dr.ntu.edu.sg/server/api/core/items/59e7dc5b-fa7a-41f3-b711-ffe703a2bfb6"
     },
     "vp-0508": {
       "checkedAt": "2026-12-14",
@@ -1786,6 +1790,14 @@
       "checkedAt": "2026-11-28",
       "outcome": "not-found",
       "note": "Checked personal website, official profile page, and web searches for dissertation/repository metadata; no page explicitly naming the PhD advisor found (unfetchable repositories or none). Unverified search leads not recorded."
+    },
+    "vp-0681": {
+      "checkedAt": "2026-12-14",
+      "outcome": "applied",
+      "advisors": [
+        "Fatma Kılınç-Karzan"
+      ],
+      "source": "https://www.cmu.edu/commencement/assets/pdf/2019finaldhweb.pdf"
     },
     "vp-0682": {
       "checkedAt": "2026-11-28",
@@ -2778,6 +2790,15 @@
       ],
       "source": "https://dspace.mit.edu/server/api/core/bitstreams/ebe200f1-2786-41c5-82c8-08a15c9fdb27/content"
     },
+    "vp-1381": {
+      "checkedAt": "2026-12-14",
+      "outcome": "applied",
+      "advisors": [
+        "Chan Syin",
+        "Lau Chiew Tong"
+      ],
+      "source": "https://dr.ntu.edu.sg/server/api/core/items/8f607789-499e-43cd-87f6-f02109438e40"
+    },
     "vp-1383": {
       "checkedAt": "2026-12-14",
       "outcome": "applied",
@@ -3316,6 +3337,15 @@
       ],
       "source": "https://repository.nottingham.ac.uk/server/api/core/bitstreams/c1675b6c-778e-43d0-b680-4c351430af22/content"
     },
+    "vp-1968": {
+      "checkedAt": "2026-12-14",
+      "outcome": "applied",
+      "advisors": [
+        "Wang Huaxiong",
+        "Xing Chaoping"
+      ],
+      "source": "https://dr.ntu.edu.sg/server/api/core/items/ba53c586-1006-4322-b93c-aacf2c97b60a"
+    },
     "vp-1996": {
       "checkedAt": "2026-12-14",
       "outcome": "applied",
@@ -3334,6 +3364,14 @@
         "Vinod Jayan Sylaja"
       ],
       "source": "https://ndownloader.figshare.com/files/50374797"
+    },
+    "vp-2041": {
+      "checkedAt": "2026-12-14",
+      "outcome": "applied",
+      "advisors": [
+        "Louis Phee Soo Jay"
+      ],
+      "source": "https://dr.ntu.edu.sg/server/api/core/items/9a70c385-7338-4210-b12c-9f825e713e17"
     },
     "vp-2067": {
       "checkedAt": "2026-12-14",
@@ -3506,6 +3544,22 @@
         "Catrin Finkenauer"
       ],
       "source": "https://tuongvanvu.com/about/"
+    },
+    "vp-2442": {
+      "checkedAt": "2026-12-14",
+      "outcome": "applied",
+      "advisors": [
+        "Xiong Qihua"
+      ],
+      "source": "https://dr.ntu.edu.sg/server/api/core/items/e057d5be-7229-4fd2-b0a2-e9ed497bb52c"
+    },
+    "vp-2443": {
+      "checkedAt": "2026-12-14",
+      "outcome": "applied",
+      "advisors": [
+        "Xiong Qihua"
+      ],
+      "source": "https://dr.ntu.edu.sg/server/api/core/bitstreams/edc851e5-f222-427f-97c8-e3b2914144ae/content"
     },
     "vp-2450": {
       "checkedAt": "2026-12-14",
@@ -4131,6 +4185,14 @@
       ],
       "source": "https://joannetruong.com/"
     },
+    "vp-3113": {
+      "checkedAt": "2026-12-14",
+      "outcome": "applied",
+      "advisors": [
+        "Wang Huaxiong"
+      ],
+      "source": "https://dr.ntu.edu.sg/server/api/core/items/22615041-2fbb-4623-9c77-6dea3e677972"
+    },
     "vp-3127": {
       "checkedAt": "2026-12-14",
       "outcome": "applied",
@@ -4295,6 +4357,14 @@
       ],
       "source": "https://repository.gatech.edu/server/api/core/items/4b4f00c1-15da-4995-93a5-5b89a920fc0a"
     },
+    "vp-3206": {
+      "checkedAt": "2026-12-14",
+      "outcome": "applied",
+      "advisors": [
+        "Gan Woon Seng"
+      ],
+      "source": "https://dr.ntu.edu.sg/server/api/core/items/a5f2ad53-0aff-47a6-baa3-cbd8c00c657a"
+    },
     "vp-3214": {
       "checkedAt": "2026-11-28",
       "outcome": "applied",
@@ -4399,6 +4469,15 @@
         "Geoff Webb"
       ],
       "source": "https://api.figshare.com/v2/file/download/27643737"
+    },
+    "vp-3287": {
+      "checkedAt": "2026-12-14",
+      "outcome": "applied",
+      "advisors": [
+        "Qu Xingda",
+        "Low Kin Huat"
+      ],
+      "source": "https://dr.ntu.edu.sg/server/api/core/items/8dc3b8c1-0e86-47f8-83db-9833cdf3ae5e"
     },
     "vp-3290": {
       "checkedAt": "2026-12-14",
@@ -4601,6 +4680,15 @@
         "Christopher G Sobey"
       ],
       "source": "https://api.figshare.com/v2/articles/5172490"
+    },
+    "vp-3506": {
+      "checkedAt": "2026-12-14",
+      "outcome": "applied",
+      "advisors": [
+        "Stephen C. Graves",
+        "Sivakumar Appa Iyer"
+      ],
+      "source": "https://dr.ntu.edu.sg/server/api/core/items/3cb41c31-1e32-489d-91f9-0b51ce039fca"
     },
     "vp-3518": {
       "checkedAt": "2026-12-14",
@@ -5233,6 +5321,15 @@
         "Gi-Dong Lee"
       ],
       "source": "https://origin.secure.website/wscfus/10577420/30736287/resume-datngo.pdf"
+    },
+    "vp-5300": {
+      "checkedAt": "2026-12-14",
+      "outcome": "applied",
+      "advisors": [
+        "Tan Ru San",
+        "Sridhar Idapalapati"
+      ],
+      "source": "https://dr.ntu.edu.sg/server/api/core/items/b3e410ca-1634-4cb2-acc5-c6d2adeb95ee"
     },
     "vp-5310": {
       "checkedAt": "2026-11-28",

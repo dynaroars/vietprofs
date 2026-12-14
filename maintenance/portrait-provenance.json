@@ -2197,10 +2197,19 @@
     },
     "vp-1381": {
       "name": "Nhu Khue Vuong",
-      "outcome": "not_found",
-      "identitySignals": [],
-      "retrievedAt": "2026-11-14T22:44:02.723Z",
-      "note": "no identity-verified candidate exposed by inspected pages"
+      "outcome": "found",
+      "identitySignals": [
+        "name",
+        "institution",
+        "rank",
+        "doctoral institution"
+      ],
+      "retrievedAt": "2026-12-14T11:42:29.782Z",
+      "note": "Candidate stored after visual review",
+      "pageUrl": "https://www.aimfg.sg/team/",
+      "imageUrl": "https://www.aimfg.sg/wp-content/uploads/2026/04/aimfg-khue-vuong-nhu.png",
+      "sourceType": "official_faculty",
+      "confidence": "HIGH"
     },
     "vp-1382": {
       "name": "Kiên Kiêu",
