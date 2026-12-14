@@ -139,6 +139,13 @@
     "university": "University of California, Berkeley",
     "reason": "Left UC Berkeley Haas School of Business: her own site (https://www.econimate.com/about, read 2026-12-05) states she was a faculty member at Haas before starting econimate, and she is absent from Haas faculty directories. From #1430. Re-add under this id if a current faculty appointment is documented."
   },
+  "vp-1028": {
+    "replacedBy": null,
+    "retiredAt": "2026-12-13",
+    "name": "Hai Anh La",
+    "university": "University of Canberra",
+    "reason": "No longer verifiable: NATSEM is no longer formally operating, UC profile (researchprofiles.canberra.edu.au/en/persons/hai-anh-la) returns 404, Scholar shows Unknown affiliation with no NATSEM work after 2020-2022, and no current institutional appointment was found. From #1441. Re-add under this id if a current appointment is documented."
+  },
   "vp-1039": {
     "replacedBy": null,
     "retiredAt": "2026-12-08",
@@ -166,6 +173,20 @@
     "name": "Thuong Nguyen",
     "university": "Victoria University of Wellington",
     "reason": "Left academia: the Oranga Tamariki Evidence Centre Winter 2023 newsletter (https://www.ot.govt.nz/assets/Uploads/About-us/Research/About-our-research/Newsletters/News-Letter-Winter-2023.pdf, \"Meet Thuong Nguyen\") says she served as a statistics lecturer at Victoria University of Wellington, then worked in Stats NZ census methodology, and joined the Evidence Centre (a ministry analytics unit, not an eligible Gov & Labs role). The stored VUW profile now 404s and the live SMS staff directory does not list her. From #1260. Re-add on evidence of a current eligible appointment."
+  },
+  "vp-1092": {
+    "replacedBy": null,
+    "retiredAt": "2026-12-13",
+    "name": "Jo (Chau) Vu",
+    "university": "Victoria University",
+    "reason": "No longer verifiable: VU profile (vu.edu.au/node/10936416 and /research/jo-vu) returns 404, no current VU staff listing exists, latest VU Institutional Repository output is from 2018, and entry was confirmed: false. From #1461. Re-add under this id if a current or emeritus VU listing is documented."
+  },
+  "vp-1108": {
+    "replacedBy": null,
+    "retiredAt": "2026-12-10",
+    "name": "Ellie Luu",
+    "university": "University of Strathclyde",
+    "reason": "No longer at Strathclyde: staff page https://www.strath.ac.uk/staff/luuelliemiss/ returns 404 and she is absent from the current Accounting & Finance staff list https://www.strath.ac.uk/business/accountingfinance/staff/ (both read 2026-12-10); her former homepage now hosts spam. No new appointment found. From #1460. Re-add under this id if a current faculty appointment is documented."
   },
   "vp-1127": {
     "replacedBy": "vp-0526",
@@ -257,6 +278,13 @@
     "name": "Xuan Thinh Duong",
     "university": "Macquarie University",
     "reason": "Duplicate of vp-1174; merged in d195cad."
+  },
+  "vp-1230": {
+    "replacedBy": null,
+    "retiredAt": "2026-12-14",
+    "name": "Toi Van Vo",
+    "university": "Tufts University",
+    "reason": "Based in Vietnam: the UIT VNU-HCM speaker page (https://healthinfo.uit.edu.vn/speakers, Oct 2026 conference) says he left Tufts in 2009, returned to Vietnam to found the BME department at International University, VNU-HCM, chaired it until 2019, and lists that university as his affiliation. Vietnam-based scholars are excluded even with a foreign emeritus title (owner ruling, #390). Found while auditing PR #1594. Re-add under this id if he is shown to be based outside Vietnam."
   },
   "vp-1239": {
     "replacedBy": null,
@@ -915,26 +943,5 @@
     "name": "Trung Hieu Tran",
     "university": "Loughborough University",
     "reason": "Duplicate: same person (matching photos, NUS OR/MS PhD) moved from Aston to Loughborough; vp-1419 is older (issue #1467)"
-  },
-  "vp-1108": {
-    "replacedBy": null,
-    "retiredAt": "2026-12-10",
-    "name": "Ellie Luu",
-    "university": "University of Strathclyde",
-    "reason": "No longer at Strathclyde: staff page https://www.strath.ac.uk/staff/luuelliemiss/ returns 404 and she is absent from the current Accounting & Finance staff list https://www.strath.ac.uk/business/accountingfinance/staff/ (both read 2026-12-10); her former homepage now hosts spam. No new appointment found. From #1460. Re-add under this id if a current faculty appointment is documented."
-  },
-  "vp-1028": {
-    "replacedBy": null,
-    "retiredAt": "2026-12-13",
-    "name": "Hai Anh La",
-    "university": "University of Canberra",
-    "reason": "No longer verifiable: NATSEM is no longer formally operating, UC profile (researchprofiles.canberra.edu.au/en/persons/hai-anh-la) returns 404, Scholar shows Unknown affiliation with no NATSEM work after 2020-2022, and no current institutional appointment was found. From #1441. Re-add under this id if a current appointment is documented."
-  },
-  "vp-1092": {
-    "replacedBy": null,
-    "retiredAt": "2026-12-13",
-    "name": "Jo (Chau) Vu",
-    "university": "Victoria University",
-    "reason": "No longer verifiable: VU profile (vu.edu.au/node/10936416 and /research/jo-vu) returns 404, no current VU staff listing exists, latest VU Institutional Repository output is from 2018, and entry was confirmed: false. From #1461. Re-add under this id if a current or emeritus VU listing is documented."
   }
 }
