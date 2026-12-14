@@ -1448,9 +1448,12 @@
       "source": "https://theses.fr/2003STR1EC03.rdf"
     },
     "vp-0524": {
-      "checkedAt": "2026-11-28",
-      "outcome": "not-found",
-      "note": "Checked personal site and official profile (and CV/bio pages where linked); no explicit PhD advisor statement."
+      "checkedAt": "2026-12-14",
+      "outcome": "applied",
+      "advisors": [
+        "Jean-François Maurras"
+      ],
+      "source": "https://theses.fr/2000AIX22090.rdf"
     },
     "vp-0525": {
       "checkedAt": "2026-11-28",
@@ -2723,6 +2726,14 @@
       ],
       "source": "https://www.unsw.edu.au/staff/tri-phan"
     },
+    "vp-1211": {
+      "checkedAt": "2026-12-14",
+      "outcome": "applied",
+      "advisors": [
+        "Axel Périanin"
+      ],
+      "source": "https://theses.fr/1996PA112477.rdf"
+    },
     "vp-1215": {
       "checkedAt": "2026-12-14",
       "outcome": "applied",
@@ -2888,6 +2899,14 @@
       ],
       "source": "https://edoc.ub.uni-muenchen.de/18990/1/Luu_Tran_Trung.pdf"
     },
+    "vp-1337": {
+      "checkedAt": "2026-12-14",
+      "outcome": "applied",
+      "advisors": [
+        "Jean-Yves Ollitrault"
+      ],
+      "source": "https://theses.fr/2002EPXX0007.rdf"
+    },
     "vp-1344": {
       "checkedAt": "2026-12-14",
       "outcome": "applied",
@@ -3011,6 +3030,15 @@
         "Isabelle Leray"
       ],
       "source": "https://theses.fr/2007DENS0021.rdf"
+    },
+    "vp-1471": {
+      "checkedAt": "2026-12-14",
+      "outcome": "applied",
+      "advisors": [
+        "Son Doan-Kim",
+        "Dominique Couton"
+      ],
+      "source": "https://theses.fr/2009ESMA0011.rdf"
     },
     "vp-1476": {
       "checkedAt": "2026-12-14",

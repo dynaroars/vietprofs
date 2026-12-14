@@ -16649,8 +16649,11 @@
     "track": "Tenure-line",
     "department": "Laboratoire d'Informatique, de Modélisation et d'Optimisation des Systèmes (LIMOS)",
     "rank": "Professor",
-    "phdYear": 2010,
-    "phdInstitution": "Aix-Marseille University"
+    "phdYear": 2001,
+    "phdInstitution": "Aix-Marseille University",
+    "phdAdvisors": [
+      "Jean-François Maurras"
+    ]
   },
   {
     "id": "vp-0525",
@@ -34251,10 +34254,13 @@
       "Oxidative Stress",
       "Pharmacology"
     ],
-    "phdInstitution": "Université Paris Diderot (Paris 7)",
-    "phdYear": 1999,
+    "phdInstitution": "Université Paris-Sud",
+    "phdYear": 1996,
     "portrait": "portraits/vp-1211-my-chan-pham-dang.webp",
-    "portraitSource": "https://cri1149.fr/wp-content/uploads/2019/02/Photo-My-Chan-New-768x1079.jpg"
+    "portraitSource": "https://cri1149.fr/wp-content/uploads/2019/02/Photo-My-Chan-New-768x1079.jpg",
+    "phdAdvisors": [
+      "Axel Périanin"
+    ]
   },
   {
     "id": "vp-1212",
@@ -37482,14 +37488,13 @@
     "id": "vp-1337",
     "name": "Phuong Mai Dinh",
     "vietnameseName": "Đinh Phương Mai",
-    "profileUrl": "https://www.lpt.irsamc.ups-tlse.fr/",
-    "university": "CNRS (Centre National de la Recherche Scientifique)",
-    "institutionType": "Public research institute",
+    "profileUrl": "https://lpt.univ-tlse3.fr/en/fiche-annuaire/dinh-phuong-mai/",
+    "university": "Université de Toulouse",
     "country": "France",
     "city": "Toulouse",
     "department": "Laboratoire de Physique Théorique",
-    "rank": "Researcher",
-    "track": "Research",
+    "rank": "Professor",
+    "track": "Tenure-line",
     "researchAreas": [
       "Theoretical Physics",
       "Quantum Fluids",
@@ -37497,8 +37502,22 @@
       "Cluster Dynamics",
       "Radiation-Matter Interaction"
     ],
-    "phdInstitution": "Université Paul Sabatier (Toulouse III)",
-    "phdYear": 2005
+    "phdInstitution": "École Polytechnique",
+    "phdYear": 2002,
+    "phdAdvisors": [
+      "Jean-Yves Ollitrault"
+    ],
+    "honors": [
+      {
+        "name": "Member, Institut Universitaire de France",
+        "year": 2012,
+        "category": "career_award",
+        "organization": "Institut Universitaire de France",
+        "source": "https://www.iufrance.fr/les-membres-de-liuf/membre/1152-phuong-mai-dinh-seve.html"
+      }
+    ],
+    "portrait": "portraits/vp-1337-phuong-mai-dinh.webp",
+    "portraitSource": "https://www.iufrance.fr/assets/images/9/DINH-SEVE-Mai_IMG_3679c-06aac6c9.jpg"
   },
   {
     "id": "vp-1338",
@@ -40812,8 +40831,8 @@
     "city": "Antony",
     "country": "France",
     "institutionType": "Public research institute",
-    "phdInstitution": "AgroParisTech",
-    "phdYear": 2012,
+    "phdInstitution": "ISAE-ENSMA",
+    "phdYear": 2009,
     "researchAreas": [
       "Refrigeration Engineering",
       "Cold Chain",
@@ -40822,7 +40841,11 @@
       "Energy Efficiency"
     ],
     "profileUrl": "https://frise.inrae.fr/l-unite/organigramme",
-    "websiteUrl": "https://frise.inrae.fr/"
+    "websiteUrl": "https://frise.inrae.fr/",
+    "phdAdvisors": [
+      "Son Doan-Kim",
+      "Dominique Couton"
+    ]
   },
   {
     "id": "vp-1472",
