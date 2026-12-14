@@ -651,6 +651,11 @@ Each entry should use the following conventions:
   on the roster.) There are no majors, other degrees, or master's/MD/postdoc years (removed 2026-09-27; `npm test` rejects them). The one chronology rule is at least 2 years
   between `undergradYear` and `phdYear`. Don't force a JD, MBA, or other professional degree into
   these fields; leave it on the linked profile.
+- When a source names multiple institutions for one training field, separate them with a
+  semicolon and a space. Preserve school names that include commas, slashes or “and”. Search,
+  alumni pages, statistics and discovery count each school separately. A person with several
+  degrees at one institution counts once in that school's alumni total. A completed postdoc
+  contributes to training counts and is excluded from degree-only structured data.
 - For undergraduate education, use the explicitly stated bachelor’s institution and completion year. A professional degree such as a JD is separate from undergraduate education and must not be substituted for it.
 - Use the person's full published academic name only when an official profile or maintained academic homepage supplies it. Expand initials only with direct evidence.
 - Store `name` without Vietnamese diacritics and in First (Middle) Last order. This is a display normalization, not a claim about publishing name order.

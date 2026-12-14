@@ -13,6 +13,7 @@
 import { readFile } from 'node:fs/promises';
 import { parseArgs } from 'node:util';
 import type { RosterEntry } from '../src/data.ts';
+import { institutionNames } from '../src/alma-mater.ts';
 import { identityKey, namesMatch, nameTokens } from '../src/identity.ts';
 import { areDistinctPeople } from './lib/distinct-people.ts';
 
@@ -67,9 +68,10 @@ if (cli.roster) {
       if (!namesMatch(tokens[index], tokens[j])) continue;
       const sameInstitution = other.university === person.university;
       const samePhd =
-        person.phdInstitution &&
-        other.phdInstitution === person.phdInstitution &&
-        (!person.phdYear || !other.phdYear || person.phdYear === other.phdYear);
+        (!person.phdYear || !other.phdYear || person.phdYear === other.phdYear) &&
+        institutionNames(person.phdInstitution).some((school) =>
+          institutionNames(other.phdInstitution).includes(school),
+        );
       if (sameInstitution || samePhd)
         pairs.push(
           `${other.id} (${other.name} @ ${other.university}) & ${person.id} (${person.name} @ ${person.university}): same name and ${sameInstitution ? 'institution' : 'PhD'}`,
