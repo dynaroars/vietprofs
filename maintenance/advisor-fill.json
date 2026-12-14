@@ -1,9 +1,12 @@
 {
   "people": {
     "vp-0001": {
-      "checkedAt": "2026-11-28",
-      "outcome": "not-found",
-      "note": "Checked personal site/profile page (little or no advisor text, JS-only or empty pages), search for dissertation/MGP; no explicit advisor statement found"
+      "checkedAt": "2026-12-14",
+      "outcome": "applied",
+      "advisors": [
+        "John H. Reif"
+      ],
+      "source": "https://dukespace.lib.duke.edu/server/api/core/items/7f05b0f7-04dd-49e7-be4a-395e242e5cb2"
     },
     "vp-0002": {
       "checkedAt": "2026-11-28",
@@ -664,13 +667,12 @@
       "source": "https://dspace.mit.edu/handle/1721.1/122854?show=full"
     },
     "vp-0131": {
-      "checkedAt": "2026-11-28",
-      "outcome": "held",
+      "checkedAt": "2026-12-14",
+      "outcome": "applied",
       "advisors": [
         "Dimitri N. Mavris"
       ],
-      "source": "https://huytrtran.github.io/assets/pdfs/huy-cv.pdf",
-      "note": "Advisor line sits in the Georgia Tech block (after the M.S. special topic line), single advisor named for that block. [held by auditor]"
+      "source": "https://huytrtran.github.io/assets/pdfs/huy-cv.pdf"
     },
     "vp-0132": {
       "checkedAt": "2026-11-28",
@@ -685,6 +687,23 @@
       "checkedAt": "2026-11-28",
       "outcome": "not-found",
       "note": "Personal site, MTU profile, searches checked; no explicit advisor."
+    },
+    "vp-0168": {
+      "checkedAt": "2026-12-14",
+      "outcome": "applied",
+      "advisors": [
+        "Peter Thompson",
+        "Alexander Oettl"
+      ],
+      "source": "https://drive.google.com/uc?export=download&id=1bf9HBJVBKCnySvEF3uKCWKntdeFqiojJ"
+    },
+    "vp-0170": {
+      "checkedAt": "2026-12-14",
+      "outcome": "applied",
+      "advisors": [
+        "Alexandre Ardichvili"
+      ],
+      "source": "https://apps.grad.umn.edu/programs/doctoral_register.aspx?p=1229800"
     },
     "vp-0208": {
       "checkedAt": "2026-11-28",
@@ -742,6 +761,16 @@
         "Andrzej Manitius"
       ],
       "source": "https://math.sciences.ncsu.edu/wp-content/uploads/sites/458/2024/02/NewHTT-CV.pdf"
+    },
+    "vp-0271": {
+      "checkedAt": "2026-12-14",
+      "outcome": "applied",
+      "advisors": [
+        "Glenn Ellison",
+        "Tobias Salz",
+        "Stephen Morris"
+      ],
+      "source": "https://dspace.mit.edu/server/api/core/bitstreams/11944e1c-333f-48dc-8ccf-ab7ef0e88b0c/content"
     },
     "vp-0275": {
       "checkedAt": "2026-11-28",
@@ -975,6 +1004,14 @@
       "outcome": "not-found",
       "note": "Checked personal website, official profile page, and web searches for dissertation/repository metadata; no page explicitly naming the PhD advisor found (unfetchable repositories or none). Unverified search leads not recorded."
     },
+    "vp-0495": {
+      "checkedAt": "2026-12-14",
+      "outcome": "applied",
+      "advisors": [
+        "Konstantin Turitsyn"
+      ],
+      "source": "https://dspace.mit.edu/server/api/core/bitstreams/e373eb38-7e4f-462e-93ad-66d1086eff9c/content"
+    },
     "vp-0496": {
       "checkedAt": "2026-11-28",
       "outcome": "applied",
@@ -1036,6 +1073,14 @@
       "checkedAt": "2026-11-28",
       "outcome": "not-found",
       "note": "Checked personal website, official profile page, and web searches for dissertation/repository metadata; no page explicitly naming the PhD advisor found (unfetchable repositories or none). Unverified search leads not recorded."
+    },
+    "vp-0517": {
+      "checkedAt": "2026-12-14",
+      "outcome": "applied",
+      "advisors": [
+        "Dimitris J. Bertsimas"
+      ],
+      "source": "https://dspace.mit.edu/server/api/core/bitstreams/b58411bb-b87c-4665-b992-9911f833f6ac/content"
     },
     "vp-0524": {
       "checkedAt": "2026-11-28",
@@ -1204,6 +1249,14 @@
       "checkedAt": "2026-11-28",
       "outcome": "not-found",
       "note": "Checked personal website, official profile page, and web searches for dissertation/repository metadata; no page explicitly naming the PhD advisor found (unfetchable repositories or none). Unverified search leads not recorded."
+    },
+    "vp-0594": {
+      "checkedAt": "2026-12-14",
+      "outcome": "applied",
+      "advisors": [
+        "Andrew Lo"
+      ],
+      "source": "https://dspace.mit.edu/server/api/core/bitstreams/2e7bb023-4718-48df-af44-d594ccec2f58/content"
     },
     "vp-0595": {
       "checkedAt": "2026-11-28",
@@ -1644,6 +1697,15 @@
       "outcome": "not-found",
       "note": "Checked personal site and official profile (and CV/bio pages where linked); no explicit PhD advisor statement."
     },
+    "vp-0999": {
+      "checkedAt": "2026-12-14",
+      "outcome": "applied",
+      "advisors": [
+        "Daron Acemoglu",
+        "Ivan Werning"
+      ],
+      "source": "https://dspace.mit.edu/server/api/core/bitstreams/df4318ac-1e5f-46ed-8445-b6fa33bb962d/content"
+    },
     "vp-1019": {
       "checkedAt": "2026-11-28",
       "outcome": "not-found",
@@ -1777,6 +1839,14 @@
       "checkedAt": "2026-11-28",
       "outcome": "not-found",
       "note": "Checked personal website, official profile, and available dissertation/genealogy sources; no page explicitly naming the PhD advisor was fetched"
+    },
+    "vp-1215": {
+      "checkedAt": "2026-12-14",
+      "outcome": "applied",
+      "advisors": [
+        "Sigurður Ólafsson"
+      ],
+      "source": "https://dr.lib.iastate.edu/server/api/core/bitstreams/fb414815-e4ba-4625-8b4e-bde2ca058ca1/content"
     },
     "vp-1220": {
       "checkedAt": "2026-11-28",
@@ -1922,6 +1992,15 @@
       "outcome": "not-found",
       "note": "Checked site and ISMLL page (thesis listed, no advisor named)."
     },
+    "vp-1344": {
+      "checkedAt": "2026-12-14",
+      "outcome": "applied",
+      "advisors": [
+        "Choon S. Tan",
+        "Edward M. Greitzer"
+      ],
+      "source": "https://dspace.mit.edu/server/api/core/bitstreams/ebe200f1-2786-41c5-82c8-08a15c9fdb27/content"
+    },
     "vp-1384": {
       "checkedAt": "2026-11-28",
       "outcome": "not-found",
@@ -1994,6 +2073,14 @@
         "Viet Hung Nguyen"
       ],
       "source": "https://www.idref.fr/280508786"
+    },
+    "vp-1537": {
+      "checkedAt": "2026-12-14",
+      "outcome": "applied",
+      "advisors": [
+        "Stephen J. Lippard"
+      ],
+      "source": "https://dspace.mit.edu/server/api/core/bitstreams/52fb489b-91e2-4d64-9b57-c65143f00ed5/content"
     },
     "vp-1561": {
       "checkedAt": "2026-11-28",
@@ -2096,6 +2183,14 @@
       ],
       "source": "https://thaihungle.github.io/"
     },
+    "vp-2110": {
+      "checkedAt": "2026-12-14",
+      "outcome": "applied",
+      "advisors": [
+        "H. David Jeong"
+      ],
+      "source": "https://dr.lib.iastate.edu/server/api/core/bitstreams/1928d4b2-53c1-444d-8217-78847fdc450d/content"
+    },
     "vp-2115": {
       "checkedAt": "2026-11-28",
       "outcome": "applied",
@@ -2111,6 +2206,14 @@
         "Willem Zuidema"
       ],
       "source": "https://lephong.github.io/"
+    },
+    "vp-2240": {
+      "checkedAt": "2026-12-14",
+      "outcome": "applied",
+      "advisors": [
+        "Ellen Wrchota Demerath"
+      ],
+      "source": "https://apps.grad.umn.edu/programs/doctoral_register.aspx?p=1029200"
     },
     "vp-2455": {
       "checkedAt": "2026-11-28",
@@ -2206,6 +2309,14 @@
       "outcome": "not-found",
       "note": "Checked website and SHSU profile; only mentions \"my advisor\" unnamed in an I-Corps context."
     },
+    "vp-2785": {
+      "checkedAt": "2026-12-14",
+      "outcome": "applied",
+      "advisors": [
+        "Patricia A. Frazier"
+      ],
+      "source": "https://apps.grad.umn.edu/programs/doctoral_register.aspx?p=1081200"
+    },
     "vp-2832": {
       "checkedAt": "2026-12-04",
       "outcome": "not-found",
@@ -2237,6 +2348,15 @@
         "Sumit Gulwani"
       ],
       "source": "https://www.vuminhle.com/"
+    },
+    "vp-2935": {
+      "checkedAt": "2026-12-14",
+      "outcome": "applied",
+      "advisors": [
+        "Sewoong Oh",
+        "Ludwig Schmidt"
+      ],
+      "source": "https://digital.lib.washington.edu/server/api/core/items/e0ee1475-fb69-4eb2-8244-0d9c517777fa"
     },
     "vp-2979": {
       "checkedAt": "2026-11-28",
@@ -2289,6 +2409,15 @@
       "checkedAt": "2026-12-04",
       "outcome": "not-found",
       "note": "Own site/profile read; no explicit doctoral advisor statement (or page blocked/404); one search run"
+    },
+    "vp-3051": {
+      "checkedAt": "2026-12-14",
+      "outcome": "applied",
+      "advisors": [
+        "Hridesh Rajan",
+        "Wei Le"
+      ],
+      "source": "https://dr.lib.iastate.edu/server/api/core/bitstreams/2435a4e4-e8d3-4944-a78b-544e80be91ae/content"
     },
     "vp-3053": {
       "checkedAt": "2026-11-28",
@@ -2351,6 +2480,14 @@
       ],
       "source": "https://qphong.github.io/education"
     },
+    "vp-3186": {
+      "checkedAt": "2026-12-14",
+      "outcome": "applied",
+      "advisors": [
+        "Dominik Schillinger"
+      ],
+      "source": "https://apps.grad.umn.edu/programs/doctoral_register.aspx?p=1018000"
+    },
     "vp-3214": {
       "checkedAt": "2026-11-28",
       "outcome": "applied",
@@ -2358,6 +2495,15 @@
         "Yuko Hara"
       ],
       "source": "https://sites.google.com/view/anhhoangngocnguyen/home"
+    },
+    "vp-3215": {
+      "checkedAt": "2026-12-14",
+      "outcome": "applied",
+      "advisors": [
+        "Michael D. Ward",
+        "Edmund J. Malesky"
+      ],
+      "source": "https://dukespace.lib.duke.edu/server/api/core/items/03325239-d286-41f3-bc99-09bf5e38eff4"
     },
     "vp-3262": {
       "checkedAt": "2026-11-28",
@@ -2368,6 +2514,14 @@
       "checkedAt": "2026-11-28",
       "outcome": "not-found",
       "note": "Site gives thesis title (ULB 2015) but no supervisor; ULB DI-fusion record unreachable; a search snippet mentioned supervisors De Smet, Milojevic, Robert from conference slides I could not open"
+    },
+    "vp-3290": {
+      "checkedAt": "2026-12-14",
+      "outcome": "applied",
+      "advisors": [
+        "Duane A. Mitchell"
+      ],
+      "source": "https://dukespace.lib.duke.edu/server/api/core/items/bf10dcd2-d939-40e1-952d-97b0e19660d9"
     },
     "vp-3331": {
       "checkedAt": "2026-12-14",
@@ -2422,6 +2576,14 @@
       "checkedAt": "2026-12-11",
       "outcome": "not-found",
       "note": "Read website and UT Dallas profile; no advisor named"
+    },
+    "vp-3420": {
+      "checkedAt": "2026-12-14",
+      "outcome": "applied",
+      "advisors": [
+        "I.Y. (Steve) Shen"
+      ],
+      "source": "https://digital.lib.washington.edu/server/api/core/items/34a7ac42-a7f5-4878-91cf-4d419e560f1f"
     },
     "vp-3519": {
       "checkedAt": "2026-12-14",
@@ -2478,6 +2640,14 @@
         "Jaesik Choi"
       ],
       "source": "https://anh-tong.github.io/experience/"
+    },
+    "vp-3779": {
+      "checkedAt": "2026-12-14",
+      "outcome": "applied",
+      "advisors": [
+        "Christopher James Douglas"
+      ],
+      "source": "https://apps.grad.umn.edu/programs/doctoral_register.aspx?p=1016800"
     },
     "vp-3780": {
       "checkedAt": "2026-11-28",
@@ -2558,6 +2728,14 @@
       ],
       "source": "https://theses.fr/api/v1/theses/recherche/?q=Vu%20Thi%20Xuan&debut=0&nombre=10"
     },
+    "vp-4910": {
+      "checkedAt": "2026-12-14",
+      "outcome": "applied",
+      "advisors": [
+        "Jayce R. Getz"
+      ],
+      "source": "https://dukespace.lib.duke.edu/server/api/core/items/18b49100-7aef-4aee-a7b9-2e7bd45a5301"
+    },
     "vp-4917": {
       "checkedAt": "2026-11-28",
       "outcome": "applied",
@@ -2581,6 +2759,14 @@
       "checkedAt": "2026-11-28",
       "outcome": "not-found",
       "note": "Site and CV give PhD (Forest Science, CSU, 2015) and dissertation title but no advisor; mountainscholar record not found"
+    },
+    "vp-5042": {
+      "checkedAt": "2026-12-14",
+      "outcome": "applied",
+      "advisors": [
+        "Junjie Yao"
+      ],
+      "source": "https://dukespace.lib.duke.edu/server/api/core/items/3a153671-7433-4633-baf1-8583464c8d00"
     },
     "vp-5085": {
       "checkedAt": "2026-12-14",
