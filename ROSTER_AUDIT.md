@@ -117,6 +117,22 @@ jq '.supervisorLeads[] | select(.rosterIds == [])' /tmp/thesis-leads.json
 - **Supervisors.** `--since` applies only to supervisor discovery. The bulk screen looks for a surname and a given name from the project's lexicon. This can miss people. It cannot establish heritage or a current appointment. IdRef distinguishes homonyms where available. Run `npm run find-roster-matches` with all identity URLs, including for results with no ID matches here, and check current eligibility before filing a candidate Issue.
 - **Verification.** Open the linked thesis and check each explicit role. `advisor-fill` can verify the corresponding `.rdf` record. Keep names, ordering and institutional roles separate. The command writes only a review report to standard output and counts skipped records. The two discovery examples [#1544](https://github.com/dynaroars/vietprofs/issues/1544) and [#1545](https://github.com/dynaroars/vietprofs/issues/1545) include the extra evidence needed for review.
 
+### Measure changes on the same people
+
+Use an earlier commit with unique roster IDs as a baseline. The working tree supplies the outcomes. This also works on an unmerged review branch.
+
+```sh
+npm run --silent audit-roster -- --compare f6fe2873 > /tmp/vietprofs-comparison.json
+jq '.comparison | .industryLinkedIn, .advisorWebsite' /tmp/vietprofs-comparison.json
+```
+
+Both groups are selected **from the baseline alone**. The audit excludes emeritus and deceased entries and uses SHA-256 of each ID for a stable order. The first ID in each pair has the specified link. The second is a comparison record, used once.
+
+- **Industry.** Among active unconfirmed industry records, match the exact employer string. A LinkedIn link in either the dedicated or primary field counts. Within each employer, pair the first linked person with the first unlinked person, then the second with the second and so on. Keep up to 15 pairs in linked ID hash order.
+- **Advisors.** Start with a doctoral school and year and an empty advisor list. Match a person with a separate website to one with no additional website, Scholar or LinkedIn link. A Scholar or LinkedIn primary URL excludes someone from the comparison group. Require the same doctoral institution, directory sector and broad field. In linked ID hash order, take the unused match with the nearest recorded year within five years. Break ties by ID hash. Keep up to 20 pairs. This greedy procedure prioritizes reproducibility and can leave some possible pairs unused.
+
+`available` counts pairs before the cap. Outcome lists contain IDs and may overlap. The audit reports missing IDs separately and counts a person only once for each measure, including when several degree facts or advisor names were added. Degree additions cover undergraduate, master’s, medical and doctoral schools and undergraduate and doctoral years. Corrections to existing values and postdoctoral placements are outside that measure. Check each change against the linked evidence before counting it as verified. A cleared confirmation flag alone cannot establish a current role. The groups can differ in other ways, including previous review effort and the availability of primary sources.
+
 ### Proposed pilots within existing batch limits
 
 | Priority | First comparison | Measure and decision |
