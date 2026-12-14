@@ -14562,10 +14562,19 @@
     },
     "vp-1436": {
       "name": "Thuan V. Ly",
-      "outcome": "not_found",
-      "identitySignals": [],
-      "retrievedAt": "2026-11-04T11:07:34.659Z",
-      "note": "no identity-verified candidate exposed by inspected pages"
+      "outcome": "found",
+      "pageUrl": "https://www.massgeneralbrigham.org/en/doctors/l/thuan-ly-3002277",
+      "imageUrl": "https://www.massgeneralbrigham.org/en/doctors/l/media_1d3265dae46331ed3cda46af64752485cce05024e.jpg?width=750&format=jpg&optimize=medium",
+      "sourceType": "official_faculty",
+      "confidence": "HIGH",
+      "identitySignals": [
+        "name",
+        "institution",
+        "specialty",
+        "medical school"
+      ],
+      "retrievedAt": "2026-12-14T13:04:43.925Z",
+      "note": "Candidate stored after visual review"
     },
     "vp-1446": {
       "name": "Van Thinh Nguyen",
@@ -52950,6 +52959,38 @@
       "identitySignals": [],
       "retrievedAt": "2026-12-13T03:21:55.741Z",
       "note": "no identity-verified candidate exposed by inspected pages"
+    },
+    "vp-1272": {
+      "name": "Mai P. Hoang",
+      "outcome": "found",
+      "pageUrl": "https://www.massgeneralbrigham.org/en/doctors/h/mai-hoang-3003248",
+      "imageUrl": "https://www.massgeneralbrigham.org/en/doctors/h/media_1027e1d3637eb2e0588d5cb2b237791b910d180db.jpg?width=750&format=jpg&optimize=medium",
+      "sourceType": "official_faculty",
+      "confidence": "HIGH",
+      "identitySignals": [
+        "name",
+        "institution",
+        "specialty",
+        "medical school"
+      ],
+      "retrievedAt": "2026-12-14T13:04:43.122Z",
+      "note": "Candidate stored after visual review"
+    },
+    "vp-1303": {
+      "name": "Nhi-Ha T. Trinh",
+      "outcome": "found",
+      "pageUrl": "https://www.massgeneralbrigham.org/en/doctors/t/nhiha-trinh-3001736",
+      "imageUrl": "https://cdn-images.kyruus.com/providermatch/massgeneralbrigham/photos/orig/trinh-nhiha-1629068796..jpg",
+      "sourceType": "official_faculty",
+      "confidence": "HIGH",
+      "identitySignals": [
+        "name",
+        "institution",
+        "specialty",
+        "medical school"
+      ],
+      "retrievedAt": "2026-12-14T13:04:43.646Z",
+      "note": "Candidate stored after visual review"
     }
   }
 }
