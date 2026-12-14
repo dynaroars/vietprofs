@@ -29,7 +29,7 @@ import {
   checkThesesFrRecord,
   completeAdvisorList,
 } from './lib/advisor-evidence.ts';
-import { checkDSpaceRecord } from './lib/dspace-advisors.ts';
+import { checkCornellApproval, checkDSpaceRecord } from './lib/dspace-advisors.ts';
 import { checkUCRecord, isUCItem, loadUCItems } from './lib/escholarship-advisors.ts';
 import { checkFigshareRecord } from './lib/figshare-advisors.ts';
 import { checkMinnesotaRegister } from './lib/minnesota-register.ts';
@@ -216,6 +216,22 @@ async function checkSource(
       cover,
       quote,
       advisors,
+    });
+  }
+  if (
+    entry.phdInstitution === 'Cornell University' &&
+    typeof quote === 'string' &&
+    /\(Chairperson\)/i.test(quote)
+  ) {
+    if (buf.subarray(0, 4).toString() !== '%PDF') return 'expected a Cornell dissertation PDF';
+    return checkCornellApproval({
+      url,
+      responseUrl: res.url,
+      page: documentText(buf),
+      quote,
+      advisors,
+      graduate: entry.name,
+      institution: entry.phdInstitution,
     });
   }
   if (typeof quote === 'string' && /\bsupervisory\s+panel\b/i.test(quote)) {
