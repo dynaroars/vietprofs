@@ -29,6 +29,26 @@ All entries have a profile URL and research areas. Unconfirmed means explicit `c
 
 ## Accuracy findings
 
+### Find degree values copied from an employer
+
+The first roster snapshots lacked permanent IDs. For those imports, `audit-roster` uses the [first roster with IDs](https://github.com/dynaroars/vietprofs/commit/7ea5db6e0813590975e03e1de3df0b270f832151) to link the two historical snapshots to the present. It requires the same name and either the same institution or a matching profile link. A name variant also requires a matching profile link, institution and compatible name tokens. Competing matches and multiple claims to an ID are excluded. Inspect `cohort.identityReview` for unmatched rows across each full snapshot. The counts below cover the matched rows only. The command never writes identities.
+
+```sh
+npm run --silent audit-roster -- --commit 07b417ca > /tmp/vietprofs-august.json
+jq '.cohort.schools.msInstitution, .cohort.identityReview' /tmp/vietprofs-august.json
+```
+
+For each of the five training fields, `retained` lists existing IDs with the same value as the import. Its subset `matchedEmployerAtImport` requires exact equality with the employer string **at import time**, even if the person moved later. Compare actual values in a commit and its parent. A change to a trailing comma can change the line history without changing a degree.
+
+| Import | Field | Retained on efd9321f | Matched employer | Examples checked against degree records |
+| --- | --- | ---: | ---: | --- |
+| [07b417ca](https://github.com/dynaroars/vietprofs/commit/07b417ca) | Master’s | 64 | 11 | [vp-0483](https://github.com/dynaroars/vietprofs/pull/1568) earned the MA at Stanford. Chicago is the employer. |
+| 07b417ca | Undergraduate | 8 | 2 | [vp-0714](https://github.com/dynaroars/vietprofs/pull/1569) earned the BS at UC Irvine. UIC is the employer. |
+| [0e218481](https://github.com/dynaroars/vietprofs/commit/0e218481) | Undergraduate | 87 | 8 | [vp-0454](https://github.com/dynaroars/vietprofs/pull/1527) earned the BA at Penn. [vp-0192](https://cindyanguyen.com/cv/) earned the BA at UCLA and later joined its faculty. |
+| 0e218481 | PhD | 16 | 2 | [vp-0320](https://github.com/dynaroars/vietprofs/pull/1527) earned the doctorate at Otago. VCU is the employer. |
+
+A match prioritizes a check. It cannot justify a correction by itself. Look for the degree label and school together in a CV, university biography or dissertation. Verify completion dates separately. Keep the original ID when a confirmed move explains a discrepancy.
+
 ### 1. Check the degree and the date together
 
 [83177ef0](https://github.com/dynaroars/vietprofs/commit/83177ef0f837e928658058565cfab108382ff7c0) set or changed 257 undergraduate years on existing IDs. Today 89 have no year, 26 have a different year, five IDs are gone and 137 retain the imported value. Of the 137, 73 lack a bachelor's institution and 64 have one. The history measures edits, not their correctness.

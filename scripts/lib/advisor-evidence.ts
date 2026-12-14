@@ -2,6 +2,56 @@
 // bibliography or a different student's record, cannot corroborate an advisor.
 import { nameTokens, namesMatch } from '../../src/identity.ts';
 import { stripDiacritics } from '../../src/utils.ts';
+import { stripTags } from './utils.ts';
+
+// Some older university pages encode even the letters in the supervisor's
+// name and role. Decode once, after stripping markup, so &amp;eacute; stays literal.
+const letters = new Map<string, string>(
+  [
+    'Agrave Aacute Acirc Atilde Auml Aring AElig Ccedil Egrave Eacute Ecirc Euml Igrave Iacute Icirc Iuml',
+    'ETH Ntilde Ograve Oacute Ocirc Otilde Ouml times Oslash Ugrave Uacute Ucirc Uuml Yacute THORN szlig',
+    'agrave aacute acirc atilde auml aring aelig ccedil egrave eacute ecirc euml igrave iacute icirc iuml',
+    'eth ntilde ograve oacute ocirc otilde ouml divide oslash ugrave uacute ucirc uuml yacute thorn yuml',
+  ]
+    .join(' ')
+    .split(' ')
+    .map((name, n) => [name, String.fromCodePoint(0xc0 + n)]),
+);
+const otherEntities = new Map(
+  Object.entries({
+    OElig: 'Œ',
+    oelig: 'œ',
+    Yuml: 'Ÿ',
+    Scaron: 'Š',
+    scaron: 'š',
+    nbsp: ' ',
+    amp: '&',
+    quot: '"',
+    apos: "'",
+    rsquo: '’',
+    lsquo: '‘',
+    ndash: '–',
+    mdash: '—',
+    shy: '\u00ad',
+  }),
+);
+
+export function advisorPageText(html: string): string {
+  const visible = html.replace(
+    /<!--[\s\S]*?-->|<(head|template|noscript)\b[^>]*>[\s\S]*?<\/\1\s*>/gi,
+    ' ',
+  );
+  return stripTags(visible)
+    .replace(/&(#x[\da-f]+|#\d+|[a-z]+);/gi, (entity, key: string) => {
+      if (!key.startsWith('#')) return letters.get(key) ?? otherEntities.get(key) ?? entity;
+      const code = /^#x/i.test(key) ? Number.parseInt(key.slice(2), 16) : Number(key.slice(1));
+      return code > 0 && code <= 0x10ffff && (code < 0xd800 || code > 0xdfff)
+        ? String.fromCodePoint(code)
+        : ' ';
+    })
+    .replace(/\s+/g, ' ')
+    .trim();
+}
 
 const cue =
   /\b(?:advis(?:or|er)s?|advised by|studied under|ph ?d under|d ?phil under|under (?:professor|prof|dr)|under the (?:guidance|direction|supervision|mentorship)|supervis(?:ors?|ed by|ion)|mentors?|mentored by|directed by|directors?|promotor(?:s|es)?|promoteur|betreuer(?:in)?|unter der betreuung von|betreut (?:von|durch)|doktorvater|doktormutter|direct(?:eurs?|rices?)|direction de|sous la (?:co ?)?direction (?:du|des|d)|encadre[es]? par|major professor)\b/;
