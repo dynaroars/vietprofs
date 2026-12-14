@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-14T01:22:18.074Z",
+  "updatedAt": "2026-12-14T03:00:57.396Z",
   "relationships": [
     {
       "id": "rel-coauthor-vp-0015-vp-0018",
@@ -6826,6 +6826,126 @@
         }
       ],
       "verifiedAt": "2026-12-14T01:22:18.074Z",
+      "direct": false,
+      "notes": ""
+    },
+    {
+      "id": "rel-doctoral-advisor-vp-0018-vp-3005",
+      "type": "doctoral-advisor",
+      "sourceId": "vp-0018",
+      "targetId": "vp-3005",
+      "sources": [
+        "https://scholarworks.uark.edu/etd/5993/",
+        "https://directory.uark.edu/people/khoaluu",
+        "https://orcid.org/0000-0003-1517-1382"
+      ],
+      "evidence": "The University of Arkansas records Anh Pha Nguyen’s December 2025 Computer Science PhD with Khoa Luu as Advisor/Mentor. The author ORCID links the dissertation to Pha Nguyen’s Arkansas publications and Amazon employment. The faculty directory confirms Luu in the same department.",
+      "works": [],
+      "verifiedAt": "2026-12-14T03:00:57.396Z",
+      "direct": false,
+      "notes": ""
+    },
+    {
+      "id": "rel-coauthor-vp-0015-vp-3005",
+      "type": "coauthor",
+      "sourceId": "vp-0015",
+      "targetId": "vp-3005",
+      "sources": [
+        "https://engineering.uark.edu/electrical-engineering-computer-science/electrical-engineering-faculty/uid/thile/name/Ngan+Le/",
+        "https://scholarworks.uark.edu/etd/5993/",
+        "https://orcid.org/0000-0003-1517-1382",
+        "https://par.nsf.gov/servlets/purl/10422778",
+        "https://api.crossref.org/works/10.3390/s24113372",
+        "https://api.crossref.org/works/10.1109/ICIP46576.2022.9897440"
+      ],
+      "evidence": "The 2022 CVPR workshop article lists Pha Nguyen and Ngan Le in the Arkansas CVIU lab and gives Le’s university identifier thile, also on her faculty page. Crossref lists the Arkansas affiliations on the crowd counting and HAtt-Flow papers and matches Nguyen’s dissertation ORCID.",
+      "works": [
+        {
+          "identifier": "doi:10.3390/s24113372",
+          "title": "HAtt-Flow: Hierarchical Attention-Flow Mechanism for Group-Activity Scene Graph Generation in Videos",
+          "date": "2024-05-24",
+          "url": "https://doi.org/10.3390/s24113372"
+        },
+        {
+          "identifier": "doi:10.1109/icip46576.2022.9897440",
+          "title": "Self-Supervised Domain Adaptation in Crowd Counting",
+          "date": "2022-10-16",
+          "url": "https://doi.org/10.1109/icip46576.2022.9897440"
+        },
+        {
+          "identifier": "doi:10.1109/cvprw56347.2022.00289",
+          "title": "Multi-Camera Multiple 3D Object Tracking on the Move for Autonomous Vehicles",
+          "date": "2022-06",
+          "url": "https://doi.org/10.1109/cvprw56347.2022.00289"
+        }
+      ],
+      "verifiedAt": "2026-12-14T03:00:57.396Z",
+      "direct": false,
+      "notes": ""
+    },
+    {
+      "id": "rel-coauthor-vp-0018-vp-3005",
+      "type": "coauthor",
+      "sourceId": "vp-0018",
+      "targetId": "vp-3005",
+      "sources": [
+        "https://directory.uark.edu/people/khoaluu",
+        "https://scholarworks.uark.edu/etd/5993/",
+        "https://orcid.org/0000-0003-1517-1382",
+        "https://par.nsf.gov/servlets/purl/10422778",
+        "https://openaccess.thecvf.com/content/CVPR2024/html/Nguyen_HIG_Hierarchical_Interlacement_Graph_Approach_to_Scene_Graph_Generation_in_CVPR_2024_paper.html",
+        "https://api.crossref.org/works/10.1109/access.2025.3541986",
+        "https://api.crossref.org/works/10.1007/s11263-025-02439-x",
+        "https://api.crossref.org/works/10.3390/s24113372",
+        "https://api.crossref.org/works/10.1109/ICIP46576.2022.9897440",
+        "https://api.crossref.org/works/10.1109/cvpr46437.2021.01357"
+      ],
+      "evidence": "The dissertation links Pha Nguyen’s ORCID and names Khoa Luu. Their Arkansas affiliations and author identifiers match the lab’s CVPR papers and the Crossref author lists. Nguyen’s ORCID also lists DyGLIP. Preprint versions are counted once, and the related 2024 tracking journal extension is omitted.",
+      "works": [
+        {
+          "identifier": "doi:10.1007/s11263-025-02439-x",
+          "title": "Autoregressive Temporal Modeling for Advanced Tracking-by-Diffusion",
+          "date": "2025-05-09",
+          "url": "https://doi.org/10.1007/s11263-025-02439-x"
+        },
+        {
+          "identifier": "doi:10.1109/access.2025.3541986",
+          "title": "SoGAR: Self-Supervised Spatiotemporal Attention-Based Social Group Activity Recognition",
+          "date": "2025",
+          "url": "https://doi.org/10.1109/access.2025.3541986"
+        },
+        {
+          "identifier": "https://openaccess.thecvf.com/content/CVPR2024/html/Nguyen_HIG_Hierarchical_Interlacement_Graph_Approach_to_Scene_Graph_Generation_in_CVPR_2024_paper.html",
+          "title": "HIG: Hierarchical Interlacement Graph Approach to Scene Graph Generation in Video Understanding",
+          "date": "2024-06",
+          "url": "https://openaccess.thecvf.com/content/CVPR2024/html/Nguyen_HIG_Hierarchical_Interlacement_Graph_Approach_to_Scene_Graph_Generation_in_CVPR_2024_paper.html"
+        },
+        {
+          "identifier": "doi:10.3390/s24113372",
+          "title": "HAtt-Flow: Hierarchical Attention-Flow Mechanism for Group-Activity Scene Graph Generation in Videos",
+          "date": "2024-05-24",
+          "url": "https://doi.org/10.3390/s24113372"
+        },
+        {
+          "identifier": "doi:10.1109/icip46576.2022.9897440",
+          "title": "Self-Supervised Domain Adaptation in Crowd Counting",
+          "date": "2022-10-16",
+          "url": "https://doi.org/10.1109/icip46576.2022.9897440"
+        },
+        {
+          "identifier": "doi:10.1109/cvprw56347.2022.00289",
+          "title": "Multi-Camera Multiple 3D Object Tracking on the Move for Autonomous Vehicles",
+          "date": "2022-06",
+          "url": "https://doi.org/10.1109/cvprw56347.2022.00289"
+        },
+        {
+          "identifier": "doi:10.1109/cvpr46437.2021.01357",
+          "title": "DyGLIP: A Dynamic Graph Model with Link Prediction for Accurate Multi-Camera Multiple Object Tracking",
+          "date": "2021-06",
+          "url": "https://doi.org/10.1109/cvpr46437.2021.01357"
+        }
+      ],
+      "verifiedAt": "2026-12-14T03:00:57.396Z",
       "direct": false,
       "notes": ""
     }

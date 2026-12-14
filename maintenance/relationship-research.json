@@ -1,8 +1,8 @@
 {
   "version": 2,
-  "updatedAt": "2026-12-12T14:16:00.000Z",
+  "updatedAt": "2026-12-14T03:01:21.542Z",
   "batches": {
-    "1": {"status":"complete","startedAt":"2026-09-22T14:45:00.000Z","completedAt":"2026-09-22T15:00:00.000Z","notes":"Initial bounded pass. No new public relationship edge met the evidence standard. Existing rel-coauthor-vp-0015-vp-0018 was checked and preserved without duplication."},
+    "1": {"status":"complete","startedAt":"2026-09-22T14:45:00.000Z","completedAt":"2026-09-22T15:00:00.000Z","notes":"Initial bounded pass. No new public relationship edge met the evidence standard. Existing rel-coauthor-vp-0015-vp-0018 was checked and preserved without duplication. 2026-12-14 follow-up on vp-0015 and vp-0018 from the profile review of vp-3005 (still due in the normal rotation). Added Luu → Nguyen doctoral supervision, seven Luu/Nguyen works and three Le/Nguyen works. No shared PI role in NSF or NIH. Recheck the two pending Luu/Nguyen applications for grants before adding them. See https://patents.google.com/patent/US20260148544A1/en and https://patents.google.com/patent/US20240273733A1/en. Excluded the abandoned application https://patents.google.com/patent/US20240273870A1/en."},
     "2": {"status":"complete","startedAt":"2026-09-22T15:05:00.000Z","completedAt":"2026-09-22T15:20:00.000Z","notes":"Bounded pass found a possible Oregon coauthor cluster involving vp-0031 and vp-0033, but the available results did not establish two qualifying shared works with identity-resolved authorship. No new public relationship edge was added."},
     "3": {"status":"complete","startedAt":"2026-09-22T15:25:00.000Z","completedAt":"2026-09-22T15:45:00.000Z","notes":"Bounded pass found no relationship meeting the evidence standard. Search results were namesake-prone or did not establish roster-internal advisor, mentor, or two-work coauthor evidence."},
     "4": {"status":"complete","startedAt":"2026-09-22T16:00:00.000Z","completedAt":"2026-09-22T17:30:00.000Z"},
