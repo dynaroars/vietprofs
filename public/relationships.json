@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-14T05:59:52.456Z",
+  "updatedAt": "2026-12-14T06:34:33.381Z",
   "relationships": [
     {
       "id": "rel-coauthor-vp-0015-vp-0018",
@@ -3884,9 +3884,11 @@
         "https://doi.org/10.1515/jiip-2020-0028",
         "https://doi.org/10.1016/j.cam.2024.115827",
         "https://doi.org/10.1137/19m1299487",
-        "https://doi.org/10.1088/1361-6420/ac50b8"
+        "https://doi.org/10.1088/1361-6420/ac50b8",
+        "https://api.crossref.org/works/10.1088/1361-6420/ae98ad",
+        "https://arxiv.org/pdf/2603.21185"
       ],
-      "evidence": "Thuy T. Le's official CSULB Mathematics and Statistics profile lists publications coauthored with Loc H. Nguyen; Crossref records (2020 affiliation: Department of Mathematics and Statistics, University of North Carolina at Charlotte for both) confirm five retained articles with 2-3 authors in the same inverse-problems area.",
+      "evidence": "Thuy T. Le’s CSULB profile and the publisher records identify five shared inverse-problems articles with Loc H. Nguyen. A sixth paper on a nonlinear coagulation–fragmentation equation names Le at CSU Long Beach and Nguyen at UNC Charlotte. Its journal DOI and preprint refer to one work.",
       "works": [
         {
           "identifier": "doi:10.1007/s10915-022-01846-3",
@@ -3917,9 +3919,15 @@
           "title": "Carleman contraction mapping for a 1D inverse scattering problem with experimental time-dependent data",
           "date": "2022",
           "url": "https://doi.org/10.1088/1361-6420/ac50b8"
+        },
+        {
+          "identifier": "doi:10.1088/1361-6420/ae98ad",
+          "title": "A globally convergent Carleman–Picard method for an inverse initial-value problem for a nonlinear diffusive coagulation–fragmentation equation",
+          "url": "https://doi.org/10.1088/1361-6420/ae98ad",
+          "date": "2026-08-24"
         }
       ],
-      "verifiedAt": "2026-10-15T14:12:41.000Z",
+      "verifiedAt": "2026-12-14T06:34:33.381Z",
       "direct": false,
       "notes": ""
     },
@@ -11027,6 +11035,186 @@
         }
       ],
       "verifiedAt": "2026-12-14T05:59:52.456Z",
+      "direct": false,
+      "notes": ""
+    },
+    {
+      "id": "rel-postdoctoral-mentor-vp-0055-vp-3430",
+      "type": "postdoctoral-mentor",
+      "sourceId": "vp-0055",
+      "targetId": "vp-3430",
+      "sources": [
+        "https://faculty.ung.edu/nvngo/",
+        "https://faculty.ung.edu/nvngo/cv.pdf",
+        "https://sites.math.rutgers.edu/~pht19/vitae.pdf"
+      ],
+      "evidence": "Nham Vo Ngo links his Arizona postdoctoral appointment to Pham Huu Tiep. Ngo’s CV dates it to 2015–16. The Rutgers CV independently lists Nham V. Ngo among Tiep’s postdoctoral advisees and identifies his subsequent University of North Georgia appointment.",
+      "works": [],
+      "verifiedAt": "2026-12-14T06:34:33.381Z",
+      "direct": false,
+      "notes": ""
+    },
+    {
+      "id": "rel-doctoral-advisor-vp-0058-vp-5085",
+      "type": "doctoral-advisor",
+      "sourceId": "vp-0058",
+      "targetId": "vp-5085",
+      "sources": [
+        "https://tunguyenthaison.github.io/",
+        "https://math.artsandsciences.baylor.edu/person/son-tu-phd",
+        "https://people.math.wisc.edu/~hung/student-postdoc.html",
+        "https://people.math.wisc.edu/~hung/cv_hungtran.pdf"
+      ],
+      "evidence": "Son Tu identifies Hung V. Tran as his Wisconsin–Madison PhD advisor. Tran’s student list and CV identify the 2022 graduate by his longer name, the Michigan State position and the current Baylor appointment.",
+      "works": [],
+      "verifiedAt": "2026-12-14T06:34:33.381Z",
+      "direct": false,
+      "notes": ""
+    },
+    {
+      "id": "rel-undergraduate-advisor-vp-0060-vp-5085",
+      "type": "undergraduate-advisor",
+      "sourceId": "vp-0060",
+      "targetId": "vp-5085",
+      "sources": [
+        "https://tnguye13.math.ncsu.edu/Khai-CV.pdf",
+        "https://tnguye13.math.ncsu.edu/Stu-post.html",
+        "https://tunguyenthaison.github.io/cv/CV.pdf",
+        "https://tunguyenthaison.github.io/notes/Thesis_SonTu.pdf"
+      ],
+      "evidence": "Khai T. Nguyen lists Tu Nguyen Thai Son under undergraduate students in 2015. His NC State CV specifies the undergraduate thesis on the minimum time function and the Baylor appointment. Tu’s CV confirms the 2015 mathematics degree and his later dissertation identifies Nguyen as his undergraduate advisor.",
+      "works": [],
+      "verifiedAt": "2026-12-14T06:34:33.381Z",
+      "direct": false,
+      "notes": ""
+    },
+    {
+      "id": "rel-undergraduate-advisor-vp-0085-vp-0101",
+      "type": "undergraduate-advisor",
+      "sourceId": "vp-0085",
+      "targetId": "vp-0101",
+      "sources": [
+        "https://bpb-us-e1.wpmucdn.com/blogs.uoregon.edu/dist/1/20294/files/2023/10/CV_NguyenKayla_2023October.pdf",
+        "https://ccs.ucsb.edu/news/2019/ccs-physics-alumna-delivers-tedxvienna-talk?page=1",
+        "https://www.chem.ucsb.edu/people/thuc-quyen-nguyen"
+      ],
+      "evidence": "Kayla Nguyen’s Oregon CV explicitly identifies Thuc-Quyen Nguyen as supervisor of the UCSB physics honors thesis on organic photovoltaics. UCSB links its physics alumna to the Cornell EMPAD work and documents the chemistry professor’s work on organic electronics at UCSB since 2004.",
+      "works": [],
+      "verifiedAt": "2026-12-14T06:34:33.381Z",
+      "direct": false,
+      "notes": ""
+    },
+    {
+      "id": "rel-masters-advisor-vp-0950-vp-1029",
+      "type": "masters-advisor",
+      "sourceId": "vp-0950",
+      "targetId": "vp-1029",
+      "sources": [
+        "https://sites.google.com/view/lai-hoang/education",
+        "https://researchers.lincoln.ac.nz/cuong.nguyen",
+        "https://drive.google.com/uc?export=download&id=1BMfwFKZnZkY2WnbUgx3CUBoNOD83EiZL"
+      ],
+      "evidence": "Lai Trung Hoang names Cuong Nguyen and Baiding Hu as supervisors of his 2015–17 Master of Commerce and Management at Lincoln University. The education page links directly to the finance professor’s Lincoln profile and lists different supervisors at UWA.",
+      "works": [],
+      "verifiedAt": "2026-12-14T06:34:33.381Z",
+      "direct": false,
+      "notes": ""
+    },
+    {
+      "id": "rel-coauthor-vp-0064-vp-2118",
+      "type": "coauthor",
+      "sourceId": "vp-0064",
+      "targetId": "vp-2118",
+      "sources": [
+        "https://artsci.tamu.edu/mathematics/contact/profiles/minh-binh-tran.html",
+        "https://minhbinhtran.org/publications/",
+        "https://math.charlotte.edu/directory/loc-nguyen/",
+        "https://api.crossref.org/works/10.1088/1361-6420/ae98ad",
+        "https://arxiv.org/pdf/2603.21185",
+        "https://arxiv.org/abs/2606.20875",
+        "https://arxiv.org/pdf/2606.20875"
+      ],
+      "evidence": "Tran’s research list identifies two distinct works on inverse problems with Loc H. Nguyen. The papers connect the same authors to Texas A&M and UNC Charlotte. The Inverse Problems article replaces its preprint in this count. The memory convection–diffusion paper has a separate author list and repository identifier.",
+      "works": [
+        {
+          "identifier": "doi:10.1088/1361-6420/ae98ad",
+          "title": "A globally convergent Carleman–Picard method for an inverse initial-value problem for a nonlinear diffusive coagulation–fragmentation equation",
+          "url": "https://doi.org/10.1088/1361-6420/ae98ad",
+          "date": "2026-08-24"
+        },
+        {
+          "identifier": "arXiv:2606.20875",
+          "title": "Inverse initial data reconstruction for a memory convection-diffusion equation via Legendre spatial reduction and Tikhonov regularization",
+          "url": "https://arxiv.org/abs/2606.20875",
+          "date": "2026-06-18"
+        }
+      ],
+      "verifiedAt": "2026-12-14T06:34:33.381Z",
+      "direct": false,
+      "notes": ""
+    },
+    {
+      "id": "rel-coauthor-vp-0064-vp-5085",
+      "type": "coauthor",
+      "sourceId": "vp-0064",
+      "targetId": "vp-5085",
+      "sources": [
+        "https://artsci.tamu.edu/mathematics/contact/profiles/minh-binh-tran.html",
+        "https://minhbinhtran.org/publications/",
+        "https://tunguyenthaison.github.io/cv/CV.pdf",
+        "https://tunguyenthaison.github.io/research.html",
+        "https://arxiv.org/abs/2606.28029",
+        "https://arxiv.org/pdf/2606.28029",
+        "https://arxiv.org/abs/2603.12167",
+        "https://arxiv.org/pdf/2603.12167"
+      ],
+      "evidence": "The researchers’ publication lists identify two joint preprints on wave control and stochastic optimal control. Both manuscripts give the Texas A&M and Baylor affiliations. Each repository record counts once, using the revised title for the wave paper and the original submission date.",
+      "works": [
+        {
+          "identifier": "arXiv:2606.28029",
+          "title": "Neural-Spectral and Newton-HUM Methods for Reconstructing Controls of Wave Equations",
+          "url": "https://arxiv.org/abs/2606.28029",
+          "date": "2026-06-26"
+        },
+        {
+          "identifier": "arXiv:2603.12167",
+          "title": "Operator Splitting, Policy Iteration, and Machine Learning for Stochastic Optimal Control",
+          "url": "https://arxiv.org/abs/2603.12167",
+          "date": "2026-03-12"
+        }
+      ],
+      "verifiedAt": "2026-12-14T06:34:33.381Z",
+      "direct": false,
+      "notes": ""
+    },
+    {
+      "id": "rel-coauthor-vp-0950-vp-1029",
+      "type": "coauthor",
+      "sourceId": "vp-0950",
+      "targetId": "vp-1029",
+      "sources": [
+        "https://sites.google.com/view/lai-hoang/research/publications",
+        "https://sites.google.com/view/lai-hoang/education",
+        "https://researchers.lincoln.ac.nz/cuong.nguyen",
+        "https://api.crossref.org/works/10.1016/j.ribaf.2019.101166",
+        "https://api.crossref.org/works/10.1111/1759-3441.12185/transform/application/vnd.citationstyles.csl+json"
+      ],
+      "evidence": "Hoang’s publication list links to both DOIs. The 2017 stock market article names Lai Trung Hoang and both Lincoln supervisors. The 2020 paper on internet search intensity lists Cuong Nguyen and Lai Hoang. Hoang’s education record links to the Lincoln finance professor.",
+      "works": [
+        {
+          "identifier": "doi:10.1016/j.ribaf.2019.101166",
+          "title": "Internet search intensity, liquidity and returns in emerging markets",
+          "url": "https://doi.org/10.1016/j.ribaf.2019.101166",
+          "date": "2020-04"
+        },
+        {
+          "identifier": "doi:10.1111/1759-3441.12185",
+          "title": "Ownership Structure and Firm Performance Improvement: Does it Matter in the Vietnamese Stock Market?",
+          "url": "https://doi.org/10.1111/1759-3441.12185",
+          "date": "2017-08-23"
+        }
+      ],
+      "verifiedAt": "2026-12-14T06:34:33.381Z",
       "direct": false,
       "notes": ""
     }
