@@ -441,6 +441,40 @@ institution and no `phdAdvisors`, CS and STEM first, skipping ids checked recent
    and the doctoral role yourself. Other results are logged as held or not found. PDF sources
    need `pdftotext` (install `poppler-utils` if it is missing). Don't edit `phdAdvisors` by hand
    to get around a hold.
+   For Carnegie Mellon's KiltHub and Monash University's Bridges, use the single public
+   [Figshare item](https://docs.figshare.com/old_docs/api/articles/) at
+   `https://api.figshare.com/v2/articles/<number>`. Check the institutional landing page,
+   author, thesis subject, degree, and year against the person's own CV or university bio.
+   Search by author and repeat with alternate name orders. A search result alone cannot
+   establish identity. For KiltHub copy the entire `Advisor(s)` field including its label
+   and line breaks between names. For Monash copy the principal supervisor and every
+   populated numbered field in order, including the labels, e.g.
+   `Principal supervisor Ann Jones Additional supervisor 1 Minh Le`.
+   Check `Course` and `Year of Award` separately from publication dates. Resolve year
+   discrepancies before applying. A [file-only embargo](https://info.figshare.com/user-guide/how-figshare-aligns-with-the-fair-principles/)
+   can leave the catalog public. Use only the published metadata in that case. A combined
+   advisor or committee chair label is ambiguous. Look for an explicit doctoral role in
+   another source.
+   For UC [eScholarship](https://help.escholarship.org/support/solutions/articles/9000147730-escholarship-api/),
+   use the public `https://escholarship.org/uc/item/<id>` permalink as `source`. The checker
+   reads the matching item through the public API. Verify the author's identity, doctoral
+   program, thesis title and campus. A UC electronic thesis (ETD) can be a master's thesis.
+   Check the abstract for a statement that this work is a dissertation. If it offers no
+   such statement, supply `degreeSource`, an HTTPS link to a CV, title page or university
+   record identifying the author and exact doctoral dissertation title.
+   If the title has changed or is absent, also supply `degreeQuote` with a complete
+   PhD entry on that second page. Match the author, degree, campus, year and
+   catalog subject, for example `2022 University of California, San Diego PhD in Political Science`.
+   A biography can instead describe the graduate thesis at that campus, name
+   the same sole supervisor and give the year of receiving the PhD. Confirm the
+   research topic separately. A lab affiliation or committee role alone gives
+   no evidence of supervision. Reject ambiguous identities, competing degrees,
+   planned completion dates and conflicting supervisor lists.
+   For `quote` use all
+   the role and name pairs in catalog order, for example `ADVISOR Lee, Jane ADVISOR Park, Ann`.
+   Supply `Jane Lee` and `Ann Park` as the display names. Keep initials and accents. The checker
+   verifies the author, campus, year, doctoral evidence and complete list. Space consecutive
+   runs to respect the [two requests per minute limit](https://help.escholarship.org/support/solutions/articles/9000223035-about-escholarship-apis).
    For a DSpace record, open the single archived item at
    `https://<university-repository>/server/api/core/items/<uuid>`. Check the author, topic,
    doctoral program, degree and year. A search response may mix several authors and degrees.
@@ -448,12 +482,43 @@ institution and no `phdAdvisors`, CS and STEM first, skipping ids checked recent
    advisor in order, for example `dc.contributor.advisor Lee, Jane dc.contributor.advisor Park, Ann`.
    Use the actual supervisor key if different. Enter advisors in display order (`Jane Lee`,
    `Ann Park`). The checker verifies the repository against the doctoral institution and
-   requires a complete list. Compare the title page or CV for additional supervisors or
+   requires a complete list. Toronto sometimes lists a supplementary video after the thesis
+   in `dc.type`. Check the written dissertation and the explicit doctoral degree on the
+   same item. For graduation dates, distinguish the university's convocation record from
+   the upload date. If the catalog and signed dissertation differ on who supervised the
+   doctorate, check the graduate program's register and faculty CVs. Leave unresolved
+   conflicts for review even when a source passes the automated check.
+   Cambridge's [Apollo](https://www.repository.cam.ac.uk/) lists ordered `cam.supervisor`
+   fields at `https://api.repository.cam.ac.uk/server/api/core/items/<uuid>`.
+   Check the qualification and awarding university. A `cam.supervisor.orcid`
+   identifier can repeat one of these names. Do not count it twice. Submission,
+   accession and publication have separate dates. Use an explicit award record
+   or faculty bio for `phdYear`.
+   Minnesota puts the degree and advisor list in `dc.description`.
+   For those records copy the full `Advisor:` or `Advisors:` clause up to its final period.
+   Preserve any `Dr.` in the quote and omit it from the display name.
+   Include the Minnesota repository PDF URL in `titlePage` when available. Two advisors
+   require a matching cover. The checker compares the dissertation title, author,
+   degree year and ordered names on page one. If a cover explicitly credits additional
+   co-advisors, use the PDF as the primary source and quote the entire role line.
+   Compare the title page or CV for additional supervisors or
    mislabeled committee members. For Iowa State records with multiple names the title page
    distinguishes the major professors. When the repository or degree format is unsupported, use a
    dissertation or another source with explicit doctoral roles. For separate CV references,
    `quote` can be an array of adjacent passages in order, each giving the full name and
    doctoral role. Omit intervening contact details.
+   A committee chair alone does not establish an advisor relationship. Georgia Tech
+   [identifies its thesis advisor as chair](https://grad.gatech.edu/sites/default/files/documents/GT_ThesisSessionSpring2026.pdf).
+   For an explicit Georgia Tech doctoral CV entry, quote from the PhD designation through the
+   full university name, the complete `Dissertation Chairs:` field and the following
+   `Committee:` label. Keep committee members out of the advisor list.
+   The [University of Minnesota register](https://apps.grad.umn.edu/programs/doctoral_register.aspx)
+   gives conferral dates by program. For a program page ending in `doctoral_register.aspx?p=...`,
+   quote the entire row from the graduate's name to the thesis title, in order, with a space
+   between nonempty cells and between advisors. Use the program page as the source and list
+   every advisor in display order. Check the title against the graduate's research and compare
+   the dissertation cover for additional supervisors. A mismatched name or award year needs a
+   second source. Use the dissertation itself if the register is incomplete.
    For a French thesis, check the author, topic and school in the [national catalog](https://theses.fr/).
    Its [open dataset](https://www.data.gouv.fr/fr/datasets/theses-soutenues-en-france-depuis-1985/)
    can help locate a thesis number (NNT). Use `https://theses.fr/<NNT>.rdf` as a single-record

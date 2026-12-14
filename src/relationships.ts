@@ -199,14 +199,16 @@ export function validateRelationshipDatabase(
     if (edgeKeys.has(edgeKey)) errors.push(`${label} duplicates an existing edge`);
     edgeKeys.add(edgeKey);
 
-    if (
-      !Array.isArray(relationship.sources) ||
-      relationship.sources.length === 0 ||
-      relationship.sources.some((source) => !isHttpsUrl(source))
-    ) {
+    const sources = relationship.sources;
+    if (!Array.isArray(sources) || sources.length === 0) {
       errors.push(`${label} sources must contain at least one HTTPS URL`);
-    } else if (new Set(relationship.sources).size !== relationship.sources.length) {
-      errors.push(`${label} sources must not contain duplicates`);
+    } else {
+      for (const [position, source] of sources.entries()) {
+        if (!isHttpsUrl(source))
+          errors.push(`${label} source ${position + 1} must be an HTTPS URL`);
+      }
+      if (new Set(sources).size !== sources.length)
+        errors.push(`${label} sources must not contain duplicates`);
     }
     if (typeof relationship.evidence !== 'string' || !relationship.evidence.trim())
       errors.push(`${label} must include evidence`);
