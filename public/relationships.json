@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-14T04:32:36.087Z",
+  "updatedAt": "2026-12-14T05:08:08.134Z",
   "relationships": [
     {
       "id": "rel-coauthor-vp-0015-vp-0018",
@@ -9964,6 +9964,36 @@
         }
       ],
       "verifiedAt": "2026-12-14T04:32:36.087Z",
+      "direct": false,
+      "notes": ""
+    },
+    {
+      "id": "rel-coauthor-vp-3113-vp-3114",
+      "type": "coauthor",
+      "sourceId": "vp-3113",
+      "targetId": "vp-3114",
+      "sources": [
+        "https://www.adkdd.org/papers/mitigating-position-bias-in-click-predictor-models%3A-a-novel-downsampling-approach-for-enhanced-accuracy-and-efficiency/2025",
+        "https://genai-ecommerce.github.io/GenAIECommerce2025",
+        "https://genai-ecommerce.github.io/assets/papers/GenAIECommerce2025/recsys2025-workshops_paper_216.pdf",
+        "https://gligorijevic.science/wp-content/uploads/2025/06/nguyenAdkdd2025.pdf"
+      ],
+      "evidence": "The AdKDD and GenAI for E-Commerce workshops list Phuong Ha Nguyen and Hung Nguyen on distinct 2025 papers about click prediction and search recommendations. The bylines give eBay in San Jose and the same two author addresses on both works. These match the research and affiliations recorded for the two eBay researchers.",
+      "works": [
+        {
+          "identifier": "https://www.adkdd.org/papers/mitigating-position-bias-in-click-predictor-models%3A-a-novel-downsampling-approach-for-enhanced-accuracy-and-efficiency/2025",
+          "title": "Mitigating Position Bias in Click Predictor Models: A Novel Downsampling Approach for Enhanced Accuracy and Efficiency",
+          "date": "2025-08",
+          "url": "https://www.adkdd.org/papers/mitigating-position-bias-in-click-predictor-models%3A-a-novel-downsampling-approach-for-enhanced-accuracy-and-efficiency/2025"
+        },
+        {
+          "identifier": "https://genai-ecommerce.github.io/assets/papers/GenAIECommerce2025/recsys2025-workshops_paper_216.pdf",
+          "title": "Enhancing Related Searches Recommendation System by Leveraging LLM Approaches",
+          "date": "2025-09-22",
+          "url": "https://genai-ecommerce.github.io/assets/papers/GenAIECommerce2025/recsys2025-workshops_paper_216.pdf"
+        }
+      ],
+      "verifiedAt": "2026-12-14T05:08:08.134Z",
       "direct": false,
       "notes": ""
     }
