@@ -3,6 +3,7 @@
 //   node scripts/advisor-fill.ts --next=40            # print the next queue slice as JSON
 //   node scripts/advisor-fill.ts --apply=results.json [--dry]
 //   node scripts/advisor-fill.ts --apply=complete-lists.json --complete [--dry]
+//   node scripts/advisor-fill.ts --apply=better-sources.json --refresh-source [--dry]
 //
 // The queue is entries with a PhD institution and no phdAdvisors, CS and STEM first (they usually
 // have a website or CV), skipping ids checked recently in maintenance/advisor-fill.json.
@@ -19,11 +20,14 @@ import { readFile, writeFile } from 'node:fs/promises';
 import { parseArgs } from 'node:util';
 import { type RosterEntry, fieldOf } from '../src/data.ts';
 import {
+  advisorPageText,
   checkAdvisorPassage,
   checkThesesFrRecord,
   completeAdvisorList,
 } from './lib/advisor-evidence.ts';
-import { stripHtml } from './lib/utils.ts';
+import { checkDSpaceRecord } from './lib/dspace-advisors.ts';
+import { checkFigshareRecord } from './lib/figshare-advisors.ts';
+import { checkMinnesotaRegister } from './lib/minnesota-register.ts';
 
 const LOG = 'maintenance/advisor-fill.json';
 const RETRY_DAYS = { held: 60, 'not-found': 365, applied: Number.POSITIVE_INFINITY };
@@ -52,6 +56,7 @@ interface LogRecord {
   outcome: Outcome;
   advisors?: string[];
   source?: string;
+  titlePage?: string;
   note?: string;
 }
 interface Result {
@@ -60,6 +65,7 @@ interface Result {
   found?: boolean;
   advisors?: string[];
   source?: string;
+  titlePage?: string;
   quote?: string | string[];
   note?: string;
 }
@@ -69,6 +75,7 @@ const { values: cli } = parseArgs({
     next: { type: 'string' },
     apply: { type: 'string' },
     complete: { type: 'boolean', default: false },
+    'refresh-source': { type: 'boolean', default: false },
     dry: { type: 'boolean', default: false },
   },
 });
@@ -90,7 +97,8 @@ async function checkSource(
   url: string,
   quote: string | string[],
   advisors: string[],
-  graduate: string,
+  entry: RosterEntry,
+  titlePage?: string,
 ) {
   const res = await fetch(url, {
     // Identify the checker to university repositories, including Figshare PDF downloads.
@@ -103,13 +111,80 @@ async function checkSource(
     throw new Error(`HTTP ${res.status}`);
   }
   const buf = Buffer.from(await res.arrayBuffer());
+  if ([url, res.url].some((u) => u && new URL(u).hostname === 'apps.grad.umn.edu')) {
+    if (Array.isArray(quote)) return 'a doctoral register requires a complete row';
+    return checkMinnesotaRegister({
+      url,
+      responseUrl: res.url,
+      html: buf.toString('utf8'),
+      graduate: entry.name,
+      institution: entry.phdInstitution,
+      year: entry.phdYear,
+      quote,
+      advisors,
+    });
+  }
   if (/^https:\/\/(?:www\.)?theses\.fr\/.*\.rdf/i.test(url)) {
     if (Array.isArray(quote)) return 'a thesis record requires the complete catalog passage';
     return checkThesesFrRecord({
       url,
       responseUrl: res.url,
       xml: buf.toString('utf8'),
-      graduate,
+      graduate: entry.name,
+      quote,
+      advisors,
+    });
+  }
+  // Never treat search results or an unrelated part of a metadata export as prose.
+  if ([url, res.url].some((u) => u && new URL(u).hostname === 'api.figshare.com')) {
+    if (Array.isArray(quote)) return 'a thesis record requires the complete catalog passage';
+    return checkFigshareRecord({
+      url,
+      responseUrl: res.url,
+      json: JSON.parse(buf.toString('utf8')),
+      graduate: entry.name,
+      institution: entry.phdInstitution,
+      year: entry.phdYear,
+      quote,
+      advisors,
+    });
+  }
+  const isCatalog = (u: string) =>
+    /^\/server\/api\/(?:core\/items|discover)\//.test(new URL(u).pathname);
+  if (
+    isCatalog(url) ||
+    (res.url && isCatalog(res.url)) ||
+    /json/i.test(res.headers.get('content-type') ?? '')
+  ) {
+    if (Array.isArray(quote)) return 'a thesis record requires the complete catalog passage';
+    let cover: string | undefined;
+    if (titlePage !== undefined) {
+      if (
+        !url.startsWith('https://conservancy.umn.edu/server/api/core/items/') ||
+        !/^https:\/\/conservancy\.umn\.edu\/server\/api\/core\/bitstreams\/[\da-f]{8}-(?:[\da-f]{4}-){3}[\da-f]{12}\/content$/.test(
+          titlePage,
+        )
+      )
+        return 'expected a Minnesota repository PDF';
+      const pdf = await fetch(titlePage, {
+        redirect: 'error',
+        signal: AbortSignal.timeout(40_000),
+      });
+      if (!pdf.ok) {
+        await pdf.body?.cancel();
+        return 'Minnesota title page unavailable';
+      }
+      const input = Buffer.from(await pdf.arrayBuffer());
+      if (input.subarray(0, 4).toString() !== '%PDF') return 'expected a PDF title page';
+      cover = execFileSync('pdftotext', ['-f', '1', '-l', '1', '-', '-'], { input }).toString();
+    }
+    return checkDSpaceRecord({
+      url,
+      responseUrl: res.url,
+      json: JSON.parse(buf.toString('utf8')),
+      graduate: entry.name,
+      institution: entry.phdInstitution,
+      cover,
       quote,
       advisors,
     });
@@ -119,25 +194,22 @@ async function checkSource(
       input: buf,
       maxBuffer: 64 << 20,
     }).toString();
-    return checkAdvisorPassage(page, quote, advisors);
+    return checkAdvisorPassage(page, quote, advisors, entry.phdInstitution);
   }
-  const html = buf
-    .toString('utf8')
-    .replace(/<!--[\s\S]*?-->|<(head|template|noscript)\b[^>]*>[\s\S]*?<\/\1\s*>/gi, ' ');
-  const page = stripHtml(html).replace(/&#(x[\da-f]+|\d+);/gi, (_, digits: string) => {
-    const code = digits.toLowerCase().startsWith('x')
-      ? Number.parseInt(digits.slice(1), 16)
-      : Number(digits);
-    return code <= 0x10ffff ? String.fromCodePoint(code) : ' ';
-  });
-  return checkAdvisorPassage(page, quote, advisors);
+  const page = advisorPageText(buf.toString('utf8'));
+  return checkAdvisorPassage(page, quote, advisors, entry.phdInstitution);
 }
 
-async function check(r: Result, graduate: string): Promise<string | null> {
+async function check(r: Result, entry: RosterEntry): Promise<string | null> {
   if (!r.quote || (typeof r.quote === 'string' && !r.quote.trim())) return 'no quote';
   if (!r.source) return 'no source';
+  if (
+    r.titlePage !== undefined &&
+    !r.source.startsWith('https://conservancy.umn.edu/server/api/core/items/')
+  )
+    return 'title page requires a Minnesota catalog item';
   try {
-    return await checkSource(r.source, r.quote, r.advisors ?? [], graduate);
+    return await checkSource(r.source, r.quote, r.advisors ?? [], entry, r.titlePage);
   } catch (e) {
     return `source not readable (${(e as Error).message})`;
   }
@@ -168,6 +240,8 @@ if (next) {
   console.log(JSON.stringify(queue, null, 1));
 } else if (applyPath) {
   const dry = cli.dry;
+  const refresh = cli['refresh-source'];
+  if (refresh && cli.complete) throw new Error('Choose either --complete or --refresh-source');
   const results: Result[] = JSON.parse(await readFile(applyPath, 'utf8'));
   const byId = new Map(roster.map((e) => [e.id, e]));
   // Check the whole file before a fetch or a write. A stale ID/name pair can
@@ -180,6 +254,17 @@ if (next) {
     const entry = byId.get(r.id);
     if (entry && r.name !== undefined && r.name !== entry.name) {
       throw new Error(`Roster name mismatch for ${r.id}: expected ${entry.name}`);
+    }
+    if (
+      refresh &&
+      (!entry?.phdAdvisors?.length ||
+        !r.found ||
+        r.name !== entry.name ||
+        JSON.stringify(r.advisors) !== JSON.stringify(entry.phdAdvisors))
+    ) {
+      throw new Error(
+        `Source refresh requires the same graduate and exact current advisor list for ${r.id}`,
+      );
     }
     const hasNames = r.advisors?.some((name) => name.trim()) ?? false;
     if (typeof r.found !== 'boolean' || r.found !== hasNames) {
@@ -194,12 +279,12 @@ if (next) {
       continue;
     }
     const current = entry.phdAdvisors ?? [];
-    if (current.length && !cli.complete) {
+    if (current.length && !cli.complete && !refresh) {
       console.log(`= ${r.id} ${entry.name} already has ${current.join(', ')}`);
       continue;
     }
     const proposed = (r.advisors ?? []).map((a) => a.trim()).filter(Boolean);
-    const advisors = current.length ? completeAdvisorList(current, proposed) : proposed;
+    const advisors = current.length && !refresh ? completeAdvisorList(current, proposed) : proposed;
     if (!advisors || (current.length && !r.found)) {
       console.log(`= ${r.id} ${entry.name} no unambiguous completion, skipped`);
       continue;
@@ -208,11 +293,17 @@ if (next) {
     if (!r.found || !advisors.length) {
       rec = { checkedAt: today, outcome: 'not-found', note: r.note };
     } else {
-      const why = await check({ ...r, advisors: proposed }, entry.name);
+      const why = await check({ ...r, advisors: proposed }, entry);
       rec = why
         ? { checkedAt: today, outcome: 'held', advisors, source: r.source, note: why }
-        : { checkedAt: today, outcome: 'applied', advisors, source: r.source };
-      if (!why) entry.phdAdvisors = advisors;
+        : {
+            checkedAt: today,
+            outcome: 'applied',
+            advisors,
+            source: r.source,
+            titlePage: r.titlePage,
+          };
+      if (!why && !refresh) entry.phdAdvisors = advisors;
     }
     counts[rec.outcome]++;
     const mark = { applied: '+', held: '?', 'not-found': '-' }[rec.outcome];
@@ -224,13 +315,15 @@ if (next) {
   }
   console.log(`applied ${counts.applied}, held ${counts.held}, not found ${counts['not-found']}`);
   if (!dry) {
-    await writeFile('public/data.json', `${JSON.stringify(roster, null, 2)}\n`);
+    if (!refresh) await writeFile('public/data.json', `${JSON.stringify(roster, null, 2)}\n`);
     const sorted = Object.fromEntries(
       Object.entries(log.people).sort(([a], [b]) => a.localeCompare(b)),
     );
     await writeFile(LOG, `${JSON.stringify({ people: sorted }, null, 2)}\n`);
   }
 } else {
-  console.error('usage: advisor-fill.ts --next=N | --apply=results.json [--dry]');
+  console.error(
+    'usage: advisor-fill.ts --next=N | --apply=results.json [--dry] [--complete | --refresh-source]',
+  );
   process.exit(1);
 }

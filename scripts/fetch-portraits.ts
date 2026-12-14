@@ -6,6 +6,7 @@ import { promisify } from 'node:util';
 import { stripDiacritics } from '../src/utils.ts';
 import {
   formatPortraitQueue,
+  mergePortraitQueue,
   PORTRAIT_QUEUE_FILE,
   type PortraitQueueItem as QueueItem,
 } from './maintenance-logs.ts';
@@ -538,14 +539,16 @@ async function isPortraitLike(output: string): Promise<boolean> {
 async function loadLedger(): Promise<ProvenanceLedger> {
   try {
     return JSON.parse(await readFile(provenancePath, 'utf8')) as ProvenanceLedger;
-  } catch {
+  } catch (error) {
+    if ((error as NodeJS.ErrnoException).code !== 'ENOENT') throw error;
     return { version: 1, entries: {} };
   }
 }
 async function loadQueue(people: Person[]): Promise<QueueItem[]> {
   try {
     return JSON.parse(await readFile(queuePath, 'utf8')) as QueueItem[];
-  } catch {
+  } catch (error) {
+    if ((error as NodeJS.ErrnoException).code !== 'ENOENT') throw error;
     return people
       .filter((person) => !person.portrait)
       .map((person, index) => ({
@@ -561,7 +564,7 @@ async function loadQueue(people: Person[]): Promise<QueueItem[]> {
 // reviewer rejected and marked not_found), so --next doesn't fetch the same image again.
 function syncQueue(queue: QueueItem[], people: Person[], ledger: ProvenanceLedger): QueueItem[] {
   const byId = new Map(people.map((person) => [person.id, person]));
-  const synced = queue.filter((item) => byId.has(item.id));
+  const synced = queue.filter((item) => byId.has(item.id)).map((item) => ({ ...item }));
   for (const item of synced) {
     const person = byId.get(item.id) as Person;
     if (person.portrait && item.status !== 'fetched') {
@@ -575,7 +578,16 @@ function syncQueue(queue: QueueItem[], people: Person[], ledger: ProvenanceLedge
   const added = people
     .filter((person) => !person.portrait && !queued.has(person.id))
     .sort((a, b) => b.id.localeCompare(a.id));
-  const nextBatch = Math.max(0, ...synced.map((item) => item.batch)) + 1;
+  // One missing batch used to turn the next batch into NaN, written as null.
+  // Preserve valid assignments and recover older rows before adding new ones.
+  const valid = (item: QueueItem) => Number.isSafeInteger(item.batch) && item.batch > 0;
+  const firstFree = Math.max(0, ...synced.filter(valid).map((item) => item.batch)) + 1;
+  const unassigned = synced.filter((item) => !valid(item));
+  unassigned.sort((a, b) => a.id.localeCompare(b.id));
+  unassigned.forEach((item, index) => {
+    item.batch = firstFree + Math.floor(index / 10);
+  });
+  const nextBatch = firstFree + Math.ceil(unassigned.length / 10);
   added.forEach((person, index) =>
     synced.push({
       id: person.id,
@@ -614,9 +626,11 @@ async function writeRosters() {
   await writeFile(dataPath, `${JSON.stringify(people, null, 2)}\n`);
 }
 const ledger = await loadLedger();
-const queue = syncQueue(await loadQueue(people), people, ledger);
-async function writeQueue() {
-  await writeFile(queuePath, formatPortraitQueue(queue));
+const originalQueue = await loadQueue(people);
+const queue = syncQueue(originalQueue, people, ledger);
+async function writeQueue(selected?: ReadonlySet<string>) {
+  const rows = selected ? mergePortraitQueue(originalQueue, queue, selected) : queue;
+  await writeFile(queuePath, formatPortraitQueue(rows));
 }
 if (args.has('--status')) {
   if (args.has('--sync')) await writeQueue();
@@ -651,6 +665,7 @@ if (storeArgument) {
       `face check unavailable: run 'python3 -m pip install opencv-python-headless numpy && python3 -m pip install --force-reinstall --ignore-installed pillow' (or set PORTRAIT_PYTHON)`,
     );
   const results: Array<Record<string, unknown>> = [];
+  const stored = new Set<string>();
   for (const id of storeArgument
     .slice('--store='.length)
     .split(',')
@@ -701,16 +716,19 @@ if (storeArgument) {
       ...entry,
       outcome: 'found',
       retrievedAt: new Date().toISOString(),
-      note: 'MEDIUM candidate stored after visual review',
+      note: 'Candidate stored after visual review',
     };
     const item = queue.find((queued) => queued.id === id);
     if (item) item.status = 'fetched';
+    stored.add(id);
     results.push({ id, result: 'stored', portrait });
   }
   await renderBrowser?.close().catch(() => undefined);
-  await writeFile(provenancePath, `${JSON.stringify(ledger, null, 2)}\n`);
-  await writeRosters();
-  await writeQueue();
+  if (stored.size) {
+    await writeFile(provenancePath, `${JSON.stringify(ledger, null, 2)}\n`);
+    await writeRosters();
+    await writeQueue(stored);
+  }
   console.log(JSON.stringify({ mode: 'store', results }, null, 2));
   process.exit(0);
 }
@@ -987,7 +1005,7 @@ if (renderedPages) console.error(`rendered ${renderedPages} page(s) in headless 
 await writeFile(provenancePath, `${JSON.stringify(ledger, null, 2)}\n`);
 if (applying) {
   await writeRosters();
-  await writeQueue();
+  await writeQueue(explicitIds || refusedIds ? new Set(selected.map(({ id }) => id)) : undefined);
 }
 console.log(
   JSON.stringify(
