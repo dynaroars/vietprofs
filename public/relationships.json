@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-14T14:13:43.233Z",
+  "updatedAt": "2026-12-14T15:44:13.532Z",
   "relationships": [
     {
       "id": "rel-coauthor-vp-0015-vp-0018",
@@ -15118,6 +15118,330 @@
         }
       ],
       "verifiedAt": "2026-12-14T14:13:43.233Z",
+      "direct": false,
+      "notes": ""
+    },
+    {
+      "id": "rel-doctoral-advisor-vp-0135-vp-2134",
+      "type": "doctoral-advisor",
+      "sourceId": "vp-0135",
+      "targetId": "vp-2134",
+      "sources": [
+        "https://www.uml.edu/msb/faculty/phan-hieu.aspx",
+        "https://sites.google.com/site/hieuphanfinance/",
+        "https://sites.google.com/site/hieuphanfinance/cv",
+        "https://www.uml.edu/msb/programs/doctoral-program/recent-doctoral-students/nguyen-nam.aspx",
+        "https://webapps.utrgv.edu/aa/dm/#/user/namhoang.nguyen",
+        "https://scholarworks.utrgv.edu/fin_fac/1/"
+      ],
+      "evidence": "Hieu V. Phan lists Nam H. Nguyen under Dissertation Chair with his University of Texas Rio Grande Valley placement. Lowell confirms the 2017 finance PhD. Nguyen’s UTRGV CV names Lowell and the same degree year.",
+      "works": [],
+      "verifiedAt": "2026-12-14T15:44:13.532Z",
+      "direct": false,
+      "notes": ""
+    },
+    {
+      "id": "rel-coauthor-vp-0135-vp-2134",
+      "type": "coauthor",
+      "sourceId": "vp-0135",
+      "targetId": "vp-2134",
+      "sources": [
+        "https://www.uml.edu/msb/faculty/phan-hieu.aspx",
+        "https://sites.google.com/site/hieuphanfinance/",
+        "https://sites.google.com/site/hieuphanfinance/cv",
+        "https://www.uml.edu/msb/programs/doctoral-program/recent-doctoral-students/nguyen-nam.aspx",
+        "https://webapps.utrgv.edu/aa/dm/#/user/namhoang.nguyen",
+        "https://scholarworks.utrgv.edu/fin_fac/1/",
+        "https://sites.google.com/site/hieuphanfinance/research",
+        "https://api.crossref.org/works/10.1017/s002210902200031x",
+        "https://api.crossref.org/works/10.1016/j.jcorpfin.2022.102320",
+        "https://api.crossref.org/works/10.1016/j.irfa.2022.102450",
+        "https://api.crossref.org/works/10.1007/s10551-022-05136-8",
+        "https://api.crossref.org/works/10.1016/j.jcorpfin.2020.101765",
+        "https://api.crossref.org/works/10.1016/j.irfa.2020.101548",
+        "https://api.crossref.org/works/10.1016/j.jcorpfin.2020.101601",
+        "https://api.crossref.org/works/10.1016/j.jbusres.2018.10.001",
+        "https://api.crossref.org/works/10.1017/s0022109017000175"
+      ],
+      "evidence": "All nine titles appear in Phan’s research list and Nguyen’s UTRGV CV. Crossref credits Hieu V. Phan and Nam H. Nguyen on each. UTRGV’s repository links the debt contracting paper to Nguyen. The mergers paper with two Phans lists Hieu V. and Hung V. separately.",
+      "works": [
+        {
+          "identifier": "doi:10.1016/j.jcorpfin.2022.102320",
+          "title": "CEO tournament incentives and corporate debt contracting",
+          "date": "2023-02",
+          "url": "https://doi.org/10.1016/j.jcorpfin.2022.102320"
+        },
+        {
+          "identifier": "doi:10.1016/j.irfa.2022.102450",
+          "title": "CEO personality traits and debt contracting: Evidence from pilot CEOs",
+          "date": "2023-01",
+          "url": "https://doi.org/10.1016/j.irfa.2022.102450"
+        },
+        {
+          "identifier": "doi:10.1007/s10551-022-05136-8",
+          "title": "Political Corruption and Corporate Risk-Taking",
+          "date": "2022-05-14",
+          "url": "https://doi.org/10.1007/s10551-022-05136-8"
+        },
+        {
+          "identifier": "doi:10.1017/s002210902200031x",
+          "title": "Shareholder Litigation and Corporate Social Responsibility",
+          "date": "2022-04-08",
+          "url": "https://doi.org/10.1017/s002210902200031x"
+        },
+        {
+          "identifier": "doi:10.1016/j.jcorpfin.2020.101765",
+          "title": "Political corruption and mergers and acquisitions",
+          "date": "2020-12",
+          "url": "https://doi.org/10.1016/j.jcorpfin.2020.101765"
+        },
+        {
+          "identifier": "doi:10.1016/j.irfa.2020.101548",
+          "title": "Tournament-based incentives and mergers and acquisitions",
+          "date": "2020-10",
+          "url": "https://doi.org/10.1016/j.irfa.2020.101548"
+        },
+        {
+          "identifier": "doi:10.1016/j.jcorpfin.2020.101601",
+          "title": "Shareholder litigation rights and capital structure decisions",
+          "date": "2020-06",
+          "url": "https://doi.org/10.1016/j.jcorpfin.2020.101601"
+        },
+        {
+          "identifier": "doi:10.1016/j.jbusres.2018.10.001",
+          "title": "Policy uncertainty and firm cash holdings",
+          "date": "2019-02",
+          "url": "https://doi.org/10.1016/j.jbusres.2018.10.001"
+        },
+        {
+          "identifier": "doi:10.1017/s0022109017000175",
+          "title": "Policy Uncertainty and Mergers and Acquisitions",
+          "date": "2017-04",
+          "url": "https://doi.org/10.1017/s0022109017000175"
+        }
+      ],
+      "verifiedAt": "2026-12-14T15:44:13.532Z",
+      "direct": false,
+      "notes": ""
+    },
+    {
+      "id": "rel-coauthor-vp-0135-vp-4059",
+      "type": "coauthor",
+      "sourceId": "vp-0135",
+      "targetId": "vp-4059",
+      "sources": [
+        "https://www.uml.edu/msb/faculty/phan-hieu.aspx",
+        "https://sites.google.com/site/hieuphanfinance/research",
+        "https://www.pvamu.edu/business/about-us/faculty-and-staff/",
+        "https://www.pvamu.edu/research/post/new-research-on-economic-policy-sheds-light-on-how-companies-can-adapt-during-uncertain-times/",
+        "https://ideas.repec.org/a/kap/jbuset/v184y2023i1d10.1007_s10551-022-05136-8.html",
+        "https://api.crossref.org/works/10.1016/j.jcorpfin.2020.101671",
+        "https://api.crossref.org/works/10.1007/s10551-022-05136-8"
+      ],
+      "evidence": "Prairie View identifies Hinh D. Khieu and Hieu V. Phan of UMass Lowell on the trade credit article. The Journal of Business Ethics record places Hinh Khieu at Prairie View and Phan at Lowell on the separate risk-taking paper. Both appear on Phan’s publication list.",
+      "works": [
+        {
+          "identifier": "doi:10.1007/s10551-022-05136-8",
+          "title": "Political Corruption and Corporate Risk-Taking",
+          "date": "2022-05-14",
+          "url": "https://doi.org/10.1007/s10551-022-05136-8"
+        },
+        {
+          "identifier": "doi:10.1016/j.jcorpfin.2020.101671",
+          "title": "The influence of economic policy uncertainty on corporate trade credit and firm value",
+          "date": "2020-10",
+          "url": "https://doi.org/10.1016/j.jcorpfin.2020.101671"
+        }
+      ],
+      "verifiedAt": "2026-12-14T15:44:13.532Z",
+      "direct": false,
+      "notes": ""
+    },
+    {
+      "id": "rel-coauthor-vp-0138-vp-0140",
+      "type": "coauthor",
+      "sourceId": "vp-0138",
+      "targetId": "vp-0140",
+      "sources": [
+        "https://cob.mnsu.edu/about/faculty-and-staff/accounting-and-finance-staff/nguyen-nguyen/",
+        "https://www.unco.edu/employee-directory/thanh-dat-le/",
+        "https://cba.lmu.edu/faculty/newfaculty/",
+        "https://scholar.google.com/citations?user=G94Pd-UAAAAJ",
+        "https://scholar.google.com/citations?user=8e-nC_QAAAAJ",
+        "https://api.crossref.org/works/10.1111/acfi.70262",
+        "https://api.crossref.org/works/10.24135/afl.v15i1.1146"
+      ],
+      "evidence": "The political corruption article lists Nguyen Nguyen at Minnesota State Mankato and Julie Ngo at Loyola Marymount. Their ORCIDs match the published bank loan article. Ngo lists both on her institutional-email Scholar profile.",
+      "works": [
+        {
+          "identifier": "doi:10.24135/afl.v15i1.1146",
+          "title": "High Times, Lower Spreads: Marijuana Legalization and the Cost of Bank Loans",
+          "date": "2026-12-01",
+          "url": "https://doi.org/10.24135/afl.v15i1.1146"
+        },
+        {
+          "identifier": "doi:10.1111/acfi.70262",
+          "title": "Political Corruption and Financial Statement Disaggregation Decisions: The Role of Corporate Culture",
+          "date": "2026-07-11",
+          "url": "https://doi.org/10.1111/acfi.70262"
+        }
+      ],
+      "verifiedAt": "2026-12-14T15:44:13.532Z",
+      "direct": false,
+      "notes": ""
+    },
+    {
+      "id": "rel-coauthor-vp-0138-vp-0141",
+      "type": "coauthor",
+      "sourceId": "vp-0138",
+      "targetId": "vp-0141",
+      "sources": [
+        "https://cob.mnsu.edu/about/faculty-and-staff/accounting-and-finance-staff/nguyen-nguyen/",
+        "https://www.unco.edu/employee-directory/thanh-dat-le/",
+        "https://scholar.google.com/citations?user=8e-nC_QAAAAJ",
+        "https://api.crossref.org/works/10.1111/acfi.70262",
+        "https://api.crossref.org/works/10.1108/rbf-04-2024-0106",
+        "https://api.crossref.org/works/10.1108/ijmf-03-2023-0154",
+        "https://api.crossref.org/works/10.24135/afl.v15i1.1146"
+      ],
+      "evidence": "Mankato and Northern Colorado both list the corruption, budgeting and product quality articles. The published bank loan article shares the same Nguyen Nguyen and Thanh Dat Le ORCIDs as the corruption article and appears on Le’s publication list.",
+      "works": [
+        {
+          "identifier": "doi:10.24135/afl.v15i1.1146",
+          "title": "High Times, Lower Spreads: Marijuana Legalization and the Cost of Bank Loans",
+          "date": "2026-12-01",
+          "url": "https://doi.org/10.24135/afl.v15i1.1146"
+        },
+        {
+          "identifier": "doi:10.1111/acfi.70262",
+          "title": "Political Corruption and Financial Statement Disaggregation Decisions: The Role of Corporate Culture",
+          "date": "2026-07-11",
+          "url": "https://doi.org/10.1111/acfi.70262"
+        },
+        {
+          "identifier": "doi:10.1108/rbf-04-2024-0106",
+          "title": "Technology and happiness: the association between online budget planner and financial satisfaction",
+          "date": "2024-11-19",
+          "url": "https://doi.org/10.1108/rbf-04-2024-0106"
+        },
+        {
+          "identifier": "doi:10.1108/ijmf-03-2023-0154",
+          "title": "Institutional ownership stability and product quality failures",
+          "date": "2023-12-21",
+          "url": "https://doi.org/10.1108/ijmf-03-2023-0154"
+        }
+      ],
+      "verifiedAt": "2026-12-14T15:44:13.532Z",
+      "direct": false,
+      "notes": ""
+    },
+    {
+      "id": "rel-coauthor-vp-0140-vp-0141",
+      "type": "coauthor",
+      "sourceId": "vp-0140",
+      "targetId": "vp-0141",
+      "sources": [
+        "https://www.unco.edu/employee-directory/thanh-dat-le/",
+        "https://cba.lmu.edu/faculty/newfaculty/",
+        "https://scholar.google.com/citations?user=G94Pd-UAAAAJ",
+        "https://scholar.google.com/citations?user=8e-nC_QAAAAJ",
+        "https://api.crossref.org/works/10.1111/acfi.70262",
+        "https://api.crossref.org/works/10.1016/j.frl.2025.106938",
+        "https://api.crossref.org/works/10.1108/ijmf-10-2023-0546",
+        "https://api.crossref.org/works/10.24135/afl.v15i1.1146"
+      ],
+      "evidence": "Le and Ngo list all four papers on their university-email Scholar profiles. Northern Colorado lists three. The two three-author records share the same ORCIDs. The ESG article credits Julie T.D. Ngo with the same ORCID as Julie Ngo. Both profiles list that title despite a different identifier for Le.",
+      "works": [
+        {
+          "identifier": "doi:10.24135/afl.v15i1.1146",
+          "title": "High Times, Lower Spreads: Marijuana Legalization and the Cost of Bank Loans",
+          "date": "2026-12-01",
+          "url": "https://doi.org/10.24135/afl.v15i1.1146"
+        },
+        {
+          "identifier": "doi:10.1111/acfi.70262",
+          "title": "Political Corruption and Financial Statement Disaggregation Decisions: The Role of Corporate Culture",
+          "date": "2026-07-11",
+          "url": "https://doi.org/10.1111/acfi.70262"
+        },
+        {
+          "identifier": "doi:10.1016/j.frl.2025.106938",
+          "title": "Diversity and inclusion in the workplace and corporate innovation",
+          "date": "2025-04",
+          "url": "https://doi.org/10.1016/j.frl.2025.106938"
+        },
+        {
+          "identifier": "doi:10.1108/ijmf-10-2023-0546",
+          "title": "Linking executive pay to ESG goals: the role of board gender diversity",
+          "date": "2024-05-16",
+          "url": "https://doi.org/10.1108/ijmf-10-2023-0546"
+        }
+      ],
+      "verifiedAt": "2026-12-14T15:44:13.532Z",
+      "direct": false,
+      "notes": ""
+    },
+    {
+      "id": "rel-coauthor-vp-0141-vp-5321",
+      "type": "coauthor",
+      "sourceId": "vp-0141",
+      "targetId": "vp-5321",
+      "sources": [
+        "https://www.unco.edu/employee-directory/thanh-dat-le/",
+        "https://neoma-bs.fr/professeurs/trinh-tri",
+        "https://neoma-bs.com/professors/trinh-tri",
+        "https://api.crossref.org/works/10.1080/1351847x.2025.2513500",
+        "https://api.crossref.org/works/10.1016/j.frl.2022.103038"
+      ],
+      "evidence": "Northern Colorado and NEOMA list both the newspaper closures and distracted analysts papers. Crossref names Thanh Dat Le and Tri Trinh on each.",
+      "works": [
+        {
+          "identifier": "doi:10.1080/1351847x.2025.2513500",
+          "title": "Local newspaper closures and suppliers' investment efficiency",
+          "date": "2025-06-15",
+          "url": "https://doi.org/10.1080/1351847x.2025.2513500"
+        },
+        {
+          "identifier": "doi:10.1016/j.frl.2022.103038",
+          "title": "Distracted analysts and earnings management",
+          "date": "2022-10",
+          "url": "https://doi.org/10.1016/j.frl.2022.103038"
+        }
+      ],
+      "verifiedAt": "2026-12-14T15:44:13.532Z",
+      "direct": false,
+      "notes": ""
+    },
+    {
+      "id": "rel-coauthor-vp-1702-vp-4059",
+      "type": "coauthor",
+      "sourceId": "vp-1702",
+      "targetId": "vp-4059",
+      "sources": [
+        "https://business.ecu.edu/?p=13518",
+        "https://business.ecu.edu/wp-content/pv-uploads/sites/152/Thanh-Ngo-CV-July-2026.pdf",
+        "https://business.ecu.edu/finance-insurance-research/",
+        "https://www.pvamu.edu/business/about-us/faculty-and-staff/",
+        "https://www.pvamu.edu/research/post/new-research-on-economic-policy-sheds-light-on-how-companies-can-adapt-during-uncertain-times/",
+        "https://api.crossref.org/works/10.1016/j.jcorpfin.2020.101671",
+        "https://api.crossref.org/works/10.1080/00036846.2024.2393445"
+      ],
+      "evidence": "The Prairie View report identifies Hinh D. Khieu and Thanh N. Ngo at East Carolina on the first paper. The second article’s publisher metadata gives both affiliations. Ngo’s East Carolina CV includes both DOIs.",
+      "works": [
+        {
+          "identifier": "doi:10.1080/00036846.2024.2393445",
+          "title": "The impact of economic uncertainty on corporate trade credit policy: insights from the COVID-19 pandemic",
+          "date": "2024-08-26",
+          "url": "https://doi.org/10.1080/00036846.2024.2393445"
+        },
+        {
+          "identifier": "doi:10.1016/j.jcorpfin.2020.101671",
+          "title": "The influence of economic policy uncertainty on corporate trade credit and firm value",
+          "date": "2020-10",
+          "url": "https://doi.org/10.1016/j.jcorpfin.2020.101671"
+        }
+      ],
+      "verifiedAt": "2026-12-14T15:44:13.532Z",
       "direct": false,
       "notes": ""
     }
