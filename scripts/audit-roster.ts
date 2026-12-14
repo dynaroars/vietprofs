@@ -1,9 +1,9 @@
 // Read-only triage. Counts and IDs are leads, never permission to change a roster fact.
-// npm run --silent audit-roster [-- --commit 83177ef0]
+// npm run --silent audit-roster [-- --commit 83177ef0 --compare f6fe2873]
 import { execFileSync } from 'node:child_process';
-import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import { parseArgs } from 'node:util';
+import { compareCoverage, inSampleOrder } from './lib/audit-comparison.ts';
 import { active, schools, feederAudit } from './lib/discovery.ts';
 import { fieldOf, SECTORS, sectorOf, type Roster, type RosterEntry } from '../src/data.ts';
 import { identityKey, namesMatch, nameTokens } from '../src/identity.ts';
@@ -43,11 +43,9 @@ function coverage(rows: Roster) {
 
 // Sort by ID hash to spread a reproducible spot check across import order.
 function sample(rows: Roster) {
-  return ids(rows)
-    .map((id) => ({ id, key: createHash('sha256').update(id).digest('hex') }))
-    .sort((a, b) => a.key.localeCompare(b.key))
+  return inSampleOrder(rows)
     .slice(0, 6)
-    .map(({ id }) => id);
+    .map((p) => p.id);
 }
 
 // Earliest public/data.json with stable profile IDs. Never substitute today's
@@ -196,8 +194,8 @@ export function auditRoster(rows: Roster) {
 
 if (import.meta.main) {
   const {
-    values: { commit },
-  } = parseArgs({ options: { commit: { type: 'string' } } });
+    values: { commit, compare },
+  } = parseArgs({ options: { commit: { type: 'string' }, compare: { type: 'string' } } });
   const read = (file: string) => JSON.parse(readFileSync(file, 'utf8'));
   const roster: Roster = read('public/data.json');
   const provenance: Record<string, { outcome: string; imageUrl?: string }> = read(
@@ -205,17 +203,22 @@ if (import.meta.main) {
   ).entries;
   const { relationships }: RelationshipDatabase = read('public/relationships.json');
   const linked = new Set(relationships.flatMap((r) => [r.sourceId, r.targetId]));
+  const snapshot = (ref: string, parent = false): Roster => {
+    if (!/^[a-f0-9]{7,40}$/i.test(ref)) throw new Error('Expected a local commit hash');
+    return JSON.parse(
+      execFileSync('git', ['show', `${ref}${parent ? '^' : ''}:public/data.json`], {
+        encoding: 'utf8',
+        maxBuffer: 64 * 1024 * 1024,
+      }),
+    );
+  };
+  const comparison =
+    compare === undefined
+      ? undefined
+      : { baseline: compare, ...compareCoverage(snapshot(compare), roster) };
   let cohort;
   if (commit !== undefined) {
-    if (!/^[a-f0-9]{7,40}$/i.test(commit)) throw new Error('Expected a local commit hash');
-    const snapshot = (ref: string): Roster =>
-      JSON.parse(
-        execFileSync('git', ['show', `${ref}:public/data.json`], {
-          encoding: 'utf8',
-          maxBuffer: 64 * 1024 * 1024,
-        }),
-      );
-    const parent = snapshot(`${commit}^`);
+    const parent = snapshot(commit, true);
     const imported = snapshot(commit);
     const legacy = parent.some((p) => !p.id) || imported.some((p) => !p.id);
     const first = legacy ? snapshot(firstWithIds) : [];
@@ -260,6 +263,7 @@ if (import.meta.main) {
           ),
         },
         cohort,
+        comparison,
       },
       null,
       2,
