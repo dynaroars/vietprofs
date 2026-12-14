@@ -12653,8 +12653,7 @@
     "country": "United States",
     "phdYear": 2010,
     "portrait": "portraits/397-hai-tran-depaul-university-depaul-university.webp",
-    "portraitSource": "https://dpu-p-001.sitecorecontenthub.cloud/api/public/content/4e0b193e0bb442628f5e1d4e12e4b898",
-    "msInstitution": "DePaul University"
+    "portraitSource": "https://dpu-p-001.sitecorecontenthub.cloud/api/public/content/4e0b193e0bb442628f5e1d4e12e4b898"
   },
   {
     "id": "vp-0391",
@@ -14493,7 +14492,6 @@
     "department": "Radiology",
     "rank": "Assistant Professor",
     "country": "United States",
-    "phdInstitution": "University of Texas Southwestern Medical Center at Dallas",
     "portrait": "portraits/468-minh-x-nguyen-university-of-florida.webp",
     "portraitSource": "https://directory.ufhealth.org/nguyen-minh-10/files/profile-photo",
     "mdInstitution": "University of Texas Southwestern Medical Center at Dallas"
@@ -14775,8 +14773,6 @@
     "department": "Radiology",
     "rank": "Assistant Professor",
     "country": "United States",
-    "phdInstitution": "Johns Hopkins University School of Medicine",
-    "phdYear": 2016,
     "undergradInstitution": "Johns Hopkins University",
     "undergradYear": 2010,
     "portrait": "portraits/479-minh-huy-l-huynh-university-of-pennsylvania.webp",
@@ -15568,10 +15564,13 @@
     "phdInstitution": "Massachusetts Institute of Technology",
     "portrait": "portraits/511-hung-dinh-nguyen-nanyang-technological-university.webp",
     "portraitSource": "https://www.ntu.edu.sg/media/images/librariesprovider60/erian-images---web/about-us/cluster-directors/hung-dinh-nguyen-01cb9ea50b-edbc-4265-b070-43e651c7473a.jpg?sfvrsn=c8250765_3",
-    "msInstitution": "Nanyang Technological University",
+    "msInstitution": "Seoul National University",
     "phdAdvisors": [
       "Konstantin Turitsyn"
-    ]
+    ],
+    "undergradInstitution": "Hanoi University of Science and Technology",
+    "postdocInstitution": "Massachusetts Institute of Technology",
+    "websiteUrl": "https://hunghtd.github.io/"
   },
   {
     "id": "vp-0496",
@@ -15636,11 +15635,14 @@
     ],
     "portrait": "portraits/513-tien-mai-singapore-management-university.webp",
     "portraitSource": "https://lh3.googleusercontent.com/sitesv/AG8ngQU4dy0d0RM7JQZGwY1VV0_I4y9GWHENP2Z0lbdlSFUsQDpCqWB389qZSnSl36d2Cl2eK-5Hq_F1wrRL-IfCNdk745_m6DwsrVRs-lw2lpUXbd9Jmb7YXPmrHojiCYaft8S_8lapQO82VxZtkowKbvJ4Jc6qeVtcNro1Q9cv3NuREr67JjqXy9-ZzhFdYBJIcHB2OHVjXt_pZ9-ZN1o=w1280",
-    "msInstitution": "Singapore Management University",
+    "msInstitution": "Université de Montréal",
     "phdAdvisors": [
       "Emma Frejinger",
       "Fabian Bastin"
-    ]
+    ],
+    "undergradInstitution": "Hanoi University of Science and Technology",
+    "undergradYear": 2009,
+    "postdocInstitution": "IVADO; GERAD; Singapore-MIT Alliance for Research and Technology; Massachusetts Institute of Technology"
   },
   {
     "id": "vp-0498",
@@ -17158,12 +17160,12 @@
     "id": "vp-0544",
     "name": "Anh Khoa Doan",
     "vietnameseName": "Đoàn Khoa Anh",
-    "profileUrl": "https://www.tudelft.nl/en/staff/n.a.k.doan",
+    "profileUrl": "https://profiles.imperial.ac.uk/n.doan/about",
     "scholarUrl": "https://scholar.google.com/citations?user=0d-oykQAAAAJ",
     "linkedinUrl": "https://www.linkedin.com/in/nguyen-anh-khoa-doan-5843795b/",
-    "university": "Delft University of Technology",
-    "city": "Delft",
-    "country": "Netherlands",
+    "university": "Imperial College London",
+    "city": "London",
+    "country": "United Kingdom",
     "researchAreas": [
       "Scientific Machine Learning",
       "Fluid Mechanics",
@@ -17172,8 +17174,8 @@
       "Physics-Informed Neural Networks"
     ],
     "track": "Tenure-line",
-    "department": "Faculty of Aerospace Engineering",
-    "rank": "Assistant Professor",
+    "department": "Department of Aeronautics",
+    "rank": "Associate Professor",
     "phdYear": 2018,
     "phdInstitution": "University of Cambridge",
     "honors": [
@@ -17187,7 +17189,12 @@
     ],
     "portrait": "portraits/192-anh-khoa-doan-delft-university-of-technology.webp",
     "portraitSource": "https://filelist.tudelft.nl/Personen/l6i9a4.jpg",
-    "websiteUrl": "https://sites.google.com/view/anh-khoa-doan/"
+    "undergradInstitution": "Université libre de Bruxelles",
+    "msInstitution": "Université libre de Bruxelles; ISAE-SUPAERO; Université Toulouse III Paul Sabatier",
+    "postdocInstitution": "Technical University of Munich",
+    "phdAdvisors": [
+      "Nedunchezhian Swaminathan"
+    ]
   },
   {
     "id": "vp-0545",
@@ -17921,7 +17928,6 @@
     "phdInstitution": "Karlsruhe Institute of Technology",
     "portrait": "portraits/588-ngoc-thang-vu-university-of-stuttgart.webp",
     "portraitSource": "https://www.ims.uni-stuttgart.de/images/team/vu-thang-2019.jpg",
-    "msInstitution": "University of Stuttgart",
     "websiteUrl": "https://www.ims.uni-stuttgart.de/en/institute/researchgroups/dp/"
   },
   {
@@ -19684,10 +19690,13 @@
     ],
     "phdYear": 2018,
     "phdInstitution": "University of Cambridge",
-    "undergradInstitution": "University of Cambridge",
+    "undergradInstitution": "Diplomatic Academy of Vietnam",
     "portrait": "portraits/656-lan-nguyen-utrecht-university.webp",
     "portraitSource": "https://www.uu.nl/medewerkers/RestApi/Public/GetImage?Employee=34339&t=",
-    "msInstitution": "University of Cambridge"
+    "msInstitution": "University of Cambridge",
+    "phdAdvisors": [
+      "Christine Gray"
+    ]
   },
   {
     "id": "vp-0636",
@@ -20247,7 +20256,6 @@
     "undergradInstitution": "University of Montreal",
     "portrait": "portraits/676-minh-dang-nguyen-university-of-calgary.webp",
     "portraitSource": "https://profiles.ucalgary.ca/sites/default/files/styles/ucws_profile_picture/public/2025-01/MD.png?h=b8b927df&itok=sh0ZrZ9e",
-    "msInstitution": "University of Calgary",
     "scholarUrl": "https://scholar.google.com/citations?user=2IGqPBsAAAAJ",
     "postdocInstitution": "Harvard University",
     "undergradYear": 1997,
@@ -20277,10 +20285,11 @@
     ],
     "portrait": "portraits/677-tuan-trang-university-of-calgary.webp",
     "portraitSource": "https://profiles.ucalgary.ca/sites/default/files/styles/ucws_profile_picture/public/2022-03/Tuan%20Trang3-Shellard.png?itok=5eeW-lNh",
-    "msInstitution": "University of Calgary",
     "websiteUrl": "https://www.painandpoppies.com",
     "phdInstitution": "Queen's University",
-    "undergradInstitution": "Queen's University"
+    "undergradInstitution": "Queen's University",
+    "undergradYear": 1999,
+    "postdocInstitution": "The Hospital for Sick Children"
   },
   {
     "id": "vp-0657",
@@ -20622,18 +20631,21 @@
     "department": "Linguistics and Multilingual Studies, School of Humanities",
     "rank": "Assistant Professor",
     "track": "Tenure-line",
-    "profileUrl": "https://www.ntu.edu.sg/soh/admissions/pgc/mling/faculty",
+    "profileUrl": "https://www.ntu.edu.sg/hass/about-us/faculty-staff/faculty-profile/Li-Nguyen",
     "researchAreas": [
       "Sociolinguistics",
       "Language Contact",
       "Language Variation and Change",
       "Computational Sociolinguistics"
     ],
-    "phdInstitution": "Nanyang Technological University",
+    "phdInstitution": "University of Cambridge",
     "portrait": "portraits/691-li-nguyen-nanyang-technological-university.webp",
     "portraitSource": "https://www.ntu.edu.sg/media/images/librariesprovider120/grad-by-coursework/mling/li-nguyen-wnew.jpg?sfvrsn=7f127bb9_0",
     "scholarUrl": "https://scholar.google.com/citations?user=LIoJxgcAAAAJ",
-    "phdYear": 2015
+    "phdAdvisors": [
+      "Mary Theresa Biberauer",
+      "Henriette Hendriks"
+    ]
   },
   {
     "id": "vp-0670",
