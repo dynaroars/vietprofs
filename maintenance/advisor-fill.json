@@ -284,9 +284,12 @@
       "source": "https://nitrieu.github.io/"
     },
     "vp-0051": {
-      "checkedAt": "2026-11-28",
-      "outcome": "not-found",
-      "note": "CV, bio page, search: CV names Stanford PhD 2006 but no advisor; coauthored with Paulraj (not accepted as evidence)."
+      "checkedAt": "2026-12-14",
+      "outcome": "applied",
+      "advisors": [
+        "Arogyaswami J. Paulraj"
+      ],
+      "source": "https://www.ece.tufts.edu/~maivu/papers/maivu_thesis.pdf"
     },
     "vp-0052": {
       "checkedAt": "2026-11-28",
@@ -443,9 +446,12 @@
       "note": "Wikipedia infobox (wikitext), not a personal/dissertation page; PhD at INR Moscow per same article [held by auditor]"
     },
     "vp-0075": {
-      "checkedAt": "2026-11-28",
-      "outcome": "not-found",
-      "note": "UCF profile has no advisor; Rahman group page lists 'Duy Le, PhD, 2012' among a list of her students without an explicit advisor statement; Rahman CV URL 404."
+      "checkedAt": "2026-12-14",
+      "outcome": "applied",
+      "advisors": [
+        "Talat S. Rahman"
+      ],
+      "source": "https://sciences.ucf.edu/physics/wp-content/uploads/sites/2/2025/08/DL_Detailed_CV.pdf"
     },
     "vp-0076": {
       "checkedAt": "2026-11-28",
@@ -721,6 +727,15 @@
       "outcome": "not-found",
       "note": "Personal site CV gives dissertation title (Oregon State) but no advisor; ScholarsArchive not found."
     },
+    "vp-0225": {
+      "checkedAt": "2026-12-14",
+      "outcome": "applied",
+      "advisors": [
+        "Kai Schafft",
+        "Soo-yong Byun"
+      ],
+      "source": "https://education.arizona.edu/sites/default/files/2026-02/CHI-NGUYEN_CV_Jan-2026.pdf"
+    },
     "vp-0239": {
       "checkedAt": "2026-11-28",
       "outcome": "not-found",
@@ -943,9 +958,12 @@
       "source": "https://sites.google.com/view/nguyen-ngoc-hung/homepage"
     },
     "vp-0457": {
-      "checkedAt": "2026-11-28",
-      "outcome": "not-found",
-      "note": "Lab/UF profile checked; no advisor named."
+      "checkedAt": "2026-12-14",
+      "outcome": "applied",
+      "advisors": [
+        "Steven C. Zimmerman"
+      ],
+      "source": "https://www.lnguyenlab.com/_files/ugd/27e197_204d36de221341c69e578cca7d04f91e.pdf"
     },
     "vp-0479": {
       "checkedAt": "2026-11-28",
@@ -1120,9 +1138,12 @@
       "note": "Checked personal site and official profile (and CV/bio pages where linked); no explicit PhD advisor statement."
     },
     "vp-0561": {
-      "checkedAt": "2026-11-28",
-      "outcome": "not-found",
-      "note": "Checked personal site and official profile (and CV/bio pages where linked); no explicit PhD advisor statement."
+      "checkedAt": "2026-12-14",
+      "outcome": "applied",
+      "advisors": [
+        "Abhik Roychoudhury"
+      ],
+      "source": "https://events.comp.nus.edu.sg/view/13734"
     },
     "vp-0563": {
       "checkedAt": "2026-11-28",
@@ -1132,6 +1153,16 @@
         "Franciska de Jong"
       ],
       "source": "https://pure.knaw.nl/portal/nl/publications/text-as-social-and-cultural-data-a-computational-perspective-on-v/"
+    },
+    "vp-0564": {
+      "checkedAt": "2026-12-14",
+      "outcome": "held",
+      "advisors": [
+        "Paul J.M. Havinga",
+        "Hans Scholten"
+      ],
+      "source": "https://research.utwente.nl/en/publications/symbiotic-sensing-exploring-and-exploiting-cooperative-sensing-in/",
+      "note": "source not readable (HTTP 403)"
     },
     "vp-0565": {
       "checkedAt": "2026-11-28",
@@ -1291,6 +1322,14 @@
       "checkedAt": "2026-11-28",
       "outcome": "not-found",
       "note": "Checked personal website, official profile page, and web searches for dissertation/repository metadata; no page explicitly naming the PhD advisor found (unfetchable repositories or none). Unverified search leads not recorded."
+    },
+    "vp-0639": {
+      "checkedAt": "2026-12-14",
+      "outcome": "applied",
+      "advisors": [
+        "Thomas Bernauer"
+      ],
+      "source": "https://ethz.ch/content/dam/ethz/special-interest/gess/cis/cis-dam/CIS%20News%20%28Newsletter%29/2016_CIS%20NEWS/cis_news_2016_rz-doppelseitig.pdf"
     },
     "vp-0657": {
       "checkedAt": "2026-11-28",
@@ -1514,6 +1553,14 @@
       "outcome": "not-found",
       "note": "Checked personal website, official profile, and available dissertation/genealogy sources; no page explicitly naming the PhD advisor was fetched"
     },
+    "vp-0842": {
+      "checkedAt": "2026-12-14",
+      "outcome": "applied",
+      "advisors": [
+        "Erik Martinez Kuhonta"
+      ],
+      "source": "https://mcgill.scholaris.ca/bitstreams/6f9137c6-6459-4391-bc20-9740a5929bc8/download"
+    },
     "vp-0843": {
       "checkedAt": "2026-11-28",
       "outcome": "not-found",
@@ -1587,9 +1634,12 @@
       "source": "https://dspace.jaist.ac.jp/dspace/bitstream/10119/17790/2/paper.pdf"
     },
     "vp-0930": {
-      "checkedAt": "2026-11-28",
-      "outcome": "not-found",
-      "note": "Checked personal site and official profile (and CV/bio pages where linked); no explicit PhD advisor statement."
+      "checkedAt": "2026-12-14",
+      "outcome": "applied",
+      "advisors": [
+        "Kazuhiro Ogata"
+      ],
+      "source": "https://canhminhdo.github.io/profile/"
     },
     "vp-0931": {
       "checkedAt": "2026-12-14",
@@ -1598,6 +1648,14 @@
         "Le Minh Nguyen"
       ],
       "source": "https://dspace.jaist.ac.jp/dspace/bitstream/10119/16169/2/paper.pdf"
+    },
+    "vp-0932": {
+      "checkedAt": "2026-12-14",
+      "outcome": "applied",
+      "advisors": [
+        "Yasuhiko Nakashima"
+      ],
+      "source": "https://isw3.naist.jp/IS/DoctorThesis/2022/2021435.pdf"
     },
     "vp-0937": {
       "checkedAt": "2026-11-28",
@@ -1643,12 +1701,14 @@
       "note": "Checked personal website, official profile, and available dissertation/genealogy sources; no page explicitly naming the PhD advisor was fetched"
     },
     "vp-0992": {
-      "checkedAt": "2026-11-28",
+      "checkedAt": "2026-12-14",
       "outcome": "applied",
       "advisors": [
-        "Geoffrey John McLachlan"
+        "Geoffrey John McLachlan",
+        "Ian Wood",
+        "Andrew Janke"
       ],
-      "source": "https://mathgenealogy.com/id.php?id=325375"
+      "source": "https://hiendn.github.io/assets/Hien_Nguyen_CV.pdf"
     },
     "vp-0994": {
       "checkedAt": "2026-11-28",
@@ -1672,9 +1732,23 @@
       "note": "Checked personal site and official profile (and CV/bio pages where linked); no explicit PhD advisor statement."
     },
     "vp-1019": {
-      "checkedAt": "2026-11-28",
-      "outcome": "not-found",
-      "note": "Checked personal website, official profile, and available dissertation/genealogy sources; no page explicitly naming the PhD advisor was fetched"
+      "checkedAt": "2026-12-14",
+      "outcome": "applied",
+      "advisors": [
+        "Christina Christara",
+        "Kenneth Jackson"
+      ],
+      "source": "https://utoronto.scholaris.ca/server/api/core/items/b940477c-4193-4579-8c9e-086337bb121a"
+    },
+    "vp-1020": {
+      "checkedAt": "2026-12-14",
+      "outcome": "applied",
+      "advisors": [
+        "Pinelopi Goldberg",
+        "Gene Grossman",
+        "Mark Melitz"
+      ],
+      "source": "https://www.tuanluong.com/cv.html"
     },
     "vp-1030": {
       "checkedAt": "2026-11-28",
@@ -1719,6 +1793,14 @@
       "checkedAt": "2026-11-28",
       "outcome": "not-found",
       "note": "Checked personal website, official profile, and available dissertation/genealogy sources; no page explicitly naming the PhD advisor was fetched"
+    },
+    "vp-1074": {
+      "checkedAt": "2026-12-14",
+      "outcome": "applied",
+      "advisors": [
+        "Charles A. Eckert"
+      ],
+      "source": "https://repository.gatech.edu/server/api/core/items/4b3e5ee1-6ebe-40e3-a996-a725070c2237"
     },
     "vp-1088": {
       "checkedAt": "2026-11-28",
@@ -2048,6 +2130,14 @@
         "Grégoire Mercier"
       ],
       "source": "https://api.archives-ouvertes.fr/search/?q=halId_s:tel-01464333&fl=authFullName_s,title_s,director_s"
+    },
+    "vp-1485": {
+      "checkedAt": "2026-12-14",
+      "outcome": "applied",
+      "advisors": [
+        "Margaret Lock"
+      ],
+      "source": "https://www.graduateinstitute.ch/sites/default/files/2018-12/Vinh-Kim%20Nguyen%20CV.pdf"
     },
     "vp-1489": {
       "checkedAt": "2026-11-28",

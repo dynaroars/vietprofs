@@ -1806,7 +1806,10 @@
     "msInstitution": "Stanford University",
     "websiteUrl": "http://www.ece.tufts.edu/~maivu/",
     "undergradYear": 1997,
-    "undergradInstitution": "RMIT University"
+    "undergradInstitution": "RMIT University",
+    "phdAdvisors": [
+      "Arogyaswami J. Paulraj"
+    ]
   },
   {
     "id": "vp-0052",
@@ -2805,7 +2808,10 @@
     "portraitSource": "https://sciences.ucf.edu/physics/wp-content/uploads/sites/2/2014/07/DuyLe.jpg",
     "undergradInstitution": "Ho Chi Minh City University of Education",
     "websiteUrl": "https://github.com/comet-group",
-    "undergradYear": 2000
+    "undergradYear": 2002,
+    "phdAdvisors": [
+      "Talat S. Rahman"
+    ]
   },
   {
     "id": "vp-0076",
@@ -5386,8 +5392,7 @@
     "undergradInstitution": "University of Economics and Finance, Vietnam",
     "msInstitution": "EDHEC Business School",
     "portrait": "portraits/142-thanh-dat-le-university-of-northern-colorado.webp",
-    "portraitSource": "https://www.unco.edu/app/uploads/2025/10/headshot_DatLe-scaled.jpg",
-    "undergradYear": 2021
+    "portraitSource": "https://www.unco.edu/app/uploads/2025/10/headshot_DatLe-scaled.jpg"
   },
   {
     "id": "vp-0142",
@@ -5575,9 +5580,7 @@
     "country": "United States",
     "undergradInstitution": "University of Central Missouri",
     "portrait": "portraits/149-arthur-tran-southeastern-oklahoma-state-university.webp",
-    "portraitSource": "https://www.se.edu/business/wp-content/uploads/sites/5/fly-images/634/Arthur-Tran-180x270-ct.jpg",
-    "msInstitution": "University of Central Missouri",
-    "undergradYear": 2023
+    "portraitSource": "https://www.se.edu/business/wp-content/uploads/sites/5/fly-images/634/Arthur-Tran-180x270-ct.jpg"
   },
   {
     "id": "vp-0149",
@@ -5744,8 +5747,7 @@
     "portraitSource": "https://reservoir.qu.edu/api/profile/0xB1DC17854F0F5E5471CB223D323B0D97.jpg",
     "phdYear": 2023,
     "undergradInstitution": "Foreign Trade University",
-    "websiteUrl": "https://sites.google.com/view/thanhhansnguyen/",
-    "undergradYear": 2019
+    "websiteUrl": "https://sites.google.com/view/thanhhansnguyen/"
   },
   {
     "id": "vp-0155",
@@ -6000,7 +6002,7 @@
     "id": "vp-0164",
     "name": "Thi Tran",
     "vietnameseName": "Trần Thi",
-    "profileUrl": "https://www.binghamton.edu/som/research/profile.html?id=ttran9",
+    "profileUrl": "https://www.binghamton.edu/apps/directory/person/profile/ttran9",
     "scholarUrl": "https://scholar.google.com/citations?user=L23zYkQAAAAJ",
     "linkedinUrl": "https://www.linkedin.com/in/dr-thi-tran/",
     "university": "Binghamton University",
@@ -6221,7 +6223,8 @@
     "country": "United States",
     "portrait": "portraits/172-huy-nguyen-montclair-state-university-montclair-state-university.webp",
     "portraitSource": "https://researchwith.montclair.edu/files-asset/26074029/nguyenh.jpg/",
-    "undergradYear": 2015
+    "undergradYear": 2015,
+    "undergradInstitution": "California State University, Fresno"
   },
   {
     "id": "vp-0172",
@@ -7136,7 +7139,6 @@
         "source": "https://tupress.temple.edu/books/unsettled-solidarities"
       }
     ],
-    "undergradYear": 2019,
     "msInstitution": "University of California, Santa Barbara"
   },
   {
@@ -8111,7 +8113,11 @@
     "undergradInstitution": "Hanoi University",
     "websiteUrl": "https://chinguyen.education/",
     "linkedinUrl": "https://www.linkedin.com/in/chinguyen23/",
-    "undergradYear": 2017
+    "undergradYear": 2011,
+    "phdAdvisors": [
+      "Kai Schafft",
+      "Soo-yong Byun"
+    ]
   },
   {
     "id": "vp-0226",
@@ -10652,14 +10658,14 @@
     "department": "Psychiatry",
     "rank": "Assistant Professor",
     "country": "United States",
-    "phdInstitution": "Virginia Commonwealth University",
+    "phdInstitution": "University of Otago",
     "portrait": "portraits/324-t-hoang-nguyen-virginia-commonwealth-university.webp",
     "portraitSource": "https://arc.vcu.edu/media/arc/people/T_Hoang_Nguyen_PhD.jpg",
     "websiteUrl": "https://vipbg.vcu.edu/",
-    "undergradYear": 2024,
     "directFields": [
       "name"
-    ]
+    ],
+    "postdocInstitution": "Icahn School of Medicine at Mount Sinai"
   },
   {
     "id": "vp-0321",
@@ -11217,7 +11223,8 @@
     "websiteUrl": "https://www.josefnguyen.net/",
     "portrait": "portraits/344-josef-nguyen-university-of-michigan.webp",
     "portraitSource": "https://lsa.umich.edu/ftvm/people/faculty/graduate-program-faculty-/josef-nguyen.lsa-image-servlet.jpg",
-    "undergradYear": 2007
+    "undergradYear": 2007,
+    "undergradInstitution": "University of the Pacific"
   },
   {
     "id": "vp-0341",
@@ -11554,7 +11561,9 @@
     "country": "United States",
     "portrait": "portraits/357-van-c-tran-cuny-graduate-center.webp",
     "portraitSource": "http://web.archive.org/web/20250821231730im_/https://www.gc.cuny.edu/sites/default/files/styles/480x590/public/2022-02/van-tran-480x590.jpg",
-    "undergradYear": 2004
+    "undergradYear": 2004,
+    "undergradInstitution": "Hunter College",
+    "msInstitution": "Harvard University"
   },
   {
     "id": "vp-0354",
@@ -12241,7 +12250,7 @@
     "undergradInstitution": "Art Center College of Design",
     "portrait": "portraits/387-phung-huynh-california-state-university-los-angeles.webp",
     "portraitSource": "https://experts.calstatela.edu/wp-content/uploads/2023/09/cal-state-la-phung-huynh.jpg",
-    "undergradYear": 2013,
+    "undergradYear": 1999,
     "msInstitution": "New York University"
   },
   {
@@ -14218,7 +14227,7 @@
     "phdYear": 1998,
     "phdInstitution": "American University",
     "country": "United States",
-    "undergradInstitution": "University of Cincinnati",
+    "undergradInstitution": "University of Pennsylvania",
     "portrait": "portraits/462-giao-q-tran-university-of-cincinnati.webp",
     "portraitSource": "https://webcentral.uc.edu/eprof/media/repository/0137TranGiao0935.jpg",
     "undergradYear": 1988,
@@ -14295,12 +14304,16 @@
     "department": "Molecular Genetics and Microbiology",
     "rank": "Assistant Professor",
     "country": "United States",
-    "phdInstitution": "College of Medicine",
+    "phdInstitution": "University of Illinois Urbana-Champaign",
     "portrait": "portraits/466-lien-t-nguyen-university-of-florida.webp",
     "portraitSource": "https://directory.ufhealth.org/nguyen-lien/files/profile-photo",
     "websiteUrl": "https://www.lnguyenlab.com",
-    "undergradYear": 2021,
-    "scholarUrl": "https://scholar.google.com/citations?user=o9EcQ18AAAAJ"
+    "scholarUrl": "https://scholar.google.com/citations?user=o9EcQ18AAAAJ",
+    "undergradInstitution": "VNU University of Science, Hanoi",
+    "postdocInstitution": "University of Florida",
+    "phdAdvisors": [
+      "Steven C. Zimmerman"
+    ]
   },
   {
     "id": "vp-0458",
@@ -14549,7 +14562,7 @@
     "portrait": "portraits/477-mai-nguyen-university-of-minnesota-university-of-minnesota.webp",
     "portraitSource": "https://med.umn.edu/sites/med.umn.edu/files/styles/bio_photo/public/images/mai_nguyen_website_2024.png?itok=RElUPxkp",
     "mdInstitution": "Vanderbilt University School of Medicine",
-    "undergradYear": 2005
+    "undergradInstitution": "Illinois Wesleyan University"
   },
   {
     "id": "vp-0467",
@@ -14784,8 +14797,7 @@
     "country": "United States",
     "portrait": "portraits/140-benjamin-nguyen-utsouthwestern.webp",
     "portraitSource": "https://profileplus.swmed.edu/facultydata/96328/images/nguyen-benjamin-fis.jpg",
-    "mdInstitution": "Baylor College of Medicine",
-    "undergradYear": 1996
+    "mdInstitution": "Baylor College of Medicine"
   },
   {
     "id": "vp-0476",
@@ -14843,7 +14855,8 @@
     "portraitSource": "https://americanstudies.as.virginia.edu/sites/uva-as-americanstudies/files/2024-03/nguyen.jpeg",
     "websiteUrl": "https://www.patricianguyen.info",
     "phdInstitution": "Northwestern University",
-    "undergradYear": 2021
+    "undergradInstitution": "Pomona College",
+    "msInstitution": "Northwestern University"
   },
   {
     "id": "vp-0478",
@@ -16753,7 +16766,7 @@
       }
     ],
     "websiteUrl": "https://xuanbachle.github.io/",
-    "undergradYear": 2007
+    "undergradInstitution": "Hanoi University of Science and Technology"
   },
   {
     "id": "vp-0538",
@@ -17414,12 +17427,18 @@
     "track": "Tenure-line",
     "department": "School of Computing and Information Systems",
     "rank": "Senior Lecturer",
-    "phdYear": 2018,
+    "phdYear": 2017,
     "phdInstitution": "National University of Singapore",
     "portrait": "portraits/579-van-thuan-pham-university-of-melbourne.webp",
     "portraitSource": "https://pictures.staff.unimelb.edu.au/fae/index_eis.php?cid=86cElUCUXh1eqzxTfFOKtKpSvwaZHw5vAUEDXLW1gfM%3D&h=8ri402HVf1SpsluayP0wN%2BHQE%2FE1gDGfdG0qMmcsgUQ%3D",
     "websiteUrl": "https://thuanpv.github.io/",
-    "undergradYear": 2007
+    "undergradYear": 2007,
+    "undergradInstitution": "Hanoi University of Science and Technology",
+    "msInstitution": "Hanoi University of Science and Technology",
+    "postdocInstitution": "National University of Singapore",
+    "phdAdvisors": [
+      "Abhik Roychoudhury"
+    ]
   },
   {
     "id": "vp-0562",
@@ -17496,14 +17515,16 @@
     "track": "Tenure-line",
     "department": "Department of Computer Science",
     "rank": "Assistant Professor",
-    "phdYear": 2021,
-    "phdInstitution": "Singapore Management University",
+    "phdYear": 2016,
+    "phdInstitution": "University of Twente",
     "portrait": "portraits/208-duc-viet-le-university-of-twente.webp",
     "portraitSource": "https://utwente.becdn.net/.wh/ea/uc/i6ddf8ce30101add314005a3a970200cfb93e0d6b60a90c016340014001854100000000/vdle.avif",
-    "undergradYear": 2014,
+    "undergradYear": 2002,
     "directFields": [
       "name"
-    ]
+    ],
+    "undergradInstitution": "Ho Chi Minh City University of Technology",
+    "msInstitution": "Kyung Hee University"
   },
   {
     "id": "vp-0565",
@@ -17783,7 +17804,6 @@
     "portrait": "portraits/592-hung-viet-pham-york-university.webp",
     "portraitSource": "https://hvpham.github.io/images/Hung-Photo.jpg",
     "websiteUrl": "https://hvpham.github.io/",
-    "undergradYear": 2004,
     "phdAdvisors": [
       "Lin Tan"
     ],
@@ -18453,10 +18473,12 @@
       "Intelligent Wireless Networks"
     ],
     "phdYear": 2007,
-    "phdInstitution": "University of Oxford",
+    "phdInstitution": "Northumbria University",
     "portrait": "portraits/618-hoa-le-minh-northumbria-university.webp",
     "portraitSource": "https://researchportal.northumbria.ac.uk/files-asset/52100003/Hoa_wFeb2014.jpg/",
-    "undergradYear": 2004
+    "undergradYear": 1999,
+    "undergradInstitution": "Ho Chi Minh City University of Technology",
+    "msInstitution": "Technical University of Munich"
   },
   {
     "id": "vp-0599",
@@ -18637,7 +18659,6 @@
     "phdInstitution": "Heriot-Watt University",
     "portrait": "portraits/625-hoang-nguyen-heriot-watt-university-heriot-watt-university.webp",
     "portraitSource": "https://www.hw.ac.uk/image-library/pure-upload/Hoang-Nguyen/hoang-nguyen-profile.x1cb2e163.jpg?w=400&h=400&fit=crop&q=75&f=webp",
-    "undergradYear": 2015,
     "undergradInstitution": "Posts and Telecommunications Institute of Technology"
   },
   {
@@ -18805,7 +18826,6 @@
     ],
     "phdYear": 2012,
     "phdInstitution": "London Metropolitan University",
-    "undergradYear": 2007,
     "portrait": "portraits/231-thao-ngoc-nguyen-nottingham-trent-university.webp",
     "portraitSource": "https://www.ntu.ac.uk/media/images/staff-profiles/nbs/Thao_Nguyen.jpg"
   },
@@ -19525,13 +19545,16 @@
       "Public Opinion"
     ],
     "phdInstitution": "ETH Zurich",
-    "phdYear": 2018,
+    "phdYear": 2015,
     "undergradInstitution": "Free University Berlin",
     "websiteUrl": "https://www.quynhnguyen.net/",
-    "undergradYear": 2000,
     "portrait": "portraits/660-quynh-nguyen-university-of-bern.webp",
     "portraitSource": "https://quynhnguyenunibern.com/wp-content/uploads/2025/01/salzburgglobalseminar.jpg",
-    "postdocInstitution": "Princeton University"
+    "postdocInstitution": "Princeton University",
+    "msInstitution": "ETH Zurich and University of Zurich",
+    "phdAdvisors": [
+      "Thomas Bernauer"
+    ]
   },
   {
     "id": "vp-0640",
@@ -19604,7 +19627,7 @@
     ],
     "portrait": "portraits/662-nhung-tuyet-tran-university-of-toronto.webp",
     "portraitSource": "https://munkschool.utoronto.ca/sites/default/files/styles/social_image/public/assets/person/photo/Nhung_Tran_0.jpg?itok=9oLFCevy",
-    "undergradYear": 2018
+    "undergradInstitution": "University of Pennsylvania"
   },
   {
     "id": "vp-0642",
@@ -19895,8 +19918,7 @@
     "msInstitution": "McGill University",
     "websiteUrl": "https://drthomasnguyen.com/",
     "scholarUrl": "https://scholar.google.com/citations?user=gp2UyYYAAAAJ",
-    "linkedinUrl": "https://www.linkedin.com/in/nguyendmd/",
-    "undergradYear": 2001
+    "linkedinUrl": "https://www.linkedin.com/in/nguyendmd/"
   },
   {
     "id": "vp-0652",
@@ -20123,11 +20145,9 @@
       "Diasporic Literature",
       "Asian North American Literature"
     ],
-    "phdInstitution": "New College of California",
     "portrait": "portraits/681-hoa-nguyen-toronto-metropolitan-university-toronto-metropolitan-university.webp",
     "portraitSource": "https://www.torontomu.ca/content/dam/english/about-us/faculty-and-staff/faculty/HoaNguyen_2023.jpg",
     "undergradInstitution": "University of Maryland, College Park",
-    "undergradYear": 1998,
     "msInstitution": "New College of California"
   },
   {
@@ -20734,7 +20754,8 @@
     "scholarUrl": "https://scholar.google.com/citations?user=ZGeg79wAAAAJ",
     "linkedinUrl": "https://www.linkedin.com/in/hoa-nguyen-97417840/",
     "undergradYear": 2020,
-    "msInstitution": "Australian National University"
+    "msInstitution": "Australian National University",
+    "undergradInstitution": "National Economics University"
   },
   {
     "id": "vp-0684",
@@ -20758,8 +20779,7 @@
     "portraitSource": "https://chemeng.uq.edu.au/files/690/1790.jpeg",
     "phdInstitution": "Technical University of Kosice",
     "scholarUrl": "https://scholar.google.com/citations?user=90_-aVUAAAAJ",
-    "linkedinUrl": "https://www.linkedin.com/in/anh-nguyen-39765313/",
-    "undergradYear": 1992
+    "linkedinUrl": "https://www.linkedin.com/in/anh-nguyen-39765313/"
   },
   {
     "id": "vp-0685",
@@ -20784,7 +20804,6 @@
     "portraitSource": "https://civil.uq.edu.au/files/1622/2148.jpeg",
     "scholarUrl": "https://scholar.google.com/citations?user=UDS_zJwAAAAJ",
     "linkedinUrl": "https://www.linkedin.com/in/vinh-dao-7a033248/",
-    "undergradYear": 2009,
     "undergradInstitution": "The University of Danang",
     "msInstitution": "The University of Queensland"
   },
@@ -20811,7 +20830,6 @@
     "portraitSource": "https://about.uq.edu.au/sites/default/files/profiles/33047.png",
     "scholarUrl": "https://scholar.google.com/citations?user=IUkmfoEAAAAJ",
     "linkedinUrl": "https://www.linkedin.com/in/dung-phung-3a855270/",
-    "undergradYear": 2002,
     "phdInstitution": "Griffith University",
     "msInstitution": "University of Washington",
     "mdInstitution": "Hanoi Medical University"
@@ -20838,8 +20856,7 @@
     "portrait": "portraits/709-phong-thai-the-university-of-queensland.webp",
     "portraitSource": "https://about.uq.edu.au/sites/default/files/profiles/2495.jpeg",
     "scholarUrl": "https://scholar.google.com/citations?user=t1_yjiMAAAAJ",
-    "linkedinUrl": "https://www.linkedin.com/in/thai-khanh-phong-49017455/",
-    "undergradYear": 2006
+    "linkedinUrl": "https://www.linkedin.com/in/thai-khanh-phong-49017455/"
   },
   {
     "id": "vp-0688",
@@ -20864,8 +20881,7 @@
     "portrait": "portraits/710-ngoc-nguyen-the-university-of-queensland.webp",
     "portraitSource": "https://about.uq.edu.au/sites/default/files/profiles/34448.jpeg",
     "scholarUrl": "https://scholar.google.com/citations?user=dYcPICwAAAAJ",
-    "linkedinUrl": "https://www.linkedin.com/in/ngoc-n-nguyen-0904481a7/",
-    "undergradYear": 2015
+    "linkedinUrl": "https://www.linkedin.com/in/ngoc-n-nguyen-0904481a7/"
   },
   {
     "id": "vp-0689",
@@ -21083,9 +21099,7 @@
       "Security Studies",
       "Vietnam War"
     ],
-    "undergradInstitution": "SOAS University of London",
-    "phdInstitution": "London South Bank University",
-    "undergradYear": 2025,
+    "phdInstitution": "Goldsmiths, University of London",
     "portrait": "portraits/719-maya-nguyen-soas-university-of-london.webp",
     "portraitSource": "https://www.soas.ac.uk/sites/default/files/styles/uncropped_large/public/2023-02/230131-916%20Maya%20Nguyen%20MN38.jpg?itok=clHbny_E"
   },
@@ -22031,8 +22045,7 @@
     ],
     "portrait": "portraits/751-hung-luu-university-of-texas-southwestern-medical-center.webp",
     "portraitSource": "https://profileplus.swmed.edu/facultydata/117881/images/luu-hung-fis.jpg",
-    "mdInstitution": "Oregon Health & Science University",
-    "undergradYear": 2021
+    "mdInstitution": "Oregon Health & Science University"
   },
   {
     "id": "vp-0729",
@@ -23335,9 +23348,7 @@
     "rank": "Professor",
     "country": "United States",
     "portrait": "portraits/0777-van-hellerslia-temple-university.webp",
-    "portraitSource": "https://pharmacy.temple.edu/sites/pharmacy/files/styles/tu_image_style_thumbnail/public/temple/profiles/Hellerslia.jpg?h=e04ec49e&itok=h1LiVH-v",
-    "phdInstitution": "Temple University",
-    "undergradYear": 2025
+    "portraitSource": "https://pharmacy.temple.edu/sites/pharmacy/files/styles/tu_image_style_thumbnail/public/temple/profiles/Hellerslia.jpg?h=e04ec49e&itok=h1LiVH-v"
   },
   {
     "id": "vp-0778",
@@ -24962,7 +24973,7 @@
     "department": "School of Computer Science and Statistics",
     "rank": "Assistant Professor",
     "postdocInstitution": "Soongsil University",
-    "undergradYear": 2015,
+    "undergradYear": 2012,
     "portrait": "portraits/0840-van-dinh-nguyen-trinity-college-dublin.webp",
     "portraitSource": "https://pxl-tcdie.terminalfour.net/fit-in/320x320/filters:no_upscale()/filters:format(webp)/filters:quality(100)/prod01/channel_3/media/tcd/scss/headshots/van---Edited.png",
     "phdInstitution": "Soongsil University",
@@ -25017,9 +25028,13 @@
     "portraitSource": "https://alc.wisc.edu/wp-content/uploads/sites/1034/2024/08/Nhu-Truong_Headshot-Copy-225x300.jpg",
     "websiteUrl": "https://www.nhutruong.com/",
     "undergradInstitution": "Kenyon College",
-    "undergradYear": 2024,
     "msInstitution": "New York University",
-    "postdocInstitution": "Stanford University"
+    "postdocInstitution": "Stanford University",
+    "undergradYear": 2006,
+    "phdYear": 2020,
+    "phdAdvisors": [
+      "Erik Martinez Kuhonta"
+    ]
   },
   {
     "id": "vp-0843",
@@ -25173,7 +25188,7 @@
     "rank": "Assistant Professor",
     "mdInstitution": "New York University School of Medicine",
     "undergradInstitution": "University of California, San Diego",
-    "undergradYear": 2010,
+    "undergradYear": 2007,
     "portrait": "portraits/vp-0849-andrew-h-nguyen.webp",
     "portraitSource": "https://cdn.cityofhope.org/media/bios/f4c261d0-c316-473e-81ea-148c37c48192/default/nguyen-andrew.jpg"
   },
@@ -25205,8 +25220,7 @@
     ],
     "portrait": "portraits/0850-alexander-h-nguyen-university-of-california-los-angeles.webp",
     "portraitSource": "https://www.uclahealth.org/sites/default/files/styles/portrait_3x4_008000_240x320/public/images/dc/nguyen-alexander-suit-01r5x7.jpg?f=c4d77d8d&itok=-T3qHp3m",
-    "phdInstitution": "University of California, Los Angeles",
-    "undergradYear": 2024,
+    "phdInstitution": "The Rockefeller University",
     "undergradInstitution": "University of California, Berkeley",
     "mdInstitution": "Weill Cornell Medical College",
     "postdocInstitution": "University of California, Los Angeles"
@@ -25558,8 +25572,7 @@
     "mdInstitution": "University of Kansas Medical Center",
     "undergradInstitution": "Creighton University",
     "portrait": "portraits/0869-trang-t-ho-university-of-kansas.webp",
-    "portraitSource": "https://www.kumc.edu/images/_faculty/ho-trang.jpg",
-    "undergradYear": 2013
+    "portraitSource": "https://www.kumc.edu/images/_faculty/ho-trang.jpg"
   },
   {
     "id": "vp-0870",
@@ -25701,8 +25714,7 @@
     "department": "Pharmacy Practice and Translational Research",
     "rank": "Associate Professor",
     "portrait": "portraits/0876-kimberly-a-nguyen-university-of-houston.webp",
-    "portraitSource": "https://www.uh.edu/pharmacy/_images/directory-faculty/nguyen-kimberly-22.jpg",
-    "undergradYear": 2019
+    "portraitSource": "https://www.uh.edu/pharmacy/_images/directory-faculty/nguyen-kimberly-22.jpg"
   },
   {
     "id": "vp-0877",
@@ -25809,8 +25821,7 @@
     "rank": "Associate Professor",
     "mdInstitution": "Albert Einstein College of Medicine",
     "portrait": "portraits/0883-lisa-huynh-stanford-university.webp",
-    "portraitSource": "https://profiles.stanford.edu/proxy/api/cap/profiles/60973/resources/profilephoto/350x350.1509506072859.jpg",
-    "undergradYear": 2014
+    "portraitSource": "https://profiles.stanford.edu/proxy/api/cap/profiles/60973/resources/profilephoto/350x350.1509506072859.jpg"
   },
   {
     "id": "vp-0884",
@@ -25832,7 +25843,6 @@
     "portrait": "portraits/0884-mai-thy-truong-stanford-university.webp",
     "portraitSource": "https://profiles.stanford.edu/proxy/api/cap/profiles/8563/resources/profilephoto/350x350.1509520917900.jpg",
     "scholarUrl": "https://scholar.google.com/citations?user=xYPBjkoAAAAJ",
-    "undergradYear": 2020,
     "undergradInstitution": "University of California, Los Angeles"
   },
   {
@@ -26142,8 +26152,7 @@
     "rank": "Associate Professor",
     "mdInstitution": "University of Texas Southwestern Medical School",
     "portrait": "portraits/0900-kim-hoang-stanford-university.webp",
-    "portraitSource": "https://med.stanford.edu/services/api/cap/profiles/photocache.178804.jpg",
-    "undergradYear": 2017
+    "portraitSource": "https://med.stanford.edu/services/api/cap/profiles/photocache.178804.jpg"
   },
   {
     "id": "vp-0901",
@@ -26222,8 +26231,7 @@
     "mdInstitution": "University of California, Davis",
     "undergradInstitution": "Stanford University",
     "portrait": "portraits/0904-phuong-chi-pham-university-of-california-los-angeles.webp",
-    "portraitSource": "https://uclaoliveview.org/nephrology/wp-content/uploads/2026/06/Chi-Pham-copy-236x300.jpeg",
-    "undergradYear": 1996
+    "portraitSource": "https://uclaoliveview.org/nephrology/wp-content/uploads/2026/06/Chi-Pham-copy-236x300.jpeg"
   },
   {
     "id": "vp-0905",
@@ -26386,8 +26394,7 @@
     "rank": "Assistant Professor",
     "mdInstitution": "Albert Einstein College of Medicine",
     "portrait": "portraits/0912-linh-t-dinh-new-york-university.webp",
-    "portraitSource": "https://nyulangone.org/images/doctors/d/dinh/1225043029/linh-t-dinh-square.jpg",
-    "undergradYear": 2000
+    "portraitSource": "https://nyulangone.org/images/doctors/d/dinh/1225043029/linh-t-dinh-square.jpg"
   },
   {
     "id": "vp-0913",
@@ -26451,8 +26458,7 @@
     "mdInstitution": "University of Kansas School of Medicine",
     "undergradInstitution": "Kansas State University",
     "portrait": "portraits/0915-hieu-m-doan-university-of-kansas.webp",
-    "portraitSource": "https://www.kumc.edu/images/_faculty/doan-hieu.jpg",
-    "undergradYear": 2019
+    "portraitSource": "https://www.kumc.edu/images/_faculty/doan-hieu.jpg"
   },
   {
     "id": "vp-0916",
@@ -26889,9 +26895,14 @@
       "name"
     ],
     "websiteUrl": "https://canhminhdo.github.io/",
-    "undergradYear": 2023,
     "scholarUrl": "https://scholar.google.com/citations?user=r3QfC_gAAAAJ",
-    "linkedinUrl": "https://www.linkedin.com/in/canhminhdo"
+    "linkedinUrl": "https://www.linkedin.com/in/canhminhdo",
+    "undergradInstitution": "National Economics University",
+    "phdYear": 2022,
+    "postdocInstitution": "Japan Advanced Institute of Science and Technology",
+    "phdAdvisors": [
+      "Kazuhiro Ogata"
+    ]
   },
   {
     "id": "vp-0931",
@@ -26948,8 +26959,12 @@
     "directFields": [
       "name"
     ],
-    "undergradYear": 2024,
-    "scholarUrl": "https://scholar.google.com/citations?user=H4gjHdYAAAAJ"
+    "undergradYear": 2018,
+    "scholarUrl": "https://scholar.google.com/citations?user=H4gjHdYAAAAJ",
+    "phdYear": 2022,
+    "phdAdvisors": [
+      "Yasuhiko Nakashima"
+    ]
   },
   {
     "id": "vp-0933",
@@ -27682,8 +27697,10 @@
     ],
     "portrait": "portraits/hong-an-truong-university-of-north-carolina-at-chapel-hill.webp",
     "portraitSource": "https://art.unc.edu/wp-content/uploads/sites/1485/2026/02/Hong-An_edited-scaled-e1776711316678.jpg",
-    "undergradYear": 2017,
-    "websiteUrl": "https://hongantruong.com/"
+    "undergradYear": 1998,
+    "websiteUrl": "https://hongantruong.com/",
+    "undergradInstitution": "University of Arizona",
+    "msInstitution": "University of California, Irvine"
   },
   {
     "id": "vp-0961",
@@ -27754,9 +27771,7 @@
       "Visual Sociology",
       "Disability Studies"
     ],
-    "undergradInstitution": "University of North Texas",
-    "phdInstitution": "University of Washington",
-    "phdYear": 2005,
+    "undergradInstitution": "University of Texas at Austin",
     "undergradYear": 2000,
     "portrait": "portraits/vp-0963-tran-nguyen-templeton.webp",
     "portraitSource": "https://www.tc.columbia.edu/faculty/ttn2114/faculty-profile/TranTempleton-final.jpeg",
@@ -28021,8 +28036,7 @@
     "portraitSource": "https://researcherprofiles.org/profile/Modules/CustomViewPersonGeneralInfo/PhotoHandler.ashx?NodeID=195064&cachekey=922f4954-07d3-46a8-9b9d-48126dc41d6a",
     "directFields": [
       "name"
-    ],
-    "undergradYear": 2015
+    ]
   },
   {
     "id": "vp-0974",
@@ -28518,10 +28532,13 @@
     ],
     "portrait": "portraits/vp-0992-hien-duy-nguyen.webp",
     "portraitSource": "https://www.imi.kyushu-u.ac.jp/wp-content/uploads/2023/10/Hien.jpg",
-    "undergradYear": 2014,
     "phdAdvisors": [
-      "Geoffrey John McLachlan"
-    ]
+      "Geoffrey John McLachlan",
+      "Ian Wood",
+      "Andrew Janke"
+    ],
+    "undergradInstitution": "University of Queensland",
+    "postdocInstitution": "University of Queensland"
   },
   {
     "id": "vp-0993",
@@ -28910,7 +28927,6 @@
     ],
     "portrait": "portraits/1006-son-hong-nghiem-the-university-of-queensland.webp",
     "portraitSource": "https://about.uq.edu.au/sites/default/files/profiles/1237.jpeg",
-    "undergradYear": 2002,
     "vietnameseNameInferred": "Nghiêm Hồng Sơn",
     "phdInstitution": "The University of Queensland",
     "phdYear": 2007,
@@ -28938,7 +28954,8 @@
     "portrait": "portraits/vp-1007-viet-ngu-hoang.webp",
     "portraitSource": "https://scholar.googleusercontent.com/citations?view_op=medium_photo&user=rqIiGpwAAAAJ",
     "vietnameseNameInferred": "Hoàng Việt-Ngữ",
-    "linkedinUrl": "https://www.linkedin.com/in/vincent-hoang-8b60117/"
+    "linkedinUrl": "https://www.linkedin.com/in/vincent-hoang-8b60117/",
+    "msInstitution": "The University of Queensland"
   },
   {
     "id": "vp-1008",
@@ -29015,9 +29032,9 @@
         "year": null
       }
     ],
-    "undergradYear": 2010,
     "vietnameseNameInferred": "Nguyễn Kim-Hương",
-    "linkedinUrl": "https://www.linkedin.com/in/kim-huong-nguyen-64850663"
+    "linkedinUrl": "https://www.linkedin.com/in/kim-huong-nguyen-64850663",
+    "msInstitution": "The University of Queensland"
   },
   {
     "id": "vp-1011",
@@ -29183,9 +29200,13 @@
     ],
     "portrait": "portraits/1019-duy-minh-dang-the-university-of-queensland.webp",
     "portraitSource": "https://smp.uq.edu.au/sites/default/files/styles/uq_core_small_portrait/public/ckfinder/images/staff_profile/10850.jpeg?itok=YFf8L7Wd",
-    "undergradYear": 2014,
     "vietnameseNameInferred": "Đặng Duy-Minh",
-    "linkedinUrl": "https://www.linkedin.com/in/duy-minh-dang-09358917/"
+    "linkedinUrl": "https://www.linkedin.com/in/duy-minh-dang-09358917/",
+    "msInstitution": "University of Toronto",
+    "phdAdvisors": [
+      "Christina Christara",
+      "Kenneth Jackson"
+    ]
   },
   {
     "id": "vp-1020",
@@ -29206,8 +29227,16 @@
     ],
     "portrait": "portraits/1020-tuan-anh-luong-de-montfort-university.webp",
     "portraitSource": "https://www.dmu.ac.uk/webimages/About-DMU-images/Academic-Staff/Tuan-Luong200x285.jpg",
-    "undergradYear": 2024,
-    "vietnameseNameInferred": "Lương Tuấn Anh"
+    "undergradYear": 2003,
+    "vietnameseNameInferred": "Lương Tuấn Anh",
+    "undergradInstitution": "École Polytechnique",
+    "msInstitution": "Princeton University",
+    "phdYear": 2011,
+    "phdAdvisors": [
+      "Pinelopi Goldberg",
+      "Gene Grossman",
+      "Mark Melitz"
+    ]
   },
   {
     "id": "vp-1021",
@@ -30347,9 +30376,7 @@
     "rank": "Associate Professor",
     "phdYear": 2017,
     "phdInstitution": "UiT The Arctic University of Norway",
-    "undergradYear": 2010,
-    "vietnameseNameInferred": "Đinh Thị Hồng Minh",
-    "msInstitution": "University of Birmingham"
+    "vietnameseNameInferred": "Đinh Thị Hồng Minh"
   },
   {
     "id": "vp-1070",
@@ -30489,9 +30516,13 @@
         "source": "https://www.sandiego.edu/news/detail.php?_focus=84441"
       }
     ],
-    "undergradYear": 2009,
     "vietnameseNameInferred": "Ngô Thanh Trúc",
-    "linkedinUrl": "https://www.linkedin.com/in/truc-ngo-429a4140/"
+    "linkedinUrl": "https://www.linkedin.com/in/truc-ngo-429a4140/",
+    "undergradYear": 1997,
+    "phdYear": 2001,
+    "phdAdvisors": [
+      "Charles A. Eckert"
+    ]
   },
   {
     "id": "vp-1075",
@@ -31345,7 +31376,6 @@
     "track": "Tenure-line",
     "department": "Finance, Accounting and Banking",
     "rank": "Associate Professor",
-    "undergradYear": 2019,
     "vietnameseNameInferred": "Lê Hằng",
     "msInstitution": "Durham University",
     "phdInstitution": "Durham University",
@@ -36106,8 +36136,7 @@
     ],
     "phdInstitution": "Charité – Universitätsmedizin Berlin",
     "portrait": "portraits/vp-1302-thi-minh-tam-ta.webp",
-    "portraitSource": "https://www.charite.de/fileadmin/_processed_/d/b/csm_Thi_Mingh_Tam_Ta_Portrait_f7550f8bc7.jpg",
-    "undergradYear": 2025
+    "portraitSource": "https://www.charite.de/fileadmin/_processed_/d/b/csm_Thi_Mingh_Tam_Ta_Portrait_f7550f8bc7.jpg"
   },
   {
     "id": "vp-1303",
@@ -36300,8 +36329,7 @@
     ],
     "phdInstitution": "Columbia University",
     "undergradInstitution": "Cornell University",
-    "websiteUrl": "https://www.bqvlab.org/",
-    "undergradYear": 2019
+    "websiteUrl": "https://www.bqvlab.org/"
   },
   {
     "id": "vp-1311",
@@ -36977,10 +37005,9 @@
     "phdInstitution": "University of Antwerp",
     "phdYear": 2014,
     "websiteUrl": "https://www.meb.ki.se/sites/truvu/",
-    "msInstitution": "Tel-Aviv University",
+    "msInstitution": "Korea Aerospace University",
     "portrait": "portraits/vp-1338-trung-nghia-vu.webp",
     "portraitSource": "https://ki.se/profile-image/trungnghia-vu",
-    "undergradYear": 2006,
     "undergradInstitution": "Vietnam National University, Hanoi"
   },
   {
@@ -37282,9 +37309,7 @@
       "Cancer Care Delivery"
     ],
     "portrait": "portraits/vp-1351-quoc-dien-trinh.webp",
-    "portraitSource": "https://www.urology.pitt.edu/sites/default/files/person-images/Dr.%20Trinh%20Headshot.jpg",
-    "undergradYear": 2021,
-    "msInstitution": "HEC Paris"
+    "portraitSource": "https://www.urology.pitt.edu/sites/default/files/person-images/Dr.%20Trinh%20Headshot.jpg"
   },
   {
     "id": "vp-1352",
@@ -37329,8 +37354,7 @@
       "Ovarian Cancer"
     ],
     "portrait": "portraits/vp-1353-nhu-d-le.webp",
-    "portraitSource": "https://www.bccrc.ca/dept/phs/sites/cancercontrol/files/styles/profile/public/2019-10/CCR_NhuLe.jpeg",
-    "undergradYear": 1992
+    "portraitSource": "https://www.bccrc.ca/dept/phs/sites/cancercontrol/files/styles/profile/public/2019-10/CCR_NhuLe.jpeg"
   },
   {
     "id": "vp-1354",
@@ -37398,8 +37422,7 @@
       "Community-Based Participatory Research",
       "Chronic Disease Prevention"
     ],
-    "phdInstitution": "State University of New York",
-    "undergradYear": 2009
+    "msInstitution": "University at Albany, SUNY"
   },
   {
     "id": "vp-1357",
@@ -37725,7 +37748,7 @@
     "rank": "Associate Professor",
     "track": "Clinical",
     "profileUrl": "https://deptmed.umontreal.ca/departement/les-professeurs/profil/nguyen-quoc-dinh/in34603/",
-    "phdInstitution": "Université de Montréal",
+    "phdInstitution": "McGill University",
     "researchAreas": [
       "Geriatric Medicine",
       "Frailty",
@@ -37733,7 +37756,9 @@
       "AI in Clinical Reasoning"
     ],
     "linkedinUrl": "https://www.linkedin.com/in/quoc-dinh-nguyen/",
-    "undergradYear": 2022
+    "phdYear": 2021,
+    "msInstitution": "Harvard University",
+    "mdInstitution": "Université de Montréal"
   },
   {
     "id": "vp-1371",
@@ -37796,7 +37821,6 @@
       "Chronic Liver Disease",
       "Quantitative Morphometrics"
     ],
-    "undergradYear": 2025,
     "msInstitution": "University of California, Davis"
   },
   {
@@ -38325,7 +38349,11 @@
     "websiteUrl": "https://psychology.clas.asu.edu/research/labs/at-heart-lab",
     "portrait": "portraits/vp-1394-thao-ha.webp",
     "portraitSource": "https://asu.elsevierpure.com/files-asset/940291443/thaoha.png?w=160&f=jpg",
-    "undergradYear": 2007
+    "undergradYear": 2003,
+    "undergradInstitution": "Radboud University Nijmegen",
+    "msInstitution": "Radboud University Nijmegen",
+    "phdYear": 2013,
+    "postdocInstitution": "Arizona State University"
   },
   {
     "id": "vp-1395",
@@ -38645,10 +38673,9 @@
       "Color Science"
     ],
     "phdInstitution": "Technische Universität Ilmenau",
-    "phdYear": 1996,
+    "phdYear": 1989,
     "portrait": "portraits/vp-1408-quoc-khanh-tran.webp",
     "portraitSource": "https://www.etit.tu-darmstadt.de/media/etit/04_personal/professoren_aktuell/Khanh_Tran_Quoc_1180x0.jpg",
-    "undergradYear": 1989,
     "websiteUrl": "https://www.lichttechnik.tu-darmstadt.de/fachgebiet_lichttechnik_lt/index.de.jsp"
   },
   {
@@ -39585,7 +39612,6 @@
       "Water Resources Engineering"
     ],
     "websiteUrl": "https://cfdlabsnu.com",
-    "undergradYear": 2023,
     "phdInstitution": "Karlsruhe Institute of Technology",
     "msInstitution": "Karlsruhe Institute of Technology",
     "postdocInstitution": "University of Waterloo",
@@ -39635,9 +39661,6 @@
       "Antimicrobial Resistance",
       "Diagnostics"
     ],
-    "undergradYear": 1996,
-    "phdInstitution": "University of Freiburg",
-    "phdYear": 2005,
     "msInstitution": "Heidelberg University",
     "mdInstitution": "University of Freiburg"
   },
@@ -39662,8 +39685,7 @@
     ],
     "websiteUrl": "https://lab.research.sickkids.ca/kim/",
     "portrait": "portraits/vp-1449-vy-hong-diep-kim.webp",
-    "portraitSource": "https://www.sickkids.ca/siteassets/images/staff-headshots/vy-kim-headshot-300.png",
-    "undergradYear": 2024
+    "portraitSource": "https://www.sickkids.ca/siteassets/images/staff-headshots/vy-kim-headshot-300.png"
   },
   {
     "id": "vp-1450",
@@ -40106,7 +40128,6 @@
     "websiteUrl": "https://vascular.eng.wayne.edu/",
     "portrait": "portraits/vp-1466-mai-t-lam.webp",
     "portraitSource": "https://people.wayne.edu/profile/fl8539/2155/mj_mai_lam_091416_01web.jpg",
-    "undergradYear": 2023,
     "msInstitution": "University of Michigan",
     "phdInstitution": "University of Michigan",
     "postdocInstitution": "Stanford University",
@@ -40501,7 +40522,6 @@
     ],
     "profileUrl": "https://www.etsmtl.ca/en/research/professors-researchers/tdao",
     "websiteUrl": "https://www.etsmtl.ca/en/research/professors/tdao/",
-    "undergradYear": 2007,
     "msInstitution": "Université de Sherbrooke",
     "undergradInstitution": "Université de Sherbrooke"
   },
@@ -40576,7 +40596,6 @@
       "Respiratory Epidemiology"
     ],
     "profileUrl": "https://profiles.ucsf.edu/ngoc.ly",
-    "undergradYear": 2014,
     "msInstitution": "Harvard University"
   },
   {
@@ -40589,7 +40608,7 @@
     "department": "Department of Anthropology and Sociology & Global Health Centre",
     "city": "Geneva",
     "country": "Switzerland",
-    "mdInstitution": "McGill University",
+    "mdInstitution": "Université de Montréal",
     "phdInstitution": "McGill University",
     "researchAreas": [
       "Medical Anthropology",
@@ -40602,7 +40621,13 @@
     "portrait": "portraits/vp-1485-vinh-kim-nguyen.webp",
     "portraitSource": "https://www.graduateinstitute.ch/sites/internet/files/styles/large/public/2020-12/vinh-kim-nguyen-2.JPG",
     "websiteUrl": "https://www.graduateinstitute.ch/faculty/vinh-kim-nguyen",
-    "undergradYear": 2005
+    "undergradInstitution": "McGill University",
+    "msInstitution": "McGill University",
+    "postdocInstitution": "École des hautes études en sciences sociales",
+    "phdAdvisors": [
+      "Margaret Lock"
+    ],
+    "phdYear": 2001
   },
   {
     "id": "vp-1486",
@@ -40746,7 +40771,6 @@
     "phdYear": 2025,
     "msInstitution": "Simon Fraser University",
     "undergradInstitution": "Victoria University of Wellington",
-    "undergradYear": 2022,
     "portrait": "portraits/vp-1492-nam-v-phan.webp",
     "portraitSource": "https://research-repository.uwa.edu.au/files-asset/584849576/20190208_Nam_Phan-7_resize.jpg",
     "vietnameseNameInferred": "Phan V. Nam"
