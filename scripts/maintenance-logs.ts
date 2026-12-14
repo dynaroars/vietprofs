@@ -25,6 +25,19 @@ export type PortraitQueueItem = {
   note?: string;
 };
 
+// Targeted runs use a synchronized queue for selection, but only their own rows
+// should change on disk. Full reconciliation remains available via --status --sync.
+export function mergePortraitQueue(
+  original: PortraitQueueItem[],
+  updated: PortraitQueueItem[],
+  selected: ReadonlySet<string>,
+): PortraitQueueItem[] {
+  return [
+    ...original.filter((item) => !selected.has(item.id)),
+    ...updated.filter((item) => selected.has(item.id)),
+  ];
+}
+
 type ResearchStatus = 'completed' | 'unresolved' | 'excluded';
 type ResearchOutcome = {
   batch: number;
