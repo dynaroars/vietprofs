@@ -54,7 +54,10 @@
     "msInstitution": "University of Illinois at Chicago",
     "websiteUrl": "https://www.myweb.ttu.edu/tnhondan/",
     "undergradInstitution": "Ho Chi Minh City University of Technology",
-    "undergradYear": 2006
+    "undergradYear": 2006,
+    "phdAdvisors": [
+      "Leland Wilkinson"
+    ]
   },
   {
     "id": "vp-0004",
@@ -1726,7 +1729,10 @@
     "portrait": "portraits/048-quoc-tran-dinh-university-of-north-carolina-at-chapel-hill.webp",
     "portraitSource": "https://stor.unc.edu/wp-content/uploads/sites/1319/2021/05/tran_dinh_quoc.jpg",
     "websiteUrl": "https://quoctd.web.unc.edu/",
-    "linkedinUrl": "https://www.linkedin.com/in/quoc-tran-dinh-ba746846/"
+    "linkedinUrl": "https://www.linkedin.com/in/quoc-tran-dinh-ba746846/",
+    "phdAdvisors": [
+      "Moritz Diehl"
+    ]
   },
   {
     "id": "vp-0049",
@@ -3200,7 +3206,10 @@
     ],
     "portrait": "portraits/084-vy-m-dong-university-of-california-irvine.webp",
     "portraitSource": "https://www.chem.uci.edu/sites/default/files/DSC_3236_Vy_Dong_Web_0.jpg",
-    "websiteUrl": "https://sites.google.com/uci.edu/vydonggroup"
+    "websiteUrl": "https://sites.google.com/uci.edu/vydonggroup",
+    "phdAdvisors": [
+      "David W. C. MacMillan"
+    ]
   },
   {
     "id": "vp-0085",
@@ -3603,7 +3612,10 @@
     "undergradYear": 2009,
     "portrait": "portraits/091-lena-h-nguyen-university-of-texas-at-dallas.webp",
     "portraitSource": "https://profiles.utdallas.edu/storage/media/3477/conversions/Nguyen-medium.jpg",
-    "websiteUrl": "https://labs.utdallas.edu/ndd-epilepsy-lab/"
+    "websiteUrl": "https://labs.utdallas.edu/ndd-epilepsy-lab/",
+    "phdAdvisors": [
+      "Anne E. Anderson"
+    ]
   },
   {
     "id": "vp-0092",
@@ -3947,7 +3959,11 @@
     "portraitSource": "https://cas.uoregon.edu/sites/default/files/uo_profiles/kxn_cas_3eaca5.png",
     "undergradInstitution": "University of California, Santa Barbara",
     "undergradYear": 2011,
-    "websiteUrl": "https://kxngroup.com/"
+    "websiteUrl": "https://kxngroup.com/",
+    "postdocInstitution": "University of Illinois Urbana-Champaign",
+    "phdAdvisors": [
+      "David A. Muller"
+    ]
   },
   {
     "id": "vp-0102",
@@ -8194,7 +8210,10 @@
         "source": "https://now.uiowa.edu/node/3761"
       }
     ],
-    "websiteUrl": "https://johnsoncountydap.sites.uiowa.edu/"
+    "websiteUrl": "https://johnsoncountydap.sites.uiowa.edu/",
+    "phdAdvisors": [
+      "John Yinger"
+    ]
   },
   {
     "id": "vp-0229",
@@ -15830,7 +15849,10 @@
     "phdInstitution": "Columbia University",
     "portrait": "portraits/525-helen-tran-university-of-toronto.webp",
     "portraitSource": "https://pandemics.utoronto.ca/wp-content/uploads/2024/05/Helen-Tran.png",
-    "websiteUrl": "https://helen-t.com"
+    "websiteUrl": "https://helen-t.com",
+    "phdAdvisors": [
+      "Luis M. Campos"
+    ]
   },
   {
     "id": "vp-0509",
@@ -20983,7 +21005,16 @@
     "portrait": "portraits/715-emma-nguyen-newcastle-university.webp",
     "portraitSource": "https://includes.ncl.ac.uk/cmswebservices/myimpact/2020ws/picture/picture.php?wk=elll&pk=emma.nguyen",
     "websiteUrl": "https://emmanguyenling.github.io/",
-    "postdocInstitution": "University of California, Irvine"
+    "postdocInstitution": "University of California, Irvine",
+    "msInstitution": "University of Connecticut",
+    "undergradInstitution": "University of Maryland, College Park",
+    "undergradYear": 2013,
+    "phdAdvisors": [
+      "William Snyder",
+      "Lisa Pearl",
+      "Diane Lillo-Martin",
+      "Letitia Naigles"
+    ]
   },
   {
     "id": "vp-0694",
@@ -22547,7 +22578,12 @@
     "undergradInstitution": "Korea Advanced Institute of Science and Technology",
     "undergradYear": 2017,
     "portrait": "portraits/trang-bui-university-of-saskatchewan.webp",
-    "portraitSource": "https://tqtbui.github.io/author/tqtbui/avatar_hu89b7106660c987da498132efa2bd6fc5_2910932_250x250_fill_q90_lanczos_center.jpg"
+    "portraitSource": "https://tqtbui.github.io/author/tqtbui/avatar_hu89b7106660c987da498132efa2bd6fc5_2910932_250x250_fill_q90_lanczos_center.jpg",
+    "postdocInstitution": "University of Rochester",
+    "phdAdvisors": [
+      "Stefan Steiner",
+      "Nathaniel Stevens"
+    ]
   },
   {
     "id": "vp-0747",
@@ -23926,7 +23962,11 @@
     "websiteUrl": "https://www.insead.edu/faculty-personal-site/quy-huy",
     "phdInstitution": "McGill University",
     "phdYear": 1999,
-    "msInstitution": "McGill University"
+    "msInstitution": "McGill University",
+    "phdAdvisors": [
+      "Henry Mintzberg",
+      "Frances Westley"
+    ]
   },
   {
     "id": "vp-0801",
@@ -27790,7 +27830,10 @@
     "msInstitution": "Stanford University",
     "phdInstitution": "University of California, San Francisco",
     "undergradYear": 2010,
-    "phdYear": 2017
+    "phdYear": 2017,
+    "phdAdvisors": [
+      "Roger Nicoll"
+    ]
   },
   {
     "id": "vp-0966",
@@ -28696,7 +28739,11 @@
     "postdocInstitution": "ETH Zurich",
     "portrait": "portraits/vp-0998-muoi-tran.webp",
     "portraitSource": "https://www.chalmers.se/_next/image/?url=https%3A%2F%2Fcms.www.chalmers.se%2FMedia%2Fg31o2j5d%2Fmuoi.jpeg%3Fwidth%3D600%26height%3D600%26v%3D1dbe75c624ecae0%26quality%3D60%26format%3Dwebp&w=640&q=90",
-    "linkedinUrl": "https://www.linkedin.com/in/muoi-tran/"
+    "linkedinUrl": "https://www.linkedin.com/in/muoi-tran/",
+    "phdAdvisors": [
+      "Zhenkai Liang",
+      "Min Suk Kang"
+    ]
   },
   {
     "id": "vp-0999",
@@ -29378,7 +29425,11 @@
     "vietnameseNameInferred": "Hoàng Trung Lai",
     "undergradInstitution": "National Economics University",
     "msInstitution": "Lincoln University",
-    "phdYear": 2022
+    "phdYear": 2022,
+    "phdAdvisors": [
+      "Dirk Baur",
+      "Joey Yang"
+    ]
   },
   {
     "id": "vp-1030",
@@ -32028,7 +32079,11 @@
     "undergradInstitution": "University of Science, Vietnam National University Ho Chi Minh City",
     "undergradYear": 2006,
     "scholarUrl": "https://scholar.google.com/citations?user=S-ZTfR8AAAAJ",
-    "msInstitution": "Université d'Orléans"
+    "msInstitution": "Université d'Orléans",
+    "phdAdvisors": [
+      "Catalin Trenchea",
+      "William Layton"
+    ]
   },
   {
     "id": "vp-1148",
@@ -41075,7 +41130,11 @@
     "portraitSource": "https://sites.google.com/sitesv-images-rt/APXyLQdraLBs9z0fG7Pn97LzImLG-TJhXOVOd9O7ha6XLj1u8T3i6R82bf71CJK8GxXw2MsF0xTYup8VY5UlV5TpQj1kZo54qJHNbdKIMsPE01SvMnHgD4OxnWEgYtU0NFrhGNtD9RHGW20dCBYYTaaoDzGt55AoSD-wfodkRCWUkDlEc1EGzRbFv4L9vSYnK9Q=w1280",
     "websiteUrl": "https://dattran24.github.io/",
     "scholarUrl": "https://scholar.google.com/citations?user=9V5qSRcAAAAJ",
-    "linkedinUrl": "https://www.linkedin.com/in/dat-tran-4b778a202/"
+    "linkedinUrl": "https://www.linkedin.com/in/dat-tran-4b778a202/",
+    "phdAdvisors": [
+      "Boris Mordukhovich",
+      "Pham Duy Khanh"
+    ]
   },
   {
     "id": "vp-1533",
@@ -41274,7 +41333,11 @@
     "phdInstitution": "Karlstad University",
     "undergradInstitution": "University of Science, Vietnam National University Ho Chi Minh City",
     "undergradYear": 2015,
-    "postdocInstitution": "Indiana University Bloomington"
+    "postdocInstitution": "Indiana University Bloomington",
+    "phdAdvisors": [
+      "Adrian Muntean",
+      "Matteo Colangeli"
+    ]
   },
   {
     "id": "vp-1540",
@@ -41742,7 +41805,11 @@
       "name"
     ],
     "websiteUrl": "https://sites.google.com/site/trangphanlinguist/",
-    "linkedinUrl": "https://www.linkedin.com/in/trang-phan-04422210/"
+    "linkedinUrl": "https://www.linkedin.com/in/trang-phan-04422210/",
+    "postdocInstitution": "Ghent University",
+    "phdAdvisors": [
+      "Nigel Duffield"
+    ]
   },
   {
     "id": "vp-1560",
@@ -48515,7 +48582,12 @@
     "phdYear": 2021,
     "portrait": "portraits/vp-1864-tung-kieu.webp",
     "portraitSource": "https://vbn.aau.dk/files-asset/752117804/VuThanhTungKieu.jpg?w=160&f=jpg",
-    "vietnameseNameInferred": "Kiều Tùng"
+    "vietnameseNameInferred": "Kiều Tùng",
+    "postdocInstitution": "Aalborg University",
+    "phdAdvisors": [
+      "Christian S. Jensen",
+      "Bin Yang"
+    ]
   },
   {
     "id": "vp-1865",
@@ -53425,7 +53497,10 @@
     "phdYear": 2015,
     "portrait": "portraits/vp-2098-giang-tran.webp",
     "portraitSource": "https://uwaterloo.ca/applied-mathematics/sites/default/files/uploads/images/3197_colour_web.jpg",
-    "websiteUrl": "https://uwaterloo.ca/scholar/g6tran/home"
+    "websiteUrl": "https://uwaterloo.ca/scholar/g6tran/home",
+    "phdAdvisors": [
+      "Stanley Osher"
+    ]
   },
   {
     "id": "vp-2099",
@@ -56037,7 +56112,12 @@
     "phdInstitution": "Erasmus University Rotterdam",
     "phdYear": 2026,
     "linkedinUrl": "https://www.linkedin.com/in/phuonghoanle",
-    "websiteUrl": "https://phuonghoanle.com/"
+    "websiteUrl": "https://phuonghoanle.com/",
+    "phdAdvisors": [
+      "Vidhi Chaudhri",
+      "Yijing Wang",
+      "Susanne Janssen"
+    ]
   },
   {
     "id": "vp-2215",
@@ -57535,7 +57615,10 @@
     "portrait": "portraits/vp-2288-diana-khoi-nguyen.webp",
     "portraitSource": "https://www.english.pitt.edu/sites/default/files/styles/person_large/public/person-images/dkn_2-680x600-0_0-1874_1652.jpg?itok=nzcXf2rw",
     "vietnameseNameInferred": "Nguyễn Khôi Diana",
-    "msInstitution": "Columbia University"
+    "msInstitution": "Columbia University",
+    "phdAdvisors": [
+      "Bin Ramke"
+    ]
   },
   {
     "id": "vp-2289",
@@ -60642,7 +60725,11 @@
     "linkedinUrl": "https://www.linkedin.com/in/tuong-van-vu84",
     "scholarUrl": "https://scholar.google.com/citations?user=4Ql7dnkAAAAJ",
     "portrait": "portraits/vp-2435-tuongvan-vu.webp",
-    "portraitSource": "https://research.vu.nl/files-asset/328112224/PS_3273-VU_wetenschappers_TuongVan_Vu_2024A.jpg?w=160&f=jpg"
+    "portraitSource": "https://research.vu.nl/files-asset/328112224/PS_3273-VU_wetenschappers_TuongVan_Vu_2024A.jpg?w=160&f=jpg",
+    "phdAdvisors": [
+      "Lydia Krabbendam",
+      "Catrin Finkenauer"
+    ]
   },
   {
     "id": "vp-2436",
@@ -63198,7 +63285,10 @@
     ],
     "portrait": "portraits/vp-2544-hiep-quang-luong.webp",
     "portraitSource": "https://urc.ugent.be/author/hiep-luong/avatar_hu69a32ee507d5b3a94ba38a184198e4b5_544040_270x270_fill_q90_lanczos_center.jpg",
-    "vietnameseNameInferred": "Lương Quang Hiệp"
+    "vietnameseNameInferred": "Lương Quang Hiệp",
+    "phdAdvisors": [
+      "Wilfried Philips"
+    ]
   },
   {
     "id": "vp-2545",
@@ -64349,7 +64439,10 @@
       "Collective Learning",
       "Agricultural Outsourcing"
     ],
-    "vietnameseNameInferred": "Nguyễn Thị Diệu Phương Geneviève"
+    "vietnameseNameInferred": "Nguyễn Thị Diệu Phương Geneviève",
+    "phdAdvisors": [
+      "Douglas H. Graham"
+    ]
   },
   {
     "id": "vp-2594",
@@ -69279,7 +69372,10 @@
     "portrait": "portraits/vp-2831-christine-ngoc-ngo.webp",
     "portraitSource": "https://www.bucknell.edu/sites/default/files/styles/faculty_page_photo/public/libris/C00001GOQFVeT0YE/G0000hRJySpIobZY/ChristineNgo001.jpg",
     "vietnameseNameInferred": "Ngô Ngọc Christine",
-    "websiteUrl": "https://sites.google.com/view/christine-ngo/home"
+    "websiteUrl": "https://sites.google.com/view/christine-ngo/home",
+    "phdAdvisors": [
+      "Mushtaq H. Khan"
+    ]
   },
   {
     "id": "vp-2832",
@@ -71319,7 +71415,11 @@
     "linkedinUrl": "https://www.linkedin.com/in/trungbui/",
     "portrait": "portraits/vp-2924-trung-bui.webp",
     "portraitSource": "https://research.adobe.com/wp-content/uploads/2015/10/person-trung-bui.jpg",
-    "websiteUrl": "https://sites.google.com/site/trungbuistanford/"
+    "websiteUrl": "https://sites.google.com/site/trungbuistanford/",
+    "phdAdvisors": [
+      "A. Nijholt",
+      "J. Zwiers"
+    ]
   },
   {
     "id": "vp-2925",
@@ -81776,7 +81876,11 @@
     "profileUrl": "https://uwaterloo.ca/physics-astronomy/profile/l24dang",
     "websiteUrl": "https://lisadang27.github.io/",
     "city": "Waterloo",
-    "state": "Ontario"
+    "state": "Ontario",
+    "postdocInstitution": "Université de Montréal",
+    "phdAdvisors": [
+      "Nicolas Cowan"
+    ]
   },
   {
     "id": "vp-3373",
@@ -82982,7 +83086,12 @@
     "city": "Glassboro",
     "state": "New Jersey",
     "portrait": "portraits/vp-3425-hieu-d-nguyen.webp",
-    "portraitSource": "https://csm.rowan.edu/_images/facultystaffmain/nguyen,-heiu-duc.jpg"
+    "portraitSource": "https://csm.rowan.edu/_images/facultystaffmain/nguyen,-heiu-duc.jpg",
+    "undergradInstitution": "University of Minnesota",
+    "undergradYear": 1990,
+    "phdAdvisors": [
+      "Joseph A. Wolf"
+    ]
   },
   {
     "id": "vp-3426",
@@ -83089,7 +83198,14 @@
       "Mathematics"
     ],
     "portrait": "portraits/vp-3430-nham-vo-ngo.webp",
-    "portraitSource": "https://ung.edu/directory/_uploads/images/profile/ngo-nham.jpg"
+    "portraitSource": "https://ung.edu/directory/_uploads/images/profile/ngo-nham.jpg",
+    "undergradInstitution": "Vietnam National University, Ho Chi Minh City",
+    "undergradYear": 2004,
+    "msInstitution": "New Mexico State University",
+    "postdocInstitution": "University of Arizona",
+    "phdAdvisors": [
+      "Daniel K. Nakano"
+    ]
   },
   {
     "id": "vp-3431",
@@ -83327,7 +83443,13 @@
     "city": "Tallahassee",
     "state": "Florida",
     "portrait": "portraits/vp-3441-thang-nguyen-florida-state-university.webp",
-    "portraitSource": "https://mathematics.fsu.edu/sites/default/files/2026-10/20260831_Mathematics_Thang-Nguyen_Headshot_900x600%20copy.jpg"
+    "portraitSource": "https://mathematics.fsu.edu/sites/default/files/2026-10/20260831_Mathematics_Thang-Nguyen_Headshot_900x600%20copy.jpg",
+    "undergradInstitution": "University of Science, Vietnam National University Ho Chi Minh City",
+    "undergradYear": 2008,
+    "postdocInstitution": "University of Michigan",
+    "phdAdvisors": [
+      "David Fisher"
+    ]
   },
   {
     "id": "vp-3442",
@@ -85523,7 +85645,10 @@
     "postdocInstitution": "University of Southern California",
     "websiteUrl": "https://www.khuu-lab.com/",
     "portrait": "portraits/vp-3536-thien-khuu.webp",
-    "portraitSource": "https://www.reed.edu/faculty-profiles/profiles/photos/khuu-thien.jpg?1793030583113"
+    "portraitSource": "https://www.reed.edu/faculty-profiles/profiles/photos/khuu-thien.jpg?1793030583113",
+    "phdAdvisors": [
+      "Mark A. Johnson"
+    ]
   },
   {
     "id": "vp-3537",
@@ -85569,7 +85694,11 @@
     "city": "Indianapolis",
     "state": "Indiana",
     "portrait": "portraits/vp-3538-quynh-anh-nguyen.webp",
-    "portraitSource": "https://www.uindy.edu/cas/mathematics/images/nguyen_anh.jpg"
+    "portraitSource": "https://www.uindy.edu/cas/mathematics/images/nguyen_anh.jpg",
+    "postdocInstitution": "Indiana University–Purdue University Indianapolis",
+    "phdAdvisors": [
+      "Rodica Curtu"
+    ]
   },
   {
     "id": "vp-3539",
@@ -86845,7 +86974,10 @@
     "profileUrl": "https://www.pdx.edu/profile/exists?id=mnn3",
     "country": "United States",
     "vietnameseNameInferred": "Nguyễn Mậu Nam",
-    "websiteUrl": "https://sites.google.com/pdx.edu/dr-mau-nam-nguyen/home"
+    "websiteUrl": "https://sites.google.com/pdx.edu/dr-mau-nam-nguyen/home",
+    "phdAdvisors": [
+      "Boris Mordukhovich"
+    ]
   },
   {
     "id": "vp-3594",
@@ -97563,7 +97695,10 @@
     "undergradInstitution": "The Ohio State University",
     "undergradYear": 2016,
     "portrait": "portraits/vp-4117-henry-khoa-tran.webp",
-    "portraitSource": "https://www.faculty.msstate.edu/sites/www.faculty.msstate.edu/files/styles/msstatedrupal_medium/public/2026-09/MEITU_20260406_210404174.jpg?itok=6jfnTtFw"
+    "portraitSource": "https://www.faculty.msstate.edu/sites/www.faculty.msstate.edu/files/styles/msstatedrupal_medium/public/2026-09/MEITU_20260406_210404174.jpg?itok=6jfnTtFw",
+    "phdAdvisors": [
+      "Troy Van Voorhis"
+    ]
   },
   {
     "id": "vp-4118",
@@ -114358,7 +114493,14 @@
     "profileUrl": "https://www.pnw.edu/math-stats/about-us/faculty/",
     "websiteUrl": "https://thuyend.github.io/",
     "phdInstitution": "University of Houston",
-    "phdYear": 2022
+    "phdYear": 2022,
+    "msInstitution": "Université Sorbonne Paris Nord",
+    "undergradInstitution": "University of Science, Vietnam National University Ho Chi Minh City",
+    "undergradYear": 2015,
+    "phdAdvisors": [
+      "Yuliya Gorb",
+      "Silvia Jiménez Bolaños"
+    ]
   },
   {
     "id": "vp-4979",
@@ -116639,7 +116781,14 @@
     "profileUrl": "https://www.tamucc.edu/files/php/views/faculty-details.php?profile=Huyen_Le",
     "websiteUrl": "https://sites.google.com/view/huyenle",
     "phdInstitution": "University of Iowa",
-    "phdYear": 2019
+    "phdYear": 2019,
+    "postdocInstitution": "National Center for Toxicological Research",
+    "undergradInstitution": "Hanoi University of Science and Technology",
+    "undergradYear": 2010,
+    "msInstitution": "Pohang University of Science and Technology",
+    "phdAdvisors": [
+      "Zubair Shafiq"
+    ]
   },
   {
     "id": "vp-5088",
