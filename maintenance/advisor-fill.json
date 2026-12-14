@@ -148,9 +148,12 @@
       "source": "https://www.ccs.neu.edu/home/hlnguyen/"
     },
     "vp-0025": {
-      "checkedAt": "2026-11-28",
-      "outcome": "not-found",
-      "note": "Checked personal site/profile page (little or no advisor text, JS-only or empty pages), search for dissertation/MGP; no explicit advisor statement found"
+      "checkedAt": "2026-12-14",
+      "outcome": "applied",
+      "advisors": [
+        "Harry Xu"
+      ],
+      "source": "https://khanhtn1.bitbucket.io/Academic_CV.pdf"
     },
     "vp-0027": {
       "checkedAt": "2026-11-28",
@@ -187,14 +190,12 @@
       "note": "Checked personal site/profile page (little or no advisor text, JS-only or empty pages), search for dissertation/MGP; no explicit advisor statement found"
     },
     "vp-0033": {
-      "checkedAt": "2026-11-28",
-      "outcome": "held",
+      "checkedAt": "2026-12-14",
+      "outcome": "applied",
       "advisors": [
-        "Ralph Grishman",
-        "Kyunghyun Cho"
+        "Ralph Grishman"
       ],
-      "source": "https://thienhuunguyen.github.io/",
-      "note": "\"working with\" [held by auditor]"
+      "source": "https://cs.nyu.edu/media/publications/nguyen_thien_huu.pdf"
     },
     "vp-0034": {
       "checkedAt": "2026-11-28",
@@ -465,6 +466,14 @@
       "outcome": "not-found",
       "note": "UC Davis pages name no advisor; Academic Tree (reported Laskar) blocked by Turnstile and not read; no GT thesis record found."
     },
+    "vp-0082": {
+      "checkedAt": "2026-12-14",
+      "outcome": "applied",
+      "advisors": [
+        "Slobodan Cuk"
+      ],
+      "source": "https://resolver.caltech.edu/CaltechETD:etd-04222005-160253"
+    },
     "vp-0084": {
       "checkedAt": "2026-11-28",
       "outcome": "held",
@@ -484,13 +493,12 @@
       "note": "Wikipedia, citing a TechConnect bio; UCSB page names no advisor [held by auditor]"
     },
     "vp-0087": {
-      "checkedAt": "2026-11-28",
-      "outcome": "held",
+      "checkedAt": "2026-12-14",
+      "outcome": "applied",
       "advisors": [
         "David Y. Gin"
       ],
-      "source": "https://clasprofiles.wayne.edu/profile/gl9580",
-      "note": "Group-membership phrasing followed by his Ph.D. thesis [held by auditor]"
+      "source": "https://people.wayne.edu/profile/gl9580/1578/nguyen-cv.pdf"
     },
     "vp-0088": {
       "checkedAt": "2026-11-28",
@@ -685,6 +693,14 @@
       "checkedAt": "2026-11-28",
       "outcome": "not-found",
       "note": "Personal site, MTU profile, searches checked; no explicit advisor."
+    },
+    "vp-0157": {
+      "checkedAt": "2026-12-14",
+      "outcome": "applied",
+      "advisors": [
+        "Günter Hitsch"
+      ],
+      "source": "https://knowledge.uchicago.edu/records/zjgvg-qxp27"
     },
     "vp-0208": {
       "checkedAt": "2026-11-28",
@@ -888,6 +904,14 @@
       "outcome": "not-found",
       "note": "Lab and CCNY profile checked; UCSB 2004 advisor not found."
     },
+    "vp-0402": {
+      "checkedAt": "2026-12-14",
+      "outcome": "applied",
+      "advisors": [
+        "Joseph Greenberg"
+      ],
+      "source": "https://mcgill.scholaris.ca/handle/20.500.14905/131735"
+    },
     "vp-0404": {
       "checkedAt": "2026-11-28",
       "outcome": "applied",
@@ -895,6 +919,14 @@
         "Jeffery R. Roesler"
       ],
       "source": "https://www.mtu.edu/cege/people/faculty-staff/faculty/tran/quang-tran-cv.pdf"
+    },
+    "vp-0414": {
+      "checkedAt": "2026-12-14",
+      "outcome": "applied",
+      "advisors": [
+        "Karlos Arregi"
+      ],
+      "source": "https://knowledge.uchicago.edu/records/qmkny-m4z08"
     },
     "vp-0418": {
       "checkedAt": "2026-11-28",
@@ -1018,6 +1050,14 @@
       "outcome": "not-found",
       "note": "UofT profile only says \"National Defense Science and Engineering Graduate fellow with Prof. Campos at Columbia\" without naming PhD advisor; personal site, members page checked"
     },
+    "vp-0514": {
+      "checkedAt": "2026-12-14",
+      "outcome": "applied",
+      "advisors": [
+        "Matthew Liebman"
+      ],
+      "source": "https://www.susag.iastate.edu/people/huong-nguyen"
+    },
     "vp-0515": {
       "checkedAt": "2026-11-28",
       "outcome": "not-found",
@@ -1130,9 +1170,12 @@
       "note": "Checked personal site and official profile (and CV/bio pages where linked); no explicit PhD advisor statement."
     },
     "vp-0566": {
-      "checkedAt": "2026-11-28",
-      "outcome": "not-found",
-      "note": "Checked personal site and official profile (and CV/bio pages where linked); no explicit PhD advisor statement."
+      "checkedAt": "2026-12-14",
+      "outcome": "applied",
+      "advisors": [
+        "Philippas Tsigas"
+      ],
+      "source": "https://www.cse.chalmers.se/~tsigas/papers/Phuong-PhD-Thesis.pdf"
     },
     "vp-0567": {
       "checkedAt": "2026-11-28",
@@ -1283,10 +1326,27 @@
       "outcome": "not-found",
       "note": "Checked personal website, official profile page, and web searches for dissertation/repository metadata; no page explicitly naming the PhD advisor found (unfetchable repositories or none). Unverified search leads not recorded."
     },
+    "vp-0655": {
+      "checkedAt": "2026-12-14",
+      "outcome": "applied",
+      "advisors": [
+        "Jean-Pierre Julien"
+      ],
+      "source": "https://mcgill.scholaris.ca/handle/20.500.14905/95490"
+    },
     "vp-0657": {
       "checkedAt": "2026-11-28",
       "outcome": "not-found",
       "note": "Checked personal website, official profile page, and web searches for dissertation/repository metadata; no page explicitly naming the PhD advisor found (unfetchable repositories or none). Unverified search leads not recorded."
+    },
+    "vp-0658": {
+      "checkedAt": "2026-12-14",
+      "outcome": "applied",
+      "advisors": [
+        "Claudia A. Mitchell",
+        "Anthony W. Pare"
+      ],
+      "source": "https://mcgill.scholaris.ca/handle/20.500.14905/88482?locale=fr"
     },
     "vp-0659": {
       "checkedAt": "2026-11-28",
@@ -1320,9 +1380,12 @@
       "source": "https://tvnguyen.group/about/"
     },
     "vp-0702": {
-      "checkedAt": "2026-11-28",
-      "outcome": "not-found",
-      "note": "Checked personal website, official profile page, and web searches for dissertation/repository metadata; no page explicitly naming the PhD advisor found (unfetchable repositories or none). Unverified search leads not recorded."
+      "checkedAt": "2026-12-14",
+      "outcome": "applied",
+      "advisors": [
+        "Zetian Mi"
+      ],
+      "source": "https://mcgill.scholaris.ca/handle/20.500.14905/136042"
     },
     "vp-0707": {
       "checkedAt": "2026-11-28",
@@ -1473,14 +1536,33 @@
       "source": "https://sites.google.com/site/phamninh/"
     },
     "vp-0817": {
-      "checkedAt": "2026-11-28",
-      "outcome": "not-found",
-      "note": "Checked personal website, official profile, and available dissertation/genealogy sources; no page explicitly naming the PhD advisor was fetched"
+      "checkedAt": "2026-12-14",
+      "outcome": "applied",
+      "advisors": [
+        "Daniele Zonta",
+        "Maurizio Ferrari",
+        "Lidia Żur"
+      ],
+      "source": "https://tesidottorato.depositolegale.it/bitstream/20.500.14242/91027/2/PhD_thesis_Tran_Thi_Ngoc_Lam.pdf"
+    },
+    "vp-0837": {
+      "checkedAt": "2026-12-14",
+      "outcome": "applied",
+      "advisors": [
+        "Julia van Weert",
+        "Ellen Smets",
+        "Eugène Loos",
+        "Nadine Bol"
+      ],
+      "source": "http://minhhaonguyen.com/wp-content/uploads/2024/11/Curriculum-Vitae-Nov-2024-ONLINE.pdf"
     },
     "vp-0841": {
-      "checkedAt": "2026-11-28",
-      "outcome": "not-found",
-      "note": "Checked personal website, official profile, and available dissertation/genealogy sources; no page explicitly naming the PhD advisor was fetched"
+      "checkedAt": "2026-12-14",
+      "outcome": "applied",
+      "advisors": [
+        "Dusit Niyato"
+      ],
+      "source": "https://sites.google.com/view/dinh-thai-hoang/biography"
     },
     "vp-0843": {
       "checkedAt": "2026-11-28",
@@ -1731,6 +1813,14 @@
       "outcome": "not-found",
       "note": "Checked personal website, official profile, and available dissertation/genealogy sources; no page explicitly naming the PhD advisor was fetched"
     },
+    "vp-1179": {
+      "checkedAt": "2026-12-14",
+      "outcome": "applied",
+      "advisors": [
+        "E. Hossain"
+      ],
+      "source": "https://mspace.lib.umanitoba.ca/server/api/core/bitstreams/56de07c2-ccb2-47ba-b0fd-d7b6a45f3a48/content"
+    },
     "vp-1181": {
       "checkedAt": "2026-11-28",
       "outcome": "applied",
@@ -1827,9 +1917,12 @@
       "note": "Checked personal website, official profile, and available dissertation/genealogy sources; no page explicitly naming the PhD advisor was fetched"
     },
     "vp-1248": {
-      "checkedAt": "2026-11-28",
-      "outcome": "not-found",
-      "note": "Checked personal website, official profile, and available dissertation/genealogy sources; no page explicitly naming the PhD advisor was fetched"
+      "checkedAt": "2026-12-14",
+      "outcome": "applied",
+      "advisors": [
+        "Kiyoshi Nagai"
+      ],
+      "source": "https://www2.mrc-lmb.cam.ac.uk/groups/nguyen/wp-content/uploads/sites/26/nguyen_CVFeb20_website.pdf"
     },
     "vp-1251": {
       "checkedAt": "2026-11-28",
@@ -1910,6 +2003,14 @@
       "outcome": "not-found",
       "note": "Checked site and ISMLL page (thesis listed, no advisor named)."
     },
+    "vp-1335": {
+      "checkedAt": "2026-12-14",
+      "outcome": "applied",
+      "advisors": [
+        "Eleftherios Goulielmakis"
+      ],
+      "source": "https://edoc.ub.uni-muenchen.de/18990/1/Luu_Tran_Trung.pdf"
+    },
     "vp-1384": {
       "checkedAt": "2026-11-28",
       "outcome": "not-found",
@@ -1975,10 +2076,27 @@
       ],
       "source": "https://www.idref.fr/280508786"
     },
+    "vp-1546": {
+      "checkedAt": "2026-12-14",
+      "outcome": "applied",
+      "advisors": [
+        "Boris Mordukhovich"
+      ],
+      "source": "https://sites.google.com/site/tancaowebsite/"
+    },
     "vp-1561": {
       "checkedAt": "2026-11-28",
       "outcome": "not-found",
       "note": "Checked website and UALR profile; UOW thesis record not reachable."
+    },
+    "vp-1562": {
+      "checkedAt": "2026-12-14",
+      "outcome": "applied",
+      "advisors": [
+        "Almut Veraart",
+        "Grigorios A. Pavliotis"
+      ],
+      "source": "https://drmichelenguyen.com/cv/"
     },
     "vp-1592": {
       "checkedAt": "2026-11-28",
@@ -1998,6 +2116,14 @@
       ],
       "source": "https://ori.ox.ac.uk/people/kim-tien-ly"
     },
+    "vp-1717": {
+      "checkedAt": "2026-12-14",
+      "outcome": "applied",
+      "advisors": [
+        "Wei-Ming Ni"
+      ],
+      "source": "https://web.math.utk.edu/~tphan2/cvs.pdf"
+    },
     "vp-1752": {
       "checkedAt": "2026-11-28",
       "outcome": "applied",
@@ -2014,6 +2140,14 @@
         "Brigitte Plateau"
       ],
       "source": "https://api.archives-ouvertes.fr/search/?q=halId_s:tel-00009533&fl=authFullName_s,title_s,director_s"
+    },
+    "vp-1781": {
+      "checkedAt": "2026-12-14",
+      "outcome": "applied",
+      "advisors": [
+        "Haiyuan Yu"
+      ],
+      "source": "https://www.tommyvolab.com/about-tommy-vo"
     },
     "vp-1794": {
       "checkedAt": "2026-11-28",
@@ -2236,6 +2370,14 @@
       ],
       "source": "https://mathgenealogy.com/id.php?id=293319"
     },
+    "vp-2989": {
+      "checkedAt": "2026-12-14",
+      "outcome": "applied",
+      "advisors": [
+        "Susan Holmes"
+      ],
+      "source": "https://nlhuong.github.io/"
+    },
     "vp-2994": {
       "checkedAt": "2026-12-04",
       "outcome": "not-found",
@@ -2262,6 +2404,15 @@
         "Peter Christen"
       ],
       "source": "https://openresearch-repository.anu.edu.au/server/api/discover/search/objects?query=Khoi-Nguyen%20Tran%20Wikipedia%20vandalism%20thesis%20Christen&dsoType=ITEM"
+    },
+    "vp-3127": {
+      "checkedAt": "2026-12-14",
+      "outcome": "applied",
+      "advisors": [
+        "Shanling Li",
+        "Saibal Ray"
+      ],
+      "source": "https://mcgill.scholaris.ca/handle/20.500.14905/122616?locale=fr"
     },
     "vp-3129": {
       "checkedAt": "2026-11-28",
@@ -2496,6 +2647,14 @@
       ],
       "source": "https://vhvkhoa.github.io/"
     },
+    "vp-4508": {
+      "checkedAt": "2026-12-14",
+      "outcome": "applied",
+      "advisors": [
+        "Maxime Bouchard"
+      ],
+      "source": "https://mcgill.scholaris.ca/handle/20.500.14905/128723"
+    },
     "vp-4775": {
       "checkedAt": "2026-11-28",
       "outcome": "applied",
@@ -2552,6 +2711,14 @@
         "Minh-Ngoc Tran"
       ],
       "source": "https://sites.google.com/view/khuedungdang/"
+    },
+    "vp-5451": {
+      "checkedAt": "2026-12-14",
+      "outcome": "applied",
+      "advisors": [
+        "Christopher P. Manfredi"
+      ],
+      "source": "https://mcgill.scholaris.ca/handle/20.500.14905/127869"
     },
     "vp-5468": {
       "checkedAt": "2026-11-28",

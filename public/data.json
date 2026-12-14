@@ -854,7 +854,10 @@
     "undergradYear": 2012,
     "country": "United States",
     "portrait": "portraits/025-khanh-nguyen-texas-a-m-university.webp",
-    "portraitSource": "https://khanhtn.engr.tamu.edu/wp-content/uploads/sites/205/2020/10/Khanh5B.jpg"
+    "portraitSource": "https://khanhtn.engr.tamu.edu/wp-content/uploads/sites/205/2020/10/Khanh5B.jpg",
+    "phdAdvisors": [
+      "Harry Xu"
+    ]
   },
   {
     "id": "vp-0026",
@@ -1148,7 +1151,10 @@
       }
     ],
     "portrait": "portraits/033-thien-huu-nguyen-university-of-oregon.webp",
-    "portraitSource": "https://ix.cs.uoregon.edu/~thien/assets/thien-img/thien.png"
+    "portraitSource": "https://ix.cs.uoregon.edu/~thien/assets/thien-img/thien.png",
+    "phdAdvisors": [
+      "Ralph Grishman"
+    ]
   },
   {
     "id": "vp-0034",
@@ -3087,7 +3093,10 @@
         "source": "https://ece.vt.edu/people/profile/ngo.html"
       }
     ],
-    "websiteUrl": "http://www.cpes.vt.edu/public/aboutus/bios/bio_ngo.php"
+    "websiteUrl": "http://www.cpes.vt.edu/public/aboutus/bios/bio_ngo.php",
+    "phdAdvisors": [
+      "Slobodan Cuk"
+    ]
   },
   {
     "id": "vp-0083",
@@ -3446,7 +3455,10 @@
       }
     ],
     "websiteUrl": "https://s.wayne.edu/nguyengroup/",
-    "postdocInstitution": "Stanford University"
+    "postdocInstitution": "Stanford University",
+    "phdAdvisors": [
+      "David Y. Gin"
+    ]
   },
   {
     "id": "vp-0088",
@@ -5833,7 +5845,10 @@
     "undergradInstitution": "Arizona State University",
     "msInstitution": "University of North Carolina at Chapel Hill",
     "portrait": "portraits/vp-0157-uyen-tran.webp",
-    "portraitSource": "https://uyenbtran.com/wp-content/uploads/2021/09/UyenTran-001-e1632938022437.jpg"
+    "portraitSource": "https://uyenbtran.com/wp-content/uploads/2021/09/UyenTran-001-e1632938022437.jpg",
+    "phdAdvisors": [
+      "Günter Hitsch"
+    ]
   },
   {
     "id": "vp-0158",
@@ -12822,7 +12837,11 @@
     "department": "Economics and Finance",
     "rank": "Professor",
     "phdInstitution": "McGill University",
-    "country": "United States"
+    "country": "United States",
+    "phdYear": 2002,
+    "phdAdvisors": [
+      "Joseph Greenberg"
+    ]
   },
   {
     "id": "vp-0403",
@@ -13143,7 +13162,10 @@
     "rank": "Assistant Professor",
     "phdInstitution": "University of Chicago",
     "phdYear": 2022,
-    "msInstitution": "University of Chicago"
+    "msInstitution": "University of Chicago",
+    "phdAdvisors": [
+      "Karlos Arregi"
+    ]
   },
   {
     "id": "vp-0415",
@@ -16051,7 +16073,10 @@
     "portrait": "portraits/531-huong-nguyen-mcgill-university.webp",
     "portraitSource": "https://www.mcgill.ca/plant/files/plant/styles/medium_focal__220_x_220_/public/huong_nguyen.jpeg?itok=817R6dbS",
     "postdocInstitution": "Cornell University and Rodale Institute",
-    "websiteUrl": "https://hnguyen19.github.io"
+    "websiteUrl": "https://hnguyen19.github.io",
+    "phdAdvisors": [
+      "Matthew Liebman"
+    ]
   },
   {
     "id": "vp-0515",
@@ -17545,11 +17570,15 @@
     "track": "Tenure-line",
     "department": "Department of Computer Science",
     "rank": "Professor",
-    "phdYear": 2007,
+    "phdYear": 2006,
     "phdInstitution": "Chalmers University of Technology",
     "portrait": "portraits/209-hoai-phuong-ha-uit-the-arctic-university-of-norway.webp",
     "portraitSource": "https://uit.no/Content/421784/cache=20222601170309/transformation=kompJpgHighUtlistingLowComp/phuong_4x5.JPG",
-    "websiteUrl": "https://site.uit.no/arcticgreen/"
+    "websiteUrl": "https://site.uit.no/arcticgreen/",
+    "postdocInstitution": "UiT The Arctic University of Norway",
+    "phdAdvisors": [
+      "Philippas Tsigas"
+    ]
   },
   {
     "id": "vp-0567",
@@ -19986,7 +20015,10 @@
     "scholarUrl": "https://scholar.google.com/citations?user=2IGqPBsAAAAJ",
     "postdocInstitution": "Harvard University",
     "undergradYear": 1997,
-    "websiteUrl": "https://www.cytoskeletonexus.com/"
+    "websiteUrl": "https://www.cytoskeletonexus.com/",
+    "phdAdvisors": [
+      "Jean-Pierre Julien"
+    ]
   },
   {
     "id": "vp-0656",
@@ -20063,8 +20095,12 @@
     "portrait": "portraits/679-xuan-thuy-nguyen-carleton-university.webp",
     "portraitSource": "https://carleton.ca/sis/wp-content/uploads/sites/289/Thuy.jpeg",
     "undergradInstitution": "Carleton University",
-    "undergradYear": 2022,
-    "msInstitution": "McGill University"
+    "msInstitution": "McGill University",
+    "phdYear": 2012,
+    "phdAdvisors": [
+      "Claudia A. Mitchell",
+      "Anthony W. Pare"
+    ]
   },
   {
     "id": "vp-0659",
@@ -21190,7 +21226,10 @@
       }
     ],
     "websiteUrl": "https://hieuptng.tech/",
-    "msInstitution": "Ajou University"
+    "msInstitution": "Ajou University",
+    "phdAdvisors": [
+      "Zetian Mi"
+    ]
   },
   {
     "id": "vp-0703",
@@ -24436,7 +24475,12 @@
     "postdocInstitution": "Ghent University",
     "portrait": "portraits/thi-ngoc-lam-tran-chalmers-university-of-technology.webp",
     "portraitSource": "https://cms.www.chalmers.se/Media/dubbfsmu/thing.jpg?width=600&height=600&v=1dd298aac69e670&quality=60&format=webp",
-    "websiteUrl": "https://www.chalmers.se/en/departments/mc2/research/photonics/integrated-solid-state-photonics-lab/"
+    "websiteUrl": "https://www.chalmers.se/en/departments/mc2/research/photonics/integrated-solid-state-photonics-lab/",
+    "phdAdvisors": [
+      "Daniele Zonta",
+      "Maurizio Ferrari",
+      "Lidia Żur"
+    ]
   },
   {
     "id": "vp-0819",
@@ -24869,7 +24913,17 @@
     ],
     "portrait": "portraits/0837-minh-hao-nguyen-university-of-amsterdam.webp",
     "portraitSource": "https://www.uva.nl/files/asset/ef0e3d87-d5a7-4d67-86da-8fd0d3946a44",
-    "websiteUrl": "https://minhhaonguyen.com/"
+    "websiteUrl": "https://minhhaonguyen.com/",
+    "undergradInstitution": "Erasmus University Rotterdam",
+    "undergradYear": 2012,
+    "msInstitution": "University of Amsterdam",
+    "postdocInstitution": "University of Zurich",
+    "phdAdvisors": [
+      "Julia van Weert",
+      "Ellen Smets",
+      "Eugène Loos",
+      "Nadine Bol"
+    ]
   },
   {
     "id": "vp-0838",
@@ -24970,7 +25024,12 @@
     "phdYear": 2016,
     "websiteUrl": "https://sites.google.com/view/dinh-thai-hoang/",
     "portrait": "portraits/vp-0841-dinh-thai-hoang.webp",
-    "portraitSource": "https://profiles.uts.edu.au/Hoang.Dinh/thumbnail"
+    "portraitSource": "https://profiles.uts.edu.au/Hoang.Dinh/thumbnail",
+    "undergradInstitution": "Hanoi University of Science and Technology",
+    "undergradYear": 2009,
+    "phdAdvisors": [
+      "Dusit Niyato"
+    ]
   },
   {
     "id": "vp-0842",
@@ -32819,7 +32878,10 @@
       }
     ],
     "linkedinUrl": "https://www.linkedin.com/in/long-bao-le-a3a2171b/",
-    "vietnameseNameInferred": "Lê Bảo Long"
+    "vietnameseNameInferred": "Lê Bảo Long",
+    "phdAdvisors": [
+      "E. Hossain"
+    ]
   },
   {
     "id": "vp-1180",
@@ -34676,7 +34738,10 @@
     ],
     "websiteUrl": "https://www2.mrc-lmb.cam.ac.uk/groups/nguyen/",
     "portrait": "portraits/vp-1248-thi-hoang-duong-nguyen.webp",
-    "portraitSource": "https://scholar.googleusercontent.com/citations?view_op=medium_photo&user=QJ4yi2sAAAAJ"
+    "portraitSource": "https://scholar.googleusercontent.com/citations?view_op=medium_photo&user=QJ4yi2sAAAAJ",
+    "phdAdvisors": [
+      "Kiyoshi Nagai"
+    ]
   },
   {
     "id": "vp-1249",
@@ -36848,12 +36913,18 @@
       "Ultrafast Laser Spectroscopy",
       "Laser-Matter Interaction"
     ],
-    "phdInstitution": "Max Planck Institute of Quantum Optics",
+    "phdInstitution": "Ludwig Maximilian University of Munich",
     "phdYear": 2015,
     "websiteUrl": "https://www.physics.hku.hk/~ttluu/",
     "scholarUrl": "https://scholar.google.com/citations?user=a8DojLEAAAAJ",
     "portrait": "portraits/vp-1335-tran-trung-luu.webp",
-    "portraitSource": "https://www.physics.hku.hk/cache/img/15b4010b8a135c6763b6bf08716bc44d.jpg"
+    "portraitSource": "https://www.physics.hku.hk/cache/img/15b4010b8a135c6763b6bf08716bc44d.jpg",
+    "msInstitution": "Korea Advanced Institute of Science and Technology",
+    "undergradInstitution": "Vietnam National University, Hanoi",
+    "undergradYear": 2007,
+    "phdAdvisors": [
+      "Eleftherios Goulielmakis"
+    ]
   },
   {
     "id": "vp-1336",
@@ -41440,7 +41511,10 @@
     "msInstitution": "University of Orléans",
     "portrait": "portraits/vp-1546-tan-hoang-cao.webp",
     "portraitSource": "https://scholar.googleusercontent.com/citations?view_op=medium_photo&user=BJg6V1cAAAAJ",
-    "vietnameseNameInferred": "Cao Hoàng Tân"
+    "vietnameseNameInferred": "Cao Hoàng Tân",
+    "phdAdvisors": [
+      "Boris Mordukhovich"
+    ]
   },
   {
     "id": "vp-1547",
@@ -41837,7 +41911,11 @@
     "directFields": [
       "name"
     ],
-    "vietnameseNameInferred": "Nguyễn Michele"
+    "vietnameseNameInferred": "Nguyễn Michele",
+    "phdAdvisors": [
+      "Almut Veraart",
+      "Grigorios A. Pavliotis"
+    ]
   },
   {
     "id": "vp-1563",
@@ -45103,7 +45181,13 @@
     "phdYear": 2007,
     "portraitSource": "https://math.utk.edu/wp-content/uploads/sites/10/2023/11/DSCF0646.webp",
     "portrait": "portraits/vp-1717-tuoc-phan.webp",
-    "vietnameseNameInferred": "Phan Tước"
+    "vietnameseNameInferred": "Phan Tước",
+    "undergradInstitution": "University of Science, Vietnam National University Ho Chi Minh City",
+    "undergradYear": 2000,
+    "postdocInstitution": "University of Tennessee, Knoxville",
+    "phdAdvisors": [
+      "Wei-Ming Ni"
+    ]
   },
   {
     "id": "vp-1718",
@@ -46642,7 +46726,10 @@
     "portraitSource": "https://images.squarespace-cdn.com/content/v1/6730b86bce74f15c836f5e74/8d718dcf-e6a1-4a17-84ea-7055e809de70/Vo_Ph.png",
     "vietnameseNameInferred": "Võ Tommy",
     "phdYear": 2016,
-    "postdocInstitution": "National Cancer Institute"
+    "postdocInstitution": "National Cancer Institute",
+    "phdAdvisors": [
+      "Haiyuan Yu"
+    ]
   },
   {
     "id": "vp-1782",
@@ -72734,7 +72821,10 @@
     "websiteUrl": "https://nlhuong.github.io/",
     "portrait": "portraits/vp-2989-lan-huong-nguyen.webp",
     "portraitSource": "https://storage.googleapis.com/gweb-research2023-media/pubtools/6771.png",
-    "vietnameseNameInferred": "Nguyễn Lan Hương"
+    "vietnameseNameInferred": "Nguyễn Lan Hương",
+    "phdAdvisors": [
+      "Susan Holmes"
+    ]
   },
   {
     "id": "vp-2990",
@@ -75729,7 +75819,11 @@
     "msInstitution": "University College London",
     "phdYear": 2019,
     "postdocInstitution": "Mila",
-    "undergradYear": 2013
+    "undergradYear": 2013,
+    "phdAdvisors": [
+      "Shanling Li",
+      "Saibal Ray"
+    ]
   },
   {
     "id": "vp-3128",
@@ -88151,7 +88245,9 @@
     "profileUrl": "https://pbaounguyen.wixsite.com/drdc",
     "phdInstitution": "McGill University",
     "phdYear": 1993,
-    "vietnameseNameInferred": "Nguyễn Phúc Bảo Uyên"
+    "vietnameseNameInferred": "Nguyễn Phúc Bảo Uyên",
+    "undergradInstitution": "University of Ottawa",
+    "undergradYear": 1988
   },
   {
     "id": "vp-3653",
@@ -105158,7 +105254,10 @@
     "vietnameseNameInferred": "Nguyễn Thanh Huyền Alana",
     "mdInstitution": "Boston University",
     "undergradInstitution": "Queen's University",
-    "undergradYear": 2004
+    "undergradYear": 2004,
+    "phdAdvisors": [
+      "Maxime Bouchard"
+    ]
   },
   {
     "id": "vp-4509",
@@ -123787,7 +123886,14 @@
     "websiteUrl": "https://www.emmarichez.ca/",
     "phdInstitution": "McGill University",
     "portrait": "portraits/vp-5451-emmanuelle-richez.webp",
-    "portraitSource": "https://www.uwindsor.ca/political-science/sites/uwindsor.ca.political-science/files/emma.2_aug_19_0.jpg"
+    "portraitSource": "https://www.uwindsor.ca/political-science/sites/uwindsor.ca.political-science/files/emma.2_aug_19_0.jpg",
+    "phdYear": 2012,
+    "msInstitution": "Université Laval",
+    "undergradInstitution": "University of Ottawa",
+    "postdocInstitution": "Concordia University",
+    "phdAdvisors": [
+      "Christopher P. Manfredi"
+    ]
   },
   {
     "id": "vp-5452",
