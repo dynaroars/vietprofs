@@ -4,7 +4,7 @@ import { nameTokens, namesMatch } from '../../src/identity.ts';
 import { stripDiacritics } from '../../src/utils.ts';
 
 const cue =
-  /\b(?:advis(?:or|er)s?|advised by|studied under|ph ?d under|d ?phil under|under (?:professor|prof|dr)|under the (?:guidance|direction|supervision|mentorship)|supervis(?:ors?|ed by|ion)|mentors?|mentored by|directed by|directors?|promotor(?:s|es)?|promoteur|betreuer(?:in)?|doktorvater|doktormutter|direct(?:eurs?|rices?)|direction de|encadre[es]? par|chair|major professor)\b/;
+  /\b(?:advis(?:or|er)s?|advised by|studied under|ph ?d under|d ?phil under|under (?:professor|prof|dr)|under the (?:guidance|direction|supervision|mentorship)|supervis(?:ors?|ed by|ion)|mentors?|mentored by|directed by|directors?|promotor(?:s|es)?|promoteur|betreuer(?:in)?|doktorvater|doktormutter|direct(?:eurs?|rices?)|direction de|sous la (?:co ?)?direction (?:du|des|d)|encadre[es]? par|major professor)\b/;
 
 function normalized(value: string) {
   return stripDiacritics(value.normalize('NFKC'))
@@ -19,11 +19,15 @@ export function checkAdvisorPassage(
   quote: string,
   advisors: string[],
 ): string | null {
+  if (!advisors.length || new Set(advisors.map(normalized)).size !== advisors.length)
+    return 'missing or duplicate advisor';
   const passage = normalized(quote);
   if (!cue.test(passage)) return 'quote has no advisor cue';
   const training = passage.replace(/\bpost (doc(?:toral)?)\b/g, 'post$1');
   if (
-    /\b(?:masters?|bachelors?|undergraduate|postdoc(?:toral)?|m ?sc)\b/.test(training) &&
+    /\b(?:masters?|bachelors?|undergraduate|postdoc(?:toral)?|m ?sc|licence|maitrise)\b/.test(
+      training,
+    ) &&
     !/\b(?:ph ?d|d ?phil|doctorate|doctoral|doctor of philosophy|dissertation|doctorat)\b/.test(
       training,
     )

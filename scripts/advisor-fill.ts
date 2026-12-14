@@ -144,6 +144,22 @@ if (next) {
   const dry = cli.dry;
   const results: Result[] = JSON.parse(await readFile(applyPath, 'utf8'));
   const byId = new Map(roster.map((e) => [e.id, e]));
+  // Check the whole file before a fetch or a write. A stale ID/name pair can
+  // attach a real quote to the wrong graduate. A malformed hit must never
+  // schedule that graduate as a one-year miss.
+  const seen = new Set<string>();
+  for (const r of results) {
+    if (seen.has(r.id)) throw new Error(`Duplicate advisor result for ${r.id}`);
+    seen.add(r.id);
+    const entry = byId.get(r.id);
+    if (entry && r.name !== undefined && r.name !== entry.name) {
+      throw new Error(`Roster name mismatch for ${r.id}: expected ${entry.name}`);
+    }
+    const hasNames = r.advisors?.some((name) => name.trim()) ?? false;
+    if (typeof r.found !== 'boolean' || r.found !== hasNames) {
+      throw new Error(`Inconsistent found/advisors for ${r.id}`);
+    }
+  }
   const counts = { applied: 0, held: 0, 'not-found': 0 };
   for (const r of results) {
     const entry = byId.get(r.id);

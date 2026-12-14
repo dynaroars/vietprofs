@@ -425,6 +425,10 @@ institution and no `phdAdvisors`, CS and STEM first, skipping ids checked recent
    `dc.contributor.advisor`) and the Mathematics Genealogy Project. Record
    `{id, name, found, advisors, source, quote, note}`: `quote` is the exact sentence that names
    the advisor as the PhD advisor, copied from `source`, and `source` is the page it came from.
+   Use each ID once, and copy its current roster name including any disambiguation suffix.
+   Set `found` to true with the advisor names or false for a researched miss with no names.
+   A duplicate ID, a mismatched roster name, or an inconsistent `found` value stops the
+   import before any file is written. Keep incomplete searches out of the miss log.
 2. Accept only an explicit doctoral role: "PhD advisor", "dissertation supervised by", "studied
    under", a thesis's director/supervisor/promotor field, a Math Genealogy record. Reject
    Wikipedia or Neurotree as the only source, "worked with" or "joined the group of", unlabelled

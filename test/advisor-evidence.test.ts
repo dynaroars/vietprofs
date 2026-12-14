@@ -54,6 +54,24 @@ test('passage matching respects line breaks, accents, initials, non-Latin names 
   );
 });
 
+test('French supervision requires a valid cue and distinct advisor names', () => {
+  const page = 'Doctorat sous la direction du professeur François Martin et de Jo Le.';
+  assert.equal(checkAdvisorPassage(page, page, ['François Martin', 'Jo Le']), null);
+  assert.equal(
+    checkAdvisorPassage(page, page, ['François Martin', 'Francois Martin']),
+    'missing or duplicate advisor',
+  );
+  const masters = 'Master sous la direction du professeur Martin';
+  assert.equal(
+    checkAdvisorPassage(masters, masters, ['Martin']),
+    'quote identifies other training',
+  );
+  for (const label of ['Department Chair', 'Committee chair', 'Direction du programme']) {
+    const record = label + ' Ann Smith';
+    assert.equal(checkAdvisorPassage(record, record, ['Ann Smith']), 'quote has no advisor cue');
+  }
+});
+
 test('explicit completion adds co-advisors in source order without losing prior names', () => {
   const current = ['Ann Louise Smith'];
   assert.deepEqual(completeAdvisorList(current, ['Bao Pham', 'Ann Smith']), [
@@ -121,4 +139,44 @@ test('an unsuccessful completion preserves both the advisor list and its source'
   const applied = await run(valid, '--complete');
   assert.deepEqual(applied.rows[0].phdAdvisors, ['Ann Louise Smith', 'Hòa Trần']);
   assert.equal(applied.log.people[id].source, source);
+});
+
+test('advisor import rejects stale identity, duplicate results and inconsistent hits before writing', async (t) => {
+  const { mkdtemp, mkdir, readFile, rm, writeFile } = await import('node:fs/promises');
+  const { tmpdir } = await import('node:os');
+  const { join } = await import('node:path');
+  const { spawnSync } = await import('node:child_process');
+  const dir = await mkdtemp(join(tmpdir(), 'advisor-input-'));
+  t.after(() => rm(dir, { recursive: true, force: true }));
+  await mkdir(join(dir, 'public'));
+  await mkdir(join(dir, 'maintenance'));
+  const id = 'vp-0001';
+  const name = 'An Le - Example University';
+  const dataPath = join(dir, 'public/data.json');
+  const logPath = join(dir, 'maintenance/advisor-fill.json');
+  const input = join(dir, 'input.json');
+  const data = JSON.stringify([{ id, name }]);
+  await writeFile(dataPath, data);
+  await writeFile(logPath, '{"people":{}}');
+  const miss = { id, name, found: false };
+  const { fileURLToPath } = await import('node:url');
+  const script = new URL('../scripts/advisor-fill.ts', import.meta.url);
+  for (const results of [
+    [miss, miss],
+    [{ ...miss, name: 'An Le - Another University' }],
+    [{ ...miss, found: true, advisors: [] }],
+    [{ ...miss, advisors: ['Ann Smith'] }],
+    [{ id, name }],
+  ]) {
+    await writeFile(input, JSON.stringify(results));
+    const child = spawnSync(process.execPath, [fileURLToPath(script), '--apply=input.json'], {
+      cwd: dir,
+      encoding: 'utf8',
+      timeout: 10000,
+    });
+    assert.equal(child.status, 1, child.stderr);
+    assert.match(child.stderr, /Duplicate advisor result|Roster name mismatch|Inconsistent found/);
+    assert.equal(await readFile(dataPath, 'utf8'), data);
+    assert.equal(await readFile(logPath, 'utf8'), '{"people":{}}');
+  }
 });
