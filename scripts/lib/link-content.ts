@@ -1,7 +1,9 @@
 import { stripDiacritics } from '../../src/utils.ts';
 import { stripHtml } from './utils.ts';
 
-type ContentCheck = { warning?: string; unverifiable?: string };
+export const emptyProfile = 'Empty HTML or JavaScript shell';
+
+export type ContentCheck = { warning?: string; unverifiable?: string };
 
 const challenge =
   /<title[^>]*>\s*(?:just a moment|access denied|attention required|security verification|robot check|radware captcha page|checking your browser)|request unsuccessful\.\s*incapsula incident|performing security verification|verify (?:that )?you are human|anti-ddos flood protection/i;
@@ -95,7 +97,7 @@ export function inspectHtml(html: string, profileName?: string): ContentCheck {
       text,
     )
   )
-    return { unverifiable: 'Empty HTML or JavaScript shell' };
+    return { unverifiable: emptyProfile };
   if (
     /this page could not be found|the requested URL was not found|profile no longer available|the staff profile you are trying to view does not exist|employee not found|faculty member not found|resource you are looking for has been removed/i.test(
       text,

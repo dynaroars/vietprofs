@@ -989,6 +989,16 @@ need inspection. When two or more distinct profile pages on one host fail, `brok
 shows how many failed out of the pages checked. Fragments on a shared staff page count once.
 Check the institution's directory for an outage or a move before reviewing the people individually.
 
+For profiles that need JavaScript, install Playwright Chromium with
+`npx playwright install chromium` and run
+`npm run check-links -- --field profileUrl --render-profiles --no-wayback --report /tmp/rendered.json`.
+This optional pass includes profile verification. It opens only empty HTTP 200 profile responses
+in Chromium, one at a time. It does not retry an access challenge or rate limit. The browser pass
+checks visible text, missing-page headings and redirects. `renderedProfiles` lists the IDs
+and outcomes. The totals reflect the last check. Read any warning in context. A shortened display
+name can trigger a warning even for the right person, and directory search results can include
+the right name on the wrong page.
+
 The workflow saves the full JSON as the **link-findings** artifact. The tracking Issue has a
 limited preview. Start with `broken` (HTTP 404 or 410 and DNS failures), then inspect `warnings`
 (e.g. directory redirects, missing names, soft 404s). `unverifiable` includes challenges, empty

@@ -11,6 +11,7 @@
  *   npm run check-links -- --portraits          # Check portrait source URLs & local portrait files
  *   npm run check-links -- --verify-content     # Inspect HTML for soft 404s and profile names
  *   npm run check-links -- --verify-profiles --report findings.json # Inspect profile HTML only
+ *   npm run check-links -- --field profileUrl --render-profiles # Open empty profiles in Chromium
  *   npm run check-links -- --id vp-0020         # Check all URLs for a specific person
  *   npm run check-links -- --no-wayback         # Skip archived-copy lookups for failed URLs
  *
@@ -25,6 +26,7 @@ import { readFile, writeFile } from 'node:fs/promises';
 import { parseArgs } from 'node:util';
 import type { RosterEntry } from '../src/data.ts';
 import { inspectHtml, redirectWarning } from './lib/link-content.ts';
+import { needsBrowser, renderProfile } from './lib/render-profile.ts';
 import { runPool } from './lib/utils.ts';
 import { findSnapshot, waybackEligible, type Snapshot } from './wayback.ts';
 
@@ -62,6 +64,7 @@ const { values: cli } = parseArgs({
     field: { type: 'string' },
     concurrency: { type: 'string' },
     timeout: { type: 'string' },
+    'render-profiles': { type: 'boolean', default: false },
     'verify-profiles': { type: 'boolean', default: false },
     report: { type: 'string' },
     'verify-content': { type: 'boolean', default: false },
@@ -83,6 +86,7 @@ Options:
   --portraits           Audit portrait images (HTTP image MIME type & local file integrity)
   --verify-content      Inspect HTML for soft 404s and profile name mentions
   --verify-profiles     Inspect profile HTML and recheck broken profiles once
+  --render-profiles     Verify profiles and open empty HTTP 200 profiles in Chromium
   --report <file>       Save broken, warning and unverifiable results as JSON
   --concurrency <N>     Number of parallel requests (default: 16)
   --timeout <ms>        Request timeout in milliseconds (default: 12000)
@@ -97,6 +101,7 @@ const targetId = cli.id?.toLowerCase();
 const targetField = cli.field;
 const CONCURRENCY = cli.concurrency ? parseInt(cli.concurrency, 10) : 16;
 const TIMEOUT_MS = cli.timeout ? parseInt(cli.timeout, 10) : 12000;
+const verifyProfiles = cli['verify-profiles'] || cli['render-profiles'];
 const verifyContent = cli['verify-content'] || cli['verify-identity'];
 const checkPortraitsOnly = cli.portraits;
 const useWayback = !cli['no-wayback'];
@@ -196,7 +201,7 @@ process.on('uncaughtException', (error: NodeJS.ErrnoException) => {
 const USER_AGENT = 'VietProfs/1.0 (https://github.com/dynaroars/vietprofs)';
 
 async function checkOne(entry: UrlEntry): Promise<CheckResult> {
-  const inspect = verifyContent || (cli['verify-profiles'] && entry.field === 'profileUrl');
+  const inspect = verifyContent || (verifyProfiles && entry.field === 'profileUrl');
   const isGetRequired = inspect || entry.field === 'portraitSource';
   const fetchWith = (method: 'HEAD' | 'GET') =>
     fetch(entry.url, {
@@ -329,7 +334,7 @@ console.log('\n');
 // once after the main pass, at low concurrency. Never retry a block, timeout,
 // challenge or rate limit. Use the original input to avoid stale error fields.
 const retryIndices: number[] = [];
-if (verifyContent || cli['verify-profiles']) {
+if (verifyContent || verifyProfiles) {
   for (const [index, result] of results.entries()) {
     if (result.field === 'profileUrl' && isBroken(result)) retryIndices.push(index);
   }
@@ -344,6 +349,31 @@ const profileRetries = await runPool(retryIndices, Math.min(2, CONCURRENCY), asy
     final: next.status === 'ERROR' && isBroken(next) ? next.errorDetail : next.status,
   };
 });
+// A browser is optional. Never use it to retry a block, challenge or timeout.
+// Run serially, with a fresh browsing context for each profile.
+const renderedProfiles: { id: string; outcome: string }[] = [];
+if (cli['render-profiles'] && results.some(needsBrowser)) {
+  const total = results.filter(needsBrowser).length;
+  console.log(`Rendering ${total} profiles that had no static text...`);
+  const { launchChromium } = await import('./lib/chromium.ts');
+  const browser = await launchChromium();
+  try {
+    for (const result of results) {
+      if (!needsBrowser(result)) continue;
+      const check = await renderProfile(browser, result.url, result.name, TIMEOUT_MS);
+      result.unverifiable = check.unverifiable;
+      result.warning = check.warning;
+      result.ok = !check.unverifiable;
+      const outcome = check.unverifiable ? 'unverifiable' : check.warning ? 'warning' : 'reachable';
+      renderedProfiles.push({ id: result.id, outcome });
+      if (renderedProfiles.length % 25 === 0)
+        console.log(`  Rendered ${renderedProfiles.length}/${total}`);
+    }
+  } finally {
+    await browser.close();
+  }
+}
+
 const brokenProfileHosts = groupProfileFailures(results);
 const broken = results.filter(isBroken);
 const unverifiable = results.filter((r) => r.unverifiable);
@@ -363,7 +393,7 @@ const warnings = results.filter((r) => r.warning);
 if (cli.report) {
   await writeFile(
     cli.report,
-    `${JSON.stringify({ checked: results.length, broken, warnings, unverifiable, profileRetries, brokenProfileHosts }, null, 2)}\n`,
+    `${JSON.stringify({ checked: results.length, broken, warnings, unverifiable, profileRetries, brokenProfileHosts, renderedProfiles }, null, 2)}\n`,
   );
 }
 const successful = results.filter((r) => r.ok && !r.warning);
@@ -384,6 +414,11 @@ console.log(
     '\n',
 );
 
+if (renderedProfiles.length) {
+  console.log(
+    `Checked ${renderedProfiles.length} empty profile pages in Chromium. Counts above include the results.`,
+  );
+}
 if (profileRetries.length) {
   console.log(
     `Rechecked ${profileRetries.length} profile failures. Counts above use the last response.`,
