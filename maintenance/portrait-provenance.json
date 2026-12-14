@@ -8958,10 +8958,20 @@
     },
     "vp-1794": {
       "name": "Duong Dinh Tran",
-      "outcome": "not_found",
-      "identitySignals": [],
-      "retrievedAt": "2026-10-23T11:03:35.242Z",
-      "note": "no identity-verified candidate exposed by inspected pages"
+      "outcome": "found",
+      "pageUrl": "https://fp.jaist.ac.jp/public/Default2.aspx?id=794&l=1",
+      "imageUrl": "https://fp.jaist.ac.jp/data/photo/794.jpeg",
+      "sourceType": "official_faculty",
+      "confidence": "HIGH",
+      "identitySignals": [
+        "name",
+        "institution",
+        "rank",
+        "degree",
+        "individual faculty ID"
+      ],
+      "retrievedAt": "2026-12-14T16:52:50.161Z",
+      "note": "Candidate stored after visual review"
     },
     "vp-1796": {
       "name": "Viet Hai Nguyen",
@@ -9547,10 +9557,20 @@
     },
     "vp-2211": {
       "name": "Toan Nguyen-Mau",
-      "outcome": "not_found",
-      "identitySignals": [],
-      "retrievedAt": "2026-11-01T17:02:36.952Z",
-      "note": "no identity-verified candidate exposed by inspected pages"
+      "outcome": "found",
+      "pageUrl": "https://fp.jaist.ac.jp/public/Default2.aspx?id=777&l=1",
+      "imageUrl": "https://fp.jaist.ac.jp/data/photo/777.jpeg",
+      "sourceType": "official_faculty",
+      "confidence": "HIGH",
+      "identitySignals": [
+        "name",
+        "institution",
+        "rank",
+        "degree",
+        "individual faculty ID"
+      ],
+      "retrievedAt": "2026-12-14T16:52:51.935Z",
+      "note": "Candidate stored after visual review"
     },
     "vp-2212": {
       "name": "Thi Hong Phuong Vu",
@@ -50295,10 +50315,20 @@
     },
     "vp-3762": {
       "name": "Minh Quyet Ha",
-      "outcome": "not_found",
-      "identitySignals": [],
-      "retrievedAt": "2026-12-02T15:39:23.865Z",
-      "note": "no identity-verified candidate exposed by inspected pages"
+      "outcome": "found",
+      "pageUrl": "https://fp.jaist.ac.jp/public/Default2.aspx?id=816&l=1",
+      "imageUrl": "https://fp.jaist.ac.jp/data/photo/816.jpeg",
+      "sourceType": "official_faculty",
+      "confidence": "HIGH",
+      "identitySignals": [
+        "name",
+        "institution",
+        "rank",
+        "degree",
+        "individual faculty ID"
+      ],
+      "retrievedAt": "2026-12-14T16:52:53.232Z",
+      "note": "Candidate stored after visual review"
     },
     "vp-3763": {
       "name": "Kim Loan Thai",
