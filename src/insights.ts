@@ -22,7 +22,7 @@ import {
   uniqueCountries,
   type Roster,
 } from './data.ts';
-import { almaMaterInfo, canonicalAlmaMater, isVietnameseInstitution } from './alma-mater.ts';
+import { almaMaterInfo, vietnameseAlmaMaters } from './alma-mater.ts';
 import { deriveRosterStats } from './derived-stats.ts';
 import type { StatsHistoryPoint } from './stats-history.ts';
 import { escapeHtml, formatNumber, isUnitedStates } from './utils.ts';
@@ -131,21 +131,8 @@ function renderCitiesTable(roster: Roster, title = 'Top City & Metro Hubs'): str
 function renderAlmaMaterOriginsTable(roster: Roster): string {
   const counts = new Map<string, number>();
   for (const person of roster) {
-    const schools = new Set(
-      [
-        person.undergradInstitution,
-        person.msInstitution,
-        person.mdInstitution,
-        person.phdInstitution,
-        person.postdocInstitution,
-      ]
-        .filter((s): s is string => Boolean(s?.trim()))
-        .map((s) => canonicalAlmaMater(s)),
-    );
-    for (const school of schools) {
-      if (isVietnameseInstitution(school)) {
-        counts.set(school, (counts.get(school) ?? 0) + 1);
-      }
+    for (const school of vietnameseAlmaMaters(person)) {
+      counts.set(school, (counts.get(school) ?? 0) + 1);
     }
   }
   const top = [...counts.entries()]

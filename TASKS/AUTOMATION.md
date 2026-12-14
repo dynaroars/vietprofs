@@ -441,6 +441,14 @@ institution and no `phdAdvisors`, CS and STEM first, skipping ids checked recent
    and the doctoral role yourself. Other results are logged as held or not found. PDF sources
    need `pdftotext` (install `poppler-utils` if it is missing). Don't edit `phdAdvisors` by hand
    to get around a hold.
+   Some University of Vaasa dissertations have scanned preliminary pages. For the
+   Osuva format with the public examination notice on PDF page 3 and the author and
+   supervisor table on page 4, inspect both images. Use the university's direct
+   `/server/api/core/bitstreams/<uuid>/content` PDF and transcribe the entire table
+   from Supervisors through the last affiliation before Custos. Keep the names in
+   order and omit titles from `advisors`. The checker uses `pdftoppm` and Tesseract
+   with English language data to read those two pages. A mismatch or missing tool
+   leaves the result held. Never count a reviewer or opponent from a different row.
    For Carnegie Mellon's KiltHub and Monash University's Bridges, use the single public
    [Figshare item](https://docs.figshare.com/old_docs/api/articles/) at
    `https://api.figshare.com/v2/articles/<number>`. Check the institutional landing page,
@@ -461,7 +469,16 @@ institution and no `phdAdvisors`, CS and STEM first, skipping ids checked recent
    program, thesis title and campus. A UC electronic thesis (ETD) can be a master's thesis.
    Check the abstract for a statement that this work is a dissertation. If it offers no
    such statement, supply `degreeSource`, an HTTPS link to a CV, title page or university
-   record identifying the author and exact doctoral dissertation title. For `quote` use all
+   record identifying the author and exact doctoral dissertation title.
+   If the title has changed or is absent, also supply `degreeQuote` with a complete
+   PhD entry on that second page. Match the author, degree, campus, year and
+   catalog subject, for example `2022 University of California, San Diego PhD in Political Science`.
+   A biography can instead describe the graduate thesis at that campus, name
+   the same sole supervisor and give the year of receiving the PhD. Confirm the
+   research topic separately. A lab affiliation or committee role alone gives
+   no evidence of supervision. Reject ambiguous identities, competing degrees,
+   planned completion dates and conflicting supervisor lists.
+   For `quote` use all
    the role and name pairs in catalog order, for example `ADVISOR Lee, Jane ADVISOR Park, Ann`.
    Supply `Jane Lee` and `Ann Park` as the display names. Keep initials and accents. The checker
    verifies the author, campus, year, doctoral evidence and complete list. Space consecutive
@@ -479,6 +496,31 @@ institution and no `phdAdvisors`, CS and STEM first, skipping ids checked recent
    the upload date. If the catalog and signed dissertation differ on who supervised the
    doctorate, check the graduate program's register and faculty CVs. Leave unresolved
    conflicts for review even when a source passes the automated check.
+   [Scholarship@Western](https://uwo.scholaris.ca/) preserves the old
+   `ir.lib.uwo.ca/etd/` number in `uwo.identifier`. Check the publisher,
+   discipline and `thesis.degree.name` on that record. Both master's and
+   doctoral works have type `thesis`. Compare all advisor fields with
+   the PDF cover, including joint supervisors.
+   Cambridge's [Apollo](https://www.repository.cam.ac.uk/) lists ordered `cam.supervisor`
+   fields at `https://api.repository.cam.ac.uk/server/api/core/items/<uuid>`.
+   Check the qualification and awarding university. A `cam.supervisor.orcid`
+   identifier can repeat one of these names. Do not count it twice. Submission,
+   accession and publication have separate dates. Use an explicit award record
+   or faculty bio for `phdYear`.
+   [Griffith Research Online](https://research-repository.griffith.edu.au/) groups
+   master's and doctoral works under `Griffith thesis`. Check both
+   `gro.thesis.degreelevel` and `gro.thesis.degreeprogram`. Quote every
+   `dc.contributor.advisor` followed by every `dc.contributor.otheradvisor`,
+   preserving the order within each field. Compare the full list with the
+   dissertation. Cross-check the research topic and department for common
+   names, even when the author and university match.
+   [EPFL Infoscience](https://infoscience.epfl.ch/) may show only the first
+   supervisor in a citation. Use the publication's permanent `/handle/20.500.14299/…`
+   or `/entities/publication/…` URL. Match the doctoral thesis number, DOI, author
+   and topic. Quote each `dc.contributor.advisor` with its original value in order,
+   including co-supervisors. The verifier reads the full item embedded in the page.
+   Check the dissertation when available and hold conflicting lists for review.
+   The catalog date alone does not establish `phdYear`.
    Minnesota puts the degree and advisor list in `dc.description`.
    For those records copy the full `Advisor:` or `Advisors:` clause up to its final period.
    Preserve any `Dr.` in the quote and omit it from the display name.
@@ -510,7 +552,12 @@ institution and no `phdAdvisors`, CS and STEM first, skipping ids checked recent
    source. Copy the adjacent `Directeur de thèse / Thesis advisor` labels and `Family, Given`
    values in order from the `marcrel:ths` fields for the quote. Enter each advisor as
    `Given Family`. The checker compares the record identifier, author and complete supervisor
-   list. Also check the dissertation or CV for co-supervisors missing from the catalog.
+   list. When the author has no IdRef, check the exact byline and the two catalog dates
+   against `phdYear`. This path requires three distinct name tokens. The NNT prefix
+   and the publication year can differ from the defense year. For a second check, use
+   the [Sudoc doctoral note](https://documentation.abes.fr/guide/html/regles/Catalogage/Regles_Theses_RecapDetail.pdf)
+   in field `328` of the UNIMARC record. Subfields `$e` and `$d` give the institution
+   and year of defense. Also check the dissertation or CV for additional supervisors.
    To replace a search URL or a broken reference for an already verified list, pass
    `--refresh-source --dry` with the current name and exact advisor list, then repeat without
    `--dry`. Only a successful live check can update the log. This mode leaves the roster alone.

@@ -144,3 +144,84 @@ test('UC stops on partial, failed or throttled responses', async () => {
       /eScholarship/,
     );
 });
+
+const degree = '2023 University of California, Irvine PhD in Psychology';
+const cv = {
+  ...input,
+  item: { ...item, abstract: null, subjects: ['Psychology'] },
+  degreeQuote: degree,
+  degreeText: `Anh M. Tran. Education. ${degree}.`,
+};
+
+test('UC checks a separate completed PhD against the year, campus, person and catalog subject', () => {
+  assert.equal(checkUCRecord(cv), null);
+  for (const row of [
+    'University of California, Irvine: Ph.D., Psychology, 2023',
+    'Ph.D. in psychology from the University of California, Irvine, in 2023',
+    'UC Irvine where she received her PhD in Psychology in 2023',
+  ]) {
+    assert.equal(
+      checkUCRecord({ ...cv, degreeQuote: row, degreeText: `Anh Minh Tran. ${row}` }),
+      null,
+    );
+  }
+  for (const change of [
+    { degreeQuote: '' },
+    { degreeText: undefined },
+    { degreeText: 'Anh Minh Tran. Psychology.' },
+    { degreeText: `Anh Minh Le. ${degree}` },
+    { degreeText: `A M Tran. ${degree}` },
+    { degreeText: `Anh Tran. ${degree} (expected)` },
+    { degreeText: `Anh Tran. Anticipated ${degree}` },
+    { item: { ...cv.item, subjects: ['Mathematics'] } },
+    { item: { ...cv.item, subjects: null } },
+    { item: { ...cv.item, abstract: 'Submitted for the degree of Master of Science.' } },
+  ])
+    assert.ok(checkUCRecord({ ...cv, ...change }));
+  for (const row of [
+    degree.replace('2023', '2020'),
+    degree.replace('Irvine', 'Berkeley'),
+    degree.replace('PhD', 'MS'),
+    degree.replace('PhD', 'MA and PhD'),
+    degree.replace('PhD', 'PhD candidate'),
+    degree.replace('PhD', 'seminar for PhD students'),
+  ])
+    assert.ok(checkUCRecord({ ...cv, degreeQuote: row, degreeText: `Anh Minh Tran. ${row}` }));
+});
+
+test('UC only shortens a joint specialty if the original degree line contains a slash', () => {
+  const row = '2023 Ph.D., University of California, Irvine Social/Health Psychology';
+  const r = {
+    ...cv,
+    degreeQuote: row,
+    item: { ...cv.item, subjects: ['Social psychology'] },
+    degreeText: `Anh Minh Tran. ${row.replace('2023', '2023\u200b')}`,
+  };
+  assert.equal(checkUCRecord(r), null);
+  assert.ok(checkUCRecord({ ...r, degreeText: r.degreeText.replace('/', ' ') }));
+});
+
+test('UC thesis narratives require a matching campus, sole catalog advisor, and awarded PhD', () => {
+  const row =
+    'Graduate thesis work at the University of California, Irvine with José Duarte. After receiving his Ph.D. in 2023';
+  const check = (s: string) =>
+    checkUCRecord({
+      ...cv,
+      quote: 'ADVISOR Duarte, José',
+      advisors: ['José Duarte'],
+      item: { ...cv.item, contributors: { total: 1, nodes: [advisor] } },
+      degreeQuote: s,
+      degreeText: `Anh Tran. ${s}`,
+    });
+  assert.equal(check(row), null);
+  for (const bad of [
+    row.replace('José', 'Maria'),
+    row.replace('Graduate', 'Master'),
+    row.replace('After', 'Before'),
+    row.replace('Irvine', 'Davis'),
+    row.replace('2023', '2022'),
+    row.replace('work', 'work for a master’s degree'),
+  ])
+    assert.ok(check(bad));
+  assert.ok(checkUCRecord({ ...cv, degreeQuote: row, degreeText: `Anh Tran. ${row}` }));
+});
