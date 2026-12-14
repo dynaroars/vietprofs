@@ -2061,10 +2061,20 @@
     },
     "vp-1354": {
       "name": "Hai Phung",
-      "outcome": "not_found",
-      "identitySignals": [],
-      "retrievedAt": "2026-10-14T12:17:32.671Z",
-      "note": "no identity-verified candidate exposed by inspected pages"
+      "outcome": "found",
+      "pageUrl": "https://experts.griffith.edu.au/7188-hai-phung",
+      "imageUrl": "https://experts.griffith.edu.au/7188-hai-phung/thumbnail",
+      "sourceType": "official_faculty",
+      "confidence": "HIGH",
+      "identitySignals": [
+        "name",
+        "institution",
+        "rank",
+        "department",
+        "research area"
+      ],
+      "retrievedAt": "2026-12-14T14:04:44.472Z",
+      "note": "Candidate stored after visual review"
     },
     "vp-1355": {
       "name": "Quan V. Vuong",
@@ -2472,10 +2482,20 @@
     },
     "vp-1423": {
       "name": "Van Thanh Dau",
-      "outcome": "not_found",
-      "identitySignals": [],
-      "retrievedAt": "2026-10-14T12:24:21.811Z",
-      "note": "no identity-verified candidate exposed by inspected pages"
+      "outcome": "found",
+      "pageUrl": "https://experts.griffith.edu.au/9701-van-dau",
+      "imageUrl": "https://experts.griffith.edu.au/9701-van-dau/thumbnail",
+      "sourceType": "official_faculty",
+      "confidence": "HIGH",
+      "identitySignals": [
+        "name",
+        "institution",
+        "rank",
+        "department",
+        "research area"
+      ],
+      "retrievedAt": "2026-12-14T14:04:45.744Z",
+      "note": "Candidate stored after visual review"
     },
     "vp-1426": {
       "name": "Ngoc Duy Nguyen",
@@ -2959,10 +2979,20 @@
     },
     "vp-1555": {
       "name": "Mai Tran",
-      "outcome": "not_found",
-      "identitySignals": [],
-      "retrievedAt": "2026-10-14T12:33:10.414Z",
-      "note": "no identity-verified candidate exposed by inspected pages"
+      "outcome": "found",
+      "pageUrl": "https://experts.griffith.edu.au/43433-mai-tran",
+      "imageUrl": "https://experts.griffith.edu.au/43433-mai-tran/thumbnail",
+      "sourceType": "official_faculty",
+      "confidence": "HIGH",
+      "identitySignals": [
+        "name",
+        "institution",
+        "rank",
+        "department",
+        "research area"
+      ],
+      "retrievedAt": "2026-12-14T14:04:46.998Z",
+      "note": "Candidate stored after visual review"
     },
     "vp-1556": {
       "name": "Trang Dang",
