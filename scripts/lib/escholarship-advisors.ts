@@ -70,6 +70,76 @@ function fold(s: string) {
     .trim();
 }
 
+// UCI Graduate Division, Doctoral Committee (Regulation 920) assigns primary
+// dissertation guidance to the chair. Social Ecology separates that field from
+// the rest of the committee. Only accept a single explicitly labelled chair.
+export function checkIrvineAlumniRecord(input: {
+  url: string;
+  responseUrl: string;
+  html: string;
+  institution?: string;
+  year?: number;
+  graduate: string;
+  quote: string | string[];
+  advisors: string[];
+}): string | null {
+  const { url, responseUrl, html, institution, year, graduate, quote, advisors } = input;
+  if (
+    !/^https:\/\/grads\.soceco\.uci\.edu\/alumni\/[a-z0-9-]+$/.test(url) ||
+    responseUrl !== url ||
+    institution !== 'University of California, Irvine' ||
+    !year ||
+    typeof quote !== 'string'
+  )
+    return 'expected an individual UC Irvine Social Ecology PhD record';
+
+  const page = ` ${advisorPageText(html)}`;
+  const row =
+    / PhD Alumni Table (([\p{L}\p{M}.'’ -]+), ([\p{L}\p{M}.'’ -]+) Program PhD, .{2,120}? Year (\d{4}) Dissertation Title .{8,520}? Faculty Chair\(s\) (.{3,150}?) Members)\b/u.exec(
+      page,
+    );
+  if (
+    !row ||
+    Number(row[4]) !== year ||
+    page.split(' Faculty Chair(s) ').length !== 2 ||
+    page.split(' Dissertation Title ').length !== 2 ||
+    quote !== row[1]
+  )
+    return 'missing or ambiguous Irvine dissertation record';
+  const [, , family, given, , chairs] = row;
+  // Confirm the chair value lies between the two distinct Drupal fields.
+  const fields = html.split(
+    /<div\b[^>]*\bfield--name-field-phd-alumni-(faculty-chairs|members)\b[^>]*>/i,
+  );
+  if (
+    fields.length !== 5 ||
+    fields[1] !== 'faculty-chairs' ||
+    fields[3] !== 'members' ||
+    advisorPageText(fields[2]) !== `Faculty Chair(s) ${chairs}`
+  )
+    return 'inconsistent Irvine faculty chair field';
+  const author = nameTokens(`${given} ${family}`);
+  const roster = fold(graduate.split(' - ')[0]);
+  if (
+    author.length < 2 ||
+    !roster.endsWith(` ${fold(family)}`) ||
+    !roster.startsWith(`${fold(given).split(' ')[0]} `) ||
+    !namesMatch(author, nameTokens(graduate))
+  )
+    return 'Irvine graduate mismatch';
+
+  if (
+    advisors.length !== 1 ||
+    !/^[\p{L}\p{M}.'’ -]+ \(Chair\)$/u.test(chairs) ||
+    /\b(?:and|members?|co[ -]?chair)\b/i.test(advisors[0]) ||
+    chairs !== `${advisors[0]} (Chair)` ||
+    nameTokens(advisors[0]).length < 2 ||
+    namesMatch(nameTokens(advisors[0]), author)
+  )
+    return 'different or unverified Irvine faculty chair';
+  return null;
+}
+
 // A second source may be the author's CV or a university degree record.
 // Do not use the mere presence of "PhD" elsewhere on a page about a master's.
 function doctoralTitle(text: string, title: string, family: string) {
