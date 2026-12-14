@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-14T09:39:08.667Z",
+  "updatedAt": "2026-12-14T10:19:36.301Z",
   "relationships": [
     {
       "id": "rel-coauthor-vp-0015-vp-0018",
@@ -14232,6 +14232,376 @@
         }
       ],
       "verifiedAt": "2026-12-14T09:39:08.667Z",
+      "direct": false,
+      "notes": ""
+    },
+    {
+      "id": "rel-doctoral-advisor-vp-1315-vp-1996",
+      "type": "doctoral-advisor",
+      "sourceId": "vp-1315",
+      "targetId": "vp-1996",
+      "sources": [
+        "https://ndownloader.figshare.com/files/50392281",
+        "https://scholars.uow.edu.au/lam-phung",
+        "https://documents.uow.edu.au/~phung/news.html",
+        "https://scholars.uow.edu.au/thanh-le-hoang"
+      ],
+      "evidence": "The Wollongong dissertation on deep Gabor networks names Son Lam Phung as supervisor and Abdesselam Bouzerdoum as co-supervisor. The title page and the school’s AI faculty page both use Thanh Le Hoang. The supervisor’s lab records the submission under Hoang Thanh Le.",
+      "works": [],
+      "verifiedAt": "2026-12-14T10:19:36.301Z",
+      "direct": false,
+      "notes": ""
+    },
+    {
+      "id": "rel-doctoral-advisor-vp-1315-vp-3131",
+      "type": "doctoral-advisor",
+      "sourceId": "vp-1315",
+      "targetId": "vp-3131",
+      "sources": [
+        "https://ndownloader.figshare.com/files/50391537",
+        "https://scholars.uow.edu.au/lam-phung",
+        "https://documents.uow.edu.au/~phung/news.html",
+        "https://researchers.adelaide.edu.au/profile/vuminhhieu.phan"
+      ],
+      "evidence": "The Wollongong doctoral title page on knowledge distillation lists Son Lam Phung as supervisor and Abdesselam Bouzerdoum as co-supervisor. The lab’s March 2023 entry confirms completion under the full name and the matching title. Adelaide lists the same publications.",
+      "works": [],
+      "verifiedAt": "2026-12-14T10:19:36.301Z",
+      "direct": false,
+      "notes": ""
+    },
+    {
+      "id": "rel-coauthor-vp-1315-vp-1745",
+      "type": "coauthor",
+      "sourceId": "vp-1315",
+      "targetId": "vp-1745",
+      "sources": [
+        "https://api.crossref.org/works/10.1186/s13638-016-0772-4",
+        "https://api.crossref.org/works/10.3390/s19112633",
+        "https://api.crossref.org/works/10.1109/dicta47822.2019.8945982",
+        "https://api.crossref.org/works/10.1109/access.2020.2995390",
+        "https://api.crossref.org/works/10.3390/s20143838",
+        "https://api.crossref.org/works/10.1109/tvt.2021.3054987",
+        "https://api.crossref.org/works/10.1109/tvt.2021.3086045",
+        "https://api.crossref.org/works/10.1049/wss2.12035",
+        "https://api.crossref.org/works/10.1049/pbte104e_ch2",
+        "https://scholars.uow.edu.au/lam-phung/grants",
+        "https://scholars.uow.edu.au/lechung-tran",
+        "https://dicta2019.dictaconference.org/fullprogram.html"
+      ],
+      "evidence": "The Wollongong profiles and publication records match the ORCIDs of Son Lam Phung and Le Chung Tran. The university’s team works on localization, wireless communications and sensing. The DICTA program gives the full names behind the abbreviated 2019 byline.",
+      "works": [
+        {
+          "identifier": "doi:10.1186/s13638-016-0772-4",
+          "title": "High-speed adaptive wireless body area networks",
+          "date": "2016-11-25",
+          "url": "https://doi.org/10.1186/s13638-016-0772-4"
+        },
+        {
+          "identifier": "doi:10.3390/s19112633",
+          "title": "Performance Evaluation of Non-GPS Based Localization Techniques under Shadowing Effects",
+          "date": "2019-06-10",
+          "url": "https://doi.org/10.3390/s19112633"
+        },
+        {
+          "identifier": "doi:10.1109/dicta47822.2019.8945982",
+          "title": "Mine-Like Object Sensing in Sonar Imagery with a Compact Deep Learning Architecture for Scarce Data",
+          "date": "2019-12",
+          "url": "https://doi.org/10.1109/dicta47822.2019.8945982"
+        },
+        {
+          "identifier": "doi:10.1109/access.2020.2995390",
+          "title": "Deep Gabor Neural Network for Automatic Detection of Mine-Like Objects in Sonar Imagery",
+          "date": "2020",
+          "url": "https://doi.org/10.1109/access.2020.2995390"
+        },
+        {
+          "identifier": "doi:10.3390/s20143838",
+          "title": "Unbalanced Hybrid AOA/RSSI Localization for Simplified Wireless Sensor Networks",
+          "date": "2020-07-09",
+          "url": "https://doi.org/10.3390/s20143838"
+        },
+        {
+          "identifier": "doi:10.1109/tvt.2021.3054987",
+          "title": "Energy-Harvesting Aided Unmanned Aerial Vehicles for Reliable Ground User Localization and Communications Under Lognormal-Nakagami-$m$ Fading Channels",
+          "date": "2021-02",
+          "url": "https://doi.org/10.1109/tvt.2021.3054987"
+        },
+        {
+          "identifier": "doi:10.1109/tvt.2021.3086045",
+          "title": "Performance Analysis of Uplink NOMA Systems With Hardware Impairments and Delay Constraints Over Composite Fading Channels",
+          "date": "2021-07",
+          "url": "https://doi.org/10.1109/tvt.2021.3086045"
+        },
+        {
+          "identifier": "doi:10.1049/wss2.12035",
+          "title": "An ensemble approach to deep‐learning‐based wireless indoor localization",
+          "date": "2022-03",
+          "url": "https://doi.org/10.1049/wss2.12035"
+        },
+        {
+          "identifier": "doi:10.1049/pbte104e_ch2",
+          "title": "Background on positioning and localization for social distancing",
+          "date": "2022-06-08",
+          "url": "https://doi.org/10.1049/pbte104e_ch2"
+        }
+      ],
+      "verifiedAt": "2026-12-14T10:19:36.301Z",
+      "direct": false,
+      "notes": ""
+    },
+    {
+      "id": "rel-coauthor-vp-1315-vp-1996",
+      "type": "coauthor",
+      "sourceId": "vp-1315",
+      "targetId": "vp-1996",
+      "sources": [
+        "https://api.crossref.org/works/10.1109/icassp.2018.8461847",
+        "https://api.crossref.org/works/10.1109/icpr.2018.8546044",
+        "https://api.crossref.org/works/10.1109/dicta47822.2019.8945982",
+        "https://api.crossref.org/works/10.1109/access.2020.2995390",
+        "https://api.crossref.org/works/10.1109/jsen.2021.3106300",
+        "https://api.crossref.org/works/10.1109/access.2022.3208128",
+        "https://api.crossref.org/works/10.1109/tcsvt.2022.3144184",
+        "https://api.crossref.org/works/10.1109/dicta60407.2023.00043",
+        "https://api.crossref.org/works/10.1109/wacv57701.2024.00437",
+        "https://api.crossref.org/works/10.1109/ijcnn60899.2024.10650195",
+        "https://api.crossref.org/works/10.1109/tai.2024.3443789",
+        "https://api.crossref.org/works/10.1117/12.3034275",
+        "https://api.crossref.org/works/10.1109/jsen.2025.3527918",
+        "https://api.crossref.org/works/10.1016/j.neucom.2025.129468",
+        "https://api.crossref.org/works/10.1109/tai.2025.3553456",
+        "https://api.crossref.org/works/10.1109/tafe.2026.3740752",
+        "https://api.crossref.org/works/10.1109/tim.2026.3729043",
+        "https://api.crossref.org/works/10.1109/tai.2025.3608758",
+        "https://api.crossref.org/works/10.1109/icip61757.2026.11630537",
+        "https://ndownloader.figshare.com/files/50392281",
+        "https://dicta2019.dictaconference.org/fullprogram.html",
+        "https://documents.uow.edu.au/~phung/news.html",
+        "https://scholars.uow.edu.au/thanh-le-hoang",
+        "https://scholars.uow.edu.au/lam-phung/grants"
+      ],
+      "evidence": "The doctoral thesis lists six papers under H. T. Le and S. L. Phung. The DICTA program and the UOW lab news identify Hoang Thanh Le, listed as Thanh Le Hoang on the faculty page. The university profiles match both publication ORCIDs. The 2019 acoustics proceedings use Thanh Hoang Le. Preprint versions are excluded.",
+      "works": [
+        {
+          "identifier": "doi:10.1109/icassp.2018.8461847",
+          "title": "Human Motion Classification with Micro-Doppler Radar and Bayesian-Optimized Convolutional Neural Networks",
+          "date": "2018-04",
+          "url": "https://doi.org/10.1109/icassp.2018.8461847"
+        },
+        {
+          "identifier": "doi:10.1109/icpr.2018.8546044",
+          "title": "Human Gait Recognition with Micro-Doppler Radar and Deep Autoencoder",
+          "date": "2018-08",
+          "url": "https://doi.org/10.1109/icpr.2018.8546044"
+        },
+        {
+          "identifier": "https://researchers.westernsydney.edu.au/en/publications/improved-deep-learning-based-classification-of-mine-like-contacts/",
+          "url": "https://researchers.westernsydney.edu.au/en/publications/improved-deep-learning-based-classification-of-mine-like-contacts/",
+          "date": "2019",
+          "title": "Improved deep-learning-based classification of mine-like contacts in sonar images from autonomous underwater vehicles"
+        },
+        {
+          "identifier": "doi:10.1109/dicta47822.2019.8945982",
+          "title": "Mine-Like Object Sensing in Sonar Imagery with a Compact Deep Learning Architecture for Scarce Data",
+          "date": "2019-12",
+          "url": "https://doi.org/10.1109/dicta47822.2019.8945982"
+        },
+        {
+          "identifier": "doi:10.1109/access.2020.2995390",
+          "title": "Deep Gabor Neural Network for Automatic Detection of Mine-Like Objects in Sonar Imagery",
+          "date": "2020",
+          "url": "https://doi.org/10.1109/access.2020.2995390"
+        },
+        {
+          "identifier": "doi:10.1109/jsen.2021.3106300",
+          "title": "A Fast and Compact Deep Gabor Network for Micro-Doppler Signal Processing and Human Motion Classification",
+          "date": "2021-10-15",
+          "url": "https://doi.org/10.1109/jsen.2021.3106300"
+        },
+        {
+          "identifier": "doi:10.1109/access.2022.3208128",
+          "title": "Pedestrian Lane Detection for Assistive Navigation of Vision-Impaired People: Survey and Experimental Evaluation",
+          "date": "2022",
+          "url": "https://doi.org/10.1109/access.2022.3208128"
+        },
+        {
+          "identifier": "doi:10.1109/tcsvt.2022.3144184",
+          "title": "Bayesian Gabor Network With Uncertainty Estimation for Pedestrian Lane Detection in Assistive Navigation",
+          "date": "2022-08",
+          "url": "https://doi.org/10.1109/tcsvt.2022.3144184"
+        },
+        {
+          "identifier": "doi:10.1109/dicta60407.2023.00043",
+          "title": "Enhanced Experience Replay for Class Incremental Continual Learning",
+          "date": "2023-11-28",
+          "url": "https://doi.org/10.1109/dicta60407.2023.00043"
+        },
+        {
+          "identifier": "doi:10.1109/wacv57701.2024.00437",
+          "title": "UOW-Vessel: A Benchmark Dataset of High-Resolution Optical Satellite Images for Vessel Detection and Segmentation",
+          "date": "2024-01-03",
+          "url": "https://doi.org/10.1109/wacv57701.2024.00437"
+        },
+        {
+          "identifier": "doi:10.1109/ijcnn60899.2024.10650195",
+          "title": "Bio-DETR: A Transformer-based Network for Pest and Seed Detection with Hyperspectral Images",
+          "date": "2024-06-30",
+          "url": "https://doi.org/10.1109/ijcnn60899.2024.10650195"
+        },
+        {
+          "identifier": "doi:10.1109/tai.2024.3443789",
+          "title": "A Deep Learning-Based Method for Crowd Counting Using Shunting Inhibition Mechanism",
+          "date": "2024-11",
+          "url": "https://doi.org/10.1109/tai.2024.3443789"
+        },
+        {
+          "identifier": "doi:10.1117/12.3034275",
+          "title": "VSAI: visible signature reduction with camouflage patterns via generative AI algorithm",
+          "date": "2024-11-01",
+          "url": "https://doi.org/10.1117/12.3034275"
+        },
+        {
+          "identifier": "doi:10.1109/jsen.2025.3527918",
+          "title": "Hand Gesture Recognition From Surface Electromyography Signals With Graph Convolutional Network and Attention Mechanisms",
+          "date": "2025-03-01",
+          "url": "https://doi.org/10.1109/jsen.2025.3527918"
+        },
+        {
+          "identifier": "doi:10.1016/j.neucom.2025.129468",
+          "title": "AMT-Net: Attention-based multi-task network for scene depth and semantics prediction in assistive navigation",
+          "date": "2025-04",
+          "url": "https://doi.org/10.1016/j.neucom.2025.129468"
+        },
+        {
+          "identifier": "doi:10.1109/tai.2025.3553456",
+          "title": "CenFormer: Transformer-Based Network From Centroid Generation for Point Cloud Completion",
+          "date": "2025-10",
+          "url": "https://doi.org/10.1109/tai.2025.3553456"
+        },
+        {
+          "identifier": "doi:10.1109/tafe.2026.3740752",
+          "title": "HSI-Det: Efficient Multiscale Contextual Network for Hyperspectral Pest and Seed Detection",
+          "date": "2026",
+          "url": "https://doi.org/10.1109/tafe.2026.3740752"
+        },
+        {
+          "identifier": "doi:10.1109/tim.2026.3729043",
+          "title": "MedoidFormer: A Medoid-Based Transformer for Anthropometric Landmark Localization in Respirator Fit Test Panel Development",
+          "date": "2026",
+          "url": "https://doi.org/10.1109/tim.2026.3729043"
+        },
+        {
+          "identifier": "doi:10.1109/tai.2025.3608758",
+          "title": "CamoX: A Diffusion-Based Method With Few-Shot Learning for Environment-Guided Camouflage Pattern Generation",
+          "date": "2026-04",
+          "url": "https://doi.org/10.1109/tai.2025.3608758"
+        },
+        {
+          "identifier": "doi:10.1109/icip61757.2026.11630537",
+          "title": "IndoNav: A Benchmark Dataset of Indonesian Pedestrian Scenes for Assistive Navigation of Vision-Impaired People",
+          "date": "2026-09",
+          "url": "https://doi.org/10.1109/icip61757.2026.11630537"
+        }
+      ],
+      "verifiedAt": "2026-12-14T10:19:36.301Z",
+      "direct": false,
+      "notes": ""
+    },
+    {
+      "id": "rel-coauthor-vp-1315-vp-3131",
+      "type": "coauthor",
+      "sourceId": "vp-1315",
+      "targetId": "vp-3131",
+      "sources": [
+        "https://api.crossref.org/works/10.1109/icpr48806.2021.9412477",
+        "https://api.crossref.org/works/10.1109/jsen.2021.3088011",
+        "https://api.crossref.org/works/10.1109/cvpr52688.2022.01636",
+        "https://api.crossref.org/works/10.1016/j.neucom.2022.06.095",
+        "https://api.crossref.org/works/10.1007/978-3-031-72104-5_66",
+        "https://api.crossref.org/works/10.24963/ijcai.2025/853",
+        "https://api.crossref.org/works/10.1109/iccv51701.2025.02266",
+        "https://ndownloader.figshare.com/files/50391537",
+        "https://researchers.adelaide.edu.au/profile/vuminhhieu.phan",
+        "https://scholars.uow.edu.au/lam-phung/grants"
+      ],
+      "evidence": "Phan’s Adelaide profile lists all seven works. The dissertation lists the first four under shorter names. Later bylines use Vu Minh Hieu Phan. The 2022 CVPR paper gives both Wollongong affiliations and the CompactNet byline matches Phung’s university ORCID.",
+      "works": [
+        {
+          "identifier": "doi:10.1109/icpr48806.2021.9412477",
+          "title": "Ordinal Depth Classification Using Region-based Self-attention",
+          "date": "2021-01-10",
+          "url": "https://doi.org/10.1109/icpr48806.2021.9412477"
+        },
+        {
+          "identifier": "doi:10.1109/jsen.2021.3088011",
+          "title": "CompactNet: A Light-Weight Deep Learning Framework for Smart Intrusive Load Monitoring",
+          "date": "2021-11-15",
+          "url": "https://doi.org/10.1109/jsen.2021.3088011"
+        },
+        {
+          "identifier": "doi:10.1109/cvpr52688.2022.01636",
+          "title": "Class Similarity Weighted Knowledge Distillation for Continual Semantic Segmentation",
+          "date": "2022-06",
+          "url": "https://doi.org/10.1109/cvpr52688.2022.01636"
+        },
+        {
+          "identifier": "doi:10.1016/j.neucom.2022.06.095",
+          "title": "Efficient hyperspectral image segmentation for biosecurity scanning using knowledge distillation from multi-head teacher",
+          "date": "2022-09",
+          "url": "https://doi.org/10.1016/j.neucom.2022.06.095"
+        },
+        {
+          "identifier": "doi:10.1007/978-3-031-72104-5_66",
+          "title": "Structural Attention: Rethinking Transformer for Unpaired Medical Image Synthesis",
+          "date": "2024",
+          "url": "https://doi.org/10.1007/978-3-031-72104-5_66"
+        },
+        {
+          "identifier": "doi:10.24963/ijcai.2025/853",
+          "title": "Localizing Before Answering: A Benchmark for Grounded Medical Visual Question Answering",
+          "date": "2025-09",
+          "url": "https://doi.org/10.24963/ijcai.2025/853"
+        },
+        {
+          "identifier": "doi:10.1109/iccv51701.2025.02266",
+          "title": "Seeing the Trees for the Forest: Rethinking Weakly-Supervised Medical Visual Grounding",
+          "date": "2025-10-19",
+          "url": "https://doi.org/10.1109/iccv51701.2025.02266"
+        }
+      ],
+      "verifiedAt": "2026-12-14T10:19:36.301Z",
+      "direct": false,
+      "notes": ""
+    },
+    {
+      "id": "rel-coauthor-vp-1745-vp-1996",
+      "type": "coauthor",
+      "sourceId": "vp-1745",
+      "targetId": "vp-1996",
+      "sources": [
+        "https://api.crossref.org/works/10.1109/dicta47822.2019.8945982",
+        "https://api.crossref.org/works/10.1109/access.2020.2995390",
+        "https://ndownloader.figshare.com/files/50392281",
+        "https://dicta2019.dictaconference.org/fullprogram.html",
+        "https://scholars.uow.edu.au/lechung-tran",
+        "https://scholars.uow.edu.au/thanh-le-hoang"
+      ],
+      "evidence": "Both sonar papers are listed in Le’s PhD thesis. The DICTA program names the Wollongong authors behind L. C. Tran and H. T. Le. The IEEE Access paper gives the ORCIDs shown by Wollongong for Le Chung Tran and Thanh Le Hoang, who publishes as Hoang Thanh Le.",
+      "works": [
+        {
+          "identifier": "doi:10.1109/dicta47822.2019.8945982",
+          "title": "Mine-Like Object Sensing in Sonar Imagery with a Compact Deep Learning Architecture for Scarce Data",
+          "date": "2019-12",
+          "url": "https://doi.org/10.1109/dicta47822.2019.8945982"
+        },
+        {
+          "identifier": "doi:10.1109/access.2020.2995390",
+          "title": "Deep Gabor Neural Network for Automatic Detection of Mine-Like Objects in Sonar Imagery",
+          "date": "2020",
+          "url": "https://doi.org/10.1109/access.2020.2995390"
+        }
+      ],
+      "verifiedAt": "2026-12-14T10:19:36.301Z",
       "direct": false,
       "notes": ""
     }
