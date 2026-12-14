@@ -163,7 +163,15 @@ test('Minnesota requires a complete doctoral catalog description and the entire 
   const sentence = 'Advisors: Ann Jones, An Lê';
   const description = (role: string) =>
     `University of Minnesota Ph.D. dissertation.August  2018. Major: Design, Housing and Apparel. ${role}. 1 computer file (PDF); xi, 132 pages.`;
-  const verify = (role = sentence, advisors = entry.advisors, changes = {}, quote = role) =>
+  const title = 'A Study of Design';
+  const page = `${title} A thesis submitted to the University of Minnesota by Linh Thi Tran in partial fulfillment of the requirements for the degree of Doctor of Philosophy Ann M. Jones and An Lê August 2018`;
+  const verify = (
+    role = sentence,
+    advisors = entry.advisors,
+    changes = {},
+    quote = role,
+    cover: string | undefined = advisors.length > 1 ? page : undefined,
+  ) =>
     checkDSpaceRecord({
       ...entry,
       url: source,
@@ -171,10 +179,12 @@ test('Minnesota requires a complete doctoral catalog description and the entire 
       institution: 'University of Minnesota',
       quote,
       advisors,
+      cover,
       json: {
         ...json,
         metadata: {
           'dc.type': fields('Thesis or Dissertation'),
+          'dc.title': fields(title),
           'dc.contributor.author': metadata['dc.contributor.author'],
           'dc.description': fields(description(role)),
           ...changes,
@@ -184,6 +194,17 @@ test('Minnesota requires a complete doctoral catalog description and the entire 
   assert.equal(verify(), null);
   assert.equal(verify('Advisor: Dr. Anja-Katrin Jones', ['Anja-Katrin Jones']), null);
   assert.equal(verify('Advisors: Ann M. Jones and An Lê', ['Ann M. Jones', 'An Lê']), null);
+  for (const cover of [
+    '',
+    page.replace(title, 'A Different Title'),
+    page.replace('Linh Thi Tran', 'Vinh Vo'),
+    page.replace('2018', '2017'),
+    page.replace('Ann M. Jones and An Lê', 'An Lê and Ann M. Jones'),
+    page.replace(' and An Lê', '').concat(' Acknowledgments. Thank you, An Lê.'),
+    page.replace('Ann M. Jones', 'Ann M. Jones and Jo Smith'),
+  ])
+    assert.ok(verify(sentence, entry.advisors, {}, sentence, cover));
+  assert.ok(verify('Advisor: Ann Jones', ['Ann Jones'], {}, 'Advisor: Ann Jones', page));
   for (const changes of [
     { 'dc.type': fields('Thesis') },
     { 'dc.description.degree': fields('M.A.') },
@@ -193,7 +214,7 @@ test('Minnesota requires a complete doctoral catalog description and the entire 
       'dc.description': fields('Dissertation'),
       'dc.description.abstract': fields(description(sentence)),
     },
-    { 'dc.description': fields(description(sentence) + ' Co-advisor: Jane Smith.') },
+    { 'dc.description': fields(`${description(sentence)} Co-advisor: Jane Smith.`) },
     { 'dc.contributor.advisor': fields('Jones, Ann') },
     { 'dc.contributor.supervisor2': fields('Another Person') },
   ])

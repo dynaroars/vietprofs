@@ -451,6 +451,10 @@ institution and no `phdAdvisors`, CS and STEM first, skipping ids checked recent
    requires a complete list. Minnesota puts the degree and advisor list in `dc.description`.
    For those records copy the full `Advisor:` or `Advisors:` clause up to its final period.
    Preserve any `Dr.` in the quote and omit it from the display name.
+   Include the Minnesota repository PDF URL in `titlePage` when available. Two advisors
+   require a matching cover. The checker compares the dissertation title, author,
+   degree year and ordered names on page one. If a cover explicitly credits additional
+   co-advisors, use the PDF as the primary source and quote the entire role line.
    Compare the title page or CV for additional supervisors or
    mislabeled committee members. For Iowa State records with multiple names the title page
    distinguishes the major professors. When the repository or degree format is unsupported, use a

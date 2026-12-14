@@ -54,6 +54,7 @@ interface LogRecord {
   outcome: Outcome;
   advisors?: string[];
   source?: string;
+  titlePage?: string;
   note?: string;
 }
 interface Result {
@@ -62,6 +63,7 @@ interface Result {
   found?: boolean;
   advisors?: string[];
   source?: string;
+  titlePage?: string;
   quote?: string | string[];
   note?: string;
 }
@@ -94,6 +96,7 @@ async function checkSource(
   quote: string | string[],
   advisors: string[],
   entry: RosterEntry,
+  titlePage?: string,
 ) {
   const res = await fetch(url, {
     // Identify the checker to university repositories, including Figshare PDF downloads.
@@ -126,12 +129,34 @@ async function checkSource(
     /json/i.test(res.headers.get('content-type') ?? '')
   ) {
     if (Array.isArray(quote)) return 'a thesis record requires the complete catalog passage';
+    let cover: string | undefined;
+    if (titlePage !== undefined) {
+      if (
+        !url.startsWith('https://conservancy.umn.edu/server/api/core/items/') ||
+        !/^https:\/\/conservancy\.umn\.edu\/server\/api\/core\/bitstreams\/[\da-f]{8}-(?:[\da-f]{4}-){3}[\da-f]{12}\/content$/.test(
+          titlePage,
+        )
+      )
+        return 'expected a Minnesota repository PDF';
+      const pdf = await fetch(titlePage, {
+        redirect: 'error',
+        signal: AbortSignal.timeout(40_000),
+      });
+      if (!pdf.ok) {
+        await pdf.body?.cancel();
+        return 'Minnesota title page unavailable';
+      }
+      const input = Buffer.from(await pdf.arrayBuffer());
+      if (input.subarray(0, 4).toString() !== '%PDF') return 'expected a PDF title page';
+      cover = execFileSync('pdftotext', ['-f', '1', '-l', '1', '-', '-'], { input }).toString();
+    }
     return checkDSpaceRecord({
       url,
       responseUrl: res.url,
       json: JSON.parse(buf.toString('utf8')),
       graduate: entry.name,
       institution: entry.phdInstitution,
+      cover,
       quote,
       advisors,
     });
@@ -158,8 +183,13 @@ async function checkSource(
 async function check(r: Result, entry: RosterEntry): Promise<string | null> {
   if (!r.quote || (typeof r.quote === 'string' && !r.quote.trim())) return 'no quote';
   if (!r.source) return 'no source';
+  if (
+    r.titlePage !== undefined &&
+    !r.source.startsWith('https://conservancy.umn.edu/server/api/core/items/')
+  )
+    return 'title page requires a Minnesota catalog item';
   try {
-    return await checkSource(r.source, r.quote, r.advisors ?? [], entry);
+    return await checkSource(r.source, r.quote, r.advisors ?? [], entry, r.titlePage);
   } catch (e) {
     return `source not readable (${(e as Error).message})`;
   }
@@ -246,7 +276,13 @@ if (next) {
       const why = await check({ ...r, advisors: proposed }, entry);
       rec = why
         ? { checkedAt: today, outcome: 'held', advisors, source: r.source, note: why }
-        : { checkedAt: today, outcome: 'applied', advisors, source: r.source };
+        : {
+            checkedAt: today,
+            outcome: 'applied',
+            advisors,
+            source: r.source,
+            titlePage: r.titlePage,
+          };
       if (!why && !refresh) entry.phdAdvisors = advisors;
     }
     counts[rec.outcome]++;

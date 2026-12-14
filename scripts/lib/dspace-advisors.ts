@@ -104,26 +104,62 @@ function fold(name: string) {
     .trim();
 }
 
-function minnesotaAdvisors(metadata: Record<string, unknown>, quote: string) {
+// A description can include a committee member or omit a co-advisor.
+// Compare the list to the same dissertation's cover, stopping before the
+// date so an acknowledgement cannot supply a missing name.
+function matchesMinnesotaCover(
+  metadata: Record<string, unknown>,
+  cover: string,
+  advisors: string[],
+  author: string[],
+  year: string,
+) {
+  const title = values(metadata, 'dc.title');
+  if (title?.length !== 1) return false;
+  const page = fold(cover.normalize('NFKC'));
+  const heading = fold(title[0].normalize('NFKC'));
+  if (!heading || !page.startsWith(heading) || page[heading.length] !== ' ') return false;
+  const parts =
+    / university of minnesota by (.+?) in partial .+? degree of doctor of philosophy (.+?) [a-z]+ (\d{4})\b/.exec(
+      page.slice(heading.length),
+    );
+  if (!parts || !namesMatch(nameTokens(parts[1]), author) || parts[3] !== year) return false;
+  const words = (s: string) => s.split(/\s+/).filter((word) => word.length > 1);
+  const names = words(parts[2].replace(/\b(?:(?:co )?advis[oe]rs?|dr|and)\b/g, ' '));
+  const expected = advisors.flatMap((name) => words(fold(name)));
+  return names.length > 0 && names.join(' ') === expected.join(' ');
+}
+
+function minnesotaAdvisors(
+  metadata: Record<string, unknown>,
+  quote: string,
+  author: string[],
+  cover?: string,
+) {
   const description = values(metadata, 'dc.description');
   if (description?.length !== 1) return null;
   const line = description[0].replace(/\s+/g, ' ');
   const role =
-    /^University of Minnesota Ph\.D\. dissertation\. ?(?:[A-Za-z]+ )?\d{4}\. Major: [^:.]+\. (Advisors?: ([^:]+?))\. 1 computer file \(PDF\)(?:;.*)?$/.exec(
+    /^University of Minnesota Ph\.D\. dissertation\. ?(?:[A-Za-z]+ )?(\d{4})\. Major: [^:.]+\. (Advisors?: ([^:]+?))\. 1 computer file \(PDF\)(?:;.*)?$/.exec(
       line,
     );
   if (
     !role ||
-    role[1] !== quote.trim().replace(/\s+/g, ' ') ||
+    role[2] !== quote.trim().replace(/\s+/g, ' ') ||
     line.match(/\b(?:advis[oe]rs?|supervisors?)\b/gi)?.length !== 1
   )
     return null;
   // Require a single unambiguous separator and the corresponding role label.
-  const fields = role[2].split(/, | and /).map((name) => name.replace(/^Dr\. /, ''));
+  const fields = role[3].split(/, | and /).map((name) => name.replace(/^Dr\. /, ''));
   if (
     fields.length > 2 ||
-    role[1].startsWith('Advisors:') !== fields.length > 1 ||
+    role[2].startsWith('Advisors:') !== fields.length > 1 ||
     fields.some((name) => !/^[\p{L}\p{M}.'’ -]+$/u.test(name))
+  )
+    return null;
+  if (
+    (fields.length > 1 || cover !== undefined) &&
+    (!cover || !matchesMinnesotaCover(metadata, cover, fields, author, role[1]))
   )
     return null;
   return fields;
@@ -137,6 +173,7 @@ interface RecordInput {
   institution?: string;
   quote: string;
   advisors: string[];
+  cover?: string;
 }
 
 export function checkDSpaceRecord({
@@ -147,6 +184,7 @@ export function checkDSpaceRecord({
   institution,
   quote,
   advisors,
+  cover,
 }: RecordInput): string | null {
   const match =
     /^https:\/\/([a-z0-9.-]+)\/server\/api\/core\/items\/([a-f\d]{8}-(?:[a-f\d]{4}-){3}[a-f\d]{12})$/.exec(
@@ -188,7 +226,11 @@ export function checkDSpaceRecord({
   )
     return 'additional supervisor field, verify the dissertation';
   const advisorKey = keys[0];
-  const fields = minnesota ? minnesotaAdvisors(metadata, quote) : values(metadata, advisorKey);
+  const fields = minnesota
+    ? minnesotaAdvisors(metadata, quote, author, cover)
+    : values(metadata, advisorKey);
+  if (minnesota && !fields)
+    return 'verify the Minnesota doctoral clause and corresponding title page';
   if (!fields?.length || fields.length !== advisors.length)
     return 'missing or incomplete thesis advisor list';
   // Some Iowa State records put the whole program of study committee under
