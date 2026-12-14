@@ -1018,9 +1018,13 @@
       "note": "Checked personal site and official profile (and CV/bio pages where linked); no explicit PhD advisor statement."
     },
     "vp-0506": {
-      "checkedAt": "2026-11-28",
-      "outcome": "not-found",
-      "note": "Checked personal site and official profile (and CV/bio pages where linked); no explicit PhD advisor statement."
+      "checkedAt": "2026-12-14",
+      "outcome": "applied",
+      "advisors": [
+        "Chee Yeow Meng",
+        "Ling San"
+      ],
+      "source": "https://dr.ntu.edu.sg/server/api/core/items/59e7dc5b-fa7a-41f3-b711-ffe703a2bfb6"
     },
     "vp-0508": {
       "checkedAt": "2026-11-28",
@@ -1319,6 +1323,14 @@
       "checkedAt": "2026-11-28",
       "outcome": "not-found",
       "note": "Checked personal website, official profile page, and web searches for dissertation/repository metadata; no page explicitly naming the PhD advisor found (unfetchable repositories or none). Unverified search leads not recorded."
+    },
+    "vp-0681": {
+      "checkedAt": "2026-12-14",
+      "outcome": "applied",
+      "advisors": [
+        "Fatma Kılınç-Karzan"
+      ],
+      "source": "https://www.cmu.edu/commencement/assets/pdf/2019finaldhweb.pdf"
     },
     "vp-0682": {
       "checkedAt": "2026-11-28",
@@ -1951,6 +1963,15 @@
       "outcome": "not-found",
       "note": "Checked site and ISMLL page (thesis listed, no advisor named)."
     },
+    "vp-1381": {
+      "checkedAt": "2026-12-14",
+      "outcome": "applied",
+      "advisors": [
+        "Chan Syin",
+        "Lau Chiew Tong"
+      ],
+      "source": "https://dr.ntu.edu.sg/server/api/core/items/8f607789-499e-43cd-87f6-f02109438e40"
+    },
     "vp-1384": {
       "checkedAt": "2026-11-28",
       "outcome": "not-found",
@@ -2116,6 +2137,15 @@
       "outcome": "not-found",
       "note": "Checked TH Köln profile/site; no advisor named."
     },
+    "vp-1968": {
+      "checkedAt": "2026-12-14",
+      "outcome": "applied",
+      "advisors": [
+        "Wang Huaxiong",
+        "Xing Chaoping"
+      ],
+      "source": "https://dr.ntu.edu.sg/server/api/core/items/ba53c586-1006-4322-b93c-aacf2c97b60a"
+    },
     "vp-1996": {
       "checkedAt": "2026-12-14",
       "outcome": "applied",
@@ -2124,6 +2154,14 @@
         "Abdesselam Bouzerdoum"
       ],
       "source": "https://ndownloader.figshare.com/files/50392281"
+    },
+    "vp-2041": {
+      "checkedAt": "2026-12-14",
+      "outcome": "applied",
+      "advisors": [
+        "Louis Phee Soo Jay"
+      ],
+      "source": "https://dr.ntu.edu.sg/server/api/core/items/9a70c385-7338-4210-b12c-9f825e713e17"
     },
     "vp-2077": {
       "checkedAt": "2026-12-04",
@@ -2149,6 +2187,22 @@
         "Willem Zuidema"
       ],
       "source": "https://lephong.github.io/"
+    },
+    "vp-2442": {
+      "checkedAt": "2026-12-14",
+      "outcome": "applied",
+      "advisors": [
+        "Xiong Qihua"
+      ],
+      "source": "https://dr.ntu.edu.sg/server/api/core/items/e057d5be-7229-4fd2-b0a2-e9ed497bb52c"
+    },
+    "vp-2443": {
+      "checkedAt": "2026-12-14",
+      "outcome": "applied",
+      "advisors": [
+        "Xiong Qihua"
+      ],
+      "source": "https://dr.ntu.edu.sg/server/api/core/bitstreams/edc851e5-f222-427f-97c8-e3b2914144ae/content"
     },
     "vp-2455": {
       "checkedAt": "2026-11-28",
@@ -2353,6 +2407,14 @@
       ],
       "source": "https://utoronto.scholaris.ca/server/api/core/items/2e55085f-4b81-438a-8973-081367875593"
     },
+    "vp-3113": {
+      "checkedAt": "2026-12-14",
+      "outcome": "applied",
+      "advisors": [
+        "Wang Huaxiong"
+      ],
+      "source": "https://dr.ntu.edu.sg/server/api/core/items/22615041-2fbb-4623-9c77-6dea3e677972"
+    },
     "vp-3129": {
       "checkedAt": "2026-11-28",
       "outcome": "applied",
@@ -2406,6 +2468,14 @@
       ],
       "source": "https://qphong.github.io/education"
     },
+    "vp-3206": {
+      "checkedAt": "2026-12-14",
+      "outcome": "applied",
+      "advisors": [
+        "Gan Woon Seng"
+      ],
+      "source": "https://dr.ntu.edu.sg/server/api/core/items/a5f2ad53-0aff-47a6-baa3-cbd8c00c657a"
+    },
     "vp-3214": {
       "checkedAt": "2026-11-28",
       "outcome": "applied",
@@ -2423,6 +2493,15 @@
       "checkedAt": "2026-11-28",
       "outcome": "not-found",
       "note": "Site gives thesis title (ULB 2015) but no supervisor; ULB DI-fusion record unreachable; a search snippet mentioned supervisors De Smet, Milojevic, Robert from conference slides I could not open"
+    },
+    "vp-3287": {
+      "checkedAt": "2026-12-14",
+      "outcome": "applied",
+      "advisors": [
+        "Qu Xingda",
+        "Low Kin Huat"
+      ],
+      "source": "https://dr.ntu.edu.sg/server/api/core/items/8dc3b8c1-0e86-47f8-83db-9833cdf3ae5e"
     },
     "vp-3331": {
       "checkedAt": "2026-12-14",
@@ -2477,6 +2556,15 @@
       "checkedAt": "2026-12-11",
       "outcome": "not-found",
       "note": "Read website and UT Dallas profile; no advisor named"
+    },
+    "vp-3506": {
+      "checkedAt": "2026-12-14",
+      "outcome": "applied",
+      "advisors": [
+        "Stephen C. Graves",
+        "Sivakumar Appa Iyer"
+      ],
+      "source": "https://dr.ntu.edu.sg/server/api/core/items/3cb41c31-1e32-489d-91f9-0b51ce039fca"
     },
     "vp-3519": {
       "checkedAt": "2026-12-14",
@@ -2667,6 +2755,15 @@
       "checkedAt": "2026-11-28",
       "outcome": "not-found",
       "note": "Personal site/resume have no advisor text; University of Iowa dissertation record not found"
+    },
+    "vp-5300": {
+      "checkedAt": "2026-12-14",
+      "outcome": "applied",
+      "advisors": [
+        "Tan Ru San",
+        "Sridhar Idapalapati"
+      ],
+      "source": "https://dr.ntu.edu.sg/server/api/core/items/b3e410ca-1634-4cb2-acc5-c6d2adeb95ee"
     },
     "vp-5310": {
       "checkedAt": "2026-11-28",
