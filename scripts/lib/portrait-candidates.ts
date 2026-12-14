@@ -56,13 +56,15 @@ function normalizedWords(value: string): string[] {
     .split(/[^a-z0-9]+/)
     .filter(Boolean);
 }
-export function hasWordEvidence(value: string, context: string, minimum = 2): boolean {
+function matchesWords(value: string, includes: (word: string) => boolean, minimum: number) {
   const words = normalizedWords(value).filter((word) => word.length > 1);
-  const found = new Set(normalizedWords(context));
   return (
-    words.length > 0 &&
-    new Set(words.filter((word) => found.has(word))).size >= Math.min(minimum, words.length)
+    words.length > 0 && new Set(words.filter(includes)).size >= Math.min(minimum, words.length)
   );
+}
+export function hasWordEvidence(value: string, context: string, minimum = 2): boolean {
+  const found = new Set(normalizedWords(context));
+  return matchesWords(value, (word) => found.has(word), minimum);
 }
 // Also accept the whole name run together, as in researchmap.jp/nguyenchinghia/avatar.jpg.
 function compact(value: string): string {
@@ -84,15 +86,15 @@ function identitySignals(
   named: boolean,
   context: string,
   page: Page,
-  pageHtml: string,
+  pageWords: ReadonlySet<string>,
 ): string[] {
-  const evidence = `${context} ${pageHtml.slice(0, 200_000)}`;
+  const local = new Set(normalizedWords(context));
+  const includes = (word: string) => pageWords.has(word) || local.has(word);
   const signals: string[] = [];
   if (named) signals.push('name');
-  if (hasWordEvidence(person.university, evidence, 2)) signals.push('institution');
-  if (person.department && hasWordEvidence(person.department, evidence, 2))
-    signals.push('department');
-  if (person.rank && hasWordEvidence(person.rank, evidence, 1)) signals.push('rank');
+  if (matchesWords(person.university, includes, 2)) signals.push('institution');
+  if (person.department && matchesWords(person.department, includes, 2)) signals.push('department');
+  if (person.rank && matchesWords(person.rank, includes, 1)) signals.push('rank');
   if (page.stored) signals.push('stored_roster_url');
   return signals;
 }
@@ -149,6 +151,9 @@ export function rankedCandidates(candidates: Candidate[]) {
 
 export function imageCandidates(html: string, page: Page, person: Person): Candidate[] {
   const candidates: Candidate[] = [];
+  // Directory pages can contain hundreds of images. Tokenize the shared
+  // evidence once, and only when at least one candidate qualifies.
+  let pageWords: Set<string> | undefined;
   const add = (raw: string, context: string) => {
     const imageUrl = absoluteUrl(cleanUrl(raw), page.url);
     if (!raw.trim() || nonPortraitUrl(imageUrl)) return;
@@ -199,7 +204,8 @@ export function imageCandidates(html: string, page: Page, person: Person): Candi
         `${path.split('/').pop()} ${labels}`,
       );
     if (!named && !profileMarkup) return;
-    const identity = identitySignals(person, named, low, page, html);
+    pageWords ??= new Set(normalizedWords(html.slice(0, 200_000)));
+    const identity = identitySignals(person, named, low, page, pageWords);
     if (profileMarkup) identity.push('profile_markup');
     else if (identity.length < 2) return;
     let score = (profileMarkup ? 0 : 10) + identity.length * 5 + (altHasName ? 4 : 0);

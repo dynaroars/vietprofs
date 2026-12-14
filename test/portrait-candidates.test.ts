@@ -115,3 +115,23 @@ test('social previews need review unless the photo also appears with the person'
   const photo = '<img src="/linh-tran.jpg" alt="Linh Tran">';
   assert.deepEqual(candidates(preview + photo), candidates(photo));
 });
+
+test('appointment evidence can span the page and one image, but never two images beyond the page excerpt', () => {
+  const marks = imageCandidates(
+    'Example Informatics ' +
+      ' '.repeat(200_000) +
+      '<img src="/university/linh-tran.jpg" class="systems">' +
+      '<img src="/faculty/linh-tran.jpg">',
+    page,
+    { ...person, department: 'Informatics Systems' },
+  );
+  assert.equal(marks.length, 2);
+  assert.deepEqual(marks[0].identitySignals, [
+    'name',
+    'institution',
+    'department',
+    'stored_roster_url',
+  ]);
+  assert.deepEqual(marks[1].identitySignals, ['name', 'stored_roster_url']);
+  assert.deepEqual(marks.map(confidence), ['HIGH', 'MEDIUM']);
+});
