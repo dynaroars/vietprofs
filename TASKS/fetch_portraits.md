@@ -99,7 +99,13 @@ the live page or a newer official source before accepting one. An image whose li
 also fetched from its archived copy, so the stored bytes still match `portraitSource`. Pass
 `--no-wayback` to skip both lookups.
 
-Targeted `--ids`, `--refused` and `--store` runs keep unrelated queue rows unchanged.
+Run `node scripts/fetch-portraits.ts --sample` to preview the regression sample.
+Without `--apply`, searches print the candidate page, image and outcome and leave
+the evidence log, queue and roster alone. For an existing portrait, only a
+successful `--replace --apply` updates its provenance. A blocked page or a
+rejected replacement leaves the published source in place.
+
+Targeted `--ids`, `--refused`, `--sample` and `--store` runs keep unrelated queue rows unchanged.
 A full sync restores missing batch numbers, drops retired IDs and adds missing portraits.
 It preserves existing batch numbers and retry status.
 
@@ -131,9 +137,15 @@ node scripts/fetch-portraits.ts --review        # needs_review candidates still 
 ```
 
 A URL in a query string can be a tracking referrer. The scanner ignores
-known beacons and sharing widgets, including old entries in `--review` and
-`--store`. It uses the image path and labels for name evidence. Image
-optimizers can supply a nested image filename. A social preview alone
+known beacons, sharing widgets, Profiles RNS expand and collapse controls,
+and common stock avatars. The same exclusions apply to saved candidates in
+`--review` and `--store`. When a review entry points at a control, return to
+the person’s profile or affiliated hospital page to look for a labeled image.
+The scanner recognizes names in image filenames, labels and
+individual photo endpoints. A shared lab directory alone cannot identify a
+person. If the filename and an explicit portrait label disagree, check the
+person's card and a second named source before accepting a `conflicting_label`
+candidate. Image optimizers can supply a nested image filename. A social preview alone
 (`social_preview`) requires manual review. A generic `profile_markup` lead
 must be the only candidate on its page. For directories, check the individual
 profile and the image label on that person's card, including the original

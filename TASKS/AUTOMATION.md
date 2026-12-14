@@ -441,6 +441,15 @@ institution and no `phdAdvisors`, CS and STEM first, skipping ids checked recent
    and the doctoral role yourself. Other results are logged as held or not found. PDF sources
    need `pdftotext` (install `poppler-utils` if it is missing). Don't edit `phdAdvisors` by hand
    to get around a hold.
+   For a supervisor’s own CV, use `supervisorCV: true` and the direct HTTPS PDF.
+   Verify the author and institution in the byline and the student in an explicit doctoral supervision section.
+   Quote the full dated student entry including any item number and co-advisor line.
+   Stop before the dissertation title and employment details.
+   List the CV author first, then the co-advisor as printed.
+   The checker recognizes numbered PhD lists and graduate school date ranges under a doctoral advising heading.
+   The final year must match an independently recorded `phdYear`.
+   Confirm the graduate using other biographical evidence, especially if the CV omits a middle initial.
+   Committee service, lab membership and examiner lists do not establish supervision.
    Some University of Vaasa dissertations have scanned preliminary pages. For the
    Osuva format with the public examination notice on PDF page 3 and the author and
    supervisor table on page 4, inspect both images. Use the university's direct
@@ -463,6 +472,15 @@ institution and no `phdAdvisors`, CS and STEM first, skipping ids checked recent
    can leave the catalog public. Use only the published metadata in that case. A combined
    advisor or committee chair label is ambiguous. Look for an explicit doctoral role in
    another source.
+   For UC Irvine Social Ecology, open the individual record linked from the
+   [PhD alumni table](https://grads.soceco.uci.edu/views/phd-alumni-table).
+   [Irvine’s doctoral committee rule](https://grad.uci.edu/uc-irvine-graduate-policies-and-procedures/standards-and-requirements-for-graduate-degree-programs/)
+   assigns primary dissertation guidance to the chair. Check the program and
+   dissertation against a second source. Copy the full passage from the graduate’s
+   name through the `Members` label, including program, year, title and `Faculty Chair(s)`.
+   The checker accepts one explicitly labeled `(Chair)` on the individual page.
+   If the role is missing or there are multiple names, verify the full list
+   through another source. Exclude other committee members.
    For UC [eScholarship](https://help.escholarship.org/support/solutions/articles/9000147730-escholarship-api/),
    use the public `https://escholarship.org/uc/item/<id>` permalink as `source`. The checker
    reads the matching item through the public API. Verify the author's identity, doctoral
@@ -496,6 +514,10 @@ institution and no `phdAdvisors`, CS and STEM first, skipping ids checked recent
    the upload date. If the catalog and signed dissertation differ on who supervised the
    doctorate, check the graduate program's register and faculty CVs. Leave unresolved
    conflicts for review even when a source passes the automated check.
+   At [Temple](https://scholarshare.temple.edu/), verify `dc.creator`, the department and dissertation title.
+   The catalog groups theses and dissertations together.
+   Require `dc.description.degree` to specify a PhD.
+   Use all `dc.contributor.advisor` values in order and exclude committee-only names.
    [Scholarship@Western](https://uwo.scholaris.ca/) preserves the old
    `ir.lib.uwo.ca/etd/` number in `uwo.identifier`. Check the publisher,
    discipline and `thesis.degree.name` on that record. Both master's and

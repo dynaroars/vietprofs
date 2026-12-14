@@ -1,0 +1,341 @@
+channel	field	surname	slot	source	pick	lead	firstChecks	readable	outcome	rosterId	issue	evidence	note	read
+directory	CS	Nguyen	1	https://cs.utdallas.edu/people/faculty/	1	Nhut Nguyen	1	1	already-listed	vp-3413	1615	https://profiles.utdallas.edu/nhut.nguyen https://catalog.utdallas.edu/2026/undergraduate/home/faculty-roster https://csi.utdallas.edu/people/	Check the rank discrepancy in #1615. The catalog and department list Professor of Instruction.	ok
+alumni	CS	Nguyen	1	https://h2r.cs.brown.edu/people/	1	Thao Nguyen	2	2	already-listed	vp-0737		https://thao-nguyen-ai.github.io/	Brown lists her Haverford appointment. The robotics homepage identifies Stefanie Tellex as doctoral advisor.	ok
+directory	CS	Nguyen	2	https://viterbi.usc.edu/directory/faculty/Nguyen/Quan										ok
+alumni	CS	Nguyen	2	https://homes.cs.washington.edu/~sewoong/index.html	3	Thao Nguyen	2	2	already-listed	vp-2935		https://thaonguyen19.github.io/	The alumni list and the graduate’s site agree on UW, both advisors and Anthropic. Distinct from the Brown graduate.	ok
+directory	CS	Nguyen	3	https://jobs.utoronto.ca/job/Mississauga-Assistant-Professor-Computer-Science-ON/607355417/										ok
+alumni	CS	Nguyen	3	https://www.cs.umd.edu/~atif/edsl/alumni.shtml	9	Bao N. Nguyen	1	1	excluded				The alumni listing describes user interface development. It gives no evidence of a research appointment or research output there.	ok
+directory	CS	Nguyen	4	https://cs.sdsu.edu/faculty/										ok
+alumni	CS	Nguyen	4	https://web.engr.oregonstate.edu/~fuxia/										ok
+directory	CS	Nguyen	5	https://engineering.tamu.edu/news/2020/10/three-new-faculty-join-computer-science-and-engineering-department.html										ok
+alumni	CS	Nguyen	5	https://cis.temple.edu/~mindyshi/										ok
+directory	CS	Tran	1	https://www.umb.edu/science-mathematics/academic-departments/computer-science/faculty-staff/	2	Duc Tran	1	1	already-listed	vp-0045		https://www.cs.umb.edu/~duc/www/		ok
+alumni	CS	Tran	1	https://www.cs.emory.edu/site/aims/people.html										ok
+directory	CS	Tran	2	https://www.csus.edu/college/engineering-computer-science/computer-science/meet-us/	11	Bang Tran	1	1	already-listed	vp-2636		https://webpages.csus.edu/s.tran/ https://webpages.csus.edu/s.tran/files/CV-Bang.pdf	Sacramento State lists Bang Tran. The department-hosted page and CV identify the faculty member.	ok
+alumni	CS	Tran	2	https://www.cshl.edu/phd-program/alumni/	5	Ngoc Tran	2	2	unresolved			https://www.cshl.edu/phd-program/student-perspectives/ngoc-tumi-tran/	The alumni biography reports a principal scientist in Brisbane, California. Check for direct evidence of current employment as requested in #1233. The earlier training profile only confirms identity.	ok
+directory	CS	Tran	3	https://www.umb.edu/directory/?keywords=Thao+Tran										ok
+alumni	CS	Tran	3	https://sites.nyuad.nyu.edu/activecognition/people/										ok
+directory	CS	Tran	4	https://www.scu.edu/appdata/pub/bulletin/graduate/school-of-engineering/2026-2027/engineering-faculty.html										ok
+alumni	CS	Tran	4	https://cs.uic.edu/graduate/phd-alumni-list/	6	Christopher Tran	1	1	excluded			https://christran16.github.io/ https://christran16.github.io/docs/chris_tran_resume.pdf	The July 2026 résumé supersedes the SIFT placement in #1118. It describes an agency software and analytics role with no demonstrated research appointment.	ok
+directory	CS	Tran	5	https://cise.ufl.edu/people/faculty/name/dung-tran/	13	Dung Tran	1	1	already-listed	vp-0046				ok
+alumni	CS	Tran	5	https://hai.ics.uci.edu/people	10	Brian Tran	1	1	excluded				The lab describes an MD student after an informatics doctorate.	ok
+directory	CS	Pham	1	https://webapps.newpaltz.edu/directory/search?entity_id=124	3	Hanh Pham	1	1	already-listed	vp-3412		https://webapps.newpaltz.edu/directory/profile/hanhpham		ok
+alumni	CS	Pham	1	https://www.floridamuseum.ufl.edu/cellinese-lab/members/lab-alumni/										ok
+directory	CS	Pham	2	https://www.shsu.edu/academics/colleges/science-engineering-technology/computer-science/your-faculty-staff	12	Van Vung Pham	2	2	already-listed	vp-2761		https://www.shsu.edu/directory/employee-profiles/pham-vanvung-vung-pham		ok
+alumni	CS	Pham	2	https://medicine.dal.ca/departments/department-sites/biochemistry-molecular-biology/programs/graduate/phd-alumni.html										ok
+directory	CS	Pham	3	https://rcremote.wcupa.edu/_admin/research/forms/ram-research-directory/default.aspx										ok
+alumni	CS	Pham	3	https://arm.stanford.edu/people/	25	Giuse Pham	0	0	unresolved				The lab identifies a 2026 graduate. Check for a subsequent qualifying research or faculty appointment.	ok
+directory	CS	Pham	4	https://www2.qcc.cuny.edu/directory/FacultyDetail.aspx?personID=3281										ok
+alumni	CS	Pham	4	https://www.bu.edu/cs/research-groups/ivc/people/										ok
+directory	CS	Pham	5	https://catalog.csun.edu/archive/2023/academics/comp/faculty/										ok
+alumni	CS	Pham	5	https://smartlab.cs.umd.edu/people										ok
+directory	CS	Huynh	1	https://profiles.utdallas.edu/huynh	4	Dung Huynh	1	1	already-listed	vp-0011				ok
+alumni	CS	Huynh	1	https://www.cs.cmu.edu/~big-lab/team.html	2	Jessica Huynh	2	2	unresolved			https://jessicah25.github.io/jessicah25/ https://lti.cmu.edu/people/alumni/alumni-2021/huynh-jessica.html	The lab reports an industry research role. The personal page still describes doctoral study. Recheck the employer and worksite when a current profile appears. See #1135.	ok
+directory	CS	Huynh	2	https://www.sfsu.edu/departments/computer-science/people-computer-science										ok
+alumni	CS	Huynh	2	https://cryoem.colorado.edu/polycomb1										ok
+directory	CS	Huynh	3	https://catalog.csun.edu/faculty/h/										ok
+alumni	CS	Huynh	3	https://brainlab.ucsf.edu/team										ok
+directory	CS	Huynh	4	https://www.pvamu.edu/uma/faculty-staff/										ok
+alumni	CS	Huynh	4	https://www.chem.ucla.edu/~ana/members.html										ok
+directory	CS	Huynh	5	https://websites.utdallas.edu/research/esc/peoplepages/huynh.html										curl-60
+alumni	CS	Huynh	5	https://math.gatech.edu/graduate/post-phd-positions-alumni-school-math										ok
+directory	CS	Truong	1	https://harrisburg.psu.edu/directory/computer-science-mathematics										403
+alumni	CS	Truong	1	https://utw11188.utweb.utexas.edu/people.html										ok
+directory	CS	Truong	2	https://web.cs.toronto.edu/people/faculty-directory	5	Khai Truong	2	2	already-listed	vp-1548		https://www.cs.toronto.edu/~khai/		ok
+alumni	CS	Truong	2	https://www.umb.edu/science-mathematics/academic-departments/mathematics/										ok
+directory	CS	Truong	3	https://www.uab.edu/cas/computerscience/people/staff-directory?id=10&view=category										ok
+alumni	CS	Truong	3	https://engineering.calendar.utoronto.ca/overview-faculty										ok
+directory	CS	Truong	4	https://pocates.it.uab.edu/cas/computerscience/people/faculty-directory/faculty/truong-son-hy										curl-60
+alumni	CS	Truong	4	https://sesp.northwestern.edu/news-events/sesp-news/2026/meet-the-alums-returning-for-homecoming.html										ok
+directory	CS	Truong	5	https://www.rit.edu/academicaffairs/facultyscholarship/submit/download_file.php?id=67998										ok
+alumni	CS	Truong	5	https://www.csulb.edu/college-of-natural-sciences-and-mathematics/metric-scholarship-program/alumni-showcase										ok
+directory	CS	Bui	1	https://harrisburg.psu.edu/directory/school-science-engineering-and-technology/computer-science-mathematics										403
+alumni	CS	Bui	1	https://coley.mit.edu/people	14	Justin Bui	2	2	already-listed	vp-2756		https://engineering.nyu.edu/faculty/justin-bui	The MIT postdoctoral placement and NYU faculty page match the Berkeley graduate.	ok
+directory	CS	Bui	2	https://www.uhd.edu/faculty/index.html										ok
+alumni	CS	Bui	2	https://websites.umass.edu/linguist/alumni/										ok
+directory	CS	Bui	3	https://cse.nd.edu/faculty/	6	Peter Bui	3	2	submitted		1614	https://cse.nd.edu/faculty/peter-bui/	Notre Dame teaching faculty. The same name also belongs to a different scholar at Quest Diagnostics.	ok
+alumni	CS	Bui	3	https://hlab.cs.stonybrook.edu/content/people										ok
+directory	CS	Bui	4	https://engineering.catholic.edu/explore-our-college/departments/department-computer-science/faculty-research										403
+alumni	CS	Bui	4	https://alumni.ucsd.edu/news-recognitions/alumni-awards/2025-award-honorees.html										ok
+directory	CS	Bui	5	https://www.loyola.edu/academics/computer-science/contact.html										ok
+alumni	CS	Bui	5	https://www.boisestate.edu/coen-slim/people/										ok
+directory	CS	Le	1	https://www.computing.uga.edu/directory/faculty										ok
+alumni	CS	Le	1	https://leiying.engin.umich.edu/post-docs-students/										403
+directory	CS	Le	2	https://aihumanity.emory.edu/faculty/faculty-hires.html										ok
+alumni	CS	Le	2	https://quest-lab.cs.wisc.edu/team/index.html										ok
+directory	CS	Le	3	https://archives.gac.edu/digital/api/collection/p15292coll4/id/12678/download										ok
+alumni	CS	Le	3	https://www.brandeis.edu/psychology/lachman/people/lab-alumni.html										403
+directory	CS	Le	4	https://math.indiana.edu/about/faculty/index.html										ok
+alumni	CS	Le	4	https://apps.dar.uga.edu/html-emails/-/gail-email/summer-newsletter-2025-2										ok
+directory	CS	Le	5	https://bulletin.iu.edu/iub/sice/2026-2027/faculty/core.shtml										ok
+directory	CS	Vo	1	https://www.ccny.cuny.edu/dse/faculty	7	Huy Vo	2	1	already-listed	vp-0050		https://www.ccny.cuny.edu/profiles/huy-vo	The program list uses the earlier assistant rank. The individual faculty profile agrees with the associate rank on the roster.	ok
+alumni	CS	Vo	1	https://ispace.iat.sfu.ca/people/										curl-7
+directory	CS	Vo	2	https://www.gc.cuny.edu/data-science/faculty										403
+alumni	CS	Vo	2	https://cs.brown.edu/people/jh23/										empty
+directory	CS	Vo	3	https://profiles.stanford.edu/browse/school-of-engineering/computer-science?name=v&p=1&ps=50										ok
+directory	CS	Vo	4	https://www.cs.umd.edu/people/phonebook/all										ok
+alumni	CS	Vo	4	https://classic.memphis.edu/cs/people/alumni.php	7	Nam Vo	2	1	unresolved			https://www.memphis.edu/cs/people/alumni.php	Look for a current permanent research appointment tied to the Memphis 2016 doctorate. The university alumni listing alone does not establish it.	ok
+directory	CS	Vo	5	https://engineering.nyu.edu/news/visualization-conference-selects-8-nyu-school-engineering-papers										ok
+alumni	CS	Vo	5	https://www.memphis.edu/cs/people/alumni.php										ok
+directory	CS	Duong	1	https://www.uwyo.edu/EECS/faculty-staff/index.html										ok
+alumni	CS	Duong	1	https://www.med.upenn.edu/shenlab/lab-members.html										ok
+directory	CS	Duong	2	https://www.uwyo.edu/ceps/directory.html										ok
+alumni	CS	Duong	2	https://profiles.stanford.edu/browse/stanford?p=113&ps=100										ok
+directory	CS	Duong	3	https://cs.arizona.edu/people/imurdock										ok
+directory	CS	Duong	4	https://jacobs.ucsd.edu/people/profile/thuy-duong-june-vuong										ok
+alumni	CS	Duong	4	https://cs.rochester.edu/u/jluo/										ok
+directory	CS	Duong	5	https://citeseerx.ist.psu.edu/document?doi=f4f7f5daf0b4a9357aa1af51e64dae79714433fb&repid=rep1&type=pdf										ok
+alumni	CS	Duong	5	https://profiles.stanford.edu/browse/stanford?org=school-of-engineering&p=14&ps=100										ok
+directory	CS	Hoang	1	https://www.cs.ubc.ca/people/faculty	8	Nguyen Phong Hoang	1	1	already-listed	vp-0509		https://www.cs.ubc.ca/people/nguyen-phong-hoang		ok
+alumni	CS	Hoang	1	https://www.ttic.edu/student-alumni/	4	Hoang Trinh	2	2	unresolved				The last placement shown is from 2014. Look for a current role tied to the 2010 TTIC doctorate. The NYU graduate on the roster is a different person.	ok
+directory	CS	Hoang	2	https://website.cs.vt.edu/people/faculty.html										ok
+alumni	CS	Hoang	2	https://nlp.cs.ucsb.edu/people.html										curl-28
+directory	CS	Hoang	3	https://school.eecs.wsu.edu/directory/										403
+alumni	CS	Hoang	3	https://www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-computer-science										ok
+directory	CS	Hoang	4	https://www.cs.fsu.edu/computer-science-welcomes-two-new-faculty-members/										ok
+alumni	CS	Hoang	4	https://www.cs.rochester.edu/assets/pdf/newsletter-pdfs/newsletter-2024.html										ok
+directory	CS	Hoang	5	https://www.bellevuecollege.edu/cs/faculty-and-staff/										403
+alumni	CS	Hoang	5	https://profiles.stanford.edu/browse/stanford?p=244&ps=50										ok
+directory	CS	Vu	1	https://www.utm.utoronto.ca/math-cs-stats/people/category/faculty---computer-science										ok
+alumni	CS	Vu	1	https://tandy.cs.illinois.edu/alumni.html										ok
+directory	CS	Vu	2	https://www.vanderbilt.edu/student-affairs/vu-cares-fellowship/										ok
+alumni	CS	Vu	2	https://hci.cs.umanitoba.ca/people/bio/grant-partridge										ok
+directory	CS	Vu	3	https://eighth.ucsd.edu/about/faculty.html										ok
+alumni	CS	Vu	3	https://manorlab.ucsd.edu/the-team/										ok
+directory	CS	Vu	4	https://web.cs.dartmouth.edu/people/tam-vu										ok
+alumni	CS	Vu	4	https://gomezbombarelli.mit.edu/team/										ok
+directory	CS	Vu	5	https://www.cs.uoregon.edu/web-backup/cs.uoregon.edu/profile/thvu.html										ok
+alumni	CS	Vu	5	https://sites.cc.gatech.edu/elc/alumni.shtml										ok
+directory	CS	Dang	1	https://www.mtu.edu/ece/department/faculty/index.html										ok
+alumni	CS	Dang	1	https://warwick.ac.uk/fac/cross_fac/tia/people/										429
+directory	CS	Dang	2	https://caicc.utsa.edu/faculty/										ok
+alumni	CS	Dang	2	https://istar.jhu.edu/news/										403
+directory	CS	Dang	3	https://engineering.uci.edu/dept/eecs/people/faculty.php										ok
+alumni	CS	Dang	3	https://labstest.utsouthwestern.edu/advanced-imaging-and-informatics-radiation-therapy-airt-lab/people										401
+directory	CS	Dang	4	https://www.depts.ttu.edu/coe/dean/faculty/										ok
+alumni	CS	Dang	4	https://matrix-math.mathmig.binghamton.edu/d/mysql/create_phds										ok
+directory	CS	Dang	5	https://www.depts.ttu.edu/cs/faculty/index.php?v=preview										ok
+alumni	CS	Dang	5	https://swami.wustl.edu/about/										ok
+directory	CS	Phan	1	https://cs.njit.edu/joint-faculty	9	Hai Phan	1	1	already-listed	vp-0704		https://people.njit.edu/profile/phan		ok
+alumni	CS	Phan	1	https://hci.cs.umanitoba.ca/people/bio/minh-phan	12	Minh Phan	1	1	excluded				The lab biography describes an undergraduate honours student. No subsequent faculty or qualifying research appointment surfaced.	ok
+directory	CS	Phan	2	https://www.oxy.edu/academics/areas-study/computer-science/faculty										ok
+alumni	CS	Phan	2	https://cihi.uta.edu/about/alumni/										ok
+directory	CS	Phan	3	https://www.memphis.edu/cs/people/										ok
+alumni	CS	Phan	3	https://bigdatalab.nd.edu/members/										403
+directory	CS	Phan	4	https://www.memphis.edu/cs/people/faculty_pages/vinhthuy-phan.php										ok
+alumni	CS	Phan	4	https://news.research.gatech.edu/taxonomy/term/800										ok
+directory	CS	Phan	5	https://www.oxy.edu/academics/faculty/tuyetdong-phan-yamada										ok
+alumni	CS	Phan	5	https://shepherdresearchlab.cc.hawaii.edu/about/our-team/										ok
+directory	CS	Mai	1	https://siebelschool.illinois.edu/news/siebel-school-new-faculty-2025										ok
+alumni	CS	Mai	1	https://socweb.cc.gatech.edu/people/										ok
+directory	CS	Mai	2	https://www.cyio.iastate.edu/faculty-staff-directory/										ok
+alumni	CS	Mai	2	https://sites.utexas.edu/seai/members-information/										ok
+directory	CS	Mai	3	https://ecse.engineering.arizona.edu/people/faculty										ok
+alumni	CS	Mai	3	https://salt.ischool.illinois.edu/people.html										ok
+directory	CS	Mai	4	https://cse.umn.edu/cs/computing-education										ok
+alumni	CS	Mai	4	https://socialcomputing.web.illinois.edu/people.html										ok
+directory	CS	Mai	5	https://cse.umn.edu/cs/faculty-instructor-directory										ok
+alumni	CS	Mai	5	https://www.sas.rochester.edu/ees/urseismo/current-members/alumni/										ok
+directory	CS	Ngo	1	https://www.cs.umd.edu/people/phonebook/all?combine=&location=&title=										ok
+alumni	CS	Ngo	1	https://sabuncu.engineering.cornell.edu/people/	17	Gia H Ngo	2	2	excluded			https://ngohgia.github.io/GiaNgo_Resume.pdf	The current résumé describes engineering management at Klutch after the listed CTO role. Neither position shows a qualifying research appointment.	ok
+directory	CS	Ngo	2	https://nsl.usc.edu/people/										ok
+alumni	CS	Ngo	2	https://labs.utsouthwestern.edu/jamieson-lab/about-us										ok
+alumni	CS	Ngo	3	https://ictd.cs.washington.edu/people.html										ok
+directory	CS	Ngo	4	https://cs.arizona.edu/people/faculty										ok
+alumni	CS	Ngo	4	https://ix.cs.uoregon.edu/~thien/index.html										ok
+directory	CS	Ngo	5	https://www.cs.wcupa.edu/LNGO/										ok
+directory	CS	Doan	1	https://www.ices.utexas.edu/people/directory/										ok
+alumni	CS	Doan	1	https://sailorgroup.ucsd.edu/people/alumni/										ok
+directory	CS	Doan	2	https://pages.cs.wisc.edu/~estan/alumnistatistics/UIUC_faculty.html										ok
+alumni	CS	Doan	2	https://execphd.vt.edu/academics/students-and-alumni.html										ok
+directory	CS	Doan	3	https://infosec.cs.umass.edu/faculty/faculty-directory										ok
+alumni	CS	Doan	3	https://www.cs.wisc.edu/2026/06/05/celebrating-computer-sciencess-2025-26-phd-students/										ok
+directory	CS	Doan	4	https://bsos.umd.edu/featured-content/introducing-new-bsos-faculty										ok
+alumni	CS	Doan	4	https://www.du.edu/news/what-can-you-do-biomedical-engineering-degree-du-alumni-show-way										ok
+alumni	CS	Doan	5	https://shape.ucsd.edu/people										ok
+directory	CS	Dinh	1	https://ai.nmsu.edu/ai-research-directory/										ok
+alumni	CS	Dinh	1	https://chianglab.usc.edu/index.html										ok
+directory	CS	Dinh	2	https://www.cs.iusb.edu/people/faculty_staff.html	10	Hang Dinh	1	1	already-listed	vp-3411		https://www.cs.iusb.edu/people/dinh.html		ok
+alumni	CS	Dinh	2	https://knightcampus.uoregon.edu/annual-report-2024										ok
+directory	CS	Dinh	3	https://cs.southbend.iu.edu/people/faculty_staff.html										curl-60
+alumni	CS	Dinh	3	https://www.sfu.ca/linguistics/events.html										ok
+directory	CS	Dinh	4	https://www.bulletins.iu.edu/iusb/2024-2025/schools/arts-and-sciences/natural-sciences/computer-and-information-sciences/index.shtml										ok
+alumni	CS	Dinh	4	https://www.csl.cornell.edu/~zhiruz/										ok
+directory	CS	Dinh	5	https://bulletins.iu.edu/iusb/2025-2026/schools/arts-and-sciences/natural-sciences/computer-and-information-sciences/index.shtml										ok
+alumni	CS	Dinh	5	https://web.cecs.pdx.edu/~mperkows/%3D%3DMAIN_WWW_PAGE/%3Dalumni.html										ok
+directory	CS	Chau	1	https://www.sfu.ca/fas/computing/people/faculty.html										ok
+alumni	CS	Chau	1	https://groups.csail.mit.edu/infolab/people.html										ok
+directory	CS	Chau	2	https://www.fgcu.edu/eng/facultystaff/										ok
+alumni	CS	Chau	2	https://www.cs.cmu.edu/~dchau/										empty
+directory	CS	Chau	3	https://sds.charlotte.edu/faculty-directory/page/3/										ok
+alumni	CS	Chau	3	https://www.wlufa.ca/retirees-20162017/										ok
+directory	CS	Chau	4	https://www.cc.gatech.edu/people/duen-horng-polo-chau										ok
+alumni	CS	Chau	4	https://www.cs.cmu.edu/~jasonh/index.html										ok
+directory	CS	Chau	5	https://www.omscs.gatech.edu/people/duen-horng-polo-chau										curl-60
+alumni	CS	Chau	5	https://www.cs.umd.edu/~miyyer/										ok
+directory	EE	Nguyen	1	https://catalog.njit.edu/about-university/directory/faculty/	14	Hieu Pham Trung Nguyen	2	2	already-listed	vp-0702		https://www.depts.ttu.edu/ece/faculty/hieu_nguyen/index.php https://hieuptng.tech/	The NJIT catalog gives the same 2012 McGill PhD and Ajou master’s. Texas Tech and the lab give the current appointment.	ok
+alumni	EE	Nguyen	1	https://xlab.sites.northeastern.edu/people/										ok
+directory	EE	Nguyen	2	https://www.ncat.edu/coe/departments/ece/people/index.php										403
+alumni	EE	Nguyen	2	https://saferobotics.princeton.edu/people-1										ok
+directory	EE	Nguyen	3	https://directory.tamu.edu/?branch=people&cn=nguyen										ok
+alumni	EE	Nguyen	3	https://about.uq.edu.au/experts/search?research-field=4924										ok
+directory	EE	Nguyen	4	https://engineering.catholic.edu/explore-our-college/departments/department-electrical-and-computer-engineering/faculty-research										403
+alumni	EE	Nguyen	4	https://acme.stanford.edu/people/										ok
+directory	EE	Nguyen	5	https://electrical.sdsu.edu/people/duy-nguyen	21	Duy H. N. Nguyen	0	0	already-listed	vp-0707				ok
+alumni	EE	Nguyen	5	https://web.engr.oregonstate.edu/~fuxia/index.html										ok
+directory	EE	Tran	1	https://secure.gradsch.psu.edu/gpms/?prog=ENGSY&searchType=fac										ok
+alumni	EE	Tran	1	https://sites.utexas.edu/baldea/people/group-alumni/	15	Nha Tran	2	2	unresolved			https://www.spf2050.org/researchers	UT Austin lists a completed postdoc. Check for a permanent role tied to the 2021 LSU mathematics doctorate. The Arctic University graduate is distinct.	ok
+directory	EE	Tran	2	https://harrisburg.psu.edu/science-engineering-technology/engineering-computing-systems-phd/contacts-faculty										403
+alumni	EE	Tran	2	https://baogroup.stanford.edu/people/alumni/postdoctoral-scholars-alumni	16	Van Chinh Tran	1	0	unresolved			https://pub.orcid.org/v3.0/0000-0003-0122-4914/employments	Stanford reports a researcher position. The public employment list still ends with the Stanford postdoc. Check the new appointment type and duration at Chalmers.	ok
+directory	EE	Tran	3	https://erau.edu/faculty?page=16	25	Hai Tran	1	1	already-listed	vp-0718		https://erau.edu/faculty/Hai.Tran		ok
+alumni	EE	Tran	3	https://rowatlab.ibp.ucla.edu/people/										ok
+directory	EE	Tran	4	https://engineering.jhu.edu/ece/faculty/trac-duy-tran/										403
+alumni	EE	Tran	4	https://www.egr.uh.edu/news/201006/gala-honors-six-high-achievers	23	Tranh Tran	2	2	unresolved				The 2010 alumni article describes entrepreneurship. Look for current faculty or research evidence tied to the 2001 electrical engineering doctorate.	ok
+directory	EE	Tran	5	https://engineering.jhu.edu/ece/faculty/										403
+alumni	EE	Tran	5	https://www.ece.uh.edu/people/industry-advisory-board										ok
+directory	EE	Pham	1	https://directory.statler.wvu.edu/teaching-faculty										403
+alumni	EE	Pham	1	https://stanfordsciencefellows.stanford.edu/meet-fellows/alumni										ok
+directory	EE	Pham	2	https://news.stanford.edu/stories/2023/11/report-president-academic-council-professoriate-appointments-15										403
+alumni	EE	Pham	2	https://dev.research.gatech.edu/ipat/cic/fellows										ok
+directory	EE	Pham	3	https://www.vanderbilt.edu/vinse/personnel/										ok
+alumni	EE	Pham	3	https://profiles.stanford.edu/browse/stanford?org=school-of-engineering%2Felectrical-engineering&p=6&ps=100										ok
+directory	EE	Pham	4	https://ece.ucdavis.edu/directory										403
+alumni	EE	Pham	4	https://jacobsschool.ucsd.edu/alumni/news?year=2020										ok
+directory	EE	Pham	5	https://www.ece.unm.edu/faculty-staff/research-faculty-profiles/index.html										curl-60
+alumni	EE	Pham	5	https://capra.cs.cornell.edu/										ok
+directory	EE	Huynh	1	https://engineering.uci.edu/directory/?alpha=C&dept=eecs&name=&role=All	24	Jacqueline Huynh	2	2	already-listed	vp-0127		https://engineering.uci.edu/directory/huynh_jacqueline.php		ok
+alumni	EE	Huynh	1	https://bisl.studentorg.berkeley.edu/people/	20	Quincy L. Huynh	0	0	already-listed	vp-3044		https://quincyhuynh.github.io/	The Berkeley EECS degree, advisor and year match the existing record. The placement alone does not establish current employment.	ok
+directory	EE	Huynh	2	https://www.ncat.edu/coe/faculty-and-staff.php/departments/martin-complex/abm.php										403
+alumni	EE	Huynh	2	https://koningslab.stanford.edu/people										ok
+directory	EE	Huynh	3	https://www.ncat.edu/coe/faculty-and-staff.php/index.php										403
+alumni	EE	Huynh	3	https://donaldlab.cs.duke.edu/donaldlab/people_alum.php										ok
+directory	EE	Huynh	4	https://engineering.utdallas.edu/about/leadership/committees/										ok
+alumni	EE	Huynh	4	https://labs.utsouthwestern.edu/park-jae-mo-lab/people										ok
+directory	EE	Huynh	5	https://faculty.gatech.edu/honoring-faculty-promotions-spring-2026										ok
+alumni	EE	Huynh	5	https://viterbischool.usc.edu/news/2026/05/from-usc-to-big-tech-apple-amazon-nvidia-among-top-employers-of-usc-engineering-alumni-new-data-shows/										ok
+directory	EE	Truong	1	https://harrisburg.psu.edu/sset-directory										403
+alumni	EE	Truong	1	https://careerservices.upenn.edu/faculty-job-search-prep-camp-2026/	18	Truong Nghiem	2	2	already-listed	vp-0019		https://www.cecs.ucf.edu/faculty/truong-nghiem/	The employer and Penn agree on the electrical engineering doctorate and UCF appointment.	ok
+directory	EE	Truong	2	https://harrisburg.psu.edu/directory/school-science-engineering-and-technology										403
+alumni	EE	Truong	2	https://profiles.stanford.edu/browse/school-of-engineering/electrical-engineering?p=14&ps=50										ok
+directory	EE	Truong	3	https://secure.gradsch.psu.edu/gpms/?prog=ENGR&searchType=fac										ok
+alumni	EE	Truong	3	https://wit.edu/news/wentworth-students-aim-new-heights-pico-satellite-underway										ok
+directory	EE	Truong	4	https://jacobsschool.ucsd.edu/people/profile/truong-q-nguyen										ok
+alumni	EE	Truong	4	https://moxiecenter.ucsd.edu/alumni/news	22	Phuong Truong	2	2	excluded			https://moxiecenter.ucsd.edu/news/release/3990	The university identifies an adjunct lecturer and education specialist.	ok
+directory	EE	Truong	5	https://www.cecs.ucf.edu/search/										ok
+alumni	EE	Truong	5	https://engineering.virginia.edu/offices-programs/policy-internship-program/pip-alumni										403
+directory	EE	Bui	1	https://engineering.ucdenver.edu/about/faculty-staff-directory										ok
+alumni	EE	Bui	1	https://engineering.virginia.edu/labs-groups/robust-low-power-vlsi/people										403
+directory	EE	Bui	2	https://engineering.ucdenver.edu/departments/electrical-engineering/people	15	Nam Bui	2	2	already-listed	vp-1653				ok
+alumni	EE	Bui	2	https://www.utep.edu/provost/faculty/new-faculty-profiles-2025-2026.html										ok
+directory	EE	Bui	3	https://umdearborn.edu/cecs/departments/electrical-and-computer-engineering/our-faculty-research										403
+alumni	EE	Bui	3	https://www.grm.polymtl.ca/en/rejean-lepage-en/										ok
+directory	EE	Bui	4	https://www.catalog.umd.umich.edu/undergraduate/college-engineering-computer-science/										ok
+directory	EE	Bui	5	https://umdearborn.edu/news/regents-roundup-october-2023										403
+directory	EE	Le	1	https://jacobs.ucsd.edu/people/profile/hanh-phuc-le										ok
+alumni	EE	Le	1	https://sites.psu.edu/kayyalhalab/group/										ok
+directory	EE	Le	2	https://seas.harvard.edu/electrical-engineering/people										ok
+alumni	EE	Le	2	https://synergy.ece.gatech.edu/members/										ok
+directory	EE	Le	3	https://www2.sjsu.edu/ee/about-us/faculty.php										ok
+directory	EE	Le	4	https://ece.ucsd.edu/people/faculty										ok
+alumni	EE	Le	4	https://www.iwu.edu/physics/alumni.html										ok
+directory	EE	Le	5	https://electrical.gmu.edu/people/faculty?page=1										ok
+alumni	EE	Le	5	https://engineering.jhu.edu/ece/news/?current_page=19										403
+directory	EE	Vo	1	https://ccny-graduate.catalog.cuny.edu/schools-and-programs/grove-school-of-engineering/data-science-and-engineering-program										ok
+alumni	EE	Vo	1	https://profiles.stanford.edu/browse/stanford?p=312&ps=100										ok
+directory	EE	Vo	2	https://bulletin.lmu.edu/administration-faculty/										ok
+alumni	EE	Vo	2	https://millerlab.faculty.ucdavis.edu/people/										ok
+directory	EE	Vo	3	https://profiles.stanford.edu/browse/stanford?name=v&p=12&ps=50										ok
+alumni	EE	Vo	3	https://oldwww.math.ubc.ca/Grad/gradAlumni.shtml										ok
+directory	EE	Vo	4	https://citeseerx.ist.psu.edu/document?doi=efab51da68a38ecccd791d0282cbed9fc2f1cb92&repid=rep1&type=pdf										404
+alumni	EE	Vo	4	https://antennas.ece.gatech.edu/category/news/page/3/										ok
+directory	EE	Vo	5	https://engineering.jhu.edu/faculty/?current_page=43										403
+directory	EE	Duong	1	https://www.uwyo.edu/soc/people/faculty/index.html	16	Duong Nguyen	2	2	already-listed	vp-0023		https://www.uwyo.edu/eecs/faculty-staff/faculty/duong-nguyen/index.html		ok
+alumni	EE	Duong	1	https://www.essex.edu/directory/ning-chi/										ok
+directory	EE	Duong	2	https://faculty.engineering.asu.edu/directory/ecee/signal-processing										ok
+alumni	EE	Duong	2	https://eng.umd.edu/html/accomplish/0606/alumni.htm										ok
+directory	EE	Duong	3	https://graduateapps.asu.edu/graduate-faculty/degree/ESEEPHD										ok
+alumni	EE	Duong	3	https://eng.umd.edu/html/accomplish/0609/0609-alumni.html										ok
+directory	EE	Duong	4	https://catalog.iastate.edu/previouscatalogs/2025-2026/faculty/										ok
+alumni	EE	Duong	4	https://engineering.purdue.edu/ConnplexityLab/research/research-group										ok
+directory	EE	Duong	5	https://catalog.iastate.edu/previouscatalogs/2024-2025/faculty/										ok
+alumni	EE	Duong	5	https://www2.cs.uh.edu/~chengu/mentoring.html	8	Duong Binh Nguyen	2	2	unresolved				Check for current published research or a research title tied to the Houston visualization graduate. The placement gives only the company.	ok
+directory	EE	Hoang	1	https://profiles.uts.edu.au/Tuan.Hoang?nsh=	17	Tuan Hoang	1	1	already-listed	vp-0547		https://profiles.uts.edu.au/tuan.hoang		ok
+alumni	EE	Hoang	1	https://houcklab.princeton.edu/members										403
+directory	EE	Hoang	2	https://first.wsu.edu/tmp/mentors/faculty-mentors/										ok
+alumni	EE	Hoang	2	https://profiles.stanford.edu/browse/stanford?name=...&p=123&ps=100										ok
+directory	EE	Hoang	3	https://www.ee.torontomu.ca/~fernando/aitaa.html										ok
+alumni	EE	Hoang	3	https://profiles.stanford.edu/browse/stanford?name=h&p=12&ps=100										ok
+directory	EE	Hoang	4	https://citeseerx.ist.psu.edu/document?doi=d632db397cca66fac6a7ceab6e8d5b55456fac60&repid=rep1&type=pdf										404
+alumni	EE	Hoang	4	https://poplab.stanford.edu/people.html										ok
+directory	EE	Hoang	5	https://engineering.osu.edu/news/2022/10/college-leadership-updates										ok
+alumni	EE	Hoang	5	https://www.ece.utah.edu/chairs-list-dinner/										ok
+directory	EE	Vu	1	https://www.fit.edu/faculty-profiles/										ok
+alumni	EE	Vu	1	https://vcg.seas.harvard.edu/people/										ok
+directory	EE	Vu	2	https://web.mit.edu/mit-mi-cp/about/faculty.html										ok
+alumni	EE	Vu	2	https://engineering.purdue.edu/ETSL/personnel.html										ok
+directory	EE	Vu	3	https://www.fit.edu/faculty-profiles/?tracks=csen										ok
+alumni	EE	Vu	3	https://lamarr.ece.uw.edu/research/mscad/people_past.html										ok
+directory	EE	Vu	4	https://electrical.sdsu.edu/people										ok
+alumni	EE	Vu	4	https://www.itiv.kit.edu/english/225.php	21	Con Tran Vu	2	2	unresolved			https://publikationen.bibliothek.kit.edu/en/1000170834 https://www.itiv.kit.edu/english/10552.php	The report documents a completed doctorate. Check for a subsequent career appointment.	ok
+directory	EE	Vu	5	https://engineering.tufts.edu/people/faculty?category=All&department=All&page=7&title=										ok
+alumni	EE	Vu	5	https://engineering.nyu.edu/search?page=20&sitewide%5B0%5D=content_type%3Aevent&sitewide%5B1%5D=content_type%3Alab&sitewide%5B2%5D=content_type%3Apeople&sitewide%5B3%5D=content_type%3Aprofile&sitewide%5B4%5D=content_type%3Aprogram&sitewide%5B5%5D=content_type%3Aresearch_group										ok
+directory	EE	Dang	1	https://www.mtu.edu/mmet/people/faculty/										ok
+alumni	EE	Dang	1	https://engineering.purdue.edu/~djiao/about.html										ok
+directory	EE	Dang	2	https://www-cf.mtu.edu/ece/department/faculty/index.html										curl-60
+alumni	EE	Dang	2	https://istar.jhu.edu/alumni/										403
+directory	EE	Dang	3	https://engineering.uci.edu/directory/?alpha=E	18	Quoc-Viet Dang	1	1	already-listed	vp-0782		https://engineering.uci.edu/directory/dang_quoc_viet.php		ok
+alumni	EE	Dang	3	https://socialsciences.ucsd.edu/alumni/spotlights/previous.html										ok
+directory	EE	Dang	4	https://blogs.mtu.edu/engineering/2024/11/07/college-of-engineering-welcomes-new-faculty-members/										ok
+alumni	EE	Dang	4	https://users.ece.utexas.edu/~bevans/courses/realtime/alumni.html										ok
+directory	EE	Dang	5	https://www.mtu.edu/greatlakes/people/interdisciplinary/glrc-ece/										ok
+alumni	EE	Dang	5	https://ee.hawaii.edu/events/news										ok
+directory	EE	Phan	1	https://conference.unsw.edu.au/en/connected-sensing-2027										ok
+alumni	EE	Phan	1	https://mirrorlab.mines.edu/people/	11	Albert Phan	1	1	excluded				The bachelor’s placement provides no research appointment, doctorate or current research publication record.	ok
+directory	EE	Phan	2	https://systemsbiology.columbia.edu/people/all										ok
+directory	EE	Phan	3	https://www.ncl.ac.uk/engineering/staff/academic/										ok
+directory	EE	Phan	4	https://www.hajim.rochester.edu/ece/people/index.html										ok
+alumni	EE	Phan	4	https://engineering.nyu.edu/search?page=21&sitewide%5B0%5D=content_type%3Aareas_excellence&sitewide%5B1%5D=content_type%3Aarticle&sitewide%5B2%5D=content_type%3Aevent&sitewide%5B3%5D=content_type%3Alab&sitewide%5B4%5D=content_type%3Alanding&sitewide%5B5%5D=content_type%3Alanding_large_image&sitewide%5B6%5D=content_type%3Apeople&sitewide%5B7%5D=content_type%3Aresearch_group&sitewide%5B8%5D=content_type%3Asubmenu_parent&sitewide%5B9%5D=content_type%3Aprofile										ok
+directory	EE	Phan	5	https://www.hajim.rochester.edu/ece/people/										ok
+alumni	EE	Phan	5	https://engineering.nyu.edu/search?page=20&sitewide%5B0%5D=content_type%3Alanding&sitewide%5B1%5D=content_type%3Alanding_large_image&sitewide%5B2%5D=content_type%3Apeople&sitewide%5B3%5D=content_type%3Aprofile&sitewide%5B5%5D=content_type%3Asubmenu_parent										ok
+directory	EE	Mai	1	https://engineering.pitt.edu/departments/electrical-computer/people/faculty/										ok
+directory	EE	Mai	2	https://catalog.upp.pitt.edu/content.php?catoid=241&navoid=27341&print=										empty
+directory	EE	Mai	3	https://asegrad.tufts.edu/program/electrical-engineering-masters										ok
+directory	EE	Mai	4	https://coursecatalog.web.cmu.edu/schools-colleges/collegeofengineering/departmentofelectricalandcomputerengineering/										ok
+alumni	EE	Mai	4	https://eceweb.ucsd.edu/~smirarab/students.html	13	Uyen Mai	2	2	unresolved			https://raphael-group.github.io/people/ https://www.cs.princeton.edu/news/uyen-mai-named-presidential-postdoctoral-research-fellow https://uym2.github.io/	Princeton lists a postdoctoral fellowship that ended in 2024. Check for a subsequent permanent role.	ok
+directory	EE	Mai	5	https://ece.vt.edu/content/ece_vt_edu/en/people/faculty.html										ok
+directory	EE	Ngo	1	https://usna.edu/ECE/Faculty/index.php										ok
+alumni	EE	Ngo	1	https://slab.usc.edu/alumni.html										ok
+directory	EE	Ngo	2	https://engineering.purdue.edu/ECE/Academics/Graduates/Announcements/20200929_US_Naval_Tenure-Track_Opening	19	Hau T. Ngo	0	0	submitted		1613	https://www.usna.edu/ECE/Faculty/index.php https://sites.google.com/site/hautngo/	Naval Academy professor. The current faculty directory and homepage supersede the 2020 Purdue notice.	ok
+directory	EE	Ngo	3	https://coursecatalog.bucknell.edu/archive/2024-2025/directory/faculty/										empty
+directory	EE	Ngo	4	https://ece.vt.edu/people/profile/ngo.html	23	Khai D. T. Ngo	0	0	already-listed	vp-0082				ok
+alumni	EE	Ngo	4	https://nicest.lab.uic.edu/people-2/people-3/										ok
+directory	EE	Ngo	5	https://usna.edu/ECE/ECE_Research/index.php										ok
+directory	EE	Doan	1	https://www.undergradcatalog.registrar.vt.edu/2021/ece.html										ok
+alumni	EE	Doan	1	https://locolab.robotics.umich.edu/team.html	24	Jack Doan	0	0	excluded				The bachelor’s placement gives no research appointment or qualifying publication evidence.	ok
+directory	EE	Doan	2	https://catalog.utexas.edu/undergraduate/colleges-schools/engineering/faculty/										ok
+alumni	EE	Doan	2	https://grad.gatech.edu/news/georgia-tech-ece-phds-and-postdocs-accept-faculty-positions-around-world-0	19	Thinh Doan	2	2	already-listed	vp-1322		https://www.ae.utexas.edu/people/faculty/faculty-directory/doan	UT Austin confirms the Georgia Tech fellowship and subsequent Virginia Tech position in the older placement notice.	ok
+directory	EE	Doan	3	https://cci.utk.edu/blog/2026/08/21/cci-welcomes-new-faculty-and-promotions-in-fall-2026/										ok
+alumni	EE	Doan	3	https://mtv.engin.umich.edu/march-21-workshop-day-1/										403
+directory	EE	Doan	4	https://www.oden.utexas.edu/people/directory/thinh--t.--doan/										ok
+alumni	EE	Doan	4	https://cspecc.utsa.edu/people/										ok
+directory	EE	Doan	5	https://undergradcatalog.registrar.vt.edu/2122/ece.html										ok
+alumni	EE	Doan	5	https://ame.usc.edu/seminars/2023-seminar-archive/										ok
+directory	EE	Dinh	1	https://erau.edu/faculty?page=5	20	Kien Dinh	2	2	already-listed	vp-3585		https://erau.edu/faculty/Kien.Dinh		ok
+alumni	EE	Dinh	1	https://jarillo-herrero.mit.edu/team/group-alumni/										ok
+directory	EE	Dinh	2	https://registrar.ucla.edu/file/e64c452a-4253-4f77-ad09-488df5faad28										ok
+alumni	EE	Dinh	2	https://ccar.colorado.edu/scheeres/scheeres/people.html?id=VisitingScholars										404
+directory	EE	Dinh	3	https://citeseerx.ist.psu.edu/document?doi=9b3956d18059a2dfb073b9d2029f3c250ad01fa8&repid=rep1&type=pdf										404
+alumni	EE	Dinh	3	https://engineering.uci.edu/news/inthezotlight/2007										404
+directory	EE	Dinh	4	https://www.uah.edu/eng/departments/ece/faculty-staff//dinh-nguyen	22	Dinh Nguyen	1	1	already-listed	vp-1551		https://www.uah.edu/eng/departments/ece/faculty-staff/dinh-nguyen		ok
+alumni	EE	Dinh	4	https://zhang.ece.cornell.edu/										ok
+directory	EE	Dinh	5	https://www.uah.edu/eng/departments/ece/faculty-staff/										ok
+directory	EE	Chau	1	https://citech.ubc.ca/about-citech/faculty-members/										ok
+alumni	EE	Chau	1	https://news.ok.ubc.ca/2017/04/20/technology-through-tinkering/										ok
+directory	EE	Chau	2	https://engineering.ok.ubc.ca/about/contact-directory/										ok
+alumni	EE	Chau	2	https://vannevar.ece.uw.edu/people/alumni/connections/alum2000.html										ok
+directory	EE	Chau	3	https://ece.ncsu.edu/people/cwong9/										ok
+alumni	EE	Chau	3	https://nanobio.engineering.asu.edu/members/										ok
+directory	EE	Chau	4	https://facultyclusters.ncsu.edu/people/cwong9										ok
+alumni	EE	Chau	4	https://db.cs.cmu.edu/division/alumni/										ok
+directory	EE	Chau	5	https://ece.ncsu.edu/faculty/										ok
+alumni	EE	Chau	5	https://news.research.gatech.edu/taxonomy/term/571?page=4										ok

@@ -1,13 +1,18 @@
 // Read-only triage. Counts and IDs are leads, never permission to change a roster fact.
-// npm run --silent audit-roster [-- --commit 83177ef0]
+// npm run --silent audit-roster [-- --commit 83177ef0 --compare f6fe2873]
 import { execFileSync } from 'node:child_process';
-import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import { parseArgs } from 'node:util';
+import {
+  compareCoverage,
+  inSampleOrder,
+  missingAdvisorsWithWebsiteAndPhd,
+  paginatedProfile,
+} from './lib/audit-comparison.ts';
 import { active, schools, feederAudit } from './lib/discovery.ts';
 import { fieldOf, SECTORS, sectorOf, type Roster, type RosterEntry } from '../src/data.ts';
 import { identityKey, namesMatch, nameTokens } from '../src/identity.ts';
-import type { RelationshipDatabase } from '../src/relationships.ts';
+import type { AcademicRelationship, RelationshipDatabase } from '../src/relationships.ts';
 
 const ids = (rows: Roster) => rows.map((p) => p.id).sort();
 
@@ -43,11 +48,9 @@ function coverage(rows: Roster) {
 
 // Sort by ID hash to spread a reproducible spot check across import order.
 function sample(rows: Roster) {
-  return ids(rows)
-    .map((id) => ({ id, key: createHash('sha256').update(id).digest('hex') }))
-    .sort((a, b) => a.key.localeCompare(b.key))
+  return inSampleOrder(rows)
     .slice(0, 6)
-    .map(({ id }) => id);
+    .map((p) => p.id);
 }
 
 // Earliest public/data.json with stable profile IDs. Never substitute today's
@@ -154,6 +157,39 @@ export function yearCohort(
   };
 }
 
+// A recorded name can point to several IDs. Keep the alternatives together
+// until the dissertation and appointment sources identify one person.
+export function advisorLeads(
+  rows: Roster,
+  edges: Pick<AcademicRelationship, 'type' | 'sourceId' | 'targetId'>[],
+) {
+  const key = (name: string) => {
+    const tokens = nameTokens(name);
+    return tokens.length >= 2 ? tokens.sort().join(' ') : '';
+  };
+  const people = new Map<string, Set<string>>();
+  for (const person of rows) {
+    for (const name of [person.name, person.vietnameseName]) {
+      if (!name) continue;
+      const k = key(name);
+      if (!k) continue;
+      const matches = people.get(k) ?? new Set();
+      matches.add(person.id);
+      people.set(k, matches);
+    }
+  }
+  const linked = new Set(
+    edges.filter((e) => e.type === 'doctoral-advisor').map((e) => `${e.sourceId}/${e.targetId}`),
+  );
+  return rows.flatMap(({ id, phdAdvisors }) =>
+    (phdAdvisors ?? []).flatMap((advisor) => {
+      const candidates = [...(people.get(key(advisor)) ?? [])].filter((other) => other !== id);
+      if (!candidates.length || candidates.some((other) => linked.has(`${other}/${id}`))) return [];
+      return [{ student: id, advisor, candidates: candidates.sort() }];
+    }),
+  );
+}
+
 export function auditRoster(rows: Roster) {
   const fields = new Map<string, Roster>();
   for (const p of rows) {
@@ -179,9 +215,8 @@ export function auditRoster(rows: Roster) {
           (p) => active(p) && sectorOf(p) !== 'academia' && !p.phdInstitution && !p.mdInstitution,
         ),
       ),
-      missingAdvisorsWithWebsiteAndPhd: ids(
-        rows.filter((p) => p.websiteUrl && p.phdInstitution && p.phdYear && !p.phdAdvisors?.length),
-      ),
+      missingAdvisorsWithWebsiteAndPhd: ids(rows.filter(missingAdvisorsWithWebsiteAndPhd)),
+      paginatedProfile: ids(rows.filter(paginatedProfile)),
       sameProfileAndWebsite: ids(
         rows.filter(
           (p) =>
@@ -196,8 +231,8 @@ export function auditRoster(rows: Roster) {
 
 if (import.meta.main) {
   const {
-    values: { commit },
-  } = parseArgs({ options: { commit: { type: 'string' } } });
+    values: { commit, compare },
+  } = parseArgs({ options: { commit: { type: 'string' }, compare: { type: 'string' } } });
   const read = (file: string) => JSON.parse(readFileSync(file, 'utf8'));
   const roster: Roster = read('public/data.json');
   const provenance: Record<string, { outcome: string; imageUrl?: string }> = read(
@@ -205,17 +240,22 @@ if (import.meta.main) {
   ).entries;
   const { relationships }: RelationshipDatabase = read('public/relationships.json');
   const linked = new Set(relationships.flatMap((r) => [r.sourceId, r.targetId]));
+  const snapshot = (ref: string, parent = false): Roster => {
+    if (!/^[a-f0-9]{7,40}$/i.test(ref)) throw new Error('Expected a local commit hash');
+    return JSON.parse(
+      execFileSync('git', ['show', `${ref}${parent ? '^' : ''}:public/data.json`], {
+        encoding: 'utf8',
+        maxBuffer: 64 * 1024 * 1024,
+      }),
+    );
+  };
+  const comparison =
+    compare === undefined
+      ? undefined
+      : { baseline: compare, ...compareCoverage(snapshot(compare), roster) };
   let cohort;
   if (commit !== undefined) {
-    if (!/^[a-f0-9]{7,40}$/i.test(commit)) throw new Error('Expected a local commit hash');
-    const snapshot = (ref: string): Roster =>
-      JSON.parse(
-        execFileSync('git', ['show', `${ref}:public/data.json`], {
-          encoding: 'utf8',
-          maxBuffer: 64 * 1024 * 1024,
-        }),
-      );
-    const parent = snapshot(`${commit}^`);
+    const parent = snapshot(commit, true);
     const imported = snapshot(commit);
     const legacy = parent.some((p) => !p.id) || imported.some((p) => !p.id);
     const first = legacy ? snapshot(firstWithIds) : [];
@@ -243,6 +283,7 @@ if (import.meta.main) {
         ...auditRoster(roster),
         relationships: {
           edges: relationships.length,
+          advisorLeads: advisorLeads(roster, relationships),
           people: roster.filter((p) => linked.has(p.id)).length,
         },
         portraits: {
@@ -260,6 +301,7 @@ if (import.meta.main) {
           ),
         },
         cohort,
+        comparison,
       },
       null,
       2,

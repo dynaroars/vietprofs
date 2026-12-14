@@ -8,11 +8,13 @@ const cambridge = 'api.repository.cam.ac.uk';
 const western = 'uwo.scholaris.ca';
 const cornell = 'ecommons.cornell.edu';
 const griffith = 'research-repository.griffith.edu.au';
+const temple = 'scholarshare.temple.edu';
 const epfl = 'infoscience.epfl.ch';
 const otherAdvisor = 'dc.contributor.otheradvisor';
 const chair = 'dc.contributor.chair';
 const institutions = new Map([
   [cornell, 'Cornell University'],
+  [temple, 'Temple University'],
   [griffith, 'Griffith University'],
   [western, 'Western University'],
   [cambridge, 'University of Cambridge'],
@@ -128,6 +130,24 @@ function doctoralItem(host: string, metadata: Record<string, unknown>) {
       /^Doctor of Philosophy(?: \(PhD\))?$/.test(single('gro.thesis.degreeprogram') ?? '')
     );
   }
+  // Temple groups master's and doctoral work together as Text, and can list
+  // the same person under advisor on one item and committee member on another.
+  if (host === temple)
+    return (
+      kind[0] === 'Text' &&
+      single('dc.type.genre') === 'Thesis/Dissertation' &&
+      single('dc.relation.ispartof') === 'Theses and Dissertations' &&
+      single('dc.publisher') === 'Temple University. Libraries' &&
+      single('dc.description.degree') === 'Ph.D.' &&
+      !!single('dc.description.department') &&
+      !!single('dc.title') &&
+      !!single('dc.creator') &&
+      'dc.contributor.advisor' in metadata &&
+      !Object.keys(metadata).some(
+        (key) =>
+          key !== 'dc.contributor.advisor' && /advis[eo]r|supervis|chair|director/i.test(key),
+      )
+    );
   if (host === 'dr.lib.iastate.edu') return kind[0] === 'dissertation' && degrees.length > 0;
   // Minnesota records the degree and major in a single catalog description.
   if (host === 'conservancy.umn.edu') return kind[0] === 'Thesis or Dissertation';
@@ -279,6 +299,16 @@ export function checkDSpaceRecord({
     !object(json.metadata)
   )
     return 'missing, withdrawn or mismatched DSpace item';
+  if (match[1] === temple) {
+    const uri = values(json.metadata, 'dc.identifier.uri');
+    if (
+      typeof json.handle !== 'string' ||
+      !/^20\.500\.12613\/\d+$/.test(json.handle) ||
+      uri?.length !== 1 ||
+      uri[0].replace(/^http:/, 'https:') !== `https://hdl.handle.net/${json.handle}`
+    )
+      return 'inconsistent Temple repository handle';
+  }
   return checkFields(match[1], json.metadata, graduate, quote, advisors, cover);
 }
 
@@ -489,6 +519,113 @@ function checkFields(
     if (namesMatch(nameTokens(field), author)) return 'thesis author listed as advisor';
     seen.add(name);
   }
+  return null;
+}
+
+// Older DASH PDFs use a signed numeric asset key in place of the UUID.
+// The directory shards repeat the first six digits of the key. Never
+// record these temporary URLs as evidence.
+function harvardAsset(url: string): boolean {
+  if (
+    !/^https:\/\/cf\d+\.cdn\.4science\.cloud\/4s-assetstore-prod--harvard--dash\/(\d{2})\/(\d{2})\/(\d{2})\/\1\2\3\d{25,34}\?[^#]+$/.test(
+      url,
+    )
+  )
+    return false;
+  const params = new URL(url).searchParams;
+  return ['Signature', 'Expires', 'Key-Pair-Id'].every((key) => params.get(key));
+}
+
+// Some DASH items list the whole committee as dc.contributor.advisor.
+// Use only the signed-off dissertation's own abstract heading, following
+// the title and copyright pages. A DASH cover sheet can precede the title.
+export function checkHarvardDissertation({
+  url,
+  responseUrl,
+  graduate,
+  institution,
+  year,
+  page,
+  quote,
+  advisors,
+}: Omit<RecordInput, 'json' | 'cover'> & { year?: number; page: string }): string | null {
+  const bitstream = (u: string) =>
+    /^https:\/\/dash\.harvard\.edu\/(?:server\/api\/core\/)?bitstreams\/([\da-f]{8}-(?:[\da-f]{4}-){3}[\da-f]{12})\/(?:content|download)$/.exec(
+      u,
+    )?.[1];
+  const id = bitstream(url);
+  // DASH redirects to the Harvard store. A link from another repository
+  // on the same CDN or to a different bitstream is insufficient.
+  const destination =
+    bitstream(responseUrl) ??
+    /^https:\/\/cf\d+\.cdn\.4science\.cloud\/4s-assetstore-prod--harvard--dash\/cited-documents\/([\da-f-]+)\/[\da-f]{64}\.pdf(?:\?[^#]*)?$/.exec(
+      responseUrl,
+    )?.[1];
+  if (
+    !id ||
+    (destination !== id && !harvardAsset(responseUrl)) ||
+    institution !== 'Harvard University' ||
+    !year
+  )
+    return 'expected a dated Harvard DASH dissertation PDF';
+
+  const compact = (s: string) => s.normalize('NFC').replace(/\s+/g, ' ').trim();
+  const pages = page.split('\f', 5);
+  const titles = pages
+    .slice(0, 2)
+    .map(compact)
+    .map((text) =>
+      /^(.+?) A dissertation presented by (.{3,100}?) to The .+? for the degree of Doctor of Philosophy .+? Harvard University Cambridge, Massachusetts [A-Za-z]+ (?:\d{1,2}, )?(\d{4})$/i.exec(
+        text,
+      ),
+    );
+  const index = titles.findIndex(Boolean);
+  const title = titles[index];
+  if (!title || titles.filter(Boolean).length !== 1 || Number(title[3]) !== year)
+    return 'missing or ambiguous Harvard doctoral title page';
+  const author = fold(title[2]).split(' ');
+  const expected = fold(graduate.split(' - ')[0]).split(' ');
+  const middle = author.slice(1, -1);
+  if (
+    expected.length < 2 ||
+    expected[0] !== author[0] ||
+    expected.at(-1) !== author.at(-1) ||
+    expected
+      .slice(1, -1)
+      .some((part, i) => (part.length === 1 ? middle[i]?.[0] !== part : middle[i] !== part))
+  )
+    return 'different Harvard dissertation author';
+
+  const [role, student, heading] = (pages[index + 2] ?? '')
+    .trim()
+    .split(/\r?\n\s*\r?\n/)
+    .map(compact);
+  const names =
+    /^Dissertation Advisors?: (.+)$/.exec(role)?.[1] ?? /^(.+) Research Advisor$/.exec(role)?.[1];
+  const titleKey = (text: string) => fold(text).replaceAll(' ', '');
+  if (
+    !names ||
+    !titleKey(title[1]) ||
+    student?.replace(/^Author: /, '') !== title[2] ||
+    !heading ||
+    titleKey(heading.split(/ Abstract\b/)[0]) !== titleKey(title[1])
+  )
+    return 'expected the author and dissertation title beside the Harvard advisor heading';
+  // An embedded Type 3 font can extract č as £ inside a name. Require
+  // the reviewed spelling (including the caron) in both quote and list.
+  const printed = (s: string) => s.replace(/(?<=\p{L})£(?=\p{L})/gu, 'č');
+  const list = printed(names)
+    .split(/, (?:and )?| and /)
+    .map((s) => s.replace(/^(?:Professor|Dr\.) /, ''));
+  const plural = /^Dissertation Advisors:/.test(role);
+  if (
+    printed(role) !== compact(quote) ||
+    list.length !== advisors.length ||
+    new Set(list.map(fold)).size !== list.length ||
+    plural !== list.length > 1 ||
+    list.some((s, i) => !s.includes(' ') || s !== compact(advisors[i]))
+  )
+    return 'expected the complete Harvard advisor heading in printed order';
   return null;
 }
 

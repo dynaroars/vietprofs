@@ -1,6 +1,11 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { checkUCRecord, isUCItem, loadUCItems } from '../scripts/lib/escholarship-advisors.ts';
+import {
+  checkIrvineAlumniRecord,
+  checkUCRecord,
+  isUCItem,
+  loadUCItems,
+} from '../scripts/lib/escholarship-advisors.ts';
 
 const url = 'https://escholarship.org/uc/item/2bx8fk91';
 const title = 'Estimating time intervals between events in a coastal region';
@@ -224,4 +229,72 @@ test('UC thesis narratives require a matching campus, sole catalog advisor, and 
   ])
     assert.ok(check(bad));
   assert.ok(checkUCRecord({ ...cv, degreeQuote: row, degreeText: `Anh Tran. ${row}` }));
+});
+
+const irvineURL = 'https://grads.soceco.uci.edu/alumni/tran-anh-minh';
+const student = 'Tran, Anh Minh';
+const summary = 'Program PhD, Law & Society Year 2023 Dissertation Title Learning in cities';
+const chairs = 'Faculty Chair(s) Claire White (Chair)';
+const irvine = {
+  ...input,
+  url: irvineURL,
+  responseUrl: irvineURL,
+  advisors: ['Claire White'],
+  quote: [student, summary, chairs, 'Members'].join(' '),
+  html: `PhD Alumni Table <h1>${student}</h1><span>${summary.replace('&', '&amp;')}</span>
+    <div class="field field--name-field-phd-alumni-faculty-chairs"><div>${chairs}</div></div>
+    <div class="field field--name-field-phd-alumni-members">Members Ana Roe, Minh Le</div>`,
+};
+
+test('Irvine alumni evidence needs one matching graduate, doctoral record, year and campus', () => {
+  assert.equal(checkIrvineAlumniRecord(irvine), null);
+  assert.equal(checkIrvineAlumniRecord({ ...irvine, graduate: 'Anh Tran - University' }), null);
+  for (const change of [
+    { url: irvineURL.replace('https:', 'http:') },
+    { responseUrl: `${irvineURL}-2` },
+    { url: irvineURL.replace('/alumni/', '/'), responseUrl: irvineURL.replace('/alumni/', '/') },
+    { url: irvineURL.replace('uci.edu', 'uci.edu.example.com') },
+    { graduate: 'Minh Anh Tran' },
+    { graduate: 'Anh Mai Tran' },
+    { graduate: 'Anh Minh Le' },
+    { year: 2021 },
+    { year: undefined },
+    { institution: 'University of California, Davis' },
+    { quote: chairs },
+    { quote: [irvine.quote] },
+    { html: irvine.html + irvine.html },
+    { html: `<template>${irvine.html}</template>` },
+    { html: irvine.html.replace('faculty-chairs', 'members') },
+    {
+      html: irvine.html
+        .replace('faculty-chairs', 'different')
+        .replace('alumni-members', 'alumni-faculty-chairs')
+        .replace('alumni-different', 'alumni-members'),
+    },
+  ])
+    assert.ok(checkIrvineAlumniRecord({ ...irvine, ...change }));
+});
+
+test('Irvine chair checks exclude other programs, members, unlabeled and incomplete lists', () => {
+  for (const [needle, replacement, advisors] of [
+    ['Program PhD', 'Program MS', irvine.advisors],
+    ['Dissertation Title', 'Thesis Title', irvine.advisors],
+    ['Claire White', 'Anh Minh Tran', ['Anh Minh Tran']],
+    ['Claire White', 'Claire White and Peter Chan', ['Claire White and Peter Chan']],
+    ['(Chair)', '(Co-chair), Maria Smith (Co-chair)', irvine.advisors],
+    ['(Chair)', '(Reader)', irvine.advisors],
+    ['(Chair)', '', irvine.advisors],
+    ['field--name-field-phd-alumni-faculty-chairs', 'different-field', irvine.advisors],
+    ['field--name-field-phd-alumni-members', 'different-field', irvine.advisors],
+  ] as [string, string, string[]][])
+    assert.ok(
+      checkIrvineAlumniRecord({
+        ...irvine,
+        quote: irvine.quote.replace(needle, replacement),
+        html: irvine.html.replace(needle, replacement),
+        advisors,
+      }),
+    );
+  for (const advisors of [[], ['Ana Roe'], ['Claire White', 'Ana Roe'], ['Claire']])
+    assert.ok(checkIrvineAlumniRecord({ ...irvine, advisors }));
 });

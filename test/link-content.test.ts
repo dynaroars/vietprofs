@@ -24,6 +24,20 @@ test('generic or unrelated pages cannot match by substring or hidden name', () =
     assert.ok(inspectHtml(html, 'Minh Le').warning);
 });
 
+test('a Profiles RNS heading above an empty profile panel needs review', () => {
+  const row = (body: string) =>
+    '<div id="profilesMainRow"><div itemtype="http://schema.org/Person">' +
+    '<h2>Minh Le</h2><div class="panelMain">' +
+    body +
+    '</div></div></div><footer>Profiles is managed by the university</footer>';
+  for (const body of [' ', '\n<!-- placeholder -->', '<script>bootstrap()</script>']) {
+    assert.match(inspectHtml(row(body), 'Minh Le').warning ?? '', /Empty Profiles RNS panel/);
+  }
+  assert.deepEqual(inspectHtml(row('<p>Professor of Medicine</p>'), 'Minh Le'), {});
+  assert.deepEqual(inspectHtml('<h2>Minh Le</h2><div class="panelMain"></div>', 'Minh Le'), {});
+  assert.deepEqual(inspectHtml(row('')), {});
+});
+
 test('unreadable responses are separated from suspected bad links', () => {
   for (const html of [
     '<title>Just a moment...</title>',

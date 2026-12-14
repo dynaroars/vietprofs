@@ -4,6 +4,7 @@ import {
   checkCornellApproval,
   checkDSpaceRecord,
   checkEPFLRecord,
+  checkHarvardDissertation,
 } from '../scripts/lib/dspace-advisors.ts';
 
 const id = '109334de-31cf-4cc8-a447-feb9d2c12414';
@@ -632,4 +633,157 @@ test('Infoscience rejects partial citations, jury members and conflicting thesis
     const html = infoscience({ ...epflItem, metadata: { ...epflMetadata, ...changes } });
     assert.ok(checkEPFLRecord({ ...epflEntry, html }));
   }
+});
+
+const dash = 'https://dash.harvard.edu/bitstreams/109334de-31cf-4cc8-a447-feb9d2c12414/download';
+const front =
+  'Essays on Care\nA dissertation presented by Lan Mai Nguyen to The Department of Economics\nin partial fulfillment of the requirements for the degree of Doctor of Philosophy in the subject of Economics\nHarvard University Cambridge, Massachusetts April 26, 2020';
+const header = 'Dissertation Advisor: Professor Lee Gray';
+const harvard = {
+  url: dash,
+  responseUrl: dash,
+  graduate: 'Lan M. Nguyen - University A',
+  institution: 'Harvard University',
+  year: 2020,
+  page: `${front}\fCopyright\f${header}\n\nAuthor:\nLan Mai Nguyen\n\nEssays on Care\nAbstract\fCommittee: Lee Gray, Pat White`,
+  quote: header,
+  advisors: ['Lee Gray'],
+};
+
+test('Harvard uses the printed advisor block and keeps committee names out', () => {
+  assert.equal(checkHarvardDissertation(harvard), null);
+  const research = 'Professor Lee Gray Research Advisor';
+  assert.equal(
+    checkHarvardDissertation({
+      ...harvard,
+      page: `DASH cover\f${harvard.page.replace(header, research)}`,
+      quote: research,
+    }),
+    null,
+  );
+  for (const patch of [
+    { advisors: ['Lee Gray', 'Pat White'] },
+    { quote: 'Committee: Lee Gray, Pat White', advisors: ['Lee Gray', 'Pat White'] },
+    { page: harvard.page.replace(header, 'Reader: Professor Lee Gray') + header },
+    { page: harvard.page.replace('Author:\nLan Mai Nguyen', 'Author:\nLan Minh Nguyen') },
+    { page: harvard.page.replace('Essays on Care', 'Unrelated work') },
+    { page: harvard.page.replace('Essays on Care\nAbstract', 'Essays on Care Delivery\nAbstract') },
+    { page: harvard.page.replace('Doctor of Philosophy', 'Master of Science') },
+    { year: 2019 },
+    { year: undefined },
+    { institution: 'Other University' },
+    { graduate: 'Lan T. Nguyen' },
+    { graduate: 'Mai Nguyen' },
+    { graduate: 'Nguyen' },
+    { responseUrl: dash.replace('109334de', '209334de') },
+    { url: `${dash}?other=1` },
+  ])
+    assert.ok(checkHarvardDissertation({ ...harvard, ...patch }));
+});
+
+test('Harvard accepts its PDF redirect only for the original DASH bitstream', () => {
+  const api = `https://dash.harvard.edu/server/api/core/bitstreams/${id}/content`;
+  const pdf = `https://cf003.cdn.4science.cloud/4s-assetstore-prod--harvard--dash/cited-documents/${id}/${'d'.repeat(64)}.pdf`;
+  for (const responseUrl of [api, pdf, `${pdf}?download=1`])
+    assert.equal(checkHarvardDissertation({ ...harvard, url: api, responseUrl }), null);
+  for (const responseUrl of [
+    pdf.replace('109334de', '209334de'),
+    pdf.replace('harvard--dash', 'other--repo'),
+    pdf.replace('4science.cloud', '4science.cloud.example'),
+    pdf.replace('.pdf', '.html'),
+    pdf.replace('cited-documents', 'other'),
+  ])
+    assert.ok(checkHarvardDissertation({ ...harvard, responseUrl }));
+  assert.ok(checkHarvardDissertation({ ...harvard, url: pdf, responseUrl: pdf }));
+});
+
+test('Older DASH downloads must come from the Harvard store and keep the doctoral title checks', () => {
+  const asset =
+    'https://cf003.cdn.4science.cloud/4s-assetstore-prod--harvard--dash/12/34/56/123456789012345678901234567890123456789?Expires=1&Signature=example&Key-Pair-Id=example';
+  const redirected = { ...harvard, responseUrl: asset };
+  assert.equal(checkHarvardDissertation(redirected), null);
+  for (const patch of [
+    { url: asset },
+    { year: 2018 },
+    { graduate: 'Lan M. Tran' },
+    { responseUrl: asset.replace('harvard--dash', 'cornell--ecommons') },
+    { responseUrl: asset.replace('/34/', '/35/') },
+    { responseUrl: asset.replace('&Signature=example', '') },
+    { responseUrl: asset.split('?')[0] },
+  ])
+    assert.ok(checkHarvardDissertation({ ...redirected, ...patch }));
+});
+
+test('Harvard checks the complete printed list and requires reviewed spellings for a damaged PDF font', () => {
+  const quote = 'Dissertation Advisors: Lee Gray, René Mačar';
+  const advisors = ['Lee Gray', 'René Mačar'];
+  const pair = {
+    ...harvard,
+    quote,
+    advisors,
+    page: harvard.page.replace(header, quote.replace('č', '£')),
+  };
+  assert.equal(checkHarvardDissertation(pair), null);
+  for (const patch of [
+    { advisors: [advisors[0]] },
+    { advisors: [...advisors].reverse() },
+    { quote: quote.replace('č', 'c'), advisors: ['Lee Gray', 'René Macar'] },
+    { quote: header },
+    { page: pair.page.replace('£', 's') },
+    { quote: quote.replace('Advisors', 'Advisor'), page: pair.page.replace('Advisors', 'Advisor') },
+  ])
+    assert.ok(checkHarvardDissertation({ ...pair, ...patch }));
+});
+
+test('Temple distinguishes advisors from committee members on the individual doctoral record', () => {
+  const url = `https://scholarshare.temple.edu/server/api/core/items/${id}`;
+  const temple = { ...entry, url, responseUrl: url, institution: 'Temple University' };
+  const record = {
+    'dc.creator': fields('Tran, Linh Thi'),
+    'dc.title': fields('Spatial memory in childhood'),
+    'dc.identifier.uri': fields('http://hdl.handle.net/20.500.12613/10242'),
+    'dc.description.department': fields('Psychology'),
+    'dc.description.degree': fields('Ph.D.'),
+    'dc.publisher': fields('Temple University. Libraries'),
+    'dc.type': fields('Text'),
+    'dc.type.genre': fields('Thesis/Dissertation'),
+    'dc.relation.ispartof': fields('Theses and Dissertations'),
+    'dc.contributor.advisor': fields('Jones, Ann', 'Lê, An'),
+    'dc.contributor.committeemember': fields('Green, Max', 'Jones, Ann'),
+  };
+  const item = { ...json, handle: '20.500.12613/10242', metadata: record };
+  assert.ok(checkDSpaceRecord({ ...temple, json: { ...item, handle: '20.500.12613/1' } }));
+  assert.equal(checkDSpaceRecord({ ...temple, json: item }), null);
+  for (const changes of [
+    { 'dc.description.degree': fields('M.A.') },
+    { 'dc.description.degree': [] },
+    { 'dc.type.genre': fields('Article') },
+    { 'dc.identifier.uri': fields('https://hdl.handle.net/123/4') },
+    { 'dc.relation.ispartof': fields('Research articles') },
+    { 'dc.publisher': fields('Another University') },
+    { 'dc.creator': fields('Le, Linh') },
+    { 'dc.contributor.author': fields('Tran, Linh Thi') },
+    { 'dc.contributor.advisor': [] },
+    { 'dc.contributor.chair': fields('Green, Max') },
+    { 'dc.contributor.otheradvisor': fields('Green, Max') },
+  ])
+    assert.ok(
+      checkDSpaceRecord({ ...temple, json: { ...item, metadata: { ...record, ...changes } } }),
+    );
+  assert.ok(checkDSpaceRecord({ ...temple, json: item, advisors: ['Ann Jones'] }));
+  assert.ok(checkDSpaceRecord({ ...temple, json: item, advisors: ['Ann Jones', 'Max Green'] }));
+  const { 'dc.contributor.advisor': advisors, ...noAdvisor } = record;
+  assert.ok(
+    checkDSpaceRecord({
+      ...temple,
+      json: {
+        ...item,
+        metadata: {
+          ...noAdvisor,
+          'dc.contributor.supervisor': advisors,
+        },
+      },
+      quote: 'dc.contributor.supervisor Jones, Ann dc.contributor.supervisor Lê, An',
+    }),
+  );
 });

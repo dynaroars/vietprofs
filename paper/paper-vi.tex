@@ -1,0 +1,690 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{fontspec}
+\setmainfont{Libertinus Serif}
+\setmonofont[Scale=0.88]{Liberation Mono}
+\usepackage{setspace}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{titlesec}
+\usepackage{hyperref}
+\hypersetup{
+  colorlinks=true,
+  linkcolor=black,
+  citecolor=black,
+  urlcolor=blue!55!black,
+  breaklinks=true
+}
+\usepackage{enumitem}
+\setlist{nosep,leftmargin=1.5em,topsep=2pt,itemsep=1.5pt}
+\setstretch{1.08}
+\emergencystretch=2em
+
+\titlespacing*{\section}{0pt}{10pt plus 2pt minus 2pt}{4pt plus 1pt minus 1pt}
+\titlespacing*{\subsection}{0pt}{8pt plus 2pt minus 2pt}{3pt plus 1pt minus 1pt}
+\titlespacing*{\subsubsection}{0pt}{5pt plus 1pt minus 1pt}{2pt plus 1pt minus 1pt}
+
+\setlength{\textfloatsep}{8pt plus 2pt minus 2pt}
+\setlength{\floatsep}{6pt plus 2pt minus 2pt}
+\setlength{\intextsep}{6pt plus 2pt minus 2pt}
+
+\renewcommand{\abstractname}{Tóm tắt}
+\renewcommand{\refname}{Tài liệu tham khảo}
+\def\Section{\S}
+\renewcommand\figurename{Hình}
+\renewcommand\tablename{Bảng}
+\renewcommand{\figureautorefname}{Hình}
+\renewcommand{\tableautorefname}{Bảng}
+\renewcommand{\equationautorefname}{PT}
+\makeatletter
+\renewcommand{\sectionautorefname}{\S\@gobble}
+\renewcommand{\subsectionautorefname}{\S\@gobble}
+\renewcommand{\subsubsectionautorefname}{\S\@gobble}
+\renewcommand{\appendixautorefname}{\S\@gobble}
+\makeatother
+
+\newcommand{\tool}{\textsc{VietProfs}}
+\newcommand{\code}[1]{\texttt{\small #1}}
+\newcommand{\ghrepo}{https://github.com/dynaroars/vietprofs}
+\newcommand{\commitlink}[1]{\href{\ghrepo/commit/#1}{\code{#1}}}
+\newcommand{\vplink}[2]{\href{https://vietprofs.roars.dev/?q=#1}{#2}}
+
+\title{\includegraphics[width=0.13\textwidth]{figures/vietprofs-bamboo-v-2048.png}\\[-2pt]
+\tool{}: Xây dựng và Bảo trì Danh bạ Công cộng\\cho Cộng đồng Trí thức và Nghiên cứu Việt Nam Hải ngoại}
+\author{Nguyễn Thanh Vũ (ThanhVu Nguyen)\\Đại học George Mason}
+\date{Tháng 12 năm 2026}
+
+\renewcommand{\topfraction}{0.95}
+\renewcommand{\bottomfraction}{0.85}
+\renewcommand{\textfraction}{0.08}
+\renewcommand{\floatpagefraction}{0.85}
+\setcounter{topnumber}{3}
+\setcounter{bottomnumber}{3}
+\setcounter{totalnumber}{5}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Cộng đồng học giả và nhà nghiên cứu Việt Nam tại hải ngoại hiện làm việc tại hàng ngàn đại học, viện nghiên cứu công lập và phòng thí nghiệm kỹ nghệ trên khắp thế giới, song từ trước đến nay vẫn chưa có một danh bạ tập trung và dễ tra cứu.
+Sinh viên tìm giáo sư hướng dẫn cao học, học giả muốn kết nối đồng nghiệp, hay ban tổ chức hội nghị cần mời diễn giả đều phải tự dò tìm rời rạc trên mạng.
+Chúng tôi xây dựng \tool{} (\url{https://vietprofs.roars.dev}) nhằm lấp khoảng trống này: một danh bạ công khai về các giáo sư, nhà nghiên cứu và nhà lãnh đạo khoa học người Việt hay gốc Việt ngoài Việt Nam thuộc ba khu vực: Đại học (Academia), Chính phủ, Quốc phòng \& Viện Nghiên cứu (Gov, Defense \& Labs), và Kỹ nghệ (Industry).
+Mỗi hồ sơ kết hợp chân dung đã kiểm chứng, tên tiếng Việt có dấu cùng các dữ kiện về chức vụ, học vị, vinh dự và liên kết chính thức trong một trang web tĩnh chạy trực tiếp trên trình duyệt.
+
+Bài viết này trình bày cả phương diện thiết kế của \tool{} (Phần~I) lẫn hệ thống kỹ thuật dùng AI agent giúp giữ danh bạ luôn chính xác trước sự biến đổi không ngừng của mạng web (Phần~II).
+Quy trình bảo trì kết hợp các cloud routine bằng LLM, các deterministic validation gate trong CI đối chiếu với trang web chính thức, và một nightly auditor độc lập nhằm kiểm chứng lại từng đề nghị trước khi merge.
+Tính đến tháng 12 năm 2026, \tool{} ghi nhận 5.512 hồ sơ đã kiểm chứng tại 1.596 cơ sở ở 49 quốc gia (trải dài các khóa tiến sĩ từ năm 1939 đến năm 2026, bao gồm cả các thế hệ đi trước lẫn những nhà nghiên cứu đương đại), cùng 401 mối liên hệ học thuật đã xác minh giữa 332 học giả.
+Mọi bảng thống kê và biểu đồ đều được tính toán tức thời trên trình duyệt, và mọi thay đổi dữ kiện đều được lưu vết công khai trong lịch sử Git.
+\end{abstract}
+
+\section{Giới thiệu}
+\label{sec:intro}
+Các giáo sư, nhà nghiên cứu và nhà lãnh đạo khoa học người Việt cùng gốc Việt hiện đang giảng dạy và nghiên cứu tại hàng ngàn đại học, viện nghiên cứu công lập và trung tâm nghiên cứu kỹ nghệ trên toàn cầu.
+Tuy vậy, cộng đồng này chưa từng có một danh bạ tập trung và dễ tra cứu.
+Một sinh viên muốn tìm giáo sư hướng dẫn cao học có chung nguồn gốc, một học giả mới chuyển đến thành phố khác muốn tìm đồng nghiệp, hay một ban tổ chức hội thảo cần mời diễn giả đều phải tự dò từng trang khoa một cách thủ công.
+Tại nhiều cộng đồng học thuật hải ngoại khác, các danh bạ do hội cựu sinh viên hay hội chuyên môn duy trì từ lâu đã góp phần thúc đẩy việc hướng dẫn thế hệ trẻ và hợp tác khoa học~\cite{meyer1999scientific,kerr2008ethnic}.
+
+Chúng tôi xây dựng \tool{} (\url{https://vietprofs.roars.dev}) để đáp ứng nhu cầu đó.
+Lập được danh sách ban đầu chỉ là bước khởi đầu.
+Thử thách kỹ thuật khó khăn hơn nhiều là giữ cho hàng ngàn hồ sơ luôn chính xác khi các học giả đổi nơi làm việc, thăng chức, nghỉ hưu, hoặc khi trang web của đại học thay đổi cấu trúc~\cite{bar-yossef2004sic}.
+Để duy trì \tool{} mà không phải kiểm tra thủ công từng hồ sơ, chúng tôi kết hợp các cloud routine nghiên cứu bằng LLM, hệ thống kiểm tra deterministic trong CI đối chiếu với trang công khai chính thức, và một nightly auditor độc lập.
+
+\subsection{\tool{} là gì}
+\label{sec:intro-what}
+\tool{} quy tụ các hồ sơ nằm rải rác ở nhiều khoa và phòng thí nghiệm vào một danh bạ duy nhất thuộc ba khu vực: \emph{Đại học} (giảng viên, giáo sư đại học), \emph{Chính phủ, Quốc phòng \& Viện Nghiên cứu} (viện nghiên cứu công lập hay bất vụ lợi, phòng thí nghiệm quốc phòng và cơ quan nghiên cứu chính sách), và \emph{Kỹ nghệ} (phòng thí nghiệm nghiên cứu của các công ty).
+Tiêu chuẩn ghi danh không dựa vào họ tên mà dựa trên một quy tắc rõ ràng: chức vụ chính thức và ổn định bên ngoài Việt Nam thuộc một trong mười ngạch được chấp nhận, từ giáo sư cơ hữu (Tenure-line) và giáo sư lâm sàng (Clinical) đến các vị trí nghiên cứu dài hạn tại viện nghiên cứu, phòng thí nghiệm kỹ nghệ và cơ quan chính phủ~(\autoref{sec:eligibility}).
+Chúng tôi loại trừ các vị trí ngắn hạn (như nghiên cứu sinh hậu tiến sĩ, học giả thỉnh giảng hay giảng viên phụ giảng) để danh bạ giữ được tính ổn định lâu dài.
+
+Mỗi học giả được xếp vào một trong 17 ngành học lớn~(\autoref{sec:fields}), phóng theo hệ thống phân loại liên bang Hoa Kỳ của Trung tâm Quốc gia Thống kê Giáo dục (NCES), Quỹ Khoa học Quốc gia (NSF) và Viện Y tế Quốc gia (NIH).
+Tính đến tháng 12 năm 2026, \tool{} lưu trữ 5.512 hồ sơ đã kiểm chứng tại 1.596 cơ sở ở 49 quốc gia~(\autoref{sec:results}), cùng 401 liên kết về giáo sư hướng dẫn, cố vấn và cộng tác nghiên cứu~(\autoref{sec:connections}).
+Mỗi thẻ hồ sơ hiển thị chân dung đã xác minh, tên tiếng Việt có dấu, cơ sở công tác, khoa, chức danh, địa phương, học vị, vinh dự tuyển chọn, lĩnh vực nghiên cứu và các liên kết chính thức~(\autoref{sec:model}).
+Trang web chạy hoàn toàn trên trình duyệt, hỗ trợ tìm kiếm tức thời theo phạm vi, bộ lọc theo nhiều tiêu chí, đường dẫn dễ chia sẻ, bảng xếp hạng tính trực tiếp, bản đồ Hoa Kỳ tương tác, sơ đồ liên kết học thuật và biểu mẫu đóng góp công khai~(\autoref{sec:ui}).
+
+\subsection{Giữ cho \tool{} luôn chính xác}
+\label{sec:intro-how}
+Danh bạ công cộng rất dễ lỗi thời, trong khi việc kiểm tra thủ công hàng ngàn hồ sơ không thể mở rộng.
+Chúng tôi vận hành \tool{} theo hai vòng lặp liên tục: \emph{mở rộng} (tìm kiếm những học giả đủ tiêu chuẩn nhưng chưa có trong danh bạ) và \emph{tái kiểm chứng} (rà soát lại các hồ sơ hiện có để cập nhật việc chuyển trường, thăng chức, học vị, giải thưởng và liên kết hư hỏng; \autoref{sec:maintenance}).
+
+Trong thực tế, việc tìm kiếm ứng viên mới và việc kiểm chứng dữ kiện có tính chất rất khác nhau.
+Các LLM hiện đại lấy dữ kiện có cấu trúc từ một trang web cho sẵn khá tin cậy, tức là kiểm tra xem một học giả đã thăng chức hay chuyển sang đại học khác hay chưa.
+Ngược lại, việc để agent tự do dò tìm học giả mới trên mạng có hiệu suất thấp và thường trả về hồ sơ trùng lặp hoặc postdoc không đủ tiêu chuẩn~(\autoref{sec:discovery}).
+Trong khi đó, những gợi ý từ cộng đồng qua biểu mẫu đóng góp~(\autoref{sec:submit}) cùng việc duyệt mạng lưới nghề nghiệp có định hướng của con người lại mang đến danh sách ứng viên chính xác cao để agent kiểm chứng trên trang chính thức.
+Vì LLM vẫn có thể sai sót (chẳng hạn lấy nhầm chân dung của đồng nghiệp bên cạnh hoặc xếp nhầm hợp đồng ngắn hạn), mọi thay đổi đều phải qua deterministic validation gate trong CI và nightly auditor độc lập, còn những trường hợp mơ hồ hay dữ kiện được bảo vệ sẽ để lại cho người quản trị xét duyệt~(\autoref{sec:architecture}).
+
+Phần còn lại của bài viết gồm hai phần.
+Phần~I (\autoref{sec:goals}--\autoref{sec:results}) trình bày \tool{} dưới góc độ một tài nguyên công cộng: mục đích, tiêu chuẩn ghi danh, hệ thống phân loại ngành học, data model, giao diện và bức tranh tháng 12 năm 2026.
+Phần~II (\autoref{sec:hard}--\autoref{sec:conclusion}) trình bày về hệ thống bảo trì: kiến trúc, các cloud routine, bài toán tìm kiếm, vòng tái kiểm chứng, hệ thống test và các bài học rút ra từ thực tế vận hành.
+
+\begin{center}
+\setlength{\fboxsep}{6pt}
+\setlength{\fboxrule}{0.5pt}
+\fbox{\parbox{0.60\linewidth}{\centering
+\textsc{\tool{} hiện mở công khai và tra cứu trực tiếp tại}\\[2pt]
+{\Large\url{https://vietprofs.roars.dev}}
+}}
+\end{center}
+
+\vspace{0.6em}
+\noindent\rule{\linewidth}{0.4pt}
+\begin{center}
+{\Large\textbf{Phần I: Thiết kế và Nội dung Danh bạ}}
+\end{center}
+\noindent\rule{\linewidth}{0.4pt}
+\vspace{0.4em}
+
+\section{Mục đích và Cách dùng}
+\label{sec:goals}
+\tool{} giải đáp một câu hỏi thiết thực: nếu muốn tìm các học giả gốc Việt tại một quốc gia, đại học, khu vực hay ngành học cụ thể, người ta có thể tra cứu ở đâu?
+Sinh viên chuẩn bị theo học cao học có thể lọc theo ngành và địa phương để tìm giáo sư hướng dẫn thay vì dò từng trang khoa (chẳng hạn một truy vấn ngành Kỹ thuật sẽ cho thấy ngay các học giả như \vplink{Nam-Trung+Nguyen}{Nguyễn Nam Trung} tại Đại học Griffith hay \vplink{Tho+Le-Ngoc}{Lê Ngọc Thọ} tại Đại học McGill).
+Tương tự, một nhà nghiên cứu chuyển đến vùng mới có thể tìm đồng nghiệp gần mình (như \vplink{Nhan+Phan-Thien}{Phan Thiện Nhân}, \vplink{Hai+Minh+Duong}{Dương Minh Hải} và \vplink{Han+Vinh+Huynh}{Huỳnh Vinh Hân} tại Đại học Quốc gia Singapore), còn ban tổ chức hội nghị hay hội sinh viên có thể kết hợp bộ lọc ngành, khu vực và vinh dự để mời diễn giả chính hay thành viên hội đồng.
+
+Danh bạ cũng ghi nhận đóng góp học thuật của người Việt qua nhiều thế hệ.
+Hồ sơ trải dài từ các thế hệ đi trước đã quá cố đến những nhà nghiên cứu nổi bật đương đại trong đại học và kỹ nghệ: từ tiến sĩ Paris năm 1939 \vplink{Buu-Hoi+Nguyen-Phuc}{Nguyễn Phúc Bửu Hội} (Giám đốc Nghiên cứu CNRS), nhà tiên phong đồ họa máy tính \vplink{Tuong-Phong+Bui}{Bùi Tường Phong} (Đại học Stanford, tác giả mô hình tô bóng Phong) và tiến sĩ UC Berkeley năm 1962 \vplink{Xuong+Nguyen-Huu}{Nguyễn Hữu Xương} (UC San Diego), đến nhà toán học đoạt Huy chương Fields \vplink{Bao+Chau+Ngo}{Ngô Bảo Châu} (Đại học Hồng Kông) và nhà nghiên cứu AI \vplink{Quoc+V.+Le}{Lê Viết Quốc} (Quoc V. Le, Discovery Loop).
+Ngoài ra, các bảng tổng hợp tính trực tiếp~(\autoref{sec:results}) cho phép người xem quan sát sự phân bố của các học giả được ghi nhận theo ngành, khu vực, cơ sở và quốc gia.
+Chúng tôi không bao giờ xếp hạng cá nhân hay đại học, và \tool{} không phải là một cuộc điều tra dân số: phạm vi bao phủ phản ánh mức độ hiện diện trên mạng và tầm rà soát của hệ thống.
+
+\section{Tiêu chuẩn Ghi danh}
+\label{sec:eligibility}
+Để \tool{} giữ được sự nhất quán khi mở rộng, chúng tôi áp dụng các quy tắc ghi danh và loại trừ minh bạch cho mọi ứng viên.
+
+\subsection{Ba khu vực và Mười ngạch được chấp nhận}
+Chúng tôi tổ chức \tool{} thành ba khu vực tách biệt trên cùng một file danh bạ thống nhất: \emph{Đại học} (4.772 hồ sơ), \emph{Chính phủ, Quốc phòng \& Viện Nghiên cứu} (379 hồ sơ) và \emph{Kỹ nghệ} (361 hồ sơ).
+Một học giả chỉ được ghi danh khi có dẫn chứng công khai đáng tin cậy (ưu tiên trang web chính thức của cơ sở công tác) xác nhận (i)~chức vụ chính hiện tại ở ngoài Việt Nam, có ngoại lệ cho các giáo sư danh dự (Emeritus) và các học giả đã quá cố (Deceased), và (ii)~vị trí thuộc một trong mười ngạch được chấp nhận~(\autoref{tab:tracks}).
+
+\begin{table}[t]
+\centering
+\caption{Mười ngạch chức vụ được chấp nhận trong \tool{} trên cả ba khu vực (số liệu tháng 12 năm 2026; tổng cộng 5.512 hồ sơ).}
+\label{tab:tracks}
+\small
+\begin{tabularx}{\linewidth}{@{}lrX@{}}
+\toprule
+Ngạch (Track) & Số lượng & Chức vụ hợp lệ \\
+\midrule
+Tenure-line & 2.894 & Giáo sư cơ hữu hoặc dự khuyết cơ hữu (Assistant, Associate, Full Professor). \\
+Clinical & 1.282 & Giáo sư lâm sàng ổn định (ví dụ Clinical Professor theo ngạch chính thức), trừ chức danh phụ giảng lâm sàng. \\
+Research & 516 & Vị trí nghiên cứu dài hạn ngang hàng giáo sư tại đại học hoặc viện nghiên cứu công lập/bất vụ lợi (như CNRS, INRIA, Max Planck, RIKEN, CSIRO). \\
+Industry Research & 359 & Nhà nghiên cứu dài hạn hoặc lãnh đạo khoa học tại phòng thí nghiệm kỹ nghệ (như Google DeepMind, Amazon Science, Meta FAIR). \\
+Teaching & 270 & Giảng viên toàn thời gian dài hạn ngoài ngạch cơ hữu, kể cả Professor of Practice và chức danh tương đương. \\
+Emeritus & 79 & Chức danh giáo sư danh dự (Emeritus/Emerita) được trao chính thức sau sự nghiệp giảng dạy hợp lệ. \\
+Government \& Defense & 47 & Nhà nghiên cứu dài hạn hoặc viên chức quản trị chương trình khoa học tại cơ quan chính phủ/quốc phòng (như ARL, NRL, AFOSR, MIT Lincoln Lab). \\
+Policy \& Think Tank & 31 & Chuyên gia nghiên cứu hoặc kinh tế gia cao cấp tại ngân hàng trung ương, tổ chức quốc tế hay viện chính sách. \\
+Deceased & 24 & Học giả quá cố từng giữ chức vụ hợp lệ ở ngoài Việt Nam, xác minh qua tư liệu tiểu sử đáng tin cậy. \\
+Admin and Staff & 10 & Lãnh đạo học thuật cao cấp (viện trưởng, phó viện trưởng học vụ, khoa trưởng) không thuộc ngạch giáo sư khác, hoặc thủ thư đại học có quy chế giảng viên. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Tiêu chuẩn \emph{ngoài Việt Nam} là một lựa chọn về phạm vi, không mang ý nghĩa đánh giá các đại học trong nước.
+Các cơ sở tại Việt Nam vốn đã có danh bạ giảng viên riêng, trong khi các học giả hải ngoại làm việc rải rác tại gần 1.600 cơ sở trên thế giới mà không có chỉ mục chung.
+Chúng tôi cũng duy trì hai ngạch \emph{Emeritus} và \emph{Deceased} để những nhà khoa học đi trước đã đặt nền móng cho ngành học của mình vẫn được ghi nhận.
+Trên mười ngạch chức vụ, có thể kể các gương mặt tiêu biểu như \vplink{Bao+Chau+Ngo}{Ngô Bảo Châu} (Tenure-line, Đại học Hồng Kông), \vplink{Nam-Trung+Nguyen}{Nguyễn Nam Trung} (Tenure-line, Đại học Griffith), \vplink{Thanh+Tran}{Thanh Tran} (Teaching, Đại học Rice), \vplink{Lisa+Huynh}{Lisa Huynh} (Clinical, Đại học Stanford), \vplink{Xuong+Nguyen-Huu}{Nguyễn Hữu Xương} (Emeritus, UC San Diego), \vplink{Tuong-Phong+Bui}{Bùi Tường Phong} (Deceased, Đại học Stanford), \vplink{Jane+X.+Luu}{Lưu Lệ Hằng (Jane X. Luu)} (Government \& Defense, MIT Lincoln Laboratory), cùng \vplink{Quoc+V.+Le}{Lê Viết Quốc} (Discovery Loop) và \vplink{Minh-Thang+Luong}{Lương Minh Thắng} (Google DeepMind) trong khu vực Industry Research.
+
+\subsection{Các trường hợp loại trừ}
+Chúng tôi không ghi nhận các vị trí ngắn hạn hay theo nhiệm kỳ, bao gồm nghiên cứu sinh hậu tiến sĩ (postdoc), học giả thỉnh giảng, giảng viên phụ giảng (adjunct), trợ giảng cao học và các vị trí software engineer thuần túy không làm nghiên cứu trong kỹ nghệ.
+Đây là chọn lựa nhằm giữ độ ổn định chứ không phải sự đánh giá về năng lực học thuật: các vị trí hậu tiến sĩ hay thỉnh giảng thường thay đổi mỗi một đến ba năm, dễ làm danh bạ đầy những hồ sơ lỗi thời.
+Các chức danh nằm ở ranh giới được xem xét từng trường hợp một.
+Chúng tôi chỉ nhận chức danh \code{Instructor} hoặc \code{Research Assistant Professor} khi tài liệu của đại học xác nhận đó là ngạch dài hạn chứ không phải hợp đồng ngắn hạn.
+Với chức danh Professor of Practice và các chức danh tương đương, chúng tôi giữ nguyên danh xưng chính thức của trường trong ngạch Teaching.
+
+\subsection{Tín hiệu họ tên và Vấn đề gốc gác}
+Chúng tôi dùng các họ và tên Việt thông dụng (như \code{Nguyen}, \code{Tran}, \code{Le}, \code{Pham}, \code{Vo}, \code{Vu}, \code{Bui}, \code{Do}, \code{Phan}) làm manh mối tìm kiếm ban đầu, tương tự cách một người tra cứu thủ công.
+Tuy nhiên, họ tên chỉ là tín hiệu gợi ý, không bao giờ là bằng chứng.
+Một khi học giả giữ chức vụ hợp lệ~(\autoref{tab:tracks}), chúng tôi không bao giờ đòi hỏi giấy tờ hay chứng minh về sắc tộc hay gốc gác.
+
+Cách làm này vừa hợp lý vừa tôn trọng đời tư.
+Việc đòi hỏi bằng chứng cá nhân về sắc tộc để ghi một hồ sơ nghề nghiệp công khai là điều xâm phạm đời tư.
+Hơn nữa, họ tên vốn chứa nhiều nhiễu: nhiều học giả không phải gốc Việt mang họ viết không dấu giống tiếng Việt, trong khi nhiều học giả gốc Việt lại mang họ nước ngoài sau khi kết hôn hay đổi tên~\cite{mateos2007name,ambekar2009name}.
+Khi một học giả đổi sang họ mới, chúng tôi vẫn giữ lại họ gốc Việt trong trường \code{name} và \code{vietnameseName} để bảo toàn ngữ cảnh tra cứu.
+Bất cứ ai bị nhận nhầm hoặc không muốn xuất hiện trong danh bạ đều có thể yêu cầu hiệu đính hay gỡ bỏ qua biểu mẫu công khai~(\autoref{sec:submit}).
+
+\section{Các Ngành học được Bao phủ}
+\label{sec:fields}
+Để hơn 5.500 hồ sơ dễ tra cứu theo chuyên ngành, chúng tôi xếp mỗi hồ sơ vào một trong 17 ngành học lớn~(\autoref{tab:fieldmap}).
+Chúng tôi phỏng theo hai chuẩn thống kê liên bang Hoa Kỳ thay vì tự đặt một bảng phân loại tùy tiện: hệ thống \emph{Classification of Instructional Programs} (CIP) của NCES dùng trong báo cáo liên bang của các đại học Hoa Kỳ~\cite{nces_cip2020}, và cuộc khảo sát \emph{Survey of Earned Doctorates} (SED) của NSF dùng để nhóm các văn bằng tiến sĩ theo ngành rộng~\cite{nsf_sed}.
+
+\begin{table}[t]
+\centering
+\caption{17 ngành học lớn trong \tool{} và nhóm mã NCES CIP tương ứng gần nhất~\cite{nces_cip2020}.}
+\label{tab:fieldmap}
+\small
+\begin{tabularx}{\linewidth}{@{}p{0.38\linewidth}X@{}}
+\toprule
+Ngành trong \tool{} & Nhóm mã CIP tương ứng gần nhất \\
+\midrule
+Computer \& Information Sciences & 11 Khoa học Máy tính và Thông tin \\
+Engineering & 14 Kỹ thuật; 15 Công nghệ Kỹ thuật \\
+Mathematics & 27 Toán học và Thống kê (toán thuần túy/ứng dụng) \\
+Statistics \& Data Science & 27 Toán học và Thống kê (thống kê/khoa học dữ liệu) \\
+Physics \& Astronomy & 40 Vật lý và Thiên văn học \\
+Chemistry & 40 Hóa học \\
+Biological \& Biomedical Sciences & 26 Khoa học Sinh học và Y sinh \\
+Earth \& Environmental Sciences & 40 Khoa học Trái đất/Khí quyển/Đại dương; 03 Tài nguyên Thiên nhiên \\
+Agricultural \& Natural Resource Sciences & 01 Nông nghiệp; 03 Tài nguyên và Bảo tồn \\
+Health Sciences & 51 Khoa học Sức khỏe và Lâm sàng (xem \autoref{tab:healthnih}) \\
+Business \& Economics & 52 Thương mại, Quản trị, Tiếp thị; 45.06 Kinh tế học \\
+Social \& Behavioral Sciences & 45 Khoa học Xã hội; 42 Tâm lý học \\
+Education & 13 Giáo dục học \\
+Humanities & 23 Văn chương; 16 Ngoại ngữ; 54 Sử học; 38 Triết học \\
+Law \& Public Affairs & 22 Luật khoa; 44 Hành chánh Công và Công tác Xã hội \\
+Arts \& Design & 50 Mỹ thuật và Nghệ thuật Trình diễn; 04 Kiến trúc \\
+Others & 30 Liên ngành; các ngành đặc thù chưa xếp nhóm \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Một số ngành gộp các nhóm CIP gần nhau để người dùng dễ duyệt (chẳng hạn Humanities gộp văn chương, sử học, triết học và ngôn ngữ, còn Business \& Economics ghép hai ngành thường nằm chung một phân khoa).
+Khoa học Sức khỏe (Health Sciences) là nhóm lớn nhất, chiếm 33\% toàn danh bạ (1.829 hồ sơ, gồm 1.217 vị trí Clinical và 415 vị trí Tenure-line).
+Để nhóm đông đảo này dễ tra cứu, chúng tôi chia nhỏ Khoa học Sức khỏe thành bảy phân ngành~(\autoref{tab:healthnih}) tương ứng với cơ cấu các viện thuộc NIH~\cite{nih_ics}.
+
+\begin{table}[t]
+\centering
+\caption{Bảy phân ngành Khoa học Sức khỏe trong \tool{} và cơ quan/mã phân loại liên bang tương ứng~\cite{nih_ics}.}
+\label{tab:healthnih}
+\small
+\begin{tabularx}{\linewidth}{@{}lX@{}}
+\toprule
+Phân ngành trong \tool{} & Phân loại liên bang tương ứng gần nhất \\
+\midrule
+Nursing (Điều dưỡng) & National Institute of Nursing Research (NINR) \\
+Dentistry (Nha khoa) & National Institute of Dental and Craniofacial Research (NIDCR) \\
+Biomedical Research (Nghiên cứu Y sinh) & National Institute of General Medical Sciences (NIGMS); NCATS \\
+Clinical Medicine (Y khoa Lâm sàng) & Các viện chuyên khoa theo cơ quan và bệnh lý (NCI, NHLBI, NIDDK) \\
+Public Health (Y tế Công cộng) & National Institute of Environmental Health Sciences (NIEHS); CDC \\
+Pharmacy (Dược khoa) & CIP 51.20 (Dược học và Quản trị Dược) \\
+Medical Education (Giáo dục Y khoa) & CIP 51.12 (Y khoa) \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Data Model và Các Thuộc tính Hồ sơ}
+\label{sec:model}
+Nguồn dữ kiện công khai duy nhất là file JSON danh bạ (\code{public/data.json}), đi kèm file đồ thị liên kết học thuật (\code{public/relationships.json}) và file lưu thời gian cập nhật cho từng hồ sơ (\code{public/updates.json}).
+\autoref{tab:schema} tóm lược schema dữ kiện khai báo trong \code{src/data.ts}.
+Các phiên bản đầu tiên của \tool{} tách Đại học, Viện nghiên cứu và Kỹ nghệ thành ba file danh bạ và ba trang HTML riêng rẽ, khiến mã tìm kiếm bị trùng lặp và schema dần lệch pha giữa các routine bảo trì.
+Việc hợp nhất cả ba khu vực vào \code{public/data.json} dưới một hệ thống ID cố định \code{vp-\#\#\#\#} (với khu vực được suy ra trực tiếp từ \code{institutionType} và \code{track}) đã chấm dứt sự lệch pha đó, đồng thời vẫn giữ hai đường dẫn cũ \code{labs.html} và \code{industry.html} làm trang chuyển hướng.
+
+Mỗi trường dữ kiện hiển thị trên thẻ hồ sơ~(\autoref{fig:home}) đều giúp người xem nhận diện nhanh học giả và tự mình đối chiếu thông tin.
+Do họ người Việt tập trung vào một số ít họ phổ biến, mỗi thẻ ghép chân dung WebP lưu cục bộ (kèm \code{portraitSource}) với tên tiếng Việt có dấu chính thức trong \code{vietnameseName} (đánh dấu riêng mọi trường hợp suy luận chưa xác minh trong \code{vietnameseNameInferred}).
+Các trường chức vụ cốt lõi (cơ sở, khu vực, khoa, chức danh và địa phương) làm nền cho bộ lọc đa chiều, trong khi quá trình học vấn, năm tốt nghiệp và giáo sư hướng dẫn tiến sĩ, vinh dự tuyển chọn~(\autoref{sec:honors}), từ khóa chuyên môn và các liên kết chính thức hỗ trợ việc đối chiếu sâu hơn.
+Tách \code{lastUpdatedAt} sang \code{updates.json} cho phép quá trình build tự động đóng dấu thời gian chỉ khi dữ kiện của hồ sơ thực sự đổi khác, vừa báo rõ độ mới cho người xem vừa giữ lịch sử Git gọn gàng.
+
+\begin{table}[t]
+\centering
+\caption{Schema danh bạ công khai trong \code{public/data.json} (hợp nhất với \code{public/updates.json} khi tải trang).}
+\label{tab:schema}
+\small
+\begin{tabularx}{\linewidth}{@{}l>{\raggedright\arraybackslash}X@{}}
+\toprule
+Nhóm & Các thuộc tính lưu trữ \\
+\midrule
+Bắt buộc & \code{id}, \code{name}, \code{university}, \code{department}, \code{rank}, \code{track}, \code{profileUrl}, \code{researchAreas[]} \\
+Địa phương & \code{city}, \code{state}, \code{country} \\
+Danh xưng & \code{vietnameseName} (có dấu đã xác minh), \code{vietnameseNameInferred} (suy luận) \\
+Cơ sở & \code{institutionType} (cho viện nghiên cứu, cơ quan chính phủ và phòng thí nghiệm kỹ nghệ) \\
+Học vấn & \code{undergradInstitution}/\code{Year}, \code{msInstitution}, \code{phdInstitution}/\code{Year}, \code{phdAdvisors[]}, \code{mdInstitution}, \code{postdocInstitution} \\
+Vinh dự & \code{honors[]}: \code{name}, \code{organization}, \code{category}, \code{year} (hoặc \code{null}), \code{source} \\
+Liên kết & \code{websiteUrl}, \code{scholarUrl}, \code{linkedinUrl} \\
+Chân dung & \code{portrait} (đường dẫn WebP cục bộ), \code{portraitSource} (URL nguồn) \\
+Quản trị & \code{directFields[]} (các trường được bảo vệ), \code{confirmed} (boolean) \\
+Cập nhật & \code{lastUpdatedAt} (lưu trong \code{updates.json}, hợp nhất khi tải) \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Vinh dự và Giải thưởng Tuyển chọn}
+\label{sec:honors}
+Chúng tôi giới hạn trường \code{honors} trong những vinh dự lớn có thể so sánh giữa các ngành để hồ sơ không bị nhiễu bởi các mục vụn vặt trong lý lịch.
+\autoref{tab:honors} liệt kê năm nhóm vinh dự được chấp nhận.
+Bộ kiểm định schema buộc mọi vinh dự lưu trữ phải khai báo đúng một trong năm nhóm hợp lệ, tên giải thưởng, cơ quan trao tặng, đường dẫn nguồn HTTPS và năm trao hợp lệ (không ở tương lai) hoặc \code{null} khi không rõ năm.
+
+\begin{table}[t]
+\centering
+\caption{Năm nhóm vinh dự hợp lệ được bộ kiểm định schema \tool{} áp dụng nghiêm ngặt.}
+\label{tab:honors}
+\small
+\begin{tabularx}{\linewidth}{@{}lX@{}}
+\toprule
+Nhóm & Tiêu chuẩn hợp lệ \\
+\midrule
+\code{academy} & Được bầu vào viện hàn lâm quốc gia hoặc viện hàn lâm học thuật tương đương. \\
+\code{fellow} & Thành viên danh dự (Fellow) của hội chuyên môn lớn (như IEEE, ACM, AAAS). \\
+\code{career\_award} & Giải thưởng sự nghiệp trẻ cạnh tranh cấp quốc gia hay quốc tế (như NSF CAREER, Sloan, PECASE). \\
+\code{major\_award} & Huy chương toàn ngành, giải sách học thuật, giải thành tựu trọn đời hay giải bài báo vượt thời gian. \\
+\code{distinguished\_professorship} & Chức danh giáo sư ghế danh dự (endowed chair) hoặc giáo sư xuất sắc cấp đại học. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Giao diện và Cách thức Tương tác}
+\label{sec:ui}
+Chúng tôi xây dựng \tool{} như một ứng dụng web tĩnh để việc tra cứu luôn nhanh nhạy mà không chịu độ trễ của cơ sở dữ kiện phía máy chủ.
+Trình duyệt tải file JSON đã tinh gọn và thực hiện toàn bộ việc tìm kiếm, lọc và tổng hợp ngay tại chỗ.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.90\linewidth]{figures/screenshot-home.png}
+\caption{Trang chủ \tool{}: thanh tìm kiếm theo phạm vi, thẻ chọn khu vực và bộ lọc đa chiều, query chip và danh sách hồ sơ học giả.}
+\label{fig:home}
+\end{figure}
+
+\autoref{fig:home} minh họa trang chủ với thanh tìm kiếm theo phạm vi, thẻ chọn khu vực (Academia, Gov \& Labs, Industry), bộ lọc kết hợp theo địa phương, ngành và ngạch chức vụ, query chip, danh sách lưu cá nhân (shortlist) ngay trên trình duyệt và thẻ hồ sơ học giả.
+Bên cạnh danh bạ chính, quá trình build sinh ra 5.512 trang hồ sơ độc lập theo phong cách man-page, 819 trang tổng hợp theo ngành, vùng, đại học và cựu sinh viên Việt Nam, các trang giao diện tiếng Việt (\code{/vi/}), cùng trang sơ đồ liên kết tương tác (\code{connections.html}; \autoref{sec:connections}).
+
+\subsection{Tìm kiếm theo Phạm vi và Chuẩn hóa Dấu tiếng Việt}
+Chỉ mục tìm kiếm đối chiếu trên họ tên, cơ sở, khoa, chức danh, từ khóa chuyên môn, vinh dự và trường cấp bằng tiến sĩ.
+Toàn bộ văn bản được chuẩn hóa bỏ dấu nên gõ \code{Nguyen} sẽ khớp ngay với \code{Nguy\~{e}n}.
+Người dùng có thể thu hẹp phạm vi tìm kiếm qua mục chọn (như Name, University, Department, Honors hay PhD Institution; \autoref{fig:search}).
+Mọi bộ lọc đang bật đều đồng bộ vào tham số URL, giúp bất kỳ lát cắt nào (chẳng hạn giáo sư Khoa học Máy tính tại California) đều có thể chia sẻ trực tiếp bằng một đường dẫn.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.90\linewidth]{figures/screenshot-search.png}
+\caption{Tìm kiếm theo phạm vi: giới hạn phạm vi vào ``University'' giúp lọc danh bạ về đúng một đại học (ví dụ Đại học Stanford).}
+\label{fig:search}
+\end{figure}
+
+\subsection{Bảng xếp hạng, Bản đồ và Thống kê Tức thời}
+Bên dưới danh sách, \tool{} tính trực tiếp hai bảng ``Top Faculty Hubs'' (các cơ sở tập trung đông học giả nhất) và ``Top PhD Alma Maters'' (các trường đào tạo tiến sĩ nhiều nhất) trên tập kết quả hiện hành; nhấn vào bất kỳ tên trường nào sẽ lọc thẳng vào cơ sở đó.
+Khi chọn bộ lọc Hoa Kỳ hoặc mở mục ``\emph{Show me something interesting}'', trang web hiển thị bản đồ phân bố theo tiểu bang Hoa Kỳ~(\autoref{fig:interesting}) cùng các bảng thống kê tính trực tiếp từ danh bạ hiện tại, bao gồm quốc gia và thành phố tập trung đông học giả, phân bố khóa tiến sĩ theo thập niên, các trường đại học Việt Nam xuất thân nhiều nhất và những lộ trình phổ biến từ trường tiến sĩ đến nơi công tác hiện nay.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.90\linewidth]{figures/screenshot-interesting.png}
+\caption{Chế độ thống kê tức thời: bản đồ tiểu bang Hoa Kỳ tương tác và các số liệu tổng hợp tính trực tiếp trên trình duyệt.}
+\label{fig:interesting}
+\end{figure}
+
+\subsection{Mạng lưới Liên kết, Hướng dẫn và Đồng tác giả}
+\label{sec:connections}
+Ngoài từng hồ sơ riêng lẻ, \tool{} lập bản đồ các mối quan hệ học thuật đã xác minh giữa các học giả trong danh bạ tại \code{public/relationships.json} và hiển thị trên \href{https://vietprofs.roars.dev/connections.html}{\code{connections.html}}~(\autoref{fig:connections}).
+Hệ thống mô hình hóa bảy loại quan hệ: bốn loại hướng dẫn có hướng (\code{doctoral-advisor}, \code{masters-advisor}, \code{undergraduate-advisor} và \code{postdoctoral-mentor}) và ba loại cộng tác đối xứng (\code{coauthor} đòi hỏi ít nhất hai công trình chung, \code{grant-collaborator} và \code{patent-coinventor}).
+Mỗi cạnh lưu đường dẫn nguồn HTTPS, tóm tắt chứng cứ và mã công trình có cấu trúc (như DOI, mã đề tài hoặc mã bằng sáng chế) để người xem kiểm chứng trực tiếp.
+
+Tính đến tháng 12 năm 2026, đồ thị ghi nhận 401 liên kết xác minh giữa 332 học giả: 265 cặp đồng tác giả, 106 liên kết hướng dẫn tiến sĩ, tám liên kết cố vấn hậu tiến sĩ, bảy cặp đồng chủ trì đề tài, bảy cặp đồng sáng chế, sáu liên kết hướng dẫn thạc sĩ và hai liên kết hướng dẫn khóa luận cử nhân.
+Trong 401 liên kết này, 312 liên kết kết nối học giả ở hai cơ sở khác nhau và 118 liên kết vươn qua biên giới quốc gia.
+Từ các cạnh này, trang liên kết tự động trích xuất những phả hệ học thuật nhiều thế hệ, như \vplink{XuanLong+Nguyen}{XuanLong Nguyen} (Đại học Michigan) $\to$ \vplink{Nhat+Ho}{Nhat Ho} (UT Austin) $\to$ \vplink{Khai+Nguyen}{Khai Nguyen} (Texas A\&M), \vplink{Dinh+Phung}{Dinh Phung} (Đại học Monash) $\to$ \vplink{Truyen+Tran}{Truyen Tran} (Đại học Deakin) $\to$ \vplink{Hung+Le}{Hung Le} (Deakin), \vplink{Thanh+Nguyen}{Thanh Nguyen} (NJIT) và \vplink{Thao+Minh+Le}{Thao Minh Le} (Penn State), cùng một chuỗi nối từ đại học sang kỹ nghệ từ \vplink{Tien+D.+Bui}{Tien D. Bui} (Đại học Concordia) $\to$ \vplink{Khoa+Luu}{Khoa Luu} (Đại học Arkansas) $\to$ \vplink{Pha+Nguyen}{Pha Nguyen} (Amazon Web Services).
+
+Các bảng tóm lược làm nổi bật những đầu mối hướng dẫn và cộng tác có độ kết nối cao nhất (như \vplink{Dinh+Phung}{Dinh Phung} tại Đại học Monash với 29 liên kết, \vplink{Long+Bao+Le}{Long Bao Le} tại INRS với 14, \vplink{Truyen+Tran}{Truyen Tran} tại Đại học Deakin với 13 và \vplink{Tho+Le-Ngoc}{Tho Le-Ngoc} tại Đại học McGill với 11), trong khi các cạnh đối xứng dẫn trực tiếp tới công trình chung (chẳng hạn \vplink{Ngan+Le}{Ngan Le} $\leftrightarrow$ \vplink{Khoa+Luu}{Khoa Luu} tại Đại học Arkansas, gắn nguồn PubMed và DOI).
+Người dùng có thể lọc cạnh theo tên người, cơ sở hoặc loại quan hệ, mở thẳng nguồn chứng cứ và tìm đường đi ngắn nhất giữa bất kỳ hai học giả nào có kết nối ngay trên trình duyệt.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.90\linewidth]{figures/screenshot-connections.png}
+\caption{Trang Research Connections: chỉ số tổng quan, bảng liên kết có bộ lọc và nguồn chứng cứ bấm trực tiếp, phả hệ hướng dẫn và công cụ tìm đường đi ngắn nhất.}
+\label{fig:connections}
+\end{figure}
+
+\subsection{Đóng góp và Hiệu đính từ Cộng đồng}
+\label{sec:submit}
+Gợi ý từ cộng đồng là một trong những nguồn hiệu quả nhất để tìm thêm học giả mới và phát hiện hồ sơ cũ.
+Bất kỳ ai cũng có thể đề nghị bổ sung hay hiệu đính qua trang \href{https://vietprofs.roars.dev/submit.html}{\code{submit.html}}~(\autoref{fig:submit}).
+Để giảm trở ngại cho người gửi, biểu mẫu chỉ yêu cầu tên học giả và một đường dẫn có thể kiểm chứng (như trang chính thức của trường, trang cá nhân hay Google Scholar).
+Nếu tên gõ vào khớp với hồ sơ đã có, biểu mẫu tự điền sẵn thông tin để người dùng gửi hiệu đính chính xác thay vì tạo hồ sơ trùng lặp.
+Mọi đề nghị đều đi qua hàng chờ kiểm duyệt; không biểu mẫu bên ngoài nào có thể ghi thẳng vào \code{public/data.json}.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.85\linewidth]{figures/screenshot-submit.png}
+\caption{Biểu mẫu đóng góp công khai: người dùng có thể giới thiệu học giả mới hoặc nạp sẵn hồ sơ hiện có để đề nghị hiệu đính.}
+\label{fig:submit}
+\end{figure}
+
+\section{Bức tranh Tháng 12 năm 2026}
+\label{sec:results}
+\tool{} cũng tự tổng hợp bức tranh danh bạ ngay trên trình duyệt, tính lại mọi số liệu và biểu đồ mỗi khi tải trang để bảng thống kê không bao giờ lệch khỏi dữ kiện gốc.
+
+\autoref{tab:snapshot} tóm lược bức tranh tháng 12 năm 2026 (xuất trực tiếp bằng lệnh \code{npm run analyze}).
+Danh bạ gồm 5.512 hồ sơ đã kiểm chứng tại 1.596 cơ sở ở 49 quốc gia: 4.772 trong khu vực Đại học, 379 trong Chính phủ, Quốc phòng \& Viện Nghiên cứu, và 361 trong Kỹ nghệ.
+Trong 3.224 hồ sơ tại Hoa Kỳ, California (898), Texas (422), New York (158), Massachusetts (133), Illinois (114) và Florida (107) chiếm số lượng cao nhất; riêng California và Texas chiếm 41\% tổng số hồ sơ Hoa Kỳ.
+
+Ở ngoài Hoa Kỳ, 2.288 hồ sơ tập trung nhiều nhất tại Úc (507), Pháp (396), Anh Quốc (266), Canada (228), Nhật Bản (174), Đức (104), Đài Loan (79) và Singapore (64).
+Xét theo ngành lớn, năm nhóm đông nhất là Khoa học Sức khỏe (1.829), Thương mại \& Kinh tế (754), Khoa học Máy tính \& Thông tin (625), Kỹ thuật (624) và Toán học (276).
+Trong danh bạ hiện hành, Khoa học Sức khỏe chiếm 48\% hồ sơ Hoa Kỳ so với 13\% ngoài Hoa Kỳ, trong khi Thương mại \& Kinh tế (23\% so với 7\%), Kỹ thuật (18\% so với 7\%) và Khoa học Máy tính (16\% so với 8\%) có tỷ trọng cao hơn ở các quốc gia khác.
+
+Các điểm tập trung lớn trải đều trên cả ba khu vực.
+Baylor College of Medicine (85), UC Irvine (83), UCLA (80), UT Southwestern Medical Center (61), Đại học Stanford (59), UCSF (59), UC San Diego (54) và Đại học Monash (52) dẫn đầu khu vực Đại học; CNRS (34), CSIRO (17), A*STAR (14), Pacific Northwest National Laboratory (11), SINTEF (11) và Ngân hàng Thế giới (8) dẫn đầu Chính phủ, Quốc phòng \& Viện Nghiên cứu; còn Amazon Science (28), IBM Research (15), Google Research (14), Microsoft Research (10), Google DeepMind (8) và Meta (8) dẫn đầu Kỹ nghệ.
+
+Dữ kiện học vấn cũng cho thấy nhiều học giả trong danh bạ từng theo học ở đâu.
+Trong số các đại học Việt Nam xuất thân (được lập mục riêng qua 37 trang cựu sinh viên), Đại học Bách khoa TP.HCM (105), Đại học Bách khoa Hà Nội (93), Đại học Khoa học Tự nhiên ĐHQG-HCM (55), Đại học Ngoại thương (38), ĐHQG Hà Nội (36) và Đại học Kinh tế Quốc dân (31) có số lượng cao nhất, trong khi UCLA (62), UC Berkeley (61), Đại học Monash (48), Đại học Toronto (35), UC Irvine (31) và UIUC (30) dẫn đầu về trường cấp bằng tiến sĩ.
+Trên toàn danh bạ, 311 học giả nắm giữ 582 vinh dự đã kiểm chứng (185 giải sự nghiệp trẻ, 149 giải lớn toàn ngành, 113 danh hiệu Fellow, 97 ghế giáo sư danh dự và 38 viện sĩ hàn lâm quốc gia), 2.767 hồ sơ có tên tiếng Việt có dấu (1.584 có nguồn và 1.183 suy luận), và 158 hồ sơ có trường \code{directFields} được bảo vệ.
+
+\begin{table}[t]
+\centering
+\caption{Bức tranh \tool{} và mức độ bao phủ thuộc tính (tháng 12 năm 2026, xuất bằng \code{npm run analyze}).}
+\label{tab:snapshot}
+\small
+\begin{tabular}{lr@{\qquad}lr}
+\toprule
+Chỉ số & Số lượng & Chỉ số & Số lượng \\
+\midrule
+Tổng số hồ sơ & 5.512 & Cơ sở công tác & 1.596 \\
+Quốc gia & 49 & Hoa Kỳ / Quốc tế & 3.224 / 2.288 \\
+Đại học / Viện \& CP / Kỹ nghệ & 4.772 / 379 / 361 & Ngành lớn / Ngạch & 17 / 10 \\
+Đường dẫn hồ sơ chính thức & 5.512 & Chân dung lưu cục bộ & 3.737 \\
+Đường dẫn Google Scholar & 1.267 & Đường dẫn LinkedIn & 1.299 \\
+Trang cá nhân / phòng thí nghiệm & 1.103 & Trường cấp bằng tiến sĩ & 3.664 \\
+Năm tốt nghiệp tiến sĩ & 2.502 & Giáo sư hướng dẫn tiến sĩ & 364 \\
+Tên có dấu (nguồn / suy luận) & 1.584 / 1.183 & Hồ sơ có \code{directFields} & 158 \\
+Vinh dự xác minh (học giả) & 582 (311) & Liên kết xác minh (học giả) & 401 (332) \\
+Năm tiến sĩ sớm nhất & 1939 & Năm tiến sĩ mới nhất & 2026 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\input{figures/growth.tikz}
+\caption{Tốc độ phát triển của \tool{} qua 116 bản chụp hàng ngày từ \code{public/stats-history.json} (16/8 đến 14/12/2026): số hồ sơ tăng từ 53 lên 5.512 tại 1.596 cơ sở, cùng 3.737 chân dung cục bộ và 582 vinh dự tuyển chọn.}
+\label{fig:growth}
+\end{figure}
+
+\autoref{fig:growth} vẽ lộ trình tăng trưởng của danh bạ qua 116 bản chụp Git hàng ngày (\code{stats-history.json}), từ 53 học giả tại 43 trường Hoa Kỳ ngày 16/8/2026 lên 5.512 học giả tại 1.596 cơ sở ở 49 quốc gia ngày 14/12/2026.
+Các năm tốt nghiệp tiến sĩ được ghi nhận trải dài suốt 87 năm (1939--2026), từ những nhà khoa học đi trước như \vplink{Buu-Hoi+Nguyen-Phuc}{Nguyễn Phúc Bửu Hội} (1939, Paris), \vplink{Xuong+Nguyen-Huu}{Nguyễn Hữu Xương} (1962, UC Berkeley) và \vplink{Tuong-Phong+Bui}{Bùi Tường Phong} (1973, Đại học Utah) cho đến các tân tiến sĩ năm 2026.
+Vì mọi biểu đồ và tổng số đều được tính lại từ dữ kiện gốc lúc hiển thị, chỉ cần cập nhật nơi công tác hay ngạch chức vụ của một học giả là toàn bộ các trang thống kê liên quan tự động thay đổi theo.
+
+\vspace{0.6em}
+\noindent\rule{\linewidth}{0.4pt}
+\begin{center}
+{\Large\textbf{Phần II: Hệ thống Bảo trì Tự động}}
+\end{center}
+\noindent\rule{\linewidth}{0.4pt}
+\vspace{0.4em}
+
+\section{Những Khó khăn trong việc Bảo trì}
+\label{sec:hard}
+Giữ một danh bạ học thuật công khai luôn chính xác trước mạng lưới mở khó ở hai điểm: không gian tìm kiếm ban đầu không có giới hạn, và các trang web cơ sở vốn thay đổi liên tục.
+Vì không tồn tại sổ bộ toàn cầu nào về học giả gốc Việt, những người đủ tiêu chuẩn nằm rải rác trên hàng ngàn trang khoa, trang phòng thí nghiệm và lý lịch điện tử với bố cục và độ mới rất khác nhau.
+Chức danh học thuật giữa các nước cũng không thống nhất: ``Lecturer'' là ngạch cơ hữu lâu dài tại Anh và Úc nhưng thường chỉ là hợp đồng ngắn hạn tại Hoa Kỳ, còn ``Research Assistant Professor'' mang quy chế ổn định khác nhau tùy từng trường.
+
+Việc phân định danh tính và tình trạng liên kết hư hỏng làm bài toán thêm phức tạp.
+Họ người Việt có độ trùng lặp rất cao, nên việc khớp hai trang web đòi hỏi phải đối chiếu đồng thời họ tên đầy đủ, nơi công tác, chân dung và lĩnh vực nghiên cứu thay vì chỉ so chuỗi ký tự.
+Đồng thời, các đại học thường xuyên chuyển đổi CMS làm gãy đường dẫn hồ sơ~\cite{bar-yossef2004sic}, buộc hệ thống bảo trì phải phân biệt rõ giữa một liên kết bị đổi địa chỉ với việc học giả thực sự rời trường.
+
+\section{Kiến trúc Hệ thống}
+\label{sec:architecture}
+\autoref{fig:arch} minh họa kiến trúc bảo trì của \tool{}.
+Các đợt tìm kiếm có giới hạn và tái kiểm chứng định kỳ cung cấp chứng cứ cho các LLM agent dưới một nguyên tắc duy nhất: \emph{AI đề xuất, chứng cứ quyết định}~\cite{amershi2014power}.
+Trang web chính thức của cơ sở công tác là tiêu chuẩn chứng cứ hàng đầu (được củng cố bởi trang cá nhân, phòng thí nghiệm, Google Scholar và thông báo giải thưởng), và mọi đề nghị sửa đổi phải vượt qua deterministic validation gate trong CI cùng nightly auditor độc lập trước khi cập nhật vào \code{public/data.json}.
+\autoref{tab:pipeline} tóm tắt các thành phần chính cùng ranh giới tự động hóa của chúng.
+
+\begin{figure}[t]
+\centering
+\input{figures/architecture.tikz}
+\caption{Kiến trúc \tool{}: tìm kiếm web có giới hạn tạo ra các đề nghị có cấu trúc, được kiểm tra qua validation gate trong CI và nightly auditor độc lập trước khi cập nhật danh bạ chính thức.}
+\label{fig:arch}
+\end{figure}
+
+\begin{table}[t]
+\centering
+\caption{Các thành phần chính trong \tool{} và ranh giới tự động hóa.}
+\label{tab:pipeline}
+\small
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{0.26\linewidth}X@{}}
+\toprule
+Thành phần & Ranh giới vận hành \\
+\midrule
+Query generator & Sinh truy vấn theo quy tắc cố định; việc tìm kiếm ứng viên do agent hoặc con người đảm trách. \\
+Cloud routines & Các LLM cloud routine chạy theo lịch với phạm vi hẹp và định mức mỗi lượt; chỉ mở PR hoặc Issue chứ không tự merge. \\
+Nightly auditor & Phiên thẩm định độc lập chạy hằng đêm, kiểm chứng lại PR và Issue trên trang sống và chỉ merge khi CI xanh. \\
+GitHub Actions & Quét tình trạng liên kết hằng tháng, watchdog hai lần mỗi tuần, end-to-end test bằng Playwright và dọn branch sau merge. \\
+Validation gates & Kiểm tra deterministic về schema, ngạch, URL, nguồn gốc, chân dung và ID trong CI trên mọi thay đổi. \\
+Dữ kiện chính thức & Danh bạ JSON có ID cố định (\code{data.json}) và đồ thị liên kết (\code{relationships.json}), chỉ sửa qua patch đã kiểm tra. \\
+Mốc thời gian cập nhật & Trường \code{lastUpdatedAt} trong \code{updates.json}, tự động đóng dấu khi hồ sơ thay đổi. \\
+Static site \& hub pages & Quá trình build tạo 5.512 trang hồ sơ, các hub page theo ngành/vùng/trường và ứng dụng trình duyệt. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Cloud Routines và Nightly Auditor}
+Chúng tôi vận hành việc bảo trì bằng bảy cloud routine chạy theo lịch~(\autoref{tab:routines}), bố trí lệch giờ trong ngày để không bao giờ có hai tiến trình cùng ghi vào \code{public/data.json}.
+Với các thay đổi danh bạ, producer agent chỉ được quyền đề nghị: cập nhật hồ sơ cũ đi qua Pull Request (PR), còn ứng viên mới đi qua GitHub Issue để không producer agent nào được tự cấp ID \code{vp-\#\#\#\#} mới hay tự hợp nhất PR của chính mình.
+Theo quy định quản trị, routine \code{Relationships} là ngoại lệ duy nhất được push trực tiếp các liên kết đã kiểm chứng giữa những học giả có sẵn vào \code{public/relationships.json}.
+Khi tình cờ phát hiện sai sót ngoài phạm vi (như chức danh lỗi thời hay hồ sơ trùng), producer agent mở một Issue ghi nhận riêng thay vì tự ý sửa xen vào PR hiện tại.
+
+\begin{table}[t]
+\centering
+\caption{Bảy cloud routine bảo trì chạy theo lịch và chu kỳ vận hành.}
+\label{tab:routines}
+\small
+\begin{tabularx}{\linewidth}{@{}llX@{}}
+\toprule
+Routine & Chu kỳ & Nhiệm vụ \\
+\midrule
+Links & 6 ngày/tuần & Kiểm tra luân phiên chức vụ, chức danh và các liên kết hồ sơ/Scholar/LinkedIn/trang cá nhân. \\
+Discovery & 6 ngày/tuần & Tìm ứng viên mới theo từng lát cắt trường và ngành có giới hạn; chỉ mở Issue. \\
+Relationships & 6 ngày/tuần & Kiểm chứng liên kết hướng dẫn, cố vấn và cộng tác giữa các học giả đã có trong danh bạ. \\
+Honors & 3 ngày/tuần & Rà soát luân phiên vinh dự lớn và học vị của các hồ sơ hiện có. \\
+Portraits & Hằng tuần (Thứ Tư) & Tìm bổ sung chân dung còn thiếu; mỗi ảnh phải qua single-face detection và xem xét thị giác. \\
+Advisors & Hằng tuần (Thứ Sáu) & Bổ sung giáo sư hướng dẫn tiến sĩ đã xác minh từ nguồn chính thức hay tự công bố. \\
+Audit & Hằng đêm & Kiểm chứng lại các PR và Issue mở tối thiểu 12 giờ trước đối chiếu với nguồn sống; hợp nhất hoặc đóng. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Bốn workflow GitHub Actions hỗ trợ các cloud routine mà không cần gọi LLM: quét sức khỏe liên kết hằng tháng, watchdog chạy hai lần mỗi tuần để báo hiệu routine bị tắc hay PR tồn đọng, end-to-end test bằng Playwright khi mã giao diện thay đổi, và tự động xóa branch sau khi merge.
+
+Trước khi bất kỳ thay đổi nào được nhập vào branch \code{main}, CI kiểm tra ba điều kiện bắt buộc: (i)~tuân thủ schema (đủ trường bắt buộc, URL dùng giao thức HTTP(S) hợp lệ và ngạch thuộc mười giá trị cho phép), (ii)~ID cố định (mã \code{vp-\#\#\#\#} giữ nguyên suốt quá trình học giả chuyển trường và ID đã thu hồi không bao giờ được tái sử dụng), và (iii)~nguồn dẫn chứng (mọi vinh dự lưu trữ phải có nhóm hợp lệ, nguồn HTTPS và năm không ở tương lai hoặc \code{null}).
+
+Nightly auditor chạy trong một phiên riêng biệt và chỉ xử lý các mục đã mở ít nhất 12 giờ.
+Auditor tự đối chiếu lại từng dữ kiện trên trang web sống thay vì tin vào bản tóm tắt của producer agent, chỉ hợp nhất khi CI xanh, và để lại những trường hợp danh tính mơ hồ hay xung đột với trường \code{directFields} cho người quản trị quyết định.
+
+\section{Tìm kiếm Ứng viên và Bài toán Chi phí}
+\label{sec:discovery}
+
+\subsection{Chia lát cắt Tìm kiếm trên Mạng Mở}
+Các yêu cầu không giới hạn như ``tìm tất cả giáo sư gốc Việt trên thế giới'' đều thất bại với agent tự động.
+Chúng tôi chia nhỏ bài toán tìm kiếm thành các lát cắt giới hạn theo cơ sở, quốc gia và ngành học bằng một deterministic query generator.
+Mỗi truy vấn ghép tên miền trường và đường dẫn danh bạ khoa với từ khóa tên Việt cùng bộ lọc loại trừ (\code{-student -postdoctoral -adjunct}) để giảm nhiễu.
+Ứng viên tìm được đều phải kiểm tra trùng lặp với danh bạ hiện hành (đối chiếu tên và mọi URL định danh) trước khi kiểm chứng sâu.
+
+\subsection{Cold-Start Discovery so với Bảo trì Có mục tiêu}
+\label{sec:economics}
+Quá trình mở rộng \tool{} từ con số không lên 5.512 hồ sơ cho thấy khoảng cách rất rõ giữa \emph{cold-start discovery} và \emph{bảo trì có mục tiêu}.
+Vì học giả gốc Việt chỉ chiếm một tỷ lệ nhỏ trong tổng số giảng viên toàn cầu, các đợt quét tự động diện rộng tốn nhiều công tìm kiếm và suy luận cho mỗi hồ sơ hợp lệ mới; agent thường gặp lại người đã có trong danh bạ, vấp phải postdoc hay sinh viên không đủ điều kiện, hoặc đọc nhầm danh sách nhân viên hành chánh.
+Ngược lại, một khi đã biết tên học giả hay có manh mối cụ thể, việc kiểm chứng có mục tiêu ít tốn kém hơn và chính xác hơn hẳn: rà soát một URL chính thức để xem có thăng chức, chuyển trường, chuyển hướng soft-404, giải thưởng mới hay liên kết Google Scholar cập nhật hay không là bài toán khép kín và được kiểm tra bằng deterministic validation gate.
+
+\subsection{Khai thác Mạng lưới có Định hướng của Con người}
+\label{sec:linkedin}
+Để không lãng phí năng lực agent vào việc dò tìm mù quáng, chúng tôi kết hợp kiểm chứng tự động với việc thu thập manh mối có định hướng từ các mạng lưới nghề nghiệp (như LinkedIn) và đóng góp của cộng đồng.
+Đồ thị gợi ý nghề nghiệp phản ánh rất rõ các cụm đồng tác giả, bạn cùng phòng thí nghiệm và cựu sinh viên, cho phép người quản trị thu thập nhanh hàng chục manh mối có độ chính xác cao với chi phí không đáng kể.
+
+Mỗi manh mối sau đó đi vào quy trình kiểm chứng tiêu chuẩn.
+Agent tìm trang danh bạ chính thức của trường hay phòng thí nghiệm (như trang \code{.edu} tại Hoa Kỳ, trang đại học quốc tế hay trang phòng thí nghiệm kỹ nghệ) rồi lấy thông tin về ngạch, chức danh, khoa và chứng cứ học vị hay giải thưởng.
+Các validation gate trong CI kiểm tra schema, trùng lặp, chân dung WebP cục bộ và nguồn HTTPS, sau đó nightly auditor kiểm tra lại trang sống trước khi ghi nhận vào danh bạ.
+Trong thực tế, để con người và cộng đồng cung cấp manh mối giàu tín hiệu trong khi agent đảm trách kiểm chứng sống và tái rà soát định kỳ mang lại khả năng mở rộng tốt hơn hẳn so với làm thủ công hoàn toàn hay để máy tự quét tràn lan.
+
+\section{Tái kiểm chứng Liên tục}
+\label{sec:maintenance}
+\autoref{fig:lifecycle} minh họa hai vòng lặp duy trì \tool{}: mở rộng hồ sơ mới và tái kiểm chứng định kỳ.
+
+\begin{figure}[t]
+\centering
+\input{figures/lifecycle.tikz}
+\caption{Vòng đời bảo trì liên tục: ứng viên mới và hồ sơ cũ đều phải qua kiểm chứng chứng cứ sống trước khi nhập vào danh bạ chính thức.}
+\label{fig:lifecycle}
+\end{figure}
+
+Trong mỗi đợt tái kiểm chứng luân phiên, các routine đi qua ba bước.
+Thứ nhất, kiểm tra tình trạng sống của trang và phân loại URL, xác nhận \code{profileUrl} chính thức vẫn tải được và còn ghi tên học giả tại cơ sở đó (phân biệt việc đổi giao diện CMS với việc rời trường), đồng thời giữ tách bạch trang chính thức của trường với trang cá nhân hay phòng thí nghiệm.
+Thứ hai, rà soát thông tin chức vụ và danh tính: phát hiện việc thăng chức, đổi chức danh, chuyển sang ngạch danh dự hay đổi ngạch chức vụ, đồng thời ghép hồ sơ Google Scholar và LinkedIn dựa trên tên công trình và cơ sở chứ không chỉ dựa vào họ tên.
+Thứ ba, bổ sung các học vị đã kiểm chứng, giáo sư hướng dẫn tiến sĩ và vinh dự lớn kèm nguồn HTTPS, đồng thời ghi nhật ký mọi hồ sơ đã rà soát (kể cả những hồ sơ không thay đổi) trong batch PR để lượt chạy sau tiếp nối mạch lạc.
+
+\section{Hệ thống Test và Validation}
+\label{sec:testing}
+Mọi commit và PR đều phải đi qua bộ test tự động bốn lớp.
+Lớp data-invariant test kiểm tra lại toàn bộ ràng buộc schema, giao thức URL, file chân dung cục bộ, tính duy nhất của ID, quy tắc không tái sử dụng ID đã thu hồi và sự bảo vệ của \code{directFields} trên toàn danh bạ.
+Lớp unit test bao phủ các quy tắc field-mapping, phân loại khu vực, search index, chuẩn hóa dấu tiếng Việt, thống kê tức thời và đối chiếu danh tính.
+Lớp build test xác nhận quá trình static build tạo đầy đủ 5.512 trang hồ sơ, 819 hub page và file JSON tinh gọn, còn bộ end-to-end test bằng headless Playwright chạy mỗi khi mã hay giao diện thay đổi để kiểm tra tìm kiếm, tổ hợp bộ lọc và quy trình gửi biểu mẫu trên trang đã build.
+
+\section{Kinh nghiệm Vận hành Thực tế}
+\label{sec:experience}
+\tool{} khởi đầu vào ngày 15 tháng 8 năm 2026 như một danh bạ nhỏ riêng cho ngành Khoa học Máy tính (\commitlink{1abd77ec}), chỉ trong vài ngày mở rộng ra toàn khối STEM và đủ 17 ngành học (\commitlink{a30f042d}, \commitlink{4799fe81}), rồi phát triển qua hơn 2.650 commit công khai để đạt 5.512 hồ sơ đã kiểm chứng vào tháng 12 năm 2026.
+\autoref{tab:cases} liệt kê sáu commit tiêu biểu trong lịch sử Git công khai cho thấy quy trình bảo trì xử lý các tình huống thực tế ra sao.
+
+Xung đột danh tính xảy ra theo cả hai chiều.
+Trong commit \commitlink{2aa15c0}, một đợt rà soát phát hiện ``Tam Nguyen'' và ``Tam V. Nguyen'' tại Đại học Dayton có dấu hiệu trùng lặp; đối chiếu trang khoa chính thức xác nhận cùng một quá trình đào tạo (Tiến sĩ NUS năm 2013, Cao học Chonnam năm 2009, Cử nhân Đại học Khoa học Tự nhiên năm 2005), nên chúng tôi gộp thành một hồ sơ duy nhất.
+Ngược lại, trong \commitlink{c0c0603}, chúng tôi xóa một hồ sơ trùng tên ``Vinh Nguyen'' tại Đại học Waterloo, đồng thời thêm hậu tố tên trường cho ``Liem Nguyen'' tại Case Western để phân biệt với hai học giả khác cùng tên ``Liem Nguyen'' vốn đã có trong danh bạ.
+
+Các chức danh ở ranh giới cũng đòi hỏi mức chứng cứ tương tự.
+Trong \commitlink{9a4a171}, một đợt làm mới phát hiện một học giả tại UCSF mang chức danh ``Assistant Adjunct Professor'' của hệ thống Đại học California---một vị trí tương đối ổn định tại UC nhưng trái với quy tắc loại trừ ngạch phụ giảng (adjunct); người quản trị xác nhận ranh giới chính sách và gỡ bỏ hồ sơ thay vì tạo ngoại lệ riêng cho một trường.
+Trong \commitlink{ba71beb}, kiểm tra trang khoa Nha của Đại học Boston cho thấy một học giả đang xếp tạm vào ngạch ``Teaching'' thực chất giữ chức danh Clinical Assistant Professor, từ đó sửa lại đúng ngạch lâm sàng.
+
+Các đợt negative sweep (rà soát không thu thêm hồ sơ mới) cũng được ghi nhận cẩn trọng.
+Commit \commitlink{9b31b95} lưu lại đợt rà soát có giới hạn tại Đài Loan đối chiếu với danh sách 28 người: 24 học giả đã có sẵn trong \tool{}, còn bốn người lại bị loại sau khi kiểm chứng riêng từng trường hợp (hai người giữ chức danh ngắn hạn ``Project Assistant Professor'' của Đài Loan và hai người không có nguồn chính thức).
+Lưu lại các đợt negative sweep giúp những phiên chạy sau không mất công kiểm tra lại các trường hợp đã loại.
+
+Các đợt bảo trì quy mô lớn cho thấy những khâu mà tự động hóa bằng agent phát huy hiệu quả rõ rệt.
+Phân bổ các lát cắt cơ sở có giới hạn (như từng nhóm đại học bốn năm theo vùng hoặc danh sách các trường ít được rà soát) cho nhiều phiên agent chạy song song giúp tốc độ tìm kiếm tăng vọt so với quét tuần tự.
+Các agent cũng kiểm chứng khá tin cậy tên giáo sư hướng dẫn tiến sĩ dựa trên kho lưu trữ luận án chính thức (như hệ thống luận án quốc gia Pháp trong \commitlink{4bc887ba} hay trang hội đồng luận án đặc biệt của Đại học Cornell trong \commitlink{9846ba79}).
+
+Những đợt thẩm định chéo giữa các họ mô hình khác nhau (dùng một họ mô hình để kiểm toán mã nguồn và hàng tồn do họ mô hình khác tạo ra) liên tục phát hiện những lỗi tinh vi mà kiểm tra thường lệ bỏ sót.
+Có thể kể các trường hợp như tên cơ sở công tác bị nhập nhầm thành trường cấp bằng tiến sĩ (\commitlink{702450f0}), hồ sơ cá nhân bị ghép chung qua các ngành khác nhau (\commitlink{283c00ee}), tên đại học dịch khác nhau làm sai lệch thống kê (\commitlink{8f8306f2}), và bản báo cáo thẩm định gộp lẫn đề nghị đang chờ với kết quả đã kiểm chứng (\commitlink{547a7e1f}).
+Thẩm định chéo cũng phát hiện nhiều bẫy dữ kiện luận án song ngữ, như vai trò hướng dẫn ghi ở cuối dòng trên hồ sơ song ngữ Đại học McGill (\commitlink{a4500ff3}) hay trường ``promoter'' trong kho luận án đếm nhầm cả tên tác giả luận án (\commitlink{19c1ca58}).
+
+Dẫu vậy, ngay cả khi đã vượt mốc 5.500 hồ sơ, đóng góp của cộng đồng và manh mối thủ công vẫn tiếp tục bổ sung nhiều giáo sư và nhà nghiên cứu kỹ nghệ tên tuổi còn thiếu, khẳng định rằng các đợt quét tự động đơn độc không bao giờ đạt độ phủ trọn vẹn.
+Lịch sử Git cung cấp dấu vết kiểm toán minh bạch cho những quyết định này, nhưng không phải là bộ benchmark có kiểm soát; chúng tôi không đưa ra tuyên bố đo đạc về precision, recall hay chi phí token tại đây (xem \autoref{sec:conclusion}).
+
+\begin{table}[t]
+\centering
+\caption{Sáu commit bảo trì tiêu biểu trong lịch sử Git công khai của \tool{}, minh họa cách đề nghị tự động, kiểm chứng sống và xét duyệt quản trị xử lý trùng lặp, chức danh ranh giới, chuyển trường và negative sweep.}
+\label{tab:cases}
+\small
+\begin{tabularx}{\linewidth}{@{}p{0.19\linewidth}p{0.15\linewidth}X@{}}
+\toprule
+Tình huống & Commit & Hành động và lý do vận hành \\
+\midrule
+Trùng lặp & \commitlink{2aa15c0} & Gộp ``Tam Nguyen'' và ``Tam V. Nguyen'' tại Đại học Dayton sau khi xác nhận trùng khớp toàn bộ học vị. \\
+Gỡ theo quy tắc & \commitlink{9a4a171} & Gỡ hồ sơ ``Assistant Adjunct Professor'' tại UC sau khi quản trị xác nhận quy tắc loại trừ ngạch phụ giảng. \\
+Sửa ngạch & \commitlink{ba71beb} & Chuyển giảng viên Nha khoa Đại học Boston từ ngạch Teaching tạm sang Clinical Assistant Professor. \\
+Đổi cơ sở & \commitlink{c1f4380} & Cập nhật cơ sở công tác và URL hồ sơ cho Nguyễn Trúc Đào (Nguyen-Truc-Dao Nguyen). \\
+Phân định tên & \commitlink{c0c0603} & Xóa hồ sơ trùng tại Waterloo và chuẩn hóa hậu tố tên trường cho các hồ sơ ``Liem Nguyen'' khác nhau. \\
+Negative sweep & \commitlink{9b31b95} & Kiểm tra danh sách 28 người tại Đài Loan: 24 đã có, bốn người bị loại (hai vị trí ngắn hạn, hai thiếu nguồn). \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Các Bài học Rút ra}
+\label{sec:lessons}
+Quá trình vận hành \tool{} trong thực tế đã phơi bày nhiều lối tắt tự động hóa nghe hợp lý trên giấy nhưng thất bại khi chạy trên web thật.
+Mỗi sự cố đều dẫn đến một quy tắc kỹ thuật cụ thể mà hệ thống hiện nay buộc phải tuân thủ.
+
+\paragraph{Truy xuất web sống và những sắc thái của họ tên Việt.}
+Các thử nghiệm ban đầu yêu cầu LLM liệt kê giáo sư từ trí nhớ sẵn có thường sinh ra hallucination nghe rất thuyết phục, tức là chức danh bịa đặt, sai khoa và chức vụ không hề tồn tại~\cite{ji2023survey}.
+Việc lọc ứng viên chỉ bằng họ cũng gây tỷ lệ false positive cao (như nhận nhầm họ \code{Mac} gốc Gaelic hay học giả nước ngoài mang họ không dấu giống tiếng Việt) trong khi bỏ sót học giả gốc Việt mang họ khác~\cite{mateos2007name}.
+
+Ngay cả khi LLM nhận đúng học giả người Việt, khâu suy luận dấu tiếng Việt vẫn thường đảo ngược trật tự tên lót và tên chính hai âm tiết (chẳng hạn đảo thứ tự \code{Thu Hang} khi phục hồi dấu), còn bộ sàng lọc tự động đôi khi loại nhầm cả những tên thuần Việt cho đến khi con người rà soát và cập nhật quy tắc.
+Các trường hợp chức vụ ở ranh giới cũng đòi hỏi quyết định rõ ràng ghi thẳng vào tài liệu hướng dẫn, như công nhận ``Lecturer Emeritus'' thuộc ngạch Emeritus, giữ các nhà nghiên cứu kỹ nghệ có công trình công bố đều đặn dù không có bằng tiến sĩ, và ưu tiên trang web chính thức của trường khi trang cá nhân đã lỗi thời.
+Vì vậy, chúng tôi giới hạn LLM vào việc truy xuất web sống trên từng lát cắt cơ sở--ngành có kiểm soát và yêu cầu chứng cứ cơ sở độc lập cho mọi đề nghị, trong khi mã deterministic bảo đảm mọi quy tắc về schema và nghiệp vụ.
+
+\paragraph{Những cạm bẫy khi kiểm tra liên kết sống.}
+Chỉ dựa vào mã trạng thái HTTP (200 hay 404) tỏ ra thiếu tin cậy khi bảo trì liên kết.
+Các trang đại học chạy Drupal và WordPress thường chuyển hướng URL của giảng viên đã nghỉ về trang chung của khoa với mã HTTP 200 (soft-404), và trong thực tế hệ thống còn vấp phải SSO sign-in redirect, browser placeholder hay trang nhân sự đã đóng (\commitlink{eddeee92}), hồ sơ Profiles RNS trống rỗng dù tiêu đề vẫn khớp (\commitlink{c4a19e6b}), máy chủ trả về \code{HEAD 410} nhưng lại tải bình thường với \code{GET} (\commitlink{b30709b5}), và các hồ sơ chỉ dựng bằng JavaScript đòi hỏi tùy chọn duyệt qua headless Chromium (\commitlink{971a2d2d}).
+Chúng tôi yêu cầu semantic verification xác nhận tên và nơi công tác của học giả hiện diện trên trang đích, và tuyệt đối không xóa hồ sơ chỉ vì một liên kết gãy khi chưa có nguồn phụ xác nhận.
+
+\paragraph{Cạm bẫy khi lấy ảnh chân dung.}
+Khâu lấy ảnh chân dung cũng gặp nhiều lỗi tinh vi tương tự.
+Scraper tự động từng lấy nhầm directory UI control và ảnh stock (\commitlink{4555352b}), tracking beacon và thư viện ảnh nhóm mơ hồ (\commitlink{7f1fb8a7}), ảnh trên trang dùng chung thiếu chứng cứ gắn với đúng người (\commitlink{d20b5b70}), và ảnh chân dung của người khác (\commitlink{b4f4c5a3}), có lúc buộc chúng tôi phải sửa lại 103 portrait batch không hợp lệ (\commitlink{cc0b4482}) và xóa lời ghi chú rập khuôn mâu thuẫn trong 38 mục thẩm định (\commitlink{ec63b26d}).
+Hiện nay mọi ảnh chân dung ứng viên đều phải vượt qua giới hạn tỷ lệ khung hình, single-face detection, chứng cứ nguồn gắn với đích danh học giả và kiểm tra thị giác trước khi lưu thành file WebP cục bộ.
+
+\paragraph{Bảo vệ dữ kiện gốc và ngăn lạm phát giải thưởng.}
+Các lượt quét tự động trước đây từng ghi đè tên tiếng Việt có dấu, vinh dự và chân dung do con người gửi lên bằng dữ kiện mất dấu hoặc chất lượng kém hơn từ trang web.
+Để chấm dứt tình trạng này, chúng tôi ghi các dữ kiện mà web khó phân xử (như \code{vietnameseName}, \code{honors} và \code{portrait}) vào mảng \code{directFields} được sắp thứ tự mà agent không được sửa, đồng thời vẫn để mở các trường có thể kiểm chứng sống (như chức danh, khoa và URL hồ sơ) cho các cập nhật hợp lệ.
+Chúng tôi cũng nhận thấy nếu yêu cầu LLM lấy ``giải thưởng'' từ CV, mô hình sẽ gom cả travel grant, poster prize và học bổng nội bộ.
+Giới hạn \code{honors} trong năm nhóm định nghĩa chặt chẽ (\autoref{tab:honors}) kèm yêu cầu bắt buộc về đường dẫn nguồn HTTPS đã loại bỏ hoàn toàn thứ nhiễu đó.
+
+\paragraph{Cloud routine bị tắc và model tiering.}
+Vận hành các cloud routine định kỳ suốt nhiều tháng bộc lộ nhiều kiểu trục trặc hiếm thấy ở các bản thử nghiệm ngắn hạn.
+Cloud routine đôi khi âm thầm đứng yên và không mở PR hay Issue nào do vướng permission prompt, thiếu công cụ trong môi trường chạy, hoặc bị chặn egress proxy / từ chối truy cập trên trang đại học; trong khi đó các phiên làm việc tương tác kéo dài dần suy giảm chất lượng khi context phình to và đụng token limit nếu không chia thành từng đợt ngắn.
+Ngay cả nightly auditor đôi khi cũng chỉ viết thêm ghi chú vào những Issue tồn đọng nhiều tuần thay vì đóng hay chuyển lên quản trị, thúc đẩy việc theo dõi hàng chờ theo ID (\commitlink{8371e3b6}) và bổ sung watchdog trên GitHub Actions chạy hai lần mỗi tuần.
+
+Trong thực tế, model tiering và phân tách vai trò nghiêm ngặt đều rất quan trọng.
+Các mô hình gọn nhẹ xử lý tốt và tiết kiệm cho các đợt tra cứu, kiểm chứng có giới hạn, trong khi các mô hình mạnh hơn là cần thiết khi routine kiểm tra liên kết hay quan hệ bị tắc hoặc bỏ sót những phả hệ học thuật gián tiếp.
+Tách biệt vai trò sản xuất với thẩm định (không producer agent nào được tự merge PR danh bạ hay cấp ID \code{vp-\#\#\#\#} mới) và tính mọi bảng thống kê lúc tải trang giúp ngăn ngừa cả lỗi tự duyệt lẫn sự sai lệch số liệu âm thầm.
+
+\paragraph{Vấn đề SEO, tìm kiếm và giao diện.}
+Xuất bản hàng ngàn trang hồ sơ tĩnh phát sinh những vấn đề kỹ thuật web nằm ngoài pipeline dữ kiện.
+Đưa toàn bộ hơn 5.500 trang hồ sơ cá nhân vào \code{sitemap.xml} và sinh lại HTML build hash mỗi lần build làm hao phí crawl budget của máy tìm kiếm; việc thu gọn \code{sitemap.xml} về các trang cốt lõi và hub page (\commitlink{98234c28}) cùng chấm dứt HTML build-hash churn (\commitlink{b9e8442b}) đã khắc phục triệt để tình trạng này.
+Trải nghiệm thực tế cũng bộc lộ các lỗi giao diện mà unit test không bắt được: phím tắt tự chế xung đột với phím tắt chuẩn của trình duyệt (như phím Find trong Firefox) nên đã được gỡ bỏ, biểu tượng cạnh tên trên màn hình điện thoại bị xuống dòng xấu cho đến khi chỉnh bố cục, và search tokenization ban đầu bỏ sót truy vấn lược tên lót (chẳng hạn gõ ``Minh Ta'' không khớp với ``Minh C. Ta'').
+
+\section{Các Công trình Liên quan}
+\label{sec:related}
+\tool{} bổ trợ cho các scholarly knowledge graph như OpenAlex~\cite{priem2022openalex}, DBLP và ORCID, vốn tập trung lập chỉ mục bài báo và trích dẫn thay vì ngạch chức vụ đương nhiệm, vinh dự lớn được tuyển chọn hay khả năng kết nối cộng đồng hải ngoại trên cả ba khu vực.
+Về cấu trúc duyệt ngành, chúng tôi dựa trên các bảng phân loại giáo dục liên bang Hoa Kỳ (NCES CIP~\cite{nces_cip2020}, NSF SED~\cite{nsf_sed} và cơ cấu viện thuộc NIH~\cite{nih_ics}) thay vì tự đặt hệ thống riêng.
+
+\section{Kết luận và Hướng Phát triển}
+\label{sec:conclusion}
+\tool{} chứng tỏ rằng một danh bạ công cộng chuyên biệt, đặt nền trên chứng cứ sống có thể mở rộng vượt mốc 5.500 học giả đã kiểm chứng và duy trì độ chính xác mà không cần một đội ngũ biên tập thủ công đông đảo.
+Kết hợp các LLM cloud routine có giới hạn, deterministic validation gate và nightly auditor độc lập giúp hồ sơ trên cả ba khu vực Đại học, Chính phủ--Quốc phòng--Viện Nghiên cứu và Kỹ nghệ luôn bám sát nguồn chính thức có thể kiểm chứng.
+
+Chúng tôi dự định mở rộng \tool{} theo bốn hướng: (i)~ghi nhận đầy đủ mẫu số ứng viên, lý do loại trừ, chi phí API và độ trễ phát hiện trên một benchmark có gắn nhãn để đo đạc trực tiếp precision và recall; (ii)~mở rộng đồ thị 401 liên kết hướng dẫn và cộng tác trong \code{public/relationships.json} thành các phả hệ học thuật nhiều thế hệ; (iii)~tạo cầu nối hợp tác thiết thực giữa các đại học, viện nghiên cứu tại Việt Nam với học giả hải ngoại (như thỉnh giảng, đồng chủ trì đề tài và kỳ nghỉ nghiên cứu); và (iv)~bổ sung xác thực qua email cơ sở để các học giả trong danh bạ có thể trực tiếp nhận hồ sơ và đề nghị cập nhật dưới cùng các deterministic validation gate.
+
+\clearpage
+\bibliographystyle{plain}
+\bibliography{references}
+
+\end{document}
