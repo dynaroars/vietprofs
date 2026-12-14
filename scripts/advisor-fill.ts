@@ -20,6 +20,7 @@ import { readFile, writeFile } from 'node:fs/promises';
 import { parseArgs } from 'node:util';
 import { type RosterEntry, fieldOf } from '../src/data.ts';
 import {
+  advisorPageText,
   checkAdvisorPassage,
   checkThesesFrRecord,
   completeAdvisorList,
@@ -27,7 +28,6 @@ import {
 import { checkDSpaceRecord } from './lib/dspace-advisors.ts';
 import { checkFigshareRecord } from './lib/figshare-advisors.ts';
 import { checkMinnesotaRegister } from './lib/minnesota-register.ts';
-import { stripHtml } from './lib/utils.ts';
 
 const LOG = 'maintenance/advisor-fill.json';
 const RETRY_DAYS = { held: 60, 'not-found': 365, applied: Number.POSITIVE_INFINITY };
@@ -196,15 +196,7 @@ async function checkSource(
     }).toString();
     return checkAdvisorPassage(page, quote, advisors, entry.phdInstitution);
   }
-  const html = buf
-    .toString('utf8')
-    .replace(/<!--[\s\S]*?-->|<(head|template|noscript)\b[^>]*>[\s\S]*?<\/\1\s*>/gi, ' ');
-  const page = stripHtml(html).replace(/&#(x[\da-f]+|\d+);/gi, (_, digits: string) => {
-    const code = digits.toLowerCase().startsWith('x')
-      ? Number.parseInt(digits.slice(1), 16)
-      : Number(digits);
-    return code <= 0x10ffff ? String.fromCodePoint(code) : ' ';
-  });
+  const page = advisorPageText(buf.toString('utf8'));
   return checkAdvisorPassage(page, quote, advisors, entry.phdInstitution);
 }
 
