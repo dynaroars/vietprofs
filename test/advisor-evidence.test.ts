@@ -197,3 +197,23 @@ test('advisor import rejects stale identity, duplicate results and inconsistent 
     assert.equal(await readFile(logPath, 'utf8'), '{"people":{}}');
   }
 });
+
+test('English promoter labels require a doctoral repository record and names after the label', () => {
+  const quote = 'Author Thi Lan Le Promoter Robert Smith (UGent) and Zoë De Vos (UGent)';
+  const record = `${quote} Organization Biology Publication type PhD Thesis Publication status published`;
+  assert.equal(checkAdvisorPassage(record, quote, ['Robert Smith', 'Zoe De Vos']), null);
+  assert.equal(
+    checkAdvisorPassage(record, quote, ['Thi Lan Le']),
+    'advisor not in quote: Thi Lan Le',
+  );
+  assert.equal(checkAdvisorPassage(quote, quote, ['Robert Smith']), 'quote has no advisor cue');
+  const masters = record.replace('PhD', 'Master');
+  assert.equal(checkAdvisorPassage(masters, quote, ['Robert Smith']), 'quote has no advisor cue');
+  const title = 'Robert Smith studied gene promoter sequences';
+  assert.equal(
+    checkAdvisorPassage(`${title} ${record}`, title, ['Robert Smith']),
+    'quote has no advisor cue',
+  );
+  const mismatch = quote.replace('Robert Smith', 'Bob Jones');
+  assert.equal(checkAdvisorPassage(record, mismatch, ['Bob Jones']), 'quote not on page');
+});
