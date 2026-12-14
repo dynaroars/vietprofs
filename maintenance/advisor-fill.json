@@ -1947,9 +1947,12 @@
       "note": "Checked TU Darmstadt profile (Dr. from TU Ilmenau 1989 per profile, no advisor named)."
     },
     "vp-1444": {
-      "checkedAt": "2026-11-28",
-      "outcome": "not-found",
-      "note": "Checked Lorraine bio (PhD Rouen 1994, no advisor named); Mathematics Genealogy search not usable."
+      "checkedAt": "2026-12-14",
+      "outcome": "applied",
+      "advisors": [
+        "Tao Pham Dinh"
+      ],
+      "source": "https://www.idref.fr/082865043.rdf"
     },
     "vp-1459": {
       "checkedAt": "2026-11-28",
@@ -2000,9 +2003,12 @@
       "source": "https://api.archives-ouvertes.fr/search/?q=halId_s%3Atel-02900446&fl=docType_s%2CauthFullName_s%2CproducedDate_s%2CauthorityInstitution_s%2Cdirector_s%2Curi_s%2CfileMain_s%2Ctitle_s%2CnntId_s&wt=json&rows=25&sort=producedDate_s+asc"
     },
     "vp-1533": {
-      "checkedAt": "2026-11-28",
-      "outcome": "not-found",
-      "note": "HAL thesis found is a different person (Lyon, Armoogum); no advisor on LCOMS profile for Clermont PhD."
+      "checkedAt": "2026-12-14",
+      "outcome": "applied",
+      "advisors": [
+        "Viet Hung Nguyen"
+      ],
+      "source": "https://www.idref.fr/280508786"
     },
     "vp-1558": {
       "checkedAt": "2026-12-14",
@@ -2479,6 +2485,15 @@
       ],
       "source": "https://tungld.github.io/cv/cv.html"
     },
+    "vp-3728": {
+      "checkedAt": "2026-12-14",
+      "outcome": "applied",
+      "advisors": [
+        "Hoai An Lê Thi",
+        "Ahmed Zidna"
+      ],
+      "source": "https://www.idref.fr/227464621"
+    },
     "vp-3735": {
       "checkedAt": "2026-12-04",
       "outcome": "not-found",
@@ -2619,6 +2634,14 @@
         "Jacqueline Nacache"
       ],
       "source": "https://api.archives-ouvertes.fr/search/?q=halId_s%3Atel-03434605&fl=docType_s%2CauthFullName_s%2CproducedDate_s%2CauthorityInstitution_s%2Cdirector_s%2Curi_s%2CfileMain_s%2Ctitle_s%2CnntId_s&wt=json&rows=25&sort=producedDate_s+asc"
+    },
+    "vp-5085": {
+      "checkedAt": "2026-12-14",
+      "outcome": "applied",
+      "advisors": [
+        "Hung V. Tran"
+      ],
+      "source": "https://tunguyenthaison.github.io/"
     },
     "vp-5087": {
       "checkedAt": "2026-11-28",

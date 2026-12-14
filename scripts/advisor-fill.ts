@@ -16,7 +16,11 @@ import { execFileSync } from 'node:child_process';
 import { readFile, writeFile } from 'node:fs/promises';
 import { parseArgs } from 'node:util';
 import { type RosterEntry, fieldOf } from '../src/data.ts';
-import { checkAdvisorPassage, completeAdvisorList } from './lib/advisor-evidence.ts';
+import {
+  checkAdvisorPassage,
+  checkThesesFrRecord,
+  completeAdvisorList,
+} from './lib/advisor-evidence.ts';
 import { stripHtml } from './lib/utils.ts';
 
 const LOG = 'maintenance/advisor-fill.json';
@@ -80,7 +84,7 @@ function due(id: string): boolean {
   return age >= RETRY_DAYS[rec.outcome];
 }
 
-async function pageText(url: string): Promise<string> {
+async function checkSource(url: string, quote: string, advisors: string[], graduate: string) {
   const res = await fetch(url, {
     // Identify the checker to university repositories, including Figshare PDF downloads.
     headers: { 'user-agent': 'VietProfs/1.0 (https://github.com/dynaroars/vietprofs)' },
@@ -92,30 +96,43 @@ async function pageText(url: string): Promise<string> {
     throw new Error(`HTTP ${res.status}`);
   }
   const buf = Buffer.from(await res.arrayBuffer());
+  if (/^https:\/\/(?:www\.)?theses\.fr\/.*\.rdf/i.test(url)) {
+    return checkThesesFrRecord({
+      url,
+      responseUrl: res.url,
+      xml: buf.toString('utf8'),
+      graduate,
+      quote,
+      advisors,
+    });
+  }
   if (buf.subarray(0, 4).toString() === '%PDF') {
-    return execFileSync('pdftotext', ['-', '-'], { input: buf, maxBuffer: 64 << 20 }).toString();
+    const page = execFileSync('pdftotext', ['-', '-'], {
+      input: buf,
+      maxBuffer: 64 << 20,
+    }).toString();
+    return checkAdvisorPassage(page, quote, advisors);
   }
   const html = buf
     .toString('utf8')
     .replace(/<!--[\s\S]*?-->|<(head|template|noscript)\b[^>]*>[\s\S]*?<\/\1\s*>/gi, ' ');
-  return stripHtml(html).replace(/&#(x[\da-f]+|\d+);/gi, (_, digits: string) => {
+  const page = stripHtml(html).replace(/&#(x[\da-f]+|\d+);/gi, (_, digits: string) => {
     const code = digits.toLowerCase().startsWith('x')
       ? Number.parseInt(digits.slice(1), 16)
       : Number(digits);
     return code <= 0x10ffff ? String.fromCodePoint(code) : ' ';
   });
+  return checkAdvisorPassage(page, quote, advisors);
 }
 
-async function check(r: Result): Promise<string | null> {
+async function check(r: Result, graduate: string): Promise<string | null> {
   if (!r.quote?.trim()) return 'no quote';
   if (!r.source) return 'no source';
-  let page: string;
   try {
-    page = await pageText(r.source);
+    return await checkSource(r.source, r.quote, r.advisors ?? [], graduate);
   } catch (e) {
     return `source not readable (${(e as Error).message})`;
   }
-  return checkAdvisorPassage(page, r.quote, r.advisors ?? []);
 }
 
 const next = arg('next');
@@ -183,7 +200,7 @@ if (next) {
     if (!r.found || !advisors.length) {
       rec = { checkedAt: today, outcome: 'not-found', note: r.note };
     } else {
-      const why = await check({ ...r, advisors: proposed });
+      const why = await check({ ...r, advisors: proposed }, entry.name);
       rec = why
         ? { checkedAt: today, outcome: 'held', advisors, source: r.source, note: why }
         : { checkedAt: today, outcome: 'applied', advisors, source: r.source };

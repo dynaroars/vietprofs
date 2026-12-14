@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-14T05:45:19.133Z",
+  "updatedAt": "2026-12-14T06:34:33.381Z",
   "relationships": [
     {
       "id": "rel-coauthor-vp-0015-vp-0018",
@@ -3239,9 +3239,16 @@
         "https://lmi.insa-rouen.fr/users/pdinh",
         "https://www.sciencedirect.com/science/article/pii/S0166218X07001345",
         "https://doi.org/10.1007/s10589-011-9398-y",
-        "https://hal.science/hal-00931206"
+        "https://hal.science/hal-00931206",
+        "https://www.idref.fr/081780559.rdf",
+        "https://www.idref.fr/082865043.rdf",
+        "https://api.crossref.org/works/10.1007/978-3-030-38364-0_4",
+        "https://api.crossref.org/works/10.1016/j.cor.2016.04.005",
+        "https://api.crossref.org/works/10.1007/s10898-018-0698-y",
+        "https://api.crossref.org/works/10.1016/j.cam.2020.113353",
+        "https://api.crossref.org/works/10.1007/s10898-021-01043-w"
       ],
-      "evidence": "Hoai An Le Thi (vp-1444) and Tao Pham Dinh (vp-1205) are identity-resolved through their university profiles and shared DC-programming research. The official LCOMS profile documents their joint work; publisher and repository records verify three qualifying shared scholarly works.",
+      "evidence": "The LCOMS profile documents Hoai An Le Thi and Tao Pham Dinh’s joint DC programming research. The institutional records resolve the two mathematicians. Five additional publisher records name both with Vinh Thanh Ho, bringing the verified total to eight distinct works.",
       "works": [
         {
           "identifier": "doi:10.1016/j.dam.2007.03.024",
@@ -3260,9 +3267,39 @@
           "title": "A Difference of Convex Functions Algorithm for Switched Linear Regression",
           "date": "2014-08-01",
           "url": "https://doi.org/10.1109/TAC.2014.2301575"
+        },
+        {
+          "identifier": "doi:10.1016/j.cam.2020.113353",
+          "title": "DCA-based algorithms for DC fitting",
+          "date": "2021-06",
+          "url": "https://doi.org/10.1016/j.cam.2020.113353"
+        },
+        {
+          "identifier": "doi:10.1007/s10898-021-01043-w",
+          "title": "Alternating DC algorithm for partial DC programming problems",
+          "date": "2021-05-31",
+          "url": "https://doi.org/10.1007/s10898-021-01043-w"
+        },
+        {
+          "identifier": "doi:10.1007/978-3-030-38364-0_4",
+          "title": "DCA with Successive DC Decomposition for Convex Piecewise-Linear Fitting",
+          "date": "2019-12-20",
+          "url": "https://doi.org/10.1007/978-3-030-38364-0_4"
+        },
+        {
+          "identifier": "doi:10.1007/s10898-018-0698-y",
+          "title": "A unified DC programming framework and efficient DCA based approaches for large scale batch reinforcement learning",
+          "date": "2018-08-21",
+          "url": "https://doi.org/10.1007/s10898-018-0698-y"
+        },
+        {
+          "identifier": "doi:10.1016/j.cor.2016.04.005",
+          "title": "DC programming and DCA for solving Brugnano–Casulli piecewise linear systems",
+          "date": "2017-11",
+          "url": "https://doi.org/10.1016/j.cor.2016.04.005"
         }
       ],
-      "verifiedAt": "2026-09-23T06:31:02.487Z",
+      "verifiedAt": "2026-12-14T05:59:52.456Z",
       "direct": false,
       "notes": ""
     },
@@ -3847,9 +3884,11 @@
         "https://doi.org/10.1515/jiip-2020-0028",
         "https://doi.org/10.1016/j.cam.2024.115827",
         "https://doi.org/10.1137/19m1299487",
-        "https://doi.org/10.1088/1361-6420/ac50b8"
+        "https://doi.org/10.1088/1361-6420/ac50b8",
+        "https://api.crossref.org/works/10.1088/1361-6420/ae98ad",
+        "https://arxiv.org/pdf/2603.21185"
       ],
-      "evidence": "Thuy T. Le's official CSULB Mathematics and Statistics profile lists publications coauthored with Loc H. Nguyen; Crossref records (2020 affiliation: Department of Mathematics and Statistics, University of North Carolina at Charlotte for both) confirm five retained articles with 2-3 authors in the same inverse-problems area.",
+      "evidence": "Thuy T. Le’s CSULB profile and the publisher records identify five shared inverse-problems articles with Loc H. Nguyen. A sixth paper on a nonlinear coagulation–fragmentation equation names Le at CSU Long Beach and Nguyen at UNC Charlotte. Its journal DOI and preprint refer to one work.",
       "works": [
         {
           "identifier": "doi:10.1007/s10915-022-01846-3",
@@ -3880,9 +3919,15 @@
           "title": "Carleman contraction mapping for a 1D inverse scattering problem with experimental time-dependent data",
           "date": "2022",
           "url": "https://doi.org/10.1088/1361-6420/ac50b8"
+        },
+        {
+          "identifier": "doi:10.1088/1361-6420/ae98ad",
+          "title": "A globally convergent Carleman–Picard method for an inverse initial-value problem for a nonlinear diffusive coagulation–fragmentation equation",
+          "url": "https://doi.org/10.1088/1361-6420/ae98ad",
+          "date": "2026-08-24"
         }
       ],
-      "verifiedAt": "2026-10-15T14:12:41.000Z",
+      "verifiedAt": "2026-12-14T06:34:33.381Z",
       "direct": false,
       "notes": ""
     },
@@ -10693,6 +10738,483 @@
         }
       ],
       "verifiedAt": "2026-12-14T05:45:19.133Z",
+      "direct": false,
+      "notes": ""
+    },
+    {
+      "id": "rel-doctoral-advisor-vp-1205-vp-1444",
+      "type": "doctoral-advisor",
+      "sourceId": "vp-1205",
+      "targetId": "vp-1444",
+      "sources": [
+        "https://theses.fr/1994ROUES047",
+        "https://theses.fr/1994ROUES047.rdf",
+        "https://www.idref.fr/082865043.rdf",
+        "https://www.idref.fr/081780559.rdf",
+        "https://lcoms.univ-lorraine.fr/en/node/349"
+      ],
+      "evidence": "The Rouen doctoral record names Tao Pham Dinh as director of Hoai An Le Thi’s 1994 dissertation on DC optimization. The two IdRef records link this thesis to the Lorraine professor and the INSA Rouen emeritus mathematician. The LCOMS biography confirms the field, institution and year.",
+      "works": [],
+      "verifiedAt": "2026-12-14T05:59:52.456Z",
+      "direct": false,
+      "notes": ""
+    },
+    {
+      "id": "rel-doctoral-advisor-vp-0524-vp-1533",
+      "type": "doctoral-advisor",
+      "sourceId": "vp-0524",
+      "targetId": "vp-1533",
+      "sources": [
+        "https://theses.fr/2024UCFA0036",
+        "https://theses.fr/2024UCFA0036.rdf",
+        "https://www.idref.fr/280508786",
+        "https://www.idref.fr/150964161.rdf",
+        "https://perso.isima.fr/~vhnguyen/",
+        "https://lcoms.univ-lorraine.fr/membre/nguyen-minh-hieu"
+      ],
+      "evidence": "The 2024 Clermont Auvergne dissertation on bi-objective optimization names Viet Hung Nguyen as its director. The authority records connect Minh Hieu Nguyen to this thesis and its director to LIMOS. The corresponding proportional fairness papers on the professor’s CV confirm the research context.",
+      "works": [],
+      "verifiedAt": "2026-12-14T05:59:52.456Z",
+      "direct": false,
+      "notes": ""
+    },
+    {
+      "id": "rel-doctoral-advisor-vp-1444-vp-3728",
+      "type": "doctoral-advisor",
+      "sourceId": "vp-1444",
+      "targetId": "vp-3728",
+      "sources": [
+        "https://docnum.univ-lorraine.fr/public/DDOC_T_2017_0289_HO.pdf",
+        "https://theses.fr/2017LORR0289.rdf",
+        "https://www.idref.fr/227464621",
+        "https://lcoms.univ-lorraine.fr/en/node/349",
+        "https://www.xlim.fr/en/directory/?axe=MATHIS"
+      ],
+      "evidence": "The University of Lorraine dissertation cover identifies Hoai An Le Thi as director and Ahmed Zidna as co-supervisor of Vinh Thanh Ho’s 2017 computer science doctorate on DC programming. IdRef lists both names and connects the graduate to XLIM at Limoges.",
+      "works": [],
+      "verifiedAt": "2026-12-14T05:59:52.456Z",
+      "direct": false,
+      "notes": ""
+    },
+    {
+      "id": "rel-coauthor-vp-0524-vp-1533",
+      "type": "coauthor",
+      "sourceId": "vp-0524",
+      "targetId": "vp-1533",
+      "sources": [
+        "https://perso.isima.fr/~vhnguyen/",
+        "https://limos.fr/detailpublis/353",
+        "https://www.idref.fr/280508786",
+        "https://theses.fr/2024UCFA0036.rdf",
+        "https://api.crossref.org/works/10.1007/978-3-031-18530-4_13",
+        "https://api.crossref.org/works/10.1016/j.dam.2024.12.026",
+        "https://api.crossref.org/works/10.1002/net.22182",
+        "https://api.crossref.org/works/10.1007/978-3-031-55601-2_20",
+        "https://api.crossref.org/works/10.1007/978-981-97-7801-0_8",
+        "https://api.crossref.org/works/10.1007/978-3-032-08381-4_9",
+        "https://hal.science/hal-03654554v3"
+      ],
+      "evidence": "The LIMOS publication list gives both full names on the combinatorial optimization papers. The professor’s CV, the doctoral record and the recurring teams on Nash fairness and spanning-tree optimization resolve both authors. Six publisher records and one INOC contribution represent distinct works.",
+      "works": [
+        {
+          "identifier": "doi:10.1007/978-3-032-08381-4_9",
+          "title": "On the Star Forest Polytope for 4-Cactus Graphs",
+          "date": "2026",
+          "url": "https://doi.org/10.1007/978-3-032-08381-4_9"
+        },
+        {
+          "identifier": "doi:10.1016/j.dam.2024.12.026",
+          "title": "Generalized Nash Fairness Solutions for Bi-Objective Discrete Optimization: Theory and Algorithms",
+          "date": "2025-04",
+          "url": "https://doi.org/10.1016/j.dam.2024.12.026"
+        },
+        {
+          "identifier": "doi:10.1007/978-3-031-55601-2_20",
+          "title": "Proportional Fairness for Combinatorial Optimization",
+          "date": "2024",
+          "url": "https://doi.org/10.1007/978-3-031-55601-2_20"
+        },
+        {
+          "identifier": "doi:10.1007/978-981-97-7801-0_8",
+          "title": "On the Kalai-Smorodinsky Solutions for Bi-objective Spanning Tree Problem",
+          "date": "2024",
+          "url": "https://doi.org/10.1007/978-981-97-7801-0_8"
+        },
+        {
+          "identifier": "doi:10.1002/net.22182",
+          "title": "Generalized nash fairness solutions for bi‐objective minimization problems",
+          "date": "2023-09-03",
+          "url": "https://doi.org/10.1002/net.22182"
+        },
+        {
+          "identifier": "https://hal.science/hal-03654554v3",
+          "title": "Nash fairness solutions for balanced TSP",
+          "date": "2022-06-07",
+          "url": "https://hal.science/hal-03654554v3"
+        },
+        {
+          "identifier": "doi:10.1007/978-3-031-18530-4_13",
+          "title": "Nash Balanced Assignment Problem",
+          "date": "2022",
+          "url": "https://doi.org/10.1007/978-3-031-18530-4_13"
+        }
+      ],
+      "verifiedAt": "2026-12-14T05:59:52.456Z",
+      "direct": false,
+      "notes": ""
+    },
+    {
+      "id": "rel-coauthor-vp-1205-vp-3728",
+      "type": "coauthor",
+      "sourceId": "vp-1205",
+      "targetId": "vp-3728",
+      "sources": [
+        "https://www.idref.fr/081780559.rdf",
+        "https://www.idref.fr/227464621",
+        "https://docnum.univ-lorraine.fr/public/DDOC_T_2017_0289_HO.pdf",
+        "https://api.crossref.org/works/10.1007/978-3-030-38364-0_4",
+        "https://api.crossref.org/works/10.1016/j.cor.2016.04.005",
+        "https://api.crossref.org/works/10.1007/s10898-018-0698-y",
+        "https://api.crossref.org/works/10.1016/j.cam.2020.113353",
+        "https://api.crossref.org/works/10.1007/s10898-021-01043-w"
+      ],
+      "evidence": "Publisher bylines name Tao Pham Dinh and Vinh Thanh Ho alongside Hoai An Le Thi on five DC programming papers. The authors’ institutional records and Ho’s Lorraine dissertation connect this optimization group to INSA Rouen and XLIM.",
+      "works": [
+        {
+          "identifier": "doi:10.1016/j.cam.2020.113353",
+          "title": "DCA-based algorithms for DC fitting",
+          "date": "2021-06",
+          "url": "https://doi.org/10.1016/j.cam.2020.113353"
+        },
+        {
+          "identifier": "doi:10.1007/s10898-021-01043-w",
+          "title": "Alternating DC algorithm for partial DC programming problems",
+          "date": "2021-05-31",
+          "url": "https://doi.org/10.1007/s10898-021-01043-w"
+        },
+        {
+          "identifier": "doi:10.1007/978-3-030-38364-0_4",
+          "title": "DCA with Successive DC Decomposition for Convex Piecewise-Linear Fitting",
+          "date": "2019-12-20",
+          "url": "https://doi.org/10.1007/978-3-030-38364-0_4"
+        },
+        {
+          "identifier": "doi:10.1007/s10898-018-0698-y",
+          "title": "A unified DC programming framework and efficient DCA based approaches for large scale batch reinforcement learning",
+          "date": "2018-08-21",
+          "url": "https://doi.org/10.1007/s10898-018-0698-y"
+        },
+        {
+          "identifier": "doi:10.1016/j.cor.2016.04.005",
+          "title": "DC programming and DCA for solving Brugnano–Casulli piecewise linear systems",
+          "date": "2017-11",
+          "url": "https://doi.org/10.1016/j.cor.2016.04.005"
+        }
+      ],
+      "verifiedAt": "2026-12-14T05:59:52.456Z",
+      "direct": false,
+      "notes": ""
+    },
+    {
+      "id": "rel-coauthor-vp-1444-vp-3728",
+      "type": "coauthor",
+      "sourceId": "vp-1444",
+      "targetId": "vp-3728",
+      "sources": [
+        "https://lcoms.univ-lorraine.fr/en/node/349",
+        "https://www.idref.fr/227464621",
+        "https://docnum.univ-lorraine.fr/public/DDOC_T_2017_0289_HO.pdf",
+        "https://theses.fr/2017LORR0289.rdf",
+        "https://api.crossref.org/works/10.1007/s00521-021-05709-0",
+        "https://api.crossref.org/works/10.1007/s10472-021-09732-8",
+        "https://api.crossref.org/works/10.1162/neco_a_01266",
+        "https://api.crossref.org/works/10.1007/978-3-030-92666-3_19",
+        "https://api.crossref.org/works/10.1007/978-3-030-53552-0_25",
+        "https://api.crossref.org/works/10.1007/978-3-319-38884-7_4",
+        "https://api.crossref.org/works/10.1007/978-3-030-38364-0_4",
+        "https://api.crossref.org/works/10.1016/j.cor.2016.04.005",
+        "https://api.crossref.org/works/10.1007/978-3-662-49390-8_64",
+        "https://api.crossref.org/works/10.1007/s10898-018-0698-y",
+        "https://api.crossref.org/works/10.1016/j.cam.2020.113353",
+        "https://api.crossref.org/works/10.1007/978-3-319-18167-7_27",
+        "https://api.crossref.org/works/10.1007/978-3-030-21803-4_104",
+        "https://api.crossref.org/works/10.1007/s10898-021-01043-w",
+        "https://hal.univ-lorraine.fr/hal-03214391v1"
+      ],
+      "evidence": "Ho’s dissertation and both university records tie the authors to the Lorraine DC programming group. Fourteen DOI records and a separate IESM paper give both bylines, including one chapter that lists Ho Vinh Thanh and Le Thi Hoai An in family-name-first order.",
+      "works": [
+        {
+          "identifier": "doi:10.1007/978-3-030-92666-3_19",
+          "title": "DCA for Gaussian Kernel Support Vector Machines with Feature Selection",
+          "date": "2021-12-08",
+          "url": "https://doi.org/10.1007/978-3-030-92666-3_19"
+        },
+        {
+          "identifier": "doi:10.1016/j.cam.2020.113353",
+          "title": "DCA-based algorithms for DC fitting",
+          "date": "2021-06",
+          "url": "https://doi.org/10.1016/j.cam.2020.113353"
+        },
+        {
+          "identifier": "doi:10.1007/s10898-021-01043-w",
+          "title": "Alternating DC algorithm for partial DC programming problems",
+          "date": "2021-05-31",
+          "url": "https://doi.org/10.1007/s10898-021-01043-w"
+        },
+        {
+          "identifier": "doi:10.1007/s10472-021-09732-8",
+          "title": "Alternating DCA for reduced-rank multitask linear regression with covariance matrix estimation",
+          "date": "2021-03-20",
+          "url": "https://doi.org/10.1007/s10472-021-09732-8"
+        },
+        {
+          "identifier": "doi:10.1007/s00521-021-05709-0",
+          "title": "DCA for online prediction with expert advice",
+          "date": "2021-02-26",
+          "url": "https://doi.org/10.1007/s00521-021-05709-0"
+        },
+        {
+          "identifier": "doi:10.1162/neco_a_01266",
+          "title": "Online Learning Based on Online DCA and Application to Online Classification",
+          "date": "2020-04",
+          "url": "https://doi.org/10.1162/neco_a_01266"
+        },
+        {
+          "identifier": "doi:10.1007/978-3-030-53552-0_25",
+          "title": "An Alternating DCA-Based Approach for Reduced-Rank Multitask Linear Regression with Covariance Estimation",
+          "date": "2020",
+          "url": "https://doi.org/10.1007/978-3-030-53552-0_25"
+        },
+        {
+          "identifier": "doi:10.1007/978-3-030-38364-0_4",
+          "title": "DCA with Successive DC Decomposition for Convex Piecewise-Linear Fitting",
+          "date": "2019-12-20",
+          "url": "https://doi.org/10.1007/978-3-030-38364-0_4"
+        },
+        {
+          "identifier": "doi:10.1007/978-3-030-21803-4_104",
+          "title": "Industrial Symbioses: Bi-objective Model and Solution Method",
+          "date": "2019-06-15",
+          "url": "https://doi.org/10.1007/978-3-030-21803-4_104"
+        },
+        {
+          "identifier": "doi:10.1007/s10898-018-0698-y",
+          "title": "A unified DC programming framework and efficient DCA based approaches for large scale batch reinforcement learning",
+          "date": "2018-08-21",
+          "url": "https://doi.org/10.1007/s10898-018-0698-y"
+        },
+        {
+          "identifier": "doi:10.1016/j.cor.2016.04.005",
+          "title": "DC programming and DCA for solving Brugnano–Casulli piecewise linear systems",
+          "date": "2017-11",
+          "url": "https://doi.org/10.1016/j.cor.2016.04.005"
+        },
+        {
+          "identifier": "https://hal.univ-lorraine.fr/hal-03214391v1",
+          "title": "A DCA Approach for the Stochastic Shortest Path Problem in Vehicle Routing",
+          "date": "2017",
+          "url": "https://hal.univ-lorraine.fr/hal-03214391v1"
+        },
+        {
+          "identifier": "doi:10.1007/978-3-319-38884-7_4",
+          "title": "Solving an Infinite-Horizon Discounted Markov Decision Process by DC Programming and DCA",
+          "date": "2016",
+          "url": "https://doi.org/10.1007/978-3-319-38884-7_4"
+        },
+        {
+          "identifier": "doi:10.1007/978-3-662-49390-8_64",
+          "title": "Online DC Optimization for Online Binary Linear Classification",
+          "date": "2016",
+          "url": "https://doi.org/10.1007/978-3-662-49390-8_64"
+        },
+        {
+          "identifier": "doi:10.1007/978-3-319-18167-7_27",
+          "title": "Solving the Production and Maintenance Optimization Problem by a Global Approach",
+          "date": "2015",
+          "url": "https://doi.org/10.1007/978-3-319-18167-7_27"
+        }
+      ],
+      "verifiedAt": "2026-12-14T05:59:52.456Z",
+      "direct": false,
+      "notes": ""
+    },
+    {
+      "id": "rel-postdoctoral-mentor-vp-0055-vp-3430",
+      "type": "postdoctoral-mentor",
+      "sourceId": "vp-0055",
+      "targetId": "vp-3430",
+      "sources": [
+        "https://faculty.ung.edu/nvngo/",
+        "https://faculty.ung.edu/nvngo/cv.pdf",
+        "https://sites.math.rutgers.edu/~pht19/vitae.pdf"
+      ],
+      "evidence": "Nham Vo Ngo links his Arizona postdoctoral appointment to Pham Huu Tiep. Ngo’s CV dates it to 2015–16. The Rutgers CV independently lists Nham V. Ngo among Tiep’s postdoctoral advisees and identifies his subsequent University of North Georgia appointment.",
+      "works": [],
+      "verifiedAt": "2026-12-14T06:34:33.381Z",
+      "direct": false,
+      "notes": ""
+    },
+    {
+      "id": "rel-doctoral-advisor-vp-0058-vp-5085",
+      "type": "doctoral-advisor",
+      "sourceId": "vp-0058",
+      "targetId": "vp-5085",
+      "sources": [
+        "https://tunguyenthaison.github.io/",
+        "https://math.artsandsciences.baylor.edu/person/son-tu-phd",
+        "https://people.math.wisc.edu/~hung/student-postdoc.html",
+        "https://people.math.wisc.edu/~hung/cv_hungtran.pdf"
+      ],
+      "evidence": "Son Tu identifies Hung V. Tran as his Wisconsin–Madison PhD advisor. Tran’s student list and CV identify the 2022 graduate by his longer name, the Michigan State position and the current Baylor appointment.",
+      "works": [],
+      "verifiedAt": "2026-12-14T06:34:33.381Z",
+      "direct": false,
+      "notes": ""
+    },
+    {
+      "id": "rel-undergraduate-advisor-vp-0060-vp-5085",
+      "type": "undergraduate-advisor",
+      "sourceId": "vp-0060",
+      "targetId": "vp-5085",
+      "sources": [
+        "https://tnguye13.math.ncsu.edu/Khai-CV.pdf",
+        "https://tnguye13.math.ncsu.edu/Stu-post.html",
+        "https://tunguyenthaison.github.io/cv/CV.pdf",
+        "https://tunguyenthaison.github.io/notes/Thesis_SonTu.pdf"
+      ],
+      "evidence": "Khai T. Nguyen lists Tu Nguyen Thai Son under undergraduate students in 2015. His NC State CV specifies the undergraduate thesis on the minimum time function and the Baylor appointment. Tu’s CV confirms the 2015 mathematics degree and his later dissertation identifies Nguyen as his undergraduate advisor.",
+      "works": [],
+      "verifiedAt": "2026-12-14T06:34:33.381Z",
+      "direct": false,
+      "notes": ""
+    },
+    {
+      "id": "rel-undergraduate-advisor-vp-0085-vp-0101",
+      "type": "undergraduate-advisor",
+      "sourceId": "vp-0085",
+      "targetId": "vp-0101",
+      "sources": [
+        "https://bpb-us-e1.wpmucdn.com/blogs.uoregon.edu/dist/1/20294/files/2023/10/CV_NguyenKayla_2023October.pdf",
+        "https://ccs.ucsb.edu/news/2019/ccs-physics-alumna-delivers-tedxvienna-talk?page=1",
+        "https://www.chem.ucsb.edu/people/thuc-quyen-nguyen"
+      ],
+      "evidence": "Kayla Nguyen’s Oregon CV explicitly identifies Thuc-Quyen Nguyen as supervisor of the UCSB physics honors thesis on organic photovoltaics. UCSB links its physics alumna to the Cornell EMPAD work and documents the chemistry professor’s work on organic electronics at UCSB since 2004.",
+      "works": [],
+      "verifiedAt": "2026-12-14T06:34:33.381Z",
+      "direct": false,
+      "notes": ""
+    },
+    {
+      "id": "rel-masters-advisor-vp-0950-vp-1029",
+      "type": "masters-advisor",
+      "sourceId": "vp-0950",
+      "targetId": "vp-1029",
+      "sources": [
+        "https://sites.google.com/view/lai-hoang/education",
+        "https://researchers.lincoln.ac.nz/cuong.nguyen",
+        "https://drive.google.com/uc?export=download&id=1BMfwFKZnZkY2WnbUgx3CUBoNOD83EiZL"
+      ],
+      "evidence": "Lai Trung Hoang names Cuong Nguyen and Baiding Hu as supervisors of his 2015–17 Master of Commerce and Management at Lincoln University. The education page links directly to the finance professor’s Lincoln profile and lists different supervisors at UWA.",
+      "works": [],
+      "verifiedAt": "2026-12-14T06:34:33.381Z",
+      "direct": false,
+      "notes": ""
+    },
+    {
+      "id": "rel-coauthor-vp-0064-vp-2118",
+      "type": "coauthor",
+      "sourceId": "vp-0064",
+      "targetId": "vp-2118",
+      "sources": [
+        "https://artsci.tamu.edu/mathematics/contact/profiles/minh-binh-tran.html",
+        "https://minhbinhtran.org/publications/",
+        "https://math.charlotte.edu/directory/loc-nguyen/",
+        "https://api.crossref.org/works/10.1088/1361-6420/ae98ad",
+        "https://arxiv.org/pdf/2603.21185",
+        "https://arxiv.org/abs/2606.20875",
+        "https://arxiv.org/pdf/2606.20875"
+      ],
+      "evidence": "Tran’s research list identifies two distinct works on inverse problems with Loc H. Nguyen. The papers connect the same authors to Texas A&M and UNC Charlotte. The Inverse Problems article replaces its preprint in this count. The memory convection–diffusion paper has a separate author list and repository identifier.",
+      "works": [
+        {
+          "identifier": "doi:10.1088/1361-6420/ae98ad",
+          "title": "A globally convergent Carleman–Picard method for an inverse initial-value problem for a nonlinear diffusive coagulation–fragmentation equation",
+          "url": "https://doi.org/10.1088/1361-6420/ae98ad",
+          "date": "2026-08-24"
+        },
+        {
+          "identifier": "arXiv:2606.20875",
+          "title": "Inverse initial data reconstruction for a memory convection-diffusion equation via Legendre spatial reduction and Tikhonov regularization",
+          "url": "https://arxiv.org/abs/2606.20875",
+          "date": "2026-06-18"
+        }
+      ],
+      "verifiedAt": "2026-12-14T06:34:33.381Z",
+      "direct": false,
+      "notes": ""
+    },
+    {
+      "id": "rel-coauthor-vp-0064-vp-5085",
+      "type": "coauthor",
+      "sourceId": "vp-0064",
+      "targetId": "vp-5085",
+      "sources": [
+        "https://artsci.tamu.edu/mathematics/contact/profiles/minh-binh-tran.html",
+        "https://minhbinhtran.org/publications/",
+        "https://tunguyenthaison.github.io/cv/CV.pdf",
+        "https://tunguyenthaison.github.io/research.html",
+        "https://arxiv.org/abs/2606.28029",
+        "https://arxiv.org/pdf/2606.28029",
+        "https://arxiv.org/abs/2603.12167",
+        "https://arxiv.org/pdf/2603.12167"
+      ],
+      "evidence": "The researchers’ publication lists identify two joint preprints on wave control and stochastic optimal control. Both manuscripts give the Texas A&M and Baylor affiliations. Each repository record counts once, using the revised title for the wave paper and the original submission date.",
+      "works": [
+        {
+          "identifier": "arXiv:2606.28029",
+          "title": "Neural-Spectral and Newton-HUM Methods for Reconstructing Controls of Wave Equations",
+          "url": "https://arxiv.org/abs/2606.28029",
+          "date": "2026-06-26"
+        },
+        {
+          "identifier": "arXiv:2603.12167",
+          "title": "Operator Splitting, Policy Iteration, and Machine Learning for Stochastic Optimal Control",
+          "url": "https://arxiv.org/abs/2603.12167",
+          "date": "2026-03-12"
+        }
+      ],
+      "verifiedAt": "2026-12-14T06:34:33.381Z",
+      "direct": false,
+      "notes": ""
+    },
+    {
+      "id": "rel-coauthor-vp-0950-vp-1029",
+      "type": "coauthor",
+      "sourceId": "vp-0950",
+      "targetId": "vp-1029",
+      "sources": [
+        "https://sites.google.com/view/lai-hoang/research/publications",
+        "https://sites.google.com/view/lai-hoang/education",
+        "https://researchers.lincoln.ac.nz/cuong.nguyen",
+        "https://api.crossref.org/works/10.1016/j.ribaf.2019.101166",
+        "https://api.crossref.org/works/10.1111/1759-3441.12185/transform/application/vnd.citationstyles.csl+json"
+      ],
+      "evidence": "Hoang’s publication list links to both DOIs. The 2017 stock market article names Lai Trung Hoang and both Lincoln supervisors. The 2020 paper on internet search intensity lists Cuong Nguyen and Lai Hoang. Hoang’s education record links to the Lincoln finance professor.",
+      "works": [
+        {
+          "identifier": "doi:10.1016/j.ribaf.2019.101166",
+          "title": "Internet search intensity, liquidity and returns in emerging markets",
+          "url": "https://doi.org/10.1016/j.ribaf.2019.101166",
+          "date": "2020-04"
+        },
+        {
+          "identifier": "doi:10.1111/1759-3441.12185",
+          "title": "Ownership Structure and Firm Performance Improvement: Does it Matter in the Vietnamese Stock Market?",
+          "url": "https://doi.org/10.1111/1759-3441.12185",
+          "date": "2017-08-23"
+        }
+      ],
+      "verifiedAt": "2026-12-14T06:34:33.381Z",
       "direct": false,
       "notes": ""
     }
