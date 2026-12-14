@@ -1,14 +1,12 @@
 import { stripDiacritics } from '../../src/utils.ts';
-import { isVietnameseInstitution } from '../../src/alma-mater.ts';
+import {
+  institutionNames,
+  isVietnameseInstitution,
+  TRAINING_FIELDS as schools,
+} from '../../src/alma-mater.ts';
 import type { Roster, RosterEntry } from '../../src/data.ts';
 
-export const schools = [
-  'undergradInstitution',
-  'msInstitution',
-  'phdInstitution',
-  'mdInstitution',
-  'postdocInstitution',
-] as const;
+export { schools };
 export const active = (p: RosterEntry) => p.track !== 'Emeritus' && p.track !== 'Deceased';
 
 // Spot translated university labels for manual review. Preserve the whole campus name
@@ -53,12 +51,13 @@ export function feederAudit(rows: Roster) {
     if (active(p)) employer.active++;
     const seen = new Set<ReturnType<typeof group>>();
     for (const k of schools) {
-      const s = p[k];
-      if (!s || isVietnameseInstitution(s)) continue;
-      const g = group(s);
-      g.mentions++;
-      if (!seen.has(g)) g.people++;
-      seen.add(g);
+      for (const s of institutionNames(p[k])) {
+        if (isVietnameseInstitution(s)) continue;
+        const g = group(s);
+        g.mentions++;
+        if (!seen.has(g)) g.people++;
+        seen.add(g);
+      }
     }
   }
   const all = [...groups.values()];
