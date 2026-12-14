@@ -1,6 +1,9 @@
 // Pairs of roster entries confirmed to be distinct people despite sharing a name/institution/PhD.
 // Shared between scripts/validate-data.ts and scripts/find-roster-matches.ts.
 export const DISTINCT_PEOPLE = new Set<string>([
+  'vp-0606 vp-2074', // Mai Xuan Nhat Chi Nguyen (Manchester Metropolitan, TESOL, Hue graduate) and Mai Nguyen (Griffith, marketing, consumer behaviour), both Griffith PhDs
+  'vp-0677 vp-5124', // Linh Nguyen (Melbourne, banking and finance, 2014) and Thuy-Linh Nguyen (ACU, computer science), separate Monash PhDs
+  'vp-0681 vp-5126', // Hung Nam Ho-Nguyen (optimization) and Nam Ho (accounting), separate dissertations and advisors on the same page of Carnegie Mellon's 2019 hooding program
   'vp-5580 vp-5581', // Jenny Nguyen (Plastic Surgery; MD Texas Tech) and Jenny Nguyen (Hospital Medicine; BS LSU 2015, MD LSUHSC 2019), Baylor College of Medicine: separate BCM people-search pages 27547 and 27695 (#1465)
   'vp-2203 vp-5128', // Khoa B. Nguyen (Dermatology) and Dieu-Thu Khoa Nguyen (HS Associate Clinical Professor of Medicine, Olive View), UCLA: separate profiles.ucla.edu pages, different departments
   'vp-4696 vp-5151', // David Truong Bui (Anesthesiology, surname Bui) and David Truong (DPM, Orthopaedic Surgery), UT Southwestern: different surnames and departments

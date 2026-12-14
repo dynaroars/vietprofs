@@ -5,6 +5,7 @@
 // on hover and on the school's alumni page. Only unambiguous variants are mapped: a bare
 // "Vietnam National University" could be Hanoi or Ho Chi Minh City and stays as recorded.
 
+import type { RosterEntry } from './data.ts';
 import { stripDiacritics } from './utils.ts';
 
 export interface AlmaMaterInfo {
@@ -315,8 +316,46 @@ export function almaMaterInfo(name: string | undefined): AlmaMaterInfo | undefin
   return LOOKUP.get(aliasKey(name)) ?? BY_SHORT.get(name.trim().toLowerCase());
 }
 
+const DEGREE_FIELDS = [
+  'undergradInstitution',
+  'msInstitution',
+  'phdInstitution',
+  'mdInstitution',
+] as const;
+
+export const TRAINING_FIELDS = [...DEGREE_FIELDS, 'postdocInstitution'] as const;
+
+// A semicolon explicitly separates schools. Commas, slashes and "and" also occur
+// within individual names. Keep those intact and preserve the recorded order.
+export function institutionNames(value: string | undefined): string[] {
+  if (!value) return [];
+  const names = value
+    .split(';')
+    .map((s) => canonicalAlmaMater(s))
+    .filter((s) => s.trim());
+  return [...new Set(names)];
+}
+
+function schoolsFor(person: RosterEntry, fields: readonly (typeof TRAINING_FIELDS)[number][]) {
+  return [...new Set(fields.flatMap((key) => institutionNames(person[key])))];
+}
+
+/** Schools that granted a degree. Excludes postdoc hosts from structured alumniOf data. */
+export function degreeInstitutions(person: RosterEntry): string[] {
+  return schoolsFor(person, DEGREE_FIELDS);
+}
+
+export function trainingInstitutions(person: RosterEntry): string[] {
+  return schoolsFor(person, TRAINING_FIELDS);
+}
+
+export function vietnameseAlmaMaters(person: RosterEntry): string[] {
+  return trainingInstitutions(person).filter(isVietnameseInstitution);
+}
+
 /** Extra search terms for a degree institution, so "Trained: HCMUS" finds every spelling. */
 export function almaMaterSearchTerms(name: string | undefined): string[] {
+  if (name?.includes(';')) return institutionNames(name).flatMap(almaMaterSearchTerms);
   const info = almaMaterInfo(name);
   return info ? [info.name, info.short, info.vi].filter((v): v is string => Boolean(v)) : [];
 }

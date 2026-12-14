@@ -24,6 +24,11 @@ function identify(p: Person) {
 type Identity = ReturnType<typeof identify>;
 type RecordLink = { url: string; year: number; institutions: string[]; discipline?: string };
 type AuthorLead = RecordLink & { author: Identity; supervisors: Identity[]; rosterIds: string[] };
+type YearReview = RecordLink & {
+  author: Identity;
+  outsideWindow: { id: string; phdYear: number; phdInstitution?: string }[];
+  nearbyIds: string[];
+};
 type SupervisorLead = Identity & { theses: RecordLink[]; rosterIds: string[] };
 const key = (tokens: string[]) => [...tokens].sort().join(' ');
 
@@ -47,6 +52,7 @@ export async function thesisLeads(
     }
   }
   const authorLeads: AuthorLead[] = [];
+  const yearReview: YearReview[] = [];
   const supervisors = new Map<string, SupervisorLead>();
   let records = 0;
   let skipped = 0;
@@ -63,7 +69,9 @@ export async function thesisLeads(
     if (!d || typeof d.nnt !== 'string' || typeof d.status !== 'string')
       throw new Error(`Expected an ABES thesis at line ${lineNumber}`);
     records++;
-    const year = Number(d.date_soutenance?.slice(0, 4));
+    const date = d.date_soutenance;
+    const year =
+      typeof date === 'string' && /^\d{4}(?:-|$)/.test(date) ? Number(date.slice(0, 4)) : NaN;
     if (
       d.status !== 'soutenue' ||
       !/^\d{4}[A-Z\d]{8}$/.test(d.nnt) ||
@@ -93,15 +101,33 @@ export async function thesisLeads(
           ),
       );
     for (const author of students) {
-      const matches = authors.get(key(nameTokens(author.name))) ?? [];
+      const matches = authors.get(key(nameTokens(author.name)));
+      if (!matches) continue;
       // Keep every plausible match, including namesakes with a populated advisor field.
-      const nearby = matches.filter((p) => !p.phdYear || Math.abs(year - p.phdYear) <= 2);
+      const nearby: Roster = [];
+      // A wrong roster year can hide the correct thesis. Surface distant
+      // namesakes separately without treating them as advisor evidence.
+      const outsideWindow: YearReview['outsideWindow'] = [];
+      for (const p of matches) {
+        const { id, phdYear, phdInstitution } = p;
+        if (phdYear && Math.abs(year - phdYear) > 2)
+          outsideWindow.push({ id, phdYear, phdInstitution });
+        else nearby.push(p);
+      }
+      const nearbyIds = nearby.map((p) => p.id).sort();
+      if (outsideWindow.length)
+        yearReview.push({
+          ...ref,
+          author,
+          nearbyIds,
+          outsideWindow: outsideWindow.sort((a, b) => a.id.localeCompare(b.id)),
+        });
       if (nearby.some((p) => !p.phdYear || !p.phdInstitution || !p.phdAdvisors?.length))
         authorLeads.push({
           ...ref,
           author,
           supervisors: heads,
-          rosterIds: nearby.map((p) => p.id).sort(),
+          rosterIds: nearbyIds,
         });
     }
     if (year < since) continue;
@@ -133,6 +159,7 @@ export async function thesisLeads(
     records,
     skipped,
     authorLeads: authorLeads.sort(recent),
+    yearReview: yearReview.sort(recent),
     supervisorLeads,
   };
 }

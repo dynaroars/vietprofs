@@ -108,3 +108,38 @@ test('count incomplete and non-defended records and reject bad archives without 
   await assert.rejects(thesisLeads([], roster, 2015), /Empty/);
   await assert.rejects(thesisLeads([line()], roster, NaN), /year/);
 });
+test('distant defense dates stay in a review list even with a nearer namesake', async () => {
+  const distant = { ...roster[1], phdYear: 2013, phdInstitution: 'Paris' };
+  const r = await thesisLeads([line()], [roster[2], distant, roster[0]], 2020);
+  assert.deepEqual(
+    r.authorLeads.map((d) => d.rosterIds),
+    [['vp-0001']],
+  );
+  assert.deepEqual(r.yearReview, [
+    {
+      year: 2010,
+      url: 'https://theses.fr/2010ABCD1234',
+      author: { name: 'Thu-An Nguyen', idref: author.idref },
+      institutions: ['Paris', 'Another school'],
+      discipline: undefined,
+      nearbyIds: ['vp-0001'],
+      outsideWindow: [
+        { id: 'vp-0002', phdYear: 2013, phdInstitution: 'Paris' },
+        { id: 'vp-0003', phdYear: 2023, phdInstitution: undefined },
+      ],
+    },
+  ]);
+  const only = await thesisLeads([line()], [distant], 2010);
+  assert.deepEqual(only.authorLeads, []);
+  assert.deepEqual(only.yearReview[0].nearbyIds, []);
+  assert.equal(only.yearReview[0].outsideWindow[0].id, 'vp-0002');
+  const near = await thesisLeads([line()], [roster[1], { ...roster[0], phdYear: 2008 }], 2010);
+  assert.deepEqual(near.yearReview, []);
+  const bad = await thesisLeads(
+    [line({ date_soutenance: 2010 }), line({ date_soutenance: '2e03' })],
+    [distant],
+    2010,
+  );
+  assert.equal(bad.skipped, 2);
+  assert.deepEqual(bad.yearReview, []);
+});
