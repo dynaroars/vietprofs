@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { checkDSpaceRecord } from '../scripts/lib/dspace-advisors.ts';
+import { checkCornellApproval, checkDSpaceRecord } from '../scripts/lib/dspace-advisors.ts';
 
 const id = '109334de-31cf-4cc8-a447-feb9d2c12414';
 const url = `https://utoronto.scholaris.ca/server/api/core/items/${id}`;
@@ -352,4 +352,58 @@ test('only Cornell PhD records can use the official special committee chair', ()
       quote: 'dc.contributor.chair Frank, Jason',
     }),
   );
+});
+
+test('a legacy Cornell approval page must match the signed doctoral title page', () => {
+  const url = `https://ecommons.cornell.edu/server/api/core/bitstreams/${id}/content`;
+  const quote = 'Jones,Ann (Chairperson)';
+  const page =
+    'WORK ON CITIES by Linh Thi Tran This thesis/dissertation document has been electronically approved by the following individuals:\n' +
+    quote +
+    '\nRoss,Lee (Minor Member)\nGreen,Max (Minor Member)\n\f' +
+    'WORK ON CITIES\nA Dissertation Presented to the Faculty of the Graduate School of Cornell University In Partial Fulfillment of the Requirements for the Degree of Doctor of Philosophy by Linh Thi Tran August 2010\f';
+  const input = {
+    url,
+    responseUrl: url,
+    graduate: 'Linh Tran',
+    institution: 'Cornell University',
+    quote,
+    advisors: ['Ann Jones'],
+    page,
+  };
+  assert.equal(checkCornellApproval(input), null);
+  assert.equal(
+    checkCornellApproval({
+      ...input,
+      page: page.replace('WORK ON CITIES', 'Work on Cities').replace('In Partial', 'in Partial'),
+    }),
+    null,
+  );
+  const asset =
+    'https://cf003.cdn.4science.cloud/4s-assetstore-prod--cornell--ecommons/12/18/89/12345?Expires=0';
+  assert.equal(checkCornellApproval({ ...input, responseUrl: asset }), null);
+  for (const change of [
+    { responseUrl: asset.replace('cornell--ecommons', 'university--archive') },
+    { responseUrl: asset.replace('cloud/', 'cloud.example.org/') },
+    { url: asset, responseUrl: asset },
+    { institution: 'University of Toronto' },
+    { url: `${url}?other` },
+    { responseUrl: `${url}?other` },
+    { url: 'https://example.org/', responseUrl: 'https://example.org/' },
+    { graduate: 'Linh Pham' },
+    { advisors: ['Ann Jones', 'Lee Ross'] },
+    { quote: 'Ross,Lee (Minor Member)', advisors: ['Lee Ross'] },
+    { page: page.replace('Doctor of Philosophy', 'Master of Arts') },
+    { page: page.replace('WORK ON CITIES', 'WORK ON TOWNS') },
+    { page: page.replace('Linh Thi Tran', 'Thanh Pham') },
+    { page: page.replace('(Minor Member)', '(Chairperson)') },
+    { page: page.replace('(Chairperson)', '(Minor Member)') + quote },
+    {
+      page: page.replace('Jones,Ann', 'Tran,Linh Thi'),
+      quote: 'Tran,Linh Thi (Chairperson)',
+      advisors: ['Linh Thi Tran'],
+    },
+    { page: page.replace('\f', ' ') },
+  ])
+    assert.ok(checkCornellApproval({ ...input, ...change }));
 });

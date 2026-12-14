@@ -344,3 +344,58 @@ export function checkDSpaceRecord({
   }
   return null;
 }
+
+// Some older eCommons items omit the degree and chair from the catalog.
+// Match both the signed approval page and the immediately following PhD
+// title page. A mention in the body cannot supply the role or the degree.
+export function checkCornellApproval({
+  url,
+  responseUrl,
+  graduate,
+  institution,
+  quote,
+  advisors,
+  page,
+}: Omit<RecordInput, 'json' | 'cover'> & { page: string }): string | null {
+  // eCommons sends some PDFs to a signed file under its own asset store.
+  // Save only the permanent source URL, never the redirect query.
+  const asset =
+    /^https:\/\/cf\d+\.cdn\.4science\.cloud\/4s-assetstore-prod--cornell--ecommons\/(?:\d{2}\/){3}\d+\?/.test(
+      responseUrl,
+    );
+  if (
+    (url !== responseUrl && !asset) ||
+    institution !== institutions.get(cornell) ||
+    !/^https:\/\/ecommons\.cornell\.edu\/server\/api\/core\/bitstreams\/[\da-f]{8}(?:-[\da-f]{4}){3}-[\da-f]{12}\/content$/.test(
+      url,
+    )
+  )
+    return 'expected a Cornell dissertation PDF';
+  const [approval, cover] = page.split('\f', 2).map((s) => s.replace(/\s+/g, ' ').trim());
+  const match =
+    /^(.+) by ([\p{L}\p{M} .’'-]+) This thesis\/dissertation document has been electronically approved by the following individuals: (([\p{L}\p{M} .’'-]+),\s*([\p{L}\p{M} .’'-]+) \(Chairperson\))(?: [\p{L}\p{M} .,’'-]+ \(Minor Member\)){2,}$/u.exec(
+      approval,
+    );
+  if (!match || !cover) return 'missing Cornell special committee approval';
+  const [, title, author, role, family, given] = match;
+  const header =
+    title +
+    ' A Dissertation Presented to the Faculty of the Graduate School of Cornell University In Partial Fulfillment of the Requirements for the Degree of Doctor of Philosophy by ';
+  if (
+    !cover.toLowerCase().startsWith(header.toLowerCase()) ||
+    cover.slice(header.length).replace(/ [A-Za-z]+ \d{4}$/, '') !== author ||
+    nameTokens(author).length < 2 ||
+    !namesMatch(nameTokens(graduate), nameTokens(author))
+  )
+    return 'Cornell doctoral title page or author mismatch';
+  if (
+    advisors.length !== 1 ||
+    !family.trim() ||
+    !given.trim() ||
+    role !== quote.trim().replace(/\s+/g, ' ') ||
+    fold(`${given} ${family}`) !== fold(advisors[0]) ||
+    namesMatch(nameTokens(advisors[0]), nameTokens(author))
+  )
+    return 'Cornell chair does not match approval';
+  return null;
+}
