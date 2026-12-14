@@ -488,6 +488,12 @@ institution and no `phdAdvisors`, CS and STEM first, skipping ids checked recent
    the upload date. If the catalog and signed dissertation differ on who supervised the
    doctorate, check the graduate program's register and faculty CVs. Leave unresolved
    conflicts for review even when a source passes the automated check.
+   Cambridge's [Apollo](https://www.repository.cam.ac.uk/) lists ordered `cam.supervisor`
+   fields at `https://api.repository.cam.ac.uk/server/api/core/items/<uuid>`.
+   Check the qualification and awarding university. A `cam.supervisor.orcid`
+   identifier can repeat one of these names. Do not count it twice. Submission,
+   accession and publication have separate dates. Use an explicit award record
+   or faculty bio for `phdYear`.
    Minnesota puts the degree and advisor list in `dc.description`.
    For those records copy the full `Advisor:` or `Advisors:` clause up to its final period.
    Preserve any `Dr.` in the quote and omit it from the display name.

@@ -254,3 +254,42 @@ test('Minnesota requires a complete doctoral catalog description and the entire 
   assert.ok(verify('Advisor: Linh Tran', ['Linh Tran']));
   assert.ok(verify('Committee: Ann Jones, An Lê'));
 });
+
+test('Cambridge requires the awarding institution, doctoral qualification and complete supervisor list', () => {
+  const source = url.replace('utoronto.scholaris.ca', 'api.repository.cam.ac.uk');
+  const record = {
+    'dc.type': fields('Thesis'),
+    'dc.publisher.institution': fields('University of Cambridge'),
+    'dc.type.qualificationlevel': fields('Doctoral'),
+    'dc.type.qualificationname': fields('Doctor of Philosophy (PhD)'),
+    'dc.type.qualificationtitle': fields('PhD in Engineering'),
+    'dc.contributor.author': metadata['dc.contributor.author'],
+    'cam.supervisor': metadata['dc.contributor.advisor'],
+    'cam.supervisor.orcid': fields('Jones, Ann [0000-0000-0000-0001]'),
+  };
+  const check = (updates: Record<string, unknown> = {}) =>
+    checkDSpaceRecord({
+      ...entry,
+      url: source,
+      responseUrl: source,
+      institution: 'University of Cambridge',
+      quote: 'cam.supervisor Jones, Ann cam.supervisor Lê, An',
+      json: { ...json, metadata: { ...record, ...updates } },
+    });
+  assert.equal(check(), null);
+  assert.equal(check({ 'dc.type.qualificationtitle': fields('Doctor in Law') }), null);
+  for (const changes of [
+    { 'dc.type': fields('Article') },
+    { 'dc.publisher.institution': fields('Cambridge College') },
+    { 'dc.type.qualificationname': fields('Master of Philosophy (MPhil)') },
+    { 'dc.type.qualificationlevel': fields('Masters') },
+    { 'dc.type.qualificationtitle': fields('MPhil in Engineering') },
+    { 'cam.supervisor': fields('Jones, Ann') },
+    { 'cam.supervisor.orcid': fields('Tran, Phu [0000-0000-0000-0001]') },
+    { 'cam.supervisor.orcid': fields('Jones, Ann') },
+    { 'cam.supervisor2': fields('Other person') },
+    { 'dc.contributor.advisor': fields('Other person') },
+  ])
+    assert.ok(check(changes));
+  assert.ok(checkMetadata({ 'cam.supervisor': fields('Extra, Jane') }));
+});
