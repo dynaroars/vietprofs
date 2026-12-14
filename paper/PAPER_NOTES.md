@@ -37,9 +37,10 @@ Generated on 2026-12-14 from `public/data.json` (and `public/relationships.json`
 | personal/lab websites | 1,103 | presence only |
 | local portraits | 3,737 | verified local WebP assets |
 | explicit PhD institutions / years / advisors | 3,664 / 2,502 / 364 | recorded evidence only; year range 1939--2026 |
-| honors-bearing records | 311 | at least one eligible stored honor |
+| honors-bearing records | 311 | 582 eligible stored honors (185 career, 149 major, 113 fellow, 97 distinguished professorship, 38 academy) |
+| diacritic Vietnamese names | 2,767 | 1,584 sourced (`vietnameseName`) + 1,183 inferred (`vietnameseNameInferred`) |
 | protected direct-field records | 158 | entries with `directFields` |
-| verified academic relationships | 370 | stored in `public/relationships.json` |
+| verified academic relationships | 401 | across 332 scholars in `public/relationships.json` (265 coauthor, 106 doctoral-advisor, 8 postdoc-mentor, 7 grant, 7 patent, 6 master's, 2 undergrad) |
 
 Track counts are Tenure-line 2,894, Clinical 1,282, Research 516, Industry Research 359, Teaching 270, Emeritus 79, Government & Defense 47, Policy & Think Tank 31, Deceased 24, and Admin and Staff 10.
 The largest exact institutional groups are Baylor College of Medicine (85), UC Irvine (83), UCLA (80), UT Southwestern Medical Center (61), Stanford University (59), UCSF (59), UC San Diego (54), Monash University (52), Loma Linda University (51), and USC (44).
