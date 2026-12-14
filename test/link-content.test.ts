@@ -27,6 +27,10 @@ test('generic or unrelated pages cannot match by substring or hidden name', () =
 test('unreadable responses are separated from suspected bad links', () => {
   for (const html of [
     '<title>Just a moment...</title>',
+    '<title>CrowdSec Challenge</title><h1>Security Check</h1>',
+    "<h1>Making sure you're not a bot!</h1><p>Loading...</p>",
+    '<title>Making sure you&#39;re not a bot!</title>',
+    '<h2>\nThe request / response that are contrary to the Web firewall security policies have been blocked.\n</h2>',
     '<title>Radware Captcha Page</title><h1>We apologize for the inconvenience</h1>',
     '<body>Request unsuccessful. Incapsula incident ID</body>',
     '<script>Minh Le</script><div id="app"></div>',
@@ -63,6 +67,39 @@ test('maintenance pages and expired domains are separate from missing profiles',
     '<template><h1>Service outage</h1></template><p>An Nguyen</p>',
   ])
     assert.deepEqual(inspectHtml(html, 'An Nguyen'), {});
+});
+
+test('recognizes login redirects without exposing user data or flagging campus sign-in links', () => {
+  const from = 'https://sites.google.com/view/minhle';
+  for (const host of ['accounts.google.com', 'login.microsoftonline.com', 'login.live.com']) {
+    const to = `https://${host}/v3/signin?user=private&continue=${from}`;
+    const message = redirectWarning(from, to, 'profileUrl') ?? '';
+    assert.match(message, /sign-in page/);
+    assert.ok(message.includes(host));
+    assert.doesNotMatch(message, /private|continue|signin/);
+  }
+  assert.equal(
+    redirectWarning(from, 'https://accounts.google.com.example/staff/le', 'profileUrl'),
+    undefined,
+  );
+  assert.deepEqual(
+    inspectHtml('<a href="https://accounts.google.com">Sign in</a><h1>Minh Le</h1>', 'Minh Le'),
+    {},
+  );
+});
+
+test('distinguishes a missing staff profile from a JavaScript portal with a browser fallback', () => {
+  const fallback =
+    '<div style="display:none"><h1>Browser Not Supported</h1><p>Your browser (Internet Explorer or other legacy browser) is not supported by this application.</p></div>';
+  const portal = `<title>Discovery</title><div id="root"></div>${fallback}`;
+  assert.deepEqual(inspectHtml(portal, 'Minh Le'), {
+    unverifiable: 'Empty HTML or JavaScript shell',
+  });
+  assert.deepEqual(inspectHtml(`${portal}<p>Minh Le</p>`, 'Minh Le'), {});
+  const missing = '<p>The staff profile you are trying to view does not exist.</p>';
+  assert.match(inspectHtml(`<p>Minh Le</p>${missing}`, 'Minh Le').warning ?? '', /soft 404/);
+  assert.deepEqual(inspectHtml(`<template>${missing}</template><p>Minh Le</p>`, 'Minh Le'), {});
+  assert.deepEqual(inspectHtml('<h1>Minh Le</h1><p>CrowdSec Challenge</p>', 'Minh Le'), {});
 });
 
 type LinkRow = { id: string; name: string; profileUrl: string; websiteUrl?: string };

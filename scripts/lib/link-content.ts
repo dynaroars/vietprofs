@@ -11,8 +11,15 @@ const missing =
 // Restrict placeholders to headings. Research on outages or a site-wide
 // maintenance notice in a footer should not disqualify a faculty bio.
 function placeholder(html: string): ContentCheck | undefined {
-  for (const match of html.matchAll(/<(title|h1)\b[^>]*>([\s\S]*?)<\/\1\s*>/gi)) {
+  for (const match of html.matchAll(/<(title|h[12])\b[^>]*>([\s\S]*?)<\/\1\s*>/gi)) {
     const heading = stripHtml(match[2]);
+    if (
+      /^(?:crowdsec challenge|making sure you(?:['’]|&#39;|&apos;)re not a bot!?|the request\s*\/\s*response that are contrary to the web firewall security policies have been blocked\.?)$/i.test(
+        heading,
+      )
+    )
+      return { unverifiable: 'Access challenge' };
+    if (match[1].toLowerCase() === 'h2') continue;
     if (
       /^(?:service outage|(?:web)?site (?:is )?(?:temporarily unavailable|under maintenance)|scheduled maintenance)(?:$|\s+[|–—-]\s)/i.test(
         heading,
@@ -80,9 +87,17 @@ export function inspectHtml(html: string, profileName?: string): ContentCheck {
       : Number(digits);
     return code <= 0x10ffff ? String.fromCodePoint(code) : ' ';
   });
-  if (!/[\p{L}\p{N}]/u.test(text)) return { unverifiable: 'Empty HTML or JavaScript shell' };
+  // Discovery portals include a legacy browser fallback even when the
+  // profile itself needs JavaScript. Ignore it only when it is the entire body.
   if (
-    /this page could not be found|the requested URL was not found|profile no longer available|employee not found|faculty member not found|resource you are looking for has been removed/i.test(
+    !/[\p{L}\p{N}]/u.test(text) ||
+    /^[ |]*browser not supported[ |]+your browser \(internet explorer or other legacy browser\) is not supported by this application\.?[ |]*$/i.test(
+      text,
+    )
+  )
+    return { unverifiable: 'Empty HTML or JavaScript shell' };
+  if (
+    /this page could not be found|the requested URL was not found|profile no longer available|the staff profile you are trying to view does not exist|employee not found|faculty member not found|resource you are looking for has been removed/i.test(
       text,
     )
   )
@@ -103,6 +118,14 @@ export function redirectWarning(from: string, to: string, field: string): string
     const path = (u: URL) => u.pathname.replace(/\/+$/, '') || '/';
     const original = path(start);
     const destination = path(end);
+    // A login wall can return HTTP 200 and repeat a profile name or URL.
+    // Report only the host, never an identity hint or continuation token.
+    if (
+      end.hostname === 'accounts.google.com' ||
+      end.hostname === 'login.microsoftonline.com' ||
+      end.hostname === 'login.live.com'
+    )
+      return `Redirected to a sign-in page (${end.hostname}). Check public access manually.`;
     // Session, locale and tracking parameters do not identify a person.
     // A search term can reappear in the results without opening a profile.
     const search = /\/(?:search|search-results)(?:\.(?:html?|php|aspx?))?$/i.test(destination);
