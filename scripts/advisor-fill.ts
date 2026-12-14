@@ -44,6 +44,7 @@ import {
 import { checkFigshareRecord } from './lib/figshare-advisors.ts';
 import { checkVaasaDissertation, readVaasaPage } from './lib/vaasa-advisors.ts';
 import { checkMinnesotaRegister } from './lib/minnesota-register.ts';
+import { checkSupervisorCV } from './lib/supervisor-cv.ts';
 
 const LOG = 'maintenance/advisor-fill.json';
 const RETRY_DAYS = { held: 60, 'not-found': 365, applied: Number.POSITIVE_INFINITY };
@@ -74,6 +75,7 @@ interface LogRecord {
   source?: string;
   titlePage?: string;
   degreeSource?: string;
+  supervisorCV?: boolean;
   note?: string;
 }
 interface Result {
@@ -86,6 +88,7 @@ interface Result {
   degreeSource?: string;
   degreeQuote?: string;
   quote?: string | string[];
+  supervisorCV?: boolean;
   note?: string;
 }
 
@@ -334,6 +337,28 @@ async function check(
   )
     return 'title page requires a Minnesota catalog item';
   try {
+    if (r.supervisorCV !== undefined) {
+      if (
+        r.supervisorCV !== true ||
+        typeof r.quote !== 'string' ||
+        !r.source.startsWith('https://') ||
+        r.titlePage !== undefined ||
+        r.degreeSource !== undefined ||
+        r.degreeQuote !== undefined
+      )
+        return 'expected one supervisor CV and a complete doctoral student row';
+      const { buf, res } = await download(r.source);
+      if (res.url !== r.source || buf.subarray(0, 4).toString() !== '%PDF')
+        return 'expected the original CV PDF';
+      return checkSupervisorCV({
+        page: documentText(buf),
+        graduate: entry.name,
+        institution: entry.phdInstitution,
+        year: entry.phdYear,
+        advisors: r.advisors ?? [],
+        quote: r.quote,
+      });
+    }
     if (isUCItem(r.source)) {
       if (Array.isArray(r.quote)) return 'a UC record requires the complete catalog passage';
       let degreeText: string | undefined;
@@ -451,6 +476,7 @@ if (next) {
             source: r.source,
             titlePage: r.titlePage,
             degreeSource: r.degreeSource,
+            supervisorCV: r.supervisorCV,
           };
       if (!why && !refresh) entry.phdAdvisors = advisors;
     }

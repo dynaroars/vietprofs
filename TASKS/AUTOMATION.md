@@ -441,6 +441,15 @@ institution and no `phdAdvisors`, CS and STEM first, skipping ids checked recent
    and the doctoral role yourself. Other results are logged as held or not found. PDF sources
    need `pdftotext` (install `poppler-utils` if it is missing). Don't edit `phdAdvisors` by hand
    to get around a hold.
+   For a supervisor’s own CV, use `supervisorCV: true` and the direct HTTPS PDF.
+   Verify the author and institution in the byline and the student in an explicit doctoral supervision section.
+   Quote the full dated student entry including any item number and co-advisor line.
+   Stop before the dissertation title and employment details.
+   List the CV author first, then the co-advisor as printed.
+   The checker recognizes numbered PhD lists and graduate school date ranges under a doctoral advising heading.
+   The final year must match an independently recorded `phdYear`.
+   Confirm the graduate using other biographical evidence, especially if the CV omits a middle initial.
+   Committee service, lab membership and examiner lists do not establish supervision.
    Some University of Vaasa dissertations have scanned preliminary pages. For the
    Osuva format with the public examination notice on PDF page 3 and the author and
    supervisor table on page 4, inspect both images. Use the university's direct
