@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-14T18:24:51.781Z",
+  "updatedAt": "2026-12-14T18:28:21.616Z",
   "relationships": [
     {
       "id": "rel-coauthor-vp-0015-vp-0018",
@@ -17288,6 +17288,181 @@
         }
       ],
       "verifiedAt": "2026-12-14T18:24:51.781Z",
+      "direct": false,
+      "notes": ""
+    },
+    {
+      "id": "rel-doctoral-advisor-vp-0559-vp-1752",
+      "type": "doctoral-advisor",
+      "sourceId": "vp-0559",
+      "targetId": "vp-1752",
+      "sources": [
+        "https://cnguyen10.github.io/about.html",
+        "https://www.surrey.ac.uk/people/cuong-nguyen",
+        "https://digital.library.adelaide.edu.au/server/api/core/bitstreams/1fe5aa9f-33dd-4407-b927-d8287622f451/content",
+        "https://sites.google.com/view/thanhtoando"
+      ],
+      "evidence": "Cuong Nguyen names Gustavo Carneiro and Thanh-Toan Do for the Adelaide doctorate. The Surrey faculty page identifies Do at Monash. Nguyen’s Adelaide dissertation calls Dr Toan Do his co-advisor and gives the same three names on the two meta-learning papers.",
+      "works": [],
+      "verifiedAt": "2026-12-14T18:28:21.616Z",
+      "direct": false,
+      "notes": ""
+    },
+    {
+      "id": "rel-coauthor-vp-0559-vp-1752",
+      "type": "coauthor",
+      "sourceId": "vp-0559",
+      "targetId": "vp-1752",
+      "sources": [
+        "https://cnguyen10.github.io/about.html",
+        "https://www.surrey.ac.uk/people/cuong-nguyen",
+        "https://digital.library.adelaide.edu.au/server/api/core/bitstreams/1fe5aa9f-33dd-4407-b927-d8287622f451/content",
+        "https://sites.google.com/view/thanhtoando"
+      ],
+      "evidence": "Surrey lists the publications and the Monash collaborator. Both authors’ lists include the three-author PAC-Bayes and uncertainty papers, which also appear in the Adelaide thesis. Crossref identifies Cuong Nguyen and Thanh-Toan Do in that collaboration.",
+      "works": [
+        {
+          "identifier": "doi:10.1109/wacv45572.2020.9093536",
+          "title": "Uncertainty in Model-Agnostic Meta-Learning using Variational Inference",
+          "date": "2020-03",
+          "url": "https://doi.org/10.1109/wacv45572.2020.9093536"
+        },
+        {
+          "identifier": "doi:10.52202/075280-3534",
+          "title": "Model and Feature Diversity for Bayesian Neural Networks in Mutual Learning",
+          "date": "2023",
+          "url": "https://doi.org/10.52202/075280-3534"
+        },
+        {
+          "identifier": "doi:10.1109/tpami.2022.3147798",
+          "title": "PAC-Bayes Meta-Learning With Implicit Task-Specific Posteriors",
+          "date": "2023-01-01",
+          "url": "https://doi.org/10.1109/tpami.2022.3147798"
+        },
+        {
+          "identifier": "doi:10.1007/978-3-031-73235-5_21",
+          "title": "Instance-Dependent Noisy-Label Learning with Graphical Model Based Noise-Rate Estimation",
+          "date": "2024-09-30",
+          "url": "https://doi.org/10.1007/978-3-031-73235-5_21"
+        },
+        {
+          "identifier": "doi:10.1016/j.imavis.2025.105877",
+          "title": "PASS: Peer-agreement based sample selection for training with instance dependent noisy labels",
+          "date": "2026-02",
+          "url": "https://doi.org/10.1016/j.imavis.2025.105877"
+        },
+        {
+          "identifier": "doi:10.1016/j.patcog.2025.112376",
+          "title": "Learning to complement with multiple humans",
+          "date": "2026-04",
+          "url": "https://doi.org/10.1016/j.patcog.2025.112376"
+        }
+      ],
+      "verifiedAt": "2026-12-14T18:28:21.616Z",
+      "direct": false,
+      "notes": ""
+    },
+    {
+      "id": "rel-doctoral-advisor-vp-0500-vp-4917",
+      "type": "doctoral-advisor",
+      "sourceId": "vp-0500",
+      "targetId": "vp-4917",
+      "sources": [
+        "https://dinhphung.com/index.php?n=Main.Supervision",
+        "https://ndownloader.figshare.com/files/37456810",
+        "https://experts.deakin.edu.au/45494-dang-nguyen",
+        "https://dinhphung.com/"
+      ],
+      "evidence": "Phung’s list of doctoral students records Dang Nguyen’s 2018 Deakin thesis under Wei Luo, Dinh Phung and Svetha Venkatesh. The graduate explicitly identifies Phung as an associate supervisor in the same dissertation.",
+      "works": [],
+      "verifiedAt": "2026-12-14T18:28:21.616Z",
+      "direct": false,
+      "notes": ""
+    },
+    {
+      "id": "rel-coauthor-vp-0500-vp-4917",
+      "type": "coauthor",
+      "sourceId": "vp-0500",
+      "targetId": "vp-4917",
+      "sources": [
+        "https://dinhphung.com/index.php?n=Main.Supervision",
+        "https://ndownloader.figshare.com/files/37456810",
+        "https://experts.deakin.edu.au/45494-dang-nguyen",
+        "https://dinhphung.com/",
+        "https://nphdang.wordpress.com/"
+      ],
+      "evidence": "The six papers appear in the graduate’s dissertation and share the same combination of Dang Nguyen, Wei Luo, Dinh Phung and Svetha Venkatesh. The published record and graduate’s Deakin biography identify the same research group.",
+      "works": [
+        {
+          "identifier": "doi:10.1007/978-3-319-26350-2_38",
+          "title": "Understanding Toxicities and Complications of Cancer Treatment: A Data Mining Approach",
+          "date": "2015",
+          "url": "https://doi.org/10.1007/978-3-319-26350-2_38"
+        },
+        {
+          "identifier": "doi:10.1007/978-3-319-50127-7_39",
+          "title": "Exceptional Contrast Set Mining: Moving Beyond the Deluge of the Obvious",
+          "date": "2016",
+          "url": "https://doi.org/10.1007/978-3-319-50127-7_39"
+        },
+        {
+          "identifier": "doi:10.1007/s10916-018-0951-4",
+          "title": "Effective Identification of Similar Patients Through Sequential Matching over ICD Code Embedding",
+          "date": "2018-04-11",
+          "url": "https://doi.org/10.1007/s10916-018-0951-4"
+        },
+        {
+          "identifier": "doi:10.1137/1.9781611975321.35",
+          "title": "Learning Graph Representation via Frequent Subgraphs",
+          "date": "2018-05-07",
+          "url": "https://doi.org/10.1137/1.9781611975321.35"
+        },
+        {
+          "identifier": "doi:10.1016/j.knosys.2018.07.031",
+          "title": "LTARM: A novel temporal association rule mining method to understand toxicities in a routine cancer treatment",
+          "date": "2018-12",
+          "url": "https://doi.org/10.1016/j.knosys.2018.07.031"
+        },
+        {
+          "identifier": "doi:10.1007/978-3-030-10928-8_34",
+          "title": "Sqn2Vec: Learning Sequence Representation via Sequential Patterns with a Gap Constraint",
+          "date": "2019",
+          "url": "https://doi.org/10.1007/978-3-030-10928-8_34"
+        }
+      ],
+      "verifiedAt": "2026-12-14T18:28:21.616Z",
+      "direct": false,
+      "notes": ""
+    },
+    {
+      "id": "rel-coauthor-vp-0138-vp-0691",
+      "type": "coauthor",
+      "sourceId": "vp-0138",
+      "targetId": "vp-0691",
+      "sources": [
+        "https://www.flinders.edu.au/people/quinn.nguyen",
+        "https://cob.mnsu.edu/about/faculty-and-staff/accounting-and-finance-staff/nguyen-nguyen/",
+        "https://researchnow.flinders.edu.au/en/publications/technology-and-happiness-the-association-between-online-budget-pl/",
+        "https://researchnow.flinders.edu.au/en/publications/a-spoonful-of-finance-teaching-investments-at-the-fidelity-fiduci/",
+        "https://researchnow.flinders.edu.au/en/persons/quinn-nguyen/",
+        "https://api.crossref.org/works/10.1108/rbf-04-2024-0106"
+      ],
+      "evidence": "The Flinders record links the budgeting article’s Quynh Nguyen to Quinn Nguyen’s faculty research profile. The second author’s ORCID identifies the Mankato finance professor. The specialist teaching article lists Quinn Nguyen at Flinders and Nguyen Nguyen at Minnesota State University, Mankato.",
+      "works": [
+        {
+          "identifier": "doi:10.1108/rbf-04-2024-0106",
+          "title": "Technology and happiness: the association between online budget planner and financial satisfaction",
+          "date": "2024-11-19",
+          "url": "https://doi.org/10.1108/rbf-04-2024-0106"
+        },
+        {
+          "identifier": "https://researchnow.flinders.edu.au/en/publications/a-spoonful-of-finance-teaching-investments-at-the-fidelity-fiduci/",
+          "title": "A spoonful of finance: Teaching investments at the Fidelity Fiduciary Bank",
+          "date": "2025-10-02",
+          "url": "https://researchnow.flinders.edu.au/en/publications/a-spoonful-of-finance-teaching-investments-at-the-fidelity-fiduci/"
+        }
+      ],
+      "verifiedAt": "2026-12-14T18:28:21.616Z",
       "direct": false,
       "notes": ""
     }
