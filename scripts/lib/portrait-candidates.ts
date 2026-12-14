@@ -44,7 +44,7 @@ function absoluteUrl(value: string, base: string): string {
 }
 export function cleanUrl(value: string): string {
   return value
-    .replace(/&amp;/g, '&')
+    .replace(/&(?:amp|#0*38|#x0*26);/gi, '&')
     .replace(/&#x27;|&#39;/g, "'")
     .replace(/&quot;/g, '"');
 }
@@ -138,6 +138,40 @@ function imagePath(url: URL) {
   }
 }
 
+// A lab owner's name may be part of every URL on the site. Use the
+// filename, including named originals served through a rendition URL.
+// Some universities expose a person's photo at /<name>/thumbnail.
+function namesImage(name: string, path: string): boolean {
+  const parts = path.split('/').filter(Boolean);
+  const file = parts.at(-1) ?? '';
+  if (hasNameEvidence(name, file)) return true;
+  if (
+    /^(?:thumbnail|photo|headshot|image|portrait|avatar)(?:_[a-z0-9]+)?(?:\.(?:jpe?g|png|webp))?$/i.test(
+      file,
+    )
+  )
+    return hasNameEvidence(name, parts.at(-2) ?? '');
+  return parts.some((part) => /\.(?:jpe?g|webp|png)$/i.test(part) && hasNameEvidence(name, part));
+}
+
+// Use explicit labels only. Alt text can describe a setting or include just
+// an academic title and surname. Campus templates sometimes reuse the name
+// of a different person, so a disagreement calls for review.
+function hasPortraitName(alt: string): boolean {
+  const label = alt.trim().replace(/^(?:portrait|picture|photo|headshot) of\s+/i, '');
+  if (label === alt.trim()) return false;
+  const name = label.replace(/^(?:mr|mrs|ms|dr|prof|professor)\.?\s+/i, '');
+  return /^\p{Lu}[\p{L}.'’-]+\s+\p{Lu}[\p{L}.'’-]+/u.test(name);
+}
+
+function folderPhoto(name: string, path: string, tag: string): boolean {
+  if (!hasNameEvidence(name, path)) return false;
+  if (/\/(?:members|auteurs|connections-images)\//i.test(path)) return true;
+  const width = Number(tag.match(/\swidth=["']?(\d+)(?:px)?(?=["'\s/>])/i)?.[1]);
+  const height = Number(tag.match(/\sheight=["']?(\d+)(?:px)?(?=["'\s/>])/i)?.[1]);
+  return width >= 120 && height >= 120 && width / height >= 0.6 && width / height <= 1.55;
+}
+
 // The same URL often occurs in both an img tag and a second attribute.
 // Constructing a Map from descending scores kept the last, weakest copy.
 export function rankedCandidates(candidates: Candidate[]) {
@@ -154,11 +188,13 @@ export function imageCandidates(html: string, page: Page, person: Person): Candi
   // Directory pages can contain hundreds of images. Tokenize the shared
   // evidence once, and only when at least one candidate qualifies.
   let pageWords: Set<string> | undefined;
-  const add = (raw: string, context: string) => {
+  const conflictingLabels = new Set<string>();
+  const add = (raw: string, context: string, allowUnnamed = true) => {
     const imageUrl = absoluteUrl(cleanUrl(raw), page.url);
     if (!raw.trim() || nonPortraitUrl(imageUrl)) return;
     const parsedUrl = new URL(imageUrl);
     const path = imagePath(parsedUrl);
+    if (/\{\{|<svg\b|\/(?:default|cropped-cover(?:-\d+)?)\.(?:png|jpe?g|webp)$/i.test(path)) return;
     const labels = (
       context.match(/\s(?:class|id|alt|title|aria-label)\s*=\s*(["'])[^"']*\1/gi) ?? []
     ).join(' ');
@@ -171,9 +207,11 @@ export function imageCandidates(html: string, page: Page, person: Person): Candi
         !/photo|image|img|avatar|portrait|pic|media|file/i.test(parsedUrl.pathname))
     )
       return;
-    const urlHasName = hasNameEvidence(person.name, path);
+    const urlHasName = namesImage(person.name, path);
     const altMatch = context.match(/\salt\s*=\s*(["'])([^"']*)\1/i);
     const altHasName = Boolean(altMatch && hasNameEvidence(person.name, altMatch[2]));
+    // Repeated src-only matches must not erase contradictory alt text.
+    if (altMatch && !altHasName && hasPortraitName(altMatch[2])) conflictingLabels.add(imageUrl);
     // Test the path and markup, not the hostname, and match short words whole: "search" used to
     // reject every image on researchmap.jp, research.monash.edu, researchers.mq.edu.au, and so on.
     // Drop event handlers first: Pure portals put a "no-portrait" fallback in every photo's onerror.
@@ -193,16 +231,17 @@ export function imageCandidates(html: string, page: Page, person: Person): Candi
     )
       return;
     const named = urlHasName || altHasName || hasNameEvidence(person.name, labels);
-    // Personal homepages rarely put the name in the photo's filename or tag (hbdat.github.io uses
-    // <img class="profile-picture" src="profile_pic.jpg">). On a page the roster itself links, an
-    // image whose filename or class/id/alt marks it as the profile photo is a lead, never more:
-    // without name evidence, confidence() keeps it MEDIUM, so it waits for visual review (--store).
+    // Personal sites often label only the role of the image. An unambiguous
+    // profile marker or a portrait-sized image in the owner's directory
+    // can supply a review lead on a stored page. Neither can authorize storage.
     const profileMarkup =
+      allowUnnamed &&
       page.stored &&
       !named &&
-      /profile|portrait|headshot|avatar|mugshot|(?<![a-z])(?:me|photo|pic|bio|self)(?![a-z])/i.test(
+      (/profile|portrait|headshot|avatar|mugshot|(?<![a-z])(?:me|photo|pic|bio|self|my picture)(?![a-z])/i.test(
         `${path.split('/').pop()} ${labels}`,
-      );
+      ) ||
+        folderPhoto(person.name, path, context));
     if (!named && !profileMarkup) return;
     pageWords ??= new Set(normalizedWords(html.slice(0, 200_000)));
     const identity = identitySignals(person, named, low, page, pageWords);
@@ -230,9 +269,15 @@ export function imageCandidates(html: string, page: Page, person: Person): Candi
   // the attribute fallbacks, including lazy sources and srcset.
   const markup = html
     .replace(/<(?:iframe|script|embed|object)\b[^>]*>/gi, '')
-    .replace(/<img\b[^>]*>/gi, (tag) =>
-      /\s(?:width|height)\s*=\s*["']?[01](?:px)?(?=["'\s/>])/i.test(tag) ? '' : tag,
-    );
+    .replace(/<img\b[^>]*>/gi, (tag) => {
+      if (/\s(?:width|height)\s*=\s*["']?[01](?:px)?(?=["'\s/>])/i.test(tag)) return '';
+      const alt = tag.match(/\salt\s*=\s*(["'])(.*?)\1/i)?.[2] ?? '';
+      return /\b(?:exterior profile of|meets with|poses with|group (?:photo|portrait)|group of)\b/i.test(
+        alt,
+      )
+        ? ''
+        : tag;
+    });
   for (const match of markup.matchAll(
     /<meta\b[^>]+(?:property|name)=["'](?:og:image|twitter:image)["'][^>]+content=["']([^"']+)["'][^>]*>/gi,
   ))
@@ -247,8 +292,20 @@ export function imageCandidates(html: string, page: Page, person: Person): Candi
     /\b(?:src|data-src|data-lazy-src|data-original|data-image|imageUrl)=["']([^"']+)["']/gi,
   ))
     add(match[1], match[0]);
-  for (const match of markup.matchAll(/\bsrcset=["']([^"']+)["']/gi))
-    for (const value of match[1].split(/,\s*/)) add(value.trim().split(/\s+/)[0], match[0]);
+  // Some staff cards expose the portrait only in srcset. Preserve their
+  // labels. A comma can also occur inside a crop URL or data URI.
+  for (const [tag] of markup.matchAll(/<(?:img|source)\b[^>]*>/gi)) {
+    // Extra sizes of a lone unnamed portrait do not form a gallery.
+    const primary = !/\ssrc=["'](?!data:)[^"']+["']/i.test(tag);
+    const alt = tag.match(/\salt\s*=\s*(["'])(.*?)\1/i)?.[2] ?? '';
+    for (const match of tag.matchAll(/\s(?:data-)?srcset=["']([^"']+)["']/gi))
+      for (const source of match[1].matchAll(/(\S+)(?:\s+[\d.]+[wx]\s*(?:,|$))?/gi))
+        add(
+          source[1].replace(/,+$/, ''),
+          primary || hasPortraitName(alt) ? tag : match[0],
+          primary,
+        );
+  }
   // JSON values are only usable as absolute or root-relative URLs: a bare filename such as Pure's
   // "image" : "u1147545.jpg" isn't relative to the page and resolves to a path that doesn't exist.
   for (const match of markup.matchAll(/"image"\s*:\s*"([^"]+)"/gi))
@@ -258,6 +315,8 @@ export function imageCandidates(html: string, page: Page, person: Person): Candi
   ))
     add(match[1], match[0]);
   const ranked = rankedCandidates(candidates);
+  for (const item of ranked)
+    if (conflictingLabels.has(item.imageUrl)) item.identitySignals.push('conflicting_label');
   // An unnamed profile picture is a review lead only when it stands
   // alone. On a directory or gallery, require person-specific evidence.
   return ranked.length <= 1 ? ranked : ranked.filter((c) => c.identitySignals.includes('name'));
@@ -280,6 +339,7 @@ export function confidence(candidate: Candidate): Confidence {
   return directSource &&
     !candidate.page.archivedAt &&
     !candidate.identitySignals.includes('social_preview') &&
+    !candidate.identitySignals.includes('conflicting_label') &&
     corroborated &&
     candidate.identitySignals.includes('stored_roster_url') &&
     (candidate.urlHasNameEvidence || Boolean(candidate.altHasNameEvidence))
