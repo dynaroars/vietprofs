@@ -943,5 +943,12 @@
     "name": "Trung Hieu Tran",
     "university": "Loughborough University",
     "reason": "Duplicate: same person (matching photos, NUS OR/MS PhD) moved from Aston to Loughborough; vp-1419 is older (issue #1467)"
+  },
+  "vp-1902": {
+    "replacedBy": null,
+    "retiredAt": "2026-12-15",
+    "name": "Minh Nhut Le",
+    "university": "Pukyong National University",
+    "reason": "Wrong person: the stored PKNU profile, education, Scholar account and photo belong to coauthor Kang-Jun Baeg (백강준). The only current role found for Minh Nhut Le is a postdoc in Dartmouth's SENSE Lab (Sungkyunkwan MS/PhD), which is ineligible. From #1526. Re-add under this id if a faculty appointment is documented."
   }
 }

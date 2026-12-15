@@ -7362,21 +7362,6 @@
       "retrievedAt": "2026-10-14T12:53:29.210Z",
       "note": "no identity-verified candidate exposed by inspected pages"
     },
-    "vp-1902": {
-      "name": "Minh Nhut Le",
-      "outcome": "found",
-      "pageUrl": "https://scholar.google.com/citations?user=wdgMpmEAAAAJ",
-      "imageUrl": "https://scholar.googleusercontent.com/citations?view_op=medium_photo&user=wdgMpmEAAAAJ",
-      "sourceType": "scholar_profile",
-      "confidence": "MEDIUM",
-      "identitySignals": [
-        "name",
-        "institution",
-        "stored_roster_url"
-      ],
-      "retrievedAt": "2026-12-13T06:16:24.549Z",
-      "note": "recovered from stored Google Scholar profile photo (per ROSTER_MAINTENANCE.md exception), face-checked and visually verified"
-    },
     "vp-1903": {
       "name": "Quynh-Trang Nguyen",
       "outcome": "not_found",
