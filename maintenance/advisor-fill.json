@@ -613,12 +613,13 @@
       "source": "https://www.math.utoledo.edu/~tle20/Data/Le-CV-Web.pdf"
     },
     "vp-0107": {
-      "checkedAt": "2026-11-28",
+      "checkedAt": "2026-12-14",
       "outcome": "applied",
       "advisors": [
+        "Armin Lechleiter",
         "Houssem Haddar"
       ],
-      "source": "https://theses.fr/api/v1/theses/recherche/?nombre=20&q=Dinh-Liem%20Nguyen"
+      "source": "https://pastel.hal.science/tel-00771746v1/document"
     },
     "vp-0108": {
       "checkedAt": "2026-11-28",
@@ -4453,9 +4454,12 @@
       "source": "https://nlhuong.github.io/"
     },
     "vp-2994": {
-      "checkedAt": "2026-12-04",
-      "outcome": "not-found",
-      "note": "Own site/profile read; no explicit doctoral advisor statement (or page blocked/404); one search run"
+      "checkedAt": "2026-12-14",
+      "outcome": "applied",
+      "advisors": [
+        "Hal Daumé III"
+      ],
+      "source": "https://api.drum.lib.umd.edu/server/api/core/bitstreams/2f2253cc-b05d-421f-a4ef-db6952a26518/content"
     },
     "vp-2995": {
       "checkedAt": "2026-12-14",
@@ -5004,9 +5008,14 @@
       "source": "https://research-repository.griffith.edu.au/server/api/core/items/98801807-afe9-477e-a656-83b48ae0da30"
     },
     "vp-3336": {
-      "checkedAt": "2026-11-28",
-      "outcome": "not-found",
-      "note": "researchmap returned 403; AIST profile not checked for advisor; no dissertation record found"
+      "checkedAt": "2026-12-14",
+      "outcome": "applied",
+      "advisors": [
+        "Michihiro Koibuchi",
+        "Yusheng Ji",
+        "Kensuke Fukuda"
+      ],
+      "source": "https://ir.soken.ac.jp/record/5783/files/A2002%E6%9C%AC%E6%96%87.pdf"
     },
     "vp-3344": {
       "checkedAt": "2026-12-14",
@@ -6342,6 +6351,131 @@
         "Edward Chung"
       ],
       "source": "https://leminhkieu.github.io/papers/Thesis.pdf"
+    },
+    "vp-1242": {
+      "checkedAt": "2026-12-14",
+      "outcome": "applied",
+      "advisors": [
+        "Takashi Ishikawa"
+      ],
+      "source": "https://huy-bui.lab.mcgill.ca/_files/ugd/01b648_8b4ff72e66b443c9b0590a50f5b3d1a2.pdf"
+    },
+    "vp-2078": {
+      "checkedAt": "2026-12-14",
+      "outcome": "applied",
+      "advisors": [
+        "Jeff Borland",
+        "John Creedy",
+        "Lixin Cai"
+      ],
+      "source": "https://cbe.anu.edu.au/researchpapers/econ/wp573.pdf"
+    },
+    "vp-2113": {
+      "checkedAt": "2026-12-14",
+      "outcome": "applied",
+      "advisors": [
+        "L. I. Komarov"
+      ],
+      "source": "https://physics.uconn.edu/wp-content/uploads/sites/2234/2021/08/CV_ThuLe.pdf"
+    },
+    "vp-2153": {
+      "checkedAt": "2026-12-14",
+      "outcome": "applied",
+      "advisors": [
+        "Boris Mordukhovich"
+      ],
+      "source": "https://blogs.uml.edu/cotangents/2015/01/24/new_faculty_dr_hung_phan/"
+    },
+    "vp-2177": {
+      "checkedAt": "2026-12-14",
+      "outcome": "applied",
+      "advisors": [
+        "Terence Tao"
+      ],
+      "source": "https://utdirect.utexas.edu/apps/student/coursedocs/nlogon/download/2397916/"
+    },
+    "vp-2437": {
+      "checkedAt": "2026-12-14",
+      "outcome": "held",
+      "advisors": [
+        "Yves Le Traon"
+      ],
+      "source": "https://citeseerx.ist.psu.edu/document?doi=debb6956751b217fcbf7cafbb40e6ee862b9fbb0&repid=rep1&type=pdf",
+      "note": "source not readable (HTTP 429)"
+    },
+    "vp-2528": {
+      "checkedAt": "2026-12-14",
+      "outcome": "applied",
+      "advisors": [
+        "Andreas Menzel"
+      ],
+      "source": "https://dspace.cuni.cz/handle/20.500.11956/207061?show=full"
+    },
+    "vp-2535": {
+      "checkedAt": "2026-12-14",
+      "outcome": "applied",
+      "advisors": [
+        "Arnold W.M. Smeulders"
+      ],
+      "source": "https://www.few.vu.nl/~tvpham/"
+    },
+    "vp-2637": {
+      "checkedAt": "2026-12-14",
+      "outcome": "applied",
+      "advisors": [
+        "Kate Ho"
+      ],
+      "source": "https://www.andrew.cmu.edu/user/anhnguye/CV_AnhNguyen.pdf"
+    },
+    "vp-2870": {
+      "checkedAt": "2026-12-14",
+      "outcome": "applied",
+      "advisors": [
+        "Michela Gallagher",
+        "Arnold Bakker"
+      ],
+      "source": "https://psychology.gatech.edu/node/9818"
+    },
+    "vp-2936": {
+      "checkedAt": "2026-12-14",
+      "outcome": "applied",
+      "advisors": [
+        "Joel Rodrigue"
+      ],
+      "source": "https://trangthhoang.github.io/2020_job_market/Hoang_CV.pdf"
+    },
+    "vp-3359": {
+      "checkedAt": "2026-12-14",
+      "outcome": "applied",
+      "advisors": [
+        "Craig Westerland",
+        "Paul Norbury"
+      ],
+      "source": "https://www.austms.org.au/wp-content/uploads/Gazette/2015/Mar15/42%281%29%20Web.pdf"
+    },
+    "vp-3839": {
+      "checkedAt": "2026-12-14",
+      "outcome": "applied",
+      "advisors": [
+        "Soontorn Oraintara"
+      ],
+      "source": "https://mavmatrix.uta.edu/electricaleng_dissertations/268/"
+    },
+    "vp-4216": {
+      "checkedAt": "2026-12-14",
+      "outcome": "applied",
+      "advisors": [
+        "Allen Hightower"
+      ],
+      "source": "https://digital.library.unt.edu/ark:/67531/metadc1873549/m2/1/high_res_d/Cathlina%20diss-rev.pdf"
+    },
+    "vp-4807": {
+      "checkedAt": "2026-12-14",
+      "outcome": "applied",
+      "advisors": [
+        "Howard Forman"
+      ],
+      "source": "https://elischolar.library.yale.edu/gsas_dissertations/1048/"
     }
   }
 }
