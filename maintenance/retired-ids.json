@@ -1006,5 +1006,12 @@
     "name": "Laurent Dinh",
     "university": "Apple Machine Learning Research",
     "reason": "Left Apple Machine Learning Research for a non-faculty post: his Google Scholar profile (self-maintained) gives 'University of Alberta' with a verified ualberta.ca email, the Alberta directory (https://apps.ualberta.ca/directory/person/ldinh1, read 2026-12-15) lists 'Research Associate' and 'Guest' in Computing Science, and his last Apple-affiliated paper is arXiv 2603.09014 (March 2026). A Research Associate post is not faculty-equivalent. From #1630. Re-add under this id if a dated source shows a continuing Apple research role or an eligible appointment."
+  },
+  "vp-5471": {
+    "replacedBy": null,
+    "retiredAt": "2026-12-15",
+    "name": "Holt Bui",
+    "university": "IBM Research",
+    "reason": "No longer at IBM Research, and the new role is not shown to be research: his own LinkedIn, the entry's only verification source, now headlines Applied Materials; OpenAlex (ORCID 0000-0002-4262-8619) and Google Patents show only IBM Almaden output (latest paper Oct 2025, latest patent filed Nov 2024) and nothing with an Applied Materials affiliation. From #1530. Re-add under this id if Applied Materials research output or an employer research profile appears."
   }
 }
