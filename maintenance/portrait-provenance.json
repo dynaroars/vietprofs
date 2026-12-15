@@ -1660,17 +1660,34 @@
     },
     "vp-1260": {
       "name": "Trang N. T. Phan",
-      "outcome": "not_found",
-      "identitySignals": [],
-      "retrievedAt": "2026-11-01T17:26:22.461Z",
-      "note": "no identity-verified candidate exposed by inspected pages"
+      "outcome": "found",
+      "pageUrl": "https://icr.univ-amu.fr/membres/phan-t-n-trang",
+      "imageUrl": "https://icr.univ-amu.fr/api/wp-assets/wp-content/uploads/2022/05/Trang-Phan.jpg",
+      "sourceType": "official_faculty",
+      "confidence": "HIGH",
+      "identitySignals": [
+        "name",
+        "institution",
+        "department",
+        "stored_roster_url"
+      ],
+      "retrievedAt": "2026-12-15T05:34:12.719Z"
     },
     "vp-1269": {
       "name": "Kien Phan Huy",
-      "outcome": "not_found",
-      "identitySignals": [],
-      "retrievedAt": "2026-10-14T12:07:25.284Z",
-      "note": "no identity-verified candidate exposed by inspected pages"
+      "outcome": "found",
+      "pageUrl": "https://www.femto-st.fr/fr/user/547",
+      "imageUrl": "https://www.femto-st.fr/sites/default/files/styles/user_annuaire/public/pictures/picture-547-1555319142_0.jpg?itok=fRkF1CIY",
+      "sourceType": "official_faculty",
+      "confidence": "HIGH",
+      "identitySignals": [
+        "name",
+        "institution",
+        "department",
+        "rank",
+        "stored_roster_url"
+      ],
+      "retrievedAt": "2026-12-15T05:34:34.915Z"
     },
     "vp-1271": {
       "name": "Khanh Pham",
@@ -3940,9 +3957,19 @@
     "vp-1261": {
       "name": "Dinh Quang Truong",
       "outcome": "not_found",
-      "identitySignals": [],
-      "retrievedAt": "2026-10-14T12:06:54.830Z",
-      "note": "no identity-verified candidate exposed by inspected pages"
+      "pageUrl": "https://warwick.ac.uk/fac/sci/wmg/about/our-people/profile/?id=1473978",
+      "imageUrl": "https://warwick.ac.uk/u1473978-truong-dinh/thumbnail",
+      "sourceType": "official_faculty",
+      "confidence": "HIGH",
+      "identitySignals": [
+        "name",
+        "institution",
+        "department",
+        "rank",
+        "stored_roster_url"
+      ],
+      "retrievedAt": "2026-12-15T05:34:22.328Z",
+      "note": "candidate image could not be downloaded"
     },
     "vp-1684": {
       "name": "Trung Vu",
@@ -54385,6 +54412,66 @@
       "imageUrl": "https://www.trungle.org/team/alumni/tuan_anh_bui.jpg",
       "sourceType": "lab_site",
       "confidence": "HIGH"
+    },
+    "vp-1263": {
+      "name": "Tien Tuan Dao",
+      "outcome": "found",
+      "pageUrl": "https://pro.univ-lille.fr/tien-tuan-dao/",
+      "imageUrl": "https://pro.univ-lille.fr/fileadmin/_processed_/d/4/csm_tien-tuan_dao_22e2d2570b.png",
+      "sourceType": "official_faculty",
+      "confidence": "HIGH",
+      "identitySignals": [
+        "name",
+        "institution",
+        "department",
+        "stored_roster_url"
+      ],
+      "retrievedAt": "2026-12-15T05:34:31.953Z"
+    },
+    "vp-1273": {
+      "name": "Nam H. Dang",
+      "outcome": "not_found",
+      "identitySignals": [],
+      "retrievedAt": "2026-12-15T05:34:37.146Z",
+      "note": "no identity-verified candidate exposed by inspected pages"
+    },
+    "vp-1277": {
+      "name": "Jean-Paul Duong Van Huyen",
+      "outcome": "not_found",
+      "identitySignals": [],
+      "retrievedAt": "2026-12-15T05:34:56.591Z",
+      "note": "no identity-verified candidate exposed by inspected pages"
+    },
+    "vp-1281": {
+      "name": "Viet-Thi Tran",
+      "outcome": "found",
+      "pageUrl": "https://cress-umr1153.fr/en/teams/methods-en/member-viet-thi-tran-263",
+      "imageUrl": "https://cress-umr1153.fr/wp-content/uploads/2023/07/VietThiTran.png",
+      "sourceType": "official_faculty",
+      "confidence": "HIGH",
+      "identitySignals": [
+        "name",
+        "institution",
+        "department",
+        "rank",
+        "stored_roster_url"
+      ],
+      "retrievedAt": "2026-12-15T05:35:26.199Z"
+    },
+    "vp-1285": {
+      "name": "Long P. Le",
+      "outcome": "found",
+      "pageUrl": "https://www.massgeneralbrigham.org/en/doctors/l/long-le-2999896",
+      "imageUrl": "https://www.massgeneralbrigham.org/en/doctors/l/media_1e91de26956a6e979a845b56179851d02a4521897.jpg?width=750&format=jpg&optimize=medium",
+      "sourceType": "official_faculty",
+      "confidence": "HIGH",
+      "identitySignals": [
+        "name",
+        "institution",
+        "department",
+        "stored_roster_url"
+      ],
+      "retrievedAt": "2026-12-15T05:35:50.679Z"
     }
   }
 }
