@@ -11,7 +11,6 @@
       "name",
       "profileUrl",
       "university",
-      "city",
       "department",
       "track",
       "researchAreas"
@@ -53,7 +52,7 @@
       },
       "city": {
         "$ref": "#/$defs/nonEmptyString",
-        "description": "City of primary campus / appointment"
+        "description": "City of primary campus / appointment; optional, omitted when no source states it"
       },
       "state": {
         "type": "string",

@@ -622,12 +622,13 @@ Each entry should use the following conventions:
   preferred, but an official team, group, or member-list page on the current employer's site is
   acceptable `profileUrl` evidence when it names the person with their current title and is
   itself current (no "alumni", "former members", or stale date). A list without a title, an
-  alumni page, or a page at a former employer is not. `city` must come from a page, CV, or paper
-  affiliation that states it, or, for a single-site employer (one research campus, such as
-  SCCH in Hagenberg or the Moredun Institute in Penicuik), from the employer's own address. For a
-  multi-site organization (Amazon, Meta, Salesforce, Google DeepMind, CSIRO, a national
-  institute with several campuses) never use the headquarters or an OpenAlex institution city:
-  hold the person until a source names their site.
+  alumni page, or a page at a former employer is not. `city` is optional and never blocks an
+  entry. Fill it only from a page, CV, or paper affiliation that states it, or, for a single-site
+  employer (one research campus, such as SCCH in Hagenberg or the Moredun Institute in Penicuik),
+  from the employer's own address. For a multi-site organization (Amazon, Meta, Salesforce,
+  Google DeepMind, CSIRO, a national institute with several campuses) never use the headquarters
+  or an OpenAlex institution city: leave `city` out (keep `state`/`country` if sourced) until a
+  source names their site.
 - `lastUpdatedAt` is not stored in `public/data.json`. It lives in `public/updates.json`, keyed by
   id, and the site merges it in when it loads the roster. Never edit that file by hand: `npm test`
   (via `npm run stamp-updates`) stamps every entry whose content changed since the last commit, and
