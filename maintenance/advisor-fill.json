@@ -2741,14 +2741,13 @@
       "source": "https://api.figshare.com/v2/articles/25059752"
     },
     "vp-1109": {
-      "checkedAt": "2026-11-28",
-      "outcome": "held",
+      "checkedAt": "2026-12-14",
+      "outcome": "applied",
       "advisors": [
-        "Qing Zhang",
-        "Jingzhi Tie"
+        "Jingzhi Tie",
+        "Qing Zhang"
       ],
-      "source": "https://mathgenealogy.org/id.php?id=215857",
-      "note": ""
+      "source": "https://math.uga.edu/directory/people/phong-luu"
     },
     "vp-1126": {
       "checkedAt": "2026-12-14",
@@ -2901,9 +2900,14 @@
       "source": "https://theses.fr/api/v1/theses/recherche/?nombre=10&q=Nguyen-Tri%20Phuong"
     },
     "vp-1226": {
-      "checkedAt": "2026-11-28",
-      "outcome": "not-found",
-      "note": "Checked personal website, official profile, and available dissertation/genealogy sources; no page explicitly naming the PhD advisor was fetched"
+      "checkedAt": "2026-12-14",
+      "outcome": "applied",
+      "advisors": [
+        "Igor Aharonovich",
+        "Milos Toth",
+        "Charlene Lobo"
+      ],
+      "source": "https://opus.lib.uts.edu.au/bitstream/10453/125170/6/01front.pdf"
     },
     "vp-1230": {
       "checkedAt": "2026-12-14",
@@ -2914,9 +2918,13 @@
       "source": "https://infoscience.epfl.ch/entities/publication/1f45890c-6346-4eef-baa2-5de435698174"
     },
     "vp-1231": {
-      "checkedAt": "2026-11-28",
-      "outcome": "not-found",
-      "note": "theses.fr lists a Thanh-Tuan Bui thesis (Toulouse 3, 2010, directors Kathleen Moineau-Chane Ching, Bénédicte Garreau-de-Bonneval) but roster says Cergy-Pontoise 2008; institution/year mismatch and CY pages do not confirm, so not accepted"
+      "checkedAt": "2026-12-14",
+      "outcome": "applied",
+      "advisors": [
+        "Kathleen Moineau-Chane Ching",
+        "Bénédicte Garreau-de-Bonneval"
+      ],
+      "source": "https://theses.fr/2010TOU30162.rdf"
     },
     "vp-1233": {
       "checkedAt": "2026-11-28",
@@ -2941,9 +2949,12 @@
       "note": "Checked personal website, official profile, and available dissertation/genealogy sources; no page explicitly naming the PhD advisor was fetched"
     },
     "vp-1237": {
-      "checkedAt": "2026-11-28",
-      "outcome": "not-found",
-      "note": "Checked site and Montefiore page; thesis not located."
+      "checkedAt": "2026-12-14",
+      "outcome": "applied",
+      "advisors": [
+        "Louis Wehenkel"
+      ],
+      "source": "https://www.frs-fnrs.be/sites/default/files/docs/Prix/FRS-FNRS_Liste-des-laureats-Prix_IBM_Belgium_dinformatique.pdf"
     },
     "vp-1240": {
       "checkedAt": "2026-11-28",
@@ -2964,9 +2975,12 @@
       "source": "https://www2.mrc-lmb.cam.ac.uk/groups/nguyen/wp-content/uploads/sites/26/nguyen_CVFeb20_website.pdf"
     },
     "vp-1251": {
-      "checkedAt": "2026-11-28",
-      "outcome": "not-found",
-      "note": "Checked personal website, official profile, and available dissertation/genealogy sources; no page explicitly naming the PhD advisor was fetched"
+      "checkedAt": "2026-12-14",
+      "outcome": "applied",
+      "advisors": [
+        "Ken Rose"
+      ],
+      "source": "https://bui-lab.com/personnel-2/"
     },
     "vp-1253": {
       "checkedAt": "2026-11-28",
@@ -3040,9 +3054,12 @@
       "note": ""
     },
     "vp-1321": {
-      "checkedAt": "2026-11-28",
-      "outcome": "not-found",
-      "note": "Checked site and ISMLL page (thesis listed, no advisor named)."
+      "checkedAt": "2026-12-14",
+      "outcome": "applied",
+      "advisors": [
+        "Lars Schmidt-Thieme"
+      ],
+      "source": "https://sites.google.com/ismll.de/duongtrungnghia/about-me"
     },
     "vp-1335": {
       "checkedAt": "2026-12-14",
@@ -6289,6 +6306,42 @@
         "David M. Cutler"
       ],
       "source": "https://dash.harvard.edu/server/api/core/bitstreams/fb822a77-396c-470d-b535-92b4fd5a34f2/content"
+    },
+    "vp-1164": {
+      "checkedAt": "2026-12-14",
+      "outcome": "applied",
+      "advisors": [
+        "Olivier Coibion",
+        "Nitya Pandalai-Nayar",
+        "Christoph Boehm"
+      ],
+      "source": "https://cla.utexas.edu/economics/ph-d-program/ph-d-career-outcomes/previous-outcomes.html"
+    },
+    "vp-1200": {
+      "checkedAt": "2026-12-14",
+      "outcome": "applied",
+      "advisors": [
+        "Mark Peletier",
+        "Johannes Zimmer"
+      ],
+      "source": "https://pure.tue.nl/ws/files/36470725/20160925_Duong.pdf"
+    },
+    "vp-1417": {
+      "checkedAt": "2026-12-14",
+      "outcome": "applied",
+      "advisors": [
+        "Cecile Ané"
+      ],
+      "source": "https://icgenomics.ca/wp-content/uploads/Ho-CV.pdf"
+    },
+    "vp-1457": {
+      "checkedAt": "2026-12-14",
+      "outcome": "applied",
+      "advisors": [
+        "Ashish Bhaskar",
+        "Edward Chung"
+      ],
+      "source": "https://leminhkieu.github.io/papers/Thesis.pdf"
     }
   }
 }
