@@ -54147,6 +54147,20 @@
       "imageUrl": "https://www.terre.defense.gouv.fr/sites/default/files/styles/authority_image/public/crec/Hanh%20Nhi%20TRAN.jpg?itok=BZ8o4-DN",
       "sourceType": "official_faculty",
       "confidence": "HIGH"
+    },
+    "vp-5682": {
+      "name": "Ha Hoang Nguyen",
+      "outcome": "found",
+      "identitySignals": [
+        "name",
+        "institution"
+      ],
+      "retrievedAt": "2026-12-15T00:48:59.095Z",
+      "note": "Candidate stored after visual review",
+      "pageUrl": "https://engineering.usask.ca/people/ece/nguyen%2Cha.php",
+      "imageUrl": "https://engineering.usask.ca/images/people/ha-nguyen-jan-16-small.jpg",
+      "sourceType": "official_faculty",
+      "confidence": "HIGH"
     }
   }
 }
