@@ -1013,5 +1013,12 @@
     "name": "Holt Bui",
     "university": "IBM Research",
     "reason": "No longer at IBM Research, and the new role is not shown to be research: his own LinkedIn, the entry's only verification source, now headlines Applied Materials; OpenAlex (ORCID 0000-0002-4262-8619) and Google Patents show only IBM Almaden output (latest paper Oct 2025, latest patent filed Nov 2024) and nothing with an Applied Materials affiliation. From #1530. Re-add under this id if Applied Materials research output or an employer research profile appears."
+  },
+  "vp-1943": {
+    "replacedBy": null,
+    "retiredAt": "2026-12-15",
+    "name": "Canh Hao Nguyen",
+    "university": "Kyoto University",
+    "reason": "Kyoto University appointment ended with no new post found: his own ORCID (0000-0002-0274-5693) gives 'Kyoto University, Bioinformatics Center, Senior Lecturer, 2019-11-01 to 2026-06' with no later employment; the lab page lists him under Alumni (Senior Lecturer 2019-26); his Kyoto KDB profile now returns 404. KAKEN, researchmap, OpenAlex and web searches show no new appointment. From #1600. Re-add under this id (and restore the two vp-0533 relationships) if an eligible appointment outside Vietnam appears."
   }
 }
