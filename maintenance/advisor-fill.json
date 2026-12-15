@@ -1421,9 +1421,14 @@
       "note": "Checked personal website, official profile page, and web searches for dissertation/repository metadata; no page explicitly naming the PhD advisor found (unfetchable repositories or none). Unverified search leads not recorded."
     },
     "vp-0502": {
-      "checkedAt": "2026-11-28",
-      "outcome": "not-found",
-      "note": "Checked personal website, official profile page, and web searches for dissertation/repository metadata; no page explicitly naming the PhD advisor found (unfetchable repositories or none). Unverified search leads not recorded."
+      "checkedAt": "2026-12-14",
+      "outcome": "applied",
+      "advisors": [
+        "John Eisman",
+        "Philip Sambrook",
+        "Richard Heller"
+      ],
+      "source": "https://research.unsw.edu.au/people/professor-tuan-v-nguyen"
     },
     "vp-0503": {
       "checkedAt": "2026-11-28",
@@ -1454,6 +1459,15 @@
         "Matthew Liebman"
       ],
       "source": "https://www.susag.iastate.edu/people/huong-nguyen"
+    },
+    "vp-0511": {
+      "checkedAt": "2026-12-14",
+      "outcome": "held",
+      "advisors": [
+        "John Klassen"
+      ],
+      "source": "https://www.ualberta.ca/en/science/news/2020/august/online-learning-graduate-studies.html",
+      "note": "source not readable (HTTP 403)"
     },
     "vp-0515": {
       "checkedAt": "2026-11-28",
@@ -1504,9 +1518,12 @@
       "note": "Own site/profile read; no explicit doctoral advisor statement (or page blocked/404); one search run"
     },
     "vp-0527": {
-      "checkedAt": "2026-11-28",
-      "outcome": "not-found",
-      "note": "Checked personal website, official profile page, and web searches for dissertation/repository metadata; no page explicitly naming the PhD advisor found (unfetchable repositories or none). Unverified search leads not recorded."
+      "checkedAt": "2026-12-14",
+      "outcome": "applied",
+      "advisors": [
+        "Robert Knowles"
+      ],
+      "source": "https://acee.princeton.edu/acee-news/chemistry-graduate-student-suong-nguyen-named-maeder-fellow-to-create-more-sustainable-chemicals-using-plants-and-light/"
     },
     "vp-0528": {
       "checkedAt": "2026-12-14",
@@ -1698,9 +1715,13 @@
       "note": "Checked personal site and official profile (and CV/bio pages where linked); no explicit PhD advisor statement."
     },
     "vp-0576": {
-      "checkedAt": "2026-11-28",
-      "outcome": "not-found",
-      "note": "Checked personal site and official profile (and CV/bio pages where linked); no explicit PhD advisor statement."
+      "checkedAt": "2026-12-14",
+      "outcome": "applied",
+      "advisors": [
+        "Mark Ryan",
+        "Georgios Theodoropoulos"
+      ],
+      "source": "https://etheses.bham.ac.uk/id/eprint/1015/"
     },
     "vp-0581": {
       "checkedAt": "2026-12-14",
@@ -1905,9 +1926,12 @@
       "source": "https://mcgill.scholaris.ca/handle/20.500.14905/88482?locale=fr"
     },
     "vp-0659": {
-      "checkedAt": "2026-11-28",
-      "outcome": "not-found",
-      "note": "Checked personal website, official profile page, and web searches for dissertation/repository metadata; no page explicitly naming the PhD advisor found (unfetchable repositories or none). Unverified search leads not recorded."
+      "checkedAt": "2026-12-14",
+      "outcome": "applied",
+      "advisors": [
+        "Patrik Schmuki"
+      ],
+      "source": "https://nhattruongnguyen.wordpress.com/about/"
     },
     "vp-0667": {
       "checkedAt": "2026-11-28",
@@ -2409,9 +2433,12 @@
       "source": "https://theses.fr/2005GRE21014.rdf"
     },
     "vp-0961": {
-      "checkedAt": "2026-11-28",
-      "outcome": "not-found",
-      "note": "Checked personal website, official profile, and available dissertation/genealogy sources; no page explicitly naming the PhD advisor was fetched"
+      "checkedAt": "2026-12-14",
+      "outcome": "applied",
+      "advisors": [
+        "Young Hee Lee"
+      ],
+      "source": "https://arxiv.org/pdf/1507.06272"
     },
     "vp-0964": {
       "checkedAt": "2026-12-14",
