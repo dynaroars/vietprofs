@@ -1130,6 +1130,10 @@
     "portraitSource": "https://tvn.roars.dev/files/dhl.jpg",
     "directFields": [
       "name"
+    ],
+    "phdAdvisors": [
+      "Stephanie Forrest",
+      "Deepak Kapur"
     ]
   },
   {
@@ -1412,7 +1416,7 @@
     "country": "United States",
     "undergradInstitution": "Pohang University of Science and Technology",
     "undergradYear": 1999,
-    "msInstitution": "Arizona State University",
+    "msInstitution": "Arizona State University; University of California, Berkeley",
     "honors": [
       {
         "name": "NSF CAREER Award",
@@ -1445,7 +1449,11 @@
     ],
     "portrait": "portraits/040-xuanlong-nguyen-university-of-michigan.webp",
     "portraitSource": "https://dept.stat.lsa.umich.edu/~xuanlong/long_nguyen_2023_sm.jpg",
-    "websiteUrl": "https://dept.stat.lsa.umich.edu/~xuanlong/"
+    "websiteUrl": "https://dept.stat.lsa.umich.edu/~xuanlong/",
+    "phdAdvisors": [
+      "Michael Jordan",
+      "Martin Wainwright"
+    ]
   },
   {
     "id": "vp-0041",
@@ -1551,10 +1559,13 @@
     "country": "United States",
     "portrait": "portraits/043-phu-phung-university-of-dayton.webp",
     "portraitSource": "https://udayton.edu/directory/engineering/computerscience/images/phung-phu.jpg",
-    "msInstitution": "University of Ulsan, South Korea",
+    "msInstitution": "University of Ulsan",
     "undergradInstitution": "Ho Chi Minh City University of Technology",
     "undergradYear": 2001,
-    "websiteUrl": "https://udayton.edu/artssciences/academics/computerscience/research/insclab.php"
+    "websiteUrl": "https://isseclab-udayton.github.io/",
+    "phdAdvisors": [
+      "Dave Sands"
+    ]
   },
   {
     "id": "vp-0044",
@@ -1676,9 +1687,9 @@
   },
   {
     "id": "vp-0047",
-    "name": "Son Tran",
+    "name": "Son Cao Tran",
     "vietnameseName": "Trần Cao Sơn",
-    "profileUrl": "https://cs.nmsu.edu/people/faculty.html",
+    "profileUrl": "https://datascience.nmsu.edu/facultydirectory/affiliated-faculty/soncaotran.html",
     "scholarUrl": "https://scholar.google.com/citations?user=7jKj_NcAAAAJ",
     "linkedinUrl": "https://www.linkedin.com/in/son-tran-25b9244/",
     "university": "New Mexico State University",
@@ -1721,9 +1732,10 @@
     "portrait": "portraits/047-son-tran-new-mexico-state-university.webp",
     "portraitSource": "https://computerscience.nmsu.edu/facultydirectory/_images/Son-2019-sq-250x250.png",
     "websiteUrl": "https://www.cs.nmsu.edu/~tson/",
-    "undergradInstitution": "Technical University of Dresden",
-    "undergradYear": 1986,
-    "msInstitution": "University of Texas at El Paso"
+    "msInstitution": "Technical University of Dresden; Asian Institute of Technology",
+    "phdAdvisors": [
+      "Chitta Baral"
+    ]
   },
   {
     "id": "vp-0048",
@@ -5284,7 +5296,6 @@
     "rank": "Professor",
     "phdYear": 2012,
     "phdInstitution": "University of Connecticut",
-    "msInstitution": "University of Connecticut",
     "undergradInstitution": "National Economic University",
     "undergradYear": 1996,
     "country": "United States",
@@ -5319,7 +5330,10 @@
     "undergradYear": 2011,
     "portrait": "portraits/137-du-nguyen-bowling-green-state-university.webp",
     "portraitSource": "https://www.bgsu.edu/content/dam/BGSU/business/images-c/fin/nyugen.jpg",
-    "msInstitution": "University of Exeter"
+    "msInstitution": "University of Exeter; University of Missouri",
+    "phdAdvisors": [
+      "Michael O’Doherty"
+    ]
   },
   {
     "id": "vp-0137",
@@ -5618,7 +5632,7 @@
     "id": "vp-0147",
     "name": "Anh Le",
     "vietnameseName": "Lê Anh",
-    "profileUrl": "https://directory.smeal.psu.edu/aul26",
+    "profileUrl": "https://smeal.psu.edu/directory/person/aul26",
     "scholarUrl": "https://scholar.google.com/citations?user=fdl96dsAAAAJ",
     "websiteUrl": "https://sites.google.com/site/anhlefinance/",
     "linkedinUrl": "https://www.linkedin.com/in/anh-le-3303669/",
@@ -5635,10 +5649,14 @@
     "phdYear": 2008,
     "phdInstitution": "New York University",
     "country": "United States",
-    "undergradInstitution": "Monash University",
+    "undergradInstitution": "Monash University; University of Queensland",
     "undergradYear": 2000,
     "portrait": "portraits/148-anh-le-pennsylvania-state-university.webp",
-    "portraitSource": "https://media.smeal.psu.edu/content_php/directory/photos/aul26-web.jpg"
+    "portraitSource": "https://media.smeal.psu.edu/content_php/directory/photos/aul26-web.jpg",
+    "phdAdvisors": [
+      "Ken Singleton",
+      "Raghu Sundaram"
+    ]
   },
   {
     "id": "vp-0148",
@@ -22804,7 +22822,11 @@
     "phdInstitution": "Brown University",
     "portrait": "portraits/762-thao-nguyen-haverford-college-haverford-college.webp",
     "portraitSource": "https://thao-nguyen-ai.github.io/images/thao.jpg",
-    "msInstitution": "Brown University"
+    "msInstitution": "Brown University",
+    "phdAdvisors": [
+      "Stefanie Tellex"
+    ],
+    "undergradInstitution": "Vassar College"
   },
   {
     "id": "vp-0738",
