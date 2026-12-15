@@ -54371,6 +54371,20 @@
       "imageUrl": "https://www.polymtl.ca/expertises/sites/expertises.lxpolywebprod.polymtl.ca/files/tri-nhu-do.png",
       "sourceType": "official_faculty",
       "confidence": "HIGH"
+    },
+    "vp-5710": {
+      "name": "Tuan-Anh Bui",
+      "outcome": "found",
+      "identitySignals": [
+        "name",
+        "institution"
+      ],
+      "retrievedAt": "2026-12-15T01:05:59.021Z",
+      "note": "Candidate stored after visual review",
+      "pageUrl": "https://www.trungle.org/team",
+      "imageUrl": "https://www.trungle.org/team/alumni/tuan_anh_bui.jpg",
+      "sourceType": "lab_site",
+      "confidence": "HIGH"
     }
   }
 }
