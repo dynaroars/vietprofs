@@ -35,6 +35,7 @@ export const DISTINCT_PEOPLE = new Set<string>([
   'vp-0105 vp-5573', // Tran B. Nguyen (Environmental Toxicology, UC Davis, PhD) and Quy Nguyen-Hoang Tran (Internal Medicine hospitalist, profiles.ucdavis.edu/quy.tran): separate UC Davis profiles, different fields
   'vp-4702 vp-5602', // Huong T. Le-Petross (Professor, Breast and Abdominal Imaging; profiles/huong_le-petross) and Huong Le (Assistant Professor, Rheumatology; MD UTMB 2018; profiles/huong_le), MD Anderson: separate faculty pages (#1473)
   'vp-1740 vp-5719', // Thanh-Thuy Nguyen (Accounting, Information Systems and Supply Chain; PhD Kobe; profiles/n/thuy-nguyen21) and Thuy Nguyen (Project Management, Education Focused; PhD UT Austin; academics.rmit.edu.au/thuy-nguyen3), RMIT: separate profiles (#1644)
+  'vp-3923 vp-5733', // Tony (Thao) Nguyen (ECU Perth, corporate finance; ORCID 0009-0002-9839-8629, Waikato PhD 2020, thao.nguyen@ecu.edu.au) and Tony Nguyen (Monash Banking and Finance, Caulfield, Tony.T.Nguyen@monash.edu): both listed on their own university's current staff pages, in different cities (#1445)
   'vp-5609 vp-5610', // Linh Nguyen (Assistant Professor, Anesthesiology, 2026 hire) and Linh Nguyen, MD, MEd, EdD (Associate Professor, Geriatric and Palliative Medicine; MD UT Health San Antonio 2006), UTHealth Houston: separate McGovern faculty pages (#1473)
 ]);
 
