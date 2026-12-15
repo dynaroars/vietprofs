@@ -1020,5 +1020,12 @@
     "name": "Canh Hao Nguyen",
     "university": "Kyoto University",
     "reason": "Kyoto University appointment ended with no new post found: his own ORCID (0000-0002-0274-5693) gives 'Kyoto University, Bioinformatics Center, Senior Lecturer, 2019-11-01 to 2026-06' with no later employment; the lab page lists him under Alumni (Senior Lecturer 2019-26); his Kyoto KDB profile now returns 404. KAKEN, researchmap, OpenAlex and web searches show no new appointment. From #1600. Re-add under this id (and restore the two vp-0533 relationships) if an eligible appointment outside Vietnam appears."
+  },
+  "vp-1257": {
+    "replacedBy": null,
+    "retiredAt": "2026-12-15",
+    "name": "Thuy Le Toan",
+    "university": "CNRS (Centre National de la Recherche Scientifique)",
+    "reason": "Retired from CNRS without a documented emeritus title: CESBIO's April 2025 Biomass post says she worked on the mission 'something like 15 years after her retirement'; IdRef 070423636 records her as 'Ingénieur au CNRS, CESBIO'; no CNRS, Toulouse III, ESA or CNES page states a conferred émérite title; CESBIO's Dec 2025 thesis announcement and a May 2026 talk page give her affiliation as GlobEO, a private company. Plain retirement does not qualify for the Emeritus track. Her Biomass PI role is well documented. From #1536. Re-add under this id if a conferral source is found."
   }
 }
