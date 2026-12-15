@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-14T20:47:44.630Z",
+  "updatedAt": "2026-12-15T14:16:09.147Z",
   "relationships": [
     {
       "id": "rel-coauthor-vp-0015-vp-0018",
@@ -18432,6 +18432,260 @@
         }
       ],
       "verifiedAt": "2026-12-14T20:47:44.630Z",
+      "direct": false,
+      "notes": ""
+    },
+    {
+      "id": "rel-doctoral-advisor-vp-0500-vp-5710",
+      "type": "doctoral-advisor",
+      "sourceId": "vp-0500",
+      "targetId": "vp-5710",
+      "sources": [
+        "https://bridges.monash.edu/articles/thesis/Enhancing_Adversarial_Robustness_Representation_Ensemble_and_Distribution_Approaches/24319213",
+        "https://tuananhbui89.github.io/",
+        "https://tuananhbui89.github.io/cv/"
+      ],
+      "evidence": "The Monash University thesis record for Tuan Anh Bui's 2023 Doctor of Philosophy (Faculty of Information Technology, Data Science & AI) lists Dinh Phung as principal supervisor. His CV gives his PhD advisors as Prof. Dinh Phung and Dr. Trung Le.",
+      "works": [],
+      "verifiedAt": "2026-12-15T14:16:09.147Z",
+      "direct": false,
+      "notes": ""
+    },
+    {
+      "id": "rel-doctoral-advisor-vp-0560-vp-5710",
+      "type": "doctoral-advisor",
+      "sourceId": "vp-0560",
+      "targetId": "vp-5710",
+      "sources": [
+        "https://bridges.monash.edu/articles/thesis/Enhancing_Adversarial_Robustness_Representation_Ensemble_and_Distribution_Approaches/24319213",
+        "https://tuananhbui89.github.io/",
+        "https://tuananhbui89.github.io/cv/"
+      ],
+      "evidence": "The Monash University thesis record for Tuan Anh Bui's 2023 Doctor of Philosophy (Faculty of Information Technology, Data Science & AI) lists Trung Le as additional supervisor. His CV gives his PhD advisors as Prof. Dinh Phung and Dr. Trung Le.",
+      "works": [],
+      "verifiedAt": "2026-12-15T14:16:09.147Z",
+      "direct": false,
+      "notes": ""
+    },
+    {
+      "id": "rel-coauthor-vp-0500-vp-5710",
+      "type": "coauthor",
+      "sourceId": "vp-0500",
+      "targetId": "vp-5710",
+      "sources": [
+        "https://doi.org/10.1007/978-3-030-58583-9_13",
+        "https://doi.org/10.1609/aaai.v35i8.16843",
+        "https://doi.org/10.52202/079017-4230",
+        "https://doi.org/10.1109/CVPR52734.2025.01860",
+        "https://tuananhbui89.github.io/"
+      ],
+      "evidence": "OpenAlex lists Anh Bui (ORCID 0000-0003-4123-2628) and Dinh Phung (ORCID 0000-0002-9977-8247, Monash University) as coauthors on all four retained works; Bui's own site lists these Monash papers.",
+      "works": [
+        {
+          "identifier": "doi:10.1007/978-3-030-58583-9_13",
+          "title": "Improving Adversarial Robustness by Enforcing Local and Global Compactness",
+          "date": "2020-11-19",
+          "url": "https://doi.org/10.1007/978-3-030-58583-9_13"
+        },
+        {
+          "identifier": "doi:10.1609/aaai.v35i8.16843",
+          "title": "Improving Ensemble Robustness by Collaboratively Promoting and Demoting Adversarial Robustness",
+          "date": "2021-05-18",
+          "url": "https://doi.org/10.1609/aaai.v35i8.16843"
+        },
+        {
+          "identifier": "doi:10.52202/079017-4230",
+          "title": "Erasing Undesirable Concepts in Diffusion Models with Adversarial Preservation",
+          "date": "2024",
+          "url": "https://doi.org/10.52202/079017-4230"
+        },
+        {
+          "identifier": "doi:10.1109/cvpr52734.2025.01860",
+          "title": "Preserving Clusters in Prompt Learning for Unsupervised Domain Adaptation",
+          "date": "2025-06-10",
+          "url": "https://doi.org/10.1109/CVPR52734.2025.01860"
+        }
+      ],
+      "verifiedAt": "2026-12-15T14:16:09.147Z",
+      "direct": false,
+      "notes": ""
+    },
+    {
+      "id": "rel-coauthor-vp-0560-vp-5710",
+      "type": "coauthor",
+      "sourceId": "vp-0560",
+      "targetId": "vp-5710",
+      "sources": [
+        "https://doi.org/10.1007/978-3-030-58583-9_13",
+        "https://doi.org/10.1609/aaai.v35i8.16843",
+        "https://doi.org/10.48550/arXiv.2306.04178",
+        "https://doi.org/10.1109/CVPR52734.2025.01860",
+        "https://tuananhbui89.github.io/"
+      ],
+      "evidence": "OpenAlex lists Anh Bui (ORCID 0000-0003-4123-2628) and Trung Le (ORCID 0000-0003-0414-9067, Monash University) as coauthors on all four retained works. A different Trung Hoang Le on the NeurIPS 2024 paper was excluded.",
+      "works": [
+        {
+          "identifier": "doi:10.1007/978-3-030-58583-9_13",
+          "title": "Improving Adversarial Robustness by Enforcing Local and Global Compactness",
+          "date": "2020-11-19",
+          "url": "https://doi.org/10.1007/978-3-030-58583-9_13"
+        },
+        {
+          "identifier": "doi:10.1609/aaai.v35i8.16843",
+          "title": "Improving Ensemble Robustness by Collaboratively Promoting and Demoting Adversarial Robustness",
+          "date": "2021-05-18",
+          "url": "https://doi.org/10.1609/aaai.v35i8.16843"
+        },
+        {
+          "identifier": "doi:10.48550/arxiv.2306.04178",
+          "title": "Optimal Transport Model Distributional Robustness",
+          "date": "2023-06-07",
+          "url": "https://doi.org/10.48550/arXiv.2306.04178"
+        },
+        {
+          "identifier": "doi:10.1109/cvpr52734.2025.01860",
+          "title": "Preserving Clusters in Prompt Learning for Unsupervised Domain Adaptation",
+          "date": "2025-06-10",
+          "url": "https://doi.org/10.1109/CVPR52734.2025.01860"
+        }
+      ],
+      "verifiedAt": "2026-12-15T14:16:09.147Z",
+      "direct": false,
+      "notes": ""
+    },
+    {
+      "id": "rel-coauthor-vp-0559-vp-5710",
+      "type": "coauthor",
+      "sourceId": "vp-0559",
+      "targetId": "vp-5710",
+      "sources": [
+        "https://doi.org/10.1109/TIP.2018.2881829",
+        "https://doi.org/10.48550/arXiv.2306.04178",
+        "https://doi.org/10.1109/CVPR52734.2025.01860"
+      ],
+      "evidence": "OpenAlex lists Tuan-Anh Bui (ORCID 0000-0003-4123-2628) and Thanh-Toan Do (ORCID 0000-0002-6249-0848) as coauthors on all three retained works, from the 2018 SUTD image-localization paper to the 2023 and 2025 Monash papers.",
+      "works": [
+        {
+          "identifier": "doi:10.1109/tip.2018.2881829",
+          "title": "On-Device Scalable Image-Based Localization via Prioritized Cascade Search and Fast One-Many RANSAC",
+          "date": "2018-11-19",
+          "url": "https://doi.org/10.1109/TIP.2018.2881829"
+        },
+        {
+          "identifier": "doi:10.48550/arxiv.2306.04178",
+          "title": "Optimal Transport Model Distributional Robustness",
+          "date": "2023-06-07",
+          "url": "https://doi.org/10.48550/arXiv.2306.04178"
+        },
+        {
+          "identifier": "doi:10.1109/cvpr52734.2025.01860",
+          "title": "Preserving Clusters in Prompt Learning for Unsupervised Domain Adaptation",
+          "date": "2025-06-10",
+          "url": "https://doi.org/10.1109/CVPR52734.2025.01860"
+        }
+      ],
+      "verifiedAt": "2026-12-15T14:16:09.147Z",
+      "direct": false,
+      "notes": ""
+    },
+    {
+      "id": "rel-coauthor-vp-5647-vp-5710",
+      "type": "coauthor",
+      "sourceId": "vp-5647",
+      "targetId": "vp-5710",
+      "sources": [
+        "https://doi.org/10.1109/CVPR52734.2025.01860",
+        "https://doi.org/10.52202/079017-4230",
+        "https://tuananhbui89.github.io/"
+      ],
+      "evidence": "Tung-Long Vuong (Monash) and Anh Bui (ORCID 0000-0003-4123-2628) are coauthors on both retained works; Bui's site names the CVPR 2025 paper as led by Long Vuong, the name used for Vuong on the NeurIPS 2024 paper from the same Monash group.",
+      "works": [
+        {
+          "identifier": "doi:10.1109/cvpr52734.2025.01860",
+          "title": "Preserving Clusters in Prompt Learning for Unsupervised Domain Adaptation",
+          "date": "2025-06-10",
+          "url": "https://doi.org/10.1109/CVPR52734.2025.01860"
+        },
+        {
+          "identifier": "doi:10.52202/079017-4230",
+          "title": "Erasing Undesirable Concepts in Diffusion Models with Adversarial Preservation",
+          "date": "2024",
+          "url": "https://doi.org/10.52202/079017-4230"
+        }
+      ],
+      "verifiedAt": "2026-12-15T14:16:09.147Z",
+      "direct": false,
+      "notes": ""
+    },
+    {
+      "id": "rel-coauthor-vp-0516-vp-5705",
+      "type": "coauthor",
+      "sourceId": "vp-0516",
+      "targetId": "vp-5705",
+      "sources": [
+        "https://doi.org/10.1109/LCOMM.2016.2631606",
+        "https://doi.org/10.1109/TWC.2017.2710307",
+        "https://doi.org/10.1109/TGCN.2017.2777510",
+        "https://doi.org/10.1109/TCOMM.2018.2796611",
+        "https://trinhudo.github.io/"
+      ],
+      "evidence": "Tri Nhu Do (ORCID 0000-0002-9857-6723, Hongik University) and Trung Q. Duong (ORCID 0000-0002-4703-4836, Queen's University Belfast) are coauthors on the four retained journal papers (seven shared works in OpenAlex, 2016-2018, with Do's PhD supervisor Beongku An).",
+      "works": [
+        {
+          "identifier": "doi:10.1109/lcomm.2016.2631606",
+          "title": "A BNBF User Selection Scheme for NOMA-Based Cooperative Relaying Systems With SWIPT",
+          "date": "2016-11-23",
+          "url": "https://doi.org/10.1109/LCOMM.2016.2631606"
+        },
+        {
+          "identifier": "doi:10.1109/twc.2017.2710307",
+          "title": "Exploiting Direct Links in Multiuser Multirelay SWIPT Cooperative Networks With Opportunistic Scheduling",
+          "date": "2017-06-20",
+          "url": "https://doi.org/10.1109/TWC.2017.2710307"
+        },
+        {
+          "identifier": "doi:10.1109/tgcn.2017.2777510",
+          "title": "Improving the Performance of Cell-Edge Users in MISO-NOMA Systems Using TAS and SWIPT-Based Cooperative Transmissions",
+          "date": "2017-11-24",
+          "url": "https://doi.org/10.1109/TGCN.2017.2777510"
+        },
+        {
+          "identifier": "doi:10.1109/tcomm.2018.2796611",
+          "title": "Improving the Performance of Cell-Edge Users in NOMA Systems Using Cooperative Relaying",
+          "date": "2018-01-23",
+          "url": "https://doi.org/10.1109/TCOMM.2018.2796611"
+        }
+      ],
+      "verifiedAt": "2026-12-15T14:16:09.147Z",
+      "direct": false,
+      "notes": ""
+    },
+    {
+      "id": "rel-coauthor-vp-0840-vp-5705",
+      "type": "coauthor",
+      "sourceId": "vp-0840",
+      "targetId": "vp-5705",
+      "sources": [
+        "https://doi.org/10.1109/LCOMM.2018.2885303",
+        "https://doi.org/10.1109/GLOBECOM38437.2019.9014339",
+        "https://www.tcd.ie/scss/people/academic-staff/nguyenva/"
+      ],
+      "evidence": "Tri Nhu Do (Hongik University) and Van-Dinh Nguyen (ORCID 0000-0002-9575-1063, Soongsil University, where his TCD profile places his PhD and postdoc) are coauthors on both retained works.",
+      "works": [
+        {
+          "identifier": "doi:10.1109/lcomm.2018.2885303",
+          "title": "Simultaneous Uplink and Downlink Transmissions for Wireless Powered Communication Networks",
+          "date": "2018-12-06",
+          "url": "https://doi.org/10.1109/LCOMM.2018.2885303"
+        },
+        {
+          "identifier": "doi:10.1109/globecom38437.2019.9014339",
+          "title": "Spectral Efficiency Maximization for Multiuser MISO-NOMA Downlink Systems with SWIPT",
+          "date": "2019-12-01",
+          "url": "https://doi.org/10.1109/GLOBECOM38437.2019.9014339"
+        }
+      ],
+      "verifiedAt": "2026-12-15T14:16:09.147Z",
       "direct": false,
       "notes": ""
     }
