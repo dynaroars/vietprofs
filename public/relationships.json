@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-15T14:16:09.147Z",
+  "updatedAt": "2026-12-17T14:17:32.519Z",
   "relationships": [
     {
       "id": "rel-coauthor-vp-0015-vp-0018",
@@ -18614,6 +18614,74 @@
         }
       ],
       "verifiedAt": "2026-12-15T14:16:09.147Z",
+      "direct": false,
+      "notes": ""
+    },
+    {
+      "id": "rel-coauthor-vp-0703-vp-5718",
+      "type": "coauthor",
+      "sourceId": "vp-0703",
+      "targetId": "vp-5718",
+      "sources": [
+        "https://thanhnguyentang.github.io/",
+        "https://arxiv.org/abs/1910.13092",
+        "https://arxiv.org/abs/2001.06814",
+        "https://academics.rmit.edu.au/huong-ha"
+      ],
+      "evidence": "Thanh Nguyen-Tang's own site lists both works with Huong Ha as coauthor (Deakin A2I2, where his PhD was); Huong Ha's RMIT profile gives ORCID 0000-0003-2463-7770, whose works list matches her Deakin Bayesian-optimisation papers.",
+      "works": [
+        {
+          "identifier": "arxiv:1910.13092",
+          "title": "Bayesian Optimization with Unknown Search Space",
+          "date": "2019-10-29",
+          "url": "https://arxiv.org/abs/1910.13092"
+        },
+        {
+          "identifier": "arxiv:2001.06814",
+          "title": "Distributionally Robust Bayesian Quadrature Optimization",
+          "date": "2020-01-19",
+          "url": "https://arxiv.org/abs/2001.06814"
+        }
+      ],
+      "verifiedAt": "2026-12-17T14:17:32.519Z",
+      "direct": false,
+      "notes": ""
+    },
+    {
+      "id": "rel-coauthor-vp-2983-vp-5718",
+      "type": "coauthor",
+      "sourceId": "vp-2983",
+      "targetId": "vp-5718",
+      "sources": [
+        "https://ntienvu.github.io/publications",
+        "https://ntienvu.github.io/",
+        "https://arxiv.org/abs/2102.07188",
+        "https://arxiv.org/abs/2402.03104",
+        "https://arxiv.org/abs/2306.06844",
+        "https://pub.orcid.org/v3.0/0000-0003-2463-7770/works"
+      ],
+      "evidence": "Vu Nguyen's own site (Amazon Australia, formerly Oxford) lists the ICML 2021 and TMLR 2024 works with H. Ha / Huong Ha as coauthor; Huong Ha's ORCID (from her RMIT profile) lists the TMLR 2024 work; the arXiv record of the third work names both with RMIT coauthors Hongyu Zhang and Xiuzhen Zhang.",
+      "works": [
+        {
+          "identifier": "arxiv:2102.07188",
+          "title": "Think Global and Act Local: Bayesian Optimisation over High-Dimensional Categorical and Mixed Search Spaces",
+          "date": "2021-02-14",
+          "url": "https://arxiv.org/abs/2102.07188"
+        },
+        {
+          "identifier": "arxiv:2306.06844",
+          "title": "Provably Efficient Bayesian Optimization with Unknown Gaussian Process Hyperparameter Estimation",
+          "date": "2023-06-12",
+          "url": "https://arxiv.org/abs/2306.06844"
+        },
+        {
+          "identifier": "arxiv:2402.03104",
+          "title": "High-dimensional Bayesian Optimization via Covariance Matrix Adaptation Strategy",
+          "date": "2024-02-05",
+          "url": "https://arxiv.org/abs/2402.03104"
+        }
+      ],
+      "verifiedAt": "2026-12-17T14:17:32.519Z",
       "direct": false,
       "notes": ""
     }
