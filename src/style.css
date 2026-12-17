@@ -56,15 +56,6 @@ h1 {
   letter-spacing: -0.015em;
 }
 
-.roars-link::before {
-  width: 1.45rem;
-  height: 1.45rem;
-  background: currentColor;
-  content: '';
-  mask: url('https://cspicks.roars.dev/roars-dino.png') center / contain no-repeat;
-  -webkit-mask: url('https://cspicks.roars.dev/roars-dino.png') center / contain no-repeat;
-}
-
 .raw-record summary {
   width: max-content;
   cursor: pointer;
