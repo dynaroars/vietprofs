@@ -1,5 +1,5 @@
 import { stripDiacritics } from '../../src/utils.ts';
-import { stripHtml } from './utils.ts';
+import { stripHtml } from './html.ts';
 
 export const emptyProfile = 'Empty HTML or JavaScript shell';
 
@@ -83,12 +83,7 @@ export function inspectHtml(html: string, profileName?: string): ContentCheck {
     visible
       .replace(/<(head|title)\b[^>]*>[\s\S]*?<\/\1\s*>/gi, ' ')
       .replace(/<\/?(?:h[1-6]|tr|li|article|p|br)\b[^>]*>/gi, ' | '),
-  ).replace(/&#(x[\da-f]+|\d+);/gi, (_, digits: string) => {
-    const code = digits.toLowerCase().startsWith('x')
-      ? Number.parseInt(digits.slice(1), 16)
-      : Number(digits);
-    return code <= 0x10ffff ? String.fromCodePoint(code) : ' ';
-  });
+  );
   // Discovery portals include a legacy browser fallback even when the
   // profile itself needs JavaScript. Ignore it only when it is the entire body.
   if (

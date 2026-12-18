@@ -1,5 +1,5 @@
 import { isLikelyVietnameseName } from '../name-screen.ts';
-import { stripHtml } from './utils.ts';
+import { stripHtml } from './html.ts';
 
 const labStopWords = new Set([
   'University',

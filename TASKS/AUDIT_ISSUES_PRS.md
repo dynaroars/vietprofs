@@ -50,6 +50,7 @@ When running this task (especially during a long-running or overnight `/goal` ru
 2. **Thorough Evidence Verification:** For every PR and issue, cross-check live web evidence, verify degree/honors standards in `ROSTER_MAINTENANCE.md`, and check protected fields (`directFields`).
 3. **Batch Test, Merge, Push, and Close Pipeline:**
    After resolving each PR or 5-issue batch:
+   - Run `npm run normalize` before committing roster corrections.
    - Validate pipeline: `npm test && npm run build && git diff --check`
    - Merge clean PRs: `gh pr merge <PR_NUMBER> --squash --delete-branch`
    - Pull `main` to sync local repo: `git checkout main && git pull origin main`

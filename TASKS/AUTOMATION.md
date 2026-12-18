@@ -138,7 +138,7 @@ them share these rules:
    They never add a person to `public/data.json` or assign an id. New people always go in an
    Issue. Protected `directFields` values (name, Vietnamese name, honors, portrait) are never edited; a
    conflict goes in an Issue. Appointment facts and links are never protected.
-5. **Timestamps.** Never set `lastUpdatedAt` by hand; `npm test` stamps changed entries in
+5. **Timestamps.** Never set `lastUpdatedAt` by hand; `npm run normalize` stamps changed entries in
    `public/updates.json`. Commit that file with `public/data.json`.
 6. **Unverifiable means untouched.** If the egress proxy blocks a source, don't accept the fact,
    and don't delete an existing value because of the block. List those entries in the PR/Issue so
@@ -265,7 +265,7 @@ Follow `TASKS/AUDIT_ISSUES_PRS.md`, including "Independent review". Also read
   monthly report will flag them again.
 - The auditor doesn't file side findings about its own items; it resolves them.
 - `[scheduled:review]` Issues are for the owner: leave them open and don't act on them.
-- Applying fixes (changed 2026-11-05: `main` first): commit each verified Issue fix on fresh
+- Applying fixes (changed 2026-11-05: `main` first): run `npm run normalize` before committing each verified Issue fix on fresh
   `main`, one commit per Issue (`Closes #n` in each message), run `npm test`, `npm run build`, and
   `git diff --check`, and push to `main`; comment on each Issue with the change. Pull and re-test
   before each push if `main` moved. Fallback: if the permission check denies the push to `main`
@@ -593,7 +593,7 @@ institution and no `phdAdvisors`, CS and STEM first, skipping ids checked recent
 4. For each applied advisor, run `npm run find-roster-matches -- "<advisor>"`. When the advisor
    is on the roster, add the `doctoral-advisor` edge (`direct: false`, the same source as
    evidence) to `public/relationships.json` in the same PR, following the relationships playbook.
-5. Run `npm test`, `npm run build`, and `git diff --check`, then open one PR,
+5. Run `npm run normalize`, `npm test`, `npm run build`, and `git diff --check`, then open one PR,
    `[scheduled:advisors] PhD advisors for <N> entries`, with `public/data.json`,
    `public/updates.json`, `maintenance/advisor-fill.json`, and any new edges. Body: a table of applied entries
    (id, name, advisors, source, quote), then the held entries with their reasons, then the misses.

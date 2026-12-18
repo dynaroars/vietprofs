@@ -11,7 +11,7 @@ The old `labs.html` and `industry.html` are redirects to `./?sector=labs` and `.
 
 All three sectors are backed by the single roster file `public/data.json`, which has one unified `vp-####` ID namespace; the sector for an entry (exactly one) is derived from its `institutionType` and `track` by `sectorOf` in `src/data.ts`, and every entry follows the same `directFields` protection, verification, and Issue/PR rules. Do not apply inclusion criteria from an external repository or linked project without first confirming that it is relevant here.
 
-`ROSTER_MAINTENANCE.md` is the authoritative guide for eligibility, evidence, appointment tracks, degrees, honors, and portraits. For local roster data updates without UI changes, `npm test`, `npm run build`, and `git diff --check` are fast, lightweight, and sufficient. Full browser smoke tests (`npm run test:e2e`) are only needed before pushing frontend/UI changes.
+`ROSTER_MAINTENANCE.md` is the authoritative guide for eligibility, evidence, appointment tracks, degrees, honors, and portraits. For local roster data updates without UI changes, run `npm run normalize`, `npm test`, `npm run build`, and `git diff --check`. Full browser smoke tests (`npm run test:e2e`) are only needed before pushing frontend/UI changes.
 
 Interesting-facts output must follow the roster-only, reproducible-observation rules in `README.md` and `ROSTER_MAINTENANCE.md`; qualified signals such as “the roster suggests” are allowed when supported by explicit comparisons, but do not invent claims or infer prestige, demographics, causation, growth, or migration paths from current counts.
 
@@ -23,9 +23,9 @@ shared behavior in `src/search-kit.ts` and `src/back-to-top.ts` free of project-
 and DOM assumptions. Keep VietProfs layouts and feature styles in its other CSS files.
 Prefer extending these shared components over copying styles into each project. Preserve
 shared selectors, tokens, and APIs when cleaning up; check consumers before removing them.
-Both vendor these files verbatim into their `src/vietprofs/` and fail a hash test on local edits.
-Update them in VietProfs first, then run `npm --prefix ../cspicks run sync:vietprofs-ui` and
-`npm --prefix ../people run sync:vietprofs-ui` and verify both consumers when rolling out a shared change.
+Check each consumer's checkout for its current sync script before copying changes.
+The People app uses its own `sync` script when VietProfs is available alongside it.
+Verify the affected consumers when rolling out a shared change.
 
 ## Direct updates
 
@@ -94,7 +94,7 @@ instead of restating it.
 
 Never merge your own PR (the one exception is the auditor's `audit-fix` PR for Issues other agents or the owner filed). PRs and Issues are review handoffs: a separate auditor run checks them
 later (see "Independent review" in `TASKS/AUDIT_ISSUES_PRS.md`). `lastUpdatedAt` lives in
-`public/updates.json` and is stamped by `npm test`; never set it by hand.
+`public/updates.json` and is stamped by `npm run normalize`; never set it by hand.
 
 ## Unattended and scheduled runs
 

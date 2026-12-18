@@ -1,5 +1,5 @@
-// Records when each roster entry's content last changed, so nobody stamps it by hand. Runs before
-// npm test. The dates live in public/updates.json ({ "vp-0001": "<ISO time>", ... }), not in
+// Records when each roster entry's content last changed, so nobody stamps it by hand. Runs during
+// npm run normalize. The dates live in public/updates.json ({ "vp-0001": "<ISO time>", ... }), not in
 // public/data.json, so a roster edit's diff shows only the facts that changed.
 // An entry is stamped once: if its date already differs from the committed one, it was stamped earlier
 // (or deliberately set) and is left alone. directFields is metadata and doesn't count as a change
@@ -9,7 +9,7 @@
 //   npm run stamp-updates -- <ref>   # compare with another commit, e.g. origin/main
 //
 // A roster-wide schema or formatting migration (dropping a field, normalizing values) is not an
-// update to anyone's record: run it with SCHEMA_MIGRATION=1 npm test so nothing is stamped.
+// update to anyone's record: run it with SCHEMA_MIGRATION=1 npm run normalize so nothing is stamped.
 //
 // It also keeps updates.json in step with the roster: new ids get a date, retired ids lose
 // theirs, and a lastUpdatedAt found in data.json (the old layout) is moved over. A university is

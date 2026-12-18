@@ -126,7 +126,7 @@ official page, the person's own site or CV, or the dissertation names a doctoral
 name to the advisee's `phdAdvisors` array in `public/data.json`, spelled as the source gives it,
 co-advisors in the source's order. `phdAdvisors` lists every doctoral advisor, on the roster or
 not. Run `npm run find-roster-matches` on each advisor: one who is on the roster also gets a
-`doctoral-advisor` relationship, and `npm test` (`scripts/sync-phd-advisors.ts`) adds that
+`doctoral-advisor` relationship, and `npm run normalize` (`scripts/sync-phd-advisors.ts`) adds that
 advisor's name to `phdAdvisors` if it is missing.
 Postdoctoral mentors, master's or undergraduate advisors, advisees, and collaborators who are not on
 the roster are not recorded anywhere.
@@ -136,7 +136,7 @@ Do not write `unresolved`, `candidate`, or `excluded` records to the public data
 - `batches`: keyed by batch number, `{ "status", "startedAt", "completedAt", "notes"? }`; an open batch also lists its `rosterIds`.
 - `people`: keyed by roster ID, one outcome per person. A completed outcome is only `{ "batch", "status": "completed" }`, because its edges and their evidence are in `public/relationships.json`. An `unresolved` or `excluded` outcome adds `sources` (what was checked), `nextAction` (the lead and what to try next, kept short and specific), and optional `notes`.
 
-`npm test` runs `npm run normalize-maintenance`, which rewrites the file in this layout and folds in a batch written the old way (a `batches` array with per-batch `outcomes`). The prose of completed outcomes before the switch, including notes on out-of-roster advisors, is in git history: `git show 0f45755:maintenance/relationship-research.json`.
+`npm run normalize` runs `npm run normalize-maintenance`, which rewrites the file in this layout and folds in a batch written the old way (a `batches` array with per-batch `outcomes`). The prose of completed outcomes before the switch, including notes on out-of-roster advisors, is in git history: `git show 0f45755:maintenance/relationship-research.json`.
 
 ### Relationship review handoff
 
@@ -208,6 +208,7 @@ Validate every batch:
 
 ```bash
 node -e "JSON.parse(require('node:fs').readFileSync('public/relationships.json', 'utf8'))"
+npm run normalize
 npm test
 npm run build
 git diff --check

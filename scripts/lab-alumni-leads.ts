@@ -16,7 +16,8 @@ import { parseArgs } from 'node:util';
 import { displayName, type RosterEntry } from '../src/data.ts';
 import { stripDiacritics } from '../src/utils.ts';
 import { peopleLinks } from './lib/discovery.ts';
-import { runPool, stripHtml } from './lib/utils.ts';
+import { runPool } from './lib/utils.ts';
+import { stripHtml } from './lib/html.ts';
 
 const { values: cli } = parseArgs({
   options: {

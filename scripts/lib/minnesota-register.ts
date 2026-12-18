@@ -2,7 +2,7 @@
 // to the quoted row. Do not search the flattened table for nearby names.
 import { nameTokens, namesMatch } from '../../src/identity.ts';
 import { stripDiacritics } from '../../src/utils.ts';
-import { stripHtml } from './utils.ts';
+import { stripHtml } from './html.ts';
 
 export function isMinnesotaTwinCities(institution?: string) {
   return (
@@ -26,12 +26,6 @@ function fold(name: string) {
     .toLowerCase()
     .replace(/[^\p{L}]+/gu, ' ')
     .trim();
-}
-
-function cellText(cell: string) {
-  return stripHtml(cell)
-    .replace(/&quot;/gi, '"')
-    .replace(/&#39;|&apos;/gi, "'");
 }
 
 export function checkMinnesotaRegister({
@@ -60,7 +54,7 @@ export function checkMinnesotaRegister({
   if (tables.length !== 1) return 'expected one doctoral register';
   const rows = [...tables[0][1].matchAll(/<tr\b[^>]*>([\s\S]*?)<\/tr>/gi)].map((m) => m[1]);
   const headers = [...(rows.shift() ?? '').matchAll(/<th\b[^>]*>([\s\S]*?)<\/th>/gi)].map((m) =>
-    cellText(m[1]),
+    stripHtml(m[1]),
   );
   if (
     headers.join('|') !==
@@ -68,11 +62,11 @@ export function checkMinnesotaRegister({
   )
     return 'unexpected doctoral register columns';
   const passage = quote.trim().replace(/\s+/g, ' ');
-  const matches = rows.filter((r) => cellText(r) === passage);
+  const matches = rows.filter((r) => stripHtml(r) === passage);
   if (!passage || matches.length !== 1) return 'expected one complete graduate row';
   const cells = [...matches[0].matchAll(/<td\b[^>]*>([\s\S]*?)<\/td>/gi)].map((m) => m[1]);
   if (cells.length !== headers.length) return 'incomplete register row';
-  const [name, degree, date, , , , title] = cells.map(cellText);
+  const [name, degree, date, , , , title] = cells.map(stripHtml);
   const author = nameTokens(name);
   if (author.length < 2 || !namesMatch(nameTokens(graduate), author)) return 'different graduate';
   if (
@@ -85,7 +79,7 @@ export function checkMinnesotaRegister({
   const list = cells[5].trim();
   if (!/^<ol>\s*(?:<li>[^<]+<\/li>\s*)+<\/ol>$/i.test(list))
     return 'expected a complete advisor list';
-  const fields = [...list.matchAll(/<li>([^<]+)<\/li>/gi)].map((m) => cellText(m[1]));
+  const fields = [...list.matchAll(/<li>([^<]+)<\/li>/gi)].map((m) => stripHtml(m[1]));
   if (!advisors.length || fields.length !== advisors.length)
     return 'incomplete register advisor list';
   const seen = new Set<string>();
