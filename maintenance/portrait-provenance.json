@@ -54648,6 +54648,298 @@
       "identitySignals": [],
       "retrievedAt": "2026-12-17T05:06:58.222Z",
       "note": "no identity-verified candidate exposed by inspected pages"
+    },
+    "vp-5735": {
+      "name": "Tran Duong Nguyen",
+      "outcome": "found",
+      "pageUrl": "https://www.uwyo.edu/civil/faculty_staff/faculty/tran-nguyen/index.html",
+      "imageUrl": "https://www.uwyo.edu/civil/faculty_staff/faculty/tran-nguyen/tran-nguyen-472x698.jpg",
+      "sourceType": "official_faculty",
+      "confidence": "HIGH",
+      "identitySignals": [
+        "name",
+        "institution",
+        "department",
+        "rank",
+        "stored_roster_url"
+      ],
+      "retrievedAt": "2026-12-18T03:28:11.733Z"
+    },
+    "vp-5736": {
+      "name": "Jonathan S. Nguyen-Van-Tam",
+      "outcome": "found",
+      "pageUrl": "https://www.nottingham.ac.uk/research/groups/antivirals-for-human-and-animal-use/our-people.aspx",
+      "imageUrl": "https://www.nottingham.ac.uk/Research/Groups/Antivirals-for-human-and-animal-use/Images-and-multimedia/jonathan-van-tam.jpg",
+      "sourceType": "official_faculty",
+      "confidence": "HIGH",
+      "identitySignals": [
+        "name",
+        "institution",
+        "department",
+        "rank",
+        "stored_roster_url"
+      ],
+      "retrievedAt": "2026-12-18T03:28:12.666Z"
+    },
+    "vp-5737": {
+      "name": "Phuong Do Nguyen",
+      "outcome": "not_found",
+      "identitySignals": [],
+      "retrievedAt": "2026-12-18T03:28:15.552Z",
+      "note": "no identity-verified candidate exposed by inspected pages"
+    },
+    "vp-5738": {
+      "name": "Julie Pham",
+      "outcome": "not_found",
+      "identitySignals": [],
+      "retrievedAt": "2026-12-18T03:28:34.758Z",
+      "note": "no identity-verified candidate exposed by inspected pages"
+    },
+    "vp-5739": {
+      "name": "James Nguyen - Texas A&M University-Texarkana",
+      "outcome": "not_found",
+      "pageUrl": "https://www.tamut.edu/directory/james-nguyen.html",
+      "imageUrl": "https://www.tamut.edu/directory/_images/headshot.png",
+      "sourceType": "official_faculty",
+      "confidence": "HIGH",
+      "identitySignals": [
+        "name",
+        "institution",
+        "department",
+        "rank",
+        "stored_roster_url"
+      ],
+      "retrievedAt": "2026-12-18T03:28:54.892Z",
+      "note": "candidate failed face check: none (0 faces)"
+    },
+    "vp-5740": {
+      "name": "Daniel Do",
+      "outcome": "not_found",
+      "identitySignals": [],
+      "retrievedAt": "2026-12-18T03:28:55.616Z",
+      "note": "no identity-verified candidate exposed by inspected pages"
+    },
+    "vp-5741": {
+      "name": "Trevor Nguyen",
+      "outcome": "found",
+      "pageUrl": "https://wexnermedical.osu.edu/find-a-doctor/trevor-nguyen-100473604",
+      "imageUrl": "https://healthsystem.osumc.edu/digitalservices/api/v3/ProviderPicture/100473604.jpg",
+      "sourceType": "official_faculty",
+      "confidence": "HIGH",
+      "identitySignals": [
+        "name",
+        "institution",
+        "department",
+        "rank",
+        "stored_roster_url"
+      ],
+      "retrievedAt": "2026-12-18T03:29:02.082Z"
+    },
+    "vp-5742": {
+      "name": "Jenny Phan",
+      "outcome": "found",
+      "pageUrl": "https://www.nationwidechildrens.org/find-a-doctor/profiles/jenny-phan",
+      "imageUrl": "https://www.nationwidechildrens.org/-/media/nch/find-a-doctor/images/jenny-phan.jpg?w=284&amp;h=393&amp;as=1&amp;bc=FFFFFF&amp;IgnoreAspect=False&amp;hash=2002EEDFF58795C9B08F8BEBBD52110D",
+      "sourceType": "official_faculty",
+      "confidence": "HIGH",
+      "identitySignals": [
+        "name",
+        "department",
+        "stored_roster_url"
+      ],
+      "retrievedAt": "2026-12-18T03:29:04.561Z"
+    },
+    "vp-5743": {
+      "name": "Stephanie T. Quach",
+      "outcome": "not_found",
+      "identitySignals": [],
+      "retrievedAt": "2026-12-18T03:29:05.844Z",
+      "note": "no identity-verified candidate exposed by inspected pages"
+    },
+    "vp-5744": {
+      "name": "Andrew N. Le",
+      "outcome": "needs_review",
+      "pageUrl": "https://www.andrewnle.com",
+      "imageUrl": "https://images.squarespace-cdn.com/content/v1/60413ad75f712c4a621dba7a/646e7ee1-a7ae-4d8a-b324-cbcd03311452/Untitled+11+squarespace+photo.jpg",
+      "sourceType": "personal_homepage",
+      "confidence": "MEDIUM",
+      "identitySignals": [
+        "institution",
+        "department",
+        "rank",
+        "stored_roster_url",
+        "profile_markup"
+      ],
+      "retrievedAt": "2026-12-18T03:29:27.961Z",
+      "note": "candidate requires visual review before acceptance"
+    },
+    "vp-5745": {
+      "name": "Ashley Vuong-Goldshear",
+      "outcome": "not_found",
+      "identitySignals": [],
+      "retrievedAt": "2026-12-18T03:29:48.246Z",
+      "note": "no identity-verified candidate exposed by inspected pages"
+    },
+    "vp-5746": {
+      "name": "Hai Le",
+      "outcome": "not_found",
+      "identitySignals": [],
+      "retrievedAt": "2026-12-18T03:30:06.857Z",
+      "note": "no identity-verified candidate exposed by inspected pages"
+    },
+    "vp-5747": {
+      "name": "Son C. Nguyen - University of California, Merced",
+      "outcome": "not_found",
+      "identitySignals": [],
+      "retrievedAt": "2026-12-18T03:30:26.312Z",
+      "note": "no identity-verified candidate exposed by inspected pages"
+    },
+    "vp-5748": {
+      "name": "Kathy Tran",
+      "outcome": "found",
+      "pageUrl": "https://optometry.berkeley.edu/people/kathy-tran-od-faao/",
+      "imageUrl": "https://opt-cdn.berkeley.edu/app/uploads/2016/11/Kathy-Tran_web-290x214.jpg",
+      "sourceType": "official_faculty",
+      "confidence": "HIGH",
+      "identitySignals": [
+        "name",
+        "institution",
+        "department",
+        "rank",
+        "stored_roster_url"
+      ],
+      "retrievedAt": "2026-12-18T03:30:45.178Z"
+    },
+    "vp-5749": {
+      "name": "Hanh Tran",
+      "outcome": "found",
+      "pageUrl": "https://sseas.berkeley.edu/people/hanh-tran",
+      "imageUrl": "https://sseas.berkeley.edu/sites/default/files/styles/large/public/imported_images/Img_2914.jpg?itok=dJF1x1mL",
+      "sourceType": "official_faculty",
+      "confidence": "HIGH",
+      "identitySignals": [
+        "name",
+        "institution",
+        "department",
+        "rank",
+        "stored_roster_url"
+      ],
+      "retrievedAt": "2026-12-18T03:30:46.089Z"
+    },
+    "vp-5750": {
+      "name": "Lisa Ngo",
+      "outcome": "found",
+      "pageUrl": "https://www.lib.berkeley.edu/help/staff-directory/lisa-ngo",
+      "imageUrl": "https://www.lib.berkeley.edu/sites/default/files/styles/staff_image/public/staff/Ngo-Lisa.jpg.webp?itok=t9PbM3PU",
+      "sourceType": "official_faculty",
+      "confidence": "HIGH",
+      "identitySignals": [
+        "name",
+        "institution",
+        "department",
+        "rank",
+        "stored_roster_url"
+      ],
+      "retrievedAt": "2026-12-18T03:30:46.916Z"
+    },
+    "vp-5751": {
+      "name": "Hung V. Pham",
+      "outcome": "found",
+      "pageUrl": "https://www.chemistry.ucla.edu/directory/pham-hung/",
+      "imageUrl": "https://www.chemistry.ucla.edu/wp-content/uploads/2022/04/Pham_Hung.jpg",
+      "sourceType": "official_faculty",
+      "confidence": "HIGH",
+      "identitySignals": [
+        "name",
+        "institution",
+        "department",
+        "stored_roster_url"
+      ],
+      "retrievedAt": "2026-12-18T03:30:48.180Z"
+    },
+    "vp-5752": {
+      "name": "Mai Hoang",
+      "outcome": "found",
+      "pageUrl": "https://providers.ucsd.edu/details/33156/obstetrics-&-gynecology",
+      "imageUrl": "https://dyn.mktgcdn.com/p/LhBdihszxHutIoVN6WjNHBwfKHCcGSBrOo18u0cwfQA/width=500,height=500,format=webp",
+      "sourceType": "official_faculty",
+      "confidence": "HIGH",
+      "identitySignals": [
+        "name",
+        "institution",
+        "department",
+        "stored_roster_url"
+      ],
+      "retrievedAt": "2026-12-18T03:30:49.876Z"
+    },
+    "vp-5753": {
+      "name": "Luan Duong",
+      "outcome": "not_found",
+      "identitySignals": [],
+      "retrievedAt": "2026-12-18T03:30:55.172Z",
+      "note": "no identity-verified candidate exposed by inspected pages"
+    },
+    "vp-4885": {
+      "name": "Quang Bach",
+      "outcome": "not_found",
+      "identitySignals": [],
+      "retrievedAt": "2026-12-18T03:31:15.064Z",
+      "note": "no identity-verified candidate exposed by inspected pages"
+    },
+    "vp-5754": {
+      "name": "Kieu-Linh Caroline Valverde",
+      "outcome": "found",
+      "pageUrl": "https://asa.ucdavis.edu/people/kieu-linh-valverde",
+      "imageUrl": "https://asa.ucdavis.edu/sites/g/files/dgvnsk6146/files/styles/sf_profile/public/images/person/IMG_4201-3-Caroline%20Kieu%20Linh%20Valverde-cvalverde%40ucdavis.edu_.jpg?h=dedb16bd&itok=qfrYj0wA",
+      "sourceType": "official_faculty",
+      "confidence": "HIGH",
+      "identitySignals": [
+        "name",
+        "institution",
+        "department",
+        "rank",
+        "stored_roster_url"
+      ],
+      "retrievedAt": "2026-12-18T03:31:38.226Z"
+    },
+    "vp-5755": {
+      "name": "Aimee L. Nguyen",
+      "outcome": "found",
+      "pageUrl": "https://www.uclahealth.org/providers/aimee-nguyen",
+      "imageUrl": "https://www.uclahealth.org/sites/default/files/styles/portrait_3x4_010000_300x400/public/images/nguyen-aimee-1861053159.jpg?h=75a5596f&f=7e4d8b6f&itok=NlItqkjF",
+      "sourceType": "official_faculty",
+      "confidence": "HIGH",
+      "identitySignals": [
+        "name",
+        "institution",
+        "department",
+        "rank",
+        "stored_roster_url"
+      ],
+      "retrievedAt": "2026-12-18T03:31:44.054Z"
+    },
+    "vp-5756": {
+      "name": "Bich-Chieu Tran",
+      "outcome": "not_found",
+      "identitySignals": [],
+      "retrievedAt": "2026-12-18T03:31:45.684Z",
+      "note": "no identity-verified candidate exposed by inspected pages"
+    },
+    "vp-5757": {
+      "name": "Saul Tran Cornwall",
+      "outcome": "found",
+      "pageUrl": "https://socialwork.uw.edu/people/saul-tran-cornwall/",
+      "imageUrl": "https://b3863085.assetcdn.net/2.0/3863085/wp-content/uploads/2023/08/215x205_saul-tran-cornwall.jpg?lossy=2&strip=1&webp=1",
+      "sourceType": "official_faculty",
+      "confidence": "HIGH",
+      "identitySignals": [
+        "name",
+        "institution",
+        "department",
+        "rank",
+        "stored_roster_url"
+      ],
+      "retrievedAt": "2026-12-18T03:31:51.604Z"
     }
   }
 }
