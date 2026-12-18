@@ -15352,6 +15352,20 @@
         "category": "distinguished_professorship",
         "organization": "The University of Hong Kong",
         "source": "https://www.hku.hk/press/press-releases/detail/28928.html"
+      },
+      {
+        "name": "Foreign Associate, French Academy of Sciences",
+        "year": 2015,
+        "category": "academy",
+        "organization": "French Academy of Sciences",
+        "source": "https://www.academie-sciences.fr/pdf/documentation/elus2015/nouveaux_elus_2015.pdf"
+      },
+      {
+        "name": "Fellow, The World Academy of Sciences (TWAS)",
+        "year": 2026,
+        "category": "academy",
+        "organization": "The World Academy of Sciences",
+        "source": "https://twas.org/directory/ngo-bao-chau"
       }
     ],
     "portrait": "portraits/493-bao-chau-ngo-the-university-of-hong-kong.webp",
@@ -15393,7 +15407,16 @@
     "phdAdvisors": [
       "Raka Ray"
     ],
-    "postdocInstitution": "Rice University"
+    "postdocInstitution": "Rice University",
+    "honors": [
+      {
+        "name": "R.R. Hawkins Award (for Spiderweb Capitalism)",
+        "year": 2023,
+        "category": "major_award",
+        "organization": "Association of American Publishers (PROSE Awards)",
+        "source": "https://press.princeton.edu/news/prose-2023"
+      }
+    ]
   },
   {
     "id": "vp-0484",
@@ -15422,11 +15445,26 @@
         "category": "distinguished_professorship",
         "organization": "University of California, Berkeley",
         "source": "https://gws.berkeley.edu/people/trinh-t-minh-ha/"
+      },
+      {
+        "name": "AFI Maya Deren Award",
+        "year": 1991,
+        "category": "major_award",
+        "organization": "American Film Institute",
+        "source": "https://www.deseret.com/1991/2/15/18906049/film-institute-honors-3-filmmakers/"
+      },
+      {
+        "name": "Guggenheim Fellowship",
+        "year": null,
+        "category": "career_award",
+        "organization": "John Simon Guggenheim Memorial Foundation",
+        "source": "https://rhetoric.berkeley.edu/people/trinh-minh-ha"
       }
     ],
     "portrait": "portraits/495-trinh-t-minh-ha-university-of-california-berkeley.webp",
     "portraitSource": "https://gws.berkeley.edu/sites/default/files/styles/openberkeley_brand_widgets_rectangle/public/trinh_768x512.png?itok=kVr4ud_c&timestamp=1701812489",
-    "websiteUrl": "http://www.trinhminh-ha.squarespace.com"
+    "websiteUrl": "http://www.trinhminh-ha.squarespace.com",
+    "msInstitution": "University of Illinois Urbana-Champaign"
   },
   {
     "id": "vp-0485",
@@ -15456,6 +15494,13 @@
         "category": "distinguished_professorship",
         "organization": "Harvard University",
         "source": "https://hhtai.scholars.harvard.edu/biocv"
+      },
+      {
+        "name": "American Academy of Arts and Sciences Member",
+        "year": 2003,
+        "category": "academy",
+        "organization": "American Academy of Arts and Sciences",
+        "source": "https://www.amacad.org/person/hue-tam-ho-tai"
       }
     ]
   },
@@ -15477,12 +15522,12 @@
     "track": "Teaching",
     "department": "Asian Languages and Literature",
     "phdYear": 2011,
-    "phdInstitution": "University of Hawaii",
+    "phdInstitution": "University of Hawaii at Manoa",
     "country": "United States",
     "undergradInstitution": "Hanoi University",
     "portrait": "portraits/497-bich-ngoc-turner-university-of-washington.webp",
     "portraitSource": "https://asian.washington.edu/sites/asian/files/styles/portrait/public/photos/screen_shot_2019-02-26_at_5.28.57_pm.png?h=e0b7679d&itok=DBwHuIfV",
-    "msInstitution": "University of Hawaii"
+    "msInstitution": "University of Hawaii at Manoa"
   },
   {
     "id": "vp-0487",
@@ -15503,7 +15548,7 @@
     ],
     "track": "Emeritus",
     "department": "Mechanical Engineering",
-    "phdYear": 1978,
+    "phdYear": 1979,
     "phdInstitution": "University of Sydney",
     "honors": [
       {
@@ -15547,9 +15592,18 @@
         "category": "fellow",
         "organization": "ASEAN Academy of Engineering and Technology",
         "source": "https://cde.nus.edu.sg/me/staff/phan-thien-nhan-2/"
+      },
+      {
+        "name": "Eponymous Phan-Thien–Tanner (PTT) Constitutive Model",
+        "year": 1977,
+        "category": "major_award",
+        "organization": "Journal of Non-Newtonian Fluid Mechanics",
+        "source": "https://doi.org/10.1016/0377-0257(77)80021-9"
       }
     ],
-    "websiteUrl": "https://nhanphanthien.wordpress.com"
+    "websiteUrl": "https://nhanphanthien.wordpress.com",
+    "undergradInstitution": "University of Sydney",
+    "undergradYear": 1975
   },
   {
     "id": "vp-0488",
