@@ -1868,15 +1868,24 @@
       "name": "Quang-Van Doan",
       "outcome": "not_found",
       "identitySignals": [],
-      "retrievedAt": "2026-10-14T12:12:45.397Z",
+      "retrievedAt": "2026-12-17T05:07:18.301Z",
       "note": "no identity-verified candidate exposed by inspected pages"
     },
     "vp-1332": {
       "name": "Luc Duc Phung",
       "outcome": "not_found",
-      "identitySignals": [],
-      "retrievedAt": "2026-10-14T12:13:04.766Z",
-      "note": "no identity-verified candidate exposed by inspected pages"
+      "pageUrl": "https://yudb.kj.yamagata-u.ac.jp/html/200001898_en.html",
+      "imageUrl": "https://yudb.kj.yamagata-u.ac.jp/html/img/200001898",
+      "sourceType": "official_faculty",
+      "confidence": "MEDIUM",
+      "identitySignals": [
+        "institution",
+        "department",
+        "stored_roster_url",
+        "profile_markup"
+      ],
+      "retrievedAt": "2026-12-17T05:07:43.386Z",
+      "note": "candidate was the site’s generic placeholder silhouette, rejected on visual review (links run 2026-12-17)"
     },
     "vp-1337": {
       "name": "Phuong Mai Dinh",
@@ -1899,30 +1908,31 @@
       "name": "Van An Dinh",
       "outcome": "not_found",
       "identitySignals": [],
-      "retrievedAt": "2026-10-14T12:14:21.662Z",
+      "retrievedAt": "2026-12-17T05:08:17.177Z",
       "note": "no identity-verified candidate exposed by inspected pages"
     },
     "vp-1340": {
       "name": "Dinh Ho Tong Minh",
       "outcome": "not_found",
       "identitySignals": [],
-      "retrievedAt": "2026-11-01T17:29:05.787Z",
+      "retrievedAt": "2026-12-17T05:08:35.448Z",
       "note": "no identity-verified candidate exposed by inspected pages"
     },
     "vp-1341": {
       "name": "Tan-Phu Vuong",
       "outcome": "not_found",
       "pageUrl": "https://croma.grenoble-inp.fr/fr/recherche/vuong-tan-phu",
+      "imageUrl": "https://croma.grenoble-inp.fr/medias/photo/tanphu-cv_1540390932723-jpg",
       "sourceType": "official_faculty",
-      "confidence": "MEDIUM",
+      "confidence": "HIGH",
       "identitySignals": [
         "name",
         "institution",
         "department",
         "stored_roster_url"
       ],
-      "retrievedAt": "2026-11-18T11:06:29.761Z",
-      "note": "review --store failed: 120x120 or portrait-aspect validation"
+      "retrievedAt": "2026-12-17T05:09:16.929Z",
+      "note": "candidate failed 120x120 or portrait-aspect validation"
     },
     "vp-1342": {
       "name": "Cao Hung Pham",
@@ -1955,9 +1965,18 @@
     "vp-1345": {
       "name": "Quoc Lam Vuong",
       "outcome": "not_found",
-      "identitySignals": [],
-      "retrievedAt": "2026-10-14T12:16:27.807Z",
-      "note": "no identity-verified candidate exposed by inspected pages"
+      "pageUrl": "https://orbi.umons.ac.be/profile?uid=503531",
+      "imageUrl": "https://orbi.umons.ac.be/file/img/myorbi/profile.jpg",
+      "sourceType": "official_faculty",
+      "confidence": "MEDIUM",
+      "identitySignals": [
+        "institution",
+        "department",
+        "stored_roster_url",
+        "profile_markup"
+      ],
+      "retrievedAt": "2026-12-17T05:09:31.147Z",
+      "note": "candidate was the site’s generic placeholder silhouette, rejected on visual review (links run 2026-12-17)"
     },
     "vp-1319": {
       "name": "Doan B. Hoang",
@@ -2026,7 +2045,7 @@
       "name": "Doan-Trung Luu",
       "outcome": "not_found",
       "identitySignals": [],
-      "retrievedAt": "2026-10-14T12:12:28.625Z",
+      "retrievedAt": "2026-12-17T05:07:05.535Z",
       "note": "no identity-verified candidate exposed by inspected pages"
     },
     "vp-1346": {
@@ -2048,14 +2067,14 @@
       "name": "Kim Dang Phung",
       "outcome": "not_found",
       "identitySignals": [],
-      "retrievedAt": "2026-10-14T12:16:45.761Z",
+      "retrievedAt": "2026-12-17T05:09:32.215Z",
       "note": "no identity-verified candidate exposed by inspected pages"
     },
     "vp-1348": {
       "name": "Luong-Viet Phung",
       "outcome": "not_found",
       "identitySignals": [],
-      "retrievedAt": "2026-11-01T17:29:55.950Z",
+      "retrievedAt": "2026-12-17T05:09:52.706Z",
       "note": "no identity-verified candidate exposed by inspected pages"
     },
     "vp-1350": {
@@ -4838,7 +4857,7 @@
       "name": "Anh Dinh",
       "outcome": "not_found",
       "identitySignals": [],
-      "retrievedAt": "2026-10-14T12:15:53.564Z",
+      "retrievedAt": "2026-12-17T05:09:20.182Z",
       "note": "no identity-verified candidate exposed by inspected pages"
     },
     "vp-1376": {
@@ -10292,7 +10311,7 @@
       "name": "Kim Ta Phuoc",
       "outcome": "not_found",
       "identitySignals": [],
-      "retrievedAt": "2026-11-01T17:27:25.477Z",
+      "retrievedAt": "2026-12-17T05:07:44.743Z",
       "note": "no identity-verified candidate exposed by inspected pages"
     },
     "vp-2247": {
@@ -54621,6 +54640,13 @@
       "outcome": "not_found",
       "identitySignals": [],
       "retrievedAt": "2026-12-16T05:06:39.952Z",
+      "note": "no identity-verified candidate exposed by inspected pages"
+    },
+    "vp-1325": {
+      "name": "Bich-Thuy Doan",
+      "outcome": "not_found",
+      "identitySignals": [],
+      "retrievedAt": "2026-12-17T05:06:58.222Z",
       "note": "no identity-verified candidate exposed by inspected pages"
     }
   }
