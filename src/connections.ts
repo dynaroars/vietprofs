@@ -3,15 +3,16 @@ import './connections.css';
 import './stats-components.css';
 import { renderAddFab } from './add-fab.ts';
 import { renderSeeAlso } from './see-also.ts';
-import {
-  cacheBusterQuery,
-  escapeHtml,
-  formatLocalTimestamp,
-  formatNumber,
-  safeHttpUrl,
-} from './utils.ts';
+import { escapeHtml, formatLocalTimestamp, formatNumber, safeHttpUrl } from './utils.ts';
 import { normalizeText } from './search-kit.ts';
-import { displayName, personPath, type Roster, type RosterEntry } from './data.ts';
+import {
+  displayName,
+  personPath,
+  loadRoster,
+  loadRelationships,
+  type Roster,
+  type RosterEntry,
+} from './data.ts';
 import {
   analyzeMentorshipLineages,
   connectionPath,
@@ -339,19 +340,10 @@ function renderError(message: string): string {
     <section class="man-section"><h2>CONNECTIONS</h2><div class="stats-error-box" role="alert"><p class="error-title">Connections data is temporarily unavailable.</p><p class="error-detail">${escapeHtml(message)}</p><button type="button" id="retry-btn" class="retry-btn">Retry</button></div></section>${renderSeeAlso(base, 'connections')}</article></main>${renderAddFab(`${base}submit.html`)}`;
 }
 
-async function fetchJson<T>(path: string): Promise<T> {
-  const response = await fetch(`${base}${path}${cacheBusterQuery()}`);
-  if (!response.ok) throw new Error(`Failed to load ${path}: ${response.status}`);
-  return response.json() as Promise<T>;
-}
-
 async function init(): Promise<void> {
   app.innerHTML = renderLoading();
   try {
-    const [roster, database] = await Promise.all([
-      fetchJson<Roster>('data.json'),
-      fetchJson<RelationshipDatabase>('relationships.json'),
-    ]);
+    const [roster, database] = await Promise.all([loadRoster(), loadRelationships()]);
     const byId = new Map(roster.map((person) => [person.id, person]));
     const edges: Edge[] = database.relationships
       .flatMap((relationship) => {

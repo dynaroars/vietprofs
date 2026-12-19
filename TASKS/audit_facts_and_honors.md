@@ -34,7 +34,7 @@
 5. **Protected values:** Never change an honor on an entry whose `directFields` lists `honors`; a
    conflict goes to an Issue for the owner.
 6. **Submit:** Branch `maintenance/honors-<YYYY-MM-DD>`, run
-   `npm test && npm run build && git diff --check`, commit `public/data.json` and
+   `npm run normalize && npm test && npm run build && git diff --check`, commit `public/data.json` and
    `public/updates.json`, push, and open a PR titled `[scheduled:honors] Honors and degrees
    (<first id>–<last id>)`. In the body, list every entry checked, including those with no change,
    so the next run knows where to resume. Include an evidence table with one row per entry:
@@ -49,7 +49,7 @@
 ## 1. Core Principles & Governance Rules
 
 `directFields` protection and the direct-update rules are defined in `AGENTS.md` ("Direct
-updates"). `npm test` stamps `lastUpdatedAt` on changed entries.
+updates"). `npm run normalize` stamps `lastUpdatedAt` on changed entries.
 
 ---
 
@@ -96,5 +96,5 @@ npm run validate-data
 npm run check-links -- --field honors
 
 # Run full test suite and build validation
-npm test && npm run build && git diff --check
+npm run normalize && npm test && npm run build && git diff --check
 ```

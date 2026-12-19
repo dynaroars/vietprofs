@@ -1,3 +1,4 @@
+import { parsePage } from './html.ts';
 import { stripDiacritics } from '../../src/utils.ts';
 import {
   institutionNames,
@@ -144,14 +145,9 @@ export function peopleLinks(html: string, base: string): string[] {
   const home = new URL(base);
   home.hash = '';
   const links = new Map<string, number>();
-  const visible = html.replace(
-    /<!--[\s\S]*?-->|<(script|style|template)\b[^>]*>[\s\S]*?<\/\1\s*>/gi,
-    ' ',
-  );
-  for (const m of visible.matchAll(
-    /<a\b[^>]*?\shref\s*=\s*["']([^"']+)["'][^>]*>([\s\S]*?)<\/a>/gi,
-  )) {
-    const url = URL.parse(m[1].replace(/&amp;/g, '&'), home);
+  const $ = parsePage(html);
+  for (const a of $('a[href]')) {
+    const url = URL.parse(a.attribs.href, home);
     if (
       !url ||
       url.host !== home.host ||
@@ -162,7 +158,7 @@ export function peopleLinks(html: string, base: string): string[] {
       continue;
     url.hash = '';
     if (url.href === home.href) continue;
-    const label = stripDiacritics(m[2].replace(/<[^>]+>/g, ' '));
+    const label = stripDiacritics($(a).text());
     const words = `${label} ${url.pathname.split('/').filter(Boolean).at(-1) ?? ''}`;
     if (!LINK_WORDS.test(words)) continue;
     const priority = /\b(alumni|former|graduates?|placements?)\b/i.test(words) ? 0 : 1;

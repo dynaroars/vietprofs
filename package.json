@@ -32,7 +32,7 @@
     "normalize-maintenance": "node scripts/maintenance-logs.ts",
     "sync-profile-css": "node scripts/sync-profile-css.ts",
     "build-stats-history": "node scripts/build-stats-history.ts",
-    "pretest": "npm run normalize-alma-maters && npm run sync-phd-advisors && npm run stamp-updates && npm run normalize-maintenance && npm run sync-profile-css && npm run format",
+    "normalize": "npm run normalize-alma-maters && npm run sync-phd-advisors && npm run stamp-updates && npm run normalize-maintenance && npm run sync-profile-css && npm run format",
     "test": "npm run validate-data && npm run typecheck && node --test 'test/*.test.ts'",
     "lint": "biome check .",
     "test:e2e": "npm run build && node --test test/browser-smoke.e2e.ts",
@@ -50,6 +50,7 @@
     "@biomejs/biome": "^2.6.9",
     "@types/node": "^26.6.11",
     "ajv": "^8.20.0",
+    "cheerio": "^1.2.0",
     "playwright": "^1.65.1",
     "typescript": "^7.0.2",
     "vite": "^8.4.0"

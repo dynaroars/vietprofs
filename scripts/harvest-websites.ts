@@ -20,7 +20,8 @@ import { execFile } from 'node:child_process';
 import { parseArgs, promisify } from 'node:util';
 import type { RosterEntry } from '../src/data.ts';
 import { stripDiacritics } from '../src/utils.ts';
-import { runPool, stripHtml } from './lib/utils.ts';
+import { runPool } from './lib/utils.ts';
+import { parsePage, stripHtml } from './lib/html.ts';
 
 const execFileAsync = promisify(execFile);
 
@@ -137,23 +138,19 @@ function labeledLinks(
   base: string,
 ): Array<{ url: string; label: string; explicit: boolean }> {
   const found: Array<{ url: string; label: string; explicit: boolean }> = [];
-  for (const match of html.matchAll(
-    /<a\b[^>]*?href\s*=\s*["']([^"'#][^"']*)["'][^>]*>([\s\S]*?)<\/a>/gi,
-  )) {
-    let url: string;
-    try {
-      url = new URL(match[1].replace(/&amp;/g, '&'), base).toString();
-    } catch {
-      continue;
-    }
+  const $ = parsePage(html);
+  for (const a of $('a[href]')) {
+    const href = a.attribs.href.trim();
+    if (!href || href.startsWith('#')) continue;
+    const url = URL.parse(href, base)?.href;
+    if (!url) continue;
     if (!/^https?:/.test(url) || FILE_LINK.test(url)) continue;
     const host = hostOf(url);
     if (!host || (SOCIAL.test(host) && !/github\.io$/.test(host))) continue;
-    const text = strip(match[2]);
-    const before = strip(html.slice(Math.max(0, (match.index ?? 0) - 160), match.index ?? 0)).slice(
-      -40,
-    );
-    if (GENERIC_TEXT.test(text) || (match.index ?? 0) > html.length * 0.8) continue; // footer territory
+    const text = $(a).text().replace(/\s+/g, ' ').trim();
+    const index = a.startIndex ?? 0;
+    if (GENERIC_TEXT.test(text) || index > html.length * 0.8) continue;
+    const before = strip(html.slice(Math.max(0, index - 160), index)).slice(-40);
     // 'Website: <link>' style field: the label sits right before the link and the link text is the URL or the label itself.
     const explicit =
       PRECEDING_LABEL.test(before) &&

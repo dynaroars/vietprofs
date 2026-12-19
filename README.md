@@ -5,6 +5,15 @@
 This site is maintained by users all around the world (e.g., [submitting new or editing existing entries](https://vietprofs.roars.dev/submit.html)) _and_ AI bots that continuously validate and update the directory database.
 
 
+## Development
+
+Use Node.js 24 or newer and install dependencies with `npm ci`.
+Run `npm test` to validate the roster, check types, and run unit tests without rewriting files.
+Run `npm run build` to generate the site or `npm run test:e2e` to build and test it in Chromium.
+
+After editing the roster or maintenance logs, run `npm run normalize` before testing and review the diff.
+This command normalizes schools and advisors, stamps update dates, rewrites maintenance logs, regenerates profile CSS, and formats source files.
+
 ## Data and contributions
 
 Thanks to [hieuphay.com](https://hieuphay.com/ban-do-kinh-te-viet-nam/) for an initial dataset of

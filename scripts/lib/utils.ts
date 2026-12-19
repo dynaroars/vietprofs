@@ -2,23 +2,6 @@ import { existsSync, readFileSync } from 'node:fs';
 import { homedir } from 'node:os';
 import { join } from 'node:path';
 
-/** Remove markup before decoding any character references in the remaining text. */
-export function stripTags(html: string): string {
-  return html
-    .replace(/<script[\s\S]*?<\/script>/gi, ' ')
-    .replace(/<style[\s\S]*?<\/style>/gi, ' ')
-    .replace(/<[^>]+>/g, ' ');
-}
-
-/** Strip HTML tags, scripts, styles, and common entities down to plain text. */
-export function stripHtml(html: string): string {
-  return stripTags(html)
-    .replace(/&nbsp;|&#160;/g, ' ')
-    .replace(/&amp;/g, '&')
-    .replace(/\s+/g, ' ')
-    .trim();
-}
-
 /** Run an async worker function over `items` with bounded concurrency. */
 export async function runPool<T, R>(
   items: readonly T[],

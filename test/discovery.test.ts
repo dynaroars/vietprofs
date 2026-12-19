@@ -30,6 +30,14 @@ test('default slice is stable during a UTC week and changes on Monday', () => {
   );
   assert.notDeepEqual(selectSeeds(rows, 2, undefined, Date.parse('2026-12-14')), first);
 });
+test('people links handle unquoted attributes and decode labels once', () => {
+  const html = '<a href=/people>Team</a><a title="a > b" href=/index?x=1&amp;y=2>Alumn&#105;</a>';
+  assert.deepEqual(peopleLinks(html, 'https://example.org'), [
+    'https://example.org/index?x=1&y=2',
+    'https://example.org/people',
+  ]);
+});
+
 test('directory links prefer alumni, strip fragments and skip external or unrelated pages', () => {
   const html = `<a href="team">Group</a><a href="team#top">People</a>
  <a href="former.html"><i>Alumni</i></a><a href="/past">Former members</a>

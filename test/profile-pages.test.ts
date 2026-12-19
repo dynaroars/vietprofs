@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import test from 'node:test';
+import { profileCss as stylesheet } from '../scripts/sync-profile-css.ts';
 import {
   fieldPath,
   fieldRegionPath,
@@ -53,7 +54,6 @@ test('generated profile pages use shared styles without page-specific CSS', asyn
     new URL('../scripts/generate-profile-pages.ts', import.meta.url),
     'utf8',
   );
-  const stylesheet = await readFile(new URL('../public/profile.css', import.meta.url), 'utf8');
   const sourceStylesheet = await readFile(new URL('../src/style.css', import.meta.url), 'utf8');
   const sharedStylesheet = await readFile(new URL('../src/roars-ui.css', import.meta.url), 'utf8');
   assert.match(

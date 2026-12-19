@@ -1,5 +1,4 @@
-import { filterRoster, type Roster, type SearchIndex } from './data.ts';
-import type { RelationshipDatabase } from './relationships.ts';
+import { filterRoster, type Roster, locationMatches } from './data.ts';
 import { isUnitedStates } from './utils.ts';
 
 const CONTINENT_QUERIES = new Set([
@@ -22,12 +21,11 @@ interface LocationForQueryOptions {
   institutionType?: string;
   sector?: string;
   employer?: string;
-  relationships?: RelationshipDatabase;
 }
 
 export function locationForQuery(
   roster: Roster,
-  searchIndex: Roster | SearchIndex,
+  matches: Roster,
   {
     query,
     currentLocation,
@@ -38,7 +36,6 @@ export function locationForQuery(
     institutionType = 'all',
     sector = 'all',
     employer = 'all',
-    relationships,
   }: LocationForQueryOptions,
 ): string {
   const value = query.trim();
@@ -65,22 +62,43 @@ export function locationForQuery(
     if (exactInternationalUniversity) return 'World';
   }
 
-  const filters = {
-    query: value,
-    searchScope,
+  const candidates = filterRoster(matches, {
     state,
     field,
     track,
     institutionType,
     sector,
     employer,
-    relationships,
-  };
-  const matchesCurrent = filterRoster(searchIndex, {
-    ...filters,
-    location: currentLocation,
-  }).length;
-  if (matchesCurrent > 0) return currentLocation;
-  const matchesWorld = filterRoster(searchIndex, { ...filters, location: 'World' }).length;
-  return matchesWorld > 0 ? 'World' : currentLocation;
+  });
+  return candidates.length && !candidates.some((person) => locationMatches(person, currentLocation))
+    ? 'World'
+    : currentLocation;
+}
+
+export function directoryParams(filters: {
+  query: string;
+  sector: string;
+  employer: string;
+  state: string;
+  location: string;
+  field: string;
+  track: string;
+  sort: string;
+  health: boolean;
+  insights: boolean;
+}): URLSearchParams {
+  const { query, sector, employer, state, location, field, track, sort, health, insights } =
+    filters;
+  const params = new URLSearchParams();
+  if (query) params.set('q', query);
+  if (sector !== 'all') params.set('sector', sector);
+  if (sector === 'industry' && employer !== 'all') params.set('employer', employer);
+  if (state) params.set('state', state);
+  if (location !== 'World') params.set('loc', location);
+  if (field !== 'all') params.set('field', field);
+  if (track !== 'all') params.set('track', track);
+  if (sort !== 'random') params.set('sort', sort);
+  if (health) params.set('view', 'health');
+  else if (insights) params.set('view', 'insights');
+  return params;
 }

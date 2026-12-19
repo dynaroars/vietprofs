@@ -137,7 +137,7 @@ goes on the `Admin and Staff` track; center directors and other administrative r
 ### Institution type
 
 The `university` field retains the canonical name of the employing institution for compatibility.
-For a university, omit `institutionType` (a missing value means `University`; `npm test` drops an
+For a university, omit `institutionType` (a missing value means `University`; `npm run normalize` drops an
 explicit `University`, so writing it is harmless).
 
 For non-university employers, set `institutionType` to one of the following canonical values:
@@ -630,11 +630,13 @@ Each entry should use the following conventions:
   or an OpenAlex institution city: leave `city` out (keep `state`/`country` if sourced) until a
   source names their site.
 - `lastUpdatedAt` is not stored in `public/data.json`. It lives in `public/updates.json`, keyed by
-  id, and the site merges it in when it loads the roster. Never edit that file by hand: `npm test`
+  id, and the site loads it for recent sorting and the health view.
+  Never edit that file by hand.
+  `npm run normalize`
   (via `npm run stamp-updates`) stamps every entry whose content changed since the last commit, and
   new entries, and drops retired ids. It records when
   roster content for the person last changed; `directFields` doesn't count. For a
-  roster-wide schema or formatting migration, run `SCHEMA_MIGRATION=1 npm test` so it stamps
+  roster-wide schema or formatting migration, run `SCHEMA_MIGRATION=1 npm run normalize` so it stamps
   nothing.
 - Preserve an existing Scholar URL by moving it to `scholarUrl` before replacing `profileUrl`. Verify replacement URLs follow redirects and do not return 404.
 - `rank` is the career level only, one of `Assistant Professor`, `Associate Professor`, `Professor`, `Lecturer`, `Senior Lecturer`, `Researcher`, `Librarian`, or `Administrator` (`npm test` rejects anything else). The track carries the appointment type, and the display combines them ("Assistant Clinical Professor", "Teaching Professor", "Professor Emeritus"). Don't store the published title, a named chair, a department ("of Medicine"), or a leadership role; the linked profile has those, and named chairs go in `honors`. Map by level, not by translating systems: `Clinical Assistant Professor` → `Assistant Professor` (Clinical track); every non-professorial research title (`Research Scientist`, `Staff Scientist`, `Principal`/`Senior Scientist`, `Group Leader`, `Chargé(e)` or `Directeur de recherche`) → `Researcher`, since seniority inside research titles doesn't map consistently across institutions; `Distinguished`/`Full`/`Endowed Professor` → `Professor`. Keep Commonwealth `Lecturer` and `Senior Lecturer` as they are; never equate them with US ranks. A modern UK `Reader` is `Associate Professor`. Leave `rank` empty when the level isn't stated (e.g. a bare emeritus title); never guess.
@@ -643,7 +645,8 @@ Each entry should use the following conventions:
   the source spells them) when an official page, the person's own site or CV, or the dissertation
   states them. Never infer an advisor from a coauthorship, lab membership, or acknowledgment. List
   every doctoral advisor, on the roster or not. An advisor who is on the roster also gets a
-  `doctoral-advisor` relationship in `public/relationships.json`; `npm test`
+  `doctoral-advisor` relationship in `public/relationships.json`.
+  `npm run normalize`
   (`scripts/sync-phd-advisors.ts`) copies that advisor's name into `phdAdvisors` automatically.
   Profile pages show the names on the PhD line (owner decision 2026-11-28, replacing the old
   out-of-roster `external` connections).
@@ -848,7 +851,8 @@ external evidence, document and source it separately instead of presenting it as
 canonical-roster fact.
 
 When changing the observation logic, add tests for the underlying calculation and for empty or
-small filtered rosters. Run `npm test`, `npm run test:e2e`, `npm run build`, and `git diff --check` before submitting
+small filtered rosters.
+Run `npm run normalize`, `npm test`, `npm run test:e2e`, `npm run build`, and `git diff --check` before submitting
 the change.
 
 ## Fields
@@ -1034,6 +1038,7 @@ need the person's name searched fresh rather than re-fetching the same stale URL
 Before committing a roster change, run:
 
 ```bash
+npm run normalize
 npm test
 npm run build
 git diff --check
