@@ -28,7 +28,7 @@ import {
 } from '../src/data.ts';
 import { escapeHtml, formatRosterDate } from '../src/utils.ts';
 import { formatLocation, renderRosterEntry } from '../src/render.ts';
-import { locationForQuery } from '../src/filter-state.ts';
+import { directoryParams, locationForQuery } from '../src/filter-state.ts';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const roster: Roster = JSON.parse(readFileSync(join(__dirname, '../public/data.json'), 'utf8'));
@@ -279,7 +279,7 @@ test('authoritative full Vietnamese names preserve accent marks and Vietnamese o
 test('auto-select location logic widens to World when searching for international countries or faculty', () => {
   const index = buildSearchIndex(roster);
   const select = (query: string) =>
-    locationForQuery(roster, index, { query, currentLocation: 'US' });
+    locationForQuery(roster, filterRoster(index, { query }), { query, currentLocation: 'US' });
   assert.equal(select('France'), 'World');
   assert.equal(select('Australia'), 'World');
   assert.equal(select('Japan'), 'World');
@@ -379,10 +379,42 @@ test('renderRosterEntry keeps Research track chip on Gov & Labs entries when Res
 
 test('locationForQuery keeps US location for scoped PhD queries at international universities', () => {
   const index = buildSearchIndex(roster);
-  const next = locationForQuery(roster, index, {
-    query: 'University of Toronto',
-    searchScope: 'phd',
-    currentLocation: 'US',
-  });
+  const next = locationForQuery(
+    roster,
+    filterRoster(index, { query: 'University of Toronto', searchScope: 'phd' }),
+    {
+      query: 'University of Toronto',
+      searchScope: 'phd',
+      currentLocation: 'US',
+    },
+  );
   assert.equal(next, 'US');
+});
+
+test('directory URLs omit defaults and only retain employers in Industry', () => {
+  const defaults = {
+    query: '',
+    sector: 'all',
+    employer: 'Example',
+    state: '',
+    location: 'World',
+    field: 'all',
+    track: 'all',
+    sort: 'random',
+    health: false,
+    insights: false,
+  };
+  assert.equal(directoryParams(defaults).toString(), '');
+  const params = directoryParams({
+    ...defaults,
+    sector: 'industry',
+    location: 'US',
+    query: 'Connection: co-author',
+  });
+  assert.deepEqual(Object.fromEntries(params), {
+    q: 'Connection: co-author',
+    sector: 'industry',
+    employer: 'Example',
+    loc: 'US',
+  });
 });

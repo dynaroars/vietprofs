@@ -104,5 +104,5 @@ For each deduplicated candidate, verify their current appointment live (`curl -s
 1. Group verified new candidates into **one batched GitHub Issue** of up to 25 (fewer is fine; never pad it), titled `[scheduled:discover] New faculty batch (<N> candidates): <channel and slice>` (scheduled runs follow `TASKS/AUTOMATION.md` "Discover new faculty"). For each candidate include the full name, `find-roster-matches` result, verified rank/track/department/university, official `profileUrl` (HTTP 200), degrees, research areas, honors, source URLs, and a ready-to-paste JSON entry (no `id`). End with a "Coverage" section listing the channel, parameters, and every lead, university, lab, or query examined (rejected leads with the reason), since `maintenance/discovery-leads.json` is gitignored and this is the only record the next run sees.
 2. If you updated `maintenance/network-discovery.json` or any script/doc files, run:
    ```bash
-   npm test && npm run build && git diff --check
+   npm run normalize && npm test && npm run build && git diff --check
    ```

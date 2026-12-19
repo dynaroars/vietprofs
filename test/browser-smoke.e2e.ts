@@ -50,6 +50,71 @@ after(async () => {
   }
 });
 
+test('ordinary searches skip optional data and recent sorting never blocks cards', async () => {
+  const page = await context.newPage();
+  const requests: string[] = [];
+  let release!: () => void;
+  const gate = new Promise<void>((resolve) => {
+    release = resolve;
+  });
+  await page.route(/\/(updates|relationships)\.json/, async (route) => {
+    requests.push(new URL(route.request().url()).pathname);
+    await gate;
+    await route.abort();
+  });
+  try {
+    await page.goto(`${baseUrl}/?q=Nguyen`, { waitUntil: 'domcontentloaded' });
+    await page.locator('.entry').first().waitFor({ timeout: 5000 });
+    assert.deepEqual(requests, []);
+    const pending = page.waitForRequest(/updates\.json/);
+    await page.goto(`${baseUrl}/?sort=recent`, { waitUntil: 'domcontentloaded' });
+    await pending;
+    await page.locator('.entry').first().waitFor({ timeout: 5000 });
+    assert.deepEqual(requests, ['/updates.json']);
+  } finally {
+    release();
+    await page.unrouteAll({ behavior: 'wait' });
+    await page.close();
+  }
+});
+
+test('connection searches preserve shared filters and ignore superseded requests', async () => {
+  const page = await context.newPage();
+  const url = `${baseUrl}/?q=Connection%3A+co-author&loc=US`;
+  for (const changeSearch of [false, true]) {
+    let release!: () => void;
+    const gate = new Promise<void>((resolve) => {
+      release = resolve;
+    });
+    await page.route(/relationships\.json/, async (route) => {
+      await gate;
+      await route.continue();
+    });
+    try {
+      await page.goto(url, { waitUntil: 'domcontentloaded' });
+      await page.getByText('Loading connections…', { exact: true }).waitFor({ timeout: 5000 });
+      if (changeSearch) {
+        await page.locator('#search').press('Escape');
+        await page.locator('#search').fill('Nguyen');
+        await page.waitForURL((u) => u.searchParams.get('q') === 'Nguyen');
+      }
+      const response = page.waitForResponse(/relationships\.json/);
+      release();
+      await response;
+      await page.waitForLoadState('networkidle');
+      await page.locator('.entry').first().waitFor();
+      const params = new URL(page.url()).searchParams;
+      assert.equal(params.get('loc'), 'US');
+      assert.equal(params.get('q'), changeSearch ? 'Nguyen' : 'Connection: co-author');
+      assert.equal(await page.locator('#location-filter').inputValue(), 'US');
+    } finally {
+      release();
+      await page.unrouteAll({ behavior: 'wait' });
+    }
+  }
+  await page.close();
+});
+
 test('directory loads and searching changes the roster', async () => {
   const page = await context.newPage();
   await page.goto(`${baseUrl}/`, { waitUntil: 'networkidle' });

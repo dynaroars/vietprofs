@@ -1,4 +1,4 @@
-// Keeps the routines' work logs in maintenance/ small. Runs before npm test, so a routine that
+// Keeps the routines' work logs in maintenance/ small. Runs during npm run normalize, so a routine that
 // writes either file in an older or expanded layout is normalized rather than failed.
 //
 // portrait-queue.json holds only the work left: pending and unresolved entries as

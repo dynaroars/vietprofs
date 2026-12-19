@@ -28,7 +28,7 @@ Expand roster coverage by finding qualified Vietnamese and Vietnamese-diaspora s
    - Identity-resolved public page (lab site, personal site, Google Scholar) sets `"confirmed": false` (Unconfirmed).
 4. **Local Verification** (run against a scratch copy before filing the Issue, never committed to a branch):
    ```bash
-   npm test && npm run build && git diff --check
+   npm run normalize && npm test && npm run build && git diff --check
    ```
 5. **Issue Submission** (per `AGENTS.md`'s "New entries vs. edits" policy — a new roster ID always goes through an Issue, never a PR or direct commit):
    - For bulk discovery passes, file **batched GitHub Issues (20+ verified candidates per Issue)** rather than one Issue per person (or a single Issue if fewer than 20 candidates are found in a targeted pass), including each candidate's full name, evidence/source URLs, proposed fields (`university`, `country`, `rank`, `track`, `department`, `field`, `profileUrl`, `keywords`, `confirmed`), and eligibility rationale.

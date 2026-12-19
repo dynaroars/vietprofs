@@ -13,7 +13,7 @@
 4. **Thorough Verification Per Candidate:** For every candidate, open the image and look at it, run the face check (`python3 scripts/portrait_faces.py`), check aspect ratio (0.60–1.55), and confirm single-person headshot identity before accepting.
 5. **Per-Run PR Pipeline:** (commands in section 4)
    - Before the first batch, create one topic branch for the run: `git checkout -b maintenance/portraits-$(date -u +%Y%m%d)` (never reuse an old branch name).
-   - After each 10-profile batch: validate (`npm test && npm run build && git diff --check`) and commit it on that branch with `git add public/data.json public/updates.json public/portraits/ maintenance/portrait-provenance.json maintenance/portrait-queue.json` and message `fix(portraits): recover missing portraits (<first id>–<last id>)`.
+   - After each 10-profile batch: validate (`npm run normalize && npm test && npm run build && git diff --check`) and commit it on that branch with `git add public/data.json public/updates.json public/portraits/ maintenance/portrait-provenance.json maintenance/portrait-queue.json` and message `fix(portraits): recover missing portraits (<first id>–<last id>)`.
    - Continue with the next batch on the same branch until the run's batch cap is reached.
    - Push (`git push -u origin HEAD`), open one PR for the run listing every batch, and return to `main`.
 6. **Auditing & Merging Delegation:** Do NOT merge PRs yourself. The dedicated audit agent running `TASKS/AUDIT_ISSUES_PRS.md` will review, test, squash-merge, and delete PR branches.
@@ -65,7 +65,7 @@ A non-`ok` verdict means "look at the image", not "delete": the detector can mis
 ### B. Removing a Wrong Portrait
 Remove a confirmed non-human or wrong portrait by hand, only after looking at the image: delete the
 file under `public/portraits/`, drop `portrait`/`portraitSource` from the entry (never on an
-entry whose `directFields` protect them); `npm test` stamps `lastUpdatedAt`. Aspect ratio alone is not
+entry whose `directFields` protect them); `npm run normalize` stamps `lastUpdatedAt`. Aspect ratio alone is not
 evidence — a ratio-only bulk purge once removed 103 valid headshots (#106).
 
 ### C. Visual Inspection Protocol
@@ -118,7 +118,7 @@ lists only the work left: `{ id, batch, status, note? }` for pending and unresol
 Only then:
 
 ```bash
-npm test && npm run build && git diff --check
+npm run normalize && npm test && npm run build && git diff --check
 git checkout -b maintenance/portraits-$(date -u +%Y%m%d)   # first batch only; later batches stay on it
 git add public/data.json public/updates.json public/portraits/ maintenance/portrait-provenance.json maintenance/portrait-queue.json
 git commit -m "fix(portraits): recover missing portraits (<first id>–<last id>)"

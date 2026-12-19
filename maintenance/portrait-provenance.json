@@ -2096,7 +2096,7 @@
       "name": "Anh-Tuan Dinh-Xuan",
       "outcome": "not_found",
       "identitySignals": [],
-      "retrievedAt": "2026-10-14T12:17:11.512Z",
+      "retrievedAt": "2026-12-18T05:07:20.365Z",
       "note": "no identity-verified candidate exposed by inspected pages"
     },
     "vp-1354": {
@@ -2169,7 +2169,7 @@
       "name": "Le Mai Tu",
       "outcome": "not_found",
       "identitySignals": [],
-      "retrievedAt": "2026-10-14T12:17:52.730Z",
+      "retrievedAt": "2026-12-18T05:07:44.983Z",
       "note": "no identity-verified candidate exposed by inspected pages"
     },
     "vp-1368": {
@@ -2190,10 +2190,18 @@
     },
     "vp-1370": {
       "name": "Quôc Dinh Nguyên",
-      "outcome": "not_found",
-      "identitySignals": [],
-      "retrievedAt": "2026-10-14T12:18:09.456Z",
-      "note": "no identity-verified candidate exposed by inspected pages"
+      "outcome": "found",
+      "identitySignals": [
+        "name",
+        "institution",
+        "image_alt"
+      ],
+      "retrievedAt": "2026-12-18T05:18:12.597Z",
+      "note": "Candidate stored after visual review",
+      "pageUrl": "https://www.chumontreal.qc.ca/crchum/chercheurs/quoc-dinh-nguyen",
+      "imageUrl": "https://www.chumontreal.qc.ca/sites/default/files/styles/researcher_17_20_desktop/public/quoc-dinh-nguyen_5.webp?itok=TU52D6ib",
+      "sourceType": "official_faculty",
+      "confidence": "MEDIUM"
     },
     "vp-1373": {
       "name": "Nghiem B. Ha",
@@ -2215,14 +2223,14 @@
       "name": "Trang D. Trinh",
       "outcome": "not_found",
       "identitySignals": [],
-      "retrievedAt": "2026-10-14T12:18:26.869Z",
+      "retrievedAt": "2026-12-18T05:10:16.217Z",
       "note": "no identity-verified candidate exposed by inspected pages"
     },
     "vp-1375": {
       "name": "Tri A. Dinh",
       "outcome": "not_found",
       "identitySignals": [],
-      "retrievedAt": "2026-10-14T12:18:41.919Z",
+      "retrievedAt": "2026-12-18T05:10:39.236Z",
       "note": "no identity-verified candidate exposed by inspected pages"
     },
     "vp-1377": {
@@ -2245,15 +2253,25 @@
       "name": "Cat Khanh Vuong",
       "outcome": "not_found",
       "identitySignals": [],
-      "retrievedAt": "2026-10-14T12:19:11.432Z",
+      "retrievedAt": "2026-12-18T05:10:58.147Z",
       "note": "no identity-verified candidate exposed by inspected pages"
     },
     "vp-1380": {
       "name": "Quoc Vuong Tran",
       "outcome": "not_found",
-      "identitySignals": [],
-      "retrievedAt": "2026-10-14T12:19:29.570Z",
-      "note": "no identity-verified candidate exposed by inspected pages"
+      "pageUrl": "https://eradb-ref.yamanashi.ac.jp/html/100007100_en.html",
+      "imageUrl": "https://eradb-ref.yamanashi.ac.jp/html/img/100007100",
+      "sourceType": "official_faculty",
+      "confidence": "MEDIUM",
+      "identitySignals": [
+        "institution",
+        "department",
+        "rank",
+        "stored_roster_url",
+        "profile_markup"
+      ],
+      "retrievedAt": "2026-12-18T05:11:20.183Z",
+      "note": "Only candidate on the official Yamanashi profile is a generic grey silhouette placeholder; rejected after visual review (links rotation 2026-12-18)"
     },
     "vp-1381": {
       "name": "Nhu Khue Vuong",
@@ -3123,16 +3141,17 @@
       "name": "Xuan Bich Trinh",
       "outcome": "not_found",
       "pageUrl": "https://www.uantwerpen.be/en/staff/xuanbich-trinh/",
+      "imageUrl": "https://www.uantwerpen.be/thumb/8e943cfcc130927f22b44c21f79b9178/assets/img/personeel/w400-h400-cc/08280.jpg",
       "sourceType": "official_faculty",
-      "confidence": "MEDIUM",
+      "confidence": "HIGH",
       "identitySignals": [
         "name",
         "institution",
         "department",
         "stored_roster_url"
       ],
-      "retrievedAt": "2026-11-18T11:06:32.073Z",
-      "note": "review --store failed: face check none (0 faces)"
+      "retrievedAt": "2026-12-18T05:09:02.224Z",
+      "note": "candidate failed face check: none (0 faces)"
     },
     "vp-0615": {
       "name": "Nguyen Viet Dang",
@@ -15040,21 +15059,21 @@
       "name": "Yen Hai Doan",
       "outcome": "not_found",
       "identitySignals": [],
-      "retrievedAt": "2026-11-04T11:05:59.674Z",
+      "retrievedAt": "2026-12-18T05:09:04.101Z",
       "note": "no identity-verified candidate exposed by inspected pages"
     },
     "vp-1371": {
       "name": "Minh-Son To",
       "outcome": "not_found",
       "identitySignals": [],
-      "retrievedAt": "2026-11-14T22:43:45.347Z",
+      "retrievedAt": "2026-12-18T05:09:47.443Z",
       "note": "no identity-verified candidate exposed by inspected pages"
     },
     "vp-1372": {
       "name": "Nhung T. H. Trinh",
       "outcome": "not_found",
       "identitySignals": [],
-      "retrievedAt": "2026-11-04T11:06:32.082Z",
+      "retrievedAt": "2026-12-18T05:10:07.400Z",
       "note": "no identity-verified candidate exposed by inspected pages"
     },
     "vp-1402": {
@@ -54940,6 +54959,20 @@
         "stored_roster_url"
       ],
       "retrievedAt": "2026-12-18T03:31:51.604Z"
+    },
+    "vp-1361": {
+      "name": "Q. Thai Dinh",
+      "outcome": "not_found",
+      "identitySignals": [],
+      "retrievedAt": "2026-12-18T05:07:28.928Z",
+      "note": "no identity-verified candidate exposed by inspected pages"
+    },
+    "vp-1364": {
+      "name": "Vincent Quoc-Huy Trinh",
+      "outcome": "not_found",
+      "identitySignals": [],
+      "retrievedAt": "2026-12-18T05:08:18.950Z",
+      "note": "no identity-verified candidate exposed by inspected pages"
     }
   }
 }

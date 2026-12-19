@@ -13,6 +13,7 @@
 // Every candidate still requires live verification and `npm run find-roster-matches`
 // before filing a `New candidate:` GitHub Issue.
 import { readFile, writeFile } from 'node:fs/promises';
+import { parsePage } from './lib/html.ts';
 import { parseArgs } from 'node:util';
 import type { RosterEntry } from '../src/data.ts';
 import { namesMatch, nameTokens } from '../src/identity.ts';
@@ -244,24 +245,9 @@ type CandidateHit = {
   orcidHits?: Array<{ orcid: string; name: string; institution: string }>;
 };
 
-function decodeEntities(text: string): string {
-  return text
-    .replace(/&amp;/g, '&')
-    .replace(/&lt;/g, '<')
-    .replace(/&gt;/g, '>')
-    .replace(/&quot;/g, '"')
-    .replace(/&#39;/g, "'")
-    .replace(/&nbsp;/g, ' ');
-}
-
-function stripTags(htmlText: string): string {
-  return decodeEntities(htmlText.replace(/<[^>]+>/g, ' '))
-    .replace(/\s+/g, ' ')
-    .trim();
-}
-
 function cleanEditorName(raw: string): string {
-  return stripTags(raw)
+  return raw
+    .trim()
     .replace(/^(?:Prof\.|Dr\.|Assoc\.|Assist\.|A\/Prof\.)\s+/i, '')
     .replace(
       /,?\s*\b(?:PhD|Ph\.D\.|MD|M\.D\.|DPhil|DrPH|PharmD|DVM|DEng|MSc|MA|MBA|MPH|BA|DM|FRCSC|FACS|Dr\.?\s*med\.?|Dr\.?\s*rer\.?\s*nat\.?|Dr\.?\s*ing\.?|Dr\.?\s*phil\.?|Dr\.?\s*Habil\.?)\b.*$/i,
@@ -277,15 +263,16 @@ function parseVirtualPc(
   sourceId: string,
 ): Array<{ name: string; role: string; senior: boolean }> {
   const out: Array<{ name: string; role: string; senior: boolean }> = [];
-  const tokenRe = /<(h[23])[^>]*>([\s\S]*?)<\/\1>|<div[^>]*reviewer-block[^>]*>([\s\S]*?)<\/div>/gi;
+  const $ = parsePage(htmlText);
+  $('br').replaceWith('\n');
   let section = '';
-  for (const m of htmlText.matchAll(tokenRe)) {
-    if (m[1]) {
-      const h = stripTags(m[2] ?? '');
-      if (h) section = h;
-    } else if (m[3]) {
+  for (const node of $('h2,h3,div.reviewer-block')) {
+    const text = $(node).text().trim();
+    if (node.name !== 'div') {
+      if (text) section = text;
+    } else {
       const senior = /area chair|meta reviewer|\bsac\b/i.test(section);
-      for (const piece of m[3].split(/<br\s*\/?>/i)) {
+      for (const piece of text.split('\n')) {
         const name = cleanEditorName(piece);
         if (name && name.length <= 60 && isHighSignalVietnameseName(name)) {
           out.push({ name, role: `${sourceId}:${section || 'PC'}`, senior });
@@ -301,11 +288,11 @@ function parseNatureEditors(
   sourceId: string,
 ): Array<{ name: string; role: string; affiliation: string; senior: boolean }> {
   const out: Array<{ name: string; role: string; affiliation: string; senior: boolean }> = [];
-  const re =
-    /<h3[^>]*class="[^"]*app-avatar-card__heading[^"]*"[^>]*>([\s\S]*?)<\/h3>\s*<div[^>]*u-line-height-tight[^>]*>([\s\S]*?)<\/div>/gi;
-  for (const m of htmlText.matchAll(re)) {
-    const name = cleanEditorName(m[1] ?? '');
-    const affiliation = stripTags(m[2] ?? '');
+  const $ = parsePage(htmlText);
+  for (const heading of $('h3.app-avatar-card__heading')) {
+    const affiliation = $(heading).next('div.u-line-height-tight').text().trim();
+    if (!affiliation) continue;
+    const name = cleanEditorName($(heading).text());
     if (!name || !isHighSignalVietnameseName(name)) continue;
     if (/\bVietnam\b/i.test(affiliation)) continue;
     out.push({ name, role: `${sourceId}:Editorial Board`, affiliation, senior: true });
@@ -318,11 +305,10 @@ function parseLineText(
   sourceId: string,
 ): Array<{ name: string; role: string; affiliation: string; senior: boolean }> {
   const out: Array<{ name: string; role: string; affiliation: string; senior: boolean }> = [];
-  const cleaned = htmlText
-    .replace(/<(script|style)[^>]*>[\s\S]*?<\/\1>/gi, ' ')
-    .replace(/<\/?(?:p|div|li|tr|br|td|h[1-6])[^>]*>/gi, '\n');
-  for (const rawLine of cleaned.split('\n')) {
-    const line = stripTags(rawLine);
+  const $ = parsePage(htmlText);
+  $('p,div,li,tr,br,td,h1,h2,h3,h4,h5,h6').before('\n').after('\n');
+  for (const rawLine of $.root().text().split('\n')) {
+    const line = rawLine.replace(/\s+/g, ' ').trim();
     if (!line || line.length > 220) continue;
     const head = line.split(/[,(|–—-]/)[0]?.trim() ?? '';
     const name = cleanEditorName(head);

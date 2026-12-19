@@ -16,6 +16,14 @@ const person = {
 const page = { url: person.profileUrl, stored: true, sourceType: 'official_faculty' } as const;
 const candidates = (html: string) => imageCandidates(`Example University ${html}`, page, person);
 
+test('image evidence survives unquoted sources and reordered preview attributes', () => {
+  const [image] = candidates('<img alt="Linh Tr&#7847;n" src=/p.jpg>');
+  assert.equal(image.altHasNameEvidence, true);
+  const [preview] = candidates('<meta content=/linh-tran.jpg property=og:image>');
+  assert.ok(preview.identitySignals.includes('social_preview'));
+  assert.deepEqual(candidates('<!-- <img src=/linh-tran.jpg> -->'), []);
+});
+
 test('tracking pixels and share widgets never become portrait candidates', () => {
   for (const u of [
     'https://dx.mountain.com/spx',

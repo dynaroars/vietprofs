@@ -83,8 +83,6 @@ export {
   TRACKS,
 } from './roster-constants.ts';
 
-let rosterPromise: Promise<Roster> | null = null;
-let relationshipsPromise: Promise<RelationshipDatabase> | null = null;
 const relationshipIndexCache = new WeakMap<
   RelationshipDatabase,
   Map<string, AcademicRelationship[]>
@@ -216,34 +214,21 @@ export function buildSearchIndex(roster: Roster): SearchIndex {
   if (cachedIndex) return cachedIndex;
   const index: SearchIndex = {
     roster,
-    fieldsByPerson: new WeakMap(
-      roster.map((person): [RosterEntry, IndexedField[]] => [person, indexPersonFields(person)]),
-    ),
+    fieldsByPerson: new WeakMap(),
   };
   searchIndexCache.set(roster, index);
   return index;
 }
 
-export function loadRoster(): Promise<Roster> {
-  if (rosterPromise) return rosterPromise;
-  const cacheBuster = cacheBusterQuery();
-  rosterPromise = Promise.all([
-    fetch(`${import.meta.env.BASE_URL}data.json${cacheBuster}`),
-    // Update dates are optional decoration: the directory still works without them.
-    fetch(`${import.meta.env.BASE_URL}updates.json${cacheBuster}`)
-      .then((response) => (response.ok ? (response.json() as Promise<RosterUpdates>) : {}))
-      .catch(() => ({})),
-  ])
-    .then(async ([res, updates]) => {
-      if (!res.ok) throw new Error(`Failed to load data.json: ${res.status}`);
-      return withUpdates((await res.json()) as Roster, updates);
-    })
-    .catch((err) => {
-      rosterPromise = null;
-      throw err;
-    });
-  return rosterPromise;
+async function fetchJson<T>(path: string): Promise<T> {
+  const response = await fetch(import.meta.env.BASE_URL + path + cacheBusterQuery());
+  if (!response.ok) throw new Error(`Failed to load ${path}: ${response.status}`);
+  return response.json() as Promise<T>;
 }
+
+export const loadRoster = () => fetchJson<Roster>('data.json');
+export const loadRelationships = () => fetchJson<RelationshipDatabase>('relationships.json');
+export const loadUpdates = () => fetchJson<RosterUpdates>('updates.json');
 
 export type Sector = 'academia' | 'labs' | 'industry';
 export const SECTORS: readonly Sector[] = ['academia', 'labs', 'industry'];
@@ -261,20 +246,6 @@ export function sectorOf(person: Pick<RosterEntry, 'institutionType' | 'track'>)
   if (isCorporatePolicyEntry(person) && !isLabEntry(person)) return 'industry';
   if (isGovPolicyEntry(person) || institutionTypeOf(person) !== 'University') return 'labs';
   return 'academia';
-}
-
-export function loadRelationships(): Promise<RelationshipDatabase> {
-  if (relationshipsPromise) return relationshipsPromise;
-  relationshipsPromise = fetch(`${import.meta.env.BASE_URL}relationships.json${cacheBusterQuery()}`)
-    .then((res) => {
-      if (!res.ok) throw new Error(`Failed to load relationships.json: ${res.status}`);
-      return res.json() as Promise<RelationshipDatabase>;
-    })
-    .catch(() => {
-      relationshipsPromise = null;
-      return { version: 1, updatedAt: new Date(0).toISOString(), relationships: [] };
-    });
-  return relationshipsPromise;
 }
 
 // filter(Boolean) doesn't narrow `(string | undefined)[]` to `string[]`, and every unique*()

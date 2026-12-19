@@ -366,7 +366,7 @@ For each head, compare the roster with its merge base against `55e98cf9` and gro
 Apply a change in a scratch copy only if the old value still matches.
 None of the 2,013 changes overlapped on the same field of the same person.
 For maintenance records, compare by ID and include the 43 portrait files separately.
-Let `npm test` stamp update times, then run the comparison above.
+Run `npm run normalize` to stamp update times, then run the comparison above.
 Count each person once for each outcome.
 The combined roster passed 285 unit tests, 40 browser tests including the mobile checks, the build and lint.
 We checked the degree institutions in the structured data on all 5,512 generated pages.

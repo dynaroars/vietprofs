@@ -1,3 +1,4 @@
+import { parsePage } from './html.ts';
 import { stripDiacritics } from '../../src/utils.ts';
 
 export type Person = {
@@ -181,11 +182,11 @@ function hasPortraitName(alt: string): boolean {
   return /^\p{Lu}[\p{L}.'’-]+\s+\p{Lu}[\p{L}.'’-]+/u.test(name);
 }
 
-function folderPhoto(name: string, path: string, tag: string): boolean {
+function folderPhoto(name: string, path: string, attrs: Record<string, string>): boolean {
   if (!hasNameEvidence(name, path)) return false;
   if (/\/(?:members|auteurs|connections-images)\//i.test(path)) return true;
-  const width = Number(tag.match(/\swidth=["']?(\d+)(?:px)?(?=["'\s/>])/i)?.[1]);
-  const height = Number(tag.match(/\sheight=["']?(\d+)(?:px)?(?=["'\s/>])/i)?.[1]);
+  const width = Number(attrs.width?.replace(/px$/i, ''));
+  const height = Number(attrs.height?.replace(/px$/i, ''));
   return width >= 120 && height >= 120 && width / height >= 0.6 && width / height <= 1.55;
 }
 
@@ -206,15 +207,18 @@ export function imageCandidates(html: string, page: Page, person: Person): Candi
   // evidence once, and only when at least one candidate qualifies.
   let pageWords: Set<string> | undefined;
   const conflictingLabels = new Set<string>();
-  const add = (raw: string, context: string, allowUnnamed = true) => {
-    const imageUrl = absoluteUrl(cleanUrl(raw), page.url);
+  const add = (
+    raw: string,
+    attrs: Record<string, string> = {},
+    allowUnnamed = true,
+    preview = false,
+  ) => {
+    const imageUrl = absoluteUrl(raw, page.url);
     if (!raw.trim() || nonPortraitUrl(imageUrl)) return;
     const parsedUrl = new URL(imageUrl);
     const path = imagePath(parsedUrl);
     if (/\{\{|<svg\b/i.test(path)) return;
-    const labels = (
-      context.match(/\s(?:class|id|alt|title|aria-label)\s*=\s*(["'])[^"']*\1/gi) ?? []
-    ).join(' ');
+    const labels = [attrs.class, attrs.id, attrs.alt, attrs.title, attrs['aria-label']].join(' ');
     const low = `${path} ${labels}`.toLowerCase();
     // Frames and scripts (cookie banners, chat widgets) also match the generic src= pattern.
     // Keep image-serving dynamic endpoints such as photo.php or PhotoHandler.aspx.
@@ -225,26 +229,19 @@ export function imageCandidates(html: string, page: Page, person: Person): Candi
     )
       return;
     const urlHasName = namesImage(person.name, path);
-    const altMatch = context.match(/\salt\s*=\s*(["'])([^"']*)\1/i);
-    const altHasName = Boolean(altMatch && hasNameEvidence(person.name, altMatch[2]));
-    // Repeated src-only matches must not erase contradictory alt text.
-    if (altMatch && !altHasName && hasPortraitName(altMatch[2])) conflictingLabels.add(imageUrl);
-    // Test the path and markup, not the hostname, and match short words whole: "search" used to
-    // reject every image on researchmap.jp, research.monash.edu, researchers.mq.edu.au, and so on.
-    // Drop event handlers first: Pure portals put a "no-portrait" fallback in every photo's onerror.
-    const screened =
-      `${parsedUrl.pathname} ${context.replace(/\son[a-z]+=(["'])[\s\S]*?\1/gi, '')}`.toLowerCase();
+    const alt = attrs.alt ?? '';
+    const altHasName = hasNameEvidence(person.name, alt);
+    if (!altHasName && hasPortraitName(alt)) conflictingLabels.add(imageUrl);
+    // Ignore event handlers such as onerror fallbacks, and unrelated hostnames.
     if (
       /no[-_ ]?(portrait|photo|image)|place[-_ ]?holder|logo|favicon|sprite|gravatar|wordmark|monogram|banner|silhouette|blank|default[-_ ]?(profile|avatar|image|photo)/i.test(
-        screened,
+        low,
       )
     )
       return;
     if (
-      /(?<![a-z])(?:icons?|qr|nav|menu|search|arrow)(?![a-z])/i.test(screened) ||
-      (!urlHasName &&
-        !altHasName &&
-        /(?<![a-z])(?:header|hero|background)(?![a-z])/i.test(screened))
+      /(?<![a-z])(?:icons?|qr|nav|menu|search|arrow)(?![a-z])/i.test(low) ||
+      (!urlHasName && !altHasName && /(?<![a-z])(?:header|hero|background)(?![a-z])/i.test(low))
     )
       return;
     const named = urlHasName || altHasName || hasNameEvidence(person.name, labels);
@@ -258,7 +255,7 @@ export function imageCandidates(html: string, page: Page, person: Person): Candi
       (/profile|portrait|headshot|avatar|mugshot|(?<![a-z])(?:me|photo|pic|bio|self|my picture)(?![a-z])/i.test(
         `${path.split('/').pop()} ${labels}`,
       ) ||
-        folderPhoto(person.name, path, context));
+        folderPhoto(person.name, path, attrs));
     if (!named && !profileMarkup) return;
     pageWords ??= new Set(normalizedWords(html.slice(0, 200_000)));
     const identity = identitySignals(person, named, low, page, pageWords);
@@ -269,7 +266,7 @@ export function imageCandidates(html: string, page: Page, person: Person): Candi
     if (/\.(?:jpe?g|png|webp)(?:[/?#]|$)/i.test(imageUrl)) score += 5;
     // Page previews can be shared across a whole department. Prefer the
     // visible image when the same URL also appears on the page.
-    if (/^<meta\b/i.test(context)) {
+    if (preview) {
       identity.push('social_preview');
       score -= 1;
     }
@@ -282,55 +279,50 @@ export function imageCandidates(html: string, page: Page, person: Person): Candi
       score,
     });
   };
-  // Exclude non-image elements and one-pixel beacons before any of
-  // the attribute fallbacks, including lazy sources and srcset.
-  const markup = html
-    .replace(/<(?:iframe|script|embed|object)\b[^>]*>/gi, '')
-    .replace(/<img\b[^>]*>/gi, (tag) => {
-      if (/\s(?:width|height)\s*=\s*["']?[01](?:px)?(?=["'\s/>])/i.test(tag)) return '';
-      const alt = tag.match(/\salt\s*=\s*(["'])(.*?)\1/i)?.[2] ?? '';
-      return /\b(?:exterior profile of|meets with|poses with|group (?:photo|portrait)|group of)\b/i.test(
+  const $ = parsePage(html);
+  $('iframe,embed,object').remove();
+  for (const node of $(
+    'meta[content],img,source,[data-src],[data-lazy-src],[data-original],[data-image],[imageurl]',
+  )) {
+    const attrs = node.attribs;
+    if (node.name === 'meta') {
+      if (/^(og:image|twitter:image)$/i.test(attrs.property ?? attrs.name ?? ''))
+        add(attrs.content, attrs, true, true);
+      continue;
+    }
+    const alt = attrs.alt ?? '';
+    if ([attrs.width, attrs.height].some((value) => /^[01](px)?$/i.test(value))) continue;
+    if (
+      /\b(?:exterior profile of|meets with|poses with|group (?:photo|portrait)|group of)\b/i.test(
         alt,
       )
-        ? ''
-        : tag;
-    });
-  for (const match of markup.matchAll(
-    /<meta\b[^>]+(?:property|name)=["'](?:og:image|twitter:image)["'][^>]+content=["']([^"']+)["'][^>]*>/gi,
-  ))
-    add(match[1], match[0]);
-  for (const match of markup.matchAll(/<img\b[^>]*\bsrc=["']([^"']+)["'][^>]*>/gi))
-    add(match[1], match[0]);
-  for (const match of markup.matchAll(
-    /<img\b[^>]*\b(?:data-src|data-lazy-src|data-original|data-image)=["']([^"']+)["'][^>]*>/gi,
-  ))
-    add(match[1], match[0]);
-  for (const match of markup.matchAll(
-    /\b(?:src|data-src|data-lazy-src|data-original|data-image|imageUrl)=["']([^"']+)["']/gi,
-  ))
-    add(match[1], match[0]);
-  // Some staff cards expose the portrait only in srcset. Preserve their
-  // labels. A comma can also occur inside a crop URL or data URI.
-  for (const [tag] of markup.matchAll(/<(?:img|source)\b[^>]*>/gi)) {
-    // Extra sizes of a lone unnamed portrait do not form a gallery.
-    const primary = !/\ssrc=["'](?!data:)[^"']+["']/i.test(tag);
-    const alt = tag.match(/\salt\s*=\s*(["'])(.*?)\1/i)?.[2] ?? '';
-    for (const match of tag.matchAll(/\s(?:data-)?srcset=["']([^"']+)["']/gi))
-      for (const source of match[1].matchAll(/(\S+)(?:\s+[\d.]+[wx]\s*(?:,|$))?/gi))
-        add(
-          source[1].replace(/,+$/, ''),
-          primary || hasPortraitName(alt) ? tag : match[0],
-          primary,
-        );
+    )
+      continue;
+    for (const key of [
+      'src',
+      'data-src',
+      'data-lazy-src',
+      'data-original',
+      'data-image',
+      'imageurl',
+    ]) {
+      if (attrs[key]) add(attrs[key], attrs);
+    }
+    // Additional sizes of a single unnamed photo do not constitute a gallery.
+    const primary = !attrs.src || /^data:/i.test(attrs.src);
+    for (const sizes of [attrs.srcset, attrs['data-srcset']]) {
+      if (!sizes) continue;
+      for (const source of sizes.matchAll(/(\S+)(?:\s+[\d.]+[wx]\s*(?:,|$))?/gi))
+        add(source[1].replace(/,+$/, ''), primary || hasPortraitName(alt) ? attrs : {}, primary);
+    }
   }
-  // JSON values are only usable as absolute or root-relative URLs: a bare filename such as Pure's
-  // "image" : "u1147545.jpg" isn't relative to the page and resolves to a path that doesn't exist.
-  for (const match of markup.matchAll(/"image"\s*:\s*"([^"]+)"/gi))
-    if (/^(?:https?:)?\//i.test(match[1])) add(match[1], match[0]);
-  for (const match of markup.matchAll(
+  // Embedded JSON and CSS use their own syntax, outside HTML attributes.
+  for (const match of html.matchAll(/"image"\s*:\s*"([^"]+)"/gi))
+    if (/^(?:https?:)?\//i.test(match[1])) add(cleanUrl(match[1]));
+  for (const match of html.matchAll(
     /background-image\s*:\s*url\((?:["']?)([^)'"\s]+)(?:["']?)\)/gi,
   ))
-    add(match[1], match[0]);
+    add(cleanUrl(match[1]));
   const ranked = rankedCandidates(candidates);
   for (const item of ranked)
     if (conflictingLabels.has(item.imageUrl)) item.identitySignals.push('conflicting_label');

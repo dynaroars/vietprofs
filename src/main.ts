@@ -21,6 +21,9 @@ import {
   institutionTypeOf,
   loadRelationships,
   loadRoster,
+  loadUpdates,
+  withUpdates,
+  type RosterUpdates,
   locationMatches,
   personPath,
   regionPath,
@@ -48,7 +51,7 @@ import {
   loadRecentProfiles,
   toggleFavorite,
 } from './favorites-store.ts';
-import { locationForQuery } from './filter-state.ts';
+import { directoryParams, locationForQuery } from './filter-state.ts';
 import { renderAddFab } from './add-fab.ts';
 import { ICONS } from './see-also.ts';
 import { renderShareMenu } from './share.ts';
@@ -586,7 +589,6 @@ async function init() {
   renderShell();
 
   let roster: Roster;
-  const relationshipsPromise = loadRelationships();
   try {
     // Keep one randomized order for the day so the default directory view is fair without
     // reshuffling on every reload or crawl.
@@ -597,11 +599,9 @@ async function init() {
       '<p class="empty-state">Could not load the roster. Please refresh the page or try again later.</p>';
     return;
   }
-  let relationshipDatabase: Awaited<ReturnType<typeof loadRelationships>> = {
-    version: 1,
-    updatedAt: '',
-    relationships: [],
-  };
+  let connections: ReturnType<typeof loadRelationships> | undefined;
+  let dates: RosterUpdates | undefined;
+  let datesRequest: ReturnType<typeof loadUpdates> | undefined;
   const searchIndex = buildSearchIndex(roster);
   const fieldByPerson = new WeakMap<RosterEntry, string>(
     roster.map((person) => [
@@ -801,23 +801,6 @@ async function init() {
       : { scope: 'all', query: searchInput.value, isKeyword: false };
   }
 
-  function autoSelectLocationForQuery() {
-    const { scope, query } = effectiveSearch();
-    const nextLocation = locationForQuery(roster, searchIndex, {
-      query,
-      searchScope: scope,
-      state: filterState.state,
-      currentLocation: filterState.location,
-      field: filterState.field,
-      track: filterState.track,
-      sector: activeSector,
-      employer: activeSector === 'industry' ? filterState.employer : 'all',
-      relationships: relationshipDatabase,
-    });
-    filterState.location = nextLocation;
-    locationSelect.value = nextLocation;
-  }
-
   function optionElement(value: string, label: string): HTMLOptionElement {
     const option = document.createElement('option');
     option.value = value;
@@ -903,22 +886,12 @@ async function init() {
     .filter((track) => (trackCounts.get(track) ?? 0) > 0)
     .sort((a, b) => (trackCounts.get(b) ?? 0) - (trackCounts.get(a) ?? 0) || a.localeCompare(b));
 
-  function updateDropdownCounts(pass = 0, prefilteredQuery?: Roster) {
-    const { scope, query } = effectiveSearch();
+  function updateDropdownCounts(queryMatches: Roster, pass = 0): Roster {
     const currentLoc = filterState.location || 'World';
     const currentField = filterState.field || 'all';
     const currentTrack = filterState.track || 'all';
     const currentEmployer = activeSector === 'industry' ? filterState.employer || 'all' : 'all';
 
-    // Run the expensive text/relationship filter once per update, then derive every dropdown's
-    // counts from lightweight predicate passes over that subset.
-    const queryMatches =
-      prefilteredQuery ??
-      filterRoster(searchIndex, {
-        query,
-        searchScope: scope,
-        relationships: relationshipDatabase,
-      });
     const stateMatches = filterState.state
       ? filterRoster(queryMatches, { state: filterState.state })
       : queryMatches;
@@ -1066,8 +1039,7 @@ async function init() {
         settledField !== currentField ||
         settledTrack !== currentTrack)
     ) {
-      updateDropdownCounts(1, queryMatches);
-      return;
+      return updateDropdownCounts(queryMatches, 1);
     }
 
     // A closed dropdown shows only its choice; the counts are for comparing options in the open list.
@@ -1075,10 +1047,9 @@ async function init() {
       const selected = select.selectedOptions[0];
       if (selected) selected.textContent = selected.textContent?.replace(/ \([\d,]+\)$/, '') ?? '';
     }
-  }
-
-  function initializeDropdowns() {
-    updateDropdownCounts();
+    return settledTrack === 'all'
+      ? trackContext
+      : trackContext.filter((person) => person.track === settledTrack);
   }
 
   const sectorRoster = () => (activeSector === 'all' ? roster : roster.filter(sectorMatches));
@@ -1210,7 +1181,7 @@ async function init() {
     ],
     'all',
   );
-  initializeDropdowns();
+  updateDropdownCounts(roster);
   applyUrlState(new URLSearchParams(window.location.search));
 
   const DIRECTORY_TITLE = document.title;
@@ -1220,19 +1191,12 @@ async function init() {
   let historyReady = false;
 
   function syncUrl() {
-    const next = new URLSearchParams();
-    const searchQuery = searchQueryValue();
-    if (searchQuery) next.set('q', searchQuery);
-    if (activeSector !== 'all') next.set('sector', activeSector);
-    if (activeSector === 'industry' && employerSelect.value !== 'all')
-      next.set('employer', employerSelect.value);
-    if (filterState.state) next.set('state', filterState.state);
-    if (locationSelect.value !== 'World') next.set('loc', locationSelect.value);
-    if (fieldSelect.value !== 'all') next.set('field', fieldSelect.value);
-    if (trackSelect.value !== 'all') next.set('track', trackSelect.value);
-    if (sortSelect.value !== 'random') next.set('sort', sortSelect.value);
-    if (filterState.health) next.set('view', 'health');
-    else if (filterState.insights) next.set('view', 'insights');
+    const next = directoryParams({
+      ...filterState,
+      query: searchQueryValue(),
+      sector: activeSector,
+      sort: sortSelect.value,
+    });
     const query = next.toString();
     const url = `${window.location.pathname}${query ? `?${query}` : ''}`;
     // Switching between the roster, Insights, and Health is a navigation the Back button should
@@ -1315,7 +1279,7 @@ async function init() {
         }
         if (rosterEl) {
           rosterEl.innerHTML = mod.renderHealthPanel(
-            scoped,
+            dates ? withUpdates(scoped, dates) : scoped,
             import.meta.env.BASE_URL,
             true,
             history,
@@ -1361,43 +1325,78 @@ async function init() {
     }
   }
 
-  function update({ fromSearch = false } = {}) {
+  let revision = 0;
+  async function update({ fromSearch = false } = {}) {
+    const current = ++revision;
     applySearchPlaceholder();
     if (fromSearch) {
       filterState.state = '';
       filterState.insights = false;
       filterState.health = false;
-      autoSelectLocationForQuery();
     }
-    updateDropdownCounts();
+    const { scope, query } = effectiveSearch();
+    // Empty results reset the dropdowns and rewrite the URL. Wait for actual edges first.
+    let relationships;
+    if (scope === 'connection') {
+      const results = document.getElementById('roster');
+      cancelRosterBatching();
+      specialViewSeq++;
+      document.getElementById('result-count').textContent = '';
+      results.textContent = 'Loading connections…';
+      try {
+        relationships = await (connections ??= loadRelationships());
+      } catch {
+        connections = undefined;
+        if (current === revision)
+          results.textContent = 'Could not load connections. Please try again.';
+        return;
+      }
+      if (current !== revision) return;
+    }
+    const matches = filterRoster(searchIndex, { query, searchScope: scope, relationships });
+    if (fromSearch) {
+      filterState.location = locationForQuery(roster, matches, {
+        ...filterState,
+        query,
+        searchScope: scope,
+        currentLocation: filterState.location,
+        sector: activeSector,
+        employer: activeSector === 'industry' ? filterState.employer : 'all',
+      });
+    }
+    const filtered = updateDropdownCounts(matches);
     updateDropdownHighlights();
     renderStateFilterChip();
-    if (filterState.health) {
-      renderSpecialView('health');
-      syncUrl();
-      renderBrowserShelf();
-      return;
+    renderResults(filtered);
+    syncUrl();
+    renderBrowserShelf();
+
+    // Late dates only change the current results. Never replay a navigation or search.
+    if (
+      !dates &&
+      (filterState.health || (!filterState.insights && sortSelect.value === 'recent'))
+    ) {
+      try {
+        dates = await (datesRequest ??= loadUpdates());
+      } catch {
+        datesRequest = undefined;
+        if (current === revision && sortSelect.value === 'recent')
+          showToast('Update dates are unavailable.');
+        return;
+      }
+      if (current === revision) renderResults(filtered);
     }
-    if (filterState.insights) {
-      renderSpecialView('insights');
-      syncUrl();
-      renderBrowserShelf();
+  }
+
+  function renderResults(filtered: Roster) {
+    if (filterState.health || filterState.insights) {
+      renderSpecialView(filterState.health ? 'health' : 'insights');
       return;
     }
     specialViewSeq++;
-    const { scope, query } = effectiveSearch();
-    const filtered = filterRoster(searchIndex, {
-      query,
-      searchScope: scope,
-      state: filterState.state,
-      location: locationSelect.value,
-      field: fieldSelect.value,
-      track: trackSelect.value,
-      sector: activeSector,
-      employer: employerSelect.value,
-      relationships: relationshipDatabase,
-    });
-    renderRoster(sortRoster(filtered, sortSelect.value), {
+    const sortable =
+      sortSelect.value === 'recent' && dates ? withUpdates(filtered, dates) : filtered;
+    renderRoster(sortRoster(sortable, sortSelect.value), {
       field: fieldSelect.value,
       location: locationSelect.value,
       hasIntersectionHub:
@@ -1419,8 +1418,6 @@ async function init() {
         ),
       availableRegionHubs,
     });
-    syncUrl();
-    renderBrowserShelf();
   }
 
   // Insights and Health are views of this page, so switch in place instead of reloading 2,000 entries.
@@ -1670,16 +1667,6 @@ async function init() {
   const shouldFocusSearch = new URLSearchParams(window.location.search).get('focus') === 'search';
   update();
   if (shouldFocusSearch) focusQuietly(searchInput);
-
-  void relationshipsPromise.then((db) => {
-    relationshipDatabase = db;
-    if (!filterState.health && !filterState.insights) {
-      const { scope, query } = effectiveSearch();
-      if (scope === 'connection' || (scope === 'all' && query)) {
-        update();
-      }
-    }
-  });
 
   console.info(`%cVietProfs ${__BUILD_COMMIT__}`, 'color:#2e9e64;font-weight:bold;font-size:16px');
 }
