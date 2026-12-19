@@ -2293,28 +2293,28 @@
       "name": "Kiên Kiêu",
       "outcome": "not_found",
       "identitySignals": [],
-      "retrievedAt": "2026-10-14T12:20:05.551Z",
+      "retrievedAt": "2026-12-19T05:20:32.332Z",
       "note": "no identity-verified candidate exposed by inspected pages"
     },
     "vp-1388": {
       "name": "Michel Le Van Quyen",
       "outcome": "not_found",
       "identitySignals": [],
-      "retrievedAt": "2026-10-14T12:20:22.755Z",
+      "retrievedAt": "2026-12-19T05:21:03.948Z",
       "note": "no identity-verified candidate exposed by inspected pages"
     },
     "vp-1390": {
       "name": "Ngoc Tuan Tran",
       "outcome": "not_found",
       "identitySignals": [],
-      "retrievedAt": "2026-10-14T12:20:39.791Z",
+      "retrievedAt": "2026-12-19T05:21:50.982Z",
       "note": "no identity-verified candidate exposed by inspected pages"
     },
     "vp-1392": {
       "name": "Dinh Ha Duy Thuy",
       "outcome": "not_found",
       "identitySignals": [],
-      "retrievedAt": "2026-10-14T12:21:00.456Z",
+      "retrievedAt": "2026-12-19T05:22:18.048Z",
       "note": "no identity-verified candidate exposed by inspected pages"
     },
     "vp-1393": {
@@ -2397,7 +2397,7 @@
       "name": "Cuong Pham",
       "outcome": "not_found",
       "identitySignals": [],
-      "retrievedAt": "2026-10-14T12:22:06.499Z",
+      "retrievedAt": "2026-12-19T05:22:55.545Z",
       "note": "no identity-verified candidate exposed by inspected pages"
     },
     "vp-1404": {
@@ -2449,10 +2449,19 @@
     },
     "vp-1407": {
       "name": "Quoc Duy Ho",
-      "outcome": "not_found",
-      "identitySignals": [],
-      "retrievedAt": "2026-10-14T12:22:54.758Z",
-      "note": "no identity-verified candidate exposed by inspected pages"
+      "outcome": "found",
+      "pageUrl": "https://www.uis.no/en/profile/3667",
+      "imageUrl": "https://www.uis.no/sites/default/files/2022-05/duy_ho_quoc.jpeg",
+      "sourceType": "official_faculty",
+      "confidence": "HIGH",
+      "identitySignals": [
+        "name",
+        "institution",
+        "department",
+        "rank",
+        "stored_roster_url"
+      ],
+      "retrievedAt": "2026-12-19T05:23:15.490Z"
     },
     "vp-1409": {
       "name": "Thao M. Ho",
@@ -15064,7 +15073,7 @@
       "name": "Duy-Tai Dinh",
       "outcome": "not_found",
       "identitySignals": [],
-      "retrievedAt": "2026-11-04T11:06:42.855Z",
+      "retrievedAt": "2026-12-19T05:22:29.843Z",
       "note": "no identity-verified candidate exposed by inspected pages"
     },
     "vp-1428": {
@@ -55218,6 +55227,13 @@
       "outcome": "not_found",
       "identitySignals": [],
       "retrievedAt": "2026-12-19T03:27:22.390Z",
+      "note": "no identity-verified candidate exposed by inspected pages"
+    },
+    "vp-1389": {
+      "name": "Ha Thanh Dong",
+      "outcome": "not_found",
+      "identitySignals": [],
+      "retrievedAt": "2026-12-19T05:21:31.261Z",
       "note": "no identity-verified candidate exposed by inspected pages"
     }
   }
