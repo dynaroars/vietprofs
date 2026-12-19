@@ -15631,7 +15631,7 @@
     "portraitSource": "https://cde.nus.edu.sg/me/wp-content/uploads/sites/11/2019/02/Duong-Hai-Minh_cropped-Small.jpg",
     "websiteUrl": "https://www.haimduong.com/",
     "linkedinUrl": "https://www.linkedin.com/in/hai-minh-duong-b69850276/",
-    "postdocInstitution": "University of Cambridge"
+    "postdocInstitution": "University of Oklahoma; The University of Tokyo; Massachusetts Institute of Technology; University of Cambridge"
   },
   {
     "id": "vp-0489",
@@ -15655,7 +15655,11 @@
     "phdYear": 2002,
     "phdInstitution": "University of Münster",
     "portrait": "portraits/501-han-vinh-huynh-national-university-of-singapore.webp",
-    "portraitSource": "https://www.carbene.de/images/team/huynh-han-vinh.jpg"
+    "portraitSource": "https://www.carbene.de/images/team/huynh-han-vinh.jpg",
+    "phdAdvisors": [
+      "F. Ekkehardt Hahn"
+    ],
+    "postdocInstitution": "National University of Singapore"
   },
   {
     "id": "vp-0490",
@@ -15679,7 +15683,8 @@
     "phdInstitution": "University of Melbourne",
     "portrait": "portraits/504-thai-tran-national-university-of-singapore.webp",
     "portraitSource": "https://www.facebook.com/NUSMedicine/photos/were-proud-to-announce-assoc-prof-thai-tran-as-our-new-assistant-dean-research-a/976176234553056/",
-    "postdocInstitution": "University of Manitoba"
+    "postdocInstitution": "University of Manitoba",
+    "undergradInstitution": "University of Melbourne"
   },
   {
     "id": "vp-0492",
@@ -15701,7 +15706,8 @@
     "phdYear": 2005,
     "phdInstitution": "Harvard University",
     "portrait": "portraits/506-minh-khuong-vu-national-university-of-singapore.webp",
-    "portraitSource": "https://avseglobal.org/wp-content/uploads/2024/03/vuminhkhuong1-16965755608592028743788-1696577442877-1696577443426363466621-e1710362530877.webp"
+    "portraitSource": "https://avseglobal.org/wp-content/uploads/2024/03/vuminhkhuong1-16965755608592028743788-1696577442877-1696577443426363466621-e1710362530877.webp",
+    "undergradInstitution": "Vietnam National University, Hanoi"
   },
   {
     "id": "vp-0494",
@@ -15759,7 +15765,8 @@
     ],
     "undergradInstitution": "Hanoi University of Science and Technology",
     "postdocInstitution": "Massachusetts Institute of Technology",
-    "websiteUrl": "https://hunghtd.github.io/"
+    "websiteUrl": "https://hunghtd.github.io/",
+    "undergradYear": 2009
   },
   {
     "id": "vp-0496",
@@ -15852,7 +15859,7 @@
     "phdInstitution": "Nanyang Technological University",
     "portrait": "portraits/514-don-ta-singapore-management-university.webp",
     "portraitSource": "https://staffphoto.smu.edu.sg/s/donta/600x400",
-    "undergradInstitution": "Nanyang Technological University",
+    "undergradInstitution": "Ho Chi Minh City University of Technology",
     "undergradYear": 2001,
     "scholarUrl": "https://scholar.google.com/citations?user=akLAAuQAAAAJ",
     "rank": "Associate Professor"
@@ -15915,6 +15922,13 @@
         "category": "fellow",
         "organization": "Royal Australian Chemical Institute",
         "source": "https://raci.org.au/about/about-us/our-fellows"
+      },
+      {
+        "name": "Thomson Reuters Citation Laureate (Chemistry)",
+        "year": 2014,
+        "category": "major_award",
+        "organization": "Thomson Reuters",
+        "source": "https://www.bio-itworld.com/pressreleases/2014/09/26/thomson-reuters-predicts-2014-nobel-laureates-researchers-forecast-for-nobel-recognition"
       }
     ],
     "websiteUrl": "https://www.monash.edu/science/schools/chemistry/our-research/research-groups/thang-group",
@@ -15995,7 +16009,9 @@
     ],
     "portrait": "portraits/517-nam-trung-nguyen-griffith-university.webp",
     "portraitSource": "https://lh7-us.googleusercontent.com/sitesv-images-rt/APXyLQecyb_Rji8cLMMKMUIXiqBn8vx6nmJb2zKaJFaSlYA7ykC4CTpBbFEfyRZ6ZbgDk7s4XfFWeEBvyWjgTo7JmqxJ0iM9LVwluqhK_f4A6rgNfowW661-T8FUy4t1Vc_XkhBBa4j1dojLH8UT1YD_4qGD6hZ5hugCrMPIjSLJF3gy5kir-LoLNBy7ViyhECvSDZwkBipgeLi9fFBjrRD3fxlsOotBHeRaHG_M8YvKwNw=w1280",
-    "websiteUrl": "https://www.griffith.edu.au/queensland-micro-nanotechnology-centre"
+    "websiteUrl": "https://www.griffith.edu.au/queensland-micro-nanotechnology-centre",
+    "msInstitution": "Chemnitz University of Technology",
+    "postdocInstitution": "University of California, Berkeley"
   },
   {
     "id": "vp-0502",
@@ -16090,7 +16106,9 @@
     "portrait": "portraits/519-nguyen-tran-the-university-of-sydney.webp",
     "portraitSource": "https://nguyenhoangtran.github.io/Tran_small.jpg",
     "websiteUrl": "https://dual-grp.github.io/",
-    "scholarUrl": "https://scholar.google.com/citations?user=2QacQMgAAAAJ"
+    "scholarUrl": "https://scholar.google.com/citations?user=2QacQMgAAAAJ",
+    "undergradInstitution": "Ho Chi Minh City University of Technology",
+    "undergradYear": 2005
   },
   {
     "id": "vp-0504",
@@ -16123,11 +16141,18 @@
         "category": "career_award",
         "organization": "Australian Research Council",
         "source": "https://www.unsw.edu.au/staff/hoang-phuong-phan"
+      },
+      {
+        "name": "ARC DECRA Fellowship",
+        "year": 2020,
+        "category": "career_award",
+        "organization": "Australian Research Council",
+        "source": "https://dataportal.arc.gov.au/NCGP/Web/Grant/Grant/DE200100238"
       }
     ],
     "websiteUrl": "https://www.phan-lab.com/",
     "msInstitution": "The University of Tokyo",
-    "postdocInstitution": "Northwestern University",
+    "postdocInstitution": "Stanford University; Northwestern University",
     "undergradYear": 2011,
     "phdAdvisors": [
       "Dzung Viet Dao",
@@ -16155,7 +16180,7 @@
     "track": "Tenure-line",
     "department": "School of Education",
     "rank": "Associate Professor",
-    "phdYear": 2013,
+    "phdYear": 2010,
     "phdInstitution": "University of Queensland",
     "honors": [
       {
@@ -16168,7 +16193,8 @@
     ],
     "portrait": "portraits/522-hoa-nguyen-university-of-new-south-wales-university-of-new-south-wales.webp",
     "portraitSource": "https://api.research.unsw.edu.au/sites/default/files/images/profile/photo%20HOa.jpg",
-    "msInstitution": "The University of Queensland"
+    "msInstitution": "The University of Queensland; RMIT University",
+    "postdocInstitution": "The University of Sydney"
   },
   {
     "id": "vp-0506",
@@ -16195,10 +16221,10 @@
     "honors": [
       {
         "name": "ARC DECRA Fellowship",
-        "year": 2019,
+        "year": 2018,
         "category": "career_award",
         "organization": "Australian Research Council",
-        "source": "https://www.rmit.edu.au/profiles/d/sonhoang-dau"
+        "source": "https://dataportal.arc.gov.au/NCGP/Web/Grant/Grant/DE180100768"
       }
     ],
     "portrait": "portraits/523-son-hoang-dau-rmit-university.webp",
@@ -16233,9 +16259,56 @@
     "department": "Department of Electrical and Computer Engineering",
     "rank": "Professor",
     "phdYear": 1983,
-    "phdInstitution": "McGill University",
+    "phdInstitution": "University of Ottawa",
     "portrait": "portraits/524-tho-le-ngoc-mcgill-university.webp",
-    "portraitSource": "https://www.mcgill.ca/ece/files/ece/styles/medium_focal__220_x_220_/public/tho-le-ngoc_220x220.gif?itok=wcGZtOKR"
+    "portraitSource": "https://www.mcgill.ca/ece/files/ece/styles/medium_focal__220_x_220_/public/tho-le-ngoc_220x220.gif?itok=wcGZtOKR",
+    "msInstitution": "McGill University",
+    "undergradInstitution": "McGill University",
+    "undergradYear": 1976,
+    "honors": [
+      {
+        "name": "IEEE Fellow",
+        "year": 1997,
+        "category": "fellow",
+        "organization": "IEEE",
+        "source": "https://ewh.ieee.org/reg/7/awards/ieee_fellow_list.htm"
+      },
+      {
+        "name": "Engineering Institute of Canada Fellow",
+        "year": 2000,
+        "category": "fellow",
+        "organization": "Engineering Institute of Canada",
+        "source": "https://ewh.ieee.org/reg/7/awards/eic_award_list.htm"
+      },
+      {
+        "name": "Canadian Academy of Engineering Fellow",
+        "year": null,
+        "category": "fellow",
+        "organization": "Canadian Academy of Engineering",
+        "source": "https://www.hsite.mcgill.ca/Bios-ThoLeNgoc.html"
+      },
+      {
+        "name": "IEEE Canada R.A. Fessenden Award",
+        "year": 2005,
+        "category": "major_award",
+        "organization": "IEEE Canada",
+        "source": "https://www.hsite.mcgill.ca/Bios-ThoLeNgoc.html"
+      },
+      {
+        "name": "Canada Research Chair in Broadband Access Communications (Tier 1)",
+        "year": null,
+        "category": "distinguished_professorship",
+        "organization": "Government of Canada",
+        "source": "https://www.hsite.mcgill.ca/Bios-ThoLeNgoc.html"
+      },
+      {
+        "name": "Distinguished James McGill Professor",
+        "year": null,
+        "category": "distinguished_professorship",
+        "organization": "McGill University",
+        "source": "https://www.mcgill.ca/ece/tho-le-ngoc"
+      }
+    ]
   },
   {
     "id": "vp-0508",
