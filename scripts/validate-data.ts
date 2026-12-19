@@ -25,6 +25,7 @@ const schemaFile = resolve('public/roster.schema.json');
 // faculty pages, or an explicit maiden-name pattern) — see the git history for the check —
 // are allowlisted so the test doesn't force a wrong "fix" on them.
 const surnameFirstAllowlist = new Set<string>([
+  'Ly Ly Trieu', // CSUB catalog faculty list gives "Trieu, Ly Ly"; Ly Ly is her given name, Trieu her surname.
   'Duong Tu', // UMN Urology (med.umn.edu/bio/duong-tu) lists "Duong Tu, MD"; publishes as Duong D. Tu, so Tu is the Western-order surname.
   'Truong Vo-Van', // Concordia profile (concordia.ca/faculty/truong-vovan.html) refers to him as "Vo-Van" ("Vo-Van was named Vice-Provost"), so Vo-Van is the Western-order surname.
   'Nguyen Park', // GW PA Studies faculty list "Nguyen Park"; Nguyen is her given name, Park her surname (her essay names Vietnamese as her family language).

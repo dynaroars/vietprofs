@@ -54973,6 +54973,268 @@
       "identitySignals": [],
       "retrievedAt": "2026-12-18T05:08:18.950Z",
       "note": "no identity-verified candidate exposed by inspected pages"
+    },
+    "vp-5758": {
+      "name": "Sunny Lê",
+      "outcome": "needs_review",
+      "pageUrl": "https://www.fullerton.edu/math/people/fulltime.html",
+      "imageUrl": "https://www.fullerton.edu/math/_resources/images/faculty_photo/larakassab-photo.jpg",
+      "sourceType": "official_faculty",
+      "confidence": "MEDIUM",
+      "identitySignals": [
+        "institution",
+        "department",
+        "stored_roster_url",
+        "profile_markup"
+      ],
+      "retrievedAt": "2026-12-19T03:23:53.667Z",
+      "note": "candidate requires visual review before acceptance"
+    },
+    "vp-5759": {
+      "name": "Christine Huong Vu",
+      "outcome": "not_found",
+      "identitySignals": [],
+      "retrievedAt": "2026-12-19T03:23:59.951Z",
+      "note": "no identity-verified candidate exposed by inspected pages"
+    },
+    "vp-5760": {
+      "name": "Ly Ly Trieu",
+      "outcome": "found",
+      "pageUrl": "https://www.cs.csub.edu/faculty.php",
+      "imageUrl": "https://www.cs.csub.edu/images/faculty/lyly.webp",
+      "sourceType": "official_faculty",
+      "confidence": "HIGH",
+      "identitySignals": [
+        "name",
+        "institution",
+        "department",
+        "rank",
+        "stored_roster_url"
+      ],
+      "retrievedAt": "2026-12-19T03:24:06.691Z"
+    },
+    "vp-5761": {
+      "name": "Therese Doan",
+      "outcome": "not_found",
+      "identitySignals": [],
+      "retrievedAt": "2026-12-19T03:24:08.227Z",
+      "note": "no identity-verified candidate exposed by inspected pages"
+    },
+    "vp-5762": {
+      "name": "Thinh Dinh Ngo",
+      "outcome": "not_found",
+      "identitySignals": [],
+      "retrievedAt": "2026-12-19T03:24:26.628Z",
+      "note": "no identity-verified candidate exposed by inspected pages"
+    },
+    "vp-5763": {
+      "name": "Michelle Dang",
+      "outcome": "found",
+      "pageUrl": "https://www.admissions.pacific.edu/campus-directory/michelle-dang",
+      "imageUrl": "https://www.admissions.pacific.edu/sites/default/files/styles/campus_directory_img_style/public/2026-06/Michelle%20Dang%20headshot_Michelle%20Dang.jpg?h=6ac86d03&itok=t0n9CuzN",
+      "sourceType": "official_faculty",
+      "confidence": "HIGH",
+      "identitySignals": [
+        "name",
+        "institution",
+        "department",
+        "rank",
+        "stored_roster_url"
+      ],
+      "retrievedAt": "2026-12-19T03:24:44.928Z"
+    },
+    "vp-5764": {
+      "name": "Van Nguyen - University of Missouri",
+      "outcome": "found",
+      "pageUrl": "https://www.muhealth.org/doctors/van-nguyen-md",
+      "imageUrl": "https://www.muhealth.org/sites/default/files/styles/500x600/public/providers/Nguyen_Van.1417064726.jpg?itok=QYhw_nCM",
+      "sourceType": "official_faculty",
+      "confidence": "HIGH",
+      "identitySignals": [
+        "name",
+        "institution",
+        "department",
+        "rank",
+        "stored_roster_url"
+      ],
+      "retrievedAt": "2026-12-19T03:24:45.675Z"
+    },
+    "vp-5765": {
+      "name": "John Pham",
+      "outcome": "found",
+      "pageUrl": "https://healthcare.utah.edu/find-a-doctor/john-pham",
+      "imageUrl": "https://securembm.uuhsc.utah.edu/zeus/public/mbm-media/faculty-profile?facultyPK=u0555623",
+      "sourceType": "official_faculty",
+      "confidence": "HIGH",
+      "identitySignals": [
+        "name",
+        "institution",
+        "department",
+        "rank",
+        "stored_roster_url"
+      ],
+      "retrievedAt": "2026-12-19T03:24:46.525Z"
+    },
+    "vp-5766": {
+      "name": "Kendra Pham",
+      "outcome": "found",
+      "pageUrl": "https://healthcare.utah.edu/find-a-doctor/kendra-pham",
+      "imageUrl": "https://securembm.uuhsc.utah.edu/zeus/public/mbm-media/faculty-profile?facultyPK=u0506452",
+      "sourceType": "official_faculty",
+      "confidence": "HIGH",
+      "identitySignals": [
+        "name",
+        "institution",
+        "department",
+        "rank",
+        "stored_roster_url"
+      ],
+      "retrievedAt": "2026-12-19T03:24:47.799Z"
+    },
+    "vp-5767": {
+      "name": "Lauren T. Pham",
+      "outcome": "found",
+      "pageUrl": "https://healthcare.utah.edu/find-a-doctor/lauren-t-pham",
+      "imageUrl": "https://securembm.uuhsc.utah.edu/zeus/public/mbm-media/faculty-profile?facultyPK=u6051288",
+      "sourceType": "official_faculty",
+      "confidence": "HIGH",
+      "identitySignals": [
+        "name",
+        "institution",
+        "department",
+        "rank",
+        "stored_roster_url"
+      ],
+      "retrievedAt": "2026-12-19T03:24:49.054Z"
+    },
+    "vp-5768": {
+      "name": "Myhanh Phan-Rinne",
+      "outcome": "needs_review",
+      "pageUrl": "https://directory.unl.edu/people/mphan-rinne2",
+      "imageUrl": "https://directory.unl.edu/avatar/mphan-rinne2?s=100&dpi=72&format=jpg",
+      "sourceType": "official_faculty",
+      "confidence": "MEDIUM",
+      "identitySignals": [
+        "institution",
+        "department",
+        "rank",
+        "stored_roster_url",
+        "profile_markup"
+      ],
+      "retrievedAt": "2026-12-19T03:24:50.194Z",
+      "note": "candidate requires visual review before acceptance"
+    },
+    "vp-5769": {
+      "name": "H. Van Tran",
+      "outcome": "not_found",
+      "identitySignals": [],
+      "retrievedAt": "2026-12-19T03:24:50.574Z",
+      "note": "no identity-verified candidate exposed by inspected pages"
+    },
+    "vp-5770": {
+      "name": "Toni Hoang",
+      "outcome": "not_found",
+      "identitySignals": [],
+      "retrievedAt": "2026-12-19T03:25:12.774Z",
+      "note": "no identity-verified candidate exposed by inspected pages"
+    },
+    "vp-5771": {
+      "name": "Minh Q. Huynh",
+      "outcome": "needs_review",
+      "pageUrl": "https://www.southeastern.edu/employee/minh-huynh/",
+      "imageUrl": "https://www.southeastern.edu/wp-content/uploads/department-of-management-and-business-administration/Minh-Huynh.png",
+      "sourceType": "official_faculty",
+      "confidence": "MEDIUM",
+      "identitySignals": [
+        "name",
+        "institution",
+        "department",
+        "stored_roster_url",
+        "social_preview"
+      ],
+      "retrievedAt": "2026-12-19T03:25:36.607Z",
+      "note": "candidate requires visual review before acceptance"
+    },
+    "vp-5772": {
+      "name": "Quoc-Nam Tran",
+      "outcome": "found",
+      "pageUrl": "https://www.southeastern.edu/employee/quoc-nam-tran/",
+      "imageUrl": "https://cdn-ilangeb.nitrocdn.com/uNBBjPVDNJWfvzQegOIQXFmugheHyjWb/assets/images/optimized/rev-b3a74ec/www.southeastern.edu/wp-content/uploads/department-of-computer-science/QNTran-scaled.jpg",
+      "sourceType": "official_faculty",
+      "confidence": "HIGH",
+      "identitySignals": [
+        "name",
+        "institution",
+        "department",
+        "rank",
+        "stored_roster_url"
+      ],
+      "retrievedAt": "2026-12-19T03:25:36.960Z"
+    },
+    "vp-5773": {
+      "name": "Gia Han Doan",
+      "outcome": "not_found",
+      "identitySignals": [],
+      "retrievedAt": "2026-12-19T03:25:43.289Z",
+      "note": "no identity-verified candidate exposed by inspected pages"
+    },
+    "vp-5774": {
+      "name": "Cecile Huynh Sam",
+      "outcome": "found",
+      "pageUrl": "https://education.rowan.edu/contactus/sam-cecile.html",
+      "imageUrl": "https://education.rowan.edu/_images/faculty-photos/sam_cecile.jpg",
+      "sourceType": "official_faculty",
+      "confidence": "HIGH",
+      "identitySignals": [
+        "name",
+        "institution",
+        "department",
+        "rank",
+        "stored_roster_url"
+      ],
+      "retrievedAt": "2026-12-19T03:25:49.808Z"
+    },
+    "vp-5775": {
+      "name": "Tuan N. Le",
+      "outcome": "not_found",
+      "identitySignals": [],
+      "retrievedAt": "2026-12-19T03:25:50.682Z",
+      "note": "no identity-verified candidate exposed by inspected pages"
+    },
+    "vp-5776": {
+      "name": "Rosa Nguyen - Foothill College",
+      "outcome": "not_found",
+      "identitySignals": [],
+      "retrievedAt": "2026-12-19T03:26:09.494Z",
+      "note": "no identity-verified candidate exposed by inspected pages"
+    },
+    "vp-5777": {
+      "name": "Phuong My Lam",
+      "outcome": "not_found",
+      "identitySignals": [],
+      "retrievedAt": "2026-12-19T03:26:28.446Z",
+      "note": "no identity-verified candidate exposed by inspected pages"
+    },
+    "vp-5778": {
+      "name": "Mytra Nguyen-Vu",
+      "outcome": "not_found",
+      "identitySignals": [],
+      "retrievedAt": "2026-12-19T03:26:48.018Z",
+      "note": "no identity-verified candidate exposed by inspected pages"
+    },
+    "vp-5779": {
+      "name": "Hai Quoc Nguyen",
+      "outcome": "not_found",
+      "identitySignals": [],
+      "retrievedAt": "2026-12-19T03:27:01.206Z",
+      "note": "no identity-verified candidate exposed by inspected pages"
+    },
+    "vp-5780": {
+      "name": "Ann Nguyen",
+      "outcome": "not_found",
+      "identitySignals": [],
+      "retrievedAt": "2026-12-19T03:27:22.390Z",
+      "note": "no identity-verified candidate exposed by inspected pages"
     }
   }
 }
